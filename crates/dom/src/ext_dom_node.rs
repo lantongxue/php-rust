@@ -1285,32 +1285,28 @@ pub fn dom_node_previous_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    let mut prevsib: xmlNodePtr = (*nodep).prev as xmlNodePtr;
+    let mut prevsib: xmlNodePtr = php_zend_helpers::ptr_mut(nodep).prev as xmlNodePtr;
     php_dom_create_nullable_object(prevsib, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_next_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    let mut nextsib: xmlNodePtr = (*nodep).next as xmlNodePtr;
+    let mut nextsib: xmlNodePtr = php_zend_helpers::ptr_mut(nodep).next as xmlNodePtr;
     php_dom_create_nullable_object(nextsib, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_previous_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1388,13 +1384,12 @@ pub fn dom_node_is_connected_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    (*retval).u1.type_info = (if php_dom_is_node_connected(nodep as *const xmlNode)
+    php_zend_helpers::ptr_mut(retval).u1.type_info = (if php_dom_is_node_connected(nodep as *const xmlNode)
         as ::core::ffi::c_int != 0
     {
         IS_TRUE
@@ -1403,7 +1398,6 @@ pub fn dom_node_is_connected_read(
     }) as uint32_t;
     return SUCCESS;
     }
-}
 pub fn dom_node_owner_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1790,20 +1784,18 @@ pub fn dom_node_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     if dom_skip_text_content(obj, nodep as xmlNodePtr) {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(retval).u1.type_info = IS_NULL as uint32_t;
     } else {
         php_dom_get_content_into_zval(nodep as *const xmlNode, retval, false_0 != 0);
     }
     return SUCCESS;
     }
-}
 pub fn dom_node_text_content_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -1847,57 +1839,50 @@ fn dom_set_document_ref_obj_single(
     mut node: xmlNodePtr,
     mut document: *mut php_libxml_ref_obj,
 ) -> bool {
-    unsafe {
     let mut childobj: *mut dom_object = php_dom_object_get_data(node);
     if php_zend_type_core::ptr_is_absent(childobj.is_null()) {
         return true_0 != 0;
     }
-    if php_zend_type_core::ptr_is_absent((*childobj).document.is_null()) {
-        (*childobj).document = document;
-        (*document).refcount = (*document).refcount.wrapping_add(1);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(childobj).document.is_null()) {
+        php_zend_helpers::ptr_mut(childobj).document = document;
+        php_zend_helpers::ptr_mut(document).refcount = php_zend_helpers::ptr_mut(document).refcount.wrapping_add(1);
         return true_0 != 0;
     }
     return false_0 != 0;
     }
-}
 pub fn dom_set_document_ref_pointers_attr(
     mut attr: xmlAttrPtr,
     mut document: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
     dom_set_document_ref_obj_single(attr as xmlNodePtr, document);
-    let mut attr_child: xmlNodePtr = (*attr).children as xmlNodePtr;
+    let mut attr_child: xmlNodePtr = php_zend_helpers::ptr_mut(attr).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(attr_child.is_null()) {
         dom_set_document_ref_obj_single(attr_child, document);
-        attr_child = (*attr_child).next as xmlNodePtr;
+        attr_child = php_zend_helpers::ptr_mut(attr_child).next as xmlNodePtr;
     }
     }
-}
 fn dom_set_document_ref_pointers_node(
     mut node: xmlNodePtr,
     mut document: *mut php_libxml_ref_obj,
 ) -> bool {
-    unsafe {
     if !dom_set_document_ref_obj_single(node, document) {
         return false_0 != 0;
     }
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        let mut attr: xmlAttrPtr = (*node).properties as xmlAttrPtr;
+        let mut attr: xmlAttrPtr = php_zend_helpers::ptr_mut(node).properties as xmlAttrPtr;
         while php_zend_type_core::ptr_is_present(attr.is_null()) {
             dom_set_document_ref_pointers_attr(attr, document);
-            attr = (*attr).next as xmlAttrPtr;
+            attr = php_zend_helpers::ptr_mut(attr).next as xmlAttrPtr;
         }
     }
     return true_0 != 0;
     }
-}
 pub fn dom_set_document_ref_pointers(
     mut node: xmlNodePtr,
     mut document: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return;
     }
@@ -1905,7 +1890,7 @@ pub fn dom_set_document_ref_pointers(
         return;
     }
     let mut base: xmlNodePtr = node;
-    node = (*node).children as xmlNodePtr;
+    node = php_zend_helpers::ptr_mut(node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null())
         && php_zend_type_core::value_is_nonzero(dom_set_document_ref_pointers_node(node, document) as ::core::ffi::c_int)
     {
@@ -1915,7 +1900,6 @@ pub fn dom_set_document_ref_pointers(
         );
     }
     }
-}
 fn dom_insert_fragment(
     mut nodep: xmlNodePtr,
     mut prevsib: xmlNodePtr,

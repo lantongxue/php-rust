@@ -533,17 +533,15 @@ use php_zend_helpers::zend_string_release;
 use crate::ext_apcu_apc_cache::apc_cache_rlock as apc_cache_rlock;
 #[inline]
 fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
-        apc_lock_runlock(&raw mut (*(*cache).header).lock);
-        let fresh0 = (*zend_signal_globals.as_ptr()).depth;
-        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
-        if fresh0 == (*zend_signal_globals.as_ptr()).blocked {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).entry_level) {
+        apc_lock_runlock(&raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(cache).header).lock);
+        let fresh0 = php_zend_helpers::ptr_mut(zend_signal_globals.as_ptr()).depth;
+        php_zend_helpers::ptr_mut(zend_signal_globals.as_ptr()).depth = php_zend_helpers::ptr_mut(zend_signal_globals.as_ptr()).depth - 1;
+        if fresh0 == php_zend_helpers::ptr_mut(zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
     }
     }
-}
 pub const APC_DEFAULT_CHUNK_SIZE: ::core::ffi::c_int = 100 as ::core::ffi::c_int;
 pub const APC_LIST_ACTIVE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const APC_LIST_DELETED: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

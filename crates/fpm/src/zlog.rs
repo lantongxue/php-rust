@@ -920,16 +920,14 @@ pub fn zlog_stream_set_decorating(
     mut stream: *mut zlog_stream,
     mut decorate: zlog_bool,
 ) {
-    unsafe {
     if php_zend_type_core::value_is_nonzero(decorate) {
-        (*stream).set_decorate(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
+        php_zend_helpers::ptr_mut(stream).set_decorate(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     } else {
-        (*stream).set_decorate(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-        (*stream).set_msg_quote(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-        (*stream).set_prefix_buffer(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
+        php_zend_helpers::ptr_mut(stream).set_decorate(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
+        php_zend_helpers::ptr_mut(stream).set_msg_quote(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
+        php_zend_helpers::ptr_mut(stream).set_prefix_buffer(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn zlog_stream_set_wrapping(
     mut stream: *mut zlog_stream,

@@ -648,13 +648,11 @@ pub extern "C" fn lexbor_mraw_free(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut size: size_t = lexbor_mraw_data_size(data);
-    lexbor_bst_insert((*mraw).cache, &raw mut (*(*mraw).cache).root, size, data);
-    (*mraw).ref_count = (*mraw).ref_count.wrapping_sub(1);
+    lexbor_bst_insert(php_zend_helpers::ptr_mut(mraw).cache, &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mraw).cache).root, size, data);
+    php_zend_helpers::ptr_mut(mraw).ref_count = php_zend_helpers::ptr_mut(mraw).ref_count.wrapping_sub(1);
     return NULL;
     }
-}
 
 
 

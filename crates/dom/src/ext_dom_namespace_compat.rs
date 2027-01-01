@@ -1407,10 +1407,9 @@ pub fn dom_relink_ns_decls(
     mut links: *mut HashTable,
     mut root: xmlNodePtr,
 ) {
-    unsafe {
     dom_relink_ns_decls_element(links, root);
     let mut base: xmlNodePtr = root;
-    let mut node: xmlNodePtr = (*base).children as xmlNodePtr;
+    let mut node: xmlNodePtr = php_zend_helpers::ptr_mut(base).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         dom_relink_ns_decls_element(links, node);
         node = php_dom_next_in_tree_order(
@@ -1419,7 +1418,6 @@ pub fn dom_relink_ns_decls(
         );
     }
     }
-}
 pub fn dom_unlink_ns_decls(mut links: *mut HashTable) {
     unsafe {
     let mut __ht: *const HashTable = links;

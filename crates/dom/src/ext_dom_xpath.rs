@@ -756,18 +756,16 @@ fn dom_xpath_proxy_factory(
     mut intern: *mut dom_object,
     mut ctxt: xmlXPathParserContextPtr,
 ) {
-    unsafe {
     ({
         let mut __x: xmlXPathParserContextPtr = ctxt as xmlXPathParserContextPtr;
     });
-    let mut xobj: *mut dom_xpath_object = php_xpath_obj_from_obj(&raw mut (*intern).std);
+    let mut xobj: *mut dom_xpath_object = php_xpath_obj_from_obj(&raw mut php_zend_helpers::ptr_mut(intern).std);
     php_dom_create_object(
         node,
         child,
-        dom_xpath_intern_for_doc(xobj, (*node).doc as xmlDocPtr),
+        dom_xpath_intern_for_doc(xobj, php_zend_helpers::ptr_mut(node).doc as xmlDocPtr),
     );
     }
-}
 fn dom_xpath_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut dom_xpath_object {

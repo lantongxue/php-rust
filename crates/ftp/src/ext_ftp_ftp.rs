@@ -1093,7 +1093,6 @@ pub extern "C" fn ftp_exec(
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1107,12 +1106,11 @@ pub extern "C" fn ftp_exec(
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 200 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 200 as ::core::ffi::c_int {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn ftp_raw(
     mut ftp: *mut ftpbuf_t,
@@ -1293,7 +1291,6 @@ pub extern "C" fn ftp_rmdir(
     mut dir: *const ::core::ffi::c_char,
     dir_len: size_t,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1307,12 +1304,11 @@ pub extern "C" fn ftp_rmdir(
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 250 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 250 as ::core::ffi::c_int {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn ftp_chmod(
     mut ftp: *mut ftpbuf_t,
@@ -2177,7 +2173,6 @@ pub extern "C" fn ftp_size(
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> zend_long {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
@@ -2194,12 +2189,11 @@ pub extern "C" fn ftp_size(
     ) {
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 213 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 213 as ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
-    return atoll(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char) as zend_long;
+    return atoll(&raw mut php_zend_helpers::ptr_mut(ftp).inbuf as *mut ::core::ffi::c_char) as zend_long;
     }
-}
 #[no_mangle]
 pub extern "C" fn ftp_mdtm(
     mut ftp: *mut ftpbuf_t,
@@ -2299,7 +2293,6 @@ pub extern "C" fn ftp_delete(
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2313,12 +2306,11 @@ pub extern "C" fn ftp_delete(
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 250 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 250 as ::core::ffi::c_int {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn ftp_rename(
     mut ftp: *mut ftpbuf_t,
@@ -2366,7 +2358,6 @@ pub extern "C" fn ftp_site(
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2380,14 +2371,13 @@ pub extern "C" fn ftp_site(
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp < 200 as ::core::ffi::c_int
-        || (*ftp).resp >= 300 as ::core::ffi::c_int
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp < 200 as ::core::ffi::c_int
+        || php_zend_helpers::ptr_mut(ftp).resp >= 300 as ::core::ffi::c_int
     {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 fn ftp_putcmd(
     mut ftp: *mut ftpbuf_t,
     mut cmd: *const ::core::ffi::c_char,

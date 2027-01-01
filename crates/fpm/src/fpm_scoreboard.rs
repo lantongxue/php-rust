@@ -680,16 +680,14 @@ pub fn fpm_scoreboard_proc_get(
 pub extern "C" fn fpm_scoreboard_proc_get_from_child(
     mut child: *mut fpm_child_s,
 ) -> *mut fpm_scoreboard_proc_s {
-    unsafe {
-    let mut wp: *mut fpm_worker_pool_s = (*child).wp;
-    let mut nprocs: ::core::ffi::c_uint = (*(*wp).config).pm_max_children
+    let mut wp: *mut fpm_worker_pool_s = php_zend_helpers::ptr_mut(child).wp;
+    let mut nprocs: ::core::ffi::c_uint = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(wp).config).pm_max_children
         as ::core::ffi::c_uint;
-    let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
+    let mut scoreboard: *mut fpm_scoreboard_s = php_zend_helpers::ptr_mut(wp).scoreboard
         as *mut fpm_scoreboard_s;
-    let mut child_index: ::core::ffi::c_int = (*child).scoreboard_i;
+    let mut child_index: ::core::ffi::c_int = php_zend_helpers::ptr_mut(child).scoreboard_i;
     return fpm_scoreboard_proc_get_ex(scoreboard, child_index, nprocs);
     }
-}
 pub fn fpm_scoreboard_acquire(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut nohang: ::core::ffi::c_int,
@@ -834,7 +832,6 @@ pub extern "C" fn fpm_scoreboard_proc_acquire(
     mut child_index: ::core::ffi::c_int,
     mut nohang: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_proc_s {
-    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -842,12 +839,11 @@ pub extern "C" fn fpm_scoreboard_proc_acquire(
     if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
-    if fpm_spinlock(&raw mut (*proc_0).c2rust_unnamed.lock, nohang) == 0 {
+    if fpm_spinlock(&raw mut php_zend_helpers::ptr_mut(proc_0).c2rust_unnamed.lock, nohang) == 0 {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
     return proc_0;
     }
-}
 #[no_mangle]
 pub extern "C" fn fpm_scoreboard_proc_release(
     mut proc_0: *mut fpm_scoreboard_proc_s,

@@ -3897,21 +3897,19 @@ fn fetch_leaptime_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,
 ) -> *mut tlinfo {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
-    if php_zend_type_core::value_is_zero((*tz).bit64.leapcnt) || php_zend_type_core::ptr_is_absent((*tz).leap_times.is_null()) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(tz).bit64.leapcnt) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(tz).leap_times.is_null()) {
         return ::core::ptr::null_mut::<tlinfo>();
     }
-    i = (*tz).bit64.leapcnt.wrapping_sub(1 as uint64_t) as ::core::ffi::c_int;
+    i = php_zend_helpers::ptr_mut(tz).bit64.leapcnt.wrapping_sub(1 as uint64_t) as ::core::ffi::c_int;
     while i > 0 as ::core::ffi::c_int {
-        if ts > (*(*tz).leap_times.offset(i as isize)).trans as timelib_sll {
-            return (*tz).leap_times.offset(i as isize) as *mut tlinfo;
+        if ts > php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).leap_times.wrapping_offset(i as isize)).trans as timelib_sll {
+            return php_zend_helpers::ptr_mut(tz).leap_times.wrapping_offset(i as isize) as *mut tlinfo;
         }
         i -= 1;
     }
     return ::core::ptr::null_mut::<tlinfo>();
     }
-}
 
 #[no_mangle]
 pub extern "C" fn timelib_get_time_zone_info(

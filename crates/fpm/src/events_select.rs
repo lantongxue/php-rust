@@ -63,7 +63,6 @@ pub fn fpm_event_select_module() -> *mut fpm_event_module_s {
 fn fpm_event_select_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut __i: ::core::ffi::c_uint = 0;
     let mut __arr: *mut fd_set = fds.as_ptr();
     __i = 0 as ::core::ffi::c_uint;
@@ -71,12 +70,11 @@ fn fpm_event_select_init(
         < (::core::mem::size_of::<fd_set>() as usize)
             .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
     {
-        (*__arr).fds_bits[__i as usize] = 0 as __fd_mask;
+        php_zend_helpers::ptr_mut(__arr).fds_bits[__i as usize] = 0 as __fd_mask;
         __i = __i.wrapping_add(1);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn fpm_event_select_wait(
     mut queue: *mut fpm_event_queue_s,
     mut timeout: ::core::ffi::c_ulong,

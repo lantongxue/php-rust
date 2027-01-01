@@ -892,13 +892,12 @@ pub fn php_dom_xpath_callbacks_get_gc_for_whole_object(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*registry).php_ns.is_null()) || php_zend_type_core::ptr_is_present((*registry).namespaces.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(registry).php_ns.is_null()) || php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(registry).namespaces.is_null()) {
         let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
         php_dom_xpath_callbacks_get_gc(registry, gc_buffer);
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
-        if php_zend_type_core::ptr_is_absent((*object).properties.is_null())
-            && (*(*object).ce).default_properties_count == 0 as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(object).properties.is_null())
+            && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).ce).default_properties_count == 0 as ::core::ffi::c_int
         {
             return ::core::ptr::null_mut::<HashTable>()
         } else {
@@ -908,7 +907,6 @@ pub fn php_dom_xpath_callbacks_get_gc_for_whole_object(
         return zend_std_get_gc(object, table as *mut *mut zval, n)
     };
     }
-}
 fn php_dom_xpath_is_callback_name_valid(
     mut name: *const zend_string,
     mut name_validation: php_dom_xpath_callback_name_validation,

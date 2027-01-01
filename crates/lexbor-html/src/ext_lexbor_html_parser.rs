@@ -912,19 +912,17 @@ pub extern "C" fn lxb_html_parse_chunk_process(
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    if (*parser).state as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(parser).state as ::core::ffi::c_uint
         != LXB_HTML_PARSER_STATE_PROCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return LXB_STATUS_ERROR_WRONG_STAGE as ::core::ffi::c_int as lxb_status_t;
     }
-    (*parser).status = lxb_html_tree_chunk((*parser).tree, html, size);
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        (*parser).state = LXB_HTML_PARSER_STATE_ERROR;
+    php_zend_helpers::ptr_mut(parser).status = lxb_html_tree_chunk(php_zend_helpers::ptr_mut(parser).tree, html, size);
+    if php_zend_helpers::ptr_mut(parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+        php_zend_helpers::ptr_mut(parser).state = LXB_HTML_PARSER_STATE_ERROR;
     }
-    return (*parser).status;
+    return php_zend_helpers::ptr_mut(parser).status;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_html_parse_chunk_end(
     mut parser: *mut lxb_html_parser_t,

@@ -1084,15 +1084,13 @@ fn php_find_filter(mut id: zend_long) -> filter_list_entry {
     filter_list[crate::filter_core::find_filter_index(id as i64)]
 }
 fn php_sapi_filter_init() -> ::core::ffi::c_uint {
-    unsafe {
-    (*filter_globals.as_ptr()).get_array.u1.type_info = IS_UNDEF as uint32_t;
-    (*filter_globals.as_ptr()).post_array.u1.type_info = IS_UNDEF as uint32_t;
-    (*filter_globals.as_ptr()).cookie_array.u1.type_info = IS_UNDEF as uint32_t;
-    (*filter_globals.as_ptr()).server_array.u1.type_info = IS_UNDEF as uint32_t;
-    (*filter_globals.as_ptr()).env_array.u1.type_info = IS_UNDEF as uint32_t;
+    php_zend_helpers::ptr_mut(filter_globals.as_ptr()).get_array.u1.type_info = IS_UNDEF as uint32_t;
+    php_zend_helpers::ptr_mut(filter_globals.as_ptr()).post_array.u1.type_info = IS_UNDEF as uint32_t;
+    php_zend_helpers::ptr_mut(filter_globals.as_ptr()).cookie_array.u1.type_info = IS_UNDEF as uint32_t;
+    php_zend_helpers::ptr_mut(filter_globals.as_ptr()).server_array.u1.type_info = IS_UNDEF as uint32_t;
+    php_zend_helpers::ptr_mut(filter_globals.as_ptr()).env_array.u1.type_info = IS_UNDEF as uint32_t;
     return SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint;
     }
-}
 fn php_zval_filter(
     mut value: *mut zval,
     mut filter: zend_long,

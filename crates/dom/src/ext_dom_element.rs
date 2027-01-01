@@ -2958,12 +2958,11 @@ fn dom_remove_eliminated_ns(
     mut node: xmlNodePtr,
     mut eliminatedNs: xmlNsPtr,
 ) {
-    unsafe {
     dom_remove_eliminated_ns_single_element(node, eliminatedNs);
     let mut base: xmlNodePtr = node;
-    node = (*node).children as xmlNodePtr;
+    node = php_zend_helpers::ptr_mut(node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
-        if (*node).type_0 as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             dom_remove_eliminated_ns_single_element(node, eliminatedNs);
@@ -2974,7 +2973,6 @@ fn dom_remove_eliminated_ns(
         );
     }
     }
-}
 fn dom_eliminate_ns(mut nodep: xmlNodePtr, mut nsptr: xmlNsPtr) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*nsptr).href.is_null()) {

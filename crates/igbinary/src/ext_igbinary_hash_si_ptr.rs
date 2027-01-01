@@ -156,15 +156,13 @@ pub extern "C" fn hash_si_ptr_set(
     key: uintptr_t,
     mut value: uint32_t,
 ) {
-    unsafe {
-    let mut mask: size_t = (*h).size.wrapping_sub(1 as size_t);
+    let mut mask: size_t = php_zend_helpers::ptr_mut(h).size.wrapping_sub(1 as size_t);
     let mut hv: uint32_t = (inline_hash_of_address(key) as size_t & mask) as uint32_t;
-    while (*(*h).data.offset(hv as isize)).key != key {
+    while php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).key != key {
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     }
-    (*(*h).data.offset(hv as isize)).value = value;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).value = value;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

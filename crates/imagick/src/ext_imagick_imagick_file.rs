@@ -694,12 +694,11 @@ pub extern "C" fn php_imagick_read_file(
     mut file: *mut php_imagick_file_t,
     mut type_0: ImagickOperationType,
 ) -> php_imagick_rw_result_t {
-    unsafe {
     let mut rc: php_imagick_rw_result_t = IMAGICK_RW_OK;
-    if (*file).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(file).type_0 as ::core::ffi::c_uint
         == ImagickFile as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        rc = php_imagick_safe_mode_check((*file).absolute_path)
+        rc = php_imagick_safe_mode_check(php_zend_helpers::ptr_mut(file).absolute_path)
             as php_imagick_rw_result_t;
         if rc as ::core::ffi::c_uint
             != IMAGICK_RW_OK as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -707,7 +706,7 @@ pub extern "C" fn php_imagick_read_file(
             return rc;
         }
     }
-    if (*file).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(file).type_0 as ::core::ffi::c_uint
         == ImagickUri as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return php_imagick_read_image_using_php_streams(intern, file, type_0)
@@ -717,7 +716,6 @@ pub extern "C" fn php_imagick_read_file(
             as php_imagick_rw_result_t
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn php_imagick_write_file(
     mut intern: *mut php_imagick_object,

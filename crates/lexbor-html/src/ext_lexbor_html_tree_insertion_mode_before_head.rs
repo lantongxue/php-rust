@@ -576,7 +576,6 @@ fn lxb_html_tree_insertion_mode_before_head_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
-    unsafe {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
         lxb_html_element_t,
     >();
@@ -584,7 +583,6 @@ fn lxb_html_tree_insertion_mode_before_head_head(
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
-    (*(*tree).document).head = element as *mut lxb_html_head_element_t;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).document).head = element as *mut lxb_html_head_element_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}

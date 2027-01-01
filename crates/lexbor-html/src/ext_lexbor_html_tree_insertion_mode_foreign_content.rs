@@ -856,10 +856,9 @@ pub extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
-        match (*token).tag_id {
+        match php_zend_helpers::ptr_mut(token).tag_id {
             161 => {
                 return lxb_html_tree_insertion_mode_foreign_content_script_closed(
                     tree,
@@ -877,7 +876,7 @@ pub extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
             }
         }
     }
-    match (*token).tag_id {
+    match php_zend_helpers::ptr_mut(token).tag_id {
         2 => return lxb_html_tree_insertion_mode_foreign_content_text(tree, token),
         4 => return lxb_html_tree_insertion_mode_foreign_content_comment(tree, token),
         5 => return lxb_html_tree_insertion_mode_foreign_content_doctype(tree, token),
@@ -893,7 +892,6 @@ pub extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
         }
     };
     }
-}
 fn run_static_initializers() {
 }
 #[used]

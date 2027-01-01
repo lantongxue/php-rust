@@ -1239,18 +1239,16 @@ fn lxb_html_tree_active_formatting_remove(
 fn lxb_html_tree_template_insertion_current(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_html_tree_insertion_mode_f {
-    unsafe {
-    if lexbor_array_obj_length((*tree).template_insertion_modes) == 0 as size_t {
+    if lexbor_array_obj_length(php_zend_helpers::ptr_mut(tree).template_insertion_modes) == 0 as size_t {
         return None;
     }
     let mut tmp_ins: *mut lxb_html_tree_template_insertion_t = ::core::ptr::null_mut::<
         lxb_html_tree_template_insertion_t,
     >();
-    tmp_ins = lexbor_array_obj_last((*tree).template_insertion_modes)
+    tmp_ins = lexbor_array_obj_last(php_zend_helpers::ptr_mut(tree).template_insertion_modes)
         as *mut lxb_html_tree_template_insertion_t;
-    return (*tmp_ins).mode;
+    return php_zend_helpers::ptr_mut(tmp_ins).mode;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_html_tree_create() -> *mut lxb_html_tree_t {
     unsafe {
@@ -1398,16 +1396,14 @@ fn lxb_html_tree_token_callback(
     mut token: *mut lxb_html_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> *mut lxb_html_token_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_insertion_mode(ctx as *mut lxb_html_tree_t, token);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        (*tkz).status = status;
+        php_zend_helpers::ptr_mut(tkz).status = status;
         return ::core::ptr::null_mut::<lxb_html_token_t>();
     }
     return token;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_html_tree_stop_parsing(
     mut tree: *mut lxb_html_tree_t,

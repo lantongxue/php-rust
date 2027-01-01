@@ -12833,11 +12833,10 @@ fn parse_CHARACTER(
     }
 }
 fn parse() {
-    unsafe {
     let mut sym: ::core::ffi::c_int = 0;
-    (*ffi_globals.as_ptr()).text = (*ffi_globals.as_ptr()).buf;
-    (*ffi_globals.as_ptr()).pos = (*ffi_globals.as_ptr()).text;
-    (*ffi_globals.as_ptr()).line = 1 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).buf;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = 1 as ::core::ffi::c_int;
     sym = parse_declarations(get_sym());
     if sym != YY_EOF {
         yy_error_sym(
@@ -12846,7 +12845,6 @@ fn parse() {
         );
     }
     }
-}
 pub fn zend_ffi_parse_decl(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,

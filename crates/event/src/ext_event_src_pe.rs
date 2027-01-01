@@ -376,28 +376,24 @@ fn event_data_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
-    unsafe {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
-    if (*e).event.is_null() {
+    if php_zend_helpers::ptr_mut(e).event.is_null() {
         return ::core::ptr::null_mut::<zval>();
     }
-    _prop_read_zval(&raw mut (*e).data, retval);
+    _prop_read_zval(&raw mut php_zend_helpers::ptr_mut(e).data, retval);
     return retval;
     }
-}
 fn event_data_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
-    if (*e).event.is_null() {
+    if php_zend_helpers::ptr_mut(e).event.is_null() {
         return FAILURE as ::core::ffi::c_int;
     }
-    _prop_write_zval(&raw mut (*e).data, value);
+    _prop_write_zval(&raw mut php_zend_helpers::ptr_mut(e).data, value);
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn event_buffer_length_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,

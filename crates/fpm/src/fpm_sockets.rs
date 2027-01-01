@@ -733,13 +733,12 @@ fn fpm_sockets_get_listening_socket(
     mut sa: *mut sockaddr,
     mut socklen: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut sock: ::core::ffi::c_int = 0;
     sock = fpm_sockets_hash_op(
         0 as ::core::ffi::c_int,
         sa,
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
-        (*wp).listen_address_domain as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut(wp).listen_address_domain as ::core::ffi::c_int,
         FPM_GET_USE_SOCKET as ::core::ffi::c_int,
     );
     if sock >= 0 as ::core::ffi::c_int {
@@ -750,12 +749,11 @@ fn fpm_sockets_get_listening_socket(
         sock,
         sa,
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
-        (*wp).listen_address_domain as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut(wp).listen_address_domain as ::core::ffi::c_int,
         FPM_STORE_USE_SOCKET as ::core::ffi::c_int,
     );
     return sock;
     }
-}
 pub fn fpm_sockets_domain_from_address(
     mut address: *mut ::core::ffi::c_char,
 ) -> fpm_address_domain {

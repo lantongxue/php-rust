@@ -1223,18 +1223,16 @@ pub fn dom_token_list_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut token_list: *mut dom_token_list_object = php_dom_token_list_from_dom_obj(
         obj,
     );
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = zend_hash_num_elements(&(*token_list).token_set)
+    php_zend_helpers::ptr_mut(__z).value.lval = zend_hash_num_elements(&php_zend_helpers::ptr_mut(token_list).token_set)
         as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
     }
-}
 pub fn dom_token_list_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

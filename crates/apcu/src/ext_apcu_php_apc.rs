@@ -1329,17 +1329,15 @@ pub fn zm_activate_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*apcu_globals.as_ptr()).request_time = 0 as time_t;
-    if (*apcu_globals.as_ptr()).enabled {
-        if php_zend_type_core::ptr_is_present((*apcu_globals.as_ptr()).serializer_name.is_null()) {
-            apc_cache_serializer(apc_user_cache.get(), (*apcu_globals.as_ptr()).serializer_name);
+    php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).request_time = 0 as time_t;
+    if php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).enabled {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).serializer_name.is_null()) {
+            apc_cache_serializer(apc_user_cache.get(), php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).serializer_name);
         }
         apc_set_signals();
     }
     return SUCCESS;
     }
-}
 pub fn zif_apcu_clear_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

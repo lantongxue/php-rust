@@ -1769,33 +1769,31 @@ fn php_json_yylex(
     mut value: *mut PHP_JSON_YYSTYPE,
     mut parser: *mut php_json_parser,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut token: ::core::ffi::c_int = php_json_scan(&raw mut (*parser).scanner);
-    let mut validate: bool = (*parser).methods.array_create
+    let mut token: ::core::ffi::c_int = php_json_scan(&raw mut php_zend_helpers::ptr_mut(parser).scanner);
+    let mut validate: bool = php_zend_helpers::ptr_mut(parser).methods.array_create
         == Some(
             php_json_parser_array_create_validate as _,
         )
-        && (*parser).methods.array_append
+        && php_zend_helpers::ptr_mut(parser).methods.array_append
             == Some(
                 php_json_parser_array_append_validate as _,
             )
-        && (*parser).methods.object_create
+        && php_zend_helpers::ptr_mut(parser).methods.object_create
             == Some(
                 php_json_parser_object_create_validate as _,
             )
-        && (*parser).methods.object_update
+        && php_zend_helpers::ptr_mut(parser).methods.object_update
             == Some(
                 php_json_parser_object_update_validate as _,
             );
     if validate {
-        zval_ptr_dtor_str(&raw mut (*parser).scanner.value);
-        (*value).value.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor_str(&raw mut php_zend_helpers::ptr_mut(parser).scanner.value);
+        php_zend_helpers::ptr_mut(value).value.u1.type_info = IS_UNDEF as uint32_t;
     } else {
-        (*value).value = (*parser).scanner.value;
+        php_zend_helpers::ptr_mut(value).value = php_zend_helpers::ptr_mut(parser).scanner.value;
     }
     return token;
     }
-}
 fn php_json_yyerror(
     parser: &mut php_json_parser,
     msg: &::core::ffi::c_char,

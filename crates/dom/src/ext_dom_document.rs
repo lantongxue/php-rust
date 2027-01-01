@@ -1113,35 +1113,31 @@ pub fn dom_document_standalone_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    (*retval).u1.type_info = (if (*docp).standalone > 0 as ::core::ffi::c_int {
+    php_zend_helpers::ptr_mut(retval).u1.type_info = (if php_zend_helpers::ptr_mut(docp).standalone > 0 as ::core::ffi::c_int {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
     }
-}
 pub fn dom_document_standalone_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    (*docp).standalone = (zval_get_type(newval) as ::core::ffi::c_int == IS_TRUE)
+    php_zend_helpers::ptr_mut(docp).standalone = (zval_get_type(newval) as ::core::ffi::c_int == IS_TRUE)
         as ::core::ffi::c_int;
     return SUCCESS;
     }
-}
 pub fn dom_document_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -3072,10 +3068,9 @@ fn php_dom_transfer_document_ref(
     mut node: xmlNodePtr,
     mut new_document: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
     let mut base: xmlNodePtr = node;
     php_dom_transfer_document_ref_single_aux(base, new_document);
-    node = (*node).children as xmlNodePtr;
+    node = php_zend_helpers::ptr_mut(node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         php_dom_transfer_document_ref_single_aux(node, new_document);
         node = php_dom_next_in_tree_order(
@@ -3084,7 +3079,6 @@ fn php_dom_transfer_document_ref(
         );
     }
     }
-}
 fn libxml_copy_dicted_string(
     mut src_dict: xmlDictPtr,
     mut dst_dict: xmlDictPtr,
@@ -3970,27 +3964,24 @@ pub fn zim_Dom_XMLDocument_saveXml(
 fn dom_xinclude_strip_references_for_attributes(
     mut basep: xmlNodePtr,
 ) {
-    unsafe {
-    let mut prop: xmlAttrPtr = (*basep).properties as xmlAttrPtr;
+    let mut prop: xmlAttrPtr = php_zend_helpers::ptr_mut(basep).properties as xmlAttrPtr;
     while php_zend_type_core::ptr_is_present(prop.is_null()) {
         php_libxml_node_free_resource(prop as xmlNodePtr);
-        let mut child: xmlNodePtr = (*prop).children as xmlNodePtr;
+        let mut child: xmlNodePtr = php_zend_helpers::ptr_mut(prop).children as xmlNodePtr;
         while php_zend_type_core::ptr_is_present(child.is_null()) {
             php_libxml_node_free_resource(child);
-            child = (*child).next as xmlNodePtr;
+            child = php_zend_helpers::ptr_mut(child).next as xmlNodePtr;
         }
-        prop = (*prop).next as xmlAttrPtr;
+        prop = php_zend_helpers::ptr_mut(prop).next as xmlAttrPtr;
     }
     }
-}
 fn dom_xinclude_strip_references(mut basep: xmlNodePtr) {
-    unsafe {
     php_libxml_node_free_resource(basep);
     dom_xinclude_strip_references_for_attributes(basep);
-    let mut current: xmlNodePtr = (*basep).children as xmlNodePtr;
+    let mut current: xmlNodePtr = php_zend_helpers::ptr_mut(basep).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(current.is_null()) {
         php_libxml_node_free_resource(current);
-        if (*current).type_0 as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut(current).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             dom_xinclude_strip_references_for_attributes(current);
@@ -4001,7 +3992,6 @@ fn dom_xinclude_strip_references(mut basep: xmlNodePtr) {
         );
     }
     }
-}
 fn dom_xinclude_strip_fallback_references(mut basep: *const xmlNode) {
     unsafe {
     let mut current: xmlNodePtr = (*basep).children as xmlNodePtr;

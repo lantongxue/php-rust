@@ -394,16 +394,14 @@ pub extern "C" fn lxb_html_tokenizer_state_doctype_before(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
-        (*(*tkz).token).end = data;
+    if php_zend_helpers::ptr_mut(tkz).is_eof as ::core::ffi::c_int == false_0 {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).end = data;
     } else {
-        (*(*tkz).token).end = (*tkz).last;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).end = php_zend_helpers::ptr_mut(tkz).last;
     }
-    (*(*tkz).token).tag_id = LXB_TAG__EM_DOCTYPE as ::core::ffi::c_int as lxb_tag_id_t;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).tag_id = LXB_TAG__EM_DOCTYPE as ::core::ffi::c_int as lxb_tag_id_t;
     return lxb_html_tokenizer_state_doctype(tkz, data, end);
     }
-}
 fn lxb_html_tokenizer_state_doctype(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

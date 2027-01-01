@@ -614,16 +614,14 @@ pub fn dom_query_selector_find_matches_callback(
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut matches_ctx: *mut dom_query_selector_matches_ctx = ctx
         as *mut dom_query_selector_matches_ctx;
-    if node == (*matches_ctx).reference {
-        (*matches_ctx).result = true_0 != 0;
+    if node == php_zend_helpers::ptr_mut(matches_ctx).reference {
+        php_zend_helpers::ptr_mut(matches_ctx).result = true_0 != 0;
         return LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 fn dom_parse_selector(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_selectors_t,
@@ -997,7 +995,6 @@ pub fn dom_parent_node_query_selector(
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
-    unsafe {
     let mut result: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if dom_query_selector_common(
         thisp as *const xmlNode,
@@ -1011,13 +1008,12 @@ pub fn dom_parent_node_query_selector(
         LXB_SELECTORS_OPT_MATCH_FIRST,
     ) != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t || php_zend_type_core::ptr_is_absent(result.is_null())
     {
-        (*return_value).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     } else {
         php_dom_create_object(result, return_value, intern);
     };
     }
-}
 pub fn dom_parent_node_query_selector_all(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
@@ -1071,7 +1067,6 @@ pub fn dom_element_matches(
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
-    unsafe {
     let mut ctx: dom_query_selector_matches_ctx = dom_query_selector_matches_ctx {
         reference: thisp as *const xmlNode,
         result: false_0 != 0,
@@ -1085,7 +1080,7 @@ pub fn dom_element_matches(
     {
         return
     } else {
-        (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ctx.result as ::core::ffi::c_int) {
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ctx.result as ::core::ffi::c_int) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -1093,7 +1088,6 @@ pub fn dom_element_matches(
         return;
     };
     }
-}
 pub fn dom_element_closest(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,

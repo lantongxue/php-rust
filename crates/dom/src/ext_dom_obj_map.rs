@@ -452,55 +452,49 @@ fn dom_map_get_nodeset_length(
 fn dom_map_get_prop_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
-    unsafe {
     let mut count: zend_long = 0 as zend_long;
-    let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
+    let mut nodep: xmlNodePtr = dom_object_get_node(php_zend_helpers::ptr_mut(map).baseobj);
     if php_zend_type_core::ptr_is_present(nodep.is_null()) {
-        let mut curnode: xmlAttrPtr = (*nodep).properties as xmlAttrPtr;
+        let mut curnode: xmlAttrPtr = php_zend_helpers::ptr_mut(nodep).properties as xmlAttrPtr;
         while php_zend_type_core::ptr_is_present(curnode.is_null()) {
             count += 1;
-            curnode = (*curnode).next as xmlAttrPtr;
+            curnode = php_zend_helpers::ptr_mut(curnode).next as xmlAttrPtr;
         }
     }
     return count;
     }
-}
 fn dom_map_get_nodes_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
-    unsafe {
     let mut count: zend_long = 0 as zend_long;
-    let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
+    let mut nodep: xmlNodePtr = dom_object_get_node(php_zend_helpers::ptr_mut(map).baseobj);
     if php_zend_type_core::ptr_is_present(nodep.is_null()) {
         let mut curnode: xmlNodePtr = dom_nodelist_iter_start_first_child(nodep);
         while php_zend_type_core::ptr_is_present(curnode.is_null()) {
             count += 1;
-            curnode = (*curnode).next as xmlNodePtr;
+            curnode = php_zend_helpers::ptr_mut(curnode).next as xmlNodePtr;
         }
     }
     return count;
     }
-}
 fn dom_map_get_elements_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
-    unsafe {
     let mut count: zend_long = 0 as zend_long;
-    let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
+    let mut nodep: xmlNodePtr = dom_object_get_node(php_zend_helpers::ptr_mut(map).baseobj);
     if php_zend_type_core::ptr_is_present(nodep.is_null()) {
         let mut curnode: xmlNodePtr = dom_nodelist_iter_start_first_child(nodep);
         while php_zend_type_core::ptr_is_present(curnode.is_null()) {
-            if (*curnode).type_0 as ::core::ffi::c_uint
+            if php_zend_helpers::ptr_mut(curnode).type_0 as ::core::ffi::c_uint
                 == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 count += 1;
             }
-            curnode = (*curnode).next as xmlNodePtr;
+            curnode = php_zend_helpers::ptr_mut(curnode).next as xmlNodePtr;
         }
     }
     return count;
     }
-}
 fn dom_map_get_by_tag_name_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
@@ -555,15 +549,13 @@ fn dom_ret_node_to_zobj(
     mut node: xmlNodePtr,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(node.is_null()) {
-        php_dom_create_object(node, return_value, (*map).baseobj);
+        php_dom_create_object(node, return_value, php_zend_helpers::ptr_mut(map).baseobj);
     } else {
-        (*return_value).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
     }
-}
 fn dom_map_get_entity_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
@@ -698,19 +690,17 @@ fn dom_map_get_attributes_item(
     mut index: zend_long,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
+    let mut nodep: xmlNodePtr = dom_object_get_node(php_zend_helpers::ptr_mut(map).baseobj);
     let mut itemnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if php_zend_type_core::ptr_is_present(nodep.is_null()) && php_zend_type_core::value_is_nonnegative(index) {
-        itemnode = (*nodep).properties as xmlNodePtr;
+        itemnode = php_zend_helpers::ptr_mut(nodep).properties as xmlNodePtr;
         while php_zend_type_core::value_is_positive(index) && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
-            itemnode = (*itemnode).next as xmlNodePtr;
+            itemnode = php_zend_helpers::ptr_mut(itemnode).next as xmlNodePtr;
             index -= 1;
         }
     }
     dom_ret_node_to_zobj(map, itemnode, return_value);
     }
-}
 fn dom_map_get_nodes_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
@@ -924,11 +914,10 @@ fn dom_map_collection_named_item_by_class_name_iter(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {
-    unsafe {
-    let mut basep: xmlNodePtr = (*iter).basep;
-    let mut nodep: xmlNodePtr = if php_zend_type_core::ptr_is_present((*iter).candidate.is_null()) {
+    let mut basep: xmlNodePtr = php_zend_helpers::ptr_mut(iter).basep;
+    let mut nodep: xmlNodePtr = if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(iter).candidate.is_null()) {
         php_dom_next_in_tree_order(
-            (*iter).candidate as *const xmlNode,
+            php_zend_helpers::ptr_mut(iter).candidate as *const xmlNode,
             basep as *const xmlNode,
         )
     } else {
@@ -940,9 +929,8 @@ fn dom_map_collection_named_item_by_class_name_iter(
             basep as *const xmlNode,
         );
     }
-    (*iter).candidate = nodep;
+    php_zend_helpers::ptr_mut(iter).candidate = nodep;
     }
-}
 fn dom_map_get_null_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,

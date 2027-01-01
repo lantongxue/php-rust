@@ -325,16 +325,14 @@ fn fpm_child_init(mut wp: *mut fpm_worker_pool_s) {
 pub extern "C" fn fpm_children_free(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut next: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     while php_zend_type_core::ptr_is_present(child.is_null()) {
-        next = (*child).next;
+        next = php_zend_helpers::ptr_mut(child).next;
         fpm_child_close(child, 0 as ::core::ffi::c_int);
         child = next;
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn fpm_children_bury() {
     unsafe {
     let mut status: ::core::ffi::c_int = 0;

@@ -298,19 +298,17 @@ fn fpm_event_queue_isset(
     mut queue: *mut fpm_event_queue_s,
     mut ev: *mut fpm_event_s,
 ) -> *mut fpm_event_s {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) {
         return ::core::ptr::null_mut::<fpm_event_s>();
     }
     while php_zend_type_core::ptr_is_present(queue.is_null()) {
-        if (*queue).ev == ev {
+        if php_zend_helpers::ptr_mut(queue).ev == ev {
             return ev;
         }
-        queue = (*queue).next;
+        queue = php_zend_helpers::ptr_mut(queue).next;
     }
     return ::core::ptr::null_mut::<fpm_event_s>();
     }
-}
 fn fpm_event_queue_add(
     mut queue: *mut *mut fpm_event_queue_s,
     mut ev: *mut fpm_event_s,

@@ -436,16 +436,14 @@ fn dom_html_collection_named_item_into_zval(
     mut key: *mut zend_string,
     mut zobj: *mut zend_object,
 ) {
-    unsafe {
     let mut named_item: dom_named_item = dom_html_collection_named_item(key, zobj);
     if php_zend_type_core::ptr_is_present(named_item.node.is_null()) {
         php_dom_create_object(named_item.node, return_value, named_item.context_intern);
     } else {
-        (*return_value).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
     }
-}
 pub fn zim_Dom_HTMLCollection_namedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -597,15 +595,14 @@ pub fn dom_html_collection_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    let mut objmap: *mut dom_nnodemap_object = (*php_dom_obj_from_obj(object)).ptr
+    let mut objmap: *mut dom_nnodemap_object = php_zend_helpers::ptr_mut(php_dom_obj_from_obj(object)).ptr
         as *mut dom_nnodemap_object;
-    if php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(objmap).baseobj.is_null()) {
         let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-        zend_get_gc_buffer_add_obj(gc_buffer, &raw mut (*(*objmap).baseobj).std);
+        zend_get_gc_buffer_add_obj(gc_buffer, &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(objmap).baseobj).std);
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
-        if php_zend_type_core::ptr_is_absent((*object).properties.is_null())
-            && (*(*object).ce).default_properties_count == 0 as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(object).properties.is_null())
+            && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).ce).default_properties_count == 0 as ::core::ffi::c_int
         {
             return ::core::ptr::null_mut::<HashTable>()
         } else {
@@ -615,7 +612,6 @@ pub fn dom_html_collection_get_gc(
         return zend_std_get_gc(object, table as *mut *mut zval, n)
     };
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

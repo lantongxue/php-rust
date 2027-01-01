@@ -1082,15 +1082,14 @@ pub fn zim_IntlDatePatternGenerator_getBestPattern(
 
 /// dateformat_register_IntlDatePatternGenerator_class
 pub fn dateformat_register_IntlDatePatternGenerator_class() {
-    unsafe {
     let ce = register_internal_class(
         b"IntlDatePatternGenerator\0",
         &raw const CLASS_INTLDATEPATTERNGENERATOR_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     IntlDatePatternGenerator_ce_ptr.set(ce);
-    (*ce).create_object = Some(dtpg_create_object);
-    (*ce).default_object_handlers = (DTPG_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
+    php_zend_helpers::ptr_mut(ce).create_object = Some(dtpg_create_object);
+    php_zend_helpers::ptr_mut(ce).default_object_handlers = (DTPG_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
         DTPG_HANDLERS.as_ptr(),
         INTL_OBJECT_ZO_OFFSET as i32,
@@ -1099,7 +1098,6 @@ pub fn dateformat_register_IntlDatePatternGenerator_class() {
         Some(dtpg_clone_obj),
     );
     }
-}
 
 // ================= Spoofchecker =================
 // Spoofchecker_object { intl_error err; USpoofChecker *uspoof;

@@ -78,7 +78,6 @@ pub fn lexbor_avl_foreach_recursion(
     mut callback: lexbor_avl_node_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(scope.is_null()) {
         return;
     }
@@ -86,7 +85,6 @@ pub fn lexbor_avl_foreach_recursion(
         .expect(
             "non-null function pointer",
         )(avl, ::core::ptr::null_mut::<*mut lexbor_avl_node_t>(), scope, ctx);
-    lexbor_avl_foreach_recursion(avl, (*scope).left, callback, ctx);
-    lexbor_avl_foreach_recursion(avl, (*scope).right, callback, ctx);
+    lexbor_avl_foreach_recursion(avl, php_zend_helpers::ptr_mut(scope).left, callback, ctx);
+    lexbor_avl_foreach_recursion(avl, php_zend_helpers::ptr_mut(scope).right, callback, ctx);
     }
-}

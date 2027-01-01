@@ -2018,15 +2018,13 @@ fn lxb_html_tree_insertion_mode_in_body_br_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    (*token).type_0
-        ^= (*token).type_0 as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(token).type_0
+        ^= php_zend_helpers::ptr_mut(token).type_0 as ::core::ffi::c_int
             & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int;
-    (*token).attr_first = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
-    (*token).attr_last = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
+    php_zend_helpers::ptr_mut(token).attr_first = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
+    php_zend_helpers::ptr_mut(token).attr_last = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     return lxb_html_tree_insertion_mode_in_body_abeikw(tree, token);
     }
-}
 #[inline]
 fn lxb_html_tree_insertion_mode_in_body_option_closed(
     mut tree: *mut lxb_html_tree_t,

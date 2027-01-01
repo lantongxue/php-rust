@@ -1539,16 +1539,14 @@ fn mlist_alloc() -> *mut mlist {
     }
 }
 fn mlist_free_all(mut ms: *mut magic_set) {
-    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < MAGIC_SETS as size_t {
-        mlist_free((*ms).mlist[i as usize]);
-        (*ms).mlist[i as usize] = ::core::ptr::null_mut::<mlist>();
+        mlist_free(php_zend_helpers::ptr_mut(ms).mlist[i as usize]);
+        php_zend_helpers::ptr_mut(ms).mlist[i as usize] = ::core::ptr::null_mut::<mlist>();
         i = i.wrapping_add(1);
     }
     }
-}
 fn mlist_free_one(mut ml: *mut mlist) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*ml).map.is_null()) {
@@ -6146,15 +6144,13 @@ fn mkdbname(
     }
 }
 fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
-    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < nmagic {
-        bs1(magic.offset(i as isize) as *mut magic);
+        bs1(magic.wrapping_offset(i as isize) as *mut magic);
         i = i.wrapping_add(1);
     }
     }
-}
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole2 as swap2;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole4 as swap4;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole8 as swap8;

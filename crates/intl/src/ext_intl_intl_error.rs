@@ -428,7 +428,6 @@ fn intl_g_error_get() -> *mut intl_error {
     }
 }
 fn intl_free_custom_error_msg(mut err: *mut intl_error) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
@@ -437,19 +436,17 @@ fn intl_free_custom_error_msg(mut err: *mut intl_error) {
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present((*err).custom_error_message.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(err).custom_error_message.is_null()) {
         zend_string_release_ex(
-            (*err).custom_error_message as *mut zend_string,
+            php_zend_helpers::ptr_mut(err).custom_error_message as *mut zend_string,
             false_0 != 0,
         );
-        (*err).custom_error_message = ::core::ptr::null_mut::<zend_string>();
+        php_zend_helpers::ptr_mut(err).custom_error_message = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 
 #[no_mangle]
 pub extern "C" fn intl_error_init(mut err: *mut intl_error) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
@@ -458,13 +455,11 @@ pub extern "C" fn intl_error_init(mut err: *mut intl_error) {
     {
         return;
     }
-    (*err).code = U_ZERO_ERROR;
-    (*err).custom_error_message = ::core::ptr::null_mut::<zend_string>();
+    php_zend_helpers::ptr_mut(err).code = U_ZERO_ERROR;
+    php_zend_helpers::ptr_mut(err).custom_error_message = ::core::ptr::null_mut::<zend_string>();
     }
-}
 #[no_mangle]
 pub extern "C" fn intl_error_reset(mut err: *mut intl_error) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
@@ -473,10 +468,9 @@ pub extern "C" fn intl_error_reset(mut err: *mut intl_error) {
     {
         return;
     }
-    (*err).code = U_ZERO_ERROR;
+    php_zend_helpers::ptr_mut(err).code = U_ZERO_ERROR;
     intl_free_custom_error_msg(err);
     }
-}
 #[no_mangle]
 pub extern "C" fn intl_error_set_custom_msg(
     mut err: *mut intl_error,

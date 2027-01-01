@@ -687,7 +687,6 @@ fn lxb_html_tree_insertion_mode_after_head_create_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
-    unsafe {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
         lxb_html_element_t,
     >();
@@ -695,7 +694,6 @@ fn lxb_html_tree_insertion_mode_after_head_create_body(
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_element_t>();
     }
-    (*(*tree).document).body = element as *mut lxb_html_body_element_t;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).document).body = element as *mut lxb_html_body_element_t;
     return element;
     }
-}

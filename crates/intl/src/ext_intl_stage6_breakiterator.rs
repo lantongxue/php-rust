@@ -1433,30 +1433,26 @@ fn bi_iter_destroy_it(iter: *mut zend_object_iterator_layout) {
     }
 }
 fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout) {
-    unsafe {
     let bio = bi_iter_prolog(iter);
     let zoi = iter as *mut zoi_with_current_layout;
     zoi_with_current_invalidate_current(iter);
-    if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(bio).biter.is_null()) {
         return;
     }
     let pos = bi_next(bio);
     if pos != DONE {
-        retval_long(&mut (*zoi).current, pos as i64);
+        retval_long(&mut php_zend_helpers::ptr_mut(zoi).current, pos as i64);
     }
     }
-}
 fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
-    unsafe {
     let bio = bi_iter_prolog(iter);
     let zoi = iter as *mut zoi_with_current_layout;
-    if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(bio).biter.is_null()) {
         return;
     }
     let pos = bi_first(bio);
-    retval_long(&mut (*zoi).current, pos as i64);
+    retval_long(&mut php_zend_helpers::ptr_mut(zoi).current, pos as i64);
     }
-}
 fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
     bi_iter_destroy_it(iter);
     }
@@ -1576,16 +1572,14 @@ fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
     }
 }
 fn parts_rewind(iter: *mut zend_object_iterator_layout) {
-    unsafe {
     let zoi_bit = iter as *mut parts_iter_layout;
-    let bio = (*zoi_bit).bio;
-    if (*zoi_bit).zoi_cur.current.u1 & 0xff != IS_UNDEF {
+    let bio = php_zend_helpers::ptr_mut(zoi_bit).bio;
+    if php_zend_helpers::ptr_mut(zoi_bit).zoi_cur.current.u1 & 0xff != IS_UNDEF {
         zoi_with_current_invalidate_current(iter);
     }
     bi_first(bio);
     parts_move_forward(iter);
     }
-}
 
 static PARTS_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
     zend_object_iterator_funcs_layout {

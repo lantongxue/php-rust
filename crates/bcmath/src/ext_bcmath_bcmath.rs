@@ -3990,24 +3990,20 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
 pub fn zm_globals_ctor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
 ) {
-    unsafe {
-    (*bcmath_globals_0).bc_precision = 0 as ::core::ffi::c_int;
-    (*bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*bcmath_globals_0).arena_offset = 0 as size_t;
+    php_zend_helpers::ptr_mut(bcmath_globals_0).bc_precision = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(bcmath_globals_0).arena_offset = 0 as size_t;
     bc_init_numbers();
     }
-}
 fn zm_globals_dtor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
 ) {
-    unsafe {
-    bc_force_free_number(&raw mut (*bcmath_globals_0)._zero_);
-    bc_force_free_number(&raw mut (*bcmath_globals_0)._one_);
-    bc_force_free_number(&raw mut (*bcmath_globals_0)._two_);
-    (*bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*bcmath_globals_0).arena_offset = 0 as size_t;
+    bc_force_free_number(&raw mut php_zend_helpers::ptr_mut(bcmath_globals_0)._zero_);
+    bc_force_free_number(&raw mut php_zend_helpers::ptr_mut(bcmath_globals_0)._one_);
+    bc_force_free_number(&raw mut php_zend_helpers::ptr_mut(bcmath_globals_0)._two_);
+    php_zend_helpers::ptr_mut(bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(bcmath_globals_0).arena_offset = 0 as size_t;
     }
-}
 pub fn zm_startup_bcmath(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -7223,15 +7219,13 @@ fn bcmath_number_new_obj(
     mut ret: bc_num,
     mut scale: size_t,
 ) -> *mut bcmath_number_obj_t {
-    unsafe {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(
         bcmath_number_create(bcmath_number_ce.get()),
     );
-    (*intern).num = ret;
-    (*intern).scale = scale;
+    php_zend_helpers::ptr_mut(intern).num = ret;
+    php_zend_helpers::ptr_mut(intern).scale = scale;
     return intern;
     }
-}
 fn bcmath_number_parse_num(
     mut zv: *const zval,
     mut obj: *mut *mut zend_object,

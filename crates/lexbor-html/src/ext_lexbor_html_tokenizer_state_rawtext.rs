@@ -419,20 +419,18 @@ pub fn lxb_html_tokenizer_state_rawtext_before(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
-        (*tkz).pos = (*tkz).start;
-        (*(*tkz).token).begin = data;
-        (*(*tkz).token).line = (*tkz).current_line;
-        (*(*tkz).token).column = (*tkz).current_column;
+    if php_zend_helpers::ptr_mut(tkz).is_eof as ::core::ffi::c_int == false_0 {
+        php_zend_helpers::ptr_mut(tkz).pos = php_zend_helpers::ptr_mut(tkz).start;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).begin = data;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).line = php_zend_helpers::ptr_mut(tkz).current_line;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).column = php_zend_helpers::ptr_mut(tkz).current_column;
     }
-    (*tkz).state = Some(
+    php_zend_helpers::ptr_mut(tkz).state = Some(
         lxb_html_tokenizer_state_rawtext
            ,
     );
     return data;
     }
-}
 extern "C" fn lxb_html_tokenizer_state_rawtext(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

@@ -1459,15 +1459,13 @@ fn php_gd_image_object_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut img_obj_ptr: *mut php_gd_image_object = php_gd_exgdimage_from_zobj_p(intern);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*img_obj_ptr).brush);
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*img_obj_ptr).tile);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(img_obj_ptr).brush);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(img_obj_ptr).tile);
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(intern);
     }
-}
 pub fn php_gd_assign_libgdimageptr_as_extgdimage(
     mut val: *mut zval,
     mut image: gdImagePtr,
@@ -20667,18 +20665,16 @@ fn _php_image_stream_putc(
     mut ctx: *mut gdIOCtx,
     mut c: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut stream_ctx: *mut php_gd_stream_ctx = ctx as *mut php_gd_stream_ctx;
-    if (*stream_ctx).buf_len
+    if php_zend_helpers::ptr_mut(stream_ctx).buf_len
         == ::core::mem::size_of::<[::core::ffi::c_uchar; 8192]>() as usize
     {
         _php_image_stream_flush(stream_ctx);
     }
-    let fresh4 = (*stream_ctx).buf_len;
-    (*stream_ctx).buf_len = (*stream_ctx).buf_len.wrapping_add(1);
-    (*stream_ctx).buf[fresh4 as usize] = c as ::core::ffi::c_uchar;
+    let fresh4 = php_zend_helpers::ptr_mut(stream_ctx).buf_len;
+    php_zend_helpers::ptr_mut(stream_ctx).buf_len = php_zend_helpers::ptr_mut(stream_ctx).buf_len.wrapping_add(1);
+    php_zend_helpers::ptr_mut(stream_ctx).buf[fresh4 as usize] = c as ::core::ffi::c_uchar;
     }
-}
 fn _php_image_stream_putbuf(
     mut ctx: *mut gdIOCtx,
     mut buf: *const ::core::ffi::c_void,

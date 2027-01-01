@@ -2022,26 +2022,24 @@ fn dom_xml_serialize_attributes(
     }
 }
 fn dom_xml_should_format_element(mut element: xmlNodePtr) -> bool {
-    unsafe {
-    let mut child: xmlNodePtr = (*element).children as xmlNodePtr;
+    let mut child: xmlNodePtr = php_zend_helpers::ptr_mut(element).children as xmlNodePtr;
     loop {
-        if (*child).type_0 as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut(child).type_0 as ::core::ffi::c_uint
             == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-            || (*child).type_0 as ::core::ffi::c_uint
+            || php_zend_helpers::ptr_mut(child).type_0 as ::core::ffi::c_uint
                 == XML_ENTITY_REF_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-            || (*child).type_0 as ::core::ffi::c_uint
+            || php_zend_helpers::ptr_mut(child).type_0 as ::core::ffi::c_uint
                 == XML_CDATA_SECTION_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             return false_0 != 0;
         }
-        child = (*child).next as xmlNodePtr;
+        child = php_zend_helpers::ptr_mut(child).next as xmlNodePtr;
         if php_zend_type_core::ptr_is_absent(child.is_null()) {
             break;
         }
     }
     return true_0 != 0;
     }
-}
 fn dom_xml_output_indents(
     mut out: xmlOutputBufferPtr,
     mut indent: ::core::ffi::c_int,
@@ -2737,8 +2735,7 @@ fn dom_xml_serializing_a_document_fragment_node(
     mut indent: ::core::ffi::c_int,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
+    let mut child: xmlNodePtr = php_zend_helpers::ptr_mut(node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(child.is_null()) {
         if (dom_xml_serialization_algorithm(
             ctx,
@@ -2752,11 +2749,10 @@ fn dom_xml_serializing_a_document_fragment_node(
         {
             return -(1 as ::core::ffi::c_int);
         }
-        child = (*child).next as xmlNodePtr;
+        child = php_zend_helpers::ptr_mut(child).next as xmlNodePtr;
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn dom_xml_serializing_a_document_node(
     mut ctx: *mut dom_xml_serialize_ctx,
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,

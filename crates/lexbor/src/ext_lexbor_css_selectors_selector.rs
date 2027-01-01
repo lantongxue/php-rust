@@ -1563,7 +1563,6 @@ fn lxb_css_selector_serialize_id(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     status = cb
         .expect(
@@ -1576,21 +1575,19 @@ fn lxb_css_selector_serialize_id(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(selector).name.data.is_null()) {
         return cb
             .expect(
                 "non-null function pointer",
-            )((*selector).name.data, (*selector).name.length, ctx);
+            )(php_zend_helpers::ptr_mut(selector).name.data, php_zend_helpers::ptr_mut(selector).name.length, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 fn lxb_css_selector_serialize_class(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     status = cb
         .expect(
@@ -1603,15 +1600,14 @@ fn lxb_css_selector_serialize_class(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(selector).name.data.is_null()) {
         return cb
             .expect(
                 "non-null function pointer",
-            )((*selector).name.data, (*selector).name.length, ctx);
+            )(php_zend_helpers::ptr_mut(selector).name.data, php_zend_helpers::ptr_mut(selector).name.length, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 fn lxb_css_selector_serialize_escape_write(
     mut p: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
@@ -2143,25 +2139,21 @@ pub fn lxb_css_selector_append_next(
     mut dist: *mut lxb_css_selector_t,
     mut src: *mut lxb_css_selector_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*dist).next.is_null()) {
-        (*(*dist).next).prev = src;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(dist).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(dist).next).prev = src;
     }
-    (*src).prev = dist;
-    (*src).next = (*dist).next;
-    (*dist).next = src;
+    php_zend_helpers::ptr_mut(src).prev = dist;
+    php_zend_helpers::ptr_mut(src).next = php_zend_helpers::ptr_mut(dist).next;
+    php_zend_helpers::ptr_mut(dist).next = src;
     }
-}
 pub fn lxb_css_selector_list_append_next(
     mut dist: *mut lxb_css_selector_list_t,
     mut src: *mut lxb_css_selector_list_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*dist).next.is_null()) {
-        (*(*dist).next).prev = src;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(dist).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(dist).next).prev = src;
     }
-    (*src).prev = dist;
-    (*src).next = (*dist).next;
-    (*dist).next = src;
+    php_zend_helpers::ptr_mut(src).prev = dist;
+    php_zend_helpers::ptr_mut(src).next = php_zend_helpers::ptr_mut(dist).next;
+    php_zend_helpers::ptr_mut(dist).next = src;
     }
-}

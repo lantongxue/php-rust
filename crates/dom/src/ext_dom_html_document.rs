@@ -3913,15 +3913,13 @@ fn lxb_encoding_encode_replace_set(
     mut replace: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*encode).buffer_out.is_null()) || (*encode).buffer_length < length {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(encode).buffer_out.is_null()) || php_zend_helpers::ptr_mut(encode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
-    (*encode).replace_to = replace;
-    (*encode).replace_len = length;
+    php_zend_helpers::ptr_mut(encode).replace_to = replace;
+    php_zend_helpers::ptr_mut(encode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[inline]
 fn lxb_encoding_decode_buf_add_to(
     mut decode: *mut lxb_encoding_decode_t,
@@ -4008,15 +4006,13 @@ fn lxb_encoding_decode_replace_set(
     mut replace: *const lxb_codepoint_t,
     mut length: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*decode).buffer_out.is_null()) || (*decode).buffer_length < length {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(decode).buffer_out.is_null()) || php_zend_helpers::ptr_mut(decode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
-    (*decode).replace_to = replace;
-    (*decode).replace_len = length;
+    php_zend_helpers::ptr_mut(decode).replace_to = replace;
+    php_zend_helpers::ptr_mut(decode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub const LEXBOR_SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

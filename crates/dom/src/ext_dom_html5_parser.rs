@@ -1727,13 +1727,11 @@ pub extern "C" fn lexbor_libxml2_bridge_copy_observations(
     mut tree: *mut lxb_html_tree_t,
     mut observations: *mut lexbor_libxml2_bridge_extracted_observations,
 ) {
-    unsafe {
-    (*observations).has_explicit_html_tag = (*tree).has_explicit_html_tag;
-    (*observations).has_explicit_head_tag = (*tree).has_explicit_head_tag;
-    (*observations).has_explicit_body_tag = (*tree).has_explicit_body_tag;
-    (*observations).quirks_mode = dom_translate_quirks_mode(
-        (*((*tree).document as *mut lxb_dom_document_t)).compat_mode,
+    php_zend_helpers::ptr_mut(observations).has_explicit_html_tag = php_zend_helpers::ptr_mut(tree).has_explicit_html_tag;
+    php_zend_helpers::ptr_mut(observations).has_explicit_head_tag = php_zend_helpers::ptr_mut(tree).has_explicit_head_tag;
+    php_zend_helpers::ptr_mut(observations).has_explicit_body_tag = php_zend_helpers::ptr_mut(tree).has_explicit_body_tag;
+    php_zend_helpers::ptr_mut(observations).quirks_mode = dom_translate_quirks_mode(
+        php_zend_helpers::ptr_mut((php_zend_helpers::ptr_mut(tree).document as *mut lxb_dom_document_t)).compat_mode,
     );
     }
-}
 pub const __SHRT_MAX__: ::core::ffi::c_int = 32767 as ::core::ffi::c_int;

@@ -3131,24 +3131,22 @@ fn dom_update_refcount_after_clone(
     mut clone: *mut dom_object,
     mut cloned_node: xmlNodePtr,
 ) {
-    unsafe {
-    if (*cloned_node).doc == (*original_node).doc {
-        (*clone).document = (*original).document;
+    if php_zend_helpers::ptr_mut(cloned_node).doc == php_zend_helpers::ptr_mut(original_node).doc {
+        php_zend_helpers::ptr_mut(clone).document = php_zend_helpers::ptr_mut(original).document;
     }
     php_libxml_increment_doc_ref(
         clone as *mut php_libxml_node_object,
-        (*cloned_node).doc as xmlDocPtr,
+        php_zend_helpers::ptr_mut(cloned_node).doc as xmlDocPtr,
     );
     php_libxml_increment_node_ptr(
         clone as *mut php_libxml_node_object,
         cloned_node,
         clone as *mut ::core::ffi::c_void,
     );
-    if (*original).document != (*clone).document {
+    if php_zend_helpers::ptr_mut(original).document != php_zend_helpers::ptr_mut(clone).document {
         php_dom_update_document_after_clone(original, original_node, clone, cloned_node);
     }
     }
-}
 fn dom_objects_store_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
@@ -8365,17 +8363,16 @@ fn dom_reconcile_ns_list_internal(
     mut last: xmlNodePtr,
     mut search_parent: xmlNodePtr,
 ) {
-    unsafe {
     loop {
-        if (*nodep).type_0 as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut(nodep).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             dom_reconcile_ns_internal(doc, nodep, search_parent);
-            if php_zend_type_core::ptr_is_present((*nodep).children.is_null()) {
+            if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(nodep).children.is_null()) {
                 dom_reconcile_ns_list_internal(
                     doc,
-                    (*nodep).children as xmlNodePtr,
-                    (*nodep).last as xmlNodePtr,
+                    php_zend_helpers::ptr_mut(nodep).children as xmlNodePtr,
+                    php_zend_helpers::ptr_mut(nodep).last as xmlNodePtr,
                     search_parent,
                 );
             }
@@ -8383,10 +8380,9 @@ fn dom_reconcile_ns_list_internal(
         if nodep == last {
             break;
         }
-        nodep = (*nodep).next as xmlNodePtr;
+        nodep = php_zend_helpers::ptr_mut(nodep).next as xmlNodePtr;
     };
     }
-}
 pub fn dom_reconcile_ns_list(
     mut doc: xmlDocPtr,
     mut nodep: xmlNodePtr,
@@ -8792,15 +8788,13 @@ fn dom_nodelist_has_dimension(
     }
 }
 pub fn dom_remove_all_children(mut nodep: xmlNodePtr) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*nodep).children.is_null()) {
-        node_list_unlink((*nodep).children as xmlNodePtr);
-        php_libxml_node_free_list((*nodep).children as xmlNodePtr);
-        (*nodep).children = ::core::ptr::null_mut::<_xmlNode>();
-        (*nodep).last = ::core::ptr::null_mut::<_xmlNode>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(nodep).children.is_null()) {
+        node_list_unlink(php_zend_helpers::ptr_mut(nodep).children as xmlNodePtr);
+        php_libxml_node_free_list(php_zend_helpers::ptr_mut(nodep).children as xmlNodePtr);
+        php_zend_helpers::ptr_mut(nodep).children = ::core::ptr::null_mut::<_xmlNode>();
+        php_zend_helpers::ptr_mut(nodep).last = ::core::ptr::null_mut::<_xmlNode>();
     }
     }
-}
 pub fn dom_set_attribute_value(
     mut element: xmlNodePtr,
     mut ns: xmlNsPtr,
@@ -9320,47 +9314,41 @@ pub fn php_dom_has_child_of_type(
     mut node: xmlNodePtr,
     mut type_0: xmlElementType,
 ) -> bool {
-    unsafe {
-    let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
+    let mut child: xmlNodePtr = php_zend_helpers::ptr_mut(node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(child.is_null()) {
-        if (*child).type_0 as ::core::ffi::c_uint == type_0 as ::core::ffi::c_uint {
+        if php_zend_helpers::ptr_mut(child).type_0 as ::core::ffi::c_uint == type_0 as ::core::ffi::c_uint {
             return true_0 != 0;
         }
-        child = (*child).next as xmlNodePtr;
+        child = php_zend_helpers::ptr_mut(child).next as xmlNodePtr;
     }
     return false_0 != 0;
     }
-}
 pub fn php_dom_has_sibling_following_node(
     mut node: xmlNodePtr,
     mut type_0: xmlElementType,
 ) -> bool {
-    unsafe {
-    let mut next: xmlNodePtr = (*node).next as xmlNodePtr;
+    let mut next: xmlNodePtr = php_zend_helpers::ptr_mut(node).next as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(next.is_null()) {
-        if (*next).type_0 as ::core::ffi::c_uint == type_0 as ::core::ffi::c_uint {
+        if php_zend_helpers::ptr_mut(next).type_0 as ::core::ffi::c_uint == type_0 as ::core::ffi::c_uint {
             return true_0 != 0;
         }
-        next = (*next).next as xmlNodePtr;
+        next = php_zend_helpers::ptr_mut(next).next as xmlNodePtr;
     }
     return false_0 != 0;
     }
-}
 pub fn php_dom_has_sibling_preceding_node(
     mut node: xmlNodePtr,
     mut type_0: xmlElementType,
 ) -> bool {
-    unsafe {
-    let mut prev: xmlNodePtr = (*node).prev as xmlNodePtr;
+    let mut prev: xmlNodePtr = php_zend_helpers::ptr_mut(node).prev as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(prev.is_null()) {
-        if (*prev).type_0 as ::core::ffi::c_uint == type_0 as ::core::ffi::c_uint {
+        if php_zend_helpers::ptr_mut(prev).type_0 as ::core::ffi::c_uint == type_0 as ::core::ffi::c_uint {
             return true_0 != 0;
         }
-        prev = (*prev).prev as xmlNodePtr;
+        prev = php_zend_helpers::ptr_mut(prev).prev as xmlNodePtr;
     }
     return false_0 != 0;
     }
-}
 pub fn php_dom_get_attribute_node(
     mut elem: xmlNodePtr,
     mut name: *const xmlChar,

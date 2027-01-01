@@ -8481,11 +8481,10 @@ fn exif_process_APP12(
     mut buffer: *mut ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    unsafe {
     let mut l1: size_t = 0;
     let mut l2: size_t = 0 as size_t;
     l1 = zend_strnlen(
-        buffer.offset(2 as ::core::ffi::c_int as isize),
+        buffer.wrapping_offset(2 as ::core::ffi::c_int as isize),
         length.wrapping_sub(2 as size_t),
     );
     if php_zend_type_core::value_is_positive(l1) {
@@ -8496,15 +8495,15 @@ fn exif_process_APP12(
             TAG_NONE,
             TAG_FMT_STRING,
             l1,
-            buffer.offset(2 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
+            buffer.wrapping_offset(2 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
             l1,
         );
         if length > (2 as size_t).wrapping_add(l1).wrapping_add(1 as size_t) {
             l2 = zend_strnlen(
                 buffer
-                    .offset(2 as ::core::ffi::c_int as isize)
-                    .offset(l1 as isize)
-                    .offset(1 as ::core::ffi::c_int as isize),
+                    .wrapping_offset(2 as ::core::ffi::c_int as isize)
+                    .wrapping_offset(l1 as isize)
+                    .wrapping_offset(1 as ::core::ffi::c_int as isize),
                 length
                     .wrapping_sub(2 as size_t)
                     .wrapping_sub(l1)
@@ -8518,16 +8517,15 @@ fn exif_process_APP12(
                 TAG_FMT_STRING,
                 l2,
                 buffer
-                    .offset(2 as ::core::ffi::c_int as isize)
-                    .offset(l1 as isize)
-                    .offset(1 as ::core::ffi::c_int as isize)
+                    .wrapping_offset(2 as ::core::ffi::c_int as isize)
+                    .wrapping_offset(l1 as isize)
+                    .wrapping_offset(1 as ::core::ffi::c_int as isize)
                     as *mut ::core::ffi::c_void,
                 l2,
             );
         }
     }
     }
-}
 fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
     unsafe {
     let mut sn: ::core::ffi::c_int = 0;

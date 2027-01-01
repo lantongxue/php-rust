@@ -1427,13 +1427,11 @@ pub static date_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
     }
 });
 fn zm_globals_ctor_date(mut date_globals_0: *mut zend_date_globals) {
-    unsafe {
-    (*date_globals_0).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*date_globals_0).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*date_globals_0).tzcache = ::core::ptr::null_mut::<HashTable>();
-    (*date_globals_0).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    php_zend_helpers::ptr_mut(date_globals_0).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(date_globals_0).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(date_globals_0).tzcache = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(date_globals_0).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     }
-}
 fn _php_date_tzinfo_dtor(mut zv: *mut zval) {
     unsafe {
     let mut tzi: *mut timelib_tzinfo = (*zv).value.ptr as *mut timelib_tzinfo;
@@ -4624,13 +4622,11 @@ fn date_period_it_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
-    unsafe {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     let mut __z: *mut zval = key;
-    (*__z).value.lval = (*iterator).current_index as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(iterator).current_index as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 fn date_period_advance(
     mut it_time: *mut timelib_time,
     mut interval: *mut timelib_rel_time,
