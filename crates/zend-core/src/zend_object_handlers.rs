@@ -4618,7 +4618,7 @@ pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -4633,7 +4633,7 @@ pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+            let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
                 as *mut ::core::ffi::c_char)
                 .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void;
@@ -5007,7 +5007,7 @@ pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                         (*(*class_type).c2rust_unnamed.parent).static_members_table__ptr as intptr_t
                             as isize,
                     ) as *mut *mut ::core::ffi::c_void)
@@ -5023,7 +5023,7 @@ pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -5037,7 +5037,7 @@ pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -5051,7 +5051,7 @@ pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -5130,7 +5130,7 @@ pub unsafe fn zend_std_get_static_property_with_info(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*ce).static_members_table__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -5144,7 +5144,7 @@ pub unsafe fn zend_std_get_static_property_with_info(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*ce).static_members_table__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {

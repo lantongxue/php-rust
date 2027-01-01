@@ -747,7 +747,7 @@ unsafe fn zend_compare_file_handles(
 pub unsafe fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
     if (*file_handle).in_list {
         zend_llist_del_element(
-            &raw mut compiler_globals.open_files,
+            &raw mut (*compiler_globals.as_ptr()).open_files,
             file_handle as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn2<*mut zend_file_handle, *mut zend_file_handle, ::core::ffi::c_int>,
@@ -765,7 +765,7 @@ pub unsafe fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
 }
 pub unsafe fn zend_stream_init() {
     zend_llist_init(
-        &raw mut compiler_globals.open_files,
+        &raw mut (*compiler_globals.as_ptr()).open_files,
         ::core::mem::size_of::<zend_file_handle>() as size_t,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_file_handle, ()>,
@@ -777,7 +777,7 @@ pub unsafe fn zend_stream_init() {
     );
 }
 pub unsafe fn zend_stream_shutdown() {
-    zend_llist_destroy(&raw mut compiler_globals.open_files);
+    zend_llist_destroy(&raw mut (*compiler_globals.as_ptr()).open_files);
 }
 pub const ZEND_MMAP_AHEAD: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

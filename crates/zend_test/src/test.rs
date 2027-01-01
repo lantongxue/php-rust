@@ -4762,7 +4762,7 @@ unsafe fn zif_zend_get_map_ptr_last(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = compiler_globals.map_ptr_last as zend_long;
+    (*__z).value.lval = (*compiler_globals.as_ptr()).map_ptr_last as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe fn zif_zend_test_crash(
@@ -15847,7 +15847,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_string;
     let mut attribute_Deprecated_func_zend_test_deprecated_attr_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"zend_test_deprecated_attr\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -15892,7 +15892,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_string;
     let mut attribute_NoDiscard_func_zend_test_nodiscard_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"zend_test_nodiscard\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -15932,7 +15932,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_string;
     let mut attribute_Deprecated_func_zend_test_deprecated_nodiscard_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"zend_test_deprecated_nodiscard\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
@@ -15974,7 +15974,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_string;
     let mut attribute_NoDiscard_func_zend_test_deprecated_nodiscard_1: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"zend_test_deprecated_nodiscard\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
@@ -16021,7 +16021,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_string;
     let mut attribute_ZendTestParameterAttribute_func_zend_test_parameter_with_attribute_arg0_0: *mut zend_attribute = zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"zend_test_parameter_with_attribute\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 35]>() as size_t)
@@ -16063,7 +16063,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_string;
     let mut attribute_ZendTestAttributeWithArguments_func_zend_test_attribute_with_named_argument_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"zend_test_attribute_with_named_argument\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 40]>() as size_t)

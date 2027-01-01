@@ -452,7 +452,7 @@ pub unsafe fn zend_observer_post_startup() {
         );
         let mut zif: *mut zend_internal_function =
             ::core::ptr::null_mut::<zend_internal_function>();
-        let mut __ht: *const HashTable = compiler_globals.function_table;
+        let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).function_table;
         let mut _count: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
             ((!(*__ht).u.flags & HASH_FLAG_PACKED as uint32_t) as size_t).wrapping_mul(
@@ -472,7 +472,7 @@ pub unsafe fn zend_observer_post_startup() {
             _count = _count.wrapping_sub(1);
         }
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-        let mut __ht_0: *const HashTable = compiler_globals.class_table;
+        let mut __ht_0: *const HashTable = (*compiler_globals.as_ptr()).class_table;
         let mut _p: *mut Bucket = (*__ht_0)
             .c2rust_unnamed
             .arData
@@ -539,7 +539,7 @@ unsafe fn zend_observer_fcall_install(mut execute_data: *mut zend_execute_data) 
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*function).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -653,7 +653,7 @@ pub unsafe fn zend_observer_add_begin_handler(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*function).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -702,7 +702,7 @@ pub unsafe fn zend_observer_remove_begin_handler(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*function).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -743,7 +743,7 @@ pub unsafe fn zend_observer_add_end_handler(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*function).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -787,7 +787,7 @@ pub unsafe fn zend_observer_remove_end_handler(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*function).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -901,7 +901,7 @@ unsafe fn call_end_observers(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*func).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -971,7 +971,7 @@ pub unsafe fn _zend_observer_function_declared_notify(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
 ) {
-    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
         return;
     }
     let mut element: *mut zend_llist_element = (*zend_observer_function_declared_callbacks.as_ptr()).head;
@@ -996,7 +996,7 @@ pub unsafe fn _zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
-    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
         return;
     }
     let mut element: *mut zend_llist_element = (*zend_observer_class_linked_callbacks.as_ptr()).head;
@@ -1130,7 +1130,7 @@ unsafe fn zend_observer_fcall_has_no_observers(
         return true_0 != 0;
     }
     *handler = ((if runtime_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0 {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset(runtime_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {

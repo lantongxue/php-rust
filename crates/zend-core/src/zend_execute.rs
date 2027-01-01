@@ -1122,7 +1122,7 @@ unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut Hash
         && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
         if crate::zend_type_core::ptr_is_present(mutable_data.is_null()) && crate::zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
@@ -3187,11 +3187,11 @@ unsafe fn zend_ce_from_type(
         let mut ce: *mut zend_class_entry = if crate::zend_type_core::c_bool_is_false(1)
             || ((zend_gc_refcount(&*(&(*name).gc)).wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset(zend_gc_refcount(&*(&(*name).gc)) as isize)
                 as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry)
         } else {
@@ -3446,11 +3446,11 @@ unsafe fn zend_fetch_ce_from_type(
         ce = if crate::zend_type_core::c_bool_is_false(1)
             || ((zend_gc_refcount(&*(&(*name).gc)).wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset(zend_gc_refcount(&*(&(*name).gc)) as isize)
                 as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry)
         } else {
@@ -4052,7 +4052,7 @@ pub unsafe extern "C" fn zend_frameless_observed_call(mut execute_data: *mut zen
         ((if (*fbc).common.run_time_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*fbc).common.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -9647,7 +9647,7 @@ unsafe fn i_init_func_execute_data(
     (*execute_data).run_time_cache = (if crate::zend_type_core::run_time_cache_is_map(
         (*op_array).run_time_cache__ptr as uintptr_t,
     ) {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -9660,7 +9660,7 @@ unsafe fn init_func_run_time_cache_i(mut op_array: *mut zend_op_array) {
     let mut run_time_cache: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     run_time_cache = zend_arena_alloc(
-        &raw mut compiler_globals.arena,
+        &raw mut (*compiler_globals.as_ptr()).arena,
         (*op_array).cache_size as size_t,
     ) as *mut *mut ::core::ffi::c_void;
     memset(
@@ -9671,7 +9671,7 @@ unsafe fn init_func_run_time_cache_i(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::run_time_cache_is_map(
         (*op_array).run_time_cache__ptr as uintptr_t,
     ) {
-        let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+        let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
             as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void;
@@ -9695,7 +9695,7 @@ pub unsafe fn zend_fetch_function(mut name: *mut zend_string) -> *mut zend_funct
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -9723,7 +9723,7 @@ pub unsafe fn zend_fetch_function_str(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -9741,7 +9741,7 @@ pub unsafe fn zend_fetch_function_str(
 pub unsafe extern "C" fn zend_init_func_run_time_cache(mut op_array: *mut zend_op_array) {
     if if (*op_array).run_time_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -9846,7 +9846,7 @@ unsafe fn i_init_code_execute_data(
         & 1 as ::core::ffi::c_long as uintptr_t
         != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -9865,7 +9865,7 @@ pub unsafe extern "C" fn zend_init_func_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data;
     if if (*op_array).run_time_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -10662,7 +10662,7 @@ unsafe fn zend_init_dynamic_call_string(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -10709,7 +10709,7 @@ unsafe fn zend_init_dynamic_call_string(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -10791,7 +10791,7 @@ unsafe fn zend_init_dynamic_call_object(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -10958,7 +10958,7 @@ unsafe fn zend_init_dynamic_call_array(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -11531,7 +11531,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                             & 1 as ::core::ffi::c_long as uintptr_t
                             != 0
                         {
-                            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                 .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
                                 as *mut *mut ::core::ffi::c_void)
                         } else {
@@ -11548,7 +11548,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                                 & 1 as ::core::ffi::c_long as uintptr_t
                                 != 0
                             {
-                                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                     .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
                                     as *mut *mut ::core::ffi::c_void)
                             } else {
@@ -18854,7 +18854,7 @@ unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -19081,7 +19081,7 @@ unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -19306,7 +19306,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                     (**zend_flf_functions.offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
@@ -19536,7 +19536,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                     (**zend_flf_functions.offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
@@ -19694,7 +19694,7 @@ unsafe fn ZEND_INIT_FCALL_BY_NAME_SPEC_CONST_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*fbc).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -19850,7 +19850,7 @@ unsafe fn ZEND_INIT_NS_FCALL_BY_NAME_SPEC_CONST_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*fbc).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -19899,7 +19899,7 @@ unsafe fn ZEND_INIT_FCALL_SPEC_CONST_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*fbc).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -20506,7 +20506,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                     (**zend_flf_functions.offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
@@ -27479,7 +27479,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -28785,7 +28785,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*fbc).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -29000,7 +29000,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 (if crate::zend_type_core::ptr_is_map_tagged(
                     (*fbc).op_array.run_time_cache__ptr as uintptr_t,
                 ) {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -29039,7 +29039,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 (if crate::zend_type_core::ptr_is_map_tagged(
                     (*fbc).op_array.run_time_cache__ptr as uintptr_t,
                 ) {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -29162,7 +29162,7 @@ unsafe fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*func).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*func).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -34075,7 +34075,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -35398,7 +35398,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*fbc).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -35636,7 +35636,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 (if crate::zend_type_core::ptr_is_map_tagged(
                     (*fbc).op_array.run_time_cache__ptr as uintptr_t,
                 ) {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -35681,7 +35681,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 (if crate::zend_type_core::ptr_is_map_tagged(
                     (*fbc).op_array.run_time_cache__ptr as uintptr_t,
                 ) {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -35812,7 +35812,7 @@ unsafe fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
             (if crate::zend_type_core::ptr_is_map_tagged(
                 (*func).op_array.run_time_cache__ptr as uintptr_t,
             ) {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*func).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -37571,7 +37571,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -37610,7 +37610,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -38179,7 +38179,7 @@ unsafe fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*constructor).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -39540,7 +39540,7 @@ unsafe fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*hook).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -39554,7 +39554,7 @@ unsafe fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*hook).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -40066,7 +40066,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -41366,7 +41366,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -41586,7 +41586,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -41625,7 +41625,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -41749,7 +41749,7 @@ unsafe fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*func).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -50381,7 +50381,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -51682,7 +51682,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -54115,7 +54115,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -55430,7 +55430,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -57616,7 +57616,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -58905,7 +58905,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -76872,7 +76872,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -76911,7 +76911,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -86297,7 +86297,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -86342,7 +86342,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -90073,7 +90073,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -90112,7 +90112,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -92373,7 +92373,7 @@ unsafe fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*constructor).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -99544,7 +99544,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -99583,7 +99583,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -101689,7 +101689,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -105979,7 +105979,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -106199,7 +106199,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -106238,7 +106238,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -108250,7 +108250,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -112548,7 +112548,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -112791,7 +112791,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -112836,7 +112836,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -113678,7 +113678,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -113717,7 +113717,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -114024,7 +114024,7 @@ unsafe fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*constructor).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -114758,7 +114758,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                     (**zend_flf_functions.offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
@@ -115397,7 +115397,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -119632,7 +119632,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -119852,7 +119852,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -119891,7 +119891,7 @@ unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                     & 1 as ::core::ffi::c_long as uintptr_t
                     != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -124610,7 +124610,7 @@ unsafe fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
         & 1 as ::core::ffi::c_long as uintptr_t
         != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*(*execute_data).func).op_array.static_variables_ptr__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -124623,7 +124623,7 @@ unsafe fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
             != 0
         {
             let mut __p: *mut *mut ::core::ffi::c_void =
-                (compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                ((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                     (*(*execute_data).func).op_array.static_variables_ptr__ptr as intptr_t as isize,
                 ) as *mut *mut ::core::ffi::c_void;
             *__p = ht as *mut ::core::ffi::c_void;
@@ -124796,7 +124796,7 @@ unsafe fn ZEND_BIND_INIT_STATIC_OR_JMP_SPEC_CV_HANDLER(
         & 1 as ::core::ffi::c_long as uintptr_t
         != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*(*execute_data).func).op_array.static_variables_ptr__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -127316,7 +127316,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -133266,7 +133266,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -138842,7 +138842,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -144667,7 +144667,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -154131,7 +154131,7 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                     & 1 as ::core::ffi::c_long as uintptr_t
                                     != 0
                                 {
-                                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset(
                                             (*hook).op_array.run_time_cache__ptr as intptr_t
                                                 as isize,
@@ -160063,7 +160063,7 @@ unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -177215,7 +177215,7 @@ unsafe fn zend_observer_fcall_has_no_observers(
         return crate::zend_type_core::c_bool_is_true(true_0);
     }
     *handler = ((if runtime_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0 {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset(runtime_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {

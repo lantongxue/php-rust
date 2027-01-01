@@ -664,9 +664,9 @@ pub unsafe fn zend_init_internal_run_time_cache() {
     let mut rt_size: size_t = zend_internal_run_time_cache_reserved_size();
     if crate::zend_type_core::value_is_nonzero(rt_size) {
         let mut functions: size_t =
-            zend_hash_num_elements(&*(compiler_globals.function_table)) as size_t;
+            zend_hash_num_elements(&*((*compiler_globals.as_ptr()).function_table)) as size_t;
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-        let mut __ht: *const HashTable = compiler_globals.class_table;
+        let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).class_table;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -762,11 +762,11 @@ pub unsafe fn zend_init_internal_run_time_cache() {
         } else {
             _emalloc(alloc_size)
         }) as *mut ::core::ffi::c_char;
-        compiler_globals.internal_run_time_cache = ptr as *mut ::core::ffi::c_void;
-        compiler_globals.internal_run_time_cache_size = alloc_size as uint32_t;
+        (*compiler_globals.as_ptr()).internal_run_time_cache = ptr as *mut ::core::ffi::c_void;
+        (*compiler_globals.as_ptr()).internal_run_time_cache_size = alloc_size as uint32_t;
         let mut zif: *mut zend_internal_function =
             ::core::ptr::null_mut::<zend_internal_function>();
-        let mut __ht_0: *const HashTable = compiler_globals.function_table;
+        let mut __ht_0: *const HashTable = (*compiler_globals.as_ptr()).function_table;
         let mut _p_0: *mut Bucket = (*__ht_0)
             .c2rust_unnamed
             .arData
@@ -790,7 +790,7 @@ pub unsafe fn zend_init_internal_run_time_cache() {
                         & 1 as ::core::ffi::c_long as uintptr_t
                         != 0
                     {
-                        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                             .offset((*zif).run_time_cache__ptr as intptr_t as isize)
                             as *mut *mut ::core::ffi::c_void)
                     } else {
@@ -802,7 +802,7 @@ pub unsafe fn zend_init_internal_run_time_cache() {
                         & 1 as ::core::ffi::c_long as uintptr_t
                         != 0
                     {
-                        let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+                        let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
                             as *mut ::core::ffi::c_char)
                             .offset((*zif).run_time_cache__ptr as intptr_t as isize)
                             as *mut *mut ::core::ffi::c_void;
@@ -816,7 +816,7 @@ pub unsafe fn zend_init_internal_run_time_cache() {
             }
             _p_0 = _p_0.offset(1);
         }
-        let mut __ht_1: *const HashTable = compiler_globals.class_table;
+        let mut __ht_1: *const HashTable = (*compiler_globals.as_ptr()).class_table;
         let mut _p_1: *mut Bucket = (*__ht_1)
             .c2rust_unnamed
             .arData
@@ -859,7 +859,7 @@ pub unsafe fn zend_init_internal_run_time_cache() {
                                 & 1 as ::core::ffi::c_long as uintptr_t
                                 != 0
                             {
-                                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                     .offset((*zif).run_time_cache__ptr as intptr_t as isize)
                                     as *mut *mut ::core::ffi::c_void)
                             } else {
@@ -872,7 +872,7 @@ pub unsafe fn zend_init_internal_run_time_cache() {
                                 != 0
                             {
                                 let mut __p_0: *mut *mut ::core::ffi::c_void =
-                                    (compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    ((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset((*zif).run_time_cache__ptr as intptr_t as isize)
                                         as *mut *mut ::core::ffi::c_void;
                                 *__p_0 = ptr as *mut ::core::ffi::c_void;
@@ -891,11 +891,11 @@ pub unsafe fn zend_init_internal_run_time_cache() {
     }
 }
 pub unsafe fn zend_reset_internal_run_time_cache() {
-    if crate::zend_type_core::ptr_is_present(compiler_globals.internal_run_time_cache.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).internal_run_time_cache.is_null()) {
         memset(
-            compiler_globals.internal_run_time_cache,
+            (*compiler_globals.as_ptr()).internal_run_time_cache,
             0 as ::core::ffi::c_int,
-            compiler_globals.internal_run_time_cache_size as size_t,
+            (*compiler_globals.as_ptr()).internal_run_time_cache_size as size_t,
         );
     }
 }

@@ -3736,7 +3736,7 @@ pub unsafe fn mod_function(
     }
     if crate::zend_type_core::value_is_zero(op2_lval) {
         if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && !compiler_globals.in_compilation
+            && !(*compiler_globals.as_ptr()).in_compilation
         {
             zend_throw_exception_ex(
                 zend_ce_division_by_zero_error,
@@ -4648,7 +4648,7 @@ pub unsafe fn shift_left_function(
         }
         None => {
             if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                && !compiler_globals.in_compilation
+                && !(*compiler_globals.as_ptr()).in_compilation
             {
                 zend_throw_exception_ex(
                     zend_ce_arithmetic_error,
@@ -4794,7 +4794,7 @@ pub unsafe fn shift_right_function(
         }
         None => {
             if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                && !compiler_globals.in_compilation
+                && !(*compiler_globals.as_ptr()).in_compilation
             {
                 zend_throw_exception_ex(
                     zend_ce_arithmetic_error,
@@ -6278,8 +6278,8 @@ pub unsafe fn zend_update_current_locale() {
         let mut charmap: *const ::core::ffi::c_char = nl_langinfo(
             CODESET as ::core::ffi::c_int as nl_item,
         );
-        compiler_globals.variable_width_locale = true;
-        compiler_globals.ascii_compatible_locale = false;
+        (*compiler_globals.as_ptr()).variable_width_locale = true;
+        (*compiler_globals.as_ptr()).ascii_compatible_locale = false;
         if crate::zend_type_core::ptr_is_present(charmap.is_null()) {
             let mut len: size_t = strlen(charmap);
             static mut ascii_compatible_charmaps: [*const ::core::ffi::c_char; 3] = [
@@ -6295,7 +6295,7 @@ pub unsafe fn zend_update_current_locale() {
                 if zend_binary_strcasecmp(charmap, len, *p, strlen(*p))
                     == 0 as ::core::ffi::c_int
                 {
-                    compiler_globals.ascii_compatible_locale = 1 as ::core::ffi::c_int
+                    (*compiler_globals.as_ptr()).ascii_compatible_locale = 1 as ::core::ffi::c_int
                         != 0;
                     break;
                 } else {
@@ -6304,8 +6304,8 @@ pub unsafe fn zend_update_current_locale() {
             }
         }
     } else {
-        compiler_globals.variable_width_locale = false;
-        compiler_globals.ascii_compatible_locale = true;
+        (*compiler_globals.as_ptr()).variable_width_locale = false;
+        (*compiler_globals.as_ptr()).ascii_compatible_locale = true;
     };
 }
 pub unsafe fn zend_reset_lc_ctype_locale() {

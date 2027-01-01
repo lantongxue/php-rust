@@ -900,12 +900,12 @@ pub unsafe fn zend_string_finit_existing_interned(
     mut permanent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut was_fallible: bool = compiler_globals.interned_strings_fallible;
-    compiler_globals.interned_strings_fallible = fallible;
+    let mut was_fallible: bool = (*compiler_globals.as_ptr()).interned_strings_fallible;
+    (*compiler_globals.as_ptr()).interned_strings_fallible = fallible;
     let mut ret: *mut zend_string = zend_string_init_existing_interned
         .expect("non-null function pointer")(str, len, permanent)
         as *mut zend_string;
-    compiler_globals.interned_strings_fallible = was_fallible;
+    (*compiler_globals.as_ptr()).interned_strings_fallible = was_fallible;
     return ret as *mut zend_string;
 }
 #[inline(always)]
@@ -1034,7 +1034,7 @@ pub unsafe fn zend_new_interned_string_request(
         zend_string_release(str as *mut zend_string);
         return ret;
     }
-    ret = zend_interned_string_ht_lookup(str, &raw mut compiler_globals.interned_strings);
+    ret = zend_interned_string_ht_lookup(str, &raw mut (*compiler_globals.as_ptr()).interned_strings);
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_release(str as *mut zend_string);
         return ret;
@@ -1044,7 +1044,7 @@ pub unsafe fn zend_new_interned_string_request(
     }
     ret = zend_add_interned_string(
         str,
-        &raw mut compiler_globals.interned_strings,
+        &raw mut (*compiler_globals.as_ptr()).interned_strings,
         0 as uint32_t,
     );
     return ret;
@@ -1083,7 +1083,7 @@ pub unsafe fn zend_string_init_existing_interned_permanent(
         str,
         size,
         permanent,
-        compiler_globals.interned_strings_fallible,
+        (*compiler_globals.as_ptr()).interned_strings_fallible,
     ) as *mut zend_string;
     if crate::zend_type_core::ptr_is_absent(ret.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
@@ -1103,7 +1103,7 @@ pub unsafe fn zend_string_init_interned_request(
         return ret;
     }
     ret =
-        zend_interned_string_ht_lookup_ex(h, str, size, &raw mut compiler_globals.interned_strings);
+        zend_interned_string_ht_lookup_ex(h, str, size, &raw mut (*compiler_globals.as_ptr()).interned_strings);
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
@@ -1111,7 +1111,7 @@ pub unsafe fn zend_string_init_interned_request(
     (*ret).h = h;
     return zend_add_interned_string(
         ret,
-        &raw mut compiler_globals.interned_strings,
+        &raw mut (*compiler_globals.as_ptr()).interned_strings,
         0 as uint32_t,
     );
 }
@@ -1127,7 +1127,7 @@ pub unsafe fn zend_string_init_existing_interned_request(
         return ret;
     }
     ret =
-        zend_interned_string_ht_lookup_ex(h, str, size, &raw mut compiler_globals.interned_strings);
+        zend_interned_string_ht_lookup_ex(h, str, size, &raw mut (*compiler_globals.as_ptr()).interned_strings);
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
@@ -1135,7 +1135,7 @@ pub unsafe fn zend_string_init_existing_interned_request(
         str,
         size,
         permanent,
-        compiler_globals.interned_strings_fallible,
+        (*compiler_globals.as_ptr()).interned_strings_fallible,
     ) as *mut zend_string;
     if crate::zend_type_core::ptr_is_absent(ret.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
@@ -1145,12 +1145,12 @@ pub unsafe fn zend_string_init_existing_interned_request(
 }
 pub unsafe fn zend_interned_strings_activate() {
     zend_init_interned_strings_ht(
-        &raw mut compiler_globals.interned_strings,
+        &raw mut (*compiler_globals.as_ptr()).interned_strings,
         false,
     );
 }
 pub unsafe fn zend_interned_strings_deactivate() {
-    zend_hash_destroy(&raw mut compiler_globals.interned_strings);
+    zend_hash_destroy(&raw mut (*compiler_globals.as_ptr()).interned_strings);
 }
 pub unsafe fn zend_interned_strings_set_request_storage_handlers(
     mut handler: zend_new_interned_string_func_t,

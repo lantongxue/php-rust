@@ -361,7 +361,7 @@ unsafe fn zend_ini_copy_typed_value(
             let mut __s: *mut zend_string = zend_string_init(
                 str,
                 len as size_t,
-                compiler_globals.ini_parser_unbuffered_errors,
+                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -480,7 +480,7 @@ unsafe fn zend_ini_escape_string(
     let mut __s: *mut zend_string = zend_string_init(
         str,
         len as size_t,
-        compiler_globals.ini_parser_unbuffered_errors,
+        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3646,7 +3646,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_20: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_20).value.str_0 = __s_20 as *mut zend_string;
                     (*__z_20).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3780,7 +3780,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_13: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_13).value.str_0 = __s_13 as *mut zend_string;
@@ -5142,7 +5142,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -6163,7 +6163,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -6195,7 +6195,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -6275,7 +6275,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -6403,7 +6403,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -6455,7 +6455,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -6486,7 +6486,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -7851,7 +7851,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -8872,7 +8872,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -8904,7 +8904,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -8984,7 +8984,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -9112,7 +9112,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -9164,7 +9164,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -9195,7 +9195,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -10557,7 +10557,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -11578,7 +11578,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -11610,7 +11610,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -11690,7 +11690,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -11818,7 +11818,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -11870,7 +11870,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -11901,7 +11901,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -13260,7 +13260,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -14281,7 +14281,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -14313,7 +14313,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -14393,7 +14393,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -14521,7 +14521,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -14573,7 +14573,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -14604,7 +14604,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -15963,7 +15963,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -16984,7 +16984,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -17016,7 +17016,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -17096,7 +17096,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -17224,7 +17224,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -17276,7 +17276,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -17307,7 +17307,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -18666,7 +18666,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -19687,7 +19687,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -19719,7 +19719,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -19799,7 +19799,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -19927,7 +19927,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -19979,7 +19979,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -20010,7 +20010,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -21372,7 +21372,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -22393,7 +22393,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -22425,7 +22425,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -22505,7 +22505,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -22633,7 +22633,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -22685,7 +22685,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -22716,7 +22716,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -24078,7 +24078,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -25099,7 +25099,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -25131,7 +25131,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -25211,7 +25211,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -25339,7 +25339,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -25391,7 +25391,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -25422,7 +25422,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -26781,7 +26781,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -27802,7 +27802,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -27834,7 +27834,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -27914,7 +27914,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -28042,7 +28042,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -28094,7 +28094,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -28125,7 +28125,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -29484,7 +29484,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -30505,7 +30505,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -30537,7 +30537,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -30617,7 +30617,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -30745,7 +30745,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -30797,7 +30797,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -30828,7 +30828,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -32187,7 +32187,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -33208,7 +33208,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -33240,7 +33240,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -33320,7 +33320,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -33448,7 +33448,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -33500,7 +33500,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -33531,7 +33531,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -34890,7 +34890,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -35911,7 +35911,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -35943,7 +35943,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -36023,7 +36023,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -36151,7 +36151,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -36203,7 +36203,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -36234,7 +36234,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -37593,7 +37593,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -38614,7 +38614,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -38646,7 +38646,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -38726,7 +38726,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -38854,7 +38854,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -38906,7 +38906,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -38937,7 +38937,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -40296,7 +40296,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_18).value.str_0 = __s_18 as *mut zend_string;
@@ -41317,7 +41317,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_17: *mut zend_string = zend_string_init(
                                             b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                             1 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -41349,7 +41349,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_16: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -41429,7 +41429,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -41557,7 +41557,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                             (*ini_scanner_globals.as_ptr()).yy_text
                                                 as *const ::core::ffi::c_char,
                                             (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -41609,7 +41609,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         let mut __s_19: *mut zend_string = zend_string_init(
                                             b"\0" as *const u8 as *const ::core::ffi::c_char,
                                             0 as size_t,
-                                            compiler_globals.ini_parser_unbuffered_errors,
+                                            (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                         )
                                             as *mut zend_string;
                                         (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -41640,7 +41640,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_12: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -41906,7 +41906,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 let mut __s_11: *mut zend_string = zend_string_init(
                                     (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                     (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                    compiler_globals.ini_parser_unbuffered_errors,
+                                    (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                 )
                                     as *mut zend_string;
                                 (*__z_11).value.str_0 = __s_11 as *mut zend_string;
@@ -42345,7 +42345,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_10: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_10).value.str_0 = __s_10 as *mut zend_string;
@@ -42375,7 +42375,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_9: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_9).value.str_0 = __s_9 as *mut zend_string;
@@ -42405,7 +42405,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_8: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_8).value.str_0 = __s_8 as *mut zend_string;
@@ -42569,7 +42569,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             let mut __s_7: *mut zend_string = zend_string_init(
                                 (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                                 (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                                compiler_globals.ini_parser_unbuffered_errors,
+                                (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                             )
                                 as *mut zend_string;
                             (*__z_7).value.str_0 = __s_7 as *mut zend_string;
@@ -43463,7 +43463,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                             let mut __s_3: *mut zend_string = zend_string_init(
                                                                     b"\0" as *const u8 as *const ::core::ffi::c_char,
                                                                     0 as size_t,
-                                                                    compiler_globals.ini_parser_unbuffered_errors,
+                                                                    (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                                                 ) as *mut zend_string;
                                                             (*__z_3).value.str_0 =
                                                                 __s_3 as *mut zend_string;
@@ -43842,7 +43842,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 let mut __s_25: *mut zend_string = zend_string_init(
                     (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                     (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                    compiler_globals.ini_parser_unbuffered_errors,
+                    (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                 ) as *mut zend_string;
                 (*__z_25).value.str_0 = __s_25 as *mut zend_string;
                 (*__z_25).u1.type_info = IS_STRING_EX as uint32_t;
@@ -43977,7 +43977,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_24: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_24).value.str_0 = __s_24 as *mut zend_string;
                     (*__z_24).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44131,7 +44131,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 let mut __s_2: *mut zend_string = zend_string_init(
                                     b"1\0" as *const u8 as *const ::core::ffi::c_char,
                                     1 as size_t,
-                                    compiler_globals.ini_parser_unbuffered_errors,
+                                    (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                                 )
                                     as *mut zend_string;
                                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
@@ -44378,7 +44378,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_23: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_23).value.str_0 = __s_23 as *mut zend_string;
                     (*__z_23).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44407,7 +44407,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_22: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_22).value.str_0 = __s_22 as *mut zend_string;
                     (*__z_22).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44436,7 +44436,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_21: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_21).value.str_0 = __s_21 as *mut zend_string;
                     (*__z_21).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44557,7 +44557,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_6: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
                     (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44586,7 +44586,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_5: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
                     (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44615,7 +44615,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_4: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
                     (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44697,7 +44697,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_1: *mut zend_string = zend_string_init(
                         b"\0" as *const u8 as *const ::core::ffi::c_char,
                         0 as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44781,7 +44781,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -44898,7 +44898,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     let mut __s_0: *mut zend_string = zend_string_init(
                         (*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char,
                         (*ini_scanner_globals.as_ptr()).yy_leng as size_t,
-                        compiler_globals.ini_parser_unbuffered_errors,
+                        (*compiler_globals.as_ptr()).ini_parser_unbuffered_errors,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;

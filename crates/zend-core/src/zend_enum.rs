@@ -665,7 +665,7 @@ unsafe fn zend_class_set_backed_enum_table(
 ) {
     if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
         (*mutable_data).backed_enum_table = backed_enum_table;
@@ -677,7 +677,7 @@ unsafe fn zend_class_set_backed_enum_table(
 unsafe fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
         return (*mutable_data).backed_enum_table;
@@ -2231,11 +2231,11 @@ unsafe fn zend_enum_register_func(
     (*zif).T = (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int as uint32_t;
     if executor_globals.active {
-        if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
+        if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
             (*zif).fn_flags |= ZEND_ACC_PRELOADED as uint32_t;
         }
         (*zif).run_time_cache__ptr = zend_arena_calloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             1 as size_t,
             zend_internal_run_time_cache_reserved_size(),
         ) as *mut *mut ::core::ffi::c_void;
@@ -2262,7 +2262,7 @@ pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
         (ZEND_ACC_PUBLIC | ZEND_ACC_STATIC | ZEND_ACC_HAS_RETURN_TYPE | ZEND_ACC_ARENA_ALLOCATED)
             as uint32_t;
     let mut cases_function: *mut zend_internal_function = zend_arena_calloc(
-        &raw mut compiler_globals.arena,
+        &raw mut (*compiler_globals.as_ptr()).arena,
         ::core::mem::size_of::<zend_internal_function>() as size_t,
         1 as size_t,
     ) as *mut zend_internal_function;
@@ -2279,7 +2279,7 @@ pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
     zend_enum_register_func(ce, ZEND_STR_CASES, cases_function);
     if (*ce).enum_backing_type != IS_UNDEF as uint32_t {
         let mut from_function: *mut zend_internal_function = zend_arena_calloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_internal_function>() as size_t,
             1 as size_t,
         )
@@ -2300,7 +2300,7 @@ pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
             as *mut zend_internal_arg_info;
         zend_enum_register_func(ce, ZEND_STR_FROM, from_function);
         let mut try_from_function: *mut zend_internal_function = zend_arena_calloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_internal_function>() as size_t,
             1 as size_t,
         )

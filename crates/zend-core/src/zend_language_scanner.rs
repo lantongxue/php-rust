@@ -836,9 +836,9 @@ unsafe fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
     }
 }
 pub unsafe fn startup_scanner() {
-    compiler_globals.parse_error = 0 as uint8_t;
-    compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
-    compiler_globals.extra_fn_flags = 0 as uint32_t;
+    (*compiler_globals.as_ptr()).parse_error = 0 as uint8_t;
+    (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
+    (*compiler_globals.as_ptr()).extra_fn_flags = 0 as uint32_t;
     zend_stack_init(
         &raw mut language_scanner_globals.state_stack,
         ::core::mem::size_of::<::core::ffi::c_int>() as ::core::ffi::c_int,
@@ -854,13 +854,13 @@ unsafe fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
     _efree((*heredoc_label).label as *mut ::core::ffi::c_void);
 }
 pub unsafe fn shutdown_scanner() {
-    compiler_globals.parse_error = 0 as uint8_t;
-    if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+    (*compiler_globals.as_ptr()).parse_error = 0 as uint8_t;
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
         zend_string_release_ex(
-            compiler_globals.doc_comment as *mut zend_string,
+            (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
             false,
         );
-        compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
+        (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
     zend_stack_destroy(&raw mut language_scanner_globals.state_stack);
     zend_stack_destroy(&raw mut language_scanner_globals.nest_location_stack);
@@ -900,9 +900,9 @@ pub unsafe fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
     zend_ptr_stack_init(&raw mut language_scanner_globals.heredoc_label_stack);
     (*lex_state).in_0 = language_scanner_globals.yy_in;
     (*lex_state).yy_state = language_scanner_globals.yy_state;
-    (*lex_state).filename = compiler_globals.compiled_filename;
-    (*lex_state).lineno = compiler_globals.zend_lineno as uint32_t;
-    compiler_globals.compiled_filename = ::core::ptr::null_mut::<zend_string>();
+    (*lex_state).filename = (*compiler_globals.as_ptr()).compiled_filename;
+    (*lex_state).lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
+    (*compiler_globals.as_ptr()).compiled_filename = ::core::ptr::null_mut::<zend_string>();
     (*lex_state).script_org = language_scanner_globals.script_org;
     (*lex_state).script_org_size = language_scanner_globals.script_org_size;
     (*lex_state).script_filtered = language_scanner_globals.script_filtered;
@@ -912,8 +912,8 @@ pub unsafe fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
     (*lex_state).script_encoding = language_scanner_globals.script_encoding;
     (*lex_state).on_event = language_scanner_globals.on_event;
     (*lex_state).on_event_context = language_scanner_globals.on_event_context;
-    (*lex_state).ast = compiler_globals.ast;
-    (*lex_state).ast_arena = compiler_globals.ast_arena;
+    (*lex_state).ast = (*compiler_globals.as_ptr()).ast;
+    (*lex_state).ast_arena = (*compiler_globals.as_ptr()).ast_arena;
 }
 pub unsafe fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
     language_scanner_globals.yy_leng = (*lex_state).yy_leng;
@@ -940,7 +940,7 @@ pub unsafe fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
     language_scanner_globals.heredoc_label_stack = (*lex_state).heredoc_label_stack;
     language_scanner_globals.yy_in = (*lex_state).in_0;
     language_scanner_globals.yy_state = (*lex_state).yy_state;
-    compiler_globals.zend_lineno = (*lex_state).lineno as ::core::ffi::c_int;
+    (*compiler_globals.as_ptr()).zend_lineno = (*lex_state).lineno as ::core::ffi::c_int;
     zend_restore_compiled_filename((*lex_state).filename);
     if crate::zend_type_core::ptr_is_present(language_scanner_globals.script_filtered.is_null())
         && language_scanner_globals.script_filtered != (*lex_state).script_filtered
@@ -957,14 +957,14 @@ pub unsafe fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
     language_scanner_globals.script_encoding = (*lex_state).script_encoding;
     language_scanner_globals.on_event = (*lex_state).on_event;
     language_scanner_globals.on_event_context = (*lex_state).on_event_context;
-    compiler_globals.ast = (*lex_state).ast;
-    compiler_globals.ast_arena = (*lex_state).ast_arena;
-    if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+    (*compiler_globals.as_ptr()).ast = (*lex_state).ast;
+    (*compiler_globals.as_ptr()).ast_arena = (*lex_state).ast_arena;
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
         zend_string_release_ex(
-            compiler_globals.doc_comment as *mut zend_string,
+            (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
             false,
         );
-        compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
+        (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
 }
 pub unsafe fn zend_lex_tstring(
@@ -1220,26 +1220,26 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
 }
 unsafe fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
     let mut script_encoding: *const zend_encoding = ::core::ptr::null::<zend_encoding>();
-    if compiler_globals.detect_unicode {
+    if (*compiler_globals.as_ptr()).detect_unicode {
         script_encoding = zend_multibyte_detect_unicode();
         if crate::zend_type_core::ptr_is_present(script_encoding.is_null()) {
             return script_encoding;
         }
     }
-    if crate::zend_type_core::ptr_is_absent(compiler_globals.script_encoding_list.is_null())
-        || crate::zend_type_core::value_is_zero(compiler_globals.script_encoding_list_size)
+    if crate::zend_type_core::ptr_is_absent((*compiler_globals.as_ptr()).script_encoding_list.is_null())
+        || crate::zend_type_core::value_is_zero((*compiler_globals.as_ptr()).script_encoding_list_size)
     {
         return ::core::ptr::null::<zend_encoding>();
     }
-    if compiler_globals.script_encoding_list_size > 1 as size_t {
+    if (*compiler_globals.as_ptr()).script_encoding_list_size > 1 as size_t {
         return zend_multibyte_encoding_detector(
             language_scanner_globals.script_org,
             language_scanner_globals.script_org_size,
-            compiler_globals.script_encoding_list,
-            compiler_globals.script_encoding_list_size,
+            (*compiler_globals.as_ptr()).script_encoding_list,
+            (*compiler_globals.as_ptr()).script_encoding_list_size,
         );
     }
-    return *compiler_globals
+    return *compiler_globals.get()
         .script_encoding_list
         .offset(0 as ::core::ffi::c_int as isize);
 }
@@ -1311,21 +1311,21 @@ pub unsafe fn open_file_for_scanning(
         == FAILURE as ::core::ffi::c_int
     {
         zend_llist_add_element(
-            &raw mut compiler_globals.open_files,
+            &raw mut (*compiler_globals.as_ptr()).open_files,
             file_handle as *const ::core::ffi::c_void,
         );
         (*file_handle).in_list = true;
         return FAILURE;
     }
     zend_llist_add_element(
-        &raw mut compiler_globals.open_files,
+        &raw mut (*compiler_globals.as_ptr()).open_files,
         file_handle as *const ::core::ffi::c_void,
     );
     (*file_handle).in_list = true;
     language_scanner_globals.yy_in = file_handle;
     language_scanner_globals.yy_start = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     if size != -(1 as ::core::ffi::c_int) as size_t {
-        if compiler_globals.multibyte {
+        if (*compiler_globals.as_ptr()).multibyte {
             language_scanner_globals.script_org = buf as *mut ::core::ffi::c_uchar;
             language_scanner_globals.script_org_size = size;
             language_scanner_globals.script_filtered =
@@ -1363,7 +1363,7 @@ pub unsafe fn open_file_for_scanning(
             b"zend_stream_mmap() failed\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if compiler_globals.skip_shebang {
+    if (*compiler_globals.as_ptr()).skip_shebang {
         language_scanner_globals.yy_state = yycSHEBANG as ::core::ffi::c_int;
     } else {
         language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -1380,26 +1380,26 @@ pub unsafe fn open_file_for_scanning(
     );
     language_scanner_globals.on_event = None;
     language_scanner_globals.on_event_context = NULL_0;
-    if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
         zend_string_release_ex(
-            compiler_globals.doc_comment as *mut zend_string,
+            (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
             false,
         );
-        compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
+        (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
-    compiler_globals.zend_lineno = 1 as ::core::ffi::c_int;
-    compiler_globals.increment_lineno = false;
+    (*compiler_globals.as_ptr()).zend_lineno = 1 as ::core::ffi::c_int;
+    (*compiler_globals.as_ptr()).increment_lineno = false;
     return SUCCESS;
 }
 unsafe fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
-    let mut original_in_compilation: bool = compiler_globals.in_compilation;
-    compiler_globals.in_compilation = true;
-    compiler_globals.ast = ::core::ptr::null_mut::<zend_ast>();
-    compiler_globals.ast_arena =
+    let mut original_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
+    (*compiler_globals.as_ptr()).in_compilation = true;
+    (*compiler_globals.as_ptr()).ast = ::core::ptr::null_mut::<zend_ast>();
+    (*compiler_globals.as_ptr()).ast_arena =
         zend_arena_create((1024 as ::core::ffi::c_int * 32 as ::core::ffi::c_int) as size_t);
     if zendparse() == 0 {
-        let mut last_lineno: ::core::ffi::c_int = compiler_globals.zend_lineno;
+        let mut last_lineno: ::core::ffi::c_int = (*compiler_globals.as_ptr()).zend_lineno;
         let mut original_file_context: zend_file_context = _zend_file_context {
             declarables: _zend_declarables { ticks: 0 },
             current_namespace: ::core::ptr::null::<zend_string>() as *mut zend_string,
@@ -1451,7 +1451,7 @@ unsafe fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
             in_jmp_frameless_branch: false,
             has_assigned_to_http_response_header: false,
         };
-        let mut original_active_op_array: *mut zend_op_array = compiler_globals.active_op_array;
+        let mut original_active_op_array: *mut zend_op_array = (*compiler_globals.as_ptr()).active_op_array;
         op_array = (if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -1522,26 +1522,26 @@ unsafe fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
             _emalloc(::core::mem::size_of::<zend_op_array>() as size_t)
         }) as *mut zend_op_array;
         init_op_array(op_array, type_0 as uint8_t, INITIAL_OP_ARRAY_SIZE);
-        compiler_globals.active_op_array = op_array;
+        (*compiler_globals.as_ptr()).active_op_array = op_array;
         (*op_array).fn_flags |= ZEND_ACC_HEAP_RT_CACHE as uint32_t;
         if zend_ast_process.is_some() {
-            zend_ast_process.expect("non-null function pointer")(compiler_globals.ast);
+            zend_ast_process.expect("non-null function pointer")((*compiler_globals.as_ptr()).ast);
         }
         zend_file_context_begin(&raw mut original_file_context);
         zend_oparray_context_begin(&raw mut original_oparray_context, op_array);
-        zend_compile_top_stmt(compiler_globals.ast);
-        compiler_globals.zend_lineno = last_lineno;
+        zend_compile_top_stmt((*compiler_globals.as_ptr()).ast);
+        (*compiler_globals.as_ptr()).zend_lineno = last_lineno;
         zend_emit_final_return(type_0 == ZEND_USER_FUNCTION);
         (*op_array).line_start = 1 as uint32_t;
         (*op_array).line_end = last_lineno as uint32_t;
         pass_two(op_array);
         zend_oparray_context_end(&raw mut original_oparray_context);
         zend_file_context_end(&raw mut original_file_context);
-        compiler_globals.active_op_array = original_active_op_array;
+        (*compiler_globals.as_ptr()).active_op_array = original_active_op_array;
     }
-    zend_ast_destroy(compiler_globals.ast);
-    zend_arena_destroy(compiler_globals.ast_arena);
-    compiler_globals.in_compilation = original_in_compilation;
+    zend_ast_destroy((*compiler_globals.as_ptr()).ast);
+    zend_arena_destroy((*compiler_globals.as_ptr()).ast_arena);
+    (*compiler_globals.as_ptr()).in_compilation = original_in_compilation;
     return op_array;
 }
 #[no_mangle]
@@ -1690,23 +1690,23 @@ pub unsafe fn zend_compile_string_to_ast(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    original_in_compilation = compiler_globals.in_compilation;
-    compiler_globals.in_compilation = true;
+    original_in_compilation = (*compiler_globals.as_ptr()).in_compilation;
+    (*compiler_globals.as_ptr()).in_compilation = true;
     zend_save_lexical_state(&raw mut original_lex_state);
     zend_prepare_string_for_scanning(&raw mut code_zv, filename);
-    compiler_globals.ast = ::core::ptr::null_mut::<zend_ast>();
-    compiler_globals.ast_arena =
+    (*compiler_globals.as_ptr()).ast = ::core::ptr::null_mut::<zend_ast>();
+    (*compiler_globals.as_ptr()).ast_arena =
         zend_arena_create((1024 as ::core::ffi::c_int * 32 as ::core::ffi::c_int) as size_t);
     language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
     if zendparse() != 0 as ::core::ffi::c_int {
-        zend_ast_destroy(compiler_globals.ast);
-        zend_arena_destroy(compiler_globals.ast_arena);
-        compiler_globals.ast = ::core::ptr::null_mut::<zend_ast>();
+        zend_ast_destroy((*compiler_globals.as_ptr()).ast);
+        zend_arena_destroy((*compiler_globals.as_ptr()).ast_arena);
+        (*compiler_globals.as_ptr()).ast = ::core::ptr::null_mut::<zend_ast>();
     }
-    ast = compiler_globals.ast;
-    *ast_arena = compiler_globals.ast_arena;
+    ast = (*compiler_globals.as_ptr()).ast;
+    *ast_arena = (*compiler_globals.as_ptr()).ast_arena;
     zend_restore_lexical_state(&raw mut original_lex_state);
-    compiler_globals.in_compilation = original_in_compilation;
+    (*compiler_globals.as_ptr()).in_compilation = original_in_compilation;
     zval_ptr_dtor_str(&raw mut code_zv);
     return ast;
 }
@@ -1773,7 +1773,7 @@ pub unsafe fn zend_prepare_string_for_scanning(
     language_scanner_globals.yy_start = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     buf = &raw mut (*(*str).value.str_0).val as *mut ::core::ffi::c_char;
     size = old_len;
-    if compiler_globals.multibyte {
+    if (*compiler_globals.as_ptr()).multibyte {
         language_scanner_globals.script_org = buf as *mut ::core::ffi::c_uchar;
         language_scanner_globals.script_org_size = size;
         language_scanner_globals.script_filtered = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -1804,16 +1804,16 @@ pub unsafe fn zend_prepare_string_for_scanning(
     }
     yy_scan_buffer(buf, size);
     zend_set_compiled_filename(filename);
-    compiler_globals.zend_lineno = 1 as ::core::ffi::c_int;
-    compiler_globals.increment_lineno = false;
+    (*compiler_globals.as_ptr()).zend_lineno = 1 as ::core::ffi::c_int;
+    (*compiler_globals.as_ptr()).increment_lineno = false;
     language_scanner_globals.on_event = None;
     language_scanner_globals.on_event_context = NULL_0;
-    if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
         zend_string_release_ex(
-            compiler_globals.doc_comment as *mut zend_string,
+            (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
             false,
         );
-        compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
+        (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
 }
 pub unsafe fn zend_get_scanned_file_offset() -> size_t {
@@ -2181,7 +2181,7 @@ unsafe fn zend_scan_escape_string(
         } else {
             let mut c: zend_uchar = *str as zend_uchar;
             if c as ::core::ffi::c_int == '\n' as i32 || c as ::core::ffi::c_int == '\r' as i32 {
-                compiler_globals.zend_lineno += 1;
+                (*compiler_globals.as_ptr()).zend_lineno += 1;
             }
             let mut __z_0: *mut zval = zendlval;
             let mut __s_0: *mut zend_string = zend_one_char_string[c as usize];
@@ -2209,7 +2209,7 @@ unsafe fn zend_scan_escape_string(
                     && *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         != '\n' as i32
             {
-                compiler_globals.zend_lineno += 1;
+                (*compiler_globals.as_ptr()).zend_lineno += 1;
             }
             s = s.offset(1);
             if s == end {
@@ -2565,7 +2565,7 @@ unsafe fn zend_scan_escape_string(
                             && *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                                 != '\n' as i32
                     {
-                        compiler_globals.zend_lineno += 1;
+                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                     }
                     s = s.offset(1);
                 }
@@ -2674,7 +2674,7 @@ unsafe fn strip_multiline_string_indentation(
                 || *str as ::core::ffi::c_int != ' ' as i32
                     && *str as ::core::ffi::c_int != '\t' as i32
             {
-                compiler_globals.zend_lineno += newline_count;
+                (*compiler_globals.as_ptr()).zend_lineno += newline_count;
                 zend_throw_exception_ex(
                     zend_ce_parse_error.get(),
                     0 as zend_long,
@@ -2688,7 +2688,7 @@ unsafe fn strip_multiline_string_indentation(
                 || crate::zend_type_core::value_is_nonzero(using_spaces as ::core::ffi::c_int)
                     && *str as ::core::ffi::c_int == '\t' as i32
             {
-                compiler_globals.zend_lineno += newline_count;
+                (*compiler_globals.as_ptr()).zend_lineno += newline_count;
                 zend_throw_exception(
                     zend_ce_parse_error.get(),
                     b"Invalid indentation - tabs and spaces cannot be mixed\0" as *const u8
@@ -2827,7 +2827,7 @@ unsafe fn report_bad_nesting(
         b"Unclosed '%c'\0" as *const u8 as *const ::core::ffi::c_char,
         opening as ::core::ffi::c_int,
     ) as size_t;
-    if opening_lineno != compiler_globals.zend_lineno {
+    if opening_lineno != (*compiler_globals.as_ptr()).zend_lineno {
         used = used.wrapping_add(snprintf(
             (&raw mut buf as *mut ::core::ffi::c_char).offset(used as isize),
             (::core::mem::size_of::<[::core::ffi::c_char; 256]>() as size_t).wrapping_sub(used),
@@ -2852,7 +2852,7 @@ unsafe fn report_bad_nesting(
 unsafe fn enter_nesting(mut opening: ::core::ffi::c_char) {
     let mut nest_loc: zend_nest_location = _zend_nest_location {
         text: opening,
-        lineno: compiler_globals.zend_lineno,
+        lineno: (*compiler_globals.as_ptr()).zend_lineno,
     };
     zend_stack_push(
         &raw mut language_scanner_globals.nest_location_stack,
@@ -5230,7 +5230,7 @@ pub unsafe extern "C" fn lex_scan(
     let mut current_block: u64;
     let mut token: ::core::ffi::c_int = 0;
     let mut offset: ::core::ffi::c_int = 0;
-    let mut start_line: ::core::ffi::c_int = compiler_globals.zend_lineno;
+    let mut start_line: ::core::ffi::c_int = (*compiler_globals.as_ptr()).zend_lineno;
     (*zendlval).u1.type_info = IS_UNDEF as uint32_t;
     '_restart: loop {
         language_scanner_globals.yy_text = language_scanner_globals.yy_cursor;
@@ -89156,12 +89156,12 @@ pub unsafe extern "C" fn lex_scan(
                                     .offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
-                                if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+                                if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
                                     zend_string_release_ex(
-                                        compiler_globals.doc_comment as *mut zend_string,
+                                        (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
                                         false,
                                     );
-                                    compiler_globals.doc_comment =
+                                    (*compiler_globals.as_ptr()).doc_comment =
                                         ::core::ptr::null_mut::<zend_string>();
                                 }
                                 if !zend_stack_is_empty(
@@ -89942,13 +89942,13 @@ pub unsafe extern "C" fn lex_scan(
                                                 > 2 as ::core::ffi::c_uint
                                             {
                                                 doc_com = 1 as ::core::ffi::c_int;
-                                                if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+                                                if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
                                                     zend_string_release_ex(
-                                                        compiler_globals.doc_comment
+                                                        (*compiler_globals.as_ptr()).doc_comment
                                                             as *mut zend_string,
                                                         false,
                                                     );
-                                                    compiler_globals.doc_comment =
+                                                    (*compiler_globals.as_ptr()).doc_comment =
                                                         ::core::ptr::null_mut::<zend_string>();
                                                 }
                                             } else {
@@ -90122,7 +90122,7 @@ pub unsafe extern "C" fn lex_scan(
                                             0 as zend_long,
                                             b"Unterminated comment starting line %d\0" as *const u8
                                                 as *const ::core::ffi::c_char,
-                                            compiler_globals.zend_lineno,
+                                            (*compiler_globals.as_ptr()).zend_lineno,
                                         );
                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
@@ -90150,12 +90150,12 @@ pub unsafe extern "C" fn lex_scan(
                                                 as ::core::ffi::c_int
                                                 != '\n' as i32
                                     {
-                                        compiler_globals.zend_lineno += 1;
+                                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                                     }
                                     p = p.offset(1);
                                 }
                                 if crate::zend_type_core::value_is_nonzero(doc_com) {
-                                    compiler_globals.doc_comment = zend_string_init(
+                                    (*compiler_globals.as_ptr()).doc_comment = zend_string_init(
                                         language_scanner_globals.yy_text
                                             as *mut ::core::ffi::c_char,
                                         language_scanner_globals.yy_leng as size_t,
@@ -90410,13 +90410,13 @@ pub unsafe extern "C" fn lex_scan(
                                                     > 2 as ::core::ffi::c_uint
                                                 {
                                                     doc_com_0 = 1 as ::core::ffi::c_int;
-                                                    if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+                                                    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
                                                         zend_string_release_ex(
-                                                            compiler_globals.doc_comment
+                                                            (*compiler_globals.as_ptr()).doc_comment
                                                                 as *mut zend_string,
                                                             false,
                                                         );
-                                                        compiler_globals.doc_comment =
+                                                        (*compiler_globals.as_ptr()).doc_comment =
                                                             ::core::ptr::null_mut::<zend_string>();
                                                     }
                                                 } else {
@@ -90453,7 +90453,7 @@ pub unsafe extern "C" fn lex_scan(
                                                         b"Unterminated comment starting line %d\0"
                                                             as *const u8
                                                             as *const ::core::ffi::c_char,
-                                                        compiler_globals.zend_lineno,
+                                                        (*compiler_globals.as_ptr()).zend_lineno,
                                                     );
                                                     if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                         as ::core::ffi::c_long
@@ -90486,12 +90486,12 @@ pub unsafe extern "C" fn lex_scan(
                                                                 as ::core::ffi::c_int
                                                                 != '\n' as i32
                                                     {
-                                                        compiler_globals.zend_lineno += 1;
+                                                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                                                     }
                                                     p_1 = p_1.offset(1);
                                                 }
                                                 if crate::zend_type_core::value_is_nonzero(doc_com_0) {
-                                                    compiler_globals.doc_comment = zend_string_init(
+                                                    (*compiler_globals.as_ptr()).doc_comment = zend_string_init(
                                                         language_scanner_globals.yy_text
                                                             as *mut ::core::ffi::c_char,
                                                         language_scanner_globals.yy_leng as size_t,
@@ -90641,7 +90641,7 @@ pub unsafe extern "C" fn lex_scan(
                                         as ::core::ffi::c_int
                                         != '\n' as i32
                             {
-                                compiler_globals.zend_lineno += 1;
+                                (*compiler_globals.as_ptr()).zend_lineno += 1;
                             }
                             p_7 = p_7.offset(1);
                         }
@@ -90658,7 +90658,7 @@ pub unsafe extern "C" fn lex_scan(
                             );
                         }
                         if crate::zend_type_core::ptr_is_present(elem.is_null()) {
-                            start_line = compiler_globals.zend_lineno;
+                            start_line = (*compiler_globals.as_ptr()).zend_lineno;
                             continue;
                         } else {
                             return T_WHITESPACE as ::core::ffi::c_int;
@@ -90859,7 +90859,7 @@ pub unsafe extern "C" fn lex_scan(
                             .offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
-                        compiler_globals.zend_lineno += 1;
+                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                         language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
                         continue;
                     }
@@ -91011,7 +91011,7 @@ pub unsafe extern "C" fn lex_scan(
                                                             break;
                                                         }
                                                     } else {
-                                                        if !compiler_globals.short_tags {
+                                                        if !(*compiler_globals.as_ptr()).short_tags {
                                                             current_block = 2858540595122926011;
                                                             break;
                                                         }
@@ -91085,7 +91085,7 @@ pub unsafe extern "C" fn lex_scan(
                                                             as ::core::ffi::c_int
                                                             == '\r' as i32
                                                     {
-                                                        compiler_globals.zend_lineno += 1;
+                                                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                                                     }
                                                     language_scanner_globals.yy_state =
                                                         yycST_IN_SCRIPTING as ::core::ffi::c_int;
@@ -91124,7 +91124,7 @@ pub unsafe extern "C" fn lex_scan(
                             .offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
-                        if !compiler_globals.short_tags {
+                        if !(*compiler_globals.as_ptr()).short_tags {
                             current_block = 2858540595122926011;
                             break;
                         }
@@ -91161,7 +91161,7 @@ pub unsafe extern "C" fn lex_scan(
                 language_scanner_globals.on_event_context,
             );
         }
-        start_line = compiler_globals.zend_lineno;
+        start_line = (*compiler_globals.as_ptr()).zend_lineno;
     }
     match current_block {
         6788770269290548412 => {
@@ -92531,7 +92531,7 @@ pub unsafe extern "C" fn lex_scan(
                                                             as ::core::ffi::c_int
                                                             != '\n' as i32
                                                 {
-                                                    compiler_globals.zend_lineno += 1;
+                                                    (*compiler_globals.as_ptr()).zend_lineno += 1;
                                                 }
                                                 p_2 = p_2.offset(1);
                                             }
@@ -92651,7 +92651,7 @@ pub unsafe extern "C" fn lex_scan(
                                             } else {
                                                 newline = 1 as ::core::ffi::c_int;
                                             }
-                                            compiler_globals.increment_lineno =
+                                            (*compiler_globals.as_ptr()).increment_lineno =
                                                 true;
                                             if language_scanner_globals.heredoc_scan_ahead {
                                                 language_scanner_globals.heredoc_indentation =
@@ -92759,7 +92759,7 @@ pub unsafe extern "C" fn lex_scan(
                                                         as ::core::ffi::c_int
                                                         != '\n' as i32
                                             {
-                                                compiler_globals.zend_lineno += 1;
+                                                (*compiler_globals.as_ptr()).zend_lineno += 1;
                                             }
                                             p_3 = p_3.offset(1);
                                         }
@@ -93371,7 +93371,7 @@ pub unsafe extern "C" fn lex_scan(
             ) as ::core::ffi::c_int
                 != '>' as i32
             {
-                compiler_globals.increment_lineno = true;
+                (*compiler_globals.as_ptr()).increment_lineno = true;
             }
             if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                 token = ';' as i32;
@@ -94177,7 +94177,7 @@ pub unsafe extern "C" fn lex_scan(
                                         as ::core::ffi::c_int
                                         != '\n' as i32
                             {
-                                compiler_globals.zend_lineno += 1;
+                                (*compiler_globals.as_ptr()).zend_lineno += 1;
                             }
                             p_5 = p_5.offset(1);
                         }
@@ -94283,7 +94283,7 @@ pub unsafe extern "C" fn lex_scan(
                         } else {
                             newline_0 = 1 as ::core::ffi::c_int;
                         }
-                        compiler_globals.increment_lineno = true;
+                        (*compiler_globals.as_ptr()).increment_lineno = true;
                         language_scanner_globals.yy_cursor = language_scanner_globals
                             .yy_cursor
                             .offset(-(indentation_1 as isize));
@@ -94360,7 +94360,7 @@ pub unsafe extern "C" fn lex_scan(
                                                 as ::core::ffi::c_int
                                                 != '\n' as i32
                                     {
-                                        compiler_globals.zend_lineno += 1;
+                                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                                     }
                                     p_6 = p_6.offset(1);
                                 }
@@ -94483,7 +94483,7 @@ pub unsafe extern "C" fn lex_scan(
                             if c as ::core::ffi::c_int == '\n' as i32
                                 || c as ::core::ffi::c_int == '\r' as i32
                             {
-                                compiler_globals.zend_lineno += 1;
+                                (*compiler_globals.as_ptr()).zend_lineno += 1;
                             }
                             let mut __z_0: *mut zval = zendlval;
                             let mut __s_0: *mut zend_string = zend_one_char_string[c as usize];
@@ -94522,7 +94522,7 @@ pub unsafe extern "C" fn lex_scan(
                                         as ::core::ffi::c_int
                                         != '\n' as i32
                             {
-                                compiler_globals.zend_lineno += 1;
+                                (*compiler_globals.as_ptr()).zend_lineno += 1;
                             }
                             s = s.offset(1);
                             if s == end {
@@ -94562,7 +94562,7 @@ pub unsafe extern "C" fn lex_scan(
                                                 as ::core::ffi::c_int
                                                 != '\n' as i32
                                     {
-                                        compiler_globals.zend_lineno += 1;
+                                        (*compiler_globals.as_ptr()).zend_lineno += 1;
                                     }
                                     s = s.offset(1);
                                 }
@@ -94957,7 +94957,7 @@ pub unsafe extern "C" fn lex_scan(
                         && *p_0.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                             != '\n' as i32
                 {
-                    compiler_globals.zend_lineno += 1;
+                    (*compiler_globals.as_ptr()).zend_lineno += 1;
                 }
                 p_0 = p_0.offset(1);
             }
@@ -95808,7 +95808,7 @@ pub unsafe extern "C" fn lex_scan(
                 if !(*language_scanner_globals.yy_cursor as ::core::ffi::c_int == '?' as i32) {
                     continue;
                 }
-                if !(crate::zend_type_core::value_is_nonzero(compiler_globals.short_tags as ::core::ffi::c_int)
+                if !(crate::zend_type_core::value_is_nonzero((*compiler_globals.as_ptr()).short_tags as ::core::ffi::c_int)
                     || *language_scanner_globals
                         .yy_cursor
                         .offset(1 as ::core::ffi::c_int as isize)
@@ -95910,7 +95910,7 @@ pub unsafe extern "C" fn lex_scan(
                         && *p_4.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                             != '\n' as i32
                 {
-                    compiler_globals.zend_lineno += 1;
+                    (*compiler_globals.as_ptr()).zend_lineno += 1;
                 }
                 p_4 = p_4.offset(1);
             }
@@ -96351,7 +96351,7 @@ pub unsafe extern "C" fn lex_scan(
             })
                 as *mut zend_heredoc_label;
             let mut is_heredoc: bool = true;
-            compiler_globals.zend_lineno += 1;
+            (*compiler_globals.as_ptr()).zend_lineno += 1;
             (*heredoc_label).length = language_scanner_globals
                 .yy_leng
                 .wrapping_sub(bprefix_1 as ::core::ffi::c_uint)
@@ -96556,7 +96556,7 @@ pub unsafe extern "C" fn lex_scan(
                                 ast_arena: ::core::ptr::null_mut::<zend_arena>(),
                             };
                             let mut saved_doc_comment: *mut zend_string =
-                                compiler_globals.doc_comment;
+                                (*compiler_globals.as_ptr()).doc_comment;
                             let mut heredoc_nesting_level: ::core::ffi::c_int =
                                 1 as ::core::ffi::c_int;
                             let mut first_token: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -96569,7 +96569,7 @@ pub unsafe extern "C" fn lex_scan(
                                 false;
                             language_scanner_globals.on_event_context = NULL_0;
                             language_scanner_globals.on_event = None;
-                            compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
+                            (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
                             zend_ptr_stack_reverse_apply(
                                 &raw mut current_state.heredoc_label_stack,
                                 Some(
@@ -96634,8 +96634,8 @@ pub unsafe extern "C" fn lex_scan(
                             zend_restore_lexical_state(&raw mut current_state);
                             language_scanner_globals.heredoc_scan_ahead =
                                 false;
-                            compiler_globals.increment_lineno = false;
-                            compiler_globals.doc_comment = saved_doc_comment;
+                            (*compiler_globals.as_ptr()).increment_lineno = false;
+                            (*compiler_globals.as_ptr()).doc_comment = saved_doc_comment;
                             if crate::zend_type_core::ptr_is_present(elem.is_null())
                                 && crate::zend_type_core::value_is_nonzero(error)
                             {

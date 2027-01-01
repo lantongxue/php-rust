@@ -1957,7 +1957,7 @@ unsafe fn zend_optimizer_ignore_class(
 ) -> bool {
     let mut ce: *mut zend_class_entry = (*ce_zv).value.ptr as *mut zend_class_entry;
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_PRELOADED as uint32_t) {
-        if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t) {
+        if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t) {
             return true_0 != 0;
         }
         let mut ce_bucket: *mut Bucket =
@@ -1981,7 +1981,7 @@ unsafe fn zend_optimizer_ignore_function(
         return false_0 != 0;
     } else if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         if crate::zend_type_core::flags_any_set((*fbc).op_array.fn_flags, ZEND_ACC_PRELOADED as uint32_t) {
-            if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t) {
+            if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t) {
                 return true_0 != 0;
             }
             let mut fbc_bucket: *mut Bucket =
@@ -2012,7 +2012,7 @@ pub unsafe fn zend_optimizer_get_class_entry(
         return ce;
     }
     let mut ce_zv: *mut zval =
-        zend_hash_find(compiler_globals.class_table, lcname as *mut zend_string) as *mut zval;
+        zend_hash_find((*compiler_globals.as_ptr()).class_table, lcname as *mut zend_string) as *mut zval;
     if crate::zend_type_core::ptr_is_present(ce_zv.is_null())
         && !zend_optimizer_ignore_class(
             ce_zv,

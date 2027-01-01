@@ -1040,7 +1040,7 @@ unsafe fn zend_implement_aggregate(
         }
     } else {
         zend_arena_alloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_class_iterator_funcs>() as size_t,
         )
     }) as *mut zend_class_iterator_funcs;
@@ -1181,7 +1181,7 @@ unsafe fn zend_implement_iterator(
         }
     } else {
         zend_arena_alloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_class_iterator_funcs>() as size_t,
         )
     }) as *mut zend_class_iterator_funcs;
@@ -1380,7 +1380,7 @@ unsafe fn zend_implement_arrayaccess(
         }
     } else {
         zend_arena_alloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_class_arrayaccess_funcs>() as size_t,
         )
     })

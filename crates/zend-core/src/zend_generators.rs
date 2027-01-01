@@ -870,7 +870,7 @@ pub unsafe fn zend_generator_close(
         if crate::zend_type_core::flags_any_set((*execute_data).This.u1.type_info, ZEND_CALL_RELEASE_THIS as uint32_t) {
             zend_object_release((*execute_data).This.value.obj as *mut zend_object);
         }
-        if compiler_globals.unclean_shutdown {
+        if (*compiler_globals.as_ptr()).unclean_shutdown {
             (*generator).execute_data = ::core::ptr::null_mut::<zend_execute_data>();
             return;
         }
@@ -1008,7 +1008,7 @@ unsafe fn zend_generator_dtor_storage(mut object: *mut zend_object) {
         || ((*(*ex).func).op_array.fn_flags
             & ((1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int) as uint32_t
             == 0)
-        || crate::zend_type_core::value_is_nonzero(compiler_globals.unclean_shutdown as ::core::ffi::c_int)
+        || crate::zend_type_core::value_is_nonzero((*compiler_globals.as_ptr()).unclean_shutdown as ::core::ffi::c_int)
     {
         zend_generator_close(generator, false);
         return;

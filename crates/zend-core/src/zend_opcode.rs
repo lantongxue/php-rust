@@ -903,7 +903,7 @@ pub unsafe fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -915,7 +915,7 @@ pub unsafe fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -925,7 +925,7 @@ pub unsafe fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
         let mut end: *mut zval = p.offset((*ce).default_static_members_count as isize);
         if (*ce).static_members_table__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0
         {
-            let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+            let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
                 as *mut ::core::ffi::c_char)
                 .offset((*ce).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void;
@@ -1069,7 +1069,7 @@ unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
 }
 pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
     let mut mutable_data: *mut zend_class_mutable_data =
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*ce).mutable_data__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
     if crate::zend_type_core::ptr_is_present(mutable_data.is_null()) {
@@ -1120,7 +1120,7 @@ pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
             zend_hash_release((*mutable_data).backed_enum_table as *mut zend_array);
             (*mutable_data).backed_enum_table = ::core::ptr::null_mut::<HashTable>();
         }
-        let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+        let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
             as *mut ::core::ffi::c_char)
             .offset((*ce).mutable_data__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void;
@@ -1520,7 +1520,7 @@ pub unsafe fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*op_array).static_variables_ptr__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -1532,7 +1532,7 @@ pub unsafe fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+                let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
                     as *mut ::core::ffi::c_char)
                     .offset((*op_array).static_variables_ptr__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void;
@@ -1800,9 +1800,9 @@ unsafe fn zend_check_finally_breakout(
                 && (dst_num >= (*(*op_array).try_catch_array.offset(i as isize)).finally_op
                     && dst_num <= (*(*op_array).try_catch_array.offset(i as isize)).finally_end)
             {
-                compiler_globals.in_compilation = true;
-                compiler_globals.active_op_array = op_array;
-                compiler_globals.zend_lineno =
+                (*compiler_globals.as_ptr()).in_compilation = true;
+                (*compiler_globals.as_ptr()).active_op_array = op_array;
+                (*compiler_globals.as_ptr()).zend_lineno =
                     (*(*op_array).opcodes.offset(op_num as isize)).lineno as ::core::ffi::c_int;
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
@@ -1814,9 +1814,9 @@ unsafe fn zend_check_finally_breakout(
                 && (dst_num > (*(*op_array).try_catch_array.offset(i as isize)).finally_end
                     || dst_num < (*(*op_array).try_catch_array.offset(i as isize)).finally_op)
             {
-                compiler_globals.in_compilation = true;
-                compiler_globals.active_op_array = op_array;
-                compiler_globals.zend_lineno =
+                (*compiler_globals.as_ptr()).in_compilation = true;
+                (*compiler_globals.as_ptr()).active_op_array = op_array;
+                (*compiler_globals.as_ptr()).zend_lineno =
                     (*(*op_array).opcodes.offset(op_num as isize)).lineno as ::core::ffi::c_int;
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
@@ -1833,7 +1833,7 @@ unsafe fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uint32_t {
     let mut array_offset: ::core::ffi::c_int = (*opline).op1.num as ::core::ffi::c_int;
     let mut jmp_to: *mut zend_brk_cont_element = ::core::ptr::null_mut::<zend_brk_cont_element>();
     loop {
-        jmp_to = compiler_globals
+        jmp_to = compiler_globals.get()
             .context
             .brk_cont_array
             .offset(array_offset as isize) as *mut zend_brk_cont_element;
@@ -2454,10 +2454,10 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
     if !((*op_array).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION) {
         return;
     }
-    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_EXTENDED_STMT as uint32_t) {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_EXTENDED_STMT as uint32_t) {
         zend_update_extended_stmts(op_array);
     }
-    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_HANDLE_OP_ARRAY as uint32_t) {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_HANDLE_OP_ARRAY as uint32_t) {
         if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_HANDLER as uint32_t) {
             zend_llist_apply_with_argument(
                 &raw mut zend_extensions,
@@ -2472,13 +2472,13 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
             );
         }
     }
-    if compiler_globals.context.vars_size != (*op_array).last_var {
+    if (*compiler_globals.as_ptr()).context.vars_size != (*op_array).last_var {
         (*op_array).vars = _erealloc(
             (*op_array).vars as *mut ::core::ffi::c_void,
             (::core::mem::size_of::<*mut zend_string>() as size_t)
                 .wrapping_mul((*op_array).last_var as size_t),
         ) as *mut *mut zend_string;
-        compiler_globals.context.vars_size = (*op_array).last_var;
+        (*compiler_globals.as_ptr()).context.vars_size = (*op_array).last_var;
     }
     (*op_array).opcodes = _erealloc(
         (*op_array).opcodes as *mut ::core::ffi::c_void,
@@ -2513,8 +2513,8 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
                 as isize,
         ) as *mut zval;
     }
-    compiler_globals.context.opcodes_size = (*op_array).last;
-    compiler_globals.context.literals_size = (*op_array).last_literal;
+    (*compiler_globals.as_ptr()).context.opcodes_size = (*op_array).last;
+    (*compiler_globals.as_ptr()).context.literals_size = (*op_array).last_literal;
     (*op_array).T = (*op_array).T.wrapping_add(
         (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as uint32_t,
@@ -2526,7 +2526,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
         let mut current_block_82: u64;
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_RECV_INIT => {
-                let mut val: *mut zval = (*compiler_globals.active_op_array)
+                let mut val: *mut zval = (*(*compiler_globals.as_ptr()).active_op_array)
                     .literals
                     .offset((*opline).op2.constant as isize);
                 if zval_get_type(val) as ::core::ffi::c_int == IS_CONSTANT_AST {
@@ -2660,7 +2660,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
                 current_block_82 = 8062065914618164218;
             }
             ZEND_SWITCH_LONG | ZEND_SWITCH_STRING | ZEND_MATCH => {
-                let mut jumptable: *mut HashTable = (*(*compiler_globals.active_op_array)
+                let mut jumptable: *mut HashTable = (*(*(*compiler_globals.as_ptr()).active_op_array)
                     .literals
                     .offset((*opline).op2.constant as isize))
                 .value

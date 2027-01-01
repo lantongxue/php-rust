@@ -577,14 +577,14 @@ pub unsafe fn zend_multibyte_set_script_encoding(
     mut encoding_list: *mut *const zend_encoding,
     mut encoding_list_size: size_t,
 ) -> zend_result {
-    if crate::zend_type_core::ptr_is_present(compiler_globals.script_encoding_list.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).script_encoding_list.is_null()) {
         free(
-            compiler_globals.script_encoding_list as *mut ::core::ffi::c_char
+            (*compiler_globals.as_ptr()).script_encoding_list as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void,
         );
     }
-    compiler_globals.script_encoding_list = encoding_list;
-    compiler_globals.script_encoding_list_size = encoding_list_size;
+    (*compiler_globals.as_ptr()).script_encoding_list = encoding_list;
+    (*compiler_globals.as_ptr()).script_encoding_list_size = encoding_list_size;
     return SUCCESS;
 }
 pub unsafe fn zend_multibyte_set_internal_encoding(

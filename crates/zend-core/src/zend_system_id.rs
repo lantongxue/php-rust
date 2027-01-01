@@ -473,7 +473,7 @@ pub unsafe fn zend_finalize_system_id() {
         }
         i += 1;
     }
-    let mut __ht: *const HashTable = compiler_globals.function_table;
+    let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).function_table;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

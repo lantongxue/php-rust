@@ -16166,11 +16166,11 @@ unsafe fn zend_yytnamerr(
     let mut toktype: *const ::core::ffi::c_char = yystr;
     let mut toktype_len: size_t = strlen(toktype);
     if crate::zend_type_core::ptr_is_present(yyres.is_null())
-        && (compiler_globals.parse_error as ::core::ffi::c_int) < 2 as ::core::ffi::c_int
+        && ((*compiler_globals.as_ptr()).parse_error as ::core::ffi::c_int) < 2 as ::core::ffi::c_int
     {
-        compiler_globals.parse_error = 2 as uint8_t;
+        (*compiler_globals.as_ptr()).parse_error = 2 as uint8_t;
     }
-    if compiler_globals.parse_error as ::core::ffi::c_int % 2 as ::core::ffi::c_int
+    if (*compiler_globals.as_ptr()).parse_error as ::core::ffi::c_int % 2 as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
         let mut buffer: [::core::ffi::c_char; 120] = [0; 120];
@@ -16179,7 +16179,7 @@ unsafe fn zend_yytnamerr(
         let mut tokcontent_end: *const ::core::ffi::c_uchar =
             ::core::ptr::null::<::core::ffi::c_uchar>();
         let mut tokcontent_len: size_t = 0;
-        compiler_globals.parse_error = compiler_globals.parse_error.wrapping_add(1);
+        (*compiler_globals.as_ptr()).parse_error = (*compiler_globals.as_ptr()).parse_error.wrapping_add(1);
         if *language_scanner_globals
             .yy_text
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -31162,7 +31162,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                     yyval = *yyvsp.offset((1 as ::core::ffi::c_int - yylen) as isize);
                     match yyn {
                         2 => {
-                            compiler_globals.ast =
+                            (*compiler_globals.as_ptr()).ast =
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast;
                             current_block = 16604056683184469225;
                         }
@@ -31277,7 +31277,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                         }
                         102 => {
                             yyval.ast = (*yyvsp.offset(-(2 as ::core::ffi::c_int) as isize)).ast;
-                            compiler_globals.doc_comment =
+                            (*compiler_globals.as_ptr()).doc_comment =
                                 (*yyvsp.offset(-(3 as ::core::ffi::c_int) as isize)).str_0;
                             current_block = 16604056683184469225;
                         }
@@ -31354,23 +31354,23 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(1 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+                            if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
                                 zend_string_release_ex(
-                                    compiler_globals.doc_comment as *mut zend_string,
+                                    (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
                                     false,
                                 );
-                                compiler_globals.doc_comment =
+                                (*compiler_globals.as_ptr()).doc_comment =
                                     ::core::ptr::null_mut::<zend_string>();
                             }
                             current_block = 16604056683184469225;
                         }
                         117 => {
-                            if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+                            if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
                                 zend_string_release_ex(
-                                    compiler_globals.doc_comment as *mut zend_string,
+                                    (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
                                     false,
                                 );
-                                compiler_globals.doc_comment =
+                                (*compiler_globals.as_ptr()).doc_comment =
                                     ::core::ptr::null_mut::<zend_string>();
                             }
                             current_block = 16604056683184469225;
@@ -31384,12 +31384,12 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         119 => {
-                            if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
+                            if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
                                 zend_string_release_ex(
-                                    compiler_globals.doc_comment as *mut zend_string,
+                                    (*compiler_globals.as_ptr()).doc_comment as *mut zend_string,
                                     false,
                                 );
-                                compiler_globals.doc_comment =
+                                (*compiler_globals.as_ptr()).doc_comment =
                                     ::core::ptr::null_mut::<zend_string>();
                             }
                             current_block = 16604056683184469225;
@@ -31863,7 +31863,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(5 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags =
+                            (*compiler_globals.as_ptr()).extra_fn_flags =
                                 (*yyvsp.offset(-(4 as ::core::ffi::c_int) as isize)).num
                                     as uint32_t;
                             current_block = 16604056683184469225;
@@ -31885,7 +31885,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         194 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         195 => {
@@ -31909,7 +31909,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         196 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         197 => {
@@ -31992,7 +31992,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         207 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         208 => {
@@ -32015,7 +32015,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         209 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         210 => {
@@ -32038,7 +32038,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         211 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         212 => {
@@ -32872,7 +32872,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(3 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags =
+                            (*compiler_globals.as_ptr()).extra_fn_flags =
                                 (*yyvsp.offset(-(2 as ::core::ffi::c_int) as isize)).num
                                     as uint32_t;
                             current_block = 16604056683184469225;
@@ -33303,7 +33303,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             }
                         }
                         385 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         386 => {
@@ -33326,7 +33326,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 ::core::ptr::null_mut::<zend_ast>(),
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags =
+                            (*compiler_globals.as_ptr()).extra_fn_flags =
                                 (*yyvsp.offset(-(2 as ::core::ffi::c_int) as isize)).num
                                     as uint32_t;
                             current_block = 16604056683184469225;
@@ -33522,7 +33522,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         409 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         410 => {
@@ -34188,7 +34188,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 ::core::ptr::null_mut::<zend_ast>(),
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
+                            (*compiler_globals.as_ptr()).extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
                             current_block = 16604056683184469225;
                         }
                         492 => {
@@ -34197,7 +34197,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
+                            (*compiler_globals.as_ptr()).extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
                             current_block = 16604056683184469225;
                         }
                         493 => {
@@ -34206,7 +34206,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                                 (*yyvsp.offset(-(2 as ::core::ffi::c_int) as isize)).ast,
                             );
-                            compiler_globals.extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
+                            (*compiler_globals.as_ptr()).extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
                             current_block = 16604056683184469225;
                         }
                         494 => {
@@ -34214,7 +34214,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 ZEND_AST_YIELD_FROM as ::core::ffi::c_int as zend_ast_kind,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             );
-                            compiler_globals.extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
+                            (*compiler_globals.as_ptr()).extra_fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
                             current_block = 16604056683184469225;
                         }
                         495 => {
@@ -34271,7 +34271,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(5 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags =
+                            (*compiler_globals.as_ptr()).extra_fn_flags =
                                 (*yyvsp.offset(-(4 as ::core::ffi::c_int) as isize)).num
                                     as uint32_t;
                             current_block = 16604056683184469225;
@@ -34293,27 +34293,27 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(5 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            compiler_globals.extra_fn_flags =
+                            (*compiler_globals.as_ptr()).extra_fn_flags =
                                 (*yyvsp.offset(-(3 as ::core::ffi::c_int) as isize)).num
                                     as uint32_t;
                             current_block = 16604056683184469225;
                         }
                         503 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         504 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         505 => {
-                            yyval.str_0 = compiler_globals.doc_comment;
-                            compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
+                            yyval.str_0 = (*compiler_globals.as_ptr()).doc_comment;
+                            (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
                             current_block = 16604056683184469225;
                         }
                         506 => {
-                            yyval.num = compiler_globals.extra_fn_flags as zend_ulong;
-                            compiler_globals.extra_fn_flags = 0 as uint32_t;
+                            yyval.num = (*compiler_globals.as_ptr()).extra_fn_flags as zend_ulong;
+                            (*compiler_globals.as_ptr()).extra_fn_flags = 0 as uint32_t;
                             current_block = 16604056683184469225;
                         }
                         507 => {
@@ -34408,7 +34408,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         520 => {
-                            yyval.num = compiler_globals.zend_lineno as zend_ulong;
+                            yyval.num = (*compiler_globals.as_ptr()).zend_lineno as zend_ulong;
                             current_block = 16604056683184469225;
                         }
                         521 => {
