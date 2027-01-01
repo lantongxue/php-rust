@@ -14884,15 +14884,14 @@ fn gperf_case_memcmp(
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     while php_zend_type_core::value_is_positive(n) {
         let fresh0 = s1;
         s1 = s1.wrapping_offset(1);
-        let mut c1: ::core::ffi::c_uchar = gperf_downcase[*fresh0 as ::core::ffi::c_uchar
+        let mut c1: ::core::ffi::c_uchar = gperf_downcase[php_zend_helpers::ptr_read(fresh0) as ::core::ffi::c_uchar
             as usize];
         let fresh1 = s2;
         s2 = s2.wrapping_offset(1);
-        let mut c2: ::core::ffi::c_uchar = gperf_downcase[*fresh1 as ::core::ffi::c_uchar
+        let mut c2: ::core::ffi::c_uchar = gperf_downcase[php_zend_helpers::ptr_read(fresh1) as ::core::ffi::c_uchar
             as usize];
         if c1 as ::core::ffi::c_int == c2 as ::core::ffi::c_int {
             n = n.wrapping_sub(1);
@@ -14902,7 +14901,6 @@ fn gperf_case_memcmp(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 #[inline]
 fn redis_readonly_hash(
     mut str: *const ::core::ffi::c_char,

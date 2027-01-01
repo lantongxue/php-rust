@@ -2999,21 +2999,19 @@ pub fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
     }
 }
 pub fn zend_gc_get_status(mut status: *mut zend_gc_status) {
-    unsafe {
-    (*status).active = (*gc_globals.as_ptr()).gc_active;
-    (*status).gc_protected = (*gc_globals.as_ptr()).gc_protected;
-    (*status).full = (*gc_globals.as_ptr()).gc_full;
-    (*status).runs = (*gc_globals.as_ptr()).gc_runs;
-    (*status).collected = (*gc_globals.as_ptr()).collected;
-    (*status).threshold = (*gc_globals.as_ptr()).gc_threshold;
-    (*status).buf_size = (*gc_globals.as_ptr()).buf_size;
-    (*status).num_roots = (*gc_globals.as_ptr()).num_roots;
-    (*status).application_time = zend_hrtime().wrapping_sub((*gc_globals.as_ptr()).activated_at);
-    (*status).collector_time = (*gc_globals.as_ptr()).collector_time;
-    (*status).dtor_time = (*gc_globals.as_ptr()).dtor_time;
-    (*status).free_time = (*gc_globals.as_ptr()).free_time;
+    php_zend_helpers::ptr_mut(status).active = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_active;
+    php_zend_helpers::ptr_mut(status).gc_protected = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_protected;
+    php_zend_helpers::ptr_mut(status).full = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_full;
+    php_zend_helpers::ptr_mut(status).runs = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_runs;
+    php_zend_helpers::ptr_mut(status).collected = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).collected;
+    php_zend_helpers::ptr_mut(status).threshold = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold;
+    (php_zend_helpers::ptr_read(status)).buf_size = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).buf_size;
+    (php_zend_helpers::ptr_read(status)).num_roots = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).num_roots;
+    (php_zend_helpers::ptr_read(status)).application_time = zend_hrtime().wrapping_sub((php_zend_helpers::ptr_read(gc_globals.as_ptr())).activated_at);
+    (php_zend_helpers::ptr_read(status)).collector_time = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).collector_time;
+    (php_zend_helpers::ptr_read(status)).dtor_time = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_time;
+    (php_zend_helpers::ptr_read(status)).free_time = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).free_time;
     }
-}
 pub fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
     unsafe {
     let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut (*executor_globals.as_ptr()).get_gc_buffer;

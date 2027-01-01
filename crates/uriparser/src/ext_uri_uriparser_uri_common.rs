@@ -62,28 +62,27 @@ pub fn uriFreeUriPathA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
-        let mut segWalk: *mut UriPathSegmentA = (*uri).pathHead;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).pathHead.is_null()) {
+        let mut segWalk: *mut UriPathSegmentA = php_zend_helpers::ptr_mut(uri).pathHead;
         while php_zend_type_core::ptr_is_present(segWalk.is_null()) {
-            let next: *mut UriPathSegmentA = (*segWalk).next as *mut UriPathSegmentA;
-            if (*uri).owner == URI_TRUE
-                && (*segWalk).text.first != (*segWalk).text.afterLast
+            let next: *mut UriPathSegmentA = php_zend_helpers::ptr_mut(segWalk).next as *mut UriPathSegmentA;
+            if php_zend_helpers::ptr_mut(uri).owner == URI_TRUE
+                && php_zend_helpers::ptr_mut(segWalk).text.first != php_zend_helpers::ptr_mut(segWalk).text.afterLast
             {
-                (*memory)
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*segWalk).text.first as *mut ::core::ffi::c_char
+                    php_zend_helpers::ptr_mut(segWalk).text.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*segWalk).text.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*segWalk).text.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
-            (*segWalk).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
-            (*memory)
+            php_zend_helpers::ptr_mut(segWalk).text.first = ::core::ptr::null::<::core::ffi::c_char>();
+            php_zend_helpers::ptr_mut(segWalk).text.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            php_zend_helpers::ptr_mut(segWalk).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
+            (php_zend_helpers::ptr_read(memory))
                 .free
                 .expect(
                     "non-null function pointer",
@@ -93,12 +92,11 @@ pub fn uriFreeUriPathA(
             );
             segWalk = next;
         }
-        (*uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
-        (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
+        php_zend_helpers::ptr_mut(uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
+        php_zend_helpers::ptr_mut(uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
     }
     return URI_SUCCESS;
     }
-}
 pub fn uriRangeEqualsA(
     mut a: *const UriTextRangeA,
     mut b: *const UriTextRangeA,
@@ -871,27 +869,26 @@ pub fn uriFreeUriPathW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
-        let mut segWalk: *mut UriPathSegmentW = (*uri).pathHead;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).pathHead.is_null()) {
+        let mut segWalk: *mut UriPathSegmentW = php_zend_helpers::ptr_mut(uri).pathHead;
         while php_zend_type_core::ptr_is_present(segWalk.is_null()) {
-            let next: *mut UriPathSegmentW = (*segWalk).next as *mut UriPathSegmentW;
-            if (*uri).owner == URI_TRUE
-                && (*segWalk).text.first != (*segWalk).text.afterLast
+            let next: *mut UriPathSegmentW = php_zend_helpers::ptr_mut(segWalk).next as *mut UriPathSegmentW;
+            if php_zend_helpers::ptr_mut(uri).owner == URI_TRUE
+                && php_zend_helpers::ptr_mut(segWalk).text.first != php_zend_helpers::ptr_mut(segWalk).text.afterLast
             {
-                (*memory)
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*segWalk).text.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                    php_zend_helpers::ptr_mut(segWalk).text.first as *mut wchar_t as *mut ::core::ffi::c_void,
                 );
             }
-            (*segWalk).text.first = ::core::ptr::null::<wchar_t>();
-            (*segWalk).text.afterLast = ::core::ptr::null::<wchar_t>();
-            (*segWalk).next = ::core::ptr::null_mut::<UriPathSegmentStructW>();
-            (*memory)
+            php_zend_helpers::ptr_mut(segWalk).text.first = ::core::ptr::null::<wchar_t>();
+            php_zend_helpers::ptr_mut(segWalk).text.afterLast = ::core::ptr::null::<wchar_t>();
+            php_zend_helpers::ptr_mut(segWalk).next = ::core::ptr::null_mut::<UriPathSegmentStructW>();
+            (php_zend_helpers::ptr_read(memory))
                 .free
                 .expect(
                     "non-null function pointer",
@@ -901,12 +898,11 @@ pub fn uriFreeUriPathW(
             );
             segWalk = next;
         }
-        (*uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
-        (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
+        php_zend_helpers::ptr_mut(uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
+        php_zend_helpers::ptr_mut(uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
     }
     return URI_SUCCESS;
     }
-}
 pub fn uriRangeEqualsW(
     mut a: *const UriTextRangeW,
     mut b: *const UriTextRangeW,

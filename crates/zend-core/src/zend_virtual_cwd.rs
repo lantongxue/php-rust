@@ -472,7 +472,6 @@ fn realpath_cache_key(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> zend_ulong {
-    unsafe {
     let mut h: zend_ulong = 0;
     let mut e: *const ::core::ffi::c_char = path.wrapping_offset(path_len as isize);
     h = 2166136261 as ::core::ffi::c_ulong as zend_ulong;
@@ -481,11 +480,10 @@ fn realpath_cache_key(
             as zend_ulong;
         let fresh6 = path;
         path = path.wrapping_offset(1);
-        h ^= *fresh6 as zend_ulong;
+        h ^= php_zend_helpers::ptr_read(fresh6) as zend_ulong;
     }
     return h;
     }
-}
 pub fn realpath_cache_clean() {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)

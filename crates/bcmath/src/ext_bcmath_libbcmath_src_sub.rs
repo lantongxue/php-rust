@@ -19,16 +19,15 @@ pub fn bc_sub(
     mut n2: bc_num,
     mut scale_min: size_t,
 ) -> bc_num {
-    unsafe {
     let mut diff: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if (*n1).n_sign as ::core::ffi::c_uint != (*n2).n_sign as ::core::ffi::c_uint {
+    if php_zend_helpers::ptr_mut(n1).n_sign as ::core::ffi::c_uint != php_zend_helpers::ptr_mut(n2).n_sign as ::core::ffi::c_uint {
         diff = _bc_do_add(n1, n2);
-        (*diff).n_sign = (*n1).n_sign;
+        php_zend_helpers::ptr_mut(diff).n_sign = php_zend_helpers::ptr_mut(n1).n_sign;
     } else {
         match _bc_do_compare(n1, n2, scale_min, false_0 != 0) as ::core::ffi::c_int {
             -1 => {
                 diff = _bc_do_sub(n2, n1);
-                (*diff).n_sign = (if (*n2).n_sign as ::core::ffi::c_uint
+                php_zend_helpers::ptr_mut(diff).n_sign = (if php_zend_helpers::ptr_mut(n2).n_sign as ::core::ffi::c_uint
                     == PLUS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
                     MINUS as ::core::ffi::c_int
@@ -38,17 +37,17 @@ pub fn bc_sub(
             }
             0 => {
                 let mut res_scale: size_t = if scale_min
-                    > (if (*n1).n_scale > (*n2).n_scale {
-                        (*n1).n_scale
+                    > (if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale {
+                        php_zend_helpers::ptr_mut(n1).n_scale
                     } else {
-                        (*n2).n_scale
+                        php_zend_helpers::ptr_mut(n2).n_scale
                     })
                 {
                     scale_min
-                } else if (*n1).n_scale > (*n2).n_scale {
-                    (*n1).n_scale
+                } else if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale {
+                    (php_zend_helpers::ptr_read(n1)).n_scale
                 } else {
-                    (*n2).n_scale
+                    (php_zend_helpers::ptr_read(n2)).n_scale
                 };
                 diff = _bc_new_num_ex(
                     1 as size_t,
@@ -58,14 +57,13 @@ pub fn bc_sub(
             }
             1 => {
                 diff = _bc_do_sub(n1, n2);
-                (*diff).n_sign = (*n1).n_sign;
+                (php_zend_helpers::ptr_read(diff)).n_sign = (php_zend_helpers::ptr_read(n1)).n_sign;
             }
             _ => {}
         }
     }
     return diff;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

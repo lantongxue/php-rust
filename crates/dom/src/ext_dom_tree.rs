@@ -945,28 +945,26 @@ fn php_dom_pre_insert_helper(
     mut newchild: xmlNodePtr,
     mut last: xmlNodePtr,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(insertion_point.is_null()) {
-        if php_zend_type_core::ptr_is_present((*parentNode).children.is_null()) {
-            (*newchild).prev = (*parentNode).last;
-            (*(*parentNode).last).next = newchild as *mut _xmlNode;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parentNode).children.is_null()) {
+            php_zend_helpers::ptr_mut(newchild).prev = php_zend_helpers::ptr_mut(parentNode).last;
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parentNode).last).next = newchild as *mut _xmlNode;
         } else {
-            (*parentNode).children = newchild as *mut _xmlNode;
+            php_zend_helpers::ptr_mut(parentNode).children = newchild as *mut _xmlNode;
         }
-        (*parentNode).last = last as *mut _xmlNode;
+        php_zend_helpers::ptr_mut(parentNode).last = last as *mut _xmlNode;
     } else {
-        (*last).next = insertion_point as *mut _xmlNode;
-        if php_zend_type_core::ptr_is_present((*insertion_point).prev.is_null()) {
-            (*(*insertion_point).prev).next = newchild as *mut _xmlNode;
-            (*newchild).prev = (*insertion_point).prev;
+        php_zend_helpers::ptr_mut(last).next = insertion_point as *mut _xmlNode;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(insertion_point).prev.is_null()) {
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(insertion_point).prev).next = newchild as *mut _xmlNode;
+            php_zend_helpers::ptr_mut(newchild).prev = (php_zend_helpers::ptr_read(insertion_point)).prev;
         }
-        (*insertion_point).prev = last as *mut _xmlNode;
-        if (*parentNode).children == insertion_point {
-            (*parentNode).children = newchild as *mut _xmlNode;
+        (php_zend_helpers::ptr_read(insertion_point)).prev = last as *mut _xmlNode;
+        if (php_zend_helpers::ptr_read(parentNode)).children == insertion_point {
+            (php_zend_helpers::ptr_read(parentNode)).children = newchild as *mut _xmlNode;
         }
     };
     }
-}
 fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*node)._private.is_null()) {

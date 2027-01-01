@@ -650,7 +650,6 @@ fn mbfl_filt_conv_output_hex(
     mut w: ::core::ffi::c_uint,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -660,7 +659,7 @@ fn mbfl_filt_conv_output_hex(
         if php_zend_type_core::value_is_nonzero(n) || php_zend_type_core::value_is_nonzero(nonzero as ::core::ffi::c_int) {
             nonzero = php_zend_type_core::value_is_nonzero(true_0);
             ret = Some(
-                (*filter)
+                (php_zend_helpers::ptr_read(filter))
                     .filter_function
                     .expect("non-null function pointer"),
             )
@@ -676,7 +675,7 @@ fn mbfl_filt_conv_output_hex(
     }
     if !nonzero {
         ret = Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .filter_function
                 .expect("non-null function pointer"),
         )
@@ -684,7 +683,6 @@ fn mbfl_filt_conv_output_hex(
     }
     return ret;
     }
-}
 #[no_mangle]
 pub extern "C" fn mbfl_filt_conv_illegal_output(
     mut c: ::core::ffi::c_int,

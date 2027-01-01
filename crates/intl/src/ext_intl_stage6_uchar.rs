@@ -1009,7 +1009,6 @@ pub fn php_uchar_minit(
     _type: ::core::ffi::c_int,
     _module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let ce = register_internal_class(
         b"IntlChar\0",
         &raw const CLASS_INTLCHAR_METHODS as *const zend_function_entry,
@@ -1023,8 +1022,7 @@ pub fn php_uchar_minit(
     declare_long_const(ce, INTLCHAR_CONSTS[1].0, INTLCHAR_CONSTS[1].1);
     declare_double_const(ce, b"NO_NUMERIC_VALUE\0", -123456789.0);
     for (name, value) in &INTLCHAR_CONSTS[2..] {
-        declare_long_const(ce, name, *value);
+        declare_long_const(ce, name, php_zend_helpers::ptr_read(value));
     }
     SUCCESS
     }
-}

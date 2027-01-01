@@ -1200,22 +1200,20 @@ fn zend_strnieq(
     mut ptr2: *const ::core::ffi::c_char,
     mut num: size_t,
 ) -> bool {
-    unsafe {
     let mut end: *const ::core::ffi::c_char = ptr1.wrapping_offset(num as isize);
     while ptr1 < end {
         let fresh1 = ptr1;
         ptr1 = ptr1.wrapping_offset(1);
         let fresh2 = ptr2;
         ptr2 = ptr2.wrapping_offset(1);
-        if zend_tolower_map[*fresh1 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
-            != zend_tolower_map[*fresh2 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
+        if zend_tolower_map[php_zend_helpers::ptr_read(fresh1) as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
+            != zend_tolower_map[php_zend_helpers::ptr_read(fresh2) as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
         {
             return false;
         }
     }
     return true;
     }
-}
 #[inline(always)]
 fn zend_memnistr(
     mut haystack: *const ::core::ffi::c_char,

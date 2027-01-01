@@ -52,12 +52,11 @@ fn eatquote(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_uchar {
-    unsafe {
     let mut quote: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while uc < ue {
         let fresh1 = uc;
         uc = uc.wrapping_offset(1);
-        let mut c: ::core::ffi::c_uchar = *fresh1;
+        let mut c: ::core::ffi::c_uchar = php_zend_helpers::ptr_read(fresh1);
         if c as ::core::ffi::c_int != '"' as i32 {
             if php_zend_type_core::value_is_nonzero(quote) {
                 uc = uc.wrapping_offset(-1);
@@ -71,7 +70,6 @@ fn eatquote(
     }
     return ue;
     }
-}
 fn csv_parse(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,

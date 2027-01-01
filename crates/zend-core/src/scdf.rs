@@ -280,31 +280,29 @@ pub extern "C" fn scdf_mark_edge_feasible(
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) {
-    unsafe {
-    let mut edge: uint32_t = scdf_edge(&raw const (*(*scdf).ssa).cfg, from, to);
-    if zend_bitset_in((*scdf).feasible_edges, edge) {
+    let mut edge: uint32_t = scdf_edge(&raw const php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(scdf).ssa).cfg, from, to);
+    if zend_bitset_in(php_zend_helpers::ptr_mut(scdf).feasible_edges, edge) {
         return;
     }
-    zend_bitset_incl((*scdf).feasible_edges, edge);
-    if !zend_bitset_in((*scdf).executable_blocks, to as uint32_t) {
-        !zend_bitset_in((*scdf).block_worklist, to as uint32_t);
-        zend_bitset_incl((*scdf).block_worklist, to as uint32_t);
+    zend_bitset_incl(php_zend_helpers::ptr_mut(scdf).feasible_edges, edge);
+    if !zend_bitset_in(php_zend_helpers::ptr_mut(scdf).executable_blocks, to as uint32_t) {
+        !zend_bitset_in(php_zend_helpers::ptr_mut(scdf).block_worklist, to as uint32_t);
+        zend_bitset_incl(php_zend_helpers::ptr_mut(scdf).block_worklist, to as uint32_t);
     } else {
         let mut ssa_block: *mut zend_ssa_block =
-            (*(*scdf).ssa).blocks.offset(to as isize) as *mut zend_ssa_block;
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(scdf).ssa).blocks.wrapping_offset(to as isize) as *mut zend_ssa_block;
         let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
-        phi = (*ssa_block).phis;
+        phi = php_zend_helpers::ptr_mut(ssa_block).phis;
         while crate::zend_type_core::ptr_is_present(phi.is_null()) {
-            zend_bitset_excl((*scdf).phi_var_worklist, (*phi).ssa_var as uint32_t);
-            (*scdf)
+            zend_bitset_excl(php_zend_helpers::ptr_mut(scdf).phi_var_worklist, php_zend_helpers::ptr_mut(phi).ssa_var as uint32_t);
+            (php_zend_helpers::ptr_read(scdf))
                 .handlers
                 .visit_phi
                 .expect("non-null function pointer")(scdf as *mut _scdf_ctx, phi);
-            phi = (*phi).next;
+            phi = (php_zend_helpers::ptr_read(phi)).next;
         }
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn scdf_init(
     mut ctx: *mut zend_optimizer_ctx,

@@ -13,31 +13,29 @@ pub fn bc_is_zero_for_scale(
     mut num: bc_num,
     mut scale: size_t,
 ) -> bool {
-    unsafe {
     let mut count: size_t = 0;
     let mut nptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if num == (*bcmath_globals.as_ptr())._zero_ {
+    if num == php_zend_helpers::ptr_mut(bcmath_globals.as_ptr())._zero_ {
         return true_0 != 0;
     }
-    if scale > (*num).n_scale {
-        scale = (*num).n_scale;
+    if scale > php_zend_helpers::ptr_mut(num).n_scale {
+        scale = php_zend_helpers::ptr_mut(num).n_scale;
     }
-    count = (*num).n_len.wrapping_add(scale);
-    nptr = (*num).n_value;
+    count = php_zend_helpers::ptr_mut(num).n_len.wrapping_add(scale);
+    nptr = php_zend_helpers::ptr_mut(num).n_value;
     while php_zend_type_core::value_is_positive(count)
         && {
             let fresh0 = nptr;
-            nptr = nptr.offset(1);
-            php_zend_type_core::value_is_zero(*fresh0 as ::core::ffi::c_int)
+            nptr = nptr.wrapping_offset(1);
+            php_zend_type_core::value_is_zero(php_zend_helpers::ptr_read(fresh0) as ::core::ffi::c_int)
         }
     {
         count = count.wrapping_sub(1);
     }
     return php_zend_type_core::value_is_zero(count);
     }
-}
 pub fn bc_is_zero(mut num: bc_num) -> bool {
     return bc_is_zero_for_scale(num, php_zend_helpers::ptr_ref(num).n_scale);
     }

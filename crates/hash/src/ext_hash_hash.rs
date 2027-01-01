@@ -1030,21 +1030,19 @@ fn one_from_buffer(
     mut sz: size_t,
     mut buf: *const ::core::ffi::c_uchar,
 ) -> uint64_t {
-    unsafe {
     if sz == 2 as size_t {
         let mut x: *const uint16_t = buf as *const uint16_t;
-        return *x as uint64_t;
+        return php_zend_helpers::ptr_read(x) as uint64_t;
     } else if sz == 4 as size_t {
         let mut x_0: *const uint32_t = buf as *const uint32_t;
-        return *x_0 as uint64_t;
+        return php_zend_helpers::ptr_read(x_0) as uint64_t;
     } else if sz == 8 as size_t {
         let mut x_1: *const uint64_t = buf as *const uint64_t;
-        return *x_1;
+        return php_zend_helpers::ptr_read(x_1);
     } else {
-        return *buf as uint64_t;
+        return php_zend_helpers::ptr_read(buf) as uint64_t;
     };
     }
-}
 fn one_to_buffer(
     mut sz: size_t,
     mut buf: *mut ::core::ffi::c_uchar,

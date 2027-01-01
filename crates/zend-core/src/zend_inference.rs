@@ -12739,11 +12739,10 @@ fn result_may_be_separated(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) -> bool {
-    unsafe {
-    let mut tmp_var: ::core::ffi::c_int = (*ssa_op).result_def;
+    let mut tmp_var: ::core::ffi::c_int = php_zend_helpers::ptr_mut(ssa_op).result_def;
     let mut current_block_5: u64;
-    if (*(*ssa).vars.offset(tmp_var as isize)).use_chain >= 0 as ::core::ffi::c_int
-        && (*(*ssa).vars.offset(tmp_var as isize)).phi_use_chain.is_null()
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(tmp_var as isize)).use_chain >= 0 as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(tmp_var as isize)).phi_use_chain.is_null()
     {
         current_block_5 = 792017965103506125;
     } else {
@@ -12751,12 +12750,12 @@ fn result_may_be_separated(
     }
     match current_block_5 {
         792017965103506125 => {
-            let mut use_op: *mut zend_ssa_op = (*ssa)
+            let mut use_op: *mut zend_ssa_op = (php_zend_helpers::ptr_read(ssa))
                 .ops
-                .offset((*(*ssa).vars.offset(tmp_var as isize)).use_chain as isize)
+                .wrapping_offset(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(tmp_var as isize)).use_chain as isize)
                 as *mut zend_ssa_op;
             let mut current_block_3: u64;
-            if use_op == ssa_op.offset(1 as ::core::ffi::c_int as isize) {
+            if use_op == ssa_op.wrapping_offset(1 as ::core::ffi::c_int as isize) {
                 current_block_3 = 12237857397564741460;
             } else {
                 current_block_3 = 735147466149431745;
@@ -12764,10 +12763,10 @@ fn result_may_be_separated(
             match current_block_3 {
                 12237857397564741460 => {
                     let mut current_block_1: u64;
-                    if (*use_op).op1_use == tmp_var
-                        && (*use_op).op1_use_chain < 0 as ::core::ffi::c_int
-                        || (*use_op).op2_use == tmp_var
-                            && (*use_op).op2_use_chain < 0 as ::core::ffi::c_int
+                    if php_zend_helpers::ptr_mut(use_op).op1_use == tmp_var
+                        && php_zend_helpers::ptr_mut(use_op).op1_use_chain < 0 as ::core::ffi::c_int
+                        || php_zend_helpers::ptr_mut(use_op).op2_use == tmp_var
+                            && php_zend_helpers::ptr_mut(use_op).op2_use_chain < 0 as ::core::ffi::c_int
                     {
                         current_block_1 = 8258075665625361029;
                     } else {
@@ -12785,7 +12784,6 @@ fn result_may_be_separated(
     }
     return true;
     }
-}
 #[inline(always)]
 fn _zend_update_type_info(
     mut op_array: *const zend_op_array,

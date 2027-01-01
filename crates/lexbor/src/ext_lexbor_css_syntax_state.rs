@@ -611,20 +611,18 @@ fn lxb_css_syntax_state_delim_set_cp(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
     let mut cp: lxb_codepoint_t = 0;
-    if (*data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
+    if (php_zend_helpers::ptr_read(data) as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh11 = data;
-        data = data.offset(1);
-        cp = *fresh11 as lxb_codepoint_t;
+        data = data.wrapping_offset(1);
+        cp = php_zend_helpers::ptr_read(fresh11) as lxb_codepoint_t;
     } else {
         cp = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
     }
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_DELIM;
-    (*(token as *mut lxb_css_syntax_token_delim_t)).character = cp;
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_DELIM;
+    php_zend_helpers::ptr_mut((token as *mut lxb_css_syntax_token_delim_t)).character = cp;
     return data;
     }
-}
 pub fn lxb_css_syntax_state_delim(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,

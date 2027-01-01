@@ -807,10 +807,9 @@ pub fn ps_gc_files(
 pub fn ps_create_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
-    unsafe {
     let mut sid: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut maxfail: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-    let mut data: *mut ps_files = *mod_data as *mut ps_files;
+    let mut data: *mut ps_files = php_zend_helpers::ptr_read(mod_data) as *mut ps_files;
     loop {
         sid = php_session_create_id(&raw mut data as *mut *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_absent(sid.is_null()) {
@@ -838,7 +837,6 @@ pub fn ps_create_sid_files(
     }
     return sid;
     }
-}
 pub fn ps_validate_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,

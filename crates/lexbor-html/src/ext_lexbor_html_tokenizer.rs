@@ -764,38 +764,36 @@ pub fn lxb_html_tokenizer_attrs_destroy(
 pub extern "C" fn lxb_html_tokenizer_begin(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> lxb_status_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*tkz).tags.is_null()) {
-        (*tkz).status = lxb_html_tokenizer_tags_make(tkz, 256 as size_t);
-        if (*tkz).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-            return (*tkz).status;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(tkz).tags.is_null()) {
+        php_zend_helpers::ptr_mut(tkz).status = lxb_html_tokenizer_tags_make(tkz, 256 as size_t);
+        if php_zend_helpers::ptr_mut(tkz).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+            return php_zend_helpers::ptr_mut(tkz).status;
         }
-        (*tkz).opt
+        php_zend_helpers::ptr_mut(tkz).opt
             |= LXB_HTML_TOKENIZER_OPT_TAGS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t;
     }
-    if php_zend_type_core::ptr_is_absent((*tkz).attrs.is_null()) {
-        (*tkz).status = lxb_html_tokenizer_attrs_make(tkz, 256 as size_t);
-        if (*tkz).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-            return (*tkz).status;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(tkz).attrs.is_null()) {
+        php_zend_helpers::ptr_mut(tkz).status = lxb_html_tokenizer_attrs_make(tkz, 256 as size_t);
+        if php_zend_helpers::ptr_mut(tkz).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+            return php_zend_helpers::ptr_mut(tkz).status;
         }
-        (*tkz).opt
+        php_zend_helpers::ptr_mut(tkz).opt
             |= LXB_HTML_TOKENIZER_OPT_ATTRS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t;
     }
-    if php_zend_type_core::ptr_is_absent((*tkz).attrs_mraw.is_null()) {
-        (*tkz).attrs_mraw = (*tkz).mraw;
-        (*tkz).opt
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(tkz).attrs_mraw.is_null()) {
+        php_zend_helpers::ptr_mut(tkz).attrs_mraw = (php_zend_helpers::ptr_read(tkz)).mraw;
+        (php_zend_helpers::ptr_read(tkz)).opt
             |= LXB_HTML_TOKENIZER_OPT_ATTRS_MRAW_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t;
     }
-    (*tkz).token = lxb_html_token_create((*tkz).dobj_token);
-    if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
+    (php_zend_helpers::ptr_read(tkz)).token = lxb_html_token_create((php_zend_helpers::ptr_read(tkz)).dobj_token);
+    if php_zend_type_core::ptr_is_absent((php_zend_helpers::ptr_read(tkz)).token.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 static lxb_html_tkz_validate_ctl: [lxb_char_t; 256] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     1 as ::core::ffi::c_int as lxb_char_t,

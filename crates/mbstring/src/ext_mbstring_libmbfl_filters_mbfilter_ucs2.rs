@@ -320,33 +320,32 @@ pub fn mbfl_filt_conv_ucs2_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*filter).status == 0 as ::core::ffi::c_int {
-        (*filter).status = 1 as ::core::ffi::c_int;
-        (*filter).cache = c & 0xff as ::core::ffi::c_int;
+    if php_zend_helpers::ptr_mut(filter).status == 0 as ::core::ffi::c_int {
+        php_zend_helpers::ptr_mut(filter).status = 1 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut(filter).cache = c & 0xff as ::core::ffi::c_int;
     } else {
-        (*filter).status = 0 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
         let mut n: ::core::ffi::c_int =
-            (*filter).cache << 8 as ::core::ffi::c_int | c & 0xff as ::core::ffi::c_int;
+            php_zend_helpers::ptr_mut(filter).cache << 8 as ::core::ffi::c_int | c & 0xff as ::core::ffi::c_int;
         if n == 0xfffe as ::core::ffi::c_int {
-            (*filter).filter_function = Some(
+            php_zend_helpers::ptr_mut(filter).filter_function = Some(
                 mbfl_filt_conv_ucs2le_wchar
                    ,
             )
                ;
         } else {
-            (*filter).filter_function = Some(
+            php_zend_helpers::ptr_mut(filter).filter_function = Some(
                 mbfl_filt_conv_ucs2be_wchar
                    ,
             )
                ;
             if n != 0xfeff as ::core::ffi::c_int {
                 if Some(
-                    (*filter)
+                    (php_zend_helpers::ptr_read(filter))
                         .output_function
                         .expect("non-null function pointer"),
                 )
-                .expect("non-null function pointer")(n, (*filter).data)
+                .expect("non-null function pointer")(n, php_zend_helpers::ptr_mut(filter).data)
                     < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -356,7 +355,6 @@ pub fn mbfl_filt_conv_ucs2_wchar(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn mbfl_filt_conv_ucs2be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

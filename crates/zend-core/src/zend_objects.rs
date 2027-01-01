@@ -394,23 +394,21 @@ fn _zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
-    unsafe {
-    zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
-    (*object).gc.u.type_info = GC_OBJECT as uint32_t;
-    (*object).ce = ce as *mut zend_class_entry;
-    (*object).extra_flags = 0 as uint32_t;
-    (*object).handlers = (*ce).default_object_handlers;
-    (*object).properties = ::core::ptr::null_mut::<HashTable>();
+    zend_gc_set_refcount(&mut php_zend_helpers::ptr_mut(object).gc, 1 as uint32_t);
+    php_zend_helpers::ptr_mut(object).gc.u.type_info = GC_OBJECT as uint32_t;
+    php_zend_helpers::ptr_mut(object).ce = ce as *mut zend_class_entry;
+    php_zend_helpers::ptr_mut(object).extra_flags = 0 as uint32_t;
+    php_zend_helpers::ptr_mut(object).handlers = php_zend_helpers::ptr_mut(ce).default_object_handlers;
+    php_zend_helpers::ptr_mut(object).properties = ::core::ptr::null_mut::<HashTable>();
     zend_objects_store_put(object);
-    if ((*ce).ce_flags & ((1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int) as uint32_t != 0)
+    if (php_zend_helpers::ptr_mut(ce).ce_flags & ((1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int) as uint32_t != 0)
     {
-        let mut guard_value: *mut zval = (&raw mut (*object).properties_table as *mut zval)
-            .offset((*(*object).ce).default_properties_count as isize);
-        (*guard_value).u1.type_info = IS_UNDEF as uint32_t;
-        (*guard_value).u2.guard = 0 as uint32_t;
+        let mut guard_value: *mut zval = (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+            .wrapping_offset(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).ce).default_properties_count as isize);
+        php_zend_helpers::ptr_mut(guard_value).u1.type_info = IS_UNDEF as uint32_t;
+        (php_zend_helpers::ptr_read(guard_value)).u2.guard = 0 as uint32_t;
     }
     }
-}
 #[no_mangle]
 pub fn zend_object_std_init(
     mut object: *mut zend_object,

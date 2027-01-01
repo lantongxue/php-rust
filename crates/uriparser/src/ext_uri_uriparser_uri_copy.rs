@@ -62,47 +62,45 @@ fn uriPreventLeakageAfterCopyA(
     mut revertMask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
     uriPreventLeakageA(uri, revertMask, memory);
-    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
-        (*memory)
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).hostData.ip4.is_null()) {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
-    } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
-        (*memory)
+        php_zend_helpers::ptr_mut(uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).hostData.ip6.is_null()) {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).hostData.ip6 as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(uri).hostData.ip6 as *mut ::core::ffi::c_void,
         );
-        (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
+        php_zend_helpers::ptr_mut(uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
     if revertMask & URI_NORMALIZE_PORT as ::core::ffi::c_int as ::core::ffi::c_uint != 0
     {
-        if (*uri).portText.first != (*uri).portText.afterLast {
-            (*memory)
+        if php_zend_helpers::ptr_mut(uri).portText.first != php_zend_helpers::ptr_mut(uri).portText.afterLast {
+            (php_zend_helpers::ptr_read(memory))
                 .free
                 .expect(
                     "non-null function pointer",
                 )(
                 memory as *mut UriMemoryManagerStruct,
-                (*uri).portText.first as *mut ::core::ffi::c_char
+                php_zend_helpers::ptr_mut(uri).portText.first as *mut ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
             );
         }
-        (*uri).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
-        (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+        php_zend_helpers::ptr_mut(uri).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
+        php_zend_helpers::ptr_mut(uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     }
     }
-}
 pub fn uriCopyUriMmA(
     mut destUri: *mut UriUriA,
     mut sourceUri: *const UriUriA,

@@ -2648,47 +2648,45 @@ fn mbfl_filt_conv_wchar_2022jp_mobile(
 fn mbfl_filt_conv_wchar_2022jp_mobile_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*filter).status & 0xff00 as ::core::ffi::c_int != 0 {
+    if php_zend_helpers::ptr_mut(filter).status & 0xff00 as ::core::ffi::c_int != 0 {
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(0x1b as ::core::ffi::c_int, (*filter).data);
+        .expect("non-null function pointer")(0x1b as ::core::ffi::c_int, php_zend_helpers::ptr_mut(filter).data);
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")('(' as i32, (*filter).data);
+        .expect("non-null function pointer")('(' as i32, php_zend_helpers::ptr_mut(filter).data);
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")('B' as i32, (*filter).data);
+        .expect("non-null function pointer")('B' as i32, php_zend_helpers::ptr_mut(filter).data);
     }
-    let mut c1: ::core::ffi::c_int = (*filter).cache;
-    if (*filter).status & 0xff as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+    let mut c1: ::core::ffi::c_int = php_zend_helpers::ptr_mut(filter).cache;
+    if php_zend_helpers::ptr_mut(filter).status & 0xff as ::core::ffi::c_int == 1 as ::core::ffi::c_int
         && (c1 == '#' as i32 || c1 >= '0' as i32 && c1 <= '9' as i32)
     {
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(c1, (*filter).data);
+        .expect("non-null function pointer")(c1, php_zend_helpers::ptr_mut(filter).data);
     }
-    (*filter).cache = 0 as ::core::ffi::c_int;
-    (*filter).status = (*filter).cache;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    php_zend_helpers::ptr_mut(filter).cache = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(filter).status = php_zend_helpers::ptr_mut(filter).cache;
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")((php_zend_helpers::ptr_read(filter)).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn mb_iso2022jp_kddi_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -6864,58 +6862,56 @@ fn mbfl_filt_conv_wchar_cp50222(
 fn mbfl_filt_conv_wchar_cp50222_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*filter).status & 0xff00 as ::core::ffi::c_int == 0x500 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(filter).status & 0xff00 as ::core::ffi::c_int == 0x500 as ::core::ffi::c_int {
         if Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(0xf as ::core::ffi::c_int, (*filter).data)
+        .expect("non-null function pointer")(0xf as ::core::ffi::c_int, php_zend_helpers::ptr_mut(filter).data)
             < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
         }
-    } else if (*filter).status & 0xff00 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    } else if php_zend_helpers::ptr_mut(filter).status & 0xff00 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
         if Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(0x1b as ::core::ffi::c_int, (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(0x28 as ::core::ffi::c_int, (*filter).data)
+        .expect("non-null function pointer")(0x1b as ::core::ffi::c_int, php_zend_helpers::ptr_mut(filter).data)
             < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
         }
         if Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(0x42 as ::core::ffi::c_int, (*filter).data)
+        .expect("non-null function pointer")(0x28 as ::core::ffi::c_int, php_zend_helpers::ptr_mut(filter).data)
+            < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if Some(
+            (php_zend_helpers::ptr_read(filter))
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(0x42 as ::core::ffi::c_int, php_zend_helpers::ptr_mut(filter).data)
             < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    (*filter).status = 0 as ::core::ffi::c_int;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub const ASCII_2: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const JISX_0201_LATIN_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const JISX_0201_KANA_0: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
