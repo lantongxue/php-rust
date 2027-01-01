@@ -388,11 +388,9 @@ fn incomplete_class_has_property(
     mut check_empty: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
     incomplete_class_message(object);
     return 0 as ::core::ffi::c_int;
     }
-}
 fn incomplete_class_get_method(
     mut object: *mut *mut zend_object,
     mut method: *mut zend_string,

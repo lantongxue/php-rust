@@ -639,7 +639,6 @@ pub fn uriNormalizeSyntaxExMmA(
     mut mask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
@@ -652,7 +651,6 @@ pub fn uriNormalizeSyntaxExMmA(
         memory,
     );
     }
-}
 
 fn uriPastLeadingZerosA(
     mut first: *const ::core::ffi::c_char,

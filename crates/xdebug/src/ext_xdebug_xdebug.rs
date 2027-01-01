@@ -3409,7 +3409,6 @@ pub fn zm_shutdown_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
@@ -3435,7 +3434,6 @@ pub fn zm_shutdown_xdebug(
     php_xdebug_shutdown_globals(xdebug_globals.as_ptr());
     return SUCCESS;
     }
-}
 fn xdebug_init_auto_globals() {
     unsafe {
     zend_is_auto_global_str(
@@ -3565,7 +3563,6 @@ pub fn zm_activate_xdebug(
     }
 }
 pub fn zm_post_zend_deactivate_xdebug() -> zend_result {
-    unsafe {
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
@@ -3618,7 +3615,6 @@ pub fn zm_post_zend_deactivate_xdebug() -> zend_result {
     xdebug_library_post_deactivate();
     return SUCCESS;
     }
-}
 pub fn zm_deactivate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3707,7 +3703,6 @@ pub fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
 pub fn xdebug_zend_startup(
     mut extension: *mut zend_extension,
 ) -> ::core::ffi::c_int {
-    unsafe {
     xdebug_library_zend_startup();
     xdebug_debugger_zend_startup();
     zend_xdebug_initialised.set(1 as ::core::ffi::c_int);
@@ -3717,7 +3712,6 @@ pub fn xdebug_zend_startup(
     ));
     return zend_startup_module(xdebug_module_entry.as_ptr()) as ::core::ffi::c_int;
     }
-}
 fn xdebug_post_startup() -> zend_result {
     unsafe {
     if xdebug_orig_post_startup_cb.get().is_some() {
@@ -3735,11 +3729,9 @@ fn xdebug_post_startup() -> zend_result {
     }
 }
 pub fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
-    unsafe {
     xdebug_debugger_zend_shutdown();
     xdebug_library_zend_shutdown();
     }
-}
 pub fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return;

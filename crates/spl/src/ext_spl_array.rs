@@ -980,14 +980,12 @@ fn spl_array_object_new_ex(
 fn spl_array_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return spl_array_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<zend_object>(),
         0 as ::core::ffi::c_int,
     );
     }
-}
 fn spl_array_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
     unsafe {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -1423,10 +1421,8 @@ fn spl_array_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
     return spl_array_read_dimension_ex(1 as ::core::ffi::c_int, object, offset, type_0, rv);
     }
-}
 fn spl_array_write_dimension_ex(
     mut check_inherited: ::core::ffi::c_int,
     mut object: *mut zend_object,
@@ -1507,10 +1503,8 @@ fn spl_array_write_dimension(
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    unsafe {
     spl_array_write_dimension_ex(1 as ::core::ffi::c_int, object, offset, value);
     }
-}
 fn spl_array_unset_dimension_ex(
     mut check_inherited: ::core::ffi::c_int,
     mut object: *mut zend_object,
@@ -1592,10 +1586,8 @@ fn spl_array_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
-    unsafe {
     spl_array_unset_dimension_ex(1 as ::core::ffi::c_int, object, offset);
     }
-}
 fn spl_array_has_dimension_ex(
     mut check_inherited: bool,
     mut object: *mut zend_object,
@@ -1693,11 +1685,9 @@ fn spl_array_has_dimension(
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return spl_array_has_dimension_ex(true_0 != 0, object, offset, check_empty)
         as ::core::ffi::c_int;
     }
-}
 pub fn zim_ArrayObject_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1458,10 +1458,8 @@ fn php_ifd_get16s(
     mut Short: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_short {
-    unsafe {
     return php_ifd_get16u(Short, motorola_intel) as ::core::ffi::c_short;
     }
-}
 fn php_ifd_get32s(
     mut Long: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
@@ -1502,11 +1500,9 @@ fn php_ifd_get32u(
     mut Long: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     return php_ifd_get32s(Long, motorola_intel) as ::core::ffi::c_uint
         & 0xffffffff as ::core::ffi::c_uint;
     }
-}
 fn php_handle_tiff(
     mut stream: *mut php_stream,
     mut info: *mut zval,
@@ -3076,18 +3072,14 @@ pub fn zif_getimagesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_getimagesize_from_any(execute_data, return_value, FROM_PATH);
     }
-}
 pub fn zif_getimagesizefromstring(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_getimagesize_from_any(execute_data, return_value, FROM_DATA);
     }
-}
 pub fn zm_startup_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

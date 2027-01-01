@@ -1507,11 +1507,9 @@ pub fn xdebug_abort_debugger() {
     }
 }
 pub fn xdebug_restart_debugger() {
-    unsafe {
     xdebug_abort_debugger();
     xdebug_init_debugger();
     }
-}
 pub fn xdebug_mark_debug_connection_active() {
     unsafe {
     (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int

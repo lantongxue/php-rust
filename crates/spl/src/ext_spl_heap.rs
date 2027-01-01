@@ -1359,14 +1359,12 @@ fn spl_heap_object_new_ex(
 fn spl_heap_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return spl_heap_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<zend_object>(),
         0 as ::core::ffi::c_int,
     );
     }
-}
 fn spl_heap_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
     unsafe {
     let mut new_object: *mut zend_object = spl_heap_object_new_ex(
@@ -2841,10 +2839,8 @@ pub fn zim_SplPriorityQueue___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_heap_serialize_internal(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_SplPriorityQueue___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2991,10 +2987,8 @@ pub fn zim_SplHeap___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_heap_serialize_internal(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_SplHeap___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

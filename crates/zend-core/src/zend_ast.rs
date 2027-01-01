@@ -923,7 +923,6 @@ pub(crate) fn zend_ast_create_binary_op(
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
     return zend_ast_create_ex_2(
         ZEND_AST_BINARY_OP as ::core::ffi::c_int as zend_ast_kind,
         opcode as zend_ast_attr,
@@ -931,7 +930,6 @@ pub(crate) fn zend_ast_create_binary_op(
         op1,
     );
     }
-}
 pub const ZEND_ADD: ::core::ffi::c_int = 1;
 pub const ZEND_SUB: ::core::ffi::c_int = 2;
 pub const ZEND_MUL: ::core::ffi::c_int = 3;
@@ -1030,10 +1028,8 @@ pub fn zend_ast_create_zval_with_lineno(
     mut zv: *const zval,
     mut lineno: uint32_t,
 ) -> *mut zend_ast {
-    unsafe {
     return zend_ast_create_zval_int(zv, 0 as uint32_t, lineno);
     }
-}
 pub fn zend_ast_create_zval_ex(
     mut zv: *const zval,
     mut attr: zend_ast_attr,

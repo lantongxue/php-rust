@@ -1282,11 +1282,9 @@ fn zm_shutdown_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_socket_sendrecvmsg_shutdown(type_0, module_number);
     return SUCCESS;
     }
-}
 fn zm_info_sockets(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();

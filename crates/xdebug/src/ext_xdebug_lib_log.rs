@@ -2118,7 +2118,6 @@ fn print_trace_information() {
     }
 }
 fn xdebug_display_all_info() {
-    unsafe {
     print_html_header();
     xdebug_print_info();
     print_diagnostic_log();
@@ -2129,7 +2128,6 @@ fn xdebug_display_all_info() {
     xdebug_print_settings();
     print_html_footer();
     }
-}
 fn info_modes_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

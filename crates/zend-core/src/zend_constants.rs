@@ -502,14 +502,12 @@ fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
-    unsafe {
     // pure-Rust line: lookup decisions in forbid zend_type_core.
     if crate::zend_type_core::special_const_len_gate(name_len) {
         return _zend_get_special_const(name, name_len);
     }
     return ::core::ptr::null_mut::<zend_constant>();
     }
-}
 pub const IS_CONSTANT_VISITED_MARK: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 static null_const: php_zend_helpers::SyncCell<*mut zend_constant> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_constant>() as *mut zend_constant);
 static false_const: php_zend_helpers::SyncCell<*mut zend_constant> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_constant>() as *mut zend_constant);

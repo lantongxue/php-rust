@@ -1095,10 +1095,8 @@ pub fn php_socket_sendrecvmsg_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
     destroy_ancillary_registry();
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

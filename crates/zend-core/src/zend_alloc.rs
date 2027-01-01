@@ -1687,10 +1687,8 @@ fn zend_mm_alloc_large(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_mm_alloc_large_ex(heap, size);
     }
-}
 #[inline(always)]
 fn zend_mm_delete_chunk(
     mut heap: *mut zend_mm_heap,
@@ -1783,7 +1781,6 @@ fn zend_mm_free_pages(
     mut page_num: ::core::ffi::c_int,
     mut pages_count: ::core::ffi::c_int,
 ) {
-    unsafe {
     zend_mm_free_pages_ex(
         heap,
         chunk,
@@ -1792,7 +1789,6 @@ fn zend_mm_free_pages(
         1 as ::core::ffi::c_int,
     );
     }
-}
 #[inline(always)]
 fn zend_mm_free_large(
     mut heap: *mut zend_mm_heap,
@@ -5080,10 +5076,8 @@ pub fn zend_mm_set_max_allocs(mut max_allocs: uint64_t) {
     }
 }
 pub fn zend_mm_max_allocs_hit() -> bool {
-    unsafe {
     return zend_mm_max_allocs_reached.get();
     }
-}
 pub fn shutdown_memory_manager(
     mut silent: bool,
     mut full_shutdown: bool,
@@ -5199,7 +5193,6 @@ fn tracked_check_limit(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
-    unsafe {
     return zend_mm_check_limit(
         heap,
         add_size,
@@ -5207,7 +5200,6 @@ fn tracked_check_limit(
         ::core::ptr::null_mut::<bool>(),
     );
     }
-}
 #[inline(never)]
 fn tracked_max_allocs_error(
     mut heap: *mut zend_mm_heap,
@@ -5859,10 +5851,8 @@ pub fn zend_mm_get_custom_handlers_ex(
 }
 
 pub fn zend_mm_startup() -> *mut zend_mm_heap {
-    unsafe {
     return zend_mm_init();
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn zend_mm_startup_ex(
     mut handlers: *const zend_mm_handlers,

@@ -5590,18 +5590,14 @@ pub fn zif_stream_filter_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     apply_filter_to_stream(false, execute_data, return_value);
     }
-}
 pub fn zif_stream_filter_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     apply_filter_to_stream(true, execute_data, return_value);
     }
-}
 pub fn zif_stream_filter_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

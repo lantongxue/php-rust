@@ -1433,18 +1433,14 @@ pub fn zif_setcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
     }
-}
 pub fn zif_setrawcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
     }
-}
 pub fn zif_headers_sent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

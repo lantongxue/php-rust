@@ -795,11 +795,9 @@ fn dup_partial_object(mut dst: *mut zval, mut src: *const zval) {
 }
 #[inline]
 fn value_known(mut zv: *mut zval) -> bool {
-    unsafe {
     return !(zval_get_type(zv) as ::core::ffi::c_int == TOP as ::core::ffi::c_int)
         && !(zval_get_type(zv) as ::core::ffi::c_int == BOT as ::core::ffi::c_int);
     }
-}
 fn set_value(
     mut scdf: *mut scdf_ctx,
     mut ctx: *mut sccp_ctx,
@@ -1047,7 +1045,6 @@ fn ct_eval_binary_op(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
         || zval_get_type(op2) as ::core::ffi::c_int
             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
@@ -1056,7 +1053,6 @@ fn ct_eval_binary_op(
     }
     return zend_optimizer_eval_binary_op(result, binop, op1, op2);
     }
-}
 #[inline]
 fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_result {
     unsafe {
@@ -1741,7 +1737,6 @@ fn ct_eval_assign_obj(
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
-    unsafe {
     match zval_get_type(result) as ::core::ffi::c_int {
         IS_NULL | IS_FALSE => {
             empty_partial_object(result);
@@ -1751,7 +1746,6 @@ fn ct_eval_assign_obj(
     }
     return ct_eval_add_obj_prop(result, value, key);
     }
-}
 #[inline]
 fn ct_eval_incdec(
     mut result: *mut zval,

@@ -1099,26 +1099,20 @@ pub fn zif_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_exec_ex(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_system(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_exec_ex(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_passthru(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_exec_ex(execute_data, return_value, 3 as ::core::ffi::c_int);
     }
-}
 fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
     unsafe {
     if php_zend_type_core::value_is_zero((*str).len) {

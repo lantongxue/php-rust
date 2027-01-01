@@ -562,18 +562,14 @@ pub fn zif_microtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_gettimeofday(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_gettimeofday(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_gettimeofday(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_getrusage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -850,10 +850,8 @@ fn i_get_exception_base(mut object: *const zend_object) -> *mut zend_class_entry
 pub fn zend_get_exception_base(
     mut object: *const zend_object,
 ) -> *mut zend_class_entry {
-    unsafe {
     return i_get_exception_base(object);
     }
-}
 pub fn zend_exception_set_previous(
     mut exception: *mut zend_object,
     mut add_previous: *mut zend_object,

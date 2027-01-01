@@ -629,10 +629,8 @@ fn browscap_pattern_slice<'a>(pattern: *const zend_string) -> &'a [u8] {
     }
 }
 fn browscap_compute_prefix_len(mut pattern: *const zend_string) -> uint8_t {
-    unsafe {
     crate::browscap_core::compute_prefix_len(browscap_pattern_slice(pattern))
     }
-}
 fn browscap_compute_contains(
     mut pattern: *mut zend_string,
     mut start_pos: size_t,
@@ -1937,11 +1935,9 @@ pub fn zm_shutdown_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     browscap_bdata_dtor(global_bdata.as_ptr(), true);
     return SUCCESS;
     }
-}
 #[inline]
 fn browscap_get_minimum_length(mut entry: *const browscap_entry) -> size_t {
     unsafe {

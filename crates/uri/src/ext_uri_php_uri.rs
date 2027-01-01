@@ -1482,18 +1482,14 @@ pub fn zim_Uri_Rfc3986_Uri_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     create_rfc3986_uri(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Uri_Rfc3986_Uri___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     create_rfc3986_uri(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_Uri_WhatWg_InvalidUrlException___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2085,18 +2081,14 @@ pub fn zim_Uri_WhatWg_Url_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     create_whatwg_uri(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Uri_WhatWg_Url___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     create_whatwg_uri(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2161,22 +2153,18 @@ pub fn zim_Uri_Rfc3986_Uri_getUserInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     rfc3986_userinfo_read(
         execute_data,
         return_value,
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawUserInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     rfc3986_userinfo_read(execute_data, return_value, PHP_URI_COMPONENT_READ_MODE_RAW);
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withUserInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3090,10 +3078,8 @@ pub fn zim_Uri_Rfc3986_Uri___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     uri_unserialize(execute_data, return_value);
     }
-}
 pub fn zim_Uri_Rfc3986_Uri___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3563,10 +3549,8 @@ pub fn zim_Uri_WhatWg_Url___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     uri_unserialize(execute_data, return_value);
     }
-}
 pub fn zim_Uri_WhatWg_Url___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

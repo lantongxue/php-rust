@@ -2285,18 +2285,14 @@ pub fn zif_is_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_NULL);
     }
-}
 pub fn zif_is_resource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_RESOURCE);
     }
-}
 pub fn zif_is_bool(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2424,34 +2420,26 @@ pub fn zif_is_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_LONG);
     }
-}
 pub fn zif_is_float(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_DOUBLE);
     }
-}
 pub fn zif_is_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_STRING);
     }
-}
 pub fn zif_is_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_ARRAY);
     }
-}
 pub fn zif_array_is_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2596,10 +2584,8 @@ pub fn zif_is_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_is_type(execute_data, return_value, IS_OBJECT);
     }
-}
 #[inline]
 fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
     unsafe {

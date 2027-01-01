@@ -2245,7 +2245,6 @@ pub fn zm_startup_spl_exceptions(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     spl_ce_LogicException.set(register_class_LogicException(zend_ce_exception.get()));
     spl_ce_BadFunctionCallException.set(register_class_BadFunctionCallException(spl_ce_LogicException.get()));
     spl_ce_BadMethodCallException.set(register_class_BadMethodCallException(spl_ce_BadFunctionCallException.get()));
@@ -2261,4 +2260,3 @@ pub fn zm_startup_spl_exceptions(
     spl_ce_UnexpectedValueException.set(register_class_UnexpectedValueException(spl_ce_RuntimeException.get()));
     return SUCCESS;
     }
-}

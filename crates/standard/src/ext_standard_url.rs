@@ -577,10 +577,8 @@ pub(crate) fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return smart_str_extend_ex(dest, length, php_zend_type_core::value_is_nonzero(false_0));
     }
-}
 use php_zend_helpers::smart_str_get_len;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -1122,18 +1122,14 @@ pub fn zif_chgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_chgrp(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_lchgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_chgrp(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn php_get_uid_by_name(
     mut name: *const ::core::ffi::c_char,
@@ -1368,10 +1364,8 @@ pub fn zif_chown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_chown(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_lchown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

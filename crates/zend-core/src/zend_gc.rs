@@ -637,15 +637,11 @@ fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
     }
 }
 pub fn gc_globals_ctor() {
-    unsafe {
     gc_globals_ctor_ex(gc_globals.as_ptr());
     }
-}
 pub fn gc_globals_dtor() {
-    unsafe {
     root_buffer_dtor(gc_globals.as_ptr());
     }
-}
 pub fn gc_reset() {
     unsafe {
     if crate::zend_type_core::ptr_is_present((*gc_globals.as_ptr()).buf.is_null()) {

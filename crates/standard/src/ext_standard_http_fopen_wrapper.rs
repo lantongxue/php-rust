@@ -551,10 +551,8 @@ pub(crate) fn smart_str_append_unsigned_ex(
 }
 #[inline(always)]
 pub(crate) fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
-    unsafe {
     smart_str_append_unsigned_ex(dest, num, php_zend_type_core::value_is_nonzero(false_0));
     }
-}
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;

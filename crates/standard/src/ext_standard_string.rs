@@ -1773,18 +1773,14 @@ pub fn zif_strspn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_spn_common_handler(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
     }
-}
 pub fn zif_strcspn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_spn_common_handler(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
     }
-}
 pub fn zif_nl_langinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2194,10 +2190,8 @@ pub fn zif_trim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_trim(execute_data, return_value, 3 as ::core::ffi::c_int);
     }
-}
 pub fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     unsafe {
     let mut current_block: u64;
@@ -2356,18 +2350,14 @@ pub fn zif_rtrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_trim(execute_data, return_value, 2 as ::core::ffi::c_int);
     }
-}
 pub fn zif_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_trim(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_wordwrap(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4745,7 +4735,6 @@ pub fn php_strspn(
     mut haystack_end: *const ::core::ffi::c_char,
     mut characters_end: *const ::core::ffi::c_char,
 ) -> size_t {
-    unsafe {
     return php_strspn_strcspn_common(
         haystack,
         characters,
@@ -4754,14 +4743,12 @@ pub fn php_strspn(
         php_zend_type_core::value_is_nonzero(true_0),
     );
     }
-}
 pub fn php_strcspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,
     mut haystack_end: *const ::core::ffi::c_char,
     mut characters_end: *const ::core::ffi::c_char,
 ) -> size_t {
-    unsafe {
     return php_strspn_strcspn_common(
         haystack,
         characters,
@@ -4770,7 +4757,6 @@ pub fn php_strcspn(
         php_zend_type_core::value_is_nonzero(false_0),
     );
     }
-}
 pub fn zif_stristr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11011,7 +10997,6 @@ pub fn zm_startup_string_intrin(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if zend_cpu_supports_sse42() != 0 {
         php_addslashes_ptr.set(Some(
             php_addslashes_sse42,
@@ -11025,7 +11010,6 @@ pub fn zm_startup_string_intrin(
     }
     return SUCCESS;
     }
-}
 pub fn php_addslashes_sse42(mut str: *mut zend_string) -> *mut zend_string {
     unsafe {
     // Safe kernel in crates/standard string_codec_core; the
@@ -11784,10 +11768,8 @@ pub fn zif_str_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_str_replace_common(execute_data, return_value, true);
     }
-}
 pub fn zflf_str_replace_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -11950,10 +11932,8 @@ pub fn zif_str_ireplace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_str_replace_common(execute_data, return_value, false);
     }
-}
 pub fn zif_hebrev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13639,18 +13619,14 @@ pub fn zif_strnatcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_strnatcmp(execute_data, return_value, false);
     }
-}
 pub fn zif_strnatcasecmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_strnatcmp(execute_data, return_value, true);
     }
-}
 pub fn zif_localeconv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

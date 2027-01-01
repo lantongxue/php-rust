@@ -1319,18 +1319,14 @@ pub fn zif_sem_acquire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_sysvsem_semop(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zif_sem_release(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_sysvsem_semop(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zif_sem_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

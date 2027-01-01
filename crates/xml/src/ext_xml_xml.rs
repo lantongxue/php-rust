@@ -911,10 +911,8 @@ fn zend_string_safe_realloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    unsafe {
     return zend_string_safe_frealloc(s, n, m, l, persistent, false_0 != 0);
     }
-}
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
@@ -3056,18 +3054,14 @@ pub fn zif_xml_parser_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xml_parser_create_impl(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_xml_parser_create_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xml_parser_create_impl(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 fn php_xml_check_string_method_arg(
     mut arg_num: ::core::ffi::c_uint,
     mut object: *mut zend_object,

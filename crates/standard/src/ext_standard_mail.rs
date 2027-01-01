@@ -521,11 +521,9 @@ fn php_mail_build_headers_check_field_value(
     }
 }
 fn php_mail_build_headers_check_field_name(mut key: *mut zend_string) -> bool {
-    unsafe {
     // C returns FAILURE(!=0) for an invalid name, SUCCESS(==0) for valid
     !crate::mail_core::check_header_field_name(mail_string_slice(key))
     }
-}
 fn php_mail_build_headers_elem(
     mut s: *mut smart_str,
     mut key: *mut zend_string,

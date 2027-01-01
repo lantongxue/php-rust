@@ -994,11 +994,9 @@ pub fn zm_shutdown_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     file_globals_dtor(file_globals.as_ptr());
     return SUCCESS;
     }
-}
 pub fn php_flock_common(
     mut stream: *mut php_stream,
     mut operation: zend_long,

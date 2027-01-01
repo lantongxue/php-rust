@@ -860,10 +860,8 @@ use php_zend_helpers::zend_class_default_properties_table;
 pub(crate) fn zend_get_object_type(
     mut ce: *const zend_class_entry,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     return zend_get_object_type_case(ce, false_0 != 0);
     }
-}
 use php_zend_helpers::zend_str_has_nul_byte;
 
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1;
@@ -3771,10 +3769,8 @@ pub fn object_and_properties_init(
     mut class_type: *mut zend_class_entry,
     mut properties: *mut HashTable,
 ) -> zend_result {
-    unsafe {
     return _object_and_properties_init(arg, class_type, properties);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn object_init_ex(
     mut arg: *mut zval,
@@ -8703,10 +8699,8 @@ fn zend_is_callable_check_func(
     }
 }
 pub fn zend_get_callable_name(mut callable: *mut zval) -> *mut zend_string {
-    unsafe {
     return zend_get_callable_name_ex(callable, ::core::ptr::null_mut::<zend_object>());
     }
-}
 pub fn zend_is_callable_at_frame(
     mut callable: *mut zval,
     mut object: *mut zend_object,
@@ -10896,10 +10890,8 @@ pub(crate) fn zend_do_inheritance(
     mut ce: *mut zend_class_entry,
     mut parent_ce: *mut zend_class_entry,
 ) {
-    unsafe {
     zend_do_inheritance_ex(ce, parent_ce, false);
     }
-}
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
@@ -10907,12 +10899,10 @@ pub(crate) fn zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
-    unsafe {
     if zend_observer_class_linked_observed.get() {
         _zend_observer_class_linked_notify(ce, name);
     }
     }
-}
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

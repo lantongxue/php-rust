@@ -502,15 +502,11 @@ fn deinit_if_active() {
     }
 }
 pub fn xdebug_profiler_post_deactivate() {
-    unsafe {
     deinit_if_active();
     }
-}
 pub fn xdebug_profiler_pcntl_exec_handler() {
-    unsafe {
     deinit_if_active();
     }
-}
 pub fn xdebug_profiler_exit_function_handler() {
     unsafe {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(

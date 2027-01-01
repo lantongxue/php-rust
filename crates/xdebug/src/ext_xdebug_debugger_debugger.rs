@@ -1917,15 +1917,11 @@ fn xdebug_unhook_output_handlers() {
     }
 }
 pub fn xdebug_debugger_zend_startup() {
-    unsafe {
     xdebug_hook_output_handlers();
     }
-}
 pub fn xdebug_debugger_zend_shutdown() {
-    unsafe {
     xdebug_unhook_output_handlers();
     }
-}
 pub fn xdebug_debugger_minit() {
     unsafe {
     (*xdebug_globals.as_ptr()).globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
@@ -2220,10 +2216,8 @@ fn resolve_breakpoints_for_function(
     mut lines_list: *mut xdebug_lines_list,
     mut opa: *mut zend_op_array,
 ) {
-    unsafe {
     add_function_to_lines_list(lines_list, opa);
     }
-}
 fn resolve_breakpoints_for_property_hooks(
     mut file_function_lines_list: *mut xdebug_lines_list,
     mut ce: *mut zend_class_entry,

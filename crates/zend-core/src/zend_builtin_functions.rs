@@ -3310,18 +3310,14 @@ pub fn zif_is_subclass_of(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     is_a_impl(execute_data, return_value, true);
     }
-}
 pub fn zif_is_a(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     is_a_impl(execute_data, return_value, false);
     }
-}
 fn add_class_vars(
     mut scope: *mut zend_class_entry,
     mut ce: *mut zend_class_entry,
@@ -4337,7 +4333,6 @@ pub fn zif_class_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
@@ -4345,7 +4340,6 @@ pub fn zif_class_exists(
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).1,
     );
     }
-}
 pub fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     unsafe {
     let mut current_block: u64;
@@ -4472,7 +4466,6 @@ pub fn zif_interface_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
@@ -4480,12 +4473,10 @@ pub fn zif_interface_exists(
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Interface).1,
     );
     }
-}
 pub fn zif_trait_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
@@ -4493,12 +4484,10 @@ pub fn zif_trait_exists(
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Trait).1,
     );
     }
-}
 pub fn zif_enum_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
@@ -4506,7 +4495,6 @@ pub fn zif_enum_exists(
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Enum).1,
     );
     }
-}
 pub fn zif_function_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5441,30 +5429,24 @@ pub fn zif_get_declared_traits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     get_declared_class_impl(execute_data, return_value, crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Traits));
     }
-}
 pub fn zif_get_declared_classes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     get_declared_class_impl(execute_data, return_value, crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Classes));
     }
-}
 pub fn zif_get_declared_interfaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     get_declared_class_impl(
         execute_data,
         return_value,
         crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Interfaces),
     );
     }
-}
 pub fn zif_get_defined_functions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

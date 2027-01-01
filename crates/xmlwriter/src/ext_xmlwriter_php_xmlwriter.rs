@@ -3217,18 +3217,14 @@ pub fn zif_xmlwriter_output_memory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xmlwriter_flush(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_xmlwriter_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xmlwriter_flush(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zm_startup_xmlwriter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

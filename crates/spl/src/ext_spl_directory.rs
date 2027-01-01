@@ -1986,10 +1986,8 @@ pub fn zim_DirectoryIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_filesystem_object_construct(execute_data, return_value, 0 as zend_long);
     }
-}
 pub fn zim_DirectoryIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3704,14 +3702,12 @@ pub fn zim_FilesystemIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_filesystem_object_construct(
         execute_data,
         return_value,
         (DIT_CTOR_FLAGS | SPL_FILE_DIR_SKIPDOTS) as zend_long,
     );
     }
-}
 pub fn zim_FilesystemIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4129,22 +4125,18 @@ pub fn zim_RecursiveDirectoryIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_filesystem_object_construct(execute_data, return_value, DIT_CTOR_FLAGS as zend_long);
     }
-}
 pub fn zim_GlobIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_filesystem_object_construct(
         execute_data,
         return_value,
         (DIT_CTOR_FLAGS | DIT_CTOR_GLOB) as zend_long,
     );
     }
-}
 pub fn zim_GlobIterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

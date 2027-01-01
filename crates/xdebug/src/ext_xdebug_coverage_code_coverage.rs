@@ -1063,7 +1063,6 @@ fn prefill_from_opcode(
     mut opcode: zend_op,
     mut deadcode: ::core::ffi::c_int,
 ) {
-    unsafe {
     if opcode.opcode as ::core::ffi::c_int != ZEND_NOP
         && opcode.opcode as ::core::ffi::c_int != ZEND_EXT_NOP
         && opcode.opcode as ::core::ffi::c_int != ZEND_RECV
@@ -1082,7 +1081,6 @@ fn prefill_from_opcode(
         );
     }
     }
-}
 fn xdebug_find_jumps(
     mut opa: *mut zend_op_array,
     mut position: ::core::ffi::c_uint,

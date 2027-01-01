@@ -855,18 +855,14 @@ pub fn zif_opendir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_do_opendir(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_do_opendir(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 fn php_dir_get_directory_stream_from_user_arg(
     mut dir_stream: *mut php_stream,
 ) -> *mut php_stream {

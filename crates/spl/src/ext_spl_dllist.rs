@@ -1069,14 +1069,12 @@ fn spl_dllist_object_new_ex(
 fn spl_dllist_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return spl_dllist_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<zend_object>(),
         0 as ::core::ffi::c_int,
     );
     }
-}
 fn spl_dllist_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
     unsafe {
     let mut new_object: *mut zend_object = spl_dllist_object_new_ex(

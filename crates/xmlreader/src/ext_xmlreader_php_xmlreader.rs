@@ -2331,10 +2331,8 @@ pub fn zim_XMLReader_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     xml_reader_from_uri(execute_data, return_value, xmlreader_class_entry.get(), false_0 != 0);
     }
-}
 pub fn zim_XMLReader_fromUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2805,18 +2803,14 @@ pub fn zim_XMLReader_setRelaxNGSchema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xmlreader_set_relaxng_schema(execute_data, return_value, XMLREADER_LOAD_FILE);
     }
-}
 pub fn zim_XMLReader_setRelaxNGSchemaSource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xmlreader_set_relaxng_schema(execute_data, return_value, XMLREADER_LOAD_STRING);
     }
-}
 fn xml_reader_from_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3010,7 +3004,6 @@ pub fn zim_XMLReader_XML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     xml_reader_from_string(
         execute_data,
         return_value,
@@ -3018,7 +3011,6 @@ pub fn zim_XMLReader_XML(
         false_0 != 0,
     );
     }
-}
 pub fn zim_XMLReader_fromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

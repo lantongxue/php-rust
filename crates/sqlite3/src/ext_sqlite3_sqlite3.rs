@@ -4472,18 +4472,14 @@ pub fn zim_SQLite3Stmt_bindParam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     sqlite3stmt_bind(execute_data, return_value);
     }
-}
 pub fn zim_SQLite3Stmt_bindValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     sqlite3stmt_bind(execute_data, return_value);
     }
-}
 pub fn zim_SQLite3Stmt_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1776,7 +1776,6 @@ pub fn xdebug_tracing_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
     xdebug_register_with_opcode_multi_handler(
         ZEND_ASSIGN,
         Some(
@@ -1946,7 +1945,6 @@ pub fn xdebug_tracing_minit(
         ),
     );
     }
-}
 pub fn xdebug_tracing_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

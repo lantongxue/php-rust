@@ -2223,17 +2223,13 @@ fn tidy_object_new(
 fn tidy_object_new_node(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return tidy_object_new(class_type, tidy_object_handlers_node.as_ptr(), is_node);
     }
-}
 fn tidy_object_new_doc(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return tidy_object_new(class_type, tidy_object_handlers_doc.as_ptr(), is_doc);
     }
-}
 fn tidy_doc_cast_handler(
     mut in_0: *mut zend_object,
     mut out: *mut zval,
@@ -3004,11 +3000,9 @@ fn zm_shutdown_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();
@@ -3754,18 +3748,14 @@ pub fn zif_tidy_repair_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_tidy_quick_repair(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zif_tidy_repair_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_tidy_quick_repair(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zif_tidy_diagnose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4980,34 +4970,26 @@ pub fn zif_tidy_get_root(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_tidy_create_node(execute_data, return_value, is_root_node);
     }
-}
 pub fn zif_tidy_get_html(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_tidy_create_node(execute_data, return_value, is_html_node);
     }
-}
 pub fn zif_tidy_get_head(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_tidy_create_node(execute_data, return_value, is_head_node);
     }
-}
 pub fn zif_tidy_get_body(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_tidy_create_node(execute_data, return_value, is_body_node);
     }
-}
 pub fn zim_tidyNode_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

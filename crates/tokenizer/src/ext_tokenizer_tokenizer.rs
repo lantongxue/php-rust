@@ -1482,13 +1482,11 @@ pub fn zm_startup_tokenizer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     register_tokenizer_data_symbols(module_number);
     register_tokenizer_symbols(module_number);
     php_token_ce.set(register_class_PhpToken(zend_ce_stringable.get()));
     return SUCCESS;
     }
-}
 pub fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();
@@ -2158,7 +2156,6 @@ fn tokenize_common(
     mut flags: zend_long,
     mut token_class: *mut zend_class_entry,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::flags_any_set(flags, TOKEN_PARSE as zend_long) {
         return tokenize_parse(return_value, source, token_class)
     } else {
@@ -2168,7 +2165,6 @@ fn tokenize_common(
         return php_zend_type_core::value_is_nonzero(success);
     };
     }
-}
 pub fn zif_token_get_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

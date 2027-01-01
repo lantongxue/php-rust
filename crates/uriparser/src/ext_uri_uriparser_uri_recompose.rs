@@ -41,7 +41,6 @@ pub fn uriToStringCharsRequiredA(
     mut uri: *const UriUriA,
     mut charsRequired: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let MAX_CHARS: ::core::ffi::c_int = (-(1 as ::core::ffi::c_int)
         as ::core::ffi::c_uint >> 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
     return uriToStringEngineA(
@@ -52,14 +51,12 @@ pub fn uriToStringCharsRequiredA(
         charsRequired,
     );
     }
-}
 pub fn uriToStringA(
     mut dest: *mut ::core::ffi::c_char,
     mut uri: *const UriUriA,
     mut maxChars: ::core::ffi::c_int,
     mut charsWritten: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return uriToStringEngineA(
         dest,
         uri,
@@ -68,7 +65,6 @@ pub fn uriToStringA(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     }
-}
 #[inline]
 fn uriToStringEngineA(
     mut dest: *mut ::core::ffi::c_char,

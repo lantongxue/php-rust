@@ -723,20 +723,14 @@ extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
     }
 }
 pub fn zend_fiber_switch_block() {
-    unsafe {
     zend_fiber_switch_blocking.set(zend_fiber_switch_blocking.get().wrapping_add(1));
     }
-}
 pub fn zend_fiber_switch_unblock() {
-    unsafe {
     zend_fiber_switch_blocking.set(zend_fiber_switch_blocking.get().wrapping_sub(1));
     }
-}
 pub fn zend_fiber_switch_blocked() -> bool {
-    unsafe {
     return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking.get());
     }
-}
 pub fn zend_fiber_init_context(
     mut context: *mut zend_fiber_context,
     mut kind: *mut ::core::ffi::c_void,

@@ -1974,7 +1974,6 @@ pub fn zim_RecursiveIteratorIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_recursive_it_it_construct(
         execute_data,
         return_value,
@@ -1983,7 +1982,6 @@ pub fn zim_RecursiveIteratorIterator___construct(
         RIT_RecursiveIteratorIterator,
     );
     }
-}
 pub fn zim_RecursiveIteratorIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2599,17 +2597,13 @@ fn spl_RecursiveIteratorIterator_new_ex(
 fn spl_RecursiveIteratorIterator_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return spl_RecursiveIteratorIterator_new_ex(class_type, 0 as ::core::ffi::c_int);
     }
-}
 fn spl_RecursiveTreeIterator_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return spl_RecursiveIteratorIterator_new_ex(class_type, 1 as ::core::ffi::c_int);
     }
-}
 fn spl_recursive_tree_iterator_get_prefix(
     mut object: *mut spl_recursive_it_object,
 ) -> *mut zend_string {
@@ -2727,7 +2721,6 @@ pub fn zim_RecursiveTreeIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_recursive_it_it_construct(
         execute_data,
         return_value,
@@ -2736,7 +2729,6 @@ pub fn zim_RecursiveTreeIterator___construct(
         RIT_RecursiveTreeIterator,
     );
     }
-}
 pub fn zim_RecursiveTreeIterator_setPrefixPart(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3388,7 +3380,6 @@ pub fn zim_FilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3397,12 +3388,10 @@ pub fn zim_FilterIterator___construct(
         DIT_FilterIterator,
     );
     }
-}
 pub fn zim_CallbackFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3411,7 +3400,6 @@ pub fn zim_CallbackFilterIterator___construct(
         DIT_CallbackFilterIterator,
     );
     }
-}
 pub fn zim_IteratorIterator_getInnerIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3848,18 +3836,14 @@ fn spl_filter_it_rewind(
     mut zthis: *mut zval,
     mut intern: *mut spl_dual_it_object,
 ) {
-    unsafe {
     spl_dual_it_rewind(intern);
     spl_filter_it_fetch(zthis, intern);
     }
-}
 #[inline]
 fn spl_filter_it_next(mut zthis: *mut zval, mut intern: *mut spl_dual_it_object) {
-    unsafe {
     spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     spl_filter_it_fetch(zthis, intern);
     }
-}
 pub fn zim_FilterIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3918,7 +3902,6 @@ pub fn zim_RecursiveCallbackFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3927,12 +3910,10 @@ pub fn zim_RecursiveCallbackFilterIterator___construct(
         DIT_RecursiveCallbackFilterIterator,
     );
     }
-}
 pub fn zim_RecursiveFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3941,7 +3922,6 @@ pub fn zim_RecursiveFilterIterator___construct(
         DIT_RecursiveFilterIterator,
     );
     }
-}
 pub fn zim_RecursiveFilterIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4094,7 +4074,6 @@ pub fn zim_ParentIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -4103,12 +4082,10 @@ pub fn zim_ParentIterator___construct(
         DIT_ParentIterator,
     );
     }
-}
 pub fn zim_RegexIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -4117,7 +4094,6 @@ pub fn zim_RegexIterator___construct(
         DIT_RegexIterator,
     );
     }
-}
 pub fn zim_CallbackFilterIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4600,7 +4576,6 @@ pub fn zim_RecursiveRegexIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -4609,7 +4584,6 @@ pub fn zim_RecursiveRegexIterator___construct(
         DIT_RecursiveRegexIterator,
     );
     }
-}
 pub fn zim_RecursiveRegexIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4943,7 +4917,6 @@ pub fn zim_LimitIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -4952,7 +4925,6 @@ pub fn zim_LimitIterator___construct(
         DIT_LimitIterator,
     );
     }
-}
 pub fn zim_LimitIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5127,10 +5099,8 @@ fn spl_caching_it_valid(
 fn spl_caching_it_has_next(
     mut intern: *mut spl_dual_it_object,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return spl_dual_it_valid(intern) as ::core::ffi::c_int;
     }
-}
 #[inline]
 fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
     unsafe {
@@ -5260,7 +5230,6 @@ pub fn zim_CachingIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5269,7 +5238,6 @@ pub fn zim_CachingIterator___construct(
         DIT_CachingIterator,
     );
     }
-}
 pub fn zim_CachingIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5888,7 +5856,6 @@ pub fn zim_RecursiveCachingIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5897,7 +5864,6 @@ pub fn zim_RecursiveCachingIterator___construct(
         DIT_RecursiveCachingIterator,
     );
     }
-}
 pub fn zim_RecursiveCachingIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5989,7 +5955,6 @@ pub fn zim_IteratorIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5998,12 +5963,10 @@ pub fn zim_IteratorIterator___construct(
         DIT_IteratorIterator,
     );
     }
-}
 pub fn zim_NoRewindIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -6012,7 +5975,6 @@ pub fn zim_NoRewindIterator___construct(
         DIT_NoRewindIterator,
     );
     }
-}
 pub fn zim_NoRewindIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6194,7 +6156,6 @@ pub fn zim_InfiniteIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -6203,7 +6164,6 @@ pub fn zim_InfiniteIterator___construct(
         DIT_InfiniteIterator,
     );
     }
-}
 pub fn zim_InfiniteIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6389,18 +6349,15 @@ fn spl_append_it_fetch(mut intern: *mut spl_dual_it_object) {
     }
 }
 fn spl_append_it_next(mut intern: *mut spl_dual_it_object) {
-    unsafe {
     if spl_dual_it_valid(intern) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
         spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     }
     spl_append_it_fetch(intern);
     }
-}
 pub fn zim_AppendIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -6409,7 +6366,6 @@ pub fn zim_AppendIterator___construct(
         DIT_AppendIterator,
     );
     }
-}
 pub fn zim_AppendIterator_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

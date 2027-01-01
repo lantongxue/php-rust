@@ -2011,7 +2011,6 @@ fn spl_fixedarray_init(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
-    unsafe {
     if php_zend_type_core::value_is_positive(size) {
         if (spl_fixedarray_init_non_empty_struct(array, size) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -2026,7 +2025,6 @@ fn spl_fixedarray_init(
     }
     return SUCCESS;
     }
-}
 fn spl_fixedarray_copy_range(
     mut array: *mut spl_fixedarray,
     mut offset: zend_long,
@@ -2307,14 +2305,12 @@ fn spl_fixedarray_object_new_ex(
     }
 }
 fn spl_fixedarray_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
-    unsafe {
     return spl_fixedarray_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<zend_object>(),
         false,
     );
     }
-}
 fn spl_fixedarray_object_clone(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {

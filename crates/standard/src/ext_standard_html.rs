@@ -473,10 +473,8 @@ fn zend_string_safe_realloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    unsafe {
     return zend_string_safe_frealloc(s, n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
     }
-}
 use php_zend_helpers::zend_string_efree;
 
 use php_zend_helpers::zend_string_release;
@@ -2516,10 +2514,8 @@ pub fn zif_htmlspecialchars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_html_entities(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_htmlspecialchars_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2804,10 +2800,8 @@ pub fn zif_htmlentities(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_html_entities(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 #[inline]
 fn write_s3row_data(
     mut r: *const entity_stage3_row,

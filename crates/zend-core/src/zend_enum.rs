@@ -1540,12 +1540,10 @@ fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
     }
 }
 pub fn zend_verify_enum(mut ce: *const zend_class_entry) {
-    unsafe {
     zend_verify_enum_properties(ce);
     zend_verify_enum_magic_methods(ce);
     zend_verify_enum_interfaces(ce);
     }
-}
 fn zend_implement_unit_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
@@ -2244,18 +2242,14 @@ fn zend_enum_from_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     zend_enum_from_base(execute_data, return_value, false);
     }
-}
 fn zend_enum_try_from_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     zend_enum_from_base(execute_data, return_value, true);
     }
-}
 fn zend_enum_register_func(
     mut ce: *mut zend_class_entry,
     mut name_id: zend_known_string_id,

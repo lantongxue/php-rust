@@ -1181,11 +1181,9 @@ pub fn zm_startup_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_array_init_globals(array_globals.as_ptr());
     return SUCCESS;
     }
-}
 pub fn zm_shutdown_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1445,7 +1443,6 @@ fn php_array_key_compare_string_natural_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(a, b, 1 as ::core::ffi::c_int);
     if (php_zend_type_core::value_is_nonzero(_result)) {
@@ -1453,12 +1450,10 @@ fn php_array_key_compare_string_natural_case(
     }
     return stable_sort_fallback(a, b);
     }
-}
 fn php_array_reverse_key_compare_string_natural_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(b, a, 1 as ::core::ffi::c_int);
     if (php_zend_type_core::value_is_nonzero(_result)) {
@@ -1466,12 +1461,10 @@ fn php_array_reverse_key_compare_string_natural_case(
     }
     return stable_sort_fallback(a, b);
     }
-}
 fn php_array_key_compare_string_natural(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(a, b, 0 as ::core::ffi::c_int);
     if (php_zend_type_core::value_is_nonzero(_result)) {
@@ -1479,12 +1472,10 @@ fn php_array_key_compare_string_natural(
     }
     return stable_sort_fallback(a, b);
     }
-}
 fn php_array_reverse_key_compare_string_natural(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(b, a, 0 as ::core::ffi::c_int);
     if (php_zend_type_core::value_is_nonzero(_result)) {
@@ -1492,7 +1483,6 @@ fn php_array_reverse_key_compare_string_natural(
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(always)]
 fn php_array_key_compare_string_locale_unstable_i(
     mut f: *mut Bucket,
@@ -1624,19 +1614,15 @@ fn php_array_natural_compare_unstable_i(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_natural_general_compare(a, b, 0 as ::core::ffi::c_int);
     }
-}
 #[inline(always)]
 fn php_array_natural_case_compare_unstable_i(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_natural_general_compare(a, b, 1 as ::core::ffi::c_int);
     }
-}
 fn php_array_data_compare_string_locale_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
@@ -1659,71 +1645,59 @@ fn php_array_reverse_key_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_key_compare_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_numeric_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_numeric_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_key_compare_numeric_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_numeric_unstable(
     mut a: *mut Bucket,
@@ -1738,23 +1712,19 @@ fn php_array_key_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_key_compare_string_case_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_string_case_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_string_case_unstable(
     mut a: *mut Bucket,
@@ -1769,14 +1739,12 @@ fn php_array_reverse_key_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_string_case_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_string_unstable(
     mut a: *mut Bucket,
@@ -1791,42 +1759,35 @@ fn php_array_key_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_string_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_string_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare_string_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_key_compare_string_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int =
         php_array_reverse_key_compare_string_locale_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
@@ -1834,7 +1795,6 @@ fn php_array_reverse_key_compare_string_locale(
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_string_locale_unstable(
     mut a: *mut Bucket,
@@ -1849,58 +1809,48 @@ fn php_array_key_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_key_compare_string_locale_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_key_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_string_locale_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_data_compare_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare_unstable(
     mut a: *mut Bucket,
@@ -1924,58 +1874,48 @@ fn php_array_data_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_numeric_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_data_compare_numeric_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_numeric_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_data_compare_string_case_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_string_case_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare_string_case_unstable(
     mut a: *mut Bucket,
@@ -1990,23 +1930,19 @@ fn php_array_reverse_data_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_string_case_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_string_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_data_compare_string_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare_string_unstable(
     mut a: *mut Bucket,
@@ -2021,27 +1957,23 @@ fn php_array_data_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_string_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_string_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_data_compare_string_locale_unstable(
     mut a: *mut Bucket,
@@ -2056,7 +1988,6 @@ fn php_array_reverse_data_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int =
         php_array_reverse_data_compare_string_locale_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
@@ -2064,51 +1995,42 @@ fn php_array_reverse_data_compare_string_locale(
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_data_compare_string_locale_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_data_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_string_locale_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_natural_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_natural_compare_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_natural_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_natural_compare_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_natural_compare_unstable(
     mut a: *mut Bucket,
@@ -2123,36 +2045,30 @@ fn php_array_natural_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_natural_compare_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_natural_case_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_array_natural_case_compare_unstable_i(a, b);
     }
-}
 #[inline(never)]
 fn php_array_natural_case_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_natural_case_compare_unstable_i(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 #[inline(never)]
 fn php_array_reverse_natural_case_compare_unstable(
     mut a: *mut Bucket,
@@ -2167,14 +2083,12 @@ fn php_array_reverse_natural_case_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_reverse_natural_case_compare_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 fn php_get_key_compare_func(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
@@ -3088,18 +3002,14 @@ pub fn zif_natsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_natsort(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_natcasesort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_natsort(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_asort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3736,14 +3646,12 @@ fn php_array_user_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_user_compare_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 fn php_usort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3924,7 +3832,6 @@ pub fn zif_usort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_usort(
         execute_data,
         return_value,
@@ -3935,12 +3842,10 @@ pub fn zif_usort(
         true,
     );
     }
-}
 pub fn zif_uasort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_usort(
         execute_data,
         return_value,
@@ -3951,7 +3856,6 @@ pub fn zif_uasort(
         false,
     );
     }
-}
 #[inline]
 fn php_array_user_key_compare_unstable(
     mut f: *mut Bucket,
@@ -4092,19 +3996,16 @@ fn php_array_user_key_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut _result: ::core::ffi::c_int = php_array_user_key_compare_unstable(a, b);
     if (php_zend_type_core::value_is_nonzero(_result)) {
         return _result;
     }
     return stable_sort_fallback(a, b);
     }
-}
 pub fn zif_uksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_usort(
         execute_data,
         return_value,
@@ -4115,7 +4016,6 @@ pub fn zif_uksort(
         false,
     );
     }
-}
 #[inline]
 fn get_ht_for_iap(mut zv: *mut zval, mut separate: bool) -> *mut HashTable {
     unsafe {
@@ -6749,10 +6649,8 @@ pub fn zif_in_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_search_array(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zflf_in_array_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -6806,10 +6704,8 @@ pub fn zif_array_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_search_array(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 #[inline(always)]
 fn php_valid_var_name(
     mut var_name: *const ::core::ffi::c_char,
@@ -16065,34 +15961,26 @@ pub fn zif_array_merge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_merge_wrapper(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_array_merge_recursive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_merge_wrapper(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_array_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_replace_wrapper(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_array_replace_recursive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_replace_wrapper(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_array_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -20078,15 +19966,12 @@ pub fn zif_array_intersect_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect_key(execute_data, return_value, INTERSECT_COMP_DATA_NONE);
     }
-}
 pub fn zif_array_intersect_ukey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect(
         execute_data,
         return_value,
@@ -20095,12 +19980,10 @@ pub fn zif_array_intersect_ukey(
         INTERSECT_COMP_KEY_USER,
     );
     }
-}
 pub fn zif_array_intersect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect(
         execute_data,
         return_value,
@@ -20109,12 +19992,10 @@ pub fn zif_array_intersect(
         INTERSECT_COMP_KEY_INTERNAL,
     );
     }
-}
 pub fn zif_array_uintersect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect(
         execute_data,
         return_value,
@@ -20123,20 +20004,16 @@ pub fn zif_array_uintersect(
         INTERSECT_COMP_KEY_INTERNAL,
     );
     }
-}
 pub fn zif_array_intersect_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect_key(execute_data, return_value, INTERSECT_COMP_DATA_INTERNAL);
     }
-}
 pub fn zif_array_intersect_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect(
         execute_data,
         return_value,
@@ -20145,20 +20022,16 @@ pub fn zif_array_intersect_uassoc(
         INTERSECT_COMP_KEY_USER,
     );
     }
-}
 pub fn zif_array_uintersect_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect_key(execute_data, return_value, INTERSECT_COMP_DATA_USER);
     }
-}
 pub fn zif_array_uintersect_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_intersect(
         execute_data,
         return_value,
@@ -20167,7 +20040,6 @@ pub fn zif_array_uintersect_uassoc(
         INTERSECT_COMP_KEY_USER,
     );
     }
-}
 fn php_array_diff_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -21034,15 +20906,12 @@ pub fn zif_array_diff_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff_key(execute_data, return_value, DIFF_COMP_DATA_NONE);
     }
-}
 pub fn zif_array_diff_ukey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff(
         execute_data,
         return_value,
@@ -21051,7 +20920,6 @@ pub fn zif_array_diff_ukey(
         DIFF_COMP_KEY_USER,
     );
     }
-}
 pub fn zif_array_diff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -21410,7 +21278,6 @@ pub fn zif_array_udiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff(
         execute_data,
         return_value,
@@ -21419,20 +21286,16 @@ pub fn zif_array_udiff(
         DIFF_COMP_KEY_INTERNAL,
     );
     }
-}
 pub fn zif_array_diff_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff_key(execute_data, return_value, DIFF_COMP_DATA_INTERNAL);
     }
-}
 pub fn zif_array_diff_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff(
         execute_data,
         return_value,
@@ -21441,20 +21304,16 @@ pub fn zif_array_diff_uassoc(
         DIFF_COMP_KEY_USER,
     );
     }
-}
 pub fn zif_array_udiff_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff_key(execute_data, return_value, DIFF_COMP_DATA_USER);
     }
-}
 pub fn zif_array_udiff_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_array_diff(
         execute_data,
         return_value,
@@ -21463,7 +21322,6 @@ pub fn zif_array_udiff_uassoc(
         DIFF_COMP_KEY_USER,
     );
     }
-}
 pub const MULTISORT_ORDER: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTISORT_TYPE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MULTISORT_LAST: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

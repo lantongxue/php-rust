@@ -461,13 +461,11 @@ fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_call_stack) -> bool 
     }
 }
 fn zend_call_stack_get_linux(mut stack: *mut zend_call_stack) -> bool {
-    unsafe {
     if zend_call_stack_is_main_thread() {
         return zend_call_stack_get_linux_proc_maps(stack);
     }
     return zend_call_stack_get_linux_pthread(stack);
     }
-}
 fn zend_call_stack_get_freebsd(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
@@ -490,7 +488,6 @@ fn zend_call_stack_get_solaris(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
 pub fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
-    unsafe {
     if zend_call_stack_get_linux(stack) {
         return true_0 != 0;
     }
@@ -517,7 +514,6 @@ pub fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
     }
     return false_0 != 0;
     }
-}
 pub const RLIM_INFINITY: __rlim_t = -(1 as ::core::ffi::c_int) as __rlim_t;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -1095,14 +1095,12 @@ fn php_password_argon2i_verify(
     password: *const zend_string,
     hash: *const zend_string,
 ) -> bool {
-    unsafe {
     {
         with_password_bytes(password, hash, |password, hash| {
             php_password_kdf::verify(php_password_kdf::Variant::I, password, hash)
         })
     }
     }
-}
 fn php_password_argon2i_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
@@ -1137,14 +1135,12 @@ fn php_password_argon2id_verify(
     password: *const zend_string,
     hash: *const zend_string,
 ) -> bool {
-    unsafe {
     {
         with_password_bytes(password, hash, |password, hash| {
             php_password_kdf::verify(php_password_kdf::Variant::Id, password, hash)
         })
     }
     }
-}
 fn php_password_argon2id_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
@@ -2008,10 +2004,8 @@ pub const PHP_PASSWORD_ARGON2_THREADS: ::core::ffi::c_int = 1 as ::core::ffi::c_
 fn php_password_algo_identify(
     mut hash: *const zend_string,
 ) -> *const php_password_algo {
-    unsafe {
     return php_password_algo_identify_ex(hash, php_password_algo_default());
     }
-}
 use php_zend_helpers::php_base64_encode;
 
 #[inline]

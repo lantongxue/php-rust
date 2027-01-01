@@ -681,7 +681,6 @@ pub fn zm_startup_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     user_filter_class_entry.set(register_class_php_user_filter());
     stream_bucket_class_entry.set(register_class_StreamBucket());
     le_bucket_brigade.set(zend_register_list_destructors_ex(
@@ -702,7 +701,6 @@ pub fn zm_startup_user_filters(
     register_user_filters_symbols(module_number);
     return SUCCESS;
     }
-}
 pub fn zm_deactivate_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1549,18 +1547,14 @@ pub fn zif_stream_bucket_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_stream_bucket_attach(0 as ::core::ffi::c_int, execute_data, return_value);
     }
-}
 pub fn zif_stream_bucket_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_stream_bucket_attach(1 as ::core::ffi::c_int, execute_data, return_value);
     }
-}
 pub fn zif_stream_bucket_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

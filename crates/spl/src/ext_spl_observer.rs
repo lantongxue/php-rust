@@ -1527,10 +1527,8 @@ fn spl_object_storage_compare_objects(
 fn spl_SplObjectStorage_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return spl_object_storage_new_ex(class_type, ::core::ptr::null_mut::<zend_object>());
     }
-}
 fn spl_object_storage_contains(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
