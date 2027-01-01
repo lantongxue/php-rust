@@ -1,4 +1,4 @@
-pub static mut MonthNameShort: [*const ::core::ffi::c_char; 13] = [
+pub static MonthNameShort: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 13]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Jan\0" as *const u8 as *const ::core::ffi::c_char,
     b"Feb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12,8 +12,8 @@ pub static mut MonthNameShort: [*const ::core::ffi::c_char; 13] = [
     b"Oct\0" as *const u8 as *const ::core::ffi::c_char,
     b"Nov\0" as *const u8 as *const ::core::ffi::c_char,
     b"Dec\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut MonthNameLong: [*const ::core::ffi::c_char; 13] = [
+]);
+pub static MonthNameLong: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 13]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"January\0" as *const u8 as *const ::core::ffi::c_char,
     b"February\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27,6 +27,6 @@ pub static mut MonthNameLong: [*const ::core::ffi::c_char; 13] = [
     b"October\0" as *const u8 as *const ::core::ffi::c_char,
     b"November\0" as *const u8 as *const ::core::ffi::c_char,
     b"December\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;

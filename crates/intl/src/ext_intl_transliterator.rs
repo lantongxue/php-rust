@@ -930,7 +930,7 @@ pub static ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE: php_zend_helpers::SyncS
         ::core::ptr::null(),
     )]);
 
-static mut CLASS_TRANSLITERATOR_METHODS: [zend_function_entry; 9] = [
+static CLASS_TRANSLITERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 9]> = php_zend_helpers::SyncStatic([
     method_entry(
         b"__construct\0",
         Some(zim_Transliterator___construct),
@@ -990,7 +990,7 @@ static mut CLASS_TRANSLITERATOR_METHODS: [zend_function_entry; 9] = [
         ZEND_ACC_PUBLIC,
     ),
     method_entry_end(),
-];
+]);
 
 // Procedural arginfo (php_intl_arginfo.h, non-tentative returns)
 pub static ARGINFO_TRANSLITERATOR_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([

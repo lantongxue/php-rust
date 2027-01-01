@@ -106,7 +106,7 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-pub static mut mbfl_encoding_wchar: mbfl_encoding = mbfl_encoding {
+pub static mbfl_encoding_wchar: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic(mbfl_encoding {
     no_encoding: mbfl_no_encoding_wchar,
     name: b"wchar\0" as *const u8 as *const ::core::ffi::c_char,
     mime_name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -119,6 +119,6 @@ pub static mut mbfl_encoding_wchar: mbfl_encoding = mbfl_encoding {
     from_wchar: None,
     check: None,
     cut: None,
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_WCS4: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;

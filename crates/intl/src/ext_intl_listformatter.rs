@@ -342,13 +342,13 @@ pub static ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORMESSAGE: php_zend_helpers::Sy
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
 ]);
 
-static mut CLASS_INTLLISTFORMATTER_METHODS: [zend_function_entry; 5] = [
+static CLASS_INTLLISTFORMATTER_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 5]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(zim_IntlListFormatter___construct), &raw const ARGINFO_CLASS_INTLLISTFORMATTER___CONSTRUCT.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
     method_entry(b"format\0", Some(zim_IntlListFormatter_format), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_FORMAT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry(b"getErrorCode\0", Some(zim_IntlListFormatter_getErrorCode), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getErrorMessage\0", Some(zim_IntlListFormatter_getErrorMessage), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
 /// listformatter_register_class()
 pub unsafe fn listformatter_register_class() {

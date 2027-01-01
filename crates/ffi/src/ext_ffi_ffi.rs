@@ -16424,7 +16424,7 @@ pub unsafe fn zm_info_ffi(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-static mut zend_ffi_type_void: zend_ffi_type = _zend_ffi_type {
+static zend_ffi_type_void: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_VOID,
     size: 1 as size_t,
     align: 1 as uint32_t,
@@ -16435,8 +16435,8 @@ static mut zend_ffi_type_void: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_char: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_char: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_CHAR,
     size: 1 as size_t,
     align: ::core::mem::align_of::<::core::ffi::c_char>() as uint32_t,
@@ -16447,8 +16447,8 @@ static mut zend_ffi_type_char: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_bool: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_bool: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_BOOL,
     size: 1 as size_t,
     align: ::core::mem::align_of::<uint8_t>() as uint32_t,
@@ -16459,8 +16459,8 @@ static mut zend_ffi_type_bool: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_sint8: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_sint8: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_SINT8,
     size: 1 as size_t,
     align: ::core::mem::align_of::<int8_t>() as uint32_t,
@@ -16471,8 +16471,8 @@ static mut zend_ffi_type_sint8: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_uint8: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_uint8: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_UINT8,
     size: 1 as size_t,
     align: ::core::mem::align_of::<uint8_t>() as uint32_t,
@@ -16483,8 +16483,8 @@ static mut zend_ffi_type_uint8: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_sint16: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_sint16: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_SINT16,
     size: 2 as size_t,
     align: ::core::mem::align_of::<int16_t>() as uint32_t,
@@ -16495,8 +16495,8 @@ static mut zend_ffi_type_sint16: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_uint16: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_uint16: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_UINT16,
     size: 2 as size_t,
     align: ::core::mem::align_of::<uint16_t>() as uint32_t,
@@ -16507,8 +16507,8 @@ static mut zend_ffi_type_uint16: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_sint32: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_sint32: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_SINT32,
     size: 4 as size_t,
     align: ::core::mem::align_of::<int32_t>() as uint32_t,
@@ -16519,8 +16519,8 @@ static mut zend_ffi_type_sint32: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_uint32: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_uint32: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_UINT32,
     size: 4 as size_t,
     align: ::core::mem::align_of::<uint32_t>() as uint32_t,
@@ -16531,8 +16531,8 @@ static mut zend_ffi_type_uint32: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_sint64: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_sint64: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_SINT64,
     size: 8 as size_t,
     align: ::core::mem::align_of::<int64_t>() as uint32_t,
@@ -16543,8 +16543,8 @@ static mut zend_ffi_type_sint64: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_uint64: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_uint64: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_UINT64,
     size: 8 as size_t,
     align: ::core::mem::align_of::<uint64_t>() as uint32_t,
@@ -16555,8 +16555,8 @@ static mut zend_ffi_type_uint64: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_float: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_float: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_FLOAT,
     size: ::core::mem::size_of::<::core::ffi::c_float>() as size_t,
     align: ::core::mem::align_of::<::core::ffi::c_float>() as uint32_t,
@@ -16567,8 +16567,8 @@ static mut zend_ffi_type_float: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_double: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_double: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_DOUBLE,
     size: ::core::mem::size_of::<::core::ffi::c_double>() as size_t,
     align: ::core::mem::align_of::<::core::ffi::c_double>() as uint32_t,
@@ -16579,8 +16579,8 @@ static mut zend_ffi_type_double: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
-static mut zend_ffi_type_long_double: zend_ffi_type = _zend_ffi_type {
+});
+static zend_ffi_type_long_double: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_LONGDOUBLE,
     size: ::core::mem::size_of::<crate::f128::f128>() as size_t,
     align: ::core::mem::align_of::<crate::f128::f128>() as uint32_t,
@@ -16591,7 +16591,7 @@ static mut zend_ffi_type_long_double: zend_ffi_type = _zend_ffi_type {
             kind: ZEND_FFI_TYPE_VOID,
         },
     },
-};
+});
 static zend_ffi_type_ptr: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic({
     _zend_ffi_type {
         kind: ZEND_FFI_TYPE_POINTER,
@@ -16609,83 +16609,83 @@ static zend_ffi_types: php_zend_helpers::SyncStatic<[C2RustUnnamed_21; 23]> = ph
     [
         C2RustUnnamed_21 {
             name: b"void\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_void,
+            type_0: &raw const zend_ffi_type_void as *const _,
         },
         C2RustUnnamed_21 {
             name: b"char\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_char,
+            type_0: &raw const zend_ffi_type_char as *const _,
         },
         C2RustUnnamed_21 {
             name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_bool,
+            type_0: &raw const zend_ffi_type_bool as *const _,
         },
         C2RustUnnamed_21 {
             name: b"int8_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint8,
+            type_0: &raw const zend_ffi_type_sint8 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"uint8_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_uint8,
+            type_0: &raw const zend_ffi_type_uint8 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"int16_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint16,
+            type_0: &raw const zend_ffi_type_sint16 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"uint16_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_uint16,
+            type_0: &raw const zend_ffi_type_uint16 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"int32_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint32,
+            type_0: &raw const zend_ffi_type_sint32 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"uint32_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_uint32,
+            type_0: &raw const zend_ffi_type_uint32 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"int64_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint64,
+            type_0: &raw const zend_ffi_type_sint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"uint64_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_uint64,
+            type_0: &raw const zend_ffi_type_uint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_float,
+            type_0: &raw const zend_ffi_type_float as *const _,
         },
         C2RustUnnamed_21 {
             name: b"double\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_double,
+            type_0: &raw const zend_ffi_type_double as *const _,
         },
         C2RustUnnamed_21 {
             name: b"long double\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_long_double,
+            type_0: &raw const zend_ffi_type_long_double as *const _,
         },
         C2RustUnnamed_21 {
             name: b"uintptr_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_uint64,
+            type_0: &raw const zend_ffi_type_uint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"intptr_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint64,
+            type_0: &raw const zend_ffi_type_sint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"size_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_uint64,
+            type_0: &raw const zend_ffi_type_uint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"ssize_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint64,
+            type_0: &raw const zend_ffi_type_sint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"ptrdiff_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint64,
+            type_0: &raw const zend_ffi_type_sint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"off_t\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_sint64,
+            type_0: &raw const zend_ffi_type_sint64 as *const _,
         },
         C2RustUnnamed_21 {
             name: b"va_list\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16841,19 +16841,19 @@ unsafe fn zend_ffi_finalize_type(mut dcl: *mut zend_ffi_dcl) {
             }
             16 | 272 | 24 | 280 => {
                 if ::core::mem::size_of::<::core::ffi::c_long>() as usize == 4 as usize {
-                    (*dcl).type_0 = &raw const zend_ffi_type_sint32
+                    (*dcl).type_0 = &raw const zend_ffi_type_sint32 as *const _
                         as *mut zend_ffi_type;
                 } else {
-                    (*dcl).type_0 = &raw const zend_ffi_type_sint64
+                    (*dcl).type_0 = &raw const zend_ffi_type_sint64 as *const _
                         as *mut zend_ffi_type;
                 }
             }
             528 | 536 => {
                 if ::core::mem::size_of::<::core::ffi::c_long>() as usize == 4 as usize {
-                    (*dcl).type_0 = &raw const zend_ffi_type_uint32
+                    (*dcl).type_0 = &raw const zend_ffi_type_uint32 as *const _
                         as *mut zend_ffi_type;
                 } else {
-                    (*dcl).type_0 = &raw const zend_ffi_type_uint64
+                    (*dcl).type_0 = &raw const zend_ffi_type_uint64 as *const _
                         as *mut zend_ffi_type;
                 }
             }
@@ -16870,7 +16870,7 @@ unsafe fn zend_ffi_finalize_type(mut dcl: *mut zend_ffi_dcl) {
                 (*dcl).type_0 = &raw const zend_ffi_type_double as *mut zend_ffi_type;
             }
             144 => {
-                (*dcl).type_0 = &raw const zend_ffi_type_long_double
+                (*dcl).type_0 = &raw const zend_ffi_type_long_double as *const _
                     as *mut zend_ffi_type;
             }
             2112 | 2176 | 2192 => {
@@ -17204,20 +17204,20 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
                 >= -(0x7f as ::core::ffi::c_longlong) - 1 as ::core::ffi::c_longlong
             && *max as ::core::ffi::c_longlong <= 0x7f as ::core::ffi::c_longlong
         {
-            sym_type = &raw const zend_ffi_type_sint8;
+            sym_type = &raw const zend_ffi_type_sint8 as *const _;
         } else if php_zend_type_core::flags_any_set((*enum_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && *min as ::core::ffi::c_longlong
                 >= -(0x7fff as ::core::ffi::c_longlong) - 1 as ::core::ffi::c_longlong
             && *max as ::core::ffi::c_longlong <= 0x7fff as ::core::ffi::c_longlong
         {
-            sym_type = &raw const zend_ffi_type_sint16;
+            sym_type = &raw const zend_ffi_type_sint16 as *const _;
         } else if *min as ::core::ffi::c_longlong
             >= -(0x7fffffff as ::core::ffi::c_longlong) - 1 as ::core::ffi::c_longlong
             && *max as ::core::ffi::c_longlong <= 0x7fffffff as ::core::ffi::c_longlong
         {
-            sym_type = &raw const zend_ffi_type_sint32;
+            sym_type = &raw const zend_ffi_type_sint32 as *const _;
         } else {
-            sym_type = &raw const zend_ffi_type_sint64;
+            sym_type = &raw const zend_ffi_type_sint64 as *const _;
         }
     } else {
         *min = (if (*min as uint64_t) < value as uint64_t {
@@ -17234,18 +17234,18 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
             && *max as uint64_t as ::core::ffi::c_ulonglong
                 <= 0xff as ::core::ffi::c_ulonglong
         {
-            sym_type = &raw const zend_ffi_type_uint8;
+            sym_type = &raw const zend_ffi_type_uint8 as *const _;
         } else if php_zend_type_core::flags_any_set((*enum_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && *max as uint64_t as ::core::ffi::c_ulonglong
                 <= 0xffff as ::core::ffi::c_ulonglong
         {
-            sym_type = &raw const zend_ffi_type_uint16;
+            sym_type = &raw const zend_ffi_type_uint16 as *const _;
         } else if *max as uint64_t as ::core::ffi::c_ulonglong
             <= 0xffffffff as ::core::ffi::c_ulonglong
         {
-            sym_type = &raw const zend_ffi_type_uint32;
+            sym_type = &raw const zend_ffi_type_uint32 as *const _;
         } else {
-            sym_type = &raw const zend_ffi_type_uint64;
+            sym_type = &raw const zend_ffi_type_uint64 as *const _;
         }
     }
     (*enum_type).c2rust_unnamed.enumeration.kind = (*sym_type).kind;

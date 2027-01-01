@@ -126,7 +126,7 @@ static ARGINFO_GET_RAW_DECOMPOSITION: php_zend_helpers::SyncStatic<[zend_interna
     ),
 ]);
 
-static mut CLASS_NORMALIZER_METHODS: [zend_function_entry; 4] = [
+static CLASS_NORMALIZER_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 4]> = php_zend_helpers::SyncStatic([
     zend_function_entry {
         fname: b"normalize\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_normalizer_normalize),
@@ -163,7 +163,7 @@ static mut CLASS_NORMALIZER_METHODS: [zend_function_entry; 4] = [
         frameless_function_infos: ::core::ptr::null(),
         doc_comment: ::core::ptr::null(),
     },
-];
+]);
 
 pub static mut Normalizer_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 

@@ -1961,7 +1961,7 @@ pub static mut libxml_globals: zend_libxml_globals = _zend_libxml_globals {
 static mut libxmlerror_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-static mut libxml_deps: [zend_module_dep; 2] = [
+static libxml_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1974,7 +1974,7 @@ static mut libxml_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut libxml_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

@@ -733,7 +733,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut lxb_css_value_data: [lxb_css_data_t; 373] = [
+static lxb_css_value_data: php_zend_helpers::SyncStatic<[lxb_css_data_t; 373]> = php_zend_helpers::SyncStatic([
     lxb_css_data_t {
         name: b"_undef\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: 6 as size_t,
@@ -2814,8 +2814,8 @@ static mut lxb_css_value_data: [lxb_css_data_t; 373] = [
         length: 11 as size_t,
         unique: LXB_CSS_VALUE_SIDEWAYS_LR as ::core::ffi::c_int as uintptr_t,
     },
-];
-static mut lxb_css_value_shs: [lexbor_shs_entry_t; 373] = {
+]);
+static lxb_css_value_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 373]> = php_zend_helpers::SyncStatic({
     [
         lexbor_shs_entry_t {
             key: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
@@ -5714,7 +5714,7 @@ static mut lxb_css_value_shs: [lexbor_shs_entry_t; 373] = {
             next: 0 as size_t,
         },
     ]
-};
+});
 static lxb_css_value_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)

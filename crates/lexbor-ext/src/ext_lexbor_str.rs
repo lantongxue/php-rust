@@ -2033,7 +2033,7 @@ pub static lexbor_str_res_map_hex_to_char_lowercase: [lxb_char_t; 17] = [
     0x66 as ::core::ffi::c_int as lxb_char_t,
     0 as ::core::ffi::c_int as lxb_char_t,
 ];
-pub static mut lexbor_str_res_char_to_two_hex_value: [*const ::core::ffi::c_char; 257] = [
+pub static lexbor_str_res_char_to_two_hex_value: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 257]> = php_zend_helpers::SyncStatic([
     b"00\0" as *const u8 as *const ::core::ffi::c_char,
     b"01\0" as *const u8 as *const ::core::ffi::c_char,
     b"02\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2291,7 +2291,7 @@ pub static mut lexbor_str_res_char_to_two_hex_value: [*const ::core::ffi::c_char
     b"FE\0" as *const u8 as *const ::core::ffi::c_char,
     b"FF\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 pub static mut lexbor_str_res_char_to_two_hex_value_lowercase: [*const ::core::ffi::c_char; 257] = [
     b"00\0" as *const u8 as *const ::core::ffi::c_char,
     b"01\0" as *const u8 as *const ::core::ffi::c_char,

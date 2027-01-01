@@ -475,7 +475,7 @@ static mut ini_lineno: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut ini_include: *mut ::core::ffi::c_char = ::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char;
-static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
+static ini_fpm_global_options: php_zend_helpers::SyncStatic<[ini_value_parser_s; 17]> = php_zend_helpers::SyncStatic([
     ini_value_parser_s {
         name: b"pid\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -625,8 +625,8 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
         parser: None,
         offset: 0 as intptr_t,
     },
-];
-static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
+]);
+static ini_fpm_pool_options: php_zend_helpers::SyncStatic<[ini_value_parser_s; 39]> = php_zend_helpers::SyncStatic([
     ini_value_parser_s {
         name: b"prefix\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -974,7 +974,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
         parser: None,
         offset: 0 as intptr_t,
     },
-];
+]);
 unsafe fn fpm_conf_is_dir(
     mut path: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

@@ -309,7 +309,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             pos: 0,
         };
         decoder = mbfl_convert_filter_new(
-            &raw const mbfl_encoding_wchar,
+            &raw const mbfl_encoding_wchar as *const _,
             (*string).encoding,
             Some(
                 mbfl_memory_device_output
@@ -323,7 +323,7 @@ pub unsafe extern "C" fn mbfl_strcut(
         }
         encoder = mbfl_convert_filter_new(
             (*string).encoding,
-            &raw const mbfl_encoding_wchar,
+            &raw const mbfl_encoding_wchar as *const _,
             Some(
                 mbfl_filter_output_null
                    ,

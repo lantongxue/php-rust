@@ -1240,7 +1240,7 @@ unsafe fn zm_shutdown_mysqlnd(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-static mut mysqlnd_deps: [zend_module_dep; 2] = [
+static mysqlnd_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1253,7 +1253,7 @@ static mut mysqlnd_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut mysqlnd_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

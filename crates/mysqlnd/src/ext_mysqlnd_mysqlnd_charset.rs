@@ -757,7 +757,7 @@ unsafe fn mysqlnd_mbvalid_dispatch(
         _ => return check_null(start, end),
     };
 }
-pub static mut mysqlnd_charsets: [MYSQLND_CHARSET; 247] = [
+pub static mysqlnd_charsets: php_zend_helpers::SyncStatic<[MYSQLND_CHARSET; 247]> = php_zend_helpers::SyncStatic([
     st_mysqlnd_charset {
         nr: 1 as ::core::ffi::c_uint,
         name: b"big5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3475,7 +3475,7 @@ pub static mut mysqlnd_charsets: [MYSQLND_CHARSET; 247] = [
         mb_valid: check_null_id as ::core::ffi::c_int as ::core::ffi::c_short,
         lowest_mb_byte: 0x100 as ::core::ffi::c_uint,
     },
-];
+]);
 #[no_mangle]
 pub unsafe fn mysqlnd_find_charset_nr(
     charsetnr: ::core::ffi::c_uint,

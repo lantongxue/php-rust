@@ -443,7 +443,7 @@ unsafe fn lexbor_swar_seek4(
     }
     return data;
 }
-static mut lxb_html_tokenizer_res_entities_sbst: [lexbor_sbst_entry_static_t; 9854] = unsafe {
+static lxb_html_tokenizer_res_entities_sbst: php_zend_helpers::SyncStatic<[lexbor_sbst_entry_static_t; 9854]> = php_zend_helpers::SyncStatic(unsafe {
     [
         lexbor_sbst_entry_static_t {
             key: 0 as lxb_char_t,
@@ -79278,7 +79278,7 @@ static mut lxb_html_tokenizer_res_entities_sbst: [lexbor_sbst_entry_static_t; 98
             next: 0 as ::core::ffi::c_ushort,
         },
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_data_before(
     mut tkz: *mut lxb_html_tokenizer_t,
@@ -81622,7 +81622,7 @@ unsafe fn _lxb_html_tokenizer_state_char_ref(
     if lexbor_str_res_alphanumeric_character[*data as usize]
         != LEXBOR_STR_RES_SLIP as size_t
     {
-        (*tkz).entity = (&raw const lxb_html_tokenizer_res_entities_sbst
+        (*tkz).entity = (&raw const lxb_html_tokenizer_res_entities_sbst as *const _
             as *const lexbor_sbst_entry_static_t)
             .offset(1 as ::core::ffi::c_int as isize)
             as *const lexbor_sbst_entry_static_t;
@@ -81671,7 +81671,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
             current_block = 13586036798005543211;
             break;
         }
-        entry = lexbor_sbst_entry_static_find(&raw const lxb_html_tokenizer_res_entities_sbst
+        entry = lexbor_sbst_entry_static_find(&raw const lxb_html_tokenizer_res_entities_sbst as *const _
                 as *const lexbor_sbst_entry_static_t, entry, *data);
         if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             if lxb_html_tokenizer_temp_append(
@@ -81694,7 +81694,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
                     .offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
                 (*tkz).entity_match = entry;
             }
-            entry = (&raw const lxb_html_tokenizer_res_entities_sbst
+            entry = (&raw const lxb_html_tokenizer_res_entities_sbst as *const _
                 as *const lexbor_sbst_entry_static_t)
                 .offset((*entry).next as isize) as *const lexbor_sbst_entry_static_t;
             data = data.offset(1);

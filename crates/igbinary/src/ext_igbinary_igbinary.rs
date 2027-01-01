@@ -1089,7 +1089,7 @@ pub static igbinary_functions: php_zend_helpers::SyncStatic<[zend_function_entry
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut igbinary_module_deps: [zend_module_dep; 4] = [
+static igbinary_module_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1114,7 +1114,7 @@ static mut igbinary_module_deps: [zend_module_dep; 4] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 pub static mut igbinary_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

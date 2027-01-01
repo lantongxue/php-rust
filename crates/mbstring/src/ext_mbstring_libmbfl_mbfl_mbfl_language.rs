@@ -130,17 +130,17 @@ pub type mbfl_language = _mbfl_language;
 static mbfl_language_ptr_table: php_zend_helpers::SyncStatic<[*const mbfl_language; 13]> = php_zend_helpers::SyncStatic({
     [
         &raw const mbfl_language_uni,
-        &raw const mbfl_language_japanese,
-        &raw const mbfl_language_korean,
-        &raw const mbfl_language_simplified_chinese,
-        &raw const mbfl_language_traditional_chinese,
-        &raw const mbfl_language_english,
+        &raw const mbfl_language_japanese as *const _,
+        &raw const mbfl_language_korean as *const _,
+        &raw const mbfl_language_simplified_chinese as *const _,
+        &raw const mbfl_language_traditional_chinese as *const _,
+        &raw const mbfl_language_english as *const _,
         &raw const mbfl_language_german,
-        &raw const mbfl_language_russian,
-        &raw const mbfl_language_ukrainian,
-        &raw const mbfl_language_armenian,
-        &raw const mbfl_language_turkish,
-        &raw const mbfl_language_neutral,
+        &raw const mbfl_language_russian as *const _,
+        &raw const mbfl_language_ukrainian as *const _,
+        &raw const mbfl_language_armenian as *const _,
+        &raw const mbfl_language_turkish as *const _,
+        &raw const mbfl_language_neutral as *const _,
         ::core::ptr::null::<mbfl_language>(),
     ]
 });

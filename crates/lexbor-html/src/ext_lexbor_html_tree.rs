@@ -780,7 +780,7 @@ fn lxb_html_tree_mathml_text_integration_point(
     }
     return false_0 != 0;
 }
-static mut lxb_html_tree_res_attr_adjust_svg_map: [lxb_html_tree_res_attr_adjust_t; 58] = [
+static lxb_html_tree_res_attr_adjust_svg_map: php_zend_helpers::SyncStatic<[lxb_html_tree_res_attr_adjust_t; 58]> = php_zend_helpers::SyncStatic([
     lxb_html_tree_res_attr_adjust_t {
         from: b"attributename\0" as *const u8 as *const ::core::ffi::c_char,
         to: b"attributeName\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1071,8 +1071,8 @@ static mut lxb_html_tree_res_attr_adjust_svg_map: [lxb_html_tree_res_attr_adjust
         to: b"zoomAndPan\0" as *const u8 as *const ::core::ffi::c_char,
         len: 10 as size_t,
     },
-];
-static mut lxb_html_tree_res_attr_adjust_foreign_map: [lxb_html_tree_res_attr_adjust_foreign_t; 11] = [
+]);
+static lxb_html_tree_res_attr_adjust_foreign_map: php_zend_helpers::SyncStatic<[lxb_html_tree_res_attr_adjust_foreign_t; 11]> = php_zend_helpers::SyncStatic([
     lxb_html_tree_res_attr_adjust_foreign_t {
         name: b"xlink:actuate\0" as *const u8 as *const ::core::ffi::c_char,
         prefix: b"xlink\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1161,7 +1161,7 @@ static mut lxb_html_tree_res_attr_adjust_foreign_map: [lxb_html_tree_res_attr_ad
         prefix_len: 5 as size_t,
         ns: LXB_NS_XMLNS as ::core::ffi::c_int as lxb_ns_id_t,
     },
-];
+]);
 #[inline]
 unsafe fn lxb_html_tree_open_elements_first(
     mut tree: *mut lxb_html_tree_t,
@@ -1738,7 +1738,7 @@ pub unsafe fn lxb_html_tree_adjust_svg_attributes(
     data = lxb_dom_attr_data_by_id(attrs, (*attr).node.local_name as lxb_dom_attr_id_t);
     let mut i: size_t = 0 as size_t;
     while i < len {
-        adjust = (&raw const lxb_html_tree_res_attr_adjust_svg_map
+        adjust = (&raw const lxb_html_tree_res_attr_adjust_svg_map as *const _
             as *const lxb_html_tree_res_attr_adjust_t)
             .offset(i as isize) as *const lxb_html_tree_res_attr_adjust_t;
         if (*data).entry.length == (*adjust).len
@@ -1793,7 +1793,7 @@ pub unsafe fn lxb_html_tree_adjust_foreign_attributes(
     data = lxb_dom_attr_data_by_id(attrs, (*attr).node.local_name as lxb_dom_attr_id_t);
     let mut i: size_t = 0 as size_t;
     while i < len {
-        adjust = (&raw const lxb_html_tree_res_attr_adjust_foreign_map
+        adjust = (&raw const lxb_html_tree_res_attr_adjust_foreign_map as *const _
             as *const lxb_html_tree_res_attr_adjust_foreign_t)
             .offset(i as isize) as *const lxb_html_tree_res_attr_adjust_foreign_t;
         if (*data).entry.length == (*adjust).name_len

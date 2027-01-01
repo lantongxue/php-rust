@@ -289,7 +289,7 @@ pub struct cdf_classid_t {
 }
 #[used]
 static rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: readcdf.c,v 1.80 2023/01/24 20:13:40 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut name2mime: [nv; 6] = [
+static name2mime: php_zend_helpers::SyncStatic<[nv; 6]> = php_zend_helpers::SyncStatic([
     nv {
         pattern: b"Book\0" as *const u8 as *const ::core::ffi::c_char,
         mime: b"vnd.ms-excel\0" as *const u8 as *const ::core::ffi::c_char,
@@ -314,8 +314,8 @@ static mut name2mime: [nv; 6] = [
         pattern: ::core::ptr::null::<::core::ffi::c_char>(),
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut name2desc: [nv; 6] = [
+]);
+static name2desc: php_zend_helpers::SyncStatic<[nv; 6]> = php_zend_helpers::SyncStatic([
     nv {
         pattern: b"Book\0" as *const u8 as *const ::core::ffi::c_char,
         mime: b"Microsoft Excel\0" as *const u8 as *const ::core::ffi::c_char,
@@ -340,8 +340,8 @@ static mut name2desc: [nv; 6] = [
         pattern: ::core::ptr::null::<::core::ffi::c_char>(),
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut app2mime: [nv; 10] = [
+]);
+static app2mime: php_zend_helpers::SyncStatic<[nv; 10]> = php_zend_helpers::SyncStatic([
     nv {
         pattern: b"Word\0" as *const u8 as *const ::core::ffi::c_char,
         mime: b"msword\0" as *const u8 as *const ::core::ffi::c_char,
@@ -383,8 +383,8 @@ static mut app2mime: [nv; 10] = [
         pattern: ::core::ptr::null::<::core::ffi::c_char>(),
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut clsid2mime: [cv; 2] = [
+]);
+static clsid2mime: php_zend_helpers::SyncStatic<[cv; 2]> = php_zend_helpers::SyncStatic([
     cv {
         clsid: [
             0xc1084 as ::core::ffi::c_ulonglong as uint64_t,
@@ -399,8 +399,8 @@ static mut clsid2mime: [cv; 2] = [
         ],
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut clsid2desc: [cv; 2] = [
+]);
+static clsid2desc: php_zend_helpers::SyncStatic<[cv; 2]> = php_zend_helpers::SyncStatic([
     cv {
         clsid: [
             0xc1084 as ::core::ffi::c_ulonglong as uint64_t,
@@ -415,7 +415,7 @@ static mut clsid2desc: [cv; 2] = [
         ],
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
+]);
 unsafe fn cdf_clsid_to_mime(
     mut clsid: *const uint64_t,
     mut cv: *const cv,

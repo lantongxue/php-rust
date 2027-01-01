@@ -1052,7 +1052,7 @@ pub unsafe fn zm_shutdown_exif(
     }
     return SUCCESS;
 }
-static mut exif_module_deps: [zend_module_dep; 3] = [
+static exif_module_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1071,7 +1071,7 @@ static mut exif_module_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut exif_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -1140,14 +1140,14 @@ unsafe fn exif_read_from_stream_file_looped(
     }
     return total_read as ssize_t;
 }
-static mut EXIF_ERROR_FILEEOF: *const ::core::ffi::c_char = b"Unexpected end of file reached\0"
-    as *const u8 as *const ::core::ffi::c_char;
-static mut EXIF_ERROR_CORRUPT: *const ::core::ffi::c_char = b"File structure corrupted\0"
-    as *const u8 as *const ::core::ffi::c_char;
-static mut EXIF_ERROR_THUMBEOF: *const ::core::ffi::c_char = b"Thumbnail goes IFD boundary or end of file reached\0"
-    as *const u8 as *const ::core::ffi::c_char;
-static mut EXIF_ERROR_FSREALLOC: *const ::core::ffi::c_char = b"Illegal reallocating of undefined file section\0"
-    as *const u8 as *const ::core::ffi::c_char;
+static EXIF_ERROR_FILEEOF: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Unexpected end of file reached\0"
+    as *const u8 as *const ::core::ffi::c_char);
+static EXIF_ERROR_CORRUPT: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"File structure corrupted\0"
+    as *const u8 as *const ::core::ffi::c_char);
+static EXIF_ERROR_THUMBEOF: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Thumbnail goes IFD boundary or end of file reached\0"
+    as *const u8 as *const ::core::ffi::c_char);
+static EXIF_ERROR_FSREALLOC: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Illegal reallocating of undefined file section\0"
+    as *const u8 as *const ::core::ffi::c_char);
 pub const NUM_FORMATS: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const TAG_FMT_BYTE: ::core::ffi::c_int = 1;
 pub const TAG_FMT_STRING: ::core::ffi::c_int = 2;
@@ -1204,7 +1204,7 @@ pub const TAG_END_OF_LIST: ::core::ffi::c_int = 0xfffd as ::core::ffi::c_int;
 
 
 
-static mut tag_table_IFD: [tag_info_type; 250] = [
+static tag_table_IFD: php_zend_helpers::SyncStatic<[tag_info_type; 250]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0xb as ::core::ffi::c_ushort,
         Desc: b"ACDComment\0" as *const u8 as *const ::core::ffi::c_char
@@ -2455,8 +2455,8 @@ static mut tag_table_IFD: [tag_info_type; 250] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_GPS: [tag_info_type; 34] = [
+]);
+static tag_table_GPS: php_zend_helpers::SyncStatic<[tag_info_type; 34]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0 as ::core::ffi::c_ushort,
         Desc: b"GPSVersion\0" as *const u8 as *const ::core::ffi::c_char
@@ -2627,8 +2627,8 @@ static mut tag_table_GPS: [tag_info_type; 34] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_IOP: [tag_info_type; 8] = [
+]);
+static tag_table_IOP: php_zend_helpers::SyncStatic<[tag_info_type; 8]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"InterOperabilityIndex\0" as *const u8 as *const ::core::ffi::c_char
@@ -2669,8 +2669,8 @@ static mut tag_table_IOP: [tag_info_type; 8] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_CANON: [tag_info_type; 11] = [
+]);
+static tag_table_VND_CANON: php_zend_helpers::SyncStatic<[tag_info_type; 11]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"ModeArray\0" as *const u8 as *const ::core::ffi::c_char
@@ -2726,8 +2726,8 @@ static mut tag_table_VND_CANON: [tag_info_type; 11] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_CASIO: [tag_info_type; 15] = [
+]);
+static tag_table_VND_CASIO: php_zend_helpers::SyncStatic<[tag_info_type; 15]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"RecordingMode\0" as *const u8 as *const ::core::ffi::c_char
@@ -2803,8 +2803,8 @@ static mut tag_table_VND_CASIO: [tag_info_type; 15] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_FUJI: [tag_info_type; 19] = [
+]);
+static tag_table_VND_FUJI: php_zend_helpers::SyncStatic<[tag_info_type; 19]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0 as ::core::ffi::c_ushort,
         Desc: b"Version\0" as *const u8 as *const ::core::ffi::c_char
@@ -2900,8 +2900,8 @@ static mut tag_table_VND_FUJI: [tag_info_type; 19] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_NIKON: [tag_info_type; 11] = [
+]);
+static tag_table_VND_NIKON: php_zend_helpers::SyncStatic<[tag_info_type; 11]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x3 as ::core::ffi::c_ushort,
         Desc: b"Quality\0" as *const u8 as *const ::core::ffi::c_char
@@ -2957,8 +2957,8 @@ static mut tag_table_VND_NIKON: [tag_info_type; 11] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_NIKON_990: [tag_info_type; 18] = [
+]);
+static tag_table_VND_NIKON_990: php_zend_helpers::SyncStatic<[tag_info_type; 18]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"Version\0" as *const u8 as *const ::core::ffi::c_char
@@ -3049,8 +3049,8 @@ static mut tag_table_VND_NIKON_990: [tag_info_type; 18] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_OLYMPUS: [tag_info_type; 11] = [
+]);
+static tag_table_VND_OLYMPUS: php_zend_helpers::SyncStatic<[tag_info_type; 11]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x200 as ::core::ffi::c_ushort,
         Desc: b"SpecialMode\0" as *const u8 as *const ::core::ffi::c_char
@@ -3106,8 +3106,8 @@ static mut tag_table_VND_OLYMPUS: [tag_info_type; 11] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_SAMSUNG: [tag_info_type; 33] = [
+]);
+static tag_table_VND_SAMSUNG: php_zend_helpers::SyncStatic<[tag_info_type; 33]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"Version\0" as *const u8 as *const ::core::ffi::c_char
@@ -3273,8 +3273,8 @@ static mut tag_table_VND_SAMSUNG: [tag_info_type; 33] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_PANASONIC: [tag_info_type; 100] = [
+]);
+static tag_table_VND_PANASONIC: php_zend_helpers::SyncStatic<[tag_info_type; 100]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"Quality\0" as *const u8 as *const ::core::ffi::c_char
@@ -3775,8 +3775,8 @@ static mut tag_table_VND_PANASONIC: [tag_info_type; 100] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_DJI: [tag_info_type; 13] = [
+]);
+static tag_table_VND_DJI: php_zend_helpers::SyncStatic<[tag_info_type; 13]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"Make\0" as *const u8 as *const ::core::ffi::c_char
@@ -3842,8 +3842,8 @@ static mut tag_table_VND_DJI: [tag_info_type; 13] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_SONY: [tag_info_type; 54] = [
+]);
+static tag_table_VND_SONY: php_zend_helpers::SyncStatic<[tag_info_type; 54]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x102 as ::core::ffi::c_ushort,
         Desc: b"Quality\0" as *const u8 as *const ::core::ffi::c_char
@@ -4114,8 +4114,8 @@ static mut tag_table_VND_SONY: [tag_info_type; 54] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_PENTAX: [tag_info_type; 84] = [
+]);
+static tag_table_VND_PENTAX: php_zend_helpers::SyncStatic<[tag_info_type; 84]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0 as ::core::ffi::c_ushort,
         Desc: b"Version\0" as *const u8 as *const ::core::ffi::c_char
@@ -4536,8 +4536,8 @@ static mut tag_table_VND_PENTAX: [tag_info_type; 84] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_MINOLTA: [tag_info_type; 30] = [
+]);
+static tag_table_VND_MINOLTA: php_zend_helpers::SyncStatic<[tag_info_type; 30]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0 as ::core::ffi::c_ushort,
         Desc: b"Version\0" as *const u8 as *const ::core::ffi::c_char
@@ -4688,8 +4688,8 @@ static mut tag_table_VND_MINOLTA: [tag_info_type; 30] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_SIGMA: [tag_info_type; 26] = [
+]);
+static tag_table_VND_SIGMA: php_zend_helpers::SyncStatic<[tag_info_type; 26]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x2 as ::core::ffi::c_ushort,
         Desc: b"SerialNumber\0" as *const u8 as *const ::core::ffi::c_char
@@ -4820,8 +4820,8 @@ static mut tag_table_VND_SIGMA: [tag_info_type; 26] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_KYOCERA: [tag_info_type; 5] = [
+]);
+static tag_table_VND_KYOCERA: php_zend_helpers::SyncStatic<[tag_info_type; 5]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"FormatThumbnail\0" as *const u8 as *const ::core::ffi::c_char
@@ -4847,8 +4847,8 @@ static mut tag_table_VND_KYOCERA: [tag_info_type; 5] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
-static mut tag_table_VND_RICOH: [tag_info_type; 7] = [
+]);
+static tag_table_VND_RICOH: php_zend_helpers::SyncStatic<[tag_info_type; 7]> = php_zend_helpers::SyncStatic([
     tag_info_type {
         Tag: 0x1 as ::core::ffi::c_ushort,
         Desc: b"MakerNoteDataType\0" as *const u8 as *const ::core::ffi::c_char
@@ -4884,7 +4884,7 @@ static mut tag_table_VND_RICOH: [tag_info_type; 7] = [
         Desc: b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     },
-];
+]);
 
 static mut maker_note_array: [maker_note_type; 21] = {
     [
@@ -5744,7 +5744,7 @@ unsafe fn exif_file_sections_realloc(
             ImageInfo,
             E_WARNING,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-            EXIF_ERROR_FSREALLOC,
+            *EXIF_ERROR_FSREALLOC,
         );
         return -(1 as ::core::ffi::c_int);
     }
@@ -6946,7 +6946,7 @@ unsafe fn exif_thumbnail_in_file(
             ImageInfo,
             E_WARNING,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-            EXIF_ERROR_THUMBEOF,
+            *EXIF_ERROR_THUMBEOF,
         );
         return false_0 != 0;
     }
@@ -6992,7 +6992,7 @@ unsafe fn exif_thumbnail_extract(
             ImageInfo,
             E_WARNING,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-            EXIF_ERROR_THUMBEOF,
+            *EXIF_ERROR_THUMBEOF,
         );
         return;
     }
@@ -7536,7 +7536,7 @@ unsafe fn exif_process_IFD_TAG_impl(
                     ImageInfo,
                     E_WARNING,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    EXIF_ERROR_FILEEOF,
+                    *EXIF_ERROR_FILEEOF,
                 );
                 return false_0 != 0;
             }
@@ -8450,7 +8450,7 @@ unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
                     ImageInfo,
                     E_WARNING,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    EXIF_ERROR_CORRUPT,
+                    *EXIF_ERROR_CORRUPT,
                 );
                 return false_0 != 0;
             }
@@ -8487,7 +8487,7 @@ unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
                 ImageInfo,
                 E_WARNING,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                EXIF_ERROR_CORRUPT,
+                *EXIF_ERROR_CORRUPT,
             );
             return false_0 != 0;
         }
@@ -8498,7 +8498,7 @@ unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
                 ImageInfo,
                 E_WARNING,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                EXIF_ERROR_CORRUPT,
+                *EXIF_ERROR_CORRUPT,
             );
             return false_0 != 0;
         }
@@ -8509,7 +8509,7 @@ unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
                 ImageInfo,
                 E_WARNING,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                EXIF_ERROR_CORRUPT,
+                *EXIF_ERROR_CORRUPT,
             );
             return false_0 != 0;
         }
@@ -8564,7 +8564,7 @@ unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
                             ImageInfo,
                             E_WARNING,
                             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                            EXIF_ERROR_FILEEOF,
+                            *EXIF_ERROR_FILEEOF,
                         );
                         return false_0 != 0;
                     }
@@ -9064,7 +9064,7 @@ unsafe fn exif_process_IFD_in_TIFF_impl(
                                             ImageInfo,
                                             E_WARNING,
                                             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                                            EXIF_ERROR_THUMBEOF,
+                                            *EXIF_ERROR_THUMBEOF,
                                         );
                                         _efree(
                                             (*ImageInfo).Thumbnail.data as *mut ::core::ffi::c_void,
@@ -9142,7 +9142,7 @@ unsafe fn exif_process_IFD_in_TIFF_impl(
                                 ImageInfo,
                                 E_WARNING,
                                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                                EXIF_ERROR_THUMBEOF,
+                                *EXIF_ERROR_THUMBEOF,
                             );
                             _efree(
                                 (*ImageInfo).Thumbnail.data as *mut ::core::ffi::c_void,

@@ -3971,7 +3971,7 @@ pub unsafe fn timelib_same_timezone(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub static mut timezonedb_idx_builtin: [timelib_tzdb_index_entry; 598] = [
+pub static timezonedb_idx_builtin: php_zend_helpers::SyncStatic<[timelib_tzdb_index_entry; 598]> = php_zend_helpers::SyncStatic([
     _timelib_tzdb_index_entry {
         id: b"Africa/Abidjan\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -6824,7 +6824,7 @@ pub static mut timezonedb_idx_builtin: [timelib_tzdb_index_entry; 598] = [
         id: b"Zulu\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         pos: 0x57157 as ::core::ffi::c_int as ::core::ffi::c_uint,
     },
-];
+]);
 pub static timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] = [
     0x50 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x48 as ::core::ffi::c_int as ::core::ffi::c_uchar,

@@ -19,7 +19,7 @@ pub static monthsPerYear: [::core::ffi::c_int; 19] = [
     12 as ::core::ffi::c_int,
     13 as ::core::ffi::c_int,
 ];
-pub static mut JewishMonthNameLeap: [*const ::core::ffi::c_char; 14] = [
+pub static JewishMonthNameLeap: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 14]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tishri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Heshvan\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34,8 +34,8 @@ pub static mut JewishMonthNameLeap: [*const ::core::ffi::c_char; 14] = [
     b"Tammuz\0" as *const u8 as *const ::core::ffi::c_char,
     b"Av\0" as *const u8 as *const ::core::ffi::c_char,
     b"Elul\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut JewishMonthName: [*const ::core::ffi::c_char; 14] = [
+]);
+pub static JewishMonthName: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 14]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tishri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Heshvan\0" as *const u8 as *const ::core::ffi::c_char,
@@ -50,8 +50,8 @@ pub static mut JewishMonthName: [*const ::core::ffi::c_char; 14] = [
     b"Tammuz\0" as *const u8 as *const ::core::ffi::c_char,
     b"Av\0" as *const u8 as *const ::core::ffi::c_char,
     b"Elul\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut JewishMonthHebNameLeap: [*const ::core::ffi::c_char; 14] = [
+]);
+pub static JewishMonthHebNameLeap: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 14]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xFA\xF9\xF8\xE9\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE7\xF9\xE5\xEF\0" as *const u8 as *const ::core::ffi::c_char,
@@ -66,8 +66,8 @@ pub static mut JewishMonthHebNameLeap: [*const ::core::ffi::c_char; 14] = [
     b"\xFA\xEE\xE5\xE6\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE0\xE1\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE0\xEC\xE5\xEC\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut JewishMonthHebName: [*const ::core::ffi::c_char; 14] = [
+]);
+pub static JewishMonthHebName: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 14]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xFA\xF9\xF8\xE9\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE7\xF9\xE5\xEF\0" as *const u8 as *const ::core::ffi::c_char,
@@ -82,4 +82,4 @@ pub static mut JewishMonthHebName: [*const ::core::ffi::c_char; 14] = [
     b"\xFA\xEE\xE5\xE6\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE0\xE1\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE0\xEC\xE5\xEC\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);

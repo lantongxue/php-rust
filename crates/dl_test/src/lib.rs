@@ -1218,7 +1218,7 @@ static arginfo_dl_test_frameless: php_zend_helpers::SyncStatic<[zend_internal_ar
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut frameless_function_infos_dl_test_frameless: [zend_frameless_function_info; 2] = unsafe {
+static frameless_function_infos_dl_test_frameless: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -1238,7 +1238,7 @@ static mut frameless_function_infos_dl_test_frameless: [zend_frameless_function_
             num_args: 0,
         },
     ]
-};
+});
 static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 4]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"dl_test_test1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1284,7 +1284,7 @@ static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 4]> = p
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: 0 as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_dl_test_frameless
+            frameless_function_infos: &raw const frameless_function_infos_dl_test_frameless as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },

@@ -112,7 +112,7 @@ pub const mbfl_no_language_neutral: mbfl_no_language = 0;
 pub const mbfl_no_language_invalid: mbfl_no_language = -1;
 pub type _mbfl_language = php_zend_layout::MbflLanguage<mbfl_no_language, mbfl_no_encoding>;
 pub type mbfl_language = _mbfl_language;
-pub static mut mbfl_language_simplified_chinese: mbfl_language = _mbfl_language {
+pub static mbfl_language_simplified_chinese: php_zend_helpers::SyncStatic<mbfl_language> = php_zend_helpers::SyncStatic(_mbfl_language {
     no_language: mbfl_no_language_simplified_chinese,
     name: b"Simplified Chinese\0" as *const u8 as *const ::core::ffi::c_char,
     short_name: b"zh-cn\0" as *const u8 as *const ::core::ffi::c_char,
@@ -120,8 +120,8 @@ pub static mut mbfl_language_simplified_chinese: mbfl_language = _mbfl_language 
     mail_charset: mbfl_no_encoding_hz,
     mail_header_encoding: mbfl_no_encoding_base64,
     mail_body_encoding: mbfl_no_encoding_7bit,
-};
-pub static mut mbfl_language_traditional_chinese: mbfl_language = _mbfl_language {
+});
+pub static mbfl_language_traditional_chinese: php_zend_helpers::SyncStatic<mbfl_language> = php_zend_helpers::SyncStatic(_mbfl_language {
     no_language: mbfl_no_language_traditional_chinese,
     name: b"Traditional Chinese\0" as *const u8 as *const ::core::ffi::c_char,
     short_name: b"zh-tw\0" as *const u8 as *const ::core::ffi::c_char,
@@ -129,5 +129,5 @@ pub static mut mbfl_language_traditional_chinese: mbfl_language = _mbfl_language
     mail_charset: mbfl_no_encoding_big5,
     mail_header_encoding: mbfl_no_encoding_base64,
     mail_body_encoding: mbfl_no_encoding_8bit,
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -112,7 +112,7 @@ pub const __SIGRTMAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 static mut sp: [::core::ffi::c_int; 2] = [0; 2];
 static mut block_sigset: sigset_t = __sigset_t { __val: [0; 16] };
 static mut child_block_sigset: sigset_t = __sigset_t { __val: [0; 16] };
-pub static mut fpm_signal_names: [*const ::core::ffi::c_char; 66] = [
+pub static fpm_signal_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 66]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"SIGHUP\0" as *const u8 as *const ::core::ffi::c_char,
     b"SIGINT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -179,7 +179,7 @@ pub static mut fpm_signal_names: [*const ::core::ffi::c_char; 66] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
     ::core::ptr::null::<::core::ffi::c_char>(),
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 unsafe fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
     let mut saved_errno: ::core::ffi::c_int = *__errno_location();
     close(fpm_globals.listening_socket);

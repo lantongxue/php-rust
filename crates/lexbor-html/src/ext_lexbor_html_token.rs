@@ -482,7 +482,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
 
 
 
-pub(crate) unsafe fn run_static_initializers() {
+pub(crate) fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

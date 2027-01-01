@@ -933,7 +933,7 @@ pub const XXH_PRIME64_3: ::core::ffi::c_ulonglong = 0x165667b19e3779f9 as ::core
 pub const XXH_PRIME64_4: ::core::ffi::c_ulonglong = 0x85ebca77c2b2ae63 as ::core::ffi::c_ulonglong;
 pub const XXH_PRIME64_5: ::core::ffi::c_ulonglong = 0x27d4eb2f165667c5 as ::core::ffi::c_ulonglong;
 pub const XXH_SECRET_DEFAULT_SIZE: ::core::ffi::c_int = 192 as ::core::ffi::c_int;
-static mut XXH3_kSecret: [xxh_u8; 192] = [
+static XXH3_kSecret: php_zend_helpers::SyncStatic<[xxh_u8; 192]> = php_zend_helpers::SyncStatic([
     0xb8 as ::core::ffi::c_int as xxh_u8,
     0xfe as ::core::ffi::c_int as xxh_u8,
     0x6c as ::core::ffi::c_int as xxh_u8,
@@ -1126,7 +1126,7 @@ static mut XXH3_kSecret: [xxh_u8; 192] = [
     0x4b as ::core::ffi::c_int as xxh_u8,
     0x40 as ::core::ffi::c_int as xxh_u8,
     0x7e as ::core::ffi::c_int as xxh_u8,
-];
+]);
 fn XXH_mult64to128(
     mut lhs: xxh_u64,
     mut rhs: xxh_u64,

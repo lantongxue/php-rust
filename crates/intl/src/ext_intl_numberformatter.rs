@@ -1037,7 +1037,7 @@ pub unsafe fn zif_numfmt_get_locale(
 
 // ---- class registration (formatter_class.c + arginfo) ----
 
-static mut CLASS_NUMBERFORMATTER_METHODS: [zend_function_entry; 18] = [
+static CLASS_NUMBERFORMATTER_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 18]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(zim_NumberFormatter___construct), &raw const ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
     method_entry(b"create\0", Some(zif_numfmt_create), &raw const ARGINFO_CLASS_NUMBERFORMATTER_CREATE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
     method_entry(b"format\0", Some(zif_numfmt_format), &raw const ARGINFO_CLASS_NUMBERFORMATTER_FORMAT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
@@ -1056,7 +1056,7 @@ static mut CLASS_NUMBERFORMATTER_METHODS: [zend_function_entry; 18] = [
     method_entry(b"getErrorCode\0", Some(zif_numfmt_get_error_code), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getErrorMessage\0", Some(zif_numfmt_get_error_message), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
 /// formatter_register_class()
 pub unsafe fn formatter_register_class() {

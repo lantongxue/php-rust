@@ -2274,7 +2274,7 @@ pub unsafe fn dom_node_children_valid(mut node: *const xmlNode) -> bool {
         _ => return true_0 != 0,
     };
 }
-static mut default_doc_props: libxml_doc_props = _libxml_doc_props {
+static default_doc_props: php_zend_helpers::SyncStatic<libxml_doc_props> = php_zend_helpers::SyncStatic(_libxml_doc_props {
     classmap: ::core::ptr::null::<HashTable>() as *mut HashTable,
     formatoutput: false_0 != 0,
     validateonparse: false_0 != 0,
@@ -2283,7 +2283,7 @@ static mut default_doc_props: libxml_doc_props = _libxml_doc_props {
     substituteentities: false_0 != 0,
     stricterror: true_0 != 0,
     recover: false_0 != 0,
-};
+});
 pub static mut dom_globals: zend_dom_globals = _zend_dom_globals {
     suppress_warnings: false,
 };
@@ -2421,7 +2421,7 @@ pub unsafe fn dom_get_doc_props_read_only(
     if php_zend_type_core::ptr_is_present(document.is_null()) && php_zend_type_core::ptr_is_present((*document).doc_props.is_null()) {
         return (*document).doc_props
     } else {
-        return &raw const default_doc_props
+        return &raw const default_doc_props as *const _
     };
 }
 unsafe fn dom_copy_document_ref(
@@ -3243,7 +3243,7 @@ unsafe fn dom_token_list_new(
     object_properties_init(&raw mut (*intern).dom.std, class_type);
     return &raw mut (*intern).dom.std;
 }
-static mut dom_deps: [zend_module_dep; 4] = [
+static dom_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3268,7 +3268,7 @@ static mut dom_deps: [zend_module_dep; 4] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut dom_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

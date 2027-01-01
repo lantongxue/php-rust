@@ -1111,7 +1111,7 @@ static mut imagickkernel_object_handlers: zend_object_handlers = _zend_object_ha
 
 
 
-static mut php_imagick_functions: [zend_function_entry; 1] = [
+static php_imagick_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 1]> = php_zend_helpers::SyncStatic([
     _zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
@@ -1121,7 +1121,7 @@ static mut php_imagick_functions: [zend_function_entry; 1] = [
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
+]);
 pub static php_imagickdraw_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickDraw_methods as *const zend_function_entry
 });
@@ -2356,7 +2356,7 @@ pub unsafe fn zm_deactivate_imagick(
     }
     return SUCCESS;
 }
-static mut imagick_deps: [zend_module_dep; 4] = [
+static imagick_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"gmagick\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2381,7 +2381,7 @@ static mut imagick_deps: [zend_module_dep; 4] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 pub static mut imagick_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

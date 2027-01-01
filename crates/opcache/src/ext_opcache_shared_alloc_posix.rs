@@ -106,7 +106,7 @@ unsafe fn detach_segment(
 fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_posix>() as size_t;
 }
-pub static mut zend_alloc_posix_handlers: zend_shared_memory_handlers = unsafe {
+pub static zend_alloc_posix_handlers: php_zend_helpers::SyncStatic<zend_shared_memory_handlers> = php_zend_helpers::SyncStatic(unsafe {
     zend_shared_memory_handlers {
         create_segments: ::core::mem::transmute::<
             php_zend_layout::OptRustFn4<size_t, *mut *mut *mut zend_shared_segment_posix, *mut ::core::ffi::c_int, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
@@ -124,7 +124,7 @@ pub static mut zend_alloc_posix_handlers: zend_shared_memory_handlers = unsafe {
         )),
         segment_type_size: Some(segment_type_size),
     }
-};
+});
 pub const PROT_READ: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PROT_WRITE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const MAP_SHARED: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

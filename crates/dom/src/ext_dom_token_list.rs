@@ -503,7 +503,7 @@ fn php_dom_token_list_from_dom_obj(
 unsafe fn dom_contains_ascii_whitespace(
     mut data: *const ::core::ffi::c_char,
 ) -> bool {
-    return !strpbrk(data, ascii_whitespace).is_null();
+    return !strpbrk(data, *ascii_whitespace).is_null();
 }
 #[inline(always)]
 unsafe fn dom_add_token(mut ht: *mut HashTable, mut token: *mut zend_string) {
@@ -528,10 +528,10 @@ pub unsafe fn dom_ordered_set_parser(
     mut position: *const ::core::ffi::c_char,
     mut to_lowercase: bool,
 ) {
-    position = position.offset(strspn(position, ascii_whitespace) as isize);
+    position = position.offset(strspn(position, *ascii_whitespace) as isize);
     while *position as ::core::ffi::c_int != '\0' as i32 {
         let mut start: *const ::core::ffi::c_char = position;
-        position = position.offset(strcspn(position, ascii_whitespace) as isize);
+        position = position.offset(strcspn(position, *ascii_whitespace) as isize);
         let mut length: size_t = position.offset_from(start) as ::core::ffi::c_long
             as size_t;
         let mut token: *mut zend_string = zend_string_init(start, length, false_0 != 0)
@@ -541,7 +541,7 @@ pub unsafe fn dom_ordered_set_parser(
         }
         dom_add_token(token_set, token);
         zend_string_release_ex(token as *mut zend_string, false_0 != 0);
-        position = position.offset(strspn(position, ascii_whitespace) as isize);
+        position = position.offset(strspn(position, *ascii_whitespace) as isize);
     }
 }
 pub unsafe fn dom_ordered_set_all_contained(
@@ -552,10 +552,10 @@ pub unsafe fn dom_ordered_set_all_contained(
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut still_needed: uint32_t = zend_hash_num_elements(&*(token_set));
-    value = value.offset(strspn(value, ascii_whitespace) as isize);
+    value = value.offset(strspn(value, *ascii_whitespace) as isize);
     while *value as ::core::ffi::c_int != '\0' as i32 && php_zend_type_core::value_is_positive(still_needed) {
         let mut start: *const ::core::ffi::c_char = value;
-        value = value.offset(strcspn(value, ascii_whitespace) as isize);
+        value = value.offset(strcspn(value, *ascii_whitespace) as isize);
         let mut length: size_t = value.offset_from(start) as ::core::ffi::c_long
             as size_t;
         if to_lowercase {
@@ -661,7 +661,7 @@ pub unsafe fn dom_ordered_set_all_contained(
                 (*zv).value.str_0 = ::core::ptr::null_mut::<zend_string>();
             }
         }
-        value = value.offset(strspn(value, ascii_whitespace) as isize);
+        value = value.offset(strspn(value, *ascii_whitespace) as isize);
     }
     let mut k: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut __ht: *const HashTable = token_set;

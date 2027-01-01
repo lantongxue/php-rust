@@ -1341,7 +1341,7 @@ static mut event_ssl_context_object_handlers: zend_object_handlers = _zend_objec
     compare: None,
     get_properties_for: None,
 };
-static mut event_deps: [zend_module_dep; 2] = [
+static event_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"sockets\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1354,7 +1354,7 @@ static mut event_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 pub static mut event_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

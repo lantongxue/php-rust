@@ -1038,7 +1038,7 @@ static mut lxb_css_selectors_pseudo_data_pseudo_element: [lxb_css_selectors_pseu
             as ::core::ffi::c_uint,
     },
 ];
-static mut lxb_css_selectors_pseudo_data_pseudo_element_function: [lxb_css_selectors_pseudo_data_func_t; 1] = {
+static lxb_css_selectors_pseudo_data_pseudo_element_function: php_zend_helpers::SyncStatic<[lxb_css_selectors_pseudo_data_func_t; 1]> = php_zend_helpers::SyncStatic({
     [
         lxb_css_selectors_pseudo_data_func_t {
             name: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
@@ -1068,7 +1068,7 @@ static mut lxb_css_selectors_pseudo_data_pseudo_element_function: [lxb_css_selec
             comma: false_0 != 0,
         },
     ]
-};
+});
 static lxb_css_selectors_pseudo_class_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 79]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2340,7 +2340,7 @@ static lxb_css_selectors_pseudo_element_shs: php_zend_helpers::SyncStatic<[lexbo
             next: 0 as size_t,
         },
     ]);
-static mut lxb_css_selectors_pseudo_element_function_shs: [lexbor_shs_entry_t; 6] = [
+static lxb_css_selectors_pseudo_element_function_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 6]> = php_zend_helpers::SyncStatic([
     lexbor_shs_entry_t {
         key: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
         value: NULL,
@@ -2377,7 +2377,7 @@ static mut lxb_css_selectors_pseudo_element_function_shs: [lexbor_shs_entry_t; 6
         key_len: 0 as size_t,
         next: 0 as size_t,
     },
-];
+]);
 pub unsafe fn lxb_css_selector_pseudo_class_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -2440,7 +2440,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_element_function_by_name(
 ) -> *const lxb_css_selectors_pseudo_data_func_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_selectors_pseudo_element_function_shs
+        &raw const lxb_css_selectors_pseudo_element_function_shs as *const _
             as *const lexbor_shs_entry_t,
         name,
         length,
@@ -2454,7 +2454,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_element_function_by_name(
 pub unsafe extern "C" fn lxb_css_selector_pseudo_element_function_by_id(
     mut id: ::core::ffi::c_uint,
 ) -> *const lxb_css_selectors_pseudo_data_func_t {
-    return (&raw const lxb_css_selectors_pseudo_data_pseudo_element_function
+    return (&raw const lxb_css_selectors_pseudo_data_pseudo_element_function as *const _
         as *const lxb_css_selectors_pseudo_data_func_t)
         .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
@@ -2468,7 +2468,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_function_by_id(
             as *const lxb_css_selectors_pseudo_data_func_t)
             .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
     }
-    return (&raw const lxb_css_selectors_pseudo_data_pseudo_element_function
+    return (&raw const lxb_css_selectors_pseudo_data_pseudo_element_function as *const _
         as *const lxb_css_selectors_pseudo_data_func_t)
         .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }

@@ -43,8 +43,8 @@ use php_zend_helpers::zend_string_ftruncate;
 
 use php_zend_helpers::zend_string_truncate;
 
-pub static mut ascii_whitespace: *const ::core::ffi::c_char = b"\t\n\x0C\r \0"
-    as *const u8 as *const ::core::ffi::c_char;
+pub static ascii_whitespace: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"\t\n\x0C\r \0"
+    as *const u8 as *const ::core::ffi::c_char);
 pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
     mut input: *mut zend_string,
 ) -> *mut zend_string {
@@ -57,9 +57,9 @@ pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
         as *mut ::core::ffi::c_char;
     let mut current: *const ::core::ffi::c_char = start;
     let mut end: *const ::core::ffi::c_char = current.offset((*input).len as isize);
-    current = current.offset(strspn(current, ascii_whitespace) as isize);
+    current = current.offset(strspn(current, *ascii_whitespace) as isize);
     while current < end {
-        let mut non_whitespace_len: size_t = strcspn(current, ascii_whitespace)
+        let mut non_whitespace_len: size_t = strcspn(current, *ascii_whitespace)
             as size_t;
         if write_ptr != current as *mut ::core::ffi::c_char {
             memmove(
@@ -70,7 +70,7 @@ pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
         }
         current = current.offset(non_whitespace_len as isize);
         write_ptr = write_ptr.offset(non_whitespace_len as isize);
-        current = current.offset(strspn(current, ascii_whitespace) as isize);
+        current = current.offset(strspn(current, *ascii_whitespace) as isize);
         if current < end {
             let fresh0 = write_ptr;
             write_ptr = write_ptr.offset(1);

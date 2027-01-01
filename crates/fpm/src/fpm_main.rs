@@ -635,7 +635,7 @@ pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PARSE_ENV: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PARSE_SERVER: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const PHP_GETOPT_INVALID_ARG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
-static mut http_status_map: [http_response_status_code_pair; 49] = [
+static http_status_map: php_zend_helpers::SyncStatic<[http_response_status_code_pair; 49]> = php_zend_helpers::SyncStatic([
     _http_response_status_code_pair {
         code: 100 as ::core::ffi::c_int,
         str_0: b"Continue\0" as *const u8 as *const ::core::ffi::c_char,
@@ -838,7 +838,7 @@ static mut http_status_map: [http_response_status_code_pair; 49] = [
         code: 0 as ::core::ffi::c_int,
         str_0: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
+]);
 pub const FPM_EXIT_OK: ::core::ffi::c_int = EX_OK;
 pub const FPM_EXIT_USAGE: ::core::ffi::c_int = EX_USAGE;
 pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
@@ -1477,7 +1477,7 @@ unsafe fn sapi_cgi_send_headers(
                     }
                 }
                 if !has_status {
-                    let mut err: *mut http_response_status_code_pair = &raw const http_status_map
+                    let mut err: *mut http_response_status_code_pair = &raw const http_status_map as *const _
                         as *const http_response_status_code_pair
                         as *mut http_response_status_code_pair;
                     while (*err).code != 0 as ::core::ffi::c_int {

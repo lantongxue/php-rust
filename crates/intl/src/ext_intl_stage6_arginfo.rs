@@ -544,7 +544,7 @@ pub static ARGINFO_RESOURCEBUNDLE_LOCALES: php_zend_helpers::SyncStatic<[zend_in
     arg_info(b"bundle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
 ]);
 
-pub static mut CLASS_RESOURCEBUNDLE_METHODS: [zend_function_entry; 9] = [
+pub static CLASS_RESOURCEBUNDLE_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 9]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage6_handlers::zim_ResourceBundle___construct), &raw const ARGINFO_CLASS_RESOURCEBUNDLE___CONSTRUCT.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
     method_entry(b"create\0", Some(crate::ext_intl_stage6_handlers::zif_resourcebundle_create), &raw const ARGINFO_CLASS_RESOURCEBUNDLE_CREATE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"get\0", Some(crate::ext_intl_stage6_handlers::zim_ResourceBundle_get), &raw const ARGINFO_CLASS_RESOURCEBUNDLE_GET.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
@@ -554,9 +554,9 @@ pub static mut CLASS_RESOURCEBUNDLE_METHODS: [zend_function_entry; 9] = [
     method_entry(b"getErrorMessage\0", Some(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message), &raw const ARGINFO_CLASS_RESOURCEBUNDLE_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getIterator\0", Some(crate::ext_intl_stage6_handlers::zim_ResourceBundle_getIterator), &raw const ARGINFO_CLASS_RESOURCEBUNDLE_GETITERATOR.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLBREAKITERATOR_METHODS: [zend_function_entry; 23] = [
+pub static CLASS_INTLBREAKITERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 23]> = php_zend_helpers::SyncStatic([
     method_entry(b"createCharacterInstance\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlBreakIterator_createCharacterInstance), &raw const ARGINFO_CLASS_INTLBREAKITERATOR_CREATECHARACTERINSTANCE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"createCodePointInstance\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlBreakIterator_createCodePointInstance), &raw const ARGINFO_CLASS_INTLBREAKITERATOR_CREATECODEPOINTINSTANCE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"createLineInstance\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlBreakIterator_createLineInstance), &raw const ARGINFO_CLASS_INTLBREAKITERATOR_CREATELINEINSTANCE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
@@ -580,29 +580,29 @@ pub static mut CLASS_INTLBREAKITERATOR_METHODS: [zend_function_entry; 23] = [
     method_entry(b"setText\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlBreakIterator_setText), &raw const ARGINFO_CLASS_INTLBREAKITERATOR_SETTEXT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry(b"getIterator\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlBreakIterator_getIterator), &raw const ARGINFO_CLASS_INTLBREAKITERATOR_GETITERATOR.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLRULEBASEDBREAKITERATOR_METHODS: [zend_function_entry; 6] = [
+pub static CLASS_INTLRULEBASEDBREAKITERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 6]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlRuleBasedBreakIterator___construct), &raw const ARGINFO_CLASS_INTLRULEBASEDBREAKITERATOR___CONSTRUCT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
     method_entry(b"getBinaryRules\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlRuleBasedBreakIterator_getBinaryRules), &raw const ARGINFO_CLASS_INTLRULEBASEDBREAKITERATOR_GETBINARYRULES.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getRules\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlRuleBasedBreakIterator_getRules), &raw const ARGINFO_CLASS_INTLRULEBASEDBREAKITERATOR_GETRULES.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getRuleStatus\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlRuleBasedBreakIterator_getRuleStatus), &raw const ARGINFO_CLASS_INTLRULEBASEDBREAKITERATOR_GETRULESTATUS.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getRuleStatusVec\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlRuleBasedBreakIterator_getRuleStatusVec), &raw const ARGINFO_CLASS_INTLRULEBASEDBREAKITERATOR_GETRULESTATUSVEC.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLCODEPOINTBREAKITERATOR_METHODS: [zend_function_entry; 2] = [
+pub static CLASS_INTLCODEPOINTBREAKITERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 2]> = php_zend_helpers::SyncStatic([
     method_entry(b"getLastCodePoint\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlCodePointBreakIterator_getLastCodePoint), &raw const ARGINFO_CLASS_INTLCODEPOINTBREAKITERATOR_GETLASTCODEPOINT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLPARTSITERATOR_METHODS: [zend_function_entry; 3] = [
+pub static CLASS_INTLPARTSITERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 3]> = php_zend_helpers::SyncStatic([
     method_entry(b"getBreakIterator\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlPartsIterator_getBreakIterator), &raw const ARGINFO_CLASS_INTLPARTSITERATOR_GETBREAKITERATOR.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getRuleStatus\0", Some(crate::ext_intl_stage6_breakiterator::zim_IntlPartsIterator_getRuleStatus), &raw const ARGINFO_CLASS_INTLPARTSITERATOR_GETRULESTATUS.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_UCONVERTER_METHODS: [zend_function_entry; 20] = [
+pub static CLASS_UCONVERTER_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 20]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage6_converter::zim_UConverter___construct), &raw const ARGINFO_CLASS_UCONVERTER___CONSTRUCT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
     method_entry(b"convert\0", Some(crate::ext_intl_stage6_converter::zim_UConverter_convert), &raw const ARGINFO_CLASS_UCONVERTER_CONVERT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
     method_entry(b"fromUCallback\0", Some(crate::ext_intl_stage6_converter::zim_UConverter_fromUCallback), &raw const ARGINFO_CLASS_UCONVERTER_FROMUCALLBACK.0 as *const zend_internal_arg_info, 4, ZEND_ACC_PUBLIC),
@@ -623,9 +623,9 @@ pub static mut CLASS_UCONVERTER_METHODS: [zend_function_entry; 20] = [
     method_entry(b"toUCallback\0", Some(crate::ext_intl_stage6_converter::zim_UConverter_toUCallback), &raw const ARGINFO_CLASS_UCONVERTER_TOUCALLBACK.0 as *const zend_internal_arg_info, 4, ZEND_ACC_PUBLIC),
     method_entry(b"transcode\0", Some(crate::ext_intl_stage6_converter::zim_UConverter_transcode), &raw const ARGINFO_CLASS_UCONVERTER_TRANSCODE.0 as *const zend_internal_arg_info, 4, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_SPOOFCHECKER_METHODS: [zend_function_entry; 8] = [
+pub static CLASS_SPOOFCHECKER_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 8]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage6_handlers::zim_Spoofchecker___construct), &raw const ARGINFO_CLASS_SPOOFCHECKER___CONSTRUCT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"isSuspicious\0", Some(crate::ext_intl_stage6_handlers::zim_Spoofchecker_isSuspicious), &raw const ARGINFO_CLASS_SPOOFCHECKER_ISSUSPICIOUS.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
     method_entry(b"areConfusable\0", Some(crate::ext_intl_stage6_handlers::zim_Spoofchecker_areConfusable), &raw const ARGINFO_CLASS_SPOOFCHECKER_ARECONFUSABLE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
@@ -634,16 +634,16 @@ pub static mut CLASS_SPOOFCHECKER_METHODS: [zend_function_entry; 8] = [
     method_entry(b"setRestrictionLevel\0", Some(crate::ext_intl_stage6_handlers::zim_Spoofchecker_setRestrictionLevel), &raw const ARGINFO_CLASS_SPOOFCHECKER_SETRESTRICTIONLEVEL.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry(b"setAllowedChars\0", Some(crate::ext_intl_stage6_handlers::zim_Spoofchecker_setAllowedChars), &raw const ARGINFO_CLASS_SPOOFCHECKER_SETALLOWEDCHARS.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLDATEPATTERNGENERATOR_METHODS: [zend_function_entry; 4] = [
+pub static CLASS_INTLDATEPATTERNGENERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 4]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage6_handlers::zim_IntlDatePatternGenerator___construct), &raw const ARGINFO_CLASS_INTLDATEPATTERNGENERATOR___CONSTRUCT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry(b"create\0", Some(crate::ext_intl_stage6_handlers::zim_IntlDatePatternGenerator_create), &raw const ARGINFO_CLASS_INTLDATEPATTERNGENERATOR_CREATE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"getBestPattern\0", Some(crate::ext_intl_stage6_handlers::zim_IntlDatePatternGenerator_getBestPattern), &raw const ARGINFO_CLASS_INTLDATEPATTERNGENERATOR_GETBESTPATTERN.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLCHAR_METHODS: [zend_function_entry; 60] = [
+pub static CLASS_INTLCHAR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 60]> = php_zend_helpers::SyncStatic([
     method_entry(b"hasBinaryProperty\0", Some(crate::ext_intl_stage6_uchar::zim_IntlChar_hasBinaryProperty), &raw const ARGINFO_CLASS_INTLCHAR_HASBINARYPROPERTY.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"charAge\0", Some(crate::ext_intl_stage6_uchar::zim_IntlChar_charAge), &raw const ARGINFO_CLASS_INTLCHAR_CHARAGE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"charDigitValue\0", Some(crate::ext_intl_stage6_uchar::zim_IntlChar_charDigitValue), &raw const ARGINFO_CLASS_INTLCHAR_CHARDIGITVALUE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
@@ -704,5 +704,5 @@ pub static mut CLASS_INTLCHAR_METHODS: [zend_function_entry; 60] = [
     method_entry(b"totitle\0", Some(crate::ext_intl_stage6_uchar::zim_IntlChar_totitle), &raw const ARGINFO_CLASS_INTLCHAR_TOTITLE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"toupper\0", Some(crate::ext_intl_stage6_uchar::zim_IntlChar_toupper), &raw const ARGINFO_CLASS_INTLCHAR_TOUPPER.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry_end(),
-];
+]);
 

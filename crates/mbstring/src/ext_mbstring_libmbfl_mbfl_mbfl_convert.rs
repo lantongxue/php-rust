@@ -769,7 +769,7 @@ pub unsafe fn mbfl_convert_filter_get_vtbl(
     {
         to = &raw const mbfl_encoding_8bit;
     }
-    if to == from && (to == &raw const mbfl_encoding_wchar || to == &raw const mbfl_encoding_8bit) {
+    if to == from && (to == &raw const mbfl_encoding_wchar as *const _ || to == &raw const mbfl_encoding_8bit) {
         return &raw const vtbl_pass;
     }
     if (*to).no_encoding as ::core::ffi::c_int == mbfl_no_encoding_wchar as ::core::ffi::c_int {

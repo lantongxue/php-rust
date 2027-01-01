@@ -247,7 +247,7 @@ pub const TIMELIB_MICROSEC: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const TIMELIB_SPECIAL_WEEKDAY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const EOI: ::core::ffi::c_int = 257 as ::core::ffi::c_int;
 pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-static mut timelib_timezone_lookup: [timelib_tz_lookup_table; 1128] = [
+static timelib_timezone_lookup: php_zend_helpers::SyncStatic<[timelib_tz_lookup_table; 1128]> = php_zend_helpers::SyncStatic([
     _timelib_tz_lookup_table {
         name: b"acdt\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 1 as ::core::ffi::c_int,
@@ -7180,8 +7180,8 @@ static mut timelib_timezone_lookup: [timelib_tz_lookup_table; 1128] = [
         gmtoffset: 0 as ::core::ffi::c_int as ::core::ffi::c_float,
         full_tz_name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut timelib_timezone_fallbackmap: [timelib_tz_lookup_table; 43] = [
+]);
+static timelib_timezone_fallbackmap: php_zend_helpers::SyncStatic<[timelib_tz_lookup_table; 43]> = php_zend_helpers::SyncStatic([
     _timelib_tz_lookup_table {
         name: b"sst\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
@@ -7482,16 +7482,16 @@ static mut timelib_timezone_fallbackmap: [timelib_tz_lookup_table; 43] = [
         gmtoffset: 0 as ::core::ffi::c_int as ::core::ffi::c_float,
         full_tz_name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut timelib_timezone_utc: [timelib_tz_lookup_table; 1] = [
+]);
+static timelib_timezone_utc: php_zend_helpers::SyncStatic<[timelib_tz_lookup_table; 1]> = php_zend_helpers::SyncStatic([
     _timelib_tz_lookup_table {
         name: b"utc\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
         gmtoffset: 0 as ::core::ffi::c_int as ::core::ffi::c_float,
         full_tz_name: b"UTC\0" as *const u8 as *const ::core::ffi::c_char,
     },
-];
-static mut timelib_relunit_lookup: [timelib_relunit; 58] = [
+]);
+static timelib_relunit_lookup: php_zend_helpers::SyncStatic<[timelib_relunit; 58]> = php_zend_helpers::SyncStatic([
     _timelib_relunit {
         name: b"ms\0" as *const u8 as *const ::core::ffi::c_char,
         unit: TIMELIB_MICROSEC,
@@ -7782,8 +7782,8 @@ static mut timelib_relunit_lookup: [timelib_relunit; 58] = [
         unit: 0 as ::core::ffi::c_int,
         multiplier: 0 as ::core::ffi::c_int,
     },
-];
-static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
+]);
+static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table; 38]> = php_zend_helpers::SyncStatic([
     _timelib_lookup_table {
         name: b"jan\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
@@ -7974,7 +7974,7 @@ static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
         type_0: 0 as ::core::ffi::c_int,
         value: 0 as ::core::ffi::c_int,
     },
-];
+]);
 pub(crate) unsafe fn alloc_error_message(
     mut messages: *mut *mut timelib_error_message,
     mut count: *mut ::core::ffi::c_int,
@@ -9406,7 +9406,7 @@ unsafe fn timelib_time_reset_unset_fields(mut time: *mut timelib_time) {
         _ => {}
     };
 }
-static mut default_format_map: [timelib_format_specifier; 47] = [
+static default_format_map: php_zend_helpers::SyncStatic<[timelib_format_specifier; 47]> = php_zend_helpers::SyncStatic([
     _timelib_format_specifier {
         specifier: '+' as i32 as ::core::ffi::c_char,
         code: TIMELIB_FORMAT_ALLOW_EXTRA_CHARACTERS,
@@ -9595,7 +9595,7 @@ static mut default_format_map: [timelib_format_specifier; 47] = [
         specifier: '\0' as i32 as ::core::ffi::c_char,
         code: TIMELIB_FORMAT_END,
     },
-];
+]);
 static default_format_config: php_zend_helpers::SyncStatic<timelib_format_config> = php_zend_helpers::SyncStatic({
     _timelib_format_config {
         format_map: &raw const default_format_map as *const timelib_format_specifier,

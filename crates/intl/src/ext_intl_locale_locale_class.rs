@@ -176,7 +176,7 @@ static ARGINFO_MINIMIZESUBTAGS: php_zend_helpers::SyncStatic<[zend_internal_arg_
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
 ]);
 
-static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
+static CLASS_LOCALE_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 22]> = php_zend_helpers::SyncStatic([
     zend_function_entry {
         fname: b"getDefault\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_default),
@@ -375,7 +375,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
         frameless_function_infos: ::core::ptr::null(),
         doc_comment: ::core::ptr::null(),
     },
-];
+]);
 
 pub static mut Locale_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 

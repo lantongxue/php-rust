@@ -113,7 +113,7 @@ pub static ARGINFO_CLASS_COLLATOR_GETSORTKEY: php_zend_helpers::SyncStatic<[zend
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
 ]);
 
-static mut CLASS_COLLATOR_METHODS: [zend_function_entry; 15] = [
+static CLASS_COLLATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 15]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(zim_Collator___construct), &raw const ARGINFO_CLASS_COLLATOR___CONSTRUCT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry(b"create\0", Some(zif_collator_create), &raw const ARGINFO_CLASS_COLLATOR_CREATE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
     method_entry(b"compare\0", Some(zif_collator_compare), &raw const ARGINFO_CLASS_COLLATOR_COMPARE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
@@ -129,7 +129,7 @@ static mut CLASS_COLLATOR_METHODS: [zend_function_entry; 15] = [
     method_entry(b"getErrorMessage\0", Some(zif_collator_get_error_message), &raw const ARGINFO_CLASS_COLLATOR_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getSortKey\0", Some(zif_collator_get_sort_key), &raw const ARGINFO_CLASS_COLLATOR_GETSORTKEY.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
 // ---- procedural arginfo (php_intl_arginfo.h) ----
 

@@ -2589,7 +2589,7 @@ pub unsafe fn zm_info_mysqli(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-static mut mysqli_deps: [zend_module_dep; 3] = [
+static mysqli_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"spl\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2608,7 +2608,7 @@ static mut mysqli_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut mysqli_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

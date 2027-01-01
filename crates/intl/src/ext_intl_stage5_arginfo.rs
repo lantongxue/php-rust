@@ -895,7 +895,7 @@ pub static ARGINFO_INTLTZ_USE_DAYLIGHT_TIME: php_zend_helpers::SyncStatic<[zend_
     arg_info_obj(b"timezone\0".as_ptr() as *const ::core::ffi::c_char, b"IntlTimeZone\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
 ]);
 
-pub static mut CLASS_INTLTIMEZONE_METHODS: [zend_function_entry; 27] = [
+pub static CLASS_INTLTIMEZONE_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 27]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage5_handlers::zim_IntlTimeZone___construct), &raw const ARGINFO_CLASS_INTLTIMEZONE___CONSTRUCT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PRIVATE),
     method_entry(b"countEquivalentIDs\0", Some(crate::ext_intl_stage5_handlers::zif_intltz_count_equivalent_ids), &raw const ARGINFO_CLASS_INTLTIMEZONE_COUNTEQUIVALENTIDS.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"createDefault\0", Some(crate::ext_intl_stage5_handlers::zif_intltz_create_default), &raw const ARGINFO_CLASS_INTLTIMEZONE_CREATEDEFAULT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
@@ -923,9 +923,9 @@ pub static mut CLASS_INTLTIMEZONE_METHODS: [zend_function_entry; 27] = [
     method_entry(b"toDateTimeZone\0", Some(crate::ext_intl_stage5_handlers::zif_intltz_to_date_time_zone), &raw const ARGINFO_CLASS_INTLTIMEZONE_TODATETIMEZONE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"useDaylightTime\0", Some(crate::ext_intl_stage5_handlers::zif_intltz_use_daylight_time), &raw const ARGINFO_CLASS_INTLTIMEZONE_USEDAYLIGHTTIME.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLCALENDAR_METHODS: [zend_function_entry; 49] = [
+pub static CLASS_INTLCALENDAR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 49]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage5_handlers::zim_IntlCalendar___construct), &raw const ARGINFO_CLASS_INTLCALENDAR___CONSTRUCT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PRIVATE),
     method_entry(b"createInstance\0", Some(crate::ext_intl_stage5_handlers::zif_intlcal_create_instance), &raw const ARGINFO_CLASS_INTLCALENDAR_CREATEINSTANCE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"equals\0", Some(crate::ext_intl_stage5_handlers::zif_intlcal_equals), &raw const ARGINFO_CLASS_INTLCALENDAR_EQUALS.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
@@ -975,9 +975,9 @@ pub static mut CLASS_INTLCALENDAR_METHODS: [zend_function_entry; 49] = [
     method_entry(b"setTimeZone\0", Some(crate::ext_intl_stage5_handlers::zim_IntlCalendar_setTimeZone), &raw const ARGINFO_CLASS_INTLCALENDAR_SETTIMEZONE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry(b"toDateTime\0", Some(crate::ext_intl_stage5_handlers::zif_intlcal_to_date_time), &raw const ARGINFO_CLASS_INTLCALENDAR_TODATETIME.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLGREGORIANCALENDAR_METHODS: [zend_function_entry; 7] = [
+pub static CLASS_INTLGREGORIANCALENDAR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 7]> = php_zend_helpers::SyncStatic([
     method_entry(b"createFromDate\0", Some(crate::ext_intl_stage5_handlers::zim_IntlGregorianCalendar_createFromDate), &raw const ARGINFO_CLASS_INTLGREGORIANCALENDAR_CREATEFROMDATE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"createFromDateTime\0", Some(crate::ext_intl_stage5_handlers::zim_IntlGregorianCalendar_createFromDateTime), &raw const ARGINFO_CLASS_INTLGREGORIANCALENDAR_CREATEFROMDATETIME.0 as *const zend_internal_arg_info, 6, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"__construct\0", Some(crate::ext_intl_stage5_handlers::zim_IntlGregorianCalendar___construct), &raw const ARGINFO_CLASS_INTLGREGORIANCALENDAR___CONSTRUCT.0 as *const zend_internal_arg_info, 6, ZEND_ACC_PUBLIC),
@@ -985,9 +985,9 @@ pub static mut CLASS_INTLGREGORIANCALENDAR_METHODS: [zend_function_entry; 7] = [
     method_entry(b"getGregorianChange\0", Some(crate::ext_intl_stage5_handlers::zif_intlgregcal_get_gregorian_change), &raw const ARGINFO_CLASS_INTLGREGORIANCALENDAR_GETGREGORIANCHANGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"isLeapYear\0", Some(crate::ext_intl_stage5_handlers::zif_intlgregcal_is_leap_year), &raw const ARGINFO_CLASS_INTLGREGORIANCALENDAR_ISLEAPYEAR.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLDATEFORMATTER_METHODS: [zend_function_entry; 23] = [
+pub static CLASS_INTLDATEFORMATTER_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 23]> = php_zend_helpers::SyncStatic([
     method_entry(b"__construct\0", Some(crate::ext_intl_stage5_handlers::zim_IntlDateFormatter___construct), &raw const ARGINFO_CLASS_INTLDATEFORMATTER___CONSTRUCT.0 as *const zend_internal_arg_info, 6, ZEND_ACC_PUBLIC),
     method_entry(b"create\0", Some(crate::ext_intl_stage5_handlers::zif_datefmt_create), &raw const ARGINFO_CLASS_INTLDATEFORMATTER_CREATE.0 as *const zend_internal_arg_info, 6, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC),
     method_entry(b"getDateType\0", Some(crate::ext_intl_stage5_handlers::zif_datefmt_get_datetype), &raw const ARGINFO_CLASS_INTLDATEFORMATTER_GETDATETYPE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
@@ -1011,14 +1011,14 @@ pub static mut CLASS_INTLDATEFORMATTER_METHODS: [zend_function_entry; 23] = [
     method_entry(b"getErrorCode\0", Some(crate::ext_intl_stage5_handlers::zif_datefmt_get_error_code), &raw const ARGINFO_CLASS_INTLDATEFORMATTER_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"getErrorMessage\0", Some(crate::ext_intl_stage5_handlers::zif_datefmt_get_error_message), &raw const ARGINFO_CLASS_INTLDATEFORMATTER_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 
-pub static mut CLASS_INTLITERATOR_METHODS: [zend_function_entry; 6] = [
+pub static CLASS_INTLITERATOR_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 6]> = php_zend_helpers::SyncStatic([
     method_entry(b"current\0", Some(crate::ext_intl_stage5_handlers::zim_IntlIterator_current), &raw const ARGINFO_CLASS_INTLITERATOR_CURRENT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"key\0", Some(crate::ext_intl_stage5_handlers::zim_IntlIterator_key), &raw const ARGINFO_CLASS_INTLITERATOR_KEY.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"next\0", Some(crate::ext_intl_stage5_handlers::zim_IntlIterator_next), &raw const ARGINFO_CLASS_INTLITERATOR_NEXT.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"rewind\0", Some(crate::ext_intl_stage5_handlers::zim_IntlIterator_rewind), &raw const ARGINFO_CLASS_INTLITERATOR_REWIND.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry(b"valid\0", Some(crate::ext_intl_stage5_handlers::zim_IntlIterator_valid), &raw const ARGINFO_CLASS_INTLITERATOR_VALID.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
-];
+]);
 

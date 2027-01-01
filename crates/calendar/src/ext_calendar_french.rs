@@ -1,4 +1,4 @@
-pub static mut FrenchMonthName: [*const ::core::ffi::c_char; 14] = [
+pub static FrenchMonthName: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 14]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Vendemiaire\0" as *const u8 as *const ::core::ffi::c_char,
     b"Brumaire\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13,4 +13,4 @@ pub static mut FrenchMonthName: [*const ::core::ffi::c_char; 14] = [
     b"Thermidor\0" as *const u8 as *const ::core::ffi::c_char,
     b"Fructidor\0" as *const u8 as *const ::core::ffi::c_char,
     b"Extra\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);

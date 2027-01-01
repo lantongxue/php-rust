@@ -1425,7 +1425,7 @@ unsafe fn g_Ctoc(
     }
     return 1 as ::core::ffi::c_int;
 }
-static mut cclasses: [cclass; 13] = {
+static cclasses: php_zend_helpers::SyncStatic<[cclass; 13]> = php_zend_helpers::SyncStatic({
     [
         cclass {
             name: b"alnum\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1504,7 +1504,7 @@ static mut cclasses: [cclass; 13] = {
             isctype: None,
         },
     ]
-};
+});
 pub const NCCLASSES: usize = (::core::mem::size_of::<[cclass; 13]>() as usize)
     .wrapping_div(::core::mem::size_of::<cclass>() as usize)
     .wrapping_sub(1 as usize);

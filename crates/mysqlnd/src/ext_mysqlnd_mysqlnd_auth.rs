@@ -796,8 +796,8 @@ use php_zend_helpers::DBG_ENTER;
 
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut mysqlnd_old_passwd: *const ::core::ffi::c_char = b"mysqlnd cannot connect to MySQL 4.1+ using the old insecure authentication. Please use an administration tool to reset your password with the command SET PASSWORD = PASSWORD('your_existing_password'). This will store a new, and more secure, hash value in mysql.user. If this user is used in other scripts executed by PHP 5.2 or earlier you might need to remove the old-passwords flag from your my.cnf file\0"
-    as *const u8 as *const ::core::ffi::c_char;
+static mysqlnd_old_passwd: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"mysqlnd cannot connect to MySQL 4.1+ using the old insecure authentication. Please use an administration tool to reset your password with the command SET PASSWORD = PASSWORD('your_existing_password'). This will store a new, and more secure, hash value in mysql.user. If this user is used in other scripts executed by PHP 5.2 or earlier you might need to remove the old-passwords flag from your my.cnf file\0"
+    as *const u8 as *const ::core::ffi::c_char);
 pub unsafe fn mysqlnd_run_authentication(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
@@ -1391,7 +1391,7 @@ pub unsafe fn mysqlnd_auth_handshake(
                             == 0xfe as ::core::ffi::c_int
                         {
                             if php_zend_type_core::ptr_is_absent(auth_resp_packet.new_auth_protocol.is_null()) {
-                                DBG_ERR(mysqlnd_old_passwd);
+                                DBG_ERR(*mysqlnd_old_passwd);
                                 if 2000 as ::core::ffi::c_int != 0 {
                                     (*(*(*conn).error_info).m)
                                         .set_client_error
@@ -1399,7 +1399,7 @@ pub unsafe fn mysqlnd_auth_handshake(
                                         (*conn).error_info,
                                         2000 as ::core::ffi::c_uint,
                                         b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                        mysqlnd_old_passwd,
+                                        *mysqlnd_old_passwd,
                                     );
                                 } else {
                                     (*(*(*conn).error_info).m)
@@ -1777,7 +1777,7 @@ pub unsafe fn mysqlnd_auth_change_user(
                     if 0xfe as uint32_t == chg_user_resp.response_code {
                         ret = FAIL;
                         if php_zend_type_core::ptr_is_absent(chg_user_resp.new_auth_protocol.is_null()) {
-                            DBG_ERR(mysqlnd_old_passwd);
+                            DBG_ERR(*mysqlnd_old_passwd);
                             if 2000 as ::core::ffi::c_int != 0 {
                                 (*(*(*conn).error_info).m)
                                     .set_client_error
@@ -1785,7 +1785,7 @@ pub unsafe fn mysqlnd_auth_change_user(
                                     (*conn).error_info,
                                     2000 as ::core::ffi::c_uint,
                                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                    mysqlnd_old_passwd,
+                                    *mysqlnd_old_passwd,
                                 );
                             } else {
                                 (*(*(*conn).error_info).m)
@@ -1916,7 +1916,7 @@ pub unsafe fn mysqlnd_auth_change_user(
                         == FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
                         && chg_user_resp.server_asked_323_auth as ::core::ffi::c_int == TRUE
                     {
-                        DBG_ERR(mysqlnd_old_passwd);
+                        DBG_ERR(*mysqlnd_old_passwd);
                         if 2000 as ::core::ffi::c_int != 0 {
                             (*(*(*conn).error_info).m)
                                 .set_client_error
@@ -1924,7 +1924,7 @@ pub unsafe fn mysqlnd_auth_change_user(
                                 (*conn).error_info,
                                 2000 as ::core::ffi::c_uint,
                                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                mysqlnd_old_passwd,
+                                *mysqlnd_old_passwd,
                             );
                         } else {
                             (*(*(*conn).error_info).m)

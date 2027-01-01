@@ -392,7 +392,7 @@ static timelib_relunit_lookup: php_zend_helpers::SyncStatic<[timelib_relunit; 58
         multiplier: 0 as ::core::ffi::c_int,
     },
 ]);
-static mut timelib_reltext_lookup: [timelib_lookup_table; 18] = [
+static timelib_reltext_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table; 18]> = php_zend_helpers::SyncStatic([
     _timelib_lookup_table {
         name: b"first\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
@@ -483,7 +483,7 @@ static mut timelib_reltext_lookup: [timelib_lookup_table; 18] = [
         type_0: 1 as ::core::ffi::c_int,
         value: 0 as ::core::ffi::c_int,
     },
-];
+]);
 static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table; 38]> = php_zend_helpers::SyncStatic([
     _timelib_lookup_table {
         name: b"jan\0" as *const u8 as *const ::core::ffi::c_char,

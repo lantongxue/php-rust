@@ -1111,7 +1111,7 @@ pub const ERROR_MARKER: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const EODATA_MARKER: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;
 pub const MARIADB_RPL_VERSION_HACK: [::core::ffi::c_char; 7] =
     { const __S: &[u8; 7] = b"5.5.5-\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub static mut mysqlnd_command_to_text: [*const ::core::ffi::c_char; 33] = [
+pub static mysqlnd_command_to_text: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 33]> = php_zend_helpers::SyncStatic([
     b"SLEEP\0" as *const u8 as *const ::core::ffi::c_char,
     b"QUIT\0" as *const u8 as *const ::core::ffi::c_char,
     b"INIT_DB\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1145,7 +1145,7 @@ pub static mut mysqlnd_command_to_text: [*const ::core::ffi::c_char; 33] = [
     b"BINLOG_DUMP_GTID\0" as *const u8 as *const ::core::ffi::c_char,
     b"RESET_CONNECTION\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static packet_type_to_statistic_byte_count: php_zend_helpers::SyncStatic<[enum_mysqlnd_collected_stats; 16]> = php_zend_helpers::SyncStatic([
     STAT_LAST,
     STAT_LAST,
