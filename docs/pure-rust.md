@@ -7470,3 +7470,85 @@ Rust 化、static mut 剩余面；standard
 offset 3760 起。可并行分片：dl 登记表、
 handler 按扩展、static mut 按 crate；
 应用验证推送单线。php-test 不刷新。
+
+### 第198轮（2027-01-01 下午，SyncCell 结构体/跨 crate/放宽守卫整批）
+
+b1 handlers 148 处/73 文件 f204a6008+
+f6123f484 offset3800 双边同 39 过/1 跳
+（首验 BUILD_FAILED 留存：intl handlers
+变体非 Copy 9 定义 46 错，SyncCell 拆
+impl，new/as_ptr 不要求 Copy、get/set
+才要求）。字段访问变换 NAME.field→
+(*NAME.as_ptr()).field 解锁结构体型。
+b2 HashTable/module_entry/llist/
+lexbor_str_t 等 88 处 6e6c7dd28
+offset3840 双边同 31 过/9 跳（首验失败
+留存：lexbor_str_t 字符串括号截断
+stmt_end 三处手工 set）。
+b3 zif_handler 7+跨 crate pub 定义
+class_entry 21/module_entry 16/
+HashTable 1 d30edb08f+04ccc1b21
+offset3880 双边同 38 过/2 跳（首验失败
+留存：dom-helpers 缺 zend-helpers 依赖；
+as_ptr 非 const 静态表 E0015，改
+const fn）。
+b4 跨 crate 其余型 48 处 e3f0e6ca2+
+d5bbabb8e offset3920 共 24 双边同
+23 过/1 跳（首验失败留存：限定赋值
+未转 E0594+注释 get 污染手工修复）。
+b5 剩余合格型全扫 196 处 faf1e6c7b+
+1174ff21b+822049e91+566154d47
+offset0 双边同 39 过/1 跳（首验失败
+留存：注释赋值 dasm_end/
+zend_jit_dirty_func_infos 吞真实代码、
+mod fpm_scoreboard.get() 同名模块
+污染、SSH 断连后 marker 轮询构建；
+ansi_formats/maker_note_array 定义
+stmt_end 失败未转、用途未变已核）。
+b6 放宽复合赋值/索引/取址/字符串守卫
+56 处 e876f04f4+50a341793 offset40
+双边同 40 过（strip_nm2 试点 redis
+36 处值使用类型不符首验失败留存并
+整批回退；b6 首验多轮失败留存：
+mod zend_system_id.get()、同名局部
+extension_version_info、注释赋值
+dasm_ptr、lexbor str_* 字符串括号、
+INIT_ARRAY 误加括号、*NAME.set 解引用
+赋值、addr_of_mut!(NAME.get()) 临时值、
+数组索引 as_ptr()[i]、&raw mut NAME
+换行 .field、长行裸读漏转
+NumberFormatter/MessageFormatter/
+fpm_event_queue_fd、模块路径
+zend_system_id.get()::；均手工修复）。
+服务重启丢锁一次，树完好重获 HELD
+只续 b6。SyncCell 脚本不剥注释，
+注释赋值/同名模块/同名局部变量为
+已知污染源，后续脚本应跳注释行并
+守 mod NAME:: 路径。
+各批 Rust 独有失败 0，php -m 79 行差
+仅 oracle 缺 PECL，zend-type-core
+测试 239。
+度量拆分：unsafe 本身 26,188 持平
+（SyncCell 化不消 unsafe 定义、不冒充
+消除，unsafe 收敛 helpers 隔离层）；
+static mut 1,477→900（-577）；
+extern "C" 2,962、no_mangle 2,663、
+transmute 1,908、transmute_const 975、
+export_name 83、*mut 241,570 持平；
+forbid 15+64、crate 98；VPS 剩
+12G/target 1.4G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/
+评估 12），get_module 仅 dl_test/
+skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；static mut
+剩余定义面以导出 module_entry 151、
+跨 crate 私有 56 为主，余字符串/
+索引/复合/重复/取址/extern 声明小面
+（b5 普查口径，b6 后已再降）。
+下一轮 dl 集成、handler 引用化、
+剩余 extern 值使用回调型 Rust 化、
+static mut 导出面剥离与跨私有面；
+standard offset 80 起。可并行分片：
+dl 登记表、handler 按扩展、static
+mut 按 crate；应用验证推送单线。
+php-test 不刷新。
