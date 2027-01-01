@@ -3669,7 +3669,7 @@ pub unsafe fn zm_startup_spl_observer(
     spl_ce_SplObjectStorage.set(register_class_SplObjectStorage(
         zend_ce_countable,
         spl_ce_SeekableIterator.get(),
-        zend_ce_serializable,
+        zend_ce_serializable.get(),
         zend_ce_arrayaccess,
     ));
     (*spl_ce_SplObjectStorage.get()).c2rust_unnamed_0.create_object = Some(

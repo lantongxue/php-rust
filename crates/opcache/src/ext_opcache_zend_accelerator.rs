@@ -3641,7 +3641,7 @@ unsafe fn opcache_compile_file(
     );
     zend_accel_build_delayed_early_binding_list(new_persistent_script);
     _efree(op_array as *mut ::core::ffi::c_void);
-    if core_globals.auto_globals_jit {
+    if (*core_globals.as_ptr()).auto_globals_jit {
         (*new_persistent_script).ping_auto_globals_mask = zend_accel_get_auto_globals();
     }
     if accel_globals.accel_directives.validate_timestamps {
@@ -5531,9 +5531,9 @@ unsafe fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_in
     if php_zend_type_core::value_is_zero(accel_globals.enabled as ::core::ffi::c_int) {
         return SUCCESS as ::core::ffi::c_int;
     }
-    orig_post_startup_cb.set(zend_post_startup_cb);
-    zend_post_startup_cb = Some(accel_post_startup)
-       ;
+    orig_post_startup_cb.set(zend_post_startup_cb.get());
+    zend_post_startup_cb.set(Some(accel_post_startup)
+       );
     (*extension).handle = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -8364,8 +8364,8 @@ unsafe fn accel_preload(
     let mut orig_compiler_options: uint32_t = 0;
     accel_globals.enabled = false_0 != 0;
     accel_globals.accelerator_enabled = false_0 != 0;
-    orig_open_basedir = core_globals.open_basedir;
-    core_globals.open_basedir = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    orig_open_basedir = (*core_globals.as_ptr()).open_basedir;
+    (*core_globals.as_ptr()).open_basedir = ::core::ptr::null_mut::<::core::ffi::c_char>();
     preload_orig_compile_file.set(accelerator_orig_compile_file.get());
     accelerator_orig_compile_file.set(Some(
         preload_compile_file
@@ -8592,7 +8592,7 @@ unsafe fn accel_preload(
         ret = FAILURE;
     }
     (*executor_globals.as_ptr()).bailout = __orig_bailout;
-    core_globals.open_basedir = orig_open_basedir;
+    (*core_globals.as_ptr()).open_basedir = orig_open_basedir;
     accelerator_orig_compile_file.set(preload_orig_compile_file.get());
     accel_globals.enabled = true_0 != 0;
     zend_destroy_file_handle((&raw mut file_handle) as *mut _);
@@ -8601,7 +8601,7 @@ unsafe fn accel_preload(
             ::core::ptr::null_mut::<zend_persistent_script>();
         let mut ping_auto_globals_mask: ::core::ffi::c_int = 0;
         let mut i: ::core::ffi::c_int = 0;
-        if core_globals.auto_globals_jit {
+        if (*core_globals.as_ptr()).auto_globals_jit {
             ping_auto_globals_mask = zend_accel_get_auto_globals();
         } else {
             ping_auto_globals_mask = 0 as ::core::ffi::c_int;
@@ -8999,13 +8999,13 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
             ret = FAILURE;
         }
         preload_flush(NULL_0);
-        orig_report_memleaks = core_globals.report_memleaks;
-        core_globals.report_memleaks = false_0 != 0;
+        orig_report_memleaks = (*core_globals.as_ptr()).report_memleaks;
+        (*core_globals.as_ptr()).report_memleaks = false_0 != 0;
         (*zend_signal_globals.as_ptr()).check = false_0 != 0;
         php_request_shutdown(NULL_0);
         (*executor_globals.as_ptr()).class_table = ::core::ptr::null_mut::<HashTable>();
         (*executor_globals.as_ptr()).function_table = ::core::ptr::null_mut::<HashTable>();
-        core_globals.report_memleaks = orig_report_memleaks;
+        (*core_globals.as_ptr()).report_memleaks = orig_report_memleaks;
     } else {
         zend_shared_alloc_unlock();
         ret = FAILURE;

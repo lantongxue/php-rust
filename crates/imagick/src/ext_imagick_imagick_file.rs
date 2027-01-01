@@ -669,7 +669,7 @@ unsafe fn php_imagick_read_image_using_php_streams(
 pub unsafe fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
         && php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int) != 0
     {
         return IMAGICK_RW_OPEN_BASEDIR_ERROR as ::core::ffi::c_int;

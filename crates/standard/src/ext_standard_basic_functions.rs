@@ -3806,7 +3806,7 @@ pub unsafe fn zif_getopt(
             _ => {}
         }
     }
-    if (zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(3 as ::core::ffi::c_int as isize)
+    if (zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval).offset(3 as ::core::ffi::c_int as isize)
             as *mut zval) as ::core::ffi::c_int
         == IS_ARRAY
         || zend_is_auto_global(
@@ -3816,7 +3816,7 @@ pub unsafe fn zif_getopt(
             != 0)
         && {
             args = zend_hash_find_ex_ind(
-                core_globals.http_globals[3 as ::core::ffi::c_int as usize]
+                (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize]
                     .value
                     .arr,
                 *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
@@ -5101,7 +5101,7 @@ pub unsafe fn zif_error_get_last(
         zend_wrong_parameters_none_error();
         return;
     }
-    if php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null()) {
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5120,7 +5120,7 @@ pub unsafe fn zif_error_get_last(
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
         let mut __z_0: *mut zval = &raw mut tmp;
-        (*__z_0).value.lval = core_globals.last_error_type as zend_long;
+        (*__z_0).value.lval = (*core_globals.as_ptr()).last_error_type as zend_long;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
@@ -5128,7 +5128,7 @@ pub unsafe fn zif_error_get_last(
             &raw mut tmp,
         );
         let mut __z_1: *mut zval = &raw mut tmp;
-        let mut __s: *mut zend_string = core_globals.last_error_message;
+        let mut __s: *mut zend_string = (*core_globals.as_ptr()).last_error_message;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -5142,7 +5142,7 @@ pub unsafe fn zif_error_get_last(
             &raw mut tmp,
         );
         let mut __z_2: *mut zval = &raw mut tmp;
-        let mut __s_0: *mut zend_string = core_globals.last_error_file;
+        let mut __s_0: *mut zend_string = (*core_globals.as_ptr()).last_error_file;
         (*__z_2).value.str_0 = __s_0 as *mut zend_string;
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -5156,7 +5156,7 @@ pub unsafe fn zif_error_get_last(
             &raw mut tmp,
         );
         let mut __z_3: *mut zval = &raw mut tmp;
-        (*__z_3).value.lval = core_globals.last_error_lineno as zend_long;
+        (*__z_3).value.lval = (*core_globals.as_ptr()).last_error_lineno as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
@@ -5195,14 +5195,14 @@ pub unsafe fn zif_error_clear_last(
         zend_wrong_parameters_none_error();
         return;
     }
-    if php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null()) {
-        core_globals.last_error_type = 0 as ::core::ffi::c_int;
-        core_globals.last_error_lineno = 0 as ::core::ffi::c_int;
-        zend_string_release(core_globals.last_error_message as *mut zend_string);
-        core_globals.last_error_message = ::core::ptr::null_mut::<zend_string>();
-        if php_zend_type_core::ptr_is_present(core_globals.last_error_file.is_null()) {
-            zend_string_release(core_globals.last_error_file as *mut zend_string);
-            core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
+        (*core_globals.as_ptr()).last_error_type = 0 as ::core::ffi::c_int;
+        (*core_globals.as_ptr()).last_error_lineno = 0 as ::core::ffi::c_int;
+        zend_string_release((*core_globals.as_ptr()).last_error_message as *mut zend_string);
+        (*core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_file.is_null()) {
+            zend_string_release((*core_globals.as_ptr()).last_error_file as *mut zend_string);
+            (*core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
         }
     }
     zval_ptr_dtor(&raw mut (*executor_globals.as_ptr()).last_fatal_error_backtrace);
@@ -7535,7 +7535,7 @@ pub unsafe fn zif_ini_set(
     let mut new_value_tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut new_value_str: *mut zend_string =
         zval_get_tmp_string(new_value as *mut zval, &raw mut new_value_tmp_str);
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) {
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) {
         if zend_string_equals_cstr(
             varname,
             b"java.class.path\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7906,7 +7906,7 @@ pub unsafe fn zif_connection_aborted(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = (core_globals.connection_status as ::core::ffi::c_int
+    (*__z).value.lval = ((*core_globals.as_ptr()).connection_status as ::core::ffi::c_int
         & 1 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
@@ -7922,7 +7922,7 @@ pub unsafe fn zif_connection_status(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = core_globals.connection_status as zend_long;
+    (*__z).value.lval = (*core_globals.as_ptr()).connection_status as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_ignore_user_abort(
@@ -7996,7 +7996,7 @@ pub unsafe fn zif_ignore_user_abort(
         }
         return;
     }
-    old_setting = core_globals.ignore_user_abort as ::core::ffi::c_ushort as ::core::ffi::c_int;
+    old_setting = (*core_globals.as_ptr()).ignore_user_abort as ::core::ffi::c_ushort as ::core::ffi::c_int;
     if !arg_is_null {
         let mut key: *mut zend_string = zend_string_init(
             b"ignore_user_abort\0" as *const u8 as *const ::core::ffi::c_char,

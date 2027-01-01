@@ -4654,7 +4654,7 @@ pub unsafe fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
                 0 as ::core::ffi::c_int,
                 ::core::mem::size_of::<zend_class_iterator_funcs>() as size_t,
             );
-            if zend_class_implements_interface(ce, zend_ce_aggregate) {
+            if zend_class_implements_interface(ce, zend_ce_aggregate.get()) {
                 (*(*ce).iterator_funcs_ptr).zf_new_iterator = zend_hash_str_find_ptr(
                     &raw mut (*ce).function_table,
                     b"getiterator\0" as *const u8 as *const ::core::ffi::c_char,

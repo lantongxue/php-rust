@@ -196,14 +196,14 @@ pub struct st_tick_function {
 }
 pub unsafe fn php_startup_ticks() {
     zend_llist_init(
-        &raw mut core_globals.tick_functions,
+        &raw mut (*core_globals.as_ptr()).tick_functions,
         ::core::mem::size_of::<st_tick_function>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
 }
 pub unsafe fn php_deactivate_ticks() {
-    zend_llist_clean(&raw mut core_globals.tick_functions);
+    zend_llist_clean(&raw mut (*core_globals.as_ptr()).tick_functions);
 }
 pub unsafe fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
     zend_llist_destroy(&raw mut (*core_globals_0).tick_functions);
@@ -218,7 +218,7 @@ pub unsafe fn php_add_tick_function(
         arg: arg,
     };
     zend_llist_add_element(
-        &raw mut core_globals.tick_functions,
+        &raw mut (*core_globals.as_ptr()).tick_functions,
         &raw mut tmp as *mut ::core::ffi::c_void,
     );
 }
@@ -235,7 +235,7 @@ unsafe fn php_tick_iterator(
 }
 pub unsafe fn php_run_ticks(mut count: ::core::ffi::c_int) {
     zend_llist_apply_with_argument(
-        &raw mut core_globals.tick_functions,
+        &raw mut (*core_globals.as_ptr()).tick_functions,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             llist_apply_with_arg_func_t,

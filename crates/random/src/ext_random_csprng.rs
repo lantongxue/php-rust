@@ -504,7 +504,7 @@ pub unsafe extern "C" fn php_random_bytes(
     match current_block_1 {
         11174649648027449784 => {
             zend_throw_exception(
-                random_ce_Random_RandomException,
+                random_ce_Random_RandomException.get(),
                 &raw mut errstr as *mut ::core::ffi::c_char,
                 0 as zend_long,
             );

@@ -821,7 +821,7 @@ unsafe fn mysqlnd_local_infile_init(
         return 1 as ::core::ffi::c_int;
     }
     *ptr = info as *mut ::core::ffi::c_void;
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) {
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) {
         if php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int)
             == -(1 as ::core::ffi::c_int)
         {

@@ -219,7 +219,7 @@ pub unsafe fn php_syslog_str(
         len: 0,
         a: 0,
     };
-    if core_globals.syslog_filter == PHP_SYSLOG_FILTER_RAW as zend_long {
+    if (*core_globals.as_ptr()).syslog_filter == PHP_SYSLOG_FILTER_RAW as zend_long {
         syslog(
             priority,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -240,7 +240,7 @@ pub unsafe fn php_syslog_str(
                 false,
             );
         } else if c as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int
-            && core_globals.syslog_filter != PHP_SYSLOG_FILTER_ASCII as zend_long
+            && (*core_globals.as_ptr()).syslog_filter != PHP_SYSLOG_FILTER_ASCII as zend_long
         {
             smart_string_appendc_ex(
                 &raw mut sbuf,
@@ -256,7 +256,7 @@ pub unsafe fn php_syslog_str(
             );
             smart_string_reset(&mut sbuf);
         } else if (c as ::core::ffi::c_int) < 0x20 as ::core::ffi::c_int
-            && core_globals.syslog_filter == PHP_SYSLOG_FILTER_ALL as zend_long
+            && (*core_globals.as_ptr()).syslog_filter == PHP_SYSLOG_FILTER_ALL as zend_long
         {
             smart_string_appendc_ex(
                 &raw mut sbuf,
@@ -298,11 +298,11 @@ pub unsafe fn php_openlog(
     mut facility: ::core::ffi::c_int,
 ) {
     openlog(ident, option, facility);
-    core_globals.have_called_openlog = true;
+    (*core_globals.as_ptr()).have_called_openlog = true;
 }
 pub unsafe fn php_closelog() {
     closelog();
-    core_globals.have_called_openlog = false;
+    (*core_globals.as_ptr()).have_called_openlog = false;
 }
 pub unsafe extern "C" fn php_syslog(
     mut priority: ::core::ffi::c_int,
@@ -311,11 +311,11 @@ pub unsafe extern "C" fn php_syslog(
 ) {
     let mut fbuf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut args_0: VaListImpl;
-    if !core_globals.have_called_openlog {
+    if !(*core_globals.as_ptr()).have_called_openlog {
         php_openlog(
-            core_globals.syslog_ident,
+            (*core_globals.as_ptr()).syslog_ident,
             0 as ::core::ffi::c_int,
-            core_globals.syslog_facility as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).syslog_facility as ::core::ffi::c_int,
         );
     }
     args_0 = VaListImpl::from_va_list(args.clone());

@@ -801,7 +801,7 @@ pub static msgpack_functions: php_zend_helpers::SyncStatic<[zend_function_entry;
 pub unsafe fn msgpack_init_globals(
     mut msgpack_globals_0: *mut zend_msgpack_globals,
 ) {
-    if core_globals.display_errors != 0 {
+    if (*core_globals.as_ptr()).display_errors != 0 {
         (*msgpack_globals_0).error_display = 1 as ::core::ffi::c_int != 0;
     } else {
         (*msgpack_globals_0).error_display = 0 as ::core::ffi::c_int != 0;

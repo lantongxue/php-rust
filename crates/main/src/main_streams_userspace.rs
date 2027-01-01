@@ -656,12 +656,12 @@ unsafe fn user_wrapper_opener(
         return ::core::ptr::null_mut::<php_stream>();
     }
     (*file_globals.as_ptr()).user_stream_current_filename = filename;
-    old_in_user_include = core_globals.in_user_include;
+    old_in_user_include = (*core_globals.as_ptr()).in_user_include;
     if (*uwrap).wrapper.is_url == 0 as ::core::ffi::c_int
         && php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
-        && !core_globals.allow_url_include
+        && !(*core_globals.as_ptr()).allow_url_include
     {
-        core_globals.in_user_include = true;
+        (*core_globals.as_ptr()).in_user_include = true;
     }
     us = (if false {
         if ::core::mem::size_of::<php_userstream_data_t>() as usize <= 8 as usize {
@@ -921,7 +921,7 @@ unsafe fn user_wrapper_opener(
         }
     }
     (*file_globals.as_ptr()).user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
-    core_globals.in_user_include = old_in_user_include;
+    (*core_globals.as_ptr()).in_user_include = old_in_user_include;
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         zval_ptr_dtor(&raw mut (*us).object);
         zend_list_delete((*(*us).wrapper).resource);

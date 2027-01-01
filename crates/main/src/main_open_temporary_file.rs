@@ -418,24 +418,24 @@ unsafe fn php_do_open_temporary_file(
     return fd;
 }
 pub unsafe fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(core_globals.php_sys_temp_dir.is_null()) {
-        return core_globals.php_sys_temp_dir;
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).php_sys_temp_dir.is_null()) {
+        return (*core_globals.as_ptr()).php_sys_temp_dir;
     }
-    let mut sys_temp_dir: *mut ::core::ffi::c_char = core_globals.sys_temp_dir;
+    let mut sys_temp_dir: *mut ::core::ffi::c_char = (*core_globals.as_ptr()).sys_temp_dir;
     if php_zend_type_core::ptr_is_present(sys_temp_dir.is_null()) {
         let mut len: size_t = strlen(sys_temp_dir);
         if len >= 2 as size_t
             && *sys_temp_dir.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                 == DEFAULT_SLASH
         {
-            core_globals.php_sys_temp_dir = _estrndup(sys_temp_dir, len.wrapping_sub(1 as size_t));
-            return core_globals.php_sys_temp_dir;
+            (*core_globals.as_ptr()).php_sys_temp_dir = _estrndup(sys_temp_dir, len.wrapping_sub(1 as size_t));
+            return (*core_globals.as_ptr()).php_sys_temp_dir;
         } else if len >= 1 as size_t
             && *sys_temp_dir.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                 != DEFAULT_SLASH
         {
-            core_globals.php_sys_temp_dir = _estrndup(sys_temp_dir, len);
-            return core_globals.php_sys_temp_dir;
+            (*core_globals.as_ptr()).php_sys_temp_dir = _estrndup(sys_temp_dir, len);
+            return (*core_globals.as_ptr()).php_sys_temp_dir;
         }
     }
     let mut s: *mut ::core::ffi::c_char =
@@ -445,19 +445,19 @@ pub unsafe fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
         if *s.offset(len_0.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
             == DEFAULT_SLASH
         {
-            core_globals.php_sys_temp_dir = _estrndup(s, len_0.wrapping_sub(1 as size_t));
+            (*core_globals.as_ptr()).php_sys_temp_dir = _estrndup(s, len_0.wrapping_sub(1 as size_t));
         } else {
-            core_globals.php_sys_temp_dir = _estrndup(s, len_0);
+            (*core_globals.as_ptr()).php_sys_temp_dir = _estrndup(s, len_0);
         }
-        return core_globals.php_sys_temp_dir;
+        return (*core_globals.as_ptr()).php_sys_temp_dir;
     }
     if !P_tmpdir.as_ptr().is_null() {
-        core_globals.php_sys_temp_dir =
+        (*core_globals.as_ptr()).php_sys_temp_dir =
             _estrdup(b"/tmp\0" as *const u8 as *const ::core::ffi::c_char);
-        return core_globals.php_sys_temp_dir;
+        return (*core_globals.as_ptr()).php_sys_temp_dir;
     }
-    core_globals.php_sys_temp_dir = _estrdup(b"/tmp\0" as *const u8 as *const ::core::ffi::c_char);
-    return core_globals.php_sys_temp_dir;
+    (*core_globals.as_ptr()).php_sys_temp_dir = _estrdup(b"/tmp\0" as *const u8 as *const ::core::ffi::c_char);
+    return (*core_globals.as_ptr()).php_sys_temp_dir;
 }
 pub unsafe fn php_open_temporary_fd_ex(
     mut dir: *const ::core::ffi::c_char,

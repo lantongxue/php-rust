@@ -2037,7 +2037,7 @@ pub unsafe fn phpdbg_do_exec(
                 );
                 php_build_argv(
                     ::core::ptr::null::<::core::ffi::c_char>(),
-                    (&raw mut core_globals.http_globals as *mut zval)
+                    (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                         .offset(TRACK_VARS_SERVER as isize) as *mut zval,
                 );
                 phpdbg_print(
@@ -3230,7 +3230,7 @@ pub unsafe fn phpdbg_do_run(
                     sapi_globals.request_info.argc = argc;
                     php_build_argv(
                         ::core::ptr::null::<::core::ffi::c_char>(),
-                        (&raw mut core_globals.http_globals as *mut zval)
+                        (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                             .offset(TRACK_VARS_SERVER as isize) as *mut zval,
                     );
                 }

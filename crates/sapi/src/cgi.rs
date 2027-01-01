@@ -658,7 +658,7 @@ static mut ORIG_IMPORT_ENV: Option<
 unsafe fn cgi_import_environment_variables(
     array_ptr: *mut crate::main_variables::zval,
 ) {
-    let pg = &raw mut crate::main_main::core_globals;
+    let pg = crate::main_main::core_globals.as_ptr();
     let order = (*pg).variables_order;
     if crate::zend_type_core::ptr_is_present(order.is_null()) {
         let order_bytes = std::ffi::CStr::from_ptr(order).to_bytes();
@@ -726,7 +726,7 @@ unsafe fn cgi_php_load_env_var(
     arg: *mut c_void,
 ) {
     let array_ptr = arg as *mut crate::main_variables::zval;
-    let pg = &raw mut crate::main_main::core_globals;
+    let pg = crate::main_main::core_globals.as_ptr();
     let env_zval = (&raw mut (*pg).http_globals
         as *mut crate::main_main::zval)
         .add(crate::main_variables::TRACK_VARS_ENV as usize);
@@ -939,7 +939,7 @@ unsafe fn php_cgi_ini_activate_user_config(
                 work[slash] = 0;
                 crate::main_php_ini::php_parse_user_ini_file(
                     work.as_ptr() as *mut c_char,
-                    crate::main_main::core_globals.user_ini_filename,
+                    (*crate::main_main::core_globals.as_ptr()).user_ini_filename,
                     std::mem::transmute((*entry).user_config),
                 );
                 work[slash] = b'/';
@@ -950,12 +950,12 @@ unsafe fn php_cgi_ini_activate_user_config(
             work.push(0);
             crate::main_php_ini::php_parse_user_ini_file(
                 work.as_mut_ptr() as *mut c_char,
-                crate::main_main::core_globals.user_ini_filename,
+                (*crate::main_main::core_globals.as_ptr()).user_ini_filename,
                 std::mem::transmute((*entry).user_config),
             );
         }
         (*entry).expires = request_time
-            + crate::main_main::core_globals.user_ini_cache_ttl
+            + (*crate::main_main::core_globals.as_ptr()).user_ini_cache_ttl
                 as libc::time_t;
     }
     // PHP_INI_PERDIR=2, PHP_INI_STAGE_HTACCESS=4
@@ -997,7 +997,7 @@ pub unsafe fn sapi_cgi_activate() -> c_int {
             );
         }
     }
-    let pg = &raw mut crate::main_main::core_globals;
+    let pg = crate::main_main::core_globals.as_ptr();
     if crate::main_php_ini::php_ini_has_per_dir_config()
         || (crate::zend_type_core::ptr_is_present((*pg).user_ini_filename.is_null())
             && *(*pg).user_ini_filename != 0)
@@ -1206,10 +1206,10 @@ pub unsafe fn init_request_info(
         let orig_script_filename = env_script_filename;
 
         if crate::zend_type_core::ptr_is_absent(env_document_root.is_null())
-            && crate::zend_type_core::ptr_is_present(crate::main_main::core_globals.doc_root.is_null())
+            && crate::zend_type_core::ptr_is_present((*crate::main_main::core_globals.as_ptr()).doc_root.is_null())
         {
             env_document_root = putenv_c(request, has_env, b"DOCUMENT_ROOT\0",
-                Some(crate::main_main::core_globals.doc_root),
+                Some((*crate::main_main::core_globals.as_ptr()).doc_root),
             );
         }
 

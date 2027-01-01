@@ -2552,7 +2552,7 @@ unsafe fn php_sapi_phpdbg_log_message(
         {
             return;
         }
-        if php_zend_type_core::flags_any_set(core_globals.last_error_type, E_FATAL_ERRORS) {
+        if php_zend_type_core::flags_any_set((*core_globals.as_ptr()).last_error_type, E_FATAL_ERRORS) {
             let mut file_char: *const ::core::ffi::c_char = zend_get_executed_filename();
             let mut file: *mut zend_string = zend_string_init(
                 file_char,
@@ -4293,7 +4293,7 @@ unsafe fn main_0(
                                         });
                                     }
                                 } else {
-                                    core_globals.during_request_startup = 0
+                                    (*core_globals.as_ptr()).during_request_startup = 0
                                         as ::core::ffi::c_int != 0;
                                     phpdbg_fully_started.set(true);
                                     loop {

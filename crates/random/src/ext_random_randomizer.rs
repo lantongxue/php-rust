@@ -868,7 +868,7 @@ pub unsafe fn zim_Random_Randomizer_nextInt(
     }
     if result.size > ::core::mem::size_of::<zend_long>() as usize {
         zend_throw_exception(
-            random_ce_Random_RandomException,
+            random_ce_Random_RandomException.get(),
             b"Generated value exceeds size of int\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );

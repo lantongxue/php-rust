@@ -837,8 +837,8 @@ unsafe fn msgpack_unserialize_class(
     container_tmp.u1.type_info = IS_UNDEF as uint32_t;
     ce = zend_lookup_class(class_name);
     if ce.is_null() {
-        if core_globals.unserialize_callback_func.is_null()
-            || *core_globals
+        if (*core_globals.as_ptr()).unserialize_callback_func.is_null()
+            || *core_globals.get()
                 .unserialize_callback_func
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '\0' as i32
@@ -846,7 +846,7 @@ unsafe fn msgpack_unserialize_class(
             incomplete_class = 1 as ::core::ffi::c_int != 0;
             ce = php_ce_incomplete_class.get();
         } else {
-            let mut _s: *const ::core::ffi::c_char = core_globals
+            let mut _s: *const ::core::ffi::c_char = core_globals.get()
                 .unserialize_callback_func;
             let mut __z: *mut zval = &raw mut user_func;
             let mut __s: *mut zend_string = zend_string_init(

@@ -4091,9 +4091,9 @@ pub unsafe fn zm_startup_spl_array(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     spl_ce_ArrayObject.set(register_class_ArrayObject(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_arrayaccess,
-        zend_ce_serializable,
+        zend_ce_serializable.get(),
         zend_ce_countable,
     ));
     (*spl_ce_ArrayObject.get()).c2rust_unnamed_0.create_object = Some(
@@ -4164,7 +4164,7 @@ pub unsafe fn zm_startup_spl_array(
     spl_ce_ArrayIterator.set(register_class_ArrayIterator(
         spl_ce_SeekableIterator.get(),
         zend_ce_arrayaccess,
-        zend_ce_serializable,
+        zend_ce_serializable.get(),
         zend_ce_countable,
     ));
     (*spl_ce_ArrayIterator.get()).c2rust_unnamed_0.create_object = Some(

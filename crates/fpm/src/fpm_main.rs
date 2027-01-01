@@ -1734,7 +1734,7 @@ unsafe fn cgi_php_load_env_var(
 ) {
     let mut array_ptr: *mut zval = arg as *mut zval;
     let mut filter_arg: ::core::ffi::c_int = if (*array_ptr).value.arr
-        == core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr
+        == (*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr
     {
         PARSE_ENV
     } else {
@@ -1775,26 +1775,26 @@ unsafe fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
 }
 unsafe fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
     let mut request: *mut fcgi_request = ::core::ptr::null_mut::<fcgi_request>();
-    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+    if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(4 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
         && (*array_ptr).value.arr
-            != core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr
-        && zend_hash_num_elements(&*(core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr)) > 0 as uint32_t
+            != (*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr
+        && zend_hash_num_elements(&*((*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr)) > 0 as uint32_t
     {
         zend_array_destroy((*array_ptr).value.arr as *mut HashTable);
         (*array_ptr).value.arr = zend_array_dup(
-            core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr,
+            (*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr,
         ) as *mut zend_array;
         return;
-    } else if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+    } else if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
         && (*array_ptr).value.arr
-            != core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr
-        && zend_hash_num_elements(&*(core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr)) > 0 as uint32_t
+            != (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr
+        && zend_hash_num_elements(&*((*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr)) > 0 as uint32_t
     {
         zend_array_destroy((*array_ptr).value.arr as *mut HashTable);
         (*array_ptr).value.arr = zend_array_dup(
-            core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr,
+            (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr,
         ) as *mut zend_array;
         return;
     }
@@ -2290,7 +2290,7 @@ unsafe fn php_cgi_ini_activate_user_config(
                 *ptr = 0 as ::core::ffi::c_char;
                 php_parse_user_ini_file(
                     path,
-                    core_globals.user_ini_filename,
+                    (*core_globals.as_ptr()).user_ini_filename,
                     (*entry).user_config,
                 );
                 *ptr = '/' as i32 as ::core::ffi::c_char;
@@ -2299,11 +2299,11 @@ unsafe fn php_cgi_ini_activate_user_config(
         } else {
             php_parse_user_ini_file(
                 path,
-                core_globals.user_ini_filename,
+                (*core_globals.as_ptr()).user_ini_filename,
                 (*entry).user_config,
             );
         }
-        (*entry).expires = (request_time as zend_long + core_globals.user_ini_cache_ttl)
+        (*entry).expires = (request_time as zend_long + (*core_globals.as_ptr()).user_ini_cache_ttl)
             as time_t;
     }
     php_ini_activate_config(
@@ -2373,8 +2373,8 @@ unsafe fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
         }
     }
     if php_zend_type_core::value_is_nonzero(php_ini_has_per_dir_config() as ::core::ffi::c_int)
-        || php_zend_type_core::ptr_is_present(core_globals.user_ini_filename.is_null())
-            && php_zend_type_core::value_is_nonzero(*core_globals.user_ini_filename as ::core::ffi::c_int)
+        || php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).user_ini_filename.is_null())
+            && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).user_ini_filename as ::core::ffi::c_int)
     {
         path_len = strlen(sapi_globals.request_info.path_translated) as uint32_t;
         if !(*sapi_globals.request_info.path_translated.offset(path_len as isize)
@@ -2469,8 +2469,8 @@ unsafe fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
         }
         *path.offset(path_len as isize) = 0 as ::core::ffi::c_char;
         php_ini_activate_per_dir_config(path, path_len as size_t);
-        if php_zend_type_core::ptr_is_present(core_globals.user_ini_filename.is_null())
-            && php_zend_type_core::value_is_nonzero(*core_globals.user_ini_filename as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).user_ini_filename.is_null())
+            && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).user_ini_filename as ::core::ffi::c_int)
         {
             doc_root = fcgi_quick_getenv(
                 request,
@@ -3229,7 +3229,7 @@ unsafe fn init_request_info() {
             let mut orig_script_name: *mut ::core::ffi::c_char = env_script_name;
             let mut orig_script_filename: *mut ::core::ffi::c_char = env_script_filename;
             let mut script_path_translated_len: ::core::ffi::c_int = 0;
-            if php_zend_type_core::ptr_is_absent(env_document_root.is_null()) && php_zend_type_core::ptr_is_present(core_globals.doc_root.is_null()) {
+            if php_zend_type_core::ptr_is_absent(env_document_root.is_null()) && php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).doc_root.is_null()) {
                 env_document_root = fcgi_quick_putenv(
                     request,
                     b"DOCUMENT_ROOT\0" as *const u8 as *const ::core::ffi::c_char
@@ -3265,7 +3265,7 @@ unsafe fn init_request_info() {
                             )
                             .wrapping_sub(1 as usize)
                     }) as ::core::ffi::c_uint,
-                    core_globals.doc_root,
+                    (*core_globals.as_ptr()).doc_root,
                 );
             }
             if php_zend_type_core::value_is_zero(apache_was_here) && php_zend_type_core::ptr_is_present(env_path_translated.is_null())

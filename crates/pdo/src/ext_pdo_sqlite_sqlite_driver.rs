@@ -2322,8 +2322,8 @@ unsafe fn make_filename_safe(
             5 as size_t,
         ) == 0 as ::core::ffi::c_int
     {
-        if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-            && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+            && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
         {
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -2356,7 +2356,7 @@ unsafe fn authorizer(
     mut arg3: *const ::core::ffi::c_char,
     mut arg4: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
         if access_type == SQLITE_ATTACH {
             let mut filename: *mut ::core::ffi::c_char = make_filename_safe(arg1);
@@ -2524,8 +2524,8 @@ unsafe fn pdo_sqlite_handle_factory(
             PDO_SQLITE_ATTR_OPEN_FLAGS as ::core::ffi::c_int as ::core::ffi::c_uint,
             (SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE) as zend_long,
         );
-        if !(php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-            && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int))
+        if !(php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+            && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int))
         {
             flags |= SQLITE_OPEN_URI as zend_long;
         }

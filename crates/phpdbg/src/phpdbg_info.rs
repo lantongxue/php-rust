@@ -773,7 +773,7 @@ pub unsafe fn phpdbg_do_info_files(
 pub unsafe fn phpdbg_do_info_error(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null()) {
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
@@ -789,10 +789,10 @@ pub unsafe fn phpdbg_do_info_error(
                 (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Last error: %s at %s line %d\0" as *const u8
                     as *const ::core::ffi::c_char,
-                &raw mut (*core_globals.last_error_message).val
+                &raw mut (*(*core_globals.as_ptr()).last_error_message).val
                     as *mut ::core::ffi::c_char,
-                &raw mut (*core_globals.last_error_file).val as *mut ::core::ffi::c_char,
-                core_globals.last_error_lineno,
+                &raw mut (*(*core_globals.as_ptr()).last_error_file).val as *mut ::core::ffi::c_char,
+                (*core_globals.as_ptr()).last_error_lineno,
             );
         } else {
             (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;

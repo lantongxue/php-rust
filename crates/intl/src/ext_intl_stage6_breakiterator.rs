@@ -500,7 +500,7 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
         &raw const CLASS_INTLBREAKITERATOR_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    zend_class_implements(ce, 1, zend_ce_aggregate);
+    zend_class_implements(ce, 1, zend_ce_aggregate.get());
     BreakIterator_ce_ptr.set(ce);
     for (name, value) in BREAKITER_CONSTS {
         declare_long_const(ce, name, *value);

@@ -6233,7 +6233,7 @@ unsafe fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     return &raw mut (*row).std;
 }
 pub unsafe fn pdo_stmt_init() {
-    pdo_dbstmt_ce.set(register_class_PDOStatement(zend_ce_aggregate));
+    pdo_dbstmt_ce.set(register_class_PDOStatement(zend_ce_aggregate.get()));
     (*pdo_dbstmt_ce.get()).get_iterator = Some(
         pdo_stmt_iter_get
            ,

@@ -622,8 +622,7 @@ pub static random_ce_Random_RandomError: php_zend_helpers::SyncCell<*mut zend_cl
 #[no_mangle]
 pub static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_RandomException: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static random_ce_Random_RandomException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static random_engine_mt19937_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1974,7 +1973,7 @@ pub unsafe fn random_register_classes() {
     random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error.get()));
     random_ce_Random_BrokenRandomEngineError =
         register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError.get());
-    random_ce_Random_RandomException = register_class_Random_RandomException(zend_ce_exception);
+    random_ce_Random_RandomException.set(register_class_Random_RandomException(zend_ce_exception));
     random_ce_Random_Engine_Mt19937.set(register_class_Random_Engine_Mt19937(random_ce_Random_Engine.get()));
     (*random_ce_Random_Engine_Mt19937.get())
         .c2rust_unnamed_0

@@ -531,7 +531,7 @@ pub unsafe fn zim_Random_Engine_Xoshiro256StarStar___construct(
                 == FAILURE as ::core::ffi::c_int
             {
                 zend_throw_exception(
-                    random_ce_Random_RandomException,
+                    random_ce_Random_RandomException.get(),
                     b"Failed to generate a random seed\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,

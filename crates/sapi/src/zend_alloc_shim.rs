@@ -979,7 +979,7 @@ pub unsafe fn sapi_activate() {
         let content_type = (*sg).request_info.content_type;
         let is_post = crate::zend_type_core::ptr_is_present(method.is_null())
             && { ::std::ffi::CStr::from_ptr(method) }.to_bytes() == b"POST";
-        if crate::main_main::core_globals.enable_post_data_reading
+        if (*crate::main_main::core_globals.as_ptr()).enable_post_data_reading
             && crate::zend_type_core::ptr_is_present(content_type.is_null())
             && is_post
         {
@@ -1531,7 +1531,7 @@ pub unsafe fn sapi_read_standard_form_data() {
         );
         return;
     }
-    let tmpdir = crate::main_main::core_globals.upload_tmp_dir;
+    let tmpdir = (*crate::main_main::core_globals.as_ptr()).upload_tmp_dir;
     let body = crate::main_streams_memory::_php_stream_temp_create_ex(
         crate::main_streams_memory::TEMP_STREAM_DEFAULT,
         0x4000,

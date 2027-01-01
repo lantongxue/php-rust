@@ -2110,7 +2110,7 @@ unsafe fn OnUpdateSaveHandler(
     if stage == ZEND_INI_STAGE_RUNTIME {
         err_type = E_WARNING;
     }
-    if php_zend_type_core::value_is_nonzero(core_globals.modules_activated as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(tmp.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).modules_activated as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         if stage != ZEND_INI_STAGE_DEACTIVATE {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2175,7 +2175,7 @@ unsafe fn OnUpdateSerializer(
         return FAILURE as ::core::ffi::c_int;
     }
     tmp = _php_find_ps_serializer(&raw mut (*new_value).val as *mut ::core::ffi::c_char);
-    if php_zend_type_core::value_is_nonzero(core_globals.modules_activated as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(tmp.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).modules_activated as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         let mut err_type: ::core::ffi::c_int = 0;
         if stage == ZEND_INI_STAGE_RUNTIME {
             err_type = E_WARNING;
@@ -2261,7 +2261,7 @@ unsafe fn OnUpdateSaveDir(
         } else {
             p = &raw mut (*new_value).val as *mut ::core::ffi::c_char;
         }
-        if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
             && php_check_open_basedir(p) != 0
         {
             return FAILURE as ::core::ffi::c_int;
@@ -4858,13 +4858,13 @@ unsafe fn should_invalidate_session_for_external_referer() -> bool {
     {
         return false_0 != 0;
     }
-    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+    if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_UNDEF
     {
         return false_0 != 0;
     }
     referer_data = zend_hash_str_find(
-        core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr,
         b"HTTP_REFERER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8509,13 +8509,13 @@ unsafe fn early_find_sid_in(
     mut progress: *mut php_session_rfc1867_progress,
 ) -> bool {
     let mut potential_session_id: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(where_0 as isize)
+    if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval).offset(where_0 as isize)
             as *mut zval) as ::core::ffi::c_int == IS_UNDEF
     {
         return false;
     }
     potential_session_id = zend_hash_find(
-        core_globals.http_globals[where_0 as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[where_0 as usize].value.arr,
         (*ps_globals.as_ptr()).session_name as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(potential_session_id.is_null())
@@ -8727,7 +8727,7 @@ unsafe fn php_session_rfc1867_callback(
     if !(*ps_globals.as_ptr()).rfc1867_enabled {
         return retval;
     }
-    if core_globals.modules_activated {
+    if (*core_globals.as_ptr()).modules_activated {
         return retval;
     }
     progress = (*ps_globals.as_ptr()).rfc1867_progress;

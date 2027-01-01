@@ -463,7 +463,7 @@ pub unsafe fn OnUpdateBaseDir(
         || stage == PHP_INI_STAGE_ACTIVATE
         || stage == PHP_INI_STAGE_DEACTIVATE
     {
-        if core_globals.open_basedir_modified {
+        if (*core_globals.as_ptr()).open_basedir_modified {
             _efree(*p as *mut ::core::ffi::c_void);
         }
         *p = if php_zend_type_core::ptr_is_present(new_value.is_null()) {
@@ -471,7 +471,7 @@ pub unsafe fn OnUpdateBaseDir(
         } else {
             ::core::ptr::null_mut::<::core::ffi::c_char>()
         };
-        core_globals.open_basedir_modified = false_0 != 0;
+        (*core_globals.as_ptr()).open_basedir_modified = false_0 != 0;
         return SUCCESS as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) || *(&raw mut (*new_value).val as *mut ::core::ffi::c_char) == 0 {
@@ -517,11 +517,11 @@ pub unsafe fn OnUpdateBaseDir(
     let mut tmp: *mut zend_string = smart_str_extract(&raw mut buf);
     let mut result: *mut ::core::ffi::c_char =
         _estrdup(&raw mut (*tmp).val as *mut ::core::ffi::c_char);
-    if core_globals.open_basedir_modified {
+    if (*core_globals.as_ptr()).open_basedir_modified {
         _efree(*p as *mut ::core::ffi::c_void);
     }
     *p = result;
-    core_globals.open_basedir_modified = true_0 != 0;
+    (*core_globals.as_ptr()).open_basedir_modified = true_0 != 0;
     zend_string_release(tmp as *mut zend_string);
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -688,7 +688,7 @@ pub unsafe fn php_check_open_basedir_ex(
     mut path: *const ::core::ffi::c_char,
     mut warn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
         let mut pathbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -705,7 +705,7 @@ pub unsafe fn php_check_open_basedir_ex(
             *__errno_location() = EINVAL;
             return -(1 as ::core::ffi::c_int);
         }
-        pathbuf = _estrdup(core_globals.open_basedir);
+        pathbuf = _estrdup((*core_globals.as_ptr()).open_basedir);
         ptr = pathbuf;
         while php_zend_type_core::ptr_is_present(ptr.is_null()) && php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int) {
             end = strchr(ptr, DEFAULT_DIR_SEPARATOR);
@@ -726,7 +726,7 @@ pub unsafe fn php_check_open_basedir_ex(
                 b"open_basedir restriction in effect. File(%s) is not within the allowed path(s): (%s)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 path,
-                core_globals.open_basedir,
+                (*core_globals.as_ptr()).open_basedir,
             );
         }
         _efree(pathbuf as *mut ::core::ffi::c_void);
@@ -777,8 +777,8 @@ pub unsafe fn php_fopen_primary_script(
         ::core::mem::size_of::<zend_file_handle>() as size_t,
     );
     path_info = sapi_globals.request_info.request_uri;
-    if php_zend_type_core::ptr_is_present(core_globals.user_dir.is_null())
-        && php_zend_type_core::value_is_nonzero(*core_globals.user_dir as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).user_dir.is_null())
+        && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).user_dir as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(path_info.is_null())
         && '/' as i32 == *path_info.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         && '~' as i32 == *path_info.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -812,7 +812,7 @@ pub unsafe fn php_fopen_primary_script(
                     b"%s%c%s%c%s\0" as *const u8 as *const ::core::ffi::c_char,
                     (*pw).pw_dir,
                     PHP_DIR_SEPARATOR,
-                    core_globals.user_dir,
+                    (*core_globals.as_ptr()).user_dir,
                     PHP_DIR_SEPARATOR,
                     s.offset(1 as ::core::ffi::c_int as isize),
                 );
@@ -824,13 +824,13 @@ pub unsafe fn php_fopen_primary_script(
                 ) as *mut zend_string;
             }
         }
-    } else if php_zend_type_core::ptr_is_present(core_globals.doc_root.is_null())
+    } else if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).doc_root.is_null())
         && php_zend_type_core::ptr_is_present(path_info.is_null())
         && {
-            length = strlen(core_globals.doc_root);
+            length = strlen((*core_globals.as_ptr()).doc_root);
             php_zend_type_core::value_is_nonzero(length)
         }
-        && *core_globals
+        && *core_globals.get()
             .doc_root
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
@@ -842,7 +842,7 @@ pub unsafe fn php_fopen_primary_script(
         ) as *mut zend_string;
         memcpy(
             &raw mut (*filename).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            core_globals.doc_root as *const ::core::ffi::c_void,
+            (*core_globals.as_ptr()).doc_root as *const ::core::ffi::c_void,
             length,
         );
         if !(*(&raw mut (*filename).val as *mut ::core::ffi::c_char)
@@ -888,15 +888,15 @@ pub unsafe fn php_fopen_primary_script(
         resolved_path as *mut zend_string,
         false,
     );
-    orig_display_errors = php_zend_type_core::value_is_nonzero(core_globals.display_errors);
-    core_globals.display_errors = 0 as uint8_t;
+    orig_display_errors = php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_errors);
+    (*core_globals.as_ptr()).display_errors = 0 as uint8_t;
     zend_stream_init_filename_ex(file_handle as *mut _, filename as *mut zend_string);
     (*file_handle).primary_script = true;
     if php_zend_type_core::ptr_is_present(filename.is_null()) {
         zend_string_delref(filename as *mut zend_string);
     }
     if zend_stream_open(file_handle as *mut _) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
-        core_globals.display_errors = orig_display_errors as uint8_t;
+        (*core_globals.as_ptr()).display_errors = orig_display_errors as uint8_t;
         if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
             _efree(sapi_globals.request_info.path_translated as *mut ::core::ffi::c_void);
             sapi_globals.request_info.path_translated =
@@ -904,7 +904,7 @@ pub unsafe fn php_fopen_primary_script(
         }
         return FAILURE as ::core::ffi::c_int;
     }
-    core_globals.display_errors = orig_display_errors as uint8_t;
+    (*core_globals.as_ptr()).display_errors = orig_display_errors as uint8_t;
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_string {

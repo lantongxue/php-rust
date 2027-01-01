@@ -1039,7 +1039,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_AUTH as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_AUTH as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1056,7 +1056,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_AUTHPRIV as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_AUTHPRIV as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1073,7 +1073,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_CRON as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_CRON as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1090,7 +1090,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_DAEMON as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_DAEMON as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1107,7 +1107,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_FTP as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_FTP as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1124,7 +1124,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_KERN as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_KERN as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1141,7 +1141,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LPR as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LPR as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1158,7 +1158,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_MAIL as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_MAIL as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1175,7 +1175,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_NEWS as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_NEWS as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1192,7 +1192,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_SYSLOG as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_SYSLOG as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals(
@@ -1208,7 +1208,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_USER as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_USER as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1225,7 +1225,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_UUCP as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_UUCP as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1242,7 +1242,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL0 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL0 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1259,7 +1259,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL1 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL1 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1276,7 +1276,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL2 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL2 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1293,7 +1293,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL3 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL3 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1310,7 +1310,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL4 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL4 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1327,7 +1327,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL5 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL5 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1344,7 +1344,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL6 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL6 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1361,7 +1361,7 @@ unsafe fn OnSetFacility(
         ) as ::core::ffi::c_int
             != 0
     {
-        core_globals.syslog_facility = LOG_LOCAL7 as zend_long;
+        (*core_globals.as_ptr()).syslog_facility = LOG_LOCAL7 as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;
@@ -1394,7 +1394,7 @@ unsafe fn OnSetSerializePrecision(
     let mut i: zend_long =
         atoll(&raw mut (*new_value).val as *mut ::core::ffi::c_char) as zend_long;
     if i >= -(1 as ::core::ffi::c_int) as zend_long {
-        core_globals.serialize_precision = i;
+        (*core_globals.as_ptr()).serialize_precision = i;
         return SUCCESS as ::core::ffi::c_int;
     } else {
         return FAILURE as ::core::ffi::c_int;
@@ -1414,14 +1414,14 @@ unsafe fn OnChangeMemoryLimit(
     } else {
         value = ((1 as ::core::ffi::c_long) << 30 as ::core::ffi::c_int) as size_t;
     }
-    if value > core_globals.max_memory_limit as size_t {
+    if value > (*core_globals.as_ptr()).max_memory_limit as size_t {
         if value != -(1 as ::core::ffi::c_int) as size_t {
             zend_error(
                 E_WARNING,
                 b"Failed to set memory_limit to %zd bytes. Setting to max_memory_limit instead (currently: %ld bytes)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 value,
-                core_globals.max_memory_limit,
+                (*core_globals.as_ptr()).max_memory_limit,
             );
         }
         let mut max_mem_limit_ini: *mut zend_ini_entry = zend_hash_str_find_ptr(
@@ -1435,7 +1435,7 @@ unsafe fn OnChangeMemoryLimit(
             (*(*max_mem_limit_ini).value).len,
             true_0 != 0,
         ) as *mut zend_string;
-        core_globals.memory_limit = core_globals.max_memory_limit;
+        (*core_globals.as_ptr()).memory_limit = (*core_globals.as_ptr()).max_memory_limit;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_set_memory_limit(value) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
@@ -1450,7 +1450,7 @@ unsafe fn OnChangeMemoryLimit(
             return FAILURE as ::core::ffi::c_int;
         }
     }
-    core_globals.memory_limit = value as zend_long;
+    (*core_globals.as_ptr()).memory_limit = value as zend_long;
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn OnChangeMaxMemoryLimit(
@@ -1477,8 +1477,8 @@ unsafe fn OnChangeMaxMemoryLimit(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    core_globals.memory_limit = value as zend_long;
-    core_globals.max_memory_limit = value as zend_long;
+    (*core_globals.as_ptr()).memory_limit = value as zend_long;
+    (*core_globals.as_ptr()).max_memory_limit = value as zend_long;
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn OnChangeMemoryHardLimitPercent(
@@ -1532,7 +1532,7 @@ unsafe fn OnSetLogFilter(
         b"all\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        core_globals.syslog_filter = PHP_SYSLOG_FILTER_ALL as zend_long;
+        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_ALL as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1540,7 +1540,7 @@ unsafe fn OnSetLogFilter(
         b"no-ctrl\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        core_globals.syslog_filter = PHP_SYSLOG_FILTER_NO_CTRL as zend_long;
+        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_NO_CTRL as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1548,7 +1548,7 @@ unsafe fn OnSetLogFilter(
         b"ascii\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        core_globals.syslog_filter = PHP_SYSLOG_FILTER_ASCII as zend_long;
+        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_ASCII as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1556,7 +1556,7 @@ unsafe fn OnSetLogFilter(
         b"raw\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        core_globals.syslog_filter = PHP_SYSLOG_FILTER_RAW as zend_long;
+        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_RAW as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;
@@ -1728,7 +1728,7 @@ unsafe fn php_binary_init() {
             binary_location = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     }
-    core_globals.php_binary = binary_location;
+    (*core_globals.as_ptr()).php_binary = binary_location;
 }
 unsafe fn OnUpdateTimeout(
     mut entry: *mut zend_ini_entry,
@@ -1835,7 +1835,7 @@ unsafe fn OnUpdateDisplayErrors(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    core_globals.display_errors = php_get_display_errors_mode(new_value);
+    (*core_globals.as_ptr()).display_errors = php_get_display_errors_mode(new_value);
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn display_errors_mode(
@@ -1900,13 +1900,13 @@ unsafe fn display_errors_mode(
     };
 }
 pub unsafe fn php_get_internal_encoding() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(core_globals.internal_encoding.is_null())
-        && *core_globals
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).internal_encoding.is_null())
+        && *core_globals.get()
             .internal_encoding
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 0
     {
-        return core_globals.internal_encoding;
+        return (*core_globals.as_ptr()).internal_encoding;
     } else if php_zend_type_core::ptr_is_present(sapi_globals.default_charset.is_null())
         && *sapi_globals
             .default_charset
@@ -1918,13 +1918,13 @@ pub unsafe fn php_get_internal_encoding() -> *const ::core::ffi::c_char {
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
 pub unsafe fn php_get_input_encoding() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(core_globals.input_encoding.is_null())
-        && *core_globals
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).input_encoding.is_null())
+        && *core_globals.get()
             .input_encoding
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 0
     {
-        return core_globals.input_encoding;
+        return (*core_globals.as_ptr()).input_encoding;
     } else if php_zend_type_core::ptr_is_present(sapi_globals.default_charset.is_null())
         && *sapi_globals
             .default_charset
@@ -1936,13 +1936,13 @@ pub unsafe fn php_get_input_encoding() -> *const ::core::ffi::c_char {
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
 pub unsafe fn php_get_output_encoding() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(core_globals.output_encoding.is_null())
-        && *core_globals
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).output_encoding.is_null())
+        && *core_globals.get()
             .output_encoding
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 0
     {
-        return core_globals.output_encoding;
+        return (*core_globals.as_ptr()).output_encoding;
     } else if php_zend_type_core::ptr_is_present(sapi_globals.default_charset.is_null())
         && *sapi_globals
             .default_charset
@@ -2064,7 +2064,7 @@ unsafe fn OnUpdateErrorLog(
         )
         && php_zend_type_core::value_is_positive((*new_value).len)
     {
-        if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
             && php_check_open_basedir(&raw mut (*new_value).val as *mut ::core::ffi::c_char) != 0
         {
             return FAILURE as ::core::ffi::c_int;
@@ -2092,7 +2092,7 @@ unsafe fn OnUpdateMailLog(
         && php_zend_type_core::ptr_is_present(new_value.is_null())
         && php_zend_type_core::value_is_positive((*new_value).len)
     {
-        if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
             && php_check_open_basedir(&raw mut (*new_value).val as *mut ::core::ffi::c_char) != 0
         {
             return FAILURE as ::core::ffi::c_int;
@@ -2288,7 +2288,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 10 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2311,7 +2311,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 11 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2334,7 +2334,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 9 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2354,7 +2354,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 448 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2374,7 +2374,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 456 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2394,7 +2394,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 464 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2414,7 +2414,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 451 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2437,7 +2437,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 452 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2457,7 +2457,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 472 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2477,7 +2477,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2496,7 +2496,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 290 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2519,7 +2519,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2542,7 +2542,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 12 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2565,7 +2565,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 13 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2588,7 +2588,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 14 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2611,7 +2611,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 15 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2634,7 +2634,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 493 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2657,7 +2657,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2676,7 +2676,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2695,7 +2695,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 449 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2717,7 +2717,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 450 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2761,7 +2761,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2781,7 +2781,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2801,7 +2801,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 208 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"&\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2821,7 +2821,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 216 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"&\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2840,7 +2840,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 176 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2859,7 +2859,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 168 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2878,7 +2878,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2935,7 +2935,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 192 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2955,7 +2955,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 184 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2975,7 +2975,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 200 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2995,7 +2995,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3015,7 +3015,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 616 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0644\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3035,7 +3035,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 112 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"/usr/local/lib/php/extensions/no-debug-non-zts-20250925\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3053,7 +3053,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 128 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3070,7 +3070,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 88 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b".:\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3110,7 +3110,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 96 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3130,7 +3130,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 489 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3150,7 +3150,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 144 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"2M\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3188,7 +3188,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 136 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3205,7 +3205,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 528 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"64\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3224,7 +3224,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 536 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1000\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3243,7 +3243,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3260,7 +3260,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 224 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"EGPCS\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3279,7 +3279,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 560 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3298,7 +3298,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 152 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3318,7 +3318,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 160 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3372,7 +3372,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 584 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3394,7 +3394,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 585 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3416,7 +3416,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 576 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"crlf\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3435,7 +3435,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 568 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -3644,7 +3644,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 491 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3664,7 +3664,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 587 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3684,7 +3684,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 492 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3740,7 +3740,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 544 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b".user.ini\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3757,7 +3757,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 552 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"300\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3791,7 +3791,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 592 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"LOG_USER\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3808,7 +3808,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 600 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"php\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3825,7 +3825,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 608 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut core_globals as *mut ::core::ffi::c_void,
+            mh_arg2: core_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"no-ctrl\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3906,14 +3906,14 @@ pub unsafe fn php_log_err_with_severity(
 ) {
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut error_time: time_t = 0;
-    if core_globals.in_error_log {
+    if (*core_globals.as_ptr()).in_error_log {
         return;
     }
-    core_globals.in_error_log = true;
-    if php_zend_type_core::ptr_is_present(core_globals.error_log.is_null()) {
+    (*core_globals.as_ptr()).in_error_log = true;
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).error_log.is_null()) {
         let mut error_log_mode: ::core::ffi::c_int = 0;
         if strcmp(
-            core_globals.error_log,
+            (*core_globals.as_ptr()).error_log,
             b"syslog\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
@@ -3922,17 +3922,17 @@ pub unsafe fn php_log_err_with_severity(
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 log_message,
             );
-            core_globals.in_error_log = false;
+            (*core_globals.as_ptr()).in_error_log = false;
             return;
         }
         error_log_mode = 0o644 as ::core::ffi::c_int;
-        if php_zend_type_core::value_is_positive(core_globals.error_log_mode)
-            && core_globals.error_log_mode <= 0o777 as zend_long
+        if php_zend_type_core::value_is_positive((*core_globals.as_ptr()).error_log_mode)
+            && (*core_globals.as_ptr()).error_log_mode <= 0o777 as zend_long
         {
-            error_log_mode = core_globals.error_log_mode as ::core::ffi::c_int;
+            error_log_mode = (*core_globals.as_ptr()).error_log_mode as ::core::ffi::c_int;
         }
         fd = open(
-            core_globals.error_log,
+            (*core_globals.as_ptr()).error_log,
             0o100 as ::core::ffi::c_int | 0o2000 as ::core::ffi::c_int | 0o1 as ::core::ffi::c_int,
             error_log_mode,
         );
@@ -3945,7 +3945,7 @@ pub unsafe fn php_log_err_with_severity(
                 b"d-M-Y H:i:s e\0" as *const u8 as *const ::core::ffi::c_char,
                 13 as size_t,
                 error_time,
-                php_zend_type_core::value_is_nonzero(core_globals.modules_activated as ::core::ffi::c_int)
+                php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).modules_activated as ::core::ffi::c_int)
                     && php_zend_type_core::value_is_nonzero((*executor_globals.as_ptr()).active as ::core::ffi::c_int),
             );
             len = zend_spprintf(
@@ -3962,14 +3962,14 @@ pub unsafe fn php_log_err_with_severity(
             _efree(tmp as *mut ::core::ffi::c_void);
             zend_string_free(error_time_str as *mut zend_string);
             close(fd);
-            core_globals.in_error_log = false;
+            (*core_globals.as_ptr()).in_error_log = false;
             return;
         }
     }
     if sapi_module.log_message.is_some() {
         sapi_module.log_message.expect("non-null function pointer")(log_message, syslog_type_int);
     }
-    core_globals.in_error_log = false;
+    (*core_globals.as_ptr()).in_error_log = false;
 }
 pub unsafe fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: size_t) -> size_t {
     return php_output_write(buf as *const ::core::ffi::c_char, size);
@@ -4035,7 +4035,7 @@ pub unsafe fn php_verror(
         return;
     }
     let mut buffer: *mut zend_string = zend_vstrpprintf(0 as size_t, format, args.as_va_list());
-    if core_globals.html_errors {
+    if (*core_globals.as_ptr()).html_errors {
         let mut replace_buffer: *mut zend_string = escape_html(
             &raw mut (*buffer).val as *mut ::core::ffi::c_char,
             (*buffer).len,
@@ -4051,7 +4051,7 @@ pub unsafe fn php_verror(
         function = b"PHP Startup\0" as *const u8 as *const ::core::ffi::c_char;
     } else if php_during_module_shutdown() {
         function = b"PHP Shutdown\0" as *const u8 as *const ::core::ffi::c_char;
-    } else if core_globals.during_request_startup {
+    } else if (*core_globals.as_ptr()).during_request_startup {
         function = b"PHP Request Startup\0" as *const u8 as *const ::core::ffi::c_char;
     } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
         && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
@@ -4113,7 +4113,7 @@ pub unsafe fn php_verror(
         origin_len = strlen(function);
         origin = _estrndup(function, origin_len);
     }
-    if core_globals.html_errors {
+    if (*core_globals.as_ptr()).html_errors {
         replace_origin = escape_html(origin, origin_len);
         _efree(origin as *mut ::core::ffi::c_void);
         origin = &raw mut (*replace_origin).val as *mut ::core::ffi::c_char;
@@ -4157,8 +4157,8 @@ pub unsafe fn php_verror(
     }
     if php_zend_type_core::ptr_is_present(docref.is_null())
         && php_zend_type_core::value_is_nonzero(is_function)
-        && php_zend_type_core::value_is_nonzero(core_globals.html_errors as ::core::ffi::c_int)
-        && strlen(core_globals.docref_root) != 0
+        && php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).html_errors as ::core::ffi::c_int)
+        && strlen((*core_globals.as_ptr()).docref_root) != 0
     {
         if strncmp(
             docref,
@@ -4168,7 +4168,7 @@ pub unsafe fn php_verror(
         {
             let mut ref_0: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
-            docref_root = core_globals.docref_root;
+            docref_root = (*core_globals.as_ptr()).docref_root;
             ref_0 = _estrdup(docref);
             if php_zend_type_core::ptr_is_present(docref_buf.is_null()) {
                 _efree(docref_buf as *mut ::core::ffi::c_void);
@@ -4182,19 +4182,19 @@ pub unsafe fn php_verror(
                     *p = '\0' as i32 as ::core::ffi::c_char;
                 }
             }
-            if php_zend_type_core::ptr_is_present(core_globals.docref_ext.is_null()) && strlen(core_globals.docref_ext) != 0 {
+            if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).docref_ext.is_null()) && strlen((*core_globals.as_ptr()).docref_ext) != 0 {
                 zend_spprintf(
                     &raw mut docref_buf,
                     0 as size_t,
                     b"%s%s\0" as *const u8 as *const ::core::ffi::c_char,
                     ref_0,
-                    core_globals.docref_ext,
+                    (*core_globals.as_ptr()).docref_ext,
                 );
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
             docref = docref_buf;
         }
-        if core_globals.html_errors {
+        if (*core_globals.as_ptr()).html_errors {
             message = zend_strpprintf_unchecked(
                 0 as size_t,
                 b"%s [<a href='%s%s%s'>%s</a>]: %S\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4320,13 +4320,13 @@ pub unsafe fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_
     zend_html_puts(str, size);
 }
 unsafe fn clear_last_error() {
-    if php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null()) {
-        zend_string_release(core_globals.last_error_message as *mut zend_string);
-        core_globals.last_error_message = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
+        zend_string_release((*core_globals.as_ptr()).last_error_message as *mut zend_string);
+        (*core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(core_globals.last_error_file.is_null()) {
-        zend_string_release(core_globals.last_error_file as *mut zend_string);
-        core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_file.is_null()) {
+        zend_string_release((*core_globals.as_ptr()).last_error_file as *mut zend_string);
+        (*core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
 }
 unsafe fn php_error_cb(
@@ -4338,13 +4338,13 @@ unsafe fn php_error_cb(
     let mut display: bool = false;
     let mut type_0: ::core::ffi::c_int = orig_type & E_ALL;
     let mut backtrace: *mut zend_string = zend_empty_string.get() as *mut zend_string;
-    if php_zend_type_core::value_is_nonzero(core_globals.ignore_repeated_errors as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null())
+    if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).ignore_repeated_errors as ::core::ffi::c_int)
+        && php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null())
     {
-        if !zend_string_equals(core_globals.last_error_message, message)
-            || !core_globals.ignore_repeated_source
-                && (core_globals.last_error_lineno != error_lineno as ::core::ffi::c_int
-                    || !zend_string_equals(core_globals.last_error_file, error_filename))
+        if !zend_string_equals((*core_globals.as_ptr()).last_error_message, message)
+            || !(*core_globals.as_ptr()).ignore_repeated_source
+                && ((*core_globals.as_ptr()).last_error_lineno != error_lineno as ::core::ffi::c_int
+                    || !zend_string_equals((*core_globals.as_ptr()).last_error_file, error_filename))
         {
             display = true;
         } else {
@@ -4388,12 +4388,12 @@ unsafe fn php_error_cb(
                 .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
-        core_globals.last_error_type = type_0;
-        core_globals.last_error_message =
+        (*core_globals.as_ptr()).last_error_type = type_0;
+        (*core_globals.as_ptr()).last_error_message =
             zend_string_copy(message as *mut zend_string) as *mut zend_string;
-        core_globals.last_error_file =
+        (*core_globals.as_ptr()).last_error_file =
             zend_string_copy(error_filename as *mut zend_string) as *mut zend_string;
-        core_globals.last_error_lineno = error_lineno as ::core::ffi::c_int;
+        (*core_globals.as_ptr()).last_error_lineno = error_lineno as ::core::ffi::c_int;
     }
     if php_zend_type_core::value_is_nonzero(zend_alloc_in_memory_limit_error_reporting() as ::core::ffi::c_int)
         && php_zend_type_core::flags_are_clear(php_output_get_status(), PHP_OUTPUT_LOCKED)
@@ -4402,8 +4402,8 @@ unsafe fn php_error_cb(
     }
     if php_zend_type_core::value_is_nonzero(display as ::core::ffi::c_int)
         && ((*executor_globals.as_ptr()).error_reporting & type_0 != 0 || php_zend_type_core::flags_any_set(type_0, E_CORE))
-        && (php_zend_type_core::value_is_nonzero(core_globals.log_errors as ::core::ffi::c_int)
-            || php_zend_type_core::value_is_nonzero(core_globals.display_errors as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).log_errors as ::core::ffi::c_int)
+            || php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_errors as ::core::ffi::c_int)
             || !module_initialized)
     {
         let mut error_type_str: *mut ::core::ffi::c_char =
@@ -4446,9 +4446,9 @@ unsafe fn php_error_cb(
                     as *mut ::core::ffi::c_char;
             }
         }
-        if php_zend_type_core::value_is_nonzero(core_globals.log_errors as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).log_errors as ::core::ffi::c_int)
             || !module_initialized
-                && (!core_globals.display_startup_errors || php_zend_type_core::value_is_zero(core_globals.display_errors))
+                && (!(*core_globals.as_ptr()).display_startup_errors || php_zend_type_core::value_is_zero((*core_globals.as_ptr()).display_errors))
         {
             let mut log_buffer: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4470,16 +4470,16 @@ unsafe fn php_error_cb(
             php_log_err_with_severity(log_buffer, syslog_type_int);
             _efree(log_buffer as *mut ::core::ffi::c_void);
         }
-        if php_zend_type_core::value_is_nonzero(core_globals.display_errors as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_errors as ::core::ffi::c_int)
             && (php_zend_type_core::value_is_nonzero(module_initialized as ::core::ffi::c_int)
-                && !core_globals.during_request_startup
-                || php_zend_type_core::value_is_nonzero(core_globals.display_startup_errors as ::core::ffi::c_int))
+                && !(*core_globals.as_ptr()).during_request_startup
+                || php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_startup_errors as ::core::ffi::c_int))
         {
-            if core_globals.xmlrpc_errors {
+            if (*core_globals.as_ptr()).xmlrpc_errors {
                 php_printf(
                     b"<?xml version=\"1.0\"?><methodResponse><fault><value><struct><member><name>faultCode</name><value><int>%ld</int></value></member><member><name>faultString</name><value><string>%s:%s in %s on line %u%s%s</string></value></member></struct></value></fault></methodResponse>\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    core_globals.xmlrpc_error_number,
+                    (*core_globals.as_ptr()).xmlrpc_error_number,
                     error_type_str,
                     &raw mut (*message).val as *mut ::core::ffi::c_char,
                     &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
@@ -4504,7 +4504,7 @@ unsafe fn php_error_cb(
                     0 as ::core::ffi::c_int,
                     ::core::ptr::null_mut::<bool>(),
                 );
-                if core_globals.html_errors {
+                if (*core_globals.as_ptr()).html_errors {
                     if type_0 == E_ERROR || type_0 == E_PARSE {
                         let mut buf: *mut zend_string = escape_html(
                             &raw mut (*message).val as *mut ::core::ffi::c_char,
@@ -4569,7 +4569,7 @@ unsafe fn php_error_cb(
                         sapi_module.name,
                         b"phpdbg\0" as *const u8 as *const ::core::ffi::c_char,
                     ) == 0)
-                    && core_globals.display_errors as ::core::ffi::c_int
+                    && (*core_globals.as_ptr()).display_errors as ::core::ffi::c_int
                         == PHP_DISPLAY_ERRORS_STDERR
                 {
                     fprintf(
@@ -4649,7 +4649,7 @@ unsafe fn php_error_cb(
                 255 as ::core::ffi::c_int
             };
             if module_initialized {
-                if php_zend_type_core::value_is_zero(core_globals.display_errors)
+                if php_zend_type_core::value_is_zero((*core_globals.as_ptr()).display_errors)
                     && php_zend_type_core::value_is_zero(sapi_globals.headers_sent)
                     && sapi_globals.sapi_headers.http_response_code == 200 as ::core::ffi::c_int
                 {
@@ -4668,7 +4668,7 @@ unsafe fn php_error_cb(
                     );
                 }
                 if php_zend_type_core::flags_are_clear(orig_type, E_DONT_BAIL) {
-                    zend_set_memory_limit(core_globals.memory_limit as size_t);
+                    zend_set_memory_limit((*core_globals.as_ptr()).memory_limit as size_t);
                     zend_objects_store_mark_destructed(&raw mut (*executor_globals.as_ptr()).objects_store);
                     if php_zend_type_core::value_is_nonzero((*compiler_globals.as_ptr()).in_compilation as ::core::ffi::c_int)
                         && (type_0 == E_COMPILE_ERROR || type_0 == E_PARSE)
@@ -4866,7 +4866,7 @@ pub unsafe fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut 
     return php_resolve_path(
         &raw mut (*filename).val as *mut ::core::ffi::c_char,
         (*filename).len,
-        core_globals.include_path,
+        (*core_globals.as_ptr()).include_path,
     );
 }
 unsafe fn php_get_configuration_directive_for_zend(
@@ -4876,9 +4876,9 @@ unsafe fn php_get_configuration_directive_for_zend(
 }
 unsafe fn php_free_request_globals() {
     clear_last_error();
-    if php_zend_type_core::ptr_is_present(core_globals.php_sys_temp_dir.is_null()) {
-        _efree(core_globals.php_sys_temp_dir as *mut ::core::ffi::c_void);
-        core_globals.php_sys_temp_dir = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).php_sys_temp_dir.is_null()) {
+        _efree((*core_globals.as_ptr()).php_sys_temp_dir as *mut ::core::ffi::c_void);
+        (*core_globals.as_ptr()).php_sys_temp_dir = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     (*executor_globals.as_ptr()).filename_override = ::core::ptr::null_mut::<zend_string>();
     (*executor_globals.as_ptr()).lineno_override = -(1 as ::core::ffi::c_int) as zend_long;
@@ -4899,8 +4899,8 @@ pub unsafe fn php_message_handler_for_zend(
                 b"Failed opening '%s' for inclusion (include_path='%s')\0" as *const u8
                     as *const ::core::ffi::c_char,
                 php_strip_url_passwd(tmp),
-                if php_zend_type_core::ptr_is_present(core_globals.include_path.is_null()) {
-                    core_globals.include_path as *const ::core::ffi::c_char
+                if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).include_path.is_null()) {
+                    (*core_globals.as_ptr()).include_path as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
@@ -4914,8 +4914,8 @@ pub unsafe fn php_message_handler_for_zend(
                 b"Failed opening required '%s' (include_path='%s')\0" as *const u8
                     as *const ::core::ffi::c_char,
                 php_strip_url_passwd(tmp_0),
-                if php_zend_type_core::ptr_is_present(core_globals.include_path.is_null()) {
-                    core_globals.include_path as *const ::core::ffi::c_char
+                if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).include_path.is_null()) {
+                    (*core_globals.as_ptr()).include_path as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
@@ -4995,7 +4995,7 @@ pub unsafe fn php_message_handler_for_zend(
     };
 }
 pub unsafe fn php_on_timeout(mut seconds: ::core::ffi::c_int) {
-    core_globals.connection_status = (core_globals.connection_status as ::core::ffi::c_int
+    (*core_globals.as_ptr()).connection_status = ((*core_globals.as_ptr()).connection_status as ::core::ffi::c_int
         | PHP_CONNECTION_TIMEOUT) as ::core::ffi::c_short;
 }
 #[no_mangle]
@@ -5023,31 +5023,31 @@ pub unsafe fn php_request_startup() -> zend_result {
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        core_globals.in_error_log = false;
-        core_globals.during_request_startup = true;
+        (*core_globals.as_ptr()).in_error_log = false;
+        (*core_globals.as_ptr()).during_request_startup = true;
         php_output_activate();
-        core_globals.modules_activated = false;
-        core_globals.header_is_being_sent = 0 as ::core::ffi::c_uchar;
-        core_globals.connection_status = PHP_CONNECTION_NORMAL as ::core::ffi::c_short;
-        core_globals.in_user_include = false;
+        (*core_globals.as_ptr()).modules_activated = false;
+        (*core_globals.as_ptr()).header_is_being_sent = 0 as ::core::ffi::c_uchar;
+        (*core_globals.as_ptr()).connection_status = PHP_CONNECTION_NORMAL as ::core::ffi::c_short;
+        (*core_globals.as_ptr()).in_user_include = false;
         zend_activate();
         php_basic_early_rinit();
         sapi_activate();
         zend_signal_activate();
-        if core_globals.max_input_time == -(1 as ::core::ffi::c_int) as zend_long {
+        if (*core_globals.as_ptr()).max_input_time == -(1 as ::core::ffi::c_int) as zend_long {
             zend_set_timeout(
                 (*executor_globals.as_ptr()).timeout_seconds,
                 true,
             );
         } else {
-            zend_set_timeout(core_globals.max_input_time, true);
+            zend_set_timeout((*core_globals.as_ptr()).max_input_time, true);
         }
-        if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-            && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+            && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
         {
             (*cwd_globals.as_ptr()).realpath_cache_size_limit = 0 as zend_long;
         }
-        if php_zend_type_core::value_is_nonzero(core_globals.expose_php as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
+        if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).expose_php as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
             sapi_add_header_ex(
                 b"X-Powered-By: PHP/8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
@@ -5056,8 +5056,8 @@ pub unsafe fn php_request_startup() -> zend_result {
                 true,
             );
         }
-        if php_zend_type_core::ptr_is_present(core_globals.output_handler.is_null())
-            && *core_globals
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).output_handler.is_null())
+            && *core_globals.get()
                 .output_handler
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 != 0
@@ -5067,7 +5067,7 @@ pub unsafe fn php_request_startup() -> zend_result {
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut _s: *const ::core::ffi::c_char = core_globals.output_handler;
+            let mut _s: *const ::core::ffi::c_char = (*core_globals.as_ptr()).output_handler;
             let mut __z: *mut zval = &raw mut oh;
             let mut __s: *mut zend_string =
                 zend_string_init(_s, strlen(_s), false) as *mut zend_string;
@@ -5075,22 +5075,22 @@ pub unsafe fn php_request_startup() -> zend_result {
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             php_output_start_user(&raw mut oh, 0 as size_t, PHP_OUTPUT_HANDLER_STDFLAGS);
             zval_ptr_dtor(&raw mut oh);
-        } else if php_zend_type_core::value_is_nonzero(core_globals.output_buffering) {
+        } else if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).output_buffering) {
             php_output_start_user(
                 ::core::ptr::null_mut::<zval>(),
-                (if core_globals.output_buffering > 1 as zend_long {
-                    core_globals.output_buffering
+                (if (*core_globals.as_ptr()).output_buffering > 1 as zend_long {
+                    (*core_globals.as_ptr()).output_buffering
                 } else {
                     0 as zend_long
                 }) as size_t,
                 PHP_OUTPUT_HANDLER_STDFLAGS,
             );
-        } else if core_globals.implicit_flush {
+        } else if (*core_globals.as_ptr()).implicit_flush {
             php_output_set_implicit_flush(1 as ::core::ffi::c_int);
         }
         php_hash_environment();
         zend_activate_modules();
-        core_globals.modules_activated = true;
+        (*core_globals.as_ptr()).modules_activated = true;
     } else {
         (*executor_globals.as_ptr()).bailout = __orig_bailout;
         retval = FAILURE;
@@ -5110,12 +5110,12 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     (*executor_globals.as_ptr()).flags =
         ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int | EG_FLAGS_IN_SHUTDOWN) as uint8_t;
     (*executor_globals.as_ptr()).delayed_oom.state = ZEND_OOM_STATE_NONE;
-    report_memleaks = core_globals.report_memleaks;
+    report_memleaks = (*core_globals.as_ptr()).report_memleaks;
     (*executor_globals.as_ptr()).current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         zend_observer_fcall_end_all();
     }
-    if core_globals.modules_activated {
+    if (*core_globals.as_ptr()).modules_activated {
         php_call_shutdown_functions();
     }
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -5164,7 +5164,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
         zend_unset_timeout();
     }
     (*executor_globals.as_ptr()).bailout = __orig_bailout_1;
-    if core_globals.modules_activated {
+    if (*core_globals.as_ptr()).modules_activated {
         zend_deactivate_modules();
     }
     let mut __orig_bailout_2: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -5182,7 +5182,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
         php_output_deactivate();
     }
     (*executor_globals.as_ptr()).bailout = __orig_bailout_2;
-    if core_globals.modules_activated {
+    if (*core_globals.as_ptr()).modules_activated {
         php_free_shutdown_functions();
     }
     let mut __orig_bailout_3: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -5201,9 +5201,9 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
         i = 0 as ::core::ffi::c_int;
         while i < NUM_TRACK_VARS {
             zval_ptr_dtor(
-                (&raw mut core_globals.http_globals as *mut zval).offset(i as isize) as *mut zval,
+                (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval).offset(i as isize) as *mut zval,
             );
-            core_globals.http_globals[i as usize].u1.type_info = IS_UNDEF as uint32_t;
+            (*core_globals.as_ptr()).http_globals[i as usize].u1.type_info = IS_UNDEF as uint32_t;
             i += 1;
         }
     }
@@ -5279,9 +5279,9 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     }
     (*executor_globals.as_ptr()).bailout = __orig_bailout_7;
     (*executor_globals.as_ptr()).delayed_oom.state = ZEND_OOM_STATE_NONE;
-    zend_set_memory_limit(core_globals.memory_limit as size_t);
+    zend_set_memory_limit((*core_globals.as_ptr()).memory_limit as size_t);
     zend_signal_deactivate();
-    core_globals.modules_activated = false;
+    (*core_globals.as_ptr()).modules_activated = false;
 }
 
 unsafe fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
@@ -5353,7 +5353,7 @@ pub unsafe fn php_module_startup(
     sapi_module = *sf;
     php_output_startup();
     memset(
-        &raw mut core_globals as *mut ::core::ffi::c_void,
+        core_globals.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_core_globals>() as size_t,
     );
@@ -5445,11 +5445,11 @@ pub unsafe fn php_module_startup(
         MODULE_PERSISTENT,
     );
     zend_register_standard_ini_entries();
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
         (*cwd_globals.as_ptr()).realpath_cache_size_limit = 0 as zend_long;
     }
-    core_globals.have_called_openlog = false;
+    (*core_globals.as_ptr()).have_called_openlog = false;
     if php_init_stream_wrappers(module_number) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5657,7 +5657,7 @@ pub unsafe fn php_module_shutdown() {
         cb.expect("non-null function pointer")();
     }
     module_initialized = false_0 != 0;
-    core_globals_dtor(&raw mut core_globals);
+    core_globals_dtor(core_globals.as_ptr());
     gc_globals_dtor();
     zend_observer_shutdown();
 }
@@ -5787,7 +5787,7 @@ pub unsafe fn php_execute_script_ex(
     ) == 0 as ::core::ffi::c_int
     {
         let mut realfile: [::core::ffi::c_char; 4096] = [0; 4096];
-        core_globals.during_request_startup = false;
+        (*core_globals.as_ptr()).during_request_startup = false;
         if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && php_zend_type_core::flags_are_clear(sapi_globals.options, SAPI_OPTION_NO_CHDIR) {
             ({
                 let mut __x: *mut ::core::ffi::c_char = getcwd(
@@ -5831,25 +5831,25 @@ pub unsafe fn php_execute_script_ex(
                 );
             }
         }
-        if php_zend_type_core::ptr_is_present(core_globals.auto_prepend_file.is_null())
-            && *core_globals
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).auto_prepend_file.is_null())
+            && *core_globals.get()
                 .auto_prepend_file
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 != 0
         {
-            zend_stream_init_filename((&raw mut prepend_file) as *mut _, core_globals.auto_prepend_file);
+            zend_stream_init_filename((&raw mut prepend_file) as *mut _, (*core_globals.as_ptr()).auto_prepend_file);
             prepend_file_p = &raw mut prepend_file;
         }
-        if php_zend_type_core::ptr_is_present(core_globals.auto_append_file.is_null())
-            && *core_globals
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).auto_append_file.is_null())
+            && *core_globals.get()
                 .auto_append_file
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 != 0
         {
-            zend_stream_init_filename((&raw mut append_file) as *mut _, core_globals.auto_append_file);
+            zend_stream_init_filename((&raw mut append_file) as *mut _, (*core_globals.as_ptr()).auto_append_file);
             append_file_p = &raw mut append_file;
         }
-        if core_globals.max_input_time != -(1 as ::core::ffi::c_int) as zend_long {
+        if (*core_globals.as_ptr()).max_input_time != -(1 as ::core::ffi::c_int) as zend_long {
             zend_set_timeout(
                 zend_ini_long(
                     b"max_execution_time\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6018,7 +6018,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        core_globals.during_request_startup = false;
+        (*core_globals.as_ptr()).during_request_startup = false;
         if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && php_zend_type_core::flags_are_clear(sapi_globals.options, SAPI_OPTION_NO_CHDIR) {
             ({
                 let mut __x: *mut ::core::ffi::c_char = getcwd(
@@ -6048,9 +6048,9 @@ pub unsafe extern "C" fn php_execute_simple_script(
     return (*executor_globals.as_ptr()).exit_status;
 }
 pub unsafe fn php_handle_aborted_connection() {
-    core_globals.connection_status = PHP_CONNECTION_ABORTED as ::core::ffi::c_short;
+    (*core_globals.as_ptr()).connection_status = PHP_CONNECTION_ABORTED as ::core::ffi::c_short;
     php_output_set_status(PHP_OUTPUT_DISABLED);
-    if !core_globals.ignore_user_abort {
+    if !(*core_globals.as_ptr()).ignore_user_abort {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/main/main.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6616,8 +6616,8 @@ pub unsafe fn register_main_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"PHP_BINARY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
-        if php_zend_type_core::ptr_is_present(core_globals.php_binary.is_null()) {
-            core_globals.php_binary as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).php_binary.is_null()) {
+            (*core_globals.as_ptr()).php_binary as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },

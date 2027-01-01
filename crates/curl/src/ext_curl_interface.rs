@@ -1831,8 +1831,8 @@ unsafe fn php_curl_option_url(
     mut ch: *mut php_curl,
     mut url: *const zend_string,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-        && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+        && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
         curl_easy_setopt(
             (*ch).cp,
@@ -5264,8 +5264,8 @@ unsafe fn _php_curl_setopt(
             if (option == CURLOPT_PROTOCOLS_STR as ::core::ffi::c_int as zend_long
                 || option
                     == CURLOPT_REDIR_PROTOCOLS_STR as ::core::ffi::c_int as zend_long)
-                && (php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-                    && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int))
+                && (php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+                    && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int))
                 && (!zend_memnistr(
                         &raw mut (*str).val as *mut ::core::ffi::c_char,
                         b"file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5853,8 +5853,8 @@ unsafe fn _php_curl_setopt(
             lval = zval_get_long(zvalue);
             if crate::curl_core::protocols_file_blocked(
                 option,
-                php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-                    && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int),
+                php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+                    && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int),
                 lval,
             ) {
                 php_error_docref(

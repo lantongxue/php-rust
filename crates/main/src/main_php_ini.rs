@@ -1035,7 +1035,7 @@ pub unsafe fn php_init_config() {
         )),
         true_0 as ::core::ffi::c_uchar,
     );
-    open_basedir = core_globals.open_basedir;
+    open_basedir = (*core_globals.as_ptr()).open_basedir;
     if php_zend_type_core::ptr_is_present(sapi_module.php_ini_path_override.is_null()) {
         php_ini_file_name = sapi_module.php_ini_path_override;
         php_ini_search_path = sapi_module.php_ini_path_override;
@@ -1137,12 +1137,12 @@ pub unsafe fn php_init_config() {
                 b".\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if php_zend_type_core::ptr_is_present(core_globals.php_binary.is_null()) {
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).php_binary.is_null()) {
             let mut separator_location: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut binary_location: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
-            binary_location = _estrdup(core_globals.php_binary);
+            binary_location = _estrdup((*core_globals.as_ptr()).php_binary);
             separator_location = strrchr(binary_location, DEFAULT_SLASH);
             if php_zend_type_core::ptr_is_present(separator_location.is_null()) && separator_location != binary_location {
                 *separator_location = 0 as ::core::ffi::c_char;
@@ -1153,7 +1153,7 @@ pub unsafe fn php_init_config() {
         default_location = PHP_CONFIG_FILE_PATH.as_ptr() as *mut ::core::ffi::c_char;
         append_ini_path(php_ini_search_path, search_path_size, default_location);
     }
-    core_globals.open_basedir = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*core_globals.as_ptr()).open_basedir = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut free_filename: bool = false_0 != 0;
@@ -1241,7 +1241,7 @@ pub unsafe fn php_init_config() {
     if free_ini_search_path {
         _efree(php_ini_search_path as *mut ::core::ffi::c_void);
     }
-    core_globals.open_basedir = open_basedir;
+    (*core_globals.as_ptr()).open_basedir = open_basedir;
     if php_zend_type_core::ptr_is_present(fp.is_null()) {
         let mut fh: zend_file_handle = _zend_file_handle {
             handle: C2RustUnnamed_15 {

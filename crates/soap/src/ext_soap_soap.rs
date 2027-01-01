@@ -1617,7 +1617,7 @@ unsafe fn OnUpdateCacheDir(
         } else {
             p = &raw mut (*new_value).val as *mut ::core::ffi::c_char;
         }
-        if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
             && php_check_open_basedir(p) != 0
         {
             return FAILURE as ::core::ffi::c_int;
@@ -6206,7 +6206,7 @@ unsafe fn soap_server_fault_ex(
         soap_version,
     );
     xmlDocDumpMemory(doc_return, &raw mut buf, &raw mut size);
-    if (zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+    if (zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
         || zend_is_auto_global(
             *zend_known_strings.get()
@@ -6215,7 +6215,7 @@ unsafe fn soap_server_fault_ex(
         ) as ::core::ffi::c_int != 0)
         && {
             agent_name = zend_hash_str_find(
-                core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr,
+                (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr,
                 b"HTTP_USER_AGENT\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -6419,7 +6419,7 @@ unsafe fn soap_real_error_handler(
                 )(error_num, error_filename, error_lineno, message);
         }
     } else {
-        let mut old: ::core::ffi::c_int = core_globals.display_errors
+        let mut old: ::core::ffi::c_int = (*core_globals.as_ptr()).display_errors
             as ::core::ffi::c_int;
         let mut fault_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut fault_obj: zval = _zval_struct {
@@ -6490,7 +6490,7 @@ unsafe fn soap_real_error_handler(
             zend_string_release(buffer as *mut zend_string);
             fault_0 = 1 as ::core::ffi::c_int;
         }
-        core_globals.display_errors = 0 as uint8_t;
+        (*core_globals.as_ptr()).display_errors = 0 as uint8_t;
         sapi_globals.sapi_headers.http_status_line = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -6529,7 +6529,7 @@ unsafe fn soap_real_error_handler(
             sapi_globals.sapi_headers.http_response_code = _old_http_response_code;
         }
         (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-        core_globals.display_errors = old as uint8_t;
+        (*core_globals.as_ptr()).display_errors = old as uint8_t;
         if php_zend_type_core::value_is_nonzero(fault_0) {
             soap_server_fault_ex(
                 ::core::ptr::null_mut::<_sdlFunction>(),

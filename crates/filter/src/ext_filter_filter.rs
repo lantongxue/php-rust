@@ -1222,7 +1222,7 @@ unsafe fn php_sapi_filter(
                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
             array_ptr = &raw mut (*filter_globals.as_ptr()).post_array;
-            orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
+            orig_array_ptr = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
         }
         1 => {
@@ -1243,7 +1243,7 @@ unsafe fn php_sapi_filter(
                 (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
             array_ptr = &raw mut (*filter_globals.as_ptr()).get_array;
-            orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
+            orig_array_ptr = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
         }
         2 => {
@@ -1264,7 +1264,7 @@ unsafe fn php_sapi_filter(
                 (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
             array_ptr = &raw mut (*filter_globals.as_ptr()).cookie_array;
-            orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
+            orig_array_ptr = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
         }
         5 => {
@@ -1285,7 +1285,7 @@ unsafe fn php_sapi_filter(
                 (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
             array_ptr = &raw mut (*filter_globals.as_ptr()).server_array;
-            orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
+            orig_array_ptr = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
         }
         4 => {
@@ -1306,7 +1306,7 @@ unsafe fn php_sapi_filter(
                 (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
             array_ptr = &raw mut (*filter_globals.as_ptr()).env_array;
-            orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
+            orig_array_ptr = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(4 as ::core::ffi::c_int as isize) as *mut zval;
         }
         PARSE_STRING => {
@@ -1555,7 +1555,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
             array_ptr = &raw mut (*filter_globals.as_ptr()).cookie_array;
         }
         5 => {
-            if core_globals.auto_globals_jit {
+            if (*core_globals.as_ptr()).auto_globals_jit {
                 zend_is_auto_global(
                     *zend_known_strings.get()
                         .offset(
@@ -1566,7 +1566,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
             array_ptr = &raw mut (*filter_globals.as_ptr()).server_array;
         }
         4 => {
-            if core_globals.auto_globals_jit {
+            if (*core_globals.as_ptr()).auto_globals_jit {
                 zend_is_auto_global(
                     *zend_known_strings.get()
                         .offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
@@ -1578,7 +1578,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
             {
                 &raw mut (*filter_globals.as_ptr()).env_array
             } else {
-                (&raw mut core_globals.http_globals as *mut zval)
+                (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                     .offset(TRACK_VARS_ENV as isize) as *mut zval
             };
         }

@@ -663,7 +663,7 @@ unsafe fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
 unsafe fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
     normalize_protected_variable(varname);
     zend_hash_str_add_empty_element(
-        &raw mut core_globals.rfc1867_protected_variables,
+        &raw mut (*core_globals.as_ptr()).rfc1867_protected_variables,
         varname,
         strlen(varname),
     );
@@ -673,7 +673,7 @@ unsafe fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool 
 unsafe fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
     normalize_protected_variable(varname);
     return zend_hash_str_exists(
-        &raw mut core_globals.rfc1867_protected_variables,
+        &raw mut (*core_globals.as_ptr()).rfc1867_protected_variables,
         varname,
         strlen(varname),
     );
@@ -1563,7 +1563,7 @@ pub unsafe fn rfc1867_post_handler(
             [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
             .value
     } else {
-        core_globals.max_input_vars
+        (*core_globals.as_ptr()).max_input_vars
     };
     let mut upload_max_filesize: zend_long = if sapi_globals
         .request_parse_body_context
@@ -1575,7 +1575,7 @@ pub unsafe fn rfc1867_post_handler(
             [REQUEST_PARSE_BODY_OPTION_upload_max_filesize as ::core::ffi::c_int as usize]
             .value
     } else {
-        core_globals.upload_max_filesize
+        (*core_globals.as_ptr()).upload_max_filesize
     };
     let mut internal_encoding: *const zend_encoding = zend_multibyte_get_internal_encoding();
     let mut getword: php_rfc1867_getword_t = None;
@@ -1714,7 +1714,7 @@ pub unsafe fn rfc1867_post_handler(
     }
     mbuff = multipart_buffer_new(boundary, boundary_len);
     _zend_hash_init(
-        &raw mut core_globals.rfc1867_protected_variables,
+        &raw mut (*core_globals.as_ptr()).rfc1867_protected_variables,
         8 as uint32_t,
         None,
         false,
@@ -1796,7 +1796,7 @@ pub unsafe fn rfc1867_post_handler(
             false,
         );
     }
-    if zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
+    if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
             as *mut zval) as ::core::ffi::c_int
         != IS_ARRAY
     {
@@ -1809,7 +1809,7 @@ pub unsafe fn rfc1867_post_handler(
         } else {
             _zend_new_array(0 as uint32_t) as *mut zend_array
         };
-        let mut __z: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
+        let mut __z: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(5 as ::core::ffi::c_int as isize) as *mut zval;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
@@ -2257,7 +2257,7 @@ pub unsafe fn rfc1867_post_handler(
                             current_block = 5854763015135596753;
                         }
                     } else {
-                        if !core_globals.file_uploads {
+                        if !(*core_globals.as_ptr()).file_uploads {
                             skip_upload = 1 as ::core::ffi::c_int;
                         } else if php_zend_type_core::value_is_nonpositive(upload_cnt) {
                             skip_upload = 1 as ::core::ffi::c_int;
@@ -2492,7 +2492,7 @@ pub unsafe fn rfc1867_post_handler(
                                         &raw mut end,
                                     );
                                     fd = php_open_temporary_fd_ex(
-                                        core_globals.upload_tmp_dir,
+                                        (*core_globals.as_ptr()).upload_tmp_dir,
                                         b"php\0" as *const u8 as *const ::core::ffi::c_char,
                                         &raw mut temp_filename,
                                         PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_FALLBACK as uint32_t,
@@ -2810,7 +2810,7 @@ pub unsafe fn rfc1867_post_handler(
                                     if !register_http_post_files_variable(
                                         lbuf,
                                         s,
-                                        (&raw mut core_globals.http_globals as *mut zval)
+                                        (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                                             .offset(TRACK_VARS_FILES as isize)
                                             as *mut zval,
                                         false,
@@ -2839,7 +2839,7 @@ pub unsafe fn rfc1867_post_handler(
                                         if !register_http_post_files_variable(
                                             lbuf,
                                             filename,
-                                            (&raw mut core_globals.http_globals as *mut zval)
+                                            (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                                                 .offset(TRACK_VARS_FILES as isize)
                                                 as *mut zval,
                                             false,
@@ -2886,7 +2886,7 @@ pub unsafe fn rfc1867_post_handler(
                                             if !register_http_post_files_variable(
                                                 lbuf,
                                                 cd,
-                                                (&raw mut core_globals.http_globals as *mut zval)
+                                                (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                                                     .offset(TRACK_VARS_FILES as isize)
                                                     as *mut zval,
                                                 false,
@@ -2958,7 +2958,7 @@ pub unsafe fn rfc1867_post_handler(
                                                         if !register_http_post_files_variable_ex(
                                                             lbuf,
                                                             &raw mut zfilename,
-                                                            (&raw mut core_globals.http_globals
+                                                            (&raw mut (*core_globals.as_ptr()).http_globals
                                                                 as *mut zval)
                                                                 .offset(TRACK_VARS_FILES as isize)
                                                                 as *mut zval,
@@ -3040,7 +3040,7 @@ pub unsafe fn rfc1867_post_handler(
                                                             if !register_http_post_files_variable_ex(
                                                                 lbuf,
                                                                 &raw mut error_type,
-                                                                (&raw mut core_globals.http_globals
+                                                                (&raw mut (*core_globals.as_ptr()).http_globals
                                                                     as *mut zval)
                                                                     .offset(
                                                                         TRACK_VARS_FILES as isize,
@@ -3086,7 +3086,7 @@ pub unsafe fn rfc1867_post_handler(
                                                                 if !register_http_post_files_variable_ex(
                                                                     lbuf,
                                                                     &raw mut file_size,
-                                                                    (&raw mut core_globals.http_globals as *mut zval)
+                                                                    (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                                                                         .offset(TRACK_VARS_FILES as isize) as *mut zval,
                                                                     php_zend_type_core::value_is_nonzero(size_overflow),
                                                                 ) {
@@ -3139,7 +3139,7 @@ pub unsafe fn rfc1867_post_handler(
     if php_zend_type_core::ptr_is_present(array_index.is_null()) {
         _efree(array_index as *mut ::core::ffi::c_void);
     }
-    zend_hash_destroy(&raw mut core_globals.rfc1867_protected_variables);
+    zend_hash_destroy(&raw mut (*core_globals.as_ptr()).rfc1867_protected_variables);
     zend_llist_destroy(&raw mut header);
     if php_zend_type_core::ptr_is_present((*mbuff).boundary_next.is_null()) {
         _efree((*mbuff).boundary_next as *mut ::core::ffi::c_void);

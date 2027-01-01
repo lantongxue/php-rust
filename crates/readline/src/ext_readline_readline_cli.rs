@@ -1145,8 +1145,8 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
         ::core::ffi::c_char,
     >();
     let mut history_lines_to_write: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_present(core_globals.auto_prepend_file.is_null())
-        && *core_globals.auto_prepend_file.offset(0 as ::core::ffi::c_int as isize)
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).auto_prepend_file.is_null())
+        && *(*core_globals.as_ptr()).auto_prepend_file.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
     {
         let mut prepend_file: zend_file_handle = _zend_file_handle {
@@ -1161,7 +1161,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
             buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             len: 0,
         };
-        zend_stream_init_filename((&raw mut prepend_file) as *mut _, core_globals.auto_prepend_file);
+        zend_stream_init_filename((&raw mut prepend_file) as *mut _, (*core_globals.as_ptr()).auto_prepend_file);
         zend_execute_scripts(
             ZEND_REQUIRE,
             ::core::ptr::null_mut::<zval>(),

@@ -1088,12 +1088,12 @@ pub unsafe fn phar_find_in_include_path(
     zend_spprintf(
         &raw mut path,
         ((MAXPATHLEN + 1 as ::core::ffi::c_int) as size_t)
-            .wrapping_add(strlen(core_globals.include_path)),
+            .wrapping_add(strlen((*core_globals.as_ptr()).include_path)),
         b"phar://%s/%s%c%s\0" as *const u8 as *const ::core::ffi::c_char,
         arch,
         (*phar_globals.as_ptr()).cwd,
         DEFAULT_DIR_SEPARATOR,
-        core_globals.include_path,
+        (*core_globals.as_ptr()).include_path,
     );
     _efree(arch as *mut ::core::ffi::c_void);
     ret = php_resolve_path(

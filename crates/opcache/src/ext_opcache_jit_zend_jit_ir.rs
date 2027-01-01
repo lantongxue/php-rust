@@ -60688,7 +60688,7 @@ pub unsafe fn zend_jit_trace_restart() {
 // New in this part (values probed as above;
 // integrator dedupes if a sibling part landed the
 // same definition):
-//   globals: zend_jit_interrupt_op (zend_jit.c:85,
+//   globals: zend_jit_interrupt_op.get() (zend_jit.c:85,
 //     const zend_op*, NULL), dasm_size.get() (:90,
 //     size_t, 0; dasm_buf.get()/dasm_end.get()/dasm_ptr.get() already
 //     in the module), jit_bisect_pos.get() (:92,
@@ -61007,8 +61007,7 @@ pub unsafe fn zend_jit_trace_restart() {
 
 // zend_jit.c:85 (extern in jit/zend_jit_internal.h:
 // 179). No #[no_mangle] in this part (see header).
-pub static mut zend_jit_interrupt_op: *const zend_op =
-    ::core::ptr::null();
+pub static zend_jit_interrupt_op: php_zend_helpers::SyncCell<*const zend_op> = php_zend_helpers::SyncCell::new(::core::ptr::null());
 // zend_jit.c:90. dasm_buf.get()/dasm_end.get()/dasm_ptr.get() (:86-88)
 // already live in the module.
 pub static dasm_size: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(0);
@@ -68786,7 +68785,7 @@ pub unsafe fn zend_jit_debug_config(
 // module exactly once after assembly):
 //   part A: dasm_size.get() (zend_jit.c:90, static
 //     size_t there; read/written here as
-//     `dasm_size: usize`), zend_jit_interrupt_op
+//     `dasm_size: usize`), zend_jit_interrupt_op.get()
 //     (zend_jit.c:81, `*const zend_op`, assigned
 //     in zend_jit_startup; zend_jit_halt_op.get() is
 //     already in the module), and the handler
@@ -69058,7 +69057,7 @@ pub unsafe fn zend_jit_startup(
         (buf as usize & (zend_get_page_size() - 1)) == 0
     );
     zend_jit_halt_op.set(zend_get_halt_op());
-    zend_jit_interrupt_op = zend_get_interrupt_op();
+    zend_jit_interrupt_op.set(zend_get_interrupt_op());
     zend_jit_profile_counter_rid.set(zend_get_op_array_extension_handle(
             ACCELERATOR_PRODUCT_NAME.as_ptr(),
         ));

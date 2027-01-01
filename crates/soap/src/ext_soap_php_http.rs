@@ -1456,8 +1456,8 @@ pub unsafe fn make_http_soap_request(
             _efree(http_msg as *mut ::core::ffi::c_void);
             return FALSE;
         }
-        old_allow_url_fopen = core_globals.allow_url_fopen;
-        core_globals.allow_url_fopen = true;
+        old_allow_url_fopen = (*core_globals.as_ptr()).allow_url_fopen;
+        (*core_globals.as_ptr()).allow_url_fopen = true;
         if php_zend_type_core::value_is_nonzero(use_ssl)
             && php_stream_locate_url_wrapper(
                     b"https://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1483,7 +1483,7 @@ pub unsafe fn make_http_soap_request(
                 ::core::ptr::null_mut::<zval>(),
                 soap_lang_en.get(),
             );
-            core_globals.allow_url_fopen = old_allow_url_fopen;
+            (*core_globals.as_ptr()).allow_url_fopen = old_allow_url_fopen;
             smart_str_free(&raw mut soap_headers_z);
             _efree(http_msg as *mut ::core::ffi::c_void);
             return FALSE;
@@ -1594,13 +1594,13 @@ pub unsafe fn make_http_soap_request(
                     ::core::ptr::null_mut::<zval>(),
                     soap_lang_en.get(),
                 );
-                core_globals.allow_url_fopen = old_allow_url_fopen;
+                (*core_globals.as_ptr()).allow_url_fopen = old_allow_url_fopen;
                 smart_str_free(&raw mut soap_headers_z);
                 _efree(http_msg as *mut ::core::ffi::c_void);
                 return FALSE;
             }
         }
-        core_globals.allow_url_fopen = old_allow_url_fopen;
+        (*core_globals.as_ptr()).allow_url_fopen = old_allow_url_fopen;
         client_trace = zval_get_type((&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(4 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_TRUE;
         if php_zend_type_core::ptr_is_present(stream.is_null()) {

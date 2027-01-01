@@ -2418,7 +2418,7 @@ pub unsafe fn zm_startup_mysqli(
         (*mysqli_warning_class_entry.get()).name as *mut zend_string,
         mysqli_warning_properties.as_ptr() as *mut ::core::ffi::c_void,
     );
-    mysqli_result_class_entry.set(register_class_mysqli_result(zend_ce_aggregate));
+    mysqli_result_class_entry.set(register_class_mysqli_result(zend_ce_aggregate.get()));
     (*mysqli_result_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)
            ;

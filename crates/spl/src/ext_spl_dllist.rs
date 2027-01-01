@@ -2557,7 +2557,7 @@ pub unsafe fn zm_startup_spl_dllist(
         zend_ce_iterator.get(),
         zend_ce_countable,
         zend_ce_arrayaccess,
-        zend_ce_serializable,
+        zend_ce_serializable.get(),
     ));
     (*spl_ce_SplDoublyLinkedList.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,

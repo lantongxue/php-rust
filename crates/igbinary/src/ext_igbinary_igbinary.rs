@@ -5439,7 +5439,7 @@ unsafe fn igbinary_unserialize_chararray(
         (*igsd).strings = new_strings;
     }
     if check_interned as ::core::ffi::c_int != 0 && l < 100 as size_t {
-        zstr = zend_string_init_existing_interned
+        zstr = zend_string_init_existing_interned.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -7123,7 +7123,7 @@ unsafe fn igbinary_unserialize_object(
             {
                 return igbinary_unserialize_invalid_class_name(igsd, class_name);
             }
-            user_func_name = core_globals.unserialize_callback_func;
+            user_func_name = (*core_globals.as_ptr()).unserialize_callback_func;
             if user_func_name.is_null()
                 || *user_func_name.offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int == '\0' as i32

@@ -1296,7 +1296,7 @@ unsafe fn cli_register_file_handles() {
 /// Round 17: set the executable path for PHP_BINARY (sapi/cli/php.c
 /// do_cli sets sapi_module.executable_location = argv[0], and
 /// php_module_startup's php_binary_init resolves it into
-/// core_globals.php_binary, from which register_main_symbols builds
+/// (*core_globals.as_ptr()).php_binary, from which register_main_symbols builds
 /// the PHP_BINARY constant per request). The harness never calls
 /// php_module_startup, so the CLI sets both directly here; the
 /// CString is leaked. Deviation: php_binary_init resolves a bare
@@ -1308,7 +1308,7 @@ unsafe fn cli_register_file_handles() {
 pub unsafe fn set_executable_location(path: &str) {
     let c = CString::new(path).unwrap().into_raw();
     shim::sapi_module.executable_location = c;
-    mm::core_globals.php_binary = c;
+    (*mm::core_globals.as_ptr()).php_binary = c;
 }
 
 /// Round 19: php.ini wiring (main/php_ini.c `php_init_config`,
@@ -2111,7 +2111,7 @@ pub unsafe fn request_startup() {
     // it an aborted connection (see cli_server::server_ub_write)
     // would leave connection_aborted() true for every later
     // request in the long-lived server.
-    mm::core_globals.connection_status = mm::PHP_CONNECTION_NORMAL as i16;
+    (*mm::core_globals.as_ptr()).connection_status = mm::PHP_CONNECTION_NORMAL as i16;
     // Round 14 (rest): truncate CG(map_ptr_last) to the saved
     // post-startup value (see MAP_PTR_LAST_BASE below) — this is
     // C's zend_deactivate restoring the zend_activate-saved value,
@@ -2333,7 +2333,7 @@ pub unsafe fn request_startup() {
     // Round 30: the main constants (`register_main_symbols`,
     // main/main_arginfo.h — PHP_VERSION/PHP_EOL/PHP_INT_MAX/PHP_OS/
     // PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_* and 73 in all, plus PHP_SAPI
-    // / PHP_BINARY from sapi_module.name / core_globals.php_binary).
+    // / PHP_BINARY from sapi_module.name / (*core_globals.as_ptr()).php_binary).
     // Moved up from the MINIT block below: in C, php_module_startup
     // calls register_main_symbols (main/main.c:2321) BEFORE
     // php_init_config (main/main.c:2327), so a bare main constant in
@@ -5866,8 +5866,8 @@ pub unsafe fn request_startup() {
     // zm_startup_spl: exceptions, iterators, array, directory,
     // dllist, heap, fixedarray, observer. They need
     // EG(current_module) (set above), zend_ce_exception /
-    // zend_ce_iterator.get() / zend_ce_aggregate / zend_ce_arrayaccess /
-    // zend_ce_serializable / zend_ce_countable / zend_ce_stringable
+    // zend_ce_iterator.get() / zend_ce_aggregate.get() / zend_ce_arrayaccess /
+    // zend_ce_serializable.get() / zend_ce_countable / zend_ce_stringable
     // (all from the default-classes sequence above) and
     // php_json_serializable_ce.get() (from the json MINIT above —
     // SplFixedArray's parent list needs it). The top-level
@@ -5955,7 +5955,7 @@ pub unsafe fn request_startup() {
     // non-static new/cast/type method entries, sets is_cli and
     // runs ffi.preload (Once-guarded in the translation; C
     // MINIT runs once). Like xmlreader, MINIT chains
-    // zend_post_startup_cb to ffi_fixup_temporaries; save/
+    // zend_post_startup_cb.get() to ffi_fixup_temporaries; save/
     // restore around MINIT so per-request re-chaining cannot
     // make prev point at the fixup itself (the fixup only
     // re-copies run_time_cache map pointers the MINIT memcpy
@@ -5963,11 +5963,11 @@ pub unsafe fn request_startup() {
     // registered Once in INI_INIT (stripped), GINIT Once there
     // too; RSHUTDOWN (destroys callbacks/weak_types hashes)
     // runs in request_tail; no MSHUTDOWN in the C entry.
-    let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
+    let saved_post_startup_cb = crate::zend::zend_post_startup_cb.get();
     set_current_module(std::mem::transmute(ffi::ffi_module_entry.as_ptr()));
     let result = if fast_request { ffi::SUCCESS } else { ffi::zm_startup_ffi(0, FFI_MODULE_NUMBER) };
     assert_eq!(result, ffi::SUCCESS);
-    crate::zend::zend_post_startup_cb = saved_post_startup_cb;
+    crate::zend::zend_post_startup_cb.set(saved_post_startup_cb);
     set_current_module(standard_module_entry());
     // Round 514: fileinfo MINIT (zm_startup_finfo), per request,
     // between json and filter (probed oracle: finfo class after
@@ -6922,7 +6922,7 @@ pub unsafe fn request_startup() {
     // xmlreader_prop_handlers hash; here MINIT re-runs per
     // request, so destroy the previous hash first or each
     // request leaks it (zend_hash_init overwrites).
-    // (2) MINIT chains zend_post_startup_cb to
+    // (2) MINIT chains zend_post_startup_cb.get() to
     // xmlreader_fixup_temporaries; the harness never calls
     // zend_post_startup (php_module_startup is not called), and
     // re-chaining per request would make prev point at the
@@ -6935,11 +6935,11 @@ pub unsafe fn request_startup() {
         let result = xr::zm_shutdown_xmlreader(0, XMLREADER_MODULE_NUMBER);
         assert_eq!(result, xr::SUCCESS);
     }
-    let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
+    let saved_post_startup_cb = crate::zend::zend_post_startup_cb.get();
     set_current_module(std::mem::transmute(xr::xmlreader_module_entry.as_ptr()));
     let result = if fast_request { xr::SUCCESS } else { xr::zm_startup_xmlreader(0, XMLREADER_MODULE_NUMBER) };
     assert_eq!(result, xr::SUCCESS);
-    crate::zend::zend_post_startup_cb = saved_post_startup_cb;
+    crate::zend::zend_post_startup_cb.set(saved_post_startup_cb);
     // Round 495: xmlwriter MINIT, per request, last (deps: libxml
     // Required; probed XMLWriter is the last declared class, no
     // constants/ini entries, no GINIT/RINIT/RSHUTDOWN/MSHUTDOWN/
@@ -7539,7 +7539,7 @@ pub unsafe fn request_startup() {
         // later requests reset at the activate site.
         ze::zend_reset_internal_run_time_cache();
         // Round 610: xmlreader/ffi MINIT chain
-        // zend_post_startup_cb to their fixup_temporaries,
+        // zend_post_startup_cb.get() to their fixup_temporaries,
         // which the harness save/restores away around MINIT
         // (see those sites) on the assumption it is a non-ZTS
         // no-op. It is not once an fcall observer exists:
@@ -7601,7 +7601,7 @@ pub unsafe fn request_startup() {
         (*ea::executor_globals.as_ptr()).error_reporting = saved_error_reporting;
         crate::zend_system_id::zend_finalize_system_id();
         // Round 557: preloading runs for real. The translated
-        // accel_post_startup (zend_post_startup_cb below) calls
+        // accel_post_startup (zend_post_startup_cb.get() below) calls
         // accel_finish_startup, which runs the preload script in
         // its own php_request_startup/php_request_shutdown cycle
         // (accel_finish_startup_preload, forking to preload_user
@@ -7651,8 +7651,8 @@ pub unsafe fn request_startup() {
             // now; the boundary re-wires the same value.
             zend_write.set(Some(mo::php_output_write));
         }
-        if let Some(cb) = z::zend_post_startup_cb {
-            z::zend_post_startup_cb = None;
+        if let Some(cb) = z::zend_post_startup_cb.get() {
+            z::zend_post_startup_cb.set(None);
             // Round 557: fatal backtraces are suppressed for the
             // harness startup sequence (C runs it with
             // EG(active)==0), but the preload cycle is a real
@@ -7905,7 +7905,7 @@ pub unsafe fn request_startup() {
     // nothing (urlencoded, which bypassed php_verror entirely
     // before round 49). Cleared at the top of eval_code_unit_full,
     // mirroring php_execute_script (main/main.c:2634).
-    mm::core_globals.during_request_startup = true;
+    (*mm::core_globals.as_ptr()).during_request_startup = true;
     // Per request (mirrors php_request_startup, main/main.c:1922):
     // reset the output globals and the handler stack.
     mo::php_output_activate();
@@ -7979,10 +7979,10 @@ pub unsafe fn request_startup() {
         *libc::__errno_location() = saved_errno;
     }
     zsig::zend_signal_activate();
-    if mm::core_globals.max_input_time == -(1 as ::core::ffi::c_int) as z::zend_long {
+    if (*mm::core_globals.as_ptr()).max_input_time == -(1 as ::core::ffi::c_int) as z::zend_long {
         ea::zend_set_timeout((*ea::executor_globals.as_ptr()).timeout_seconds, true);
     } else {
-        ea::zend_set_timeout(mm::core_globals.max_input_time, true);
+        ea::zend_set_timeout((*mm::core_globals.as_ptr()).max_input_time, true);
     }
     // Round 510: no map_ptr save here any more. The base was
     // captured once at the module-startup boundary above and is
@@ -8011,7 +8011,7 @@ pub unsafe fn request_startup() {
     // php_log_err_with_severity timezone formatting
     // (bug60723) is unaffected: runtime error_log calls happen
     // after the RINIT block, with the flag set, like C.
-    mm::core_globals.modules_activated = false;
+    (*mm::core_globals.as_ptr()).modules_activated = false;
     // Round 19: reset EG(current_module) to NULL at the end of
     // request startup. In C it is NULL during the whole request
     // (executor_globals_ctor sets it; it is only non-NULL while a
@@ -8516,7 +8516,7 @@ unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
 /// for them and a previous request's fatal would leak into their
 /// log lines).
 pub unsafe fn clear_last_error() {
-    let cg = &raw mut mm::core_globals;
+    let cg = mm::core_globals.as_ptr();
     if crate::zend_type_core::ptr_is_present((*cg).last_error_message.is_null()) {
         zend_string_release(std::mem::transmute((*cg).last_error_message));
         (*cg).last_error_message = std::ptr::null_mut();
@@ -8540,7 +8540,7 @@ pub unsafe fn clear_last_error() {
 /// trace:\n#0 {main}\n  thrown", so the log line ends with
 /// "...#0 {main}\n  thrown in file on line 1", exactly like C.
 pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
-    let cg = &raw mut mm::core_globals;
+    let cg = mm::core_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*cg).last_error_message.is_null()) || (*cg).last_error_type & z::E_FATAL_ERRORS == 0
     {
         return None;
@@ -8628,7 +8628,7 @@ unsafe fn cli_error_cb(
     // displayed AND logged. Hoist it to the function scope so the
     // log condition and `show` below can gate on it too.
     let display = {
-        let cg = &raw mut mm::core_globals;
+        let cg = mm::core_globals.as_ptr();
         if (*cg).ignore_repeated_errors && crate::zend_type_core::ptr_is_present((*cg).last_error_message.is_null()) {
             let same_msg =
                 zstr_equal(std::mem::transmute((*cg).last_error_message), message);
@@ -8644,7 +8644,7 @@ unsafe fn cli_error_cb(
         }
     };
     {
-        let cg = &raw mut mm::core_globals;
+        let cg = mm::core_globals.as_ptr();
         if display && crate::zend_type_core::ptr_is_present(message.is_null()) {
             // clear_last_error (main_main.rs:5316): release the old
             // strings. The translated fn is private; inline it.
@@ -8718,8 +8718,8 @@ unsafe fn cli_error_cb(
     // ordering divergence is negligible.) The syslog type is only
     // used by the syslog() path, which the harness never takes
     // (error_log is unset); the mapping below is C's anyway.
-    let display_errors = mm::core_globals.display_errors;
-    let log_errors = mm::core_globals.log_errors;
+    let display_errors = (*mm::core_globals.as_ptr()).display_errors;
+    let log_errors = (*mm::core_globals.as_ptr()).log_errors;
     // Round 66: mirror php_error_cb's outer gate (main/main.c:1422-1427,
     // translated main_main.rs:5417-5424): during module startup
     // (!module_initialized) the error proceeds even when display_errors
@@ -8819,7 +8819,7 @@ unsafe fn cli_error_cb(
         && display
         && (log_errors
             || (!mm::php_get_module_initialized()
-                && (!mm::core_globals.display_startup_errors || crate::zend_type_core::value_is_zero(display_errors))))
+                && (!(*mm::core_globals.as_ptr()).display_startup_errors || crate::zend_type_core::value_is_zero(display_errors))))
     {
         let syslog_type = match type_ & z::E_ALL {
             t if t == z::E_ERROR
@@ -8886,10 +8886,10 @@ unsafe fn cli_error_cb(
     let show = reported
         && display
         && crate::zend_type_core::value_is_nonzero(display_errors)
-        && ((mm::php_get_module_initialized() && !mm::core_globals.during_request_startup)
-            || mm::core_globals.display_startup_errors);
+        && ((mm::php_get_module_initialized() && !(*mm::core_globals.as_ptr()).during_request_startup)
+            || (*mm::core_globals.as_ptr()).display_startup_errors);
     if show {
-    if mm::core_globals.xmlrpc_errors {
+    if (*mm::core_globals.as_ptr()).xmlrpc_errors {
         // Round 70: mirror php_error_cb's xmlrpc branch
         // (main/main.c:1495, translated main_main.rs:5493-5506):
         // it wins over html_errors AND over display_errors=stderr
@@ -8904,7 +8904,7 @@ unsafe fn cli_error_cb(
         // oracle prints the XML fault to stdout.
         let text = format!(
             "<?xml version=\"1.0\"?><methodResponse><fault><value><struct><member><name>faultCode</name><value><int>{}</int></value></member><member><name>faultString</name><value><string>{label}:{msg} in {file} on line {error_lineno}{trace_suffix}</string></value></member></struct></value></fault></methodResponse>",
-            mm::core_globals.xmlrpc_error_number
+            (*mm::core_globals.as_ptr()).xmlrpc_error_number
         );
         {
             mo::php_output_write(
@@ -8913,7 +8913,7 @@ unsafe fn cli_error_cb(
             );
         }
     } else if display_errors == 2
-        && !mm::core_globals.html_errors
+        && !(*mm::core_globals.as_ptr()).html_errors
         && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
         // PHP_DISPLAY_ERRORS_STDERR: real stderr, not the capture.
@@ -8960,19 +8960,19 @@ unsafe fn cli_error_cb(
         // reads them for both; the plain-text format is
         // "%s\n%s: %S in %s on line %d%s%s\n%s", main/main.c:1521).
         // NULL by default (STR_PRINT).
-        let prepend: &[u8] = if crate::zend_type_core::ptr_is_absent(mm::core_globals.error_prepend_string.is_null()) {
+        let prepend: &[u8] = if crate::zend_type_core::ptr_is_absent((*mm::core_globals.as_ptr()).error_prepend_string.is_null()) {
             b""
         } else {
-            { ::std::ffi::CStr::from_ptr(mm::core_globals.error_prepend_string) }
+            { ::std::ffi::CStr::from_ptr((*mm::core_globals.as_ptr()).error_prepend_string) }
                 .to_bytes()
         };
-        let append: &[u8] = if crate::zend_type_core::ptr_is_absent(mm::core_globals.error_append_string.is_null()) {
+        let append: &[u8] = if crate::zend_type_core::ptr_is_absent((*mm::core_globals.as_ptr()).error_append_string.is_null()) {
             b""
         } else {
-            { ::std::ffi::CStr::from_ptr(mm::core_globals.error_append_string) }
+            { ::std::ffi::CStr::from_ptr((*mm::core_globals.as_ptr()).error_append_string) }
                 .to_bytes()
         };
-        if mm::core_globals.html_errors {
+        if (*mm::core_globals.as_ptr()).html_errors {
             // Round 19: HTML error format (main/main.c:1498-1507).
             // Non-fatal: prepend + "<br />\n<b>{label}</b>:  {msg}
             // in <b>{file}</b> on line <b>{line}</b><br />{trace}\n"
@@ -9167,7 +9167,7 @@ unsafe fn cli_error_cb(
             && type_0 & z::E_DONT_BAIL == 0
             && crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).bailout.is_null())
         {
-            crate::zend_alloc::zend_set_memory_limit(mm::core_globals.memory_limit as usize);
+            crate::zend_alloc::zend_set_memory_limit((*mm::core_globals.as_ptr()).memory_limit as usize);
             zend_objects_store_mark_destructed(
                 &raw mut (*ea::executor_globals.as_ptr()).objects_store,
             );
@@ -10449,7 +10449,7 @@ unsafe fn compile_file_by_name(filename: &[u8]) -> *mut c::zend_op_array {
 }
 
 /// Round 42: read PG(auto_prepend_file)/PG(auto_append_file)
-/// (main/main.c:852: OnUpdateString into core_globals). Unset
+/// (main/main.c:852: OnUpdateString into core_globals.get()). Unset
 /// or empty → None, matching C's `PG(x) && PG(x)[0]` guard in
 /// php_execute_script_ex. Returned as bytes: the value is a C
 /// string, and the filename handle below takes raw bytes + len.
@@ -10466,8 +10466,8 @@ unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
         }
     };
     (
-        read(mm::core_globals.auto_prepend_file),
-        read(mm::core_globals.auto_append_file),
+        read((*mm::core_globals.as_ptr()).auto_prepend_file),
+        read((*mm::core_globals.as_ptr()).auto_append_file),
     )
 }
 
@@ -10666,7 +10666,7 @@ unsafe fn eval_code_unit_full(
     // attribution, like C's do_cli lint (which never executes).
     // Idempotent: the prepend/primary/append chain calls this
     // three times per request; only the first clear matters.
-    mm::core_globals.during_request_startup = false;
+    (*mm::core_globals.as_ptr()).during_request_startup = false;
     // Round 33: C's php_execute_script compiles the primary script
     // via zend_compile_file.get() with the file handle's opened_path —
     // the expanded real path (main/main.c: php_execute_script
@@ -11647,7 +11647,7 @@ unsafe fn run_script_inner(
         // Round 552: same lift/re-apply cycle for the FastCGI
         // accept loop's requests.
         crate::zend_alloc::zend_mm_force_memory_limit(
-            mm::core_globals.memory_limit as usize,
+            (*mm::core_globals.as_ptr()).memory_limit as usize,
         );
     }
     // Round 48: mirror php_request_startup's X-Powered-By
@@ -11683,7 +11683,7 @@ unsafe fn run_script_inner(
     // request_startup). The multipart warning fires after this
     // block, so it never suppresses the header — the oracle sends
     // X-Powered-By for it, and now so does the harness (probed).
-    if mm::core_globals.expose_php
+    if (*mm::core_globals.as_ptr()).expose_php
         && shim::sapi_globals.headers_sent == 0
         && !STARTUP_OUTPUT_SENT.load(std::sync::atomic::Ordering::SeqCst)
     {
@@ -11731,11 +11731,11 @@ unsafe fn run_script_inner(
     // is ignored, like C (a bad handler name just leaves no buffer).
     // The oh zval is released after the call, like C's zval_ptr_dtor:
     // the handler holds its own copy of the name (fcall_info_init).
-    if crate::zend_type_core::ptr_is_present(mm::core_globals.output_handler.is_null())
-        && { *mm::core_globals.output_handler } != 0
+    if crate::zend_type_core::ptr_is_present((*mm::core_globals.as_ptr()).output_handler.is_null())
+        && { *(*mm::core_globals.as_ptr()).output_handler } != 0
     {
         let handler =
-            { std::ffi::CStr::from_ptr(mm::core_globals.output_handler) };
+            { std::ffi::CStr::from_ptr((*mm::core_globals.as_ptr()).output_handler) };
         let mut oh = h::_zval_struct {
             value: h::_zend_value { lval: 0 },
             u1: h::C2RustUnnamed_0 { type_info: 0 },
@@ -11754,17 +11754,17 @@ unsafe fn run_script_inner(
             mo::PHP_OUTPUT_HANDLER_STDFLAGS,
         );
         zend_string_release(zstr);
-    } else if mm::core_globals.output_buffering != 0 {
+    } else if (*mm::core_globals.as_ptr()).output_buffering != 0 {
         mo::php_output_start_user(
             std::ptr::null_mut(),
-            if mm::core_globals.output_buffering > 1 {
-                mm::core_globals.output_buffering as usize
+            if (*mm::core_globals.as_ptr()).output_buffering > 1 {
+                (*mm::core_globals.as_ptr()).output_buffering as usize
             } else {
                 0
             },
             mo::PHP_OUTPUT_HANDLER_STDFLAGS,
         );
-    } else if mm::core_globals.implicit_flush {
+    } else if (*mm::core_globals.as_ptr()).implicit_flush {
         mo::php_output_set_implicit_flush(1);
     }
 
@@ -11843,7 +11843,7 @@ unsafe fn run_script_inner(
     // at the end of php_request_startup (main/main.c:1970,1976),
     // after php_hash_environment and zend_activate_modules
     // (the RINIT block above).
-    mm::core_globals.modules_activated = true;
+    (*mm::core_globals.as_ptr()).modules_activated = true;
     shim::sapi_globals.sapi_started = true;
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the

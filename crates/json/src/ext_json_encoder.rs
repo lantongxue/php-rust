@@ -471,7 +471,7 @@ unsafe fn php_json_encode_double(
     let mut num: [::core::ffi::c_char; 1077] = [0; 1077];
     zend_gcvt(
         d,
-        core_globals.serialize_precision as ::core::ffi::c_int,
+        (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
         '.' as i32 as ::core::ffi::c_char,
         'e' as i32 as ::core::ffi::c_char,
         &raw mut num as *mut ::core::ffi::c_char,

@@ -3243,7 +3243,7 @@ unsafe fn php_libxml_pre_ext_ent_loader(
         == Some(
             php_libxml_error_handler
                ,
-        ) && php_zend_type_core::value_is_nonzero(core_globals.modules_activated as ::core::ffi::c_int)
+        ) && php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).modules_activated as ::core::ffi::c_int)
     {
         return php_libxml_external_entity_loader(URL, ID, context)
     } else {

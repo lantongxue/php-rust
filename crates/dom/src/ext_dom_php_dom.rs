@@ -5220,7 +5220,7 @@ pub unsafe fn zm_startup_dom(
         dom_xml_document_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_nodelist_class_entry.set(register_class_DOMNodeList(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_nodelist_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5261,7 +5261,7 @@ pub unsafe fn zm_startup_dom(
         dom_nodelist_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_nodelist_class_entry.set(register_class_Dom_NodeList(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_modern_nodelist_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5280,7 +5280,7 @@ pub unsafe fn zm_startup_dom(
         dom_nodelist_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_namednodemap_class_entry.set(register_class_DOMNamedNodeMap(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5321,7 +5321,7 @@ pub unsafe fn zm_startup_dom(
         dom_namednodemap_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_namednodemap_class_entry.set(register_class_Dom_NamedNodeMap(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_modern_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5340,7 +5340,7 @@ pub unsafe fn zm_startup_dom(
         dom_namednodemap_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_dtd_namednodemap_class_entry.set(register_class_Dom_DtdNamedNodeMap(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_modern_dtd_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5359,7 +5359,7 @@ pub unsafe fn zm_startup_dom(
         dom_namednodemap_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_html_collection_class_entry.set(register_class_Dom_HTMLCollection(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_html_collection_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -7457,7 +7457,7 @@ pub unsafe fn zm_startup_dom(
         dom_xpath_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_token_list_class_entry.set(register_class_Dom_TokenList(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_countable,
     ));
     (*dom_token_list_class_entry.get()).c2rust_unnamed_0.create_object = Some(

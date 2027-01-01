@@ -513,7 +513,7 @@ pub unsafe fn mbstr_treat_data(
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
             match arg {
                 PARSE_POST => {
-                    let mut _z1: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
+                    let mut _z1: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as *mut zval;
                     let mut _z2: *const zval = &raw mut v_array;
@@ -523,7 +523,7 @@ pub unsafe fn mbstr_treat_data(
                     (*_z1).u1.type_info = _t;
                 }
                 PARSE_GET => {
-                    let mut _z1_0: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
+                    let mut _z1_0: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                         .offset(1 as ::core::ffi::c_int as isize)
                         as *mut zval;
                     let mut _z2_0: *const zval = &raw mut v_array;
@@ -533,7 +533,7 @@ pub unsafe fn mbstr_treat_data(
                     (*_z1_0).u1.type_info = _t_0;
                 }
                 PARSE_COOKIE => {
-                    let mut _z1_1: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
+                    let mut _z1_1: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                         .offset(2 as ::core::ffi::c_int as isize)
                         as *mut zval;
                     let mut _z2_1: *const zval = &raw mut v_array;
@@ -585,8 +585,8 @@ pub unsafe fn mbstr_treat_data(
     match arg {
         PARSE_POST | PARSE_GET | PARSE_STRING => {
             separator = _estrndup(
-                &raw mut (*core_globals.arg_separator.input).val as *mut ::core::ffi::c_char,
-                (*core_globals.arg_separator.input).len,
+                &raw mut (*(*core_globals.as_ptr()).arg_separator.input).val as *mut ::core::ffi::c_char,
+                (*(*core_globals.as_ptr()).arg_separator.input).len,
             );
         }
         PARSE_COOKIE => {
@@ -735,7 +735,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                         [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
                         .value
                 } else {
-                    core_globals.max_input_vars
+                    (*core_globals.as_ptr()).max_input_vars
                 };
                 if (max_input_vars * 2 as zend_long) < 0 as zend_long
                     || n > (max_input_vars * 2 as zend_long) as size_t

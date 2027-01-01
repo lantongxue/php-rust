@@ -891,12 +891,12 @@ unsafe fn phar_mung_server_vars(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+    if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_UNDEF
     {
         return;
     }
-    _SERVER = core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr
+    _SERVER = (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr
         as *mut HashTable;
     stuff = zend_hash_str_find(
         _SERVER,
@@ -2081,10 +2081,10 @@ pub unsafe fn zim_Phar_webPhar(
                     .wrapping_sub(1 as size_t),
             ) == 0
     {
-        if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+        if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int != IS_UNDEF
         {
-            let mut _server: *mut HashTable = core_globals
+            let mut _server: *mut HashTable = core_globals.get()
                 .http_globals[3 as ::core::ffi::c_int as usize]
                 .value
                 .arr as *mut HashTable;

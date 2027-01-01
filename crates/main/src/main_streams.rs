@@ -890,7 +890,7 @@ unsafe fn php_stream_display_wrapper_errors(
             let mut err_buf_p: *mut *const ::core::ffi::c_char =
                 ::core::ptr::null_mut::<*const ::core::ffi::c_char>();
             let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
-            if core_globals.html_errors {
+            if (*core_globals.as_ptr()).html_errors {
                 brlen = 7 as ::core::ffi::c_int;
                 br = b"<br />\n\0" as *const u8 as *const ::core::ffi::c_char;
             } else {
@@ -3676,13 +3676,13 @@ pub unsafe extern "C" fn php_stream_locate_url_wrapper(
     if php_zend_type_core::ptr_is_present(wrapper.is_null())
         && php_zend_type_core::value_is_nonzero((*wrapper).is_url)
         && php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_URL_PROTECTION)
-        && (!core_globals.allow_url_fopen
+        && (!(*core_globals.as_ptr()).allow_url_fopen
             || (php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
-                || php_zend_type_core::value_is_nonzero(core_globals.in_user_include as ::core::ffi::c_int))
-                && !core_globals.allow_url_include)
+                || php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).in_user_include as ::core::ffi::c_int))
+                && !(*core_globals.as_ptr()).allow_url_include)
     {
         if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
-            if !core_globals.allow_url_fopen {
+            if !(*core_globals.as_ptr()).allow_url_fopen {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -3855,7 +3855,7 @@ pub unsafe fn _php_stream_open_wrapper_ex(
         if php_zend_type_core::ptr_is_present(path_str.is_null()) {
             resolved_path = (*zend_resolve_path.as_ptr()).expect("non-null function pointer")(path_str);
         } else {
-            resolved_path = php_resolve_path(path, strlen(path), core_globals.include_path);
+            resolved_path = php_resolve_path(path, strlen(path), (*core_globals.as_ptr()).include_path);
         }
         if php_zend_type_core::ptr_is_present(resolved_path.is_null()) {
             path = &raw mut (*resolved_path).val as *mut ::core::ffi::c_char;

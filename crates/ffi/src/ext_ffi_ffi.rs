@@ -15947,10 +15947,10 @@ pub unsafe fn zm_startup_ffi(
         ::core::mem::size_of::<zend_internal_function>() as size_t,
     );
     (*zend_ffi_type_fn.as_ptr()).fn_flags &= !ZEND_ACC_STATIC as uint32_t;
-    prev_zend_post_startup_cb = zend_post_startup_cb;
-    zend_post_startup_cb = Some(
+    prev_zend_post_startup_cb = zend_post_startup_cb.get();
+    zend_post_startup_cb.set(Some(
         ffi_fixup_temporaries,
-    );
+    ));
     memcpy(
         zend_ffi_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

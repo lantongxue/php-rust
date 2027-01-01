@@ -4907,7 +4907,7 @@ pub unsafe fn date_register_classes() {
         date_interval_compare_objects
            ,
     );
-    date_ce_period.set(register_class_DatePeriod(zend_ce_aggregate));
+    date_ce_period.set(register_class_DatePeriod(zend_ce_aggregate.get()));
     (*date_ce_period.get()).c2rust_unnamed_0.create_object = Some(
         date_object_new_period,
     )

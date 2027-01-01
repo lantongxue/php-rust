@@ -538,10 +538,10 @@ unsafe fn soap_xmlParse_ex(mut ctxt: xmlParserCtxtPtr) -> xmlDocPtr {
 pub unsafe extern "C" fn soap_xmlParseFile(
     mut filename: *const ::core::ffi::c_char,
 ) -> xmlDocPtr {
-    let mut old_allow_url_fopen: bool = core_globals.allow_url_fopen;
-    core_globals.allow_url_fopen = true_0 != 0;
+    let mut old_allow_url_fopen: bool = (*core_globals.as_ptr()).allow_url_fopen;
+    (*core_globals.as_ptr()).allow_url_fopen = true_0 != 0;
     let mut ctxt: xmlParserCtxtPtr = xmlCreateFileParserCtxt(filename);
-    core_globals.allow_url_fopen = old_allow_url_fopen;
+    (*core_globals.as_ptr()).allow_url_fopen = old_allow_url_fopen;
     let mut ret: xmlDocPtr = soap_xmlParse_ex(ctxt);
     if php_zend_type_core::ptr_is_present(ret.is_null()) {
         if is_nesting_too_deep(ret as xmlNodePtr) != 0 {

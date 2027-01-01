@@ -4390,7 +4390,7 @@ pub unsafe fn zif_mb_parse_str(
     }
     encstr = _estrndup(encstr, encstr_len);
     info.data_type = PARSE_STRING;
-    info.separator = &raw mut (*core_globals.arg_separator.input).val as *mut ::core::ffi::c_char;
+    info.separator = &raw mut (*(*core_globals.as_ptr()).arg_separator.input).val as *mut ::core::ffi::c_char;
     info.report_errors = php_zend_type_core::value_is_nonzero(true_0);
     info.to_encoding = mbstring_globals.current_internal_encoding;
     info.from_encodings = mbstring_globals.http_input_list;
@@ -13002,7 +13002,7 @@ pub unsafe fn zif_mb_send_mail(
         );
     }
     let mut line_sep: *const ::core::ffi::c_char =
-        if php_zend_type_core::value_is_nonzero(core_globals.mail_mixed_lf_and_crlf as ::core::ffi::c_int) {
+        if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).mail_mixed_lf_and_crlf as ::core::ffi::c_int) {
             b"\n\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             CRLF.as_ptr()

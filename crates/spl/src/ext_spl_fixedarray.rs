@@ -3573,7 +3573,7 @@ pub unsafe fn zm_startup_spl_fixedarray(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     spl_ce_SplFixedArray.set(register_class_SplFixedArray(
-        zend_ce_aggregate,
+        zend_ce_aggregate.get(),
         zend_ce_arrayaccess,
         zend_ce_countable,
         php_json_serializable_ce.get(),

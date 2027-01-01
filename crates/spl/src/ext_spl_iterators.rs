@@ -1689,7 +1689,7 @@ unsafe fn spl_recursive_it_it_construct(
             {
                 return;
             }
-            if instanceof_function((*(*iterator).value.obj).ce, zend_ce_aggregate) {
+            if instanceof_function((*(*iterator).value.obj).ce, zend_ce_aggregate.get()) {
                 if spl_get_iterator_from_aggregate(
                     &raw mut aggregate_retval,
                     (*(*iterator).value.obj).ce as *mut zend_class_entry,
@@ -1751,7 +1751,7 @@ unsafe fn spl_recursive_it_it_construct(
             {
                 return;
             }
-            if instanceof_function((*(*iterator).value.obj).ce, zend_ce_aggregate) {
+            if instanceof_function((*(*iterator).value.obj).ce, zend_ce_aggregate.get()) {
                 if spl_get_iterator_from_aggregate(
                     &raw mut aggregate_retval,
                     (*(*iterator).value.obj).ce as *mut zend_class_entry,
@@ -3125,7 +3125,7 @@ unsafe fn spl_dual_it_construct(
                     }
                     ce = ce_cast;
                 }
-                if instanceof_function(ce, zend_ce_aggregate) {
+                if instanceof_function(ce, zend_ce_aggregate.get()) {
                     if spl_get_iterator_from_aggregate(
                         &raw mut retval,
                         ce,
