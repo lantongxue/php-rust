@@ -7195,7 +7195,7 @@ pub unsafe fn zm_startup_zip(
         php_zip_write_property
            ,
     );
-    zip_class_entry.set(register_class_ZipArchive(zend_ce_countable));
+    zip_class_entry.set(register_class_ZipArchive(zend_ce_countable.get()));
     (*zip_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_zip_object_new
            ,

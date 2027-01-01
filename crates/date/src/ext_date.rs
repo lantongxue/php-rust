@@ -4960,7 +4960,7 @@ pub unsafe fn date_register_classes() {
     date_ce_date_error.set(register_class_DateError(zend_ce_error.get()));
     date_ce_date_object_error.set(register_class_DateObjectError(date_ce_date_error.get()));
     date_ce_date_range_error.set(register_class_DateRangeError(date_ce_date_error.get()));
-    date_ce_date_exception.set(register_class_DateException(zend_ce_exception));
+    date_ce_date_exception.set(register_class_DateException(zend_ce_exception.get()));
     date_ce_date_invalid_timezone_exception.set(register_class_DateInvalidTimeZoneException(date_ce_date_exception.get()));
     date_ce_date_invalid_operation_exception.set(register_class_DateInvalidOperationException(date_ce_date_exception.get()));
     date_ce_date_malformed_string_exception.set(register_class_DateMalformedStringException(date_ce_date_exception.get()));

@@ -1007,7 +1007,7 @@ pub unsafe fn zm_startup_filter(
         ),
         Some(php_sapi_filter_init),
     );
-    php_filter_exception_ce.set(register_class_Filter_FilterException(zend_ce_exception));
+    php_filter_exception_ce.set(register_class_Filter_FilterException(zend_ce_exception.get()));
     php_filter_failed_exception_ce.set(register_class_Filter_FilterFailedException(
         php_filter_exception_ce.get(),
     ));

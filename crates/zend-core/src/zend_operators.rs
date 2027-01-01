@@ -3619,7 +3619,7 @@ pub unsafe fn div_function(
         (*result).u1.type_info = IS_UNDEF as uint32_t;
     }
     zend_throw_error(
-        zend_ce_division_by_zero_error as *mut zend_class_entry,
+        zend_ce_division_by_zero_error.get() as *mut zend_class_entry,
         b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAILURE;
@@ -3739,7 +3739,7 @@ pub unsafe fn mod_function(
             && !(*compiler_globals.as_ptr()).in_compilation
         {
             zend_throw_exception_ex(
-                zend_ce_division_by_zero_error,
+                zend_ce_division_by_zero_error.get(),
                 0 as zend_long,
                 b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -4651,7 +4651,7 @@ pub unsafe fn shift_left_function(
                 && !(*compiler_globals.as_ptr()).in_compilation
             {
                 zend_throw_exception_ex(
-                    zend_ce_arithmetic_error,
+                    zend_ce_arithmetic_error.get(),
                     0 as zend_long,
                     b"Bit shift by negative number\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -4797,7 +4797,7 @@ pub unsafe fn shift_right_function(
                 && !(*compiler_globals.as_ptr()).in_compilation
             {
                 zend_throw_exception_ex(
-                    zend_ce_arithmetic_error,
+                    zend_ce_arithmetic_error.get(),
                     0 as zend_long,
                     b"Bit shift by negative number\0" as *const u8
                         as *const ::core::ffi::c_char,

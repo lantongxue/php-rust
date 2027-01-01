@@ -440,7 +440,7 @@ pub unsafe fn zm_startup_json(
            ,
     )
        ;
-    php_json_exception_ce.set(register_class_JsonException(zend_ce_exception));
+    php_json_exception_ce.set(register_class_JsonException(zend_ce_exception.get()));
     register_json_symbols(module_number);
     return SUCCESS;
 }

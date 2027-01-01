@@ -2083,7 +2083,7 @@ pub unsafe fn zm_startup_soap(
         soap_server_object_free,
     );
     (*soap_server_object_handlers.as_ptr()).clone_obj = None;
-    soap_fault_class_entry.set(register_class_SoapFault(zend_ce_exception));
+    soap_fault_class_entry.set(register_class_SoapFault(zend_ce_exception.get()));
     soap_param_class_entry.set(register_class_SoapParam());
     soap_header_class_entry.set(register_class_SoapHeader());
     soap_url_class_entry.set(register_class_Soap_Url());
@@ -2562,7 +2562,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 0 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2571,7 +2571,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 1 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2580,7 +2580,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 2 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2589,7 +2589,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 3 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2598,7 +2598,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 4 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2607,7 +2607,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 5 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2616,7 +2616,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 6 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2625,7 +2625,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 7 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ) as *mut zval,
@@ -2633,7 +2633,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     let mut __z: *mut zval = php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 0 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 0 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     );
@@ -2643,7 +2643,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 1 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 1 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     ))
@@ -2652,7 +2652,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 2 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 2 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     ))
@@ -2661,7 +2661,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 3 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 3 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     ))
@@ -2670,7 +2670,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 4 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 4 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     ))
@@ -2679,7 +2679,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 5 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 5 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     ))
@@ -2688,7 +2688,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 6 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 6 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     ))
@@ -2697,7 +2697,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     let mut __z_0: *mut zval = php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 7 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 7 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     );
@@ -3033,7 +3033,7 @@ pub unsafe fn zim_SoapFault___construct(
         let mut _z1: *mut zval = php_soap_deref(
             (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 6 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         );
@@ -8999,7 +8999,7 @@ unsafe fn set_soap_fault(
     let mut __z: *mut zval = php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 0 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 0 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     );
@@ -9011,14 +9011,14 @@ unsafe fn set_soap_fault(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     zend_update_property_ex(
-        zend_ce_exception,
+        zend_ce_exception.get(),
         (*obj).value.obj as *mut zend_object,
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 0 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         ),
@@ -9030,7 +9030,7 @@ unsafe fn set_soap_fault(
             let mut __z_0: *mut zval = php_soap_deref(
                 (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                     .offset(
-                        ((*zend_ce_exception).default_properties_count
+                        ((*zend_ce_exception.get()).default_properties_count
                             + 1 as ::core::ffi::c_int) as isize,
                     ) as *mut zval,
             );
@@ -9045,7 +9045,7 @@ unsafe fn set_soap_fault(
             let mut __z_1: *mut zval = php_soap_deref(
                 (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                     .offset(
-                        ((*zend_ce_exception).default_properties_count
+                        ((*zend_ce_exception.get()).default_properties_count
                             + 2 as ::core::ffi::c_int) as isize,
                     ) as *mut zval,
             );
@@ -9061,7 +9061,7 @@ unsafe fn set_soap_fault(
             let mut __z_2: *mut zval = php_soap_deref(
                 (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                     .offset(
-                        ((*zend_ce_exception).default_properties_count
+                        ((*zend_ce_exception.get()).default_properties_count
                             + 1 as ::core::ffi::c_int) as isize,
                     ) as *mut zval,
             );
@@ -9092,7 +9092,7 @@ unsafe fn set_soap_fault(
                 let mut __z_3: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 2 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9113,7 +9113,7 @@ unsafe fn set_soap_fault(
                 let mut __z_4: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 1 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9129,7 +9129,7 @@ unsafe fn set_soap_fault(
                 let mut __z_5: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 2 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9150,7 +9150,7 @@ unsafe fn set_soap_fault(
                 let mut __z_6: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 1 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9166,7 +9166,7 @@ unsafe fn set_soap_fault(
                 let mut __z_7: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 2 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9194,7 +9194,7 @@ unsafe fn set_soap_fault(
                 let mut __z_8: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 1 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9210,7 +9210,7 @@ unsafe fn set_soap_fault(
                 let mut __z_9: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 2 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9226,7 +9226,7 @@ unsafe fn set_soap_fault(
                 let mut __z_10: *mut zval = php_soap_deref(
                     (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 1 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -9245,7 +9245,7 @@ unsafe fn set_soap_fault(
         let mut __z_11: *mut zval = php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 3 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         );
@@ -9263,7 +9263,7 @@ unsafe fn set_soap_fault(
         let mut _z1: *mut zval = php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 4 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         );
@@ -9280,7 +9280,7 @@ unsafe fn set_soap_fault(
         let mut __z_12: *mut zval = php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(
-                    ((*zend_ce_exception).default_properties_count
+                    ((*zend_ce_exception.get()).default_properties_count
                         + 5 as ::core::ffi::c_int) as isize,
                 ) as *mut zval,
         );
@@ -9296,7 +9296,7 @@ unsafe fn set_soap_fault(
     let mut __z_13: *mut zval = php_soap_deref(
         (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(
-                ((*zend_ce_exception).default_properties_count + 7 as ::core::ffi::c_int)
+                ((*zend_ce_exception.get()).default_properties_count + 7 as ::core::ffi::c_int)
                     as isize,
             ) as *mut zval,
     );
@@ -11033,7 +11033,7 @@ unsafe fn serialize_response_call(
             let mut tmp: *mut zval = php_soap_deref(
                 (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                     .offset(
-                        ((*zend_ce_exception).default_properties_count
+                        ((*zend_ce_exception.get()).default_properties_count
                             + 6 as ::core::ffi::c_int) as isize,
                     ) as *mut zval,
             );
@@ -11174,7 +11174,7 @@ unsafe fn serialize_response_call(
             tmp = php_soap_deref(
                 (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                     .offset(
-                        ((*zend_ce_exception).default_properties_count
+                        ((*zend_ce_exception.get()).default_properties_count
                             + 2 as ::core::ffi::c_int) as isize,
                     ) as *mut zval,
             );
@@ -11186,7 +11186,7 @@ unsafe fn serialize_response_call(
             tmp = php_soap_deref(
                 (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                     .offset(
-                        ((*zend_ce_exception).default_properties_count
+                        ((*zend_ce_exception.get()).default_properties_count
                             + 5 as ::core::ffi::c_int) as isize,
                     ) as *mut zval,
             );
@@ -11253,7 +11253,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 1 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -11304,7 +11304,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 0 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -11324,7 +11324,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 3 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -11347,7 +11347,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 1 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -11404,7 +11404,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 0 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -11431,7 +11431,7 @@ unsafe fn serialize_response_call(
                     tmp = php_soap_deref(
                         (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                             .offset(
-                                ((*zend_ce_exception).default_properties_count
+                                ((*zend_ce_exception.get()).default_properties_count
                                     + 7 as ::core::ffi::c_int) as isize,
                             ) as *mut zval,
                     );
@@ -11455,7 +11455,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 4 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );
@@ -11544,7 +11544,7 @@ unsafe fn serialize_response_call(
                 tmp = php_soap_deref(
                     (&raw mut (*(*ret).value.obj).properties_table as *mut zval)
                         .offset(
-                            ((*zend_ce_exception).default_properties_count
+                            ((*zend_ce_exception.get()).default_properties_count
                                 + 4 as ::core::ffi::c_int) as isize,
                         ) as *mut zval,
                 );

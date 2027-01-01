@@ -4900,7 +4900,7 @@ pub unsafe fn zim_SimpleXMLElement___construct(
         as ::core::ffi::c_long != 0
     {
         zend_argument_error(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             1 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4910,7 +4910,7 @@ pub unsafe fn zim_SimpleXMLElement___construct(
         as ::core::ffi::c_long != 0
     {
         zend_argument_error(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             4 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4923,7 +4923,7 @@ pub unsafe fn zim_SimpleXMLElement___construct(
                 as zend_long))
     {
         zend_argument_error(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             2 as uint32_t,
             b"is invalid\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4968,7 +4968,7 @@ pub unsafe fn zim_SimpleXMLElement___construct(
     xmlKeepBlanksDefault(xml_old_blanks_read_file_or_memory);
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         zend_throw_exception(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             b"String could not be parsed as XML\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -5493,8 +5493,8 @@ pub unsafe fn zm_startup_simplexml(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     ce_SimpleXMLElement.set(register_class_SimpleXMLElement(
-        zend_ce_stringable,
-        zend_ce_countable,
+        zend_ce_stringable.get(),
+        zend_ce_countable.get(),
         spl_ce_RecursiveIterator.get(),
     ));
     (*ce_SimpleXMLElement.get()).c2rust_unnamed_0.create_object = Some(

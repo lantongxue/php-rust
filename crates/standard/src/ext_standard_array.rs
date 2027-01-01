@@ -2764,7 +2764,7 @@ pub unsafe fn zif_count(
                     return;
                 }
             }
-            if instanceof_function((*zobj).ce, zend_ce_countable) {
+            if instanceof_function((*zobj).ce, zend_ce_countable.get()) {
                 let mut count_fn: *mut zend_function = zend_hash_find_ptr(
                     &raw mut (*(*zobj).ce).function_table,
                     *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),

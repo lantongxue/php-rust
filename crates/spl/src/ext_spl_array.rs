@@ -4092,9 +4092,9 @@ pub unsafe fn zm_startup_spl_array(
 ) -> zend_result {
     spl_ce_ArrayObject.set(register_class_ArrayObject(
         zend_ce_aggregate.get(),
-        zend_ce_arrayaccess,
+        zend_ce_arrayaccess.get(),
         zend_ce_serializable.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*spl_ce_ArrayObject.get()).c2rust_unnamed_0.create_object = Some(
         spl_array_object_new,
@@ -4163,9 +4163,9 @@ pub unsafe fn zm_startup_spl_array(
         Some(spl_array_object_free_storage);
     spl_ce_ArrayIterator.set(register_class_ArrayIterator(
         spl_ce_SeekableIterator.get(),
-        zend_ce_arrayaccess,
+        zend_ce_arrayaccess.get(),
         zend_ce_serializable.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*spl_ce_ArrayIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_array_object_new,

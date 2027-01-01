@@ -786,7 +786,7 @@ pub unsafe fn resourcebundle_register_class() {
         &raw const CLASS_RESOURCEBUNDLE_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    zend_class_implements(ce, 2, zend_ce_aggregate.get(), zend_ce_countable);
+    zend_class_implements(ce, 2, zend_ce_aggregate.get(), zend_ce_countable.get());
     ResourceBundle_ce_ptr.set(ce);
     (*ce).create_object = Some(rb_create_object);
     (*ce).default_object_handlers = (RB_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;

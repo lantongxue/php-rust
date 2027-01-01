@@ -816,7 +816,7 @@ pub unsafe fn zim_EventListener___construct(
         ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                zend_ce_exception,
+                zend_ce_exception.get(),
                 0 as zend_long,
                 b"Failed to parse network address %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -869,7 +869,7 @@ pub unsafe fn zim_EventListener___construct(
     }
     if listener.is_null() {
         zend_throw_exception_ex(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             0 as zend_long,
             b"Failed to allocate listener\0" as *const u8 as *const ::core::ffi::c_char,
         );

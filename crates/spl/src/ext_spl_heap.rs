@@ -3246,7 +3246,7 @@ pub unsafe fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator.get(), zend_ce_countable));
+    spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator.get(), zend_ce_countable.get()));
     (*spl_ce_SplHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
@@ -3295,7 +3295,7 @@ pub unsafe fn zm_startup_spl_heap(
            ,
     )
        ;
-    spl_ce_SplPriorityQueue.set(register_class_SplPriorityQueue(zend_ce_iterator.get(), zend_ce_countable));
+    spl_ce_SplPriorityQueue.set(register_class_SplPriorityQueue(zend_ce_iterator.get(), zend_ce_countable.get()));
     (*spl_ce_SplPriorityQueue.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )

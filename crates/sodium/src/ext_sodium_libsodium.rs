@@ -1083,7 +1083,7 @@ unsafe fn sodium_remove_param_values_from_backtrace(
 unsafe fn sodium_exception_create_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    let mut obj: *mut zend_object = (*zend_ce_exception)
+    let mut obj: *mut zend_object = (*zend_ce_exception.get())
         .c2rust_unnamed_0
         .create_object
         .expect("non-null function pointer")(ce as *mut zend_class_entry)
@@ -1127,7 +1127,7 @@ pub unsafe fn zm_startup_sodium(
             b"sodium_init()\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    sodium_exception_ce.set(register_class_SodiumException(zend_ce_exception));
+    sodium_exception_ce.set(register_class_SodiumException(zend_ce_exception.get()));
     (*sodium_exception_ce.get()).c2rust_unnamed_0.create_object = Some(
         sodium_exception_create_object
            ,

@@ -4727,7 +4727,7 @@ pub unsafe fn php_openssl_random_pseudo_bytes(
         php_openssl_store_errors();
         zend_string_release_ex(buffer as *mut zend_string, false);
         zend_throw_exception(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             b"Error reading from source device\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,

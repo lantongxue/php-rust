@@ -1490,7 +1490,7 @@ pub unsafe extern "C" fn zend_argument_type_error(
 ) {
     let mut va: VaListImpl;
     va = VaListImpl::from_va_list(args.clone());
-    zend_argument_error_variadic(zend_ce_type_error, arg_num, format, va.as_va_list());
+    zend_argument_error_variadic(zend_ce_type_error.get(), arg_num, format, va.as_va_list());
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_argument_value_error(
@@ -1500,7 +1500,7 @@ pub unsafe extern "C" fn zend_argument_value_error(
 ) {
     let mut va: VaListImpl;
     va = VaListImpl::from_va_list(args.clone());
-    zend_argument_error_variadic(zend_ce_value_error, arg_num, format, va.as_va_list());
+    zend_argument_error_variadic(zend_ce_value_error.get(), arg_num, format, va.as_va_list());
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_argument_must_not_be_empty_error(mut arg_num: uint32_t) {
@@ -6660,7 +6660,7 @@ unsafe fn do_register_internal_class(
         )
         && crate::zend_type_core::flags_are_clear((*class_entry).ce_flags, ZEND_ACC_TRAIT as uint32_t)
     {
-        zend_do_implement_interface(class_entry, zend_ce_stringable);
+        zend_do_implement_interface(class_entry, zend_ce_stringable.get());
     }
     return class_entry;
 }
@@ -6709,8 +6709,8 @@ pub unsafe extern "C" fn zend_class_implements(
             break;
         }
         interface_entry = interface_list.arg::<*mut zend_class_entry>();
-        if interface_entry == zend_ce_stringable
-            && zend_class_implements_interface(class_entry, zend_ce_stringable)
+        if interface_entry == zend_ce_stringable.get()
+            && zend_class_implements_interface(class_entry, zend_ce_stringable.get())
                 as ::core::ffi::c_int
                 != 0
         {
@@ -10168,7 +10168,7 @@ pub unsafe fn zend_is_countable(mut countable: *const zval) -> bool {
             }
             return zend_class_implements_interface(
                 (*(*countable).value.obj).ce,
-                zend_ce_countable,
+                zend_ce_countable.get(),
             );
         }
         _ => return false,

@@ -1,3 +1,4 @@
+use crate::zend_exceptions::zend_ce_throwable;
 use crate::zend_exceptions::zend_ce_error;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -57,7 +58,6 @@ extern "C" {
         to: *mut ::core::ffi::c_void,
         transfer: *mut zend_fiber_transfer,
     ) -> boost_context_data;
-    static mut zend_ce_throwable: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -1697,13 +1697,13 @@ pub unsafe fn zim_Fiber_throw(
                 if !zend_parse_arg_object(
                     _arg as *mut zval,
                     &raw mut exception,
-                    zend_ce_throwable,
+                    zend_ce_throwable.get(),
                     false,
                 )
                 {
-                    if crate::zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*zend_ce_throwable.as_ptr()).is_null()) {
                         _error =
-                            &raw mut (*(*zend_ce_throwable).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*zend_ce_throwable.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {

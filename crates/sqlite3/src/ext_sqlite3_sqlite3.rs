@@ -1093,7 +1093,7 @@ pub unsafe fn zim_SQLite3_open(
     }
     if (*db_obj).initialised {
         zend_throw_exception(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             b"Already initialised DB Object\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1114,7 +1114,7 @@ pub unsafe fn zim_SQLite3_open(
         fullpath = expand_filepath(filename, ::core::ptr::null_mut::<::core::ffi::c_char>());
         if php_zend_type_core::ptr_is_absent(fullpath.is_null()) {
             zend_throw_exception(
-                zend_ce_exception,
+                zend_ce_exception.get(),
                 b"Unable to expand filepath\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1122,7 +1122,7 @@ pub unsafe fn zim_SQLite3_open(
         }
         if php_check_open_basedir(fullpath) != 0 {
             zend_throw_exception_ex(
-                zend_ce_exception,
+                zend_ce_exception.get(),
                 0 as zend_long,
                 b"open_basedir prohibits opening %s\0" as *const u8 as *const ::core::ffi::c_char,
                 fullpath,
@@ -1141,7 +1141,7 @@ pub unsafe fn zim_SQLite3_open(
     );
     if rc != SQLITE_OK {
         zend_throw_exception_ex(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             0 as zend_long,
             b"Unable to open database: %s\0" as *const u8 as *const ::core::ffi::c_char,
             if php_zend_type_core::ptr_is_present((*db_obj).db.is_null()) {
@@ -5109,7 +5109,7 @@ pub unsafe fn zim_SQLite3Result___construct(
     mut return_value: *mut zval,
 ) {
     zend_throw_exception(
-        zend_ce_exception,
+        zend_ce_exception.get(),
         b"SQLite3Result cannot be directly instantiated\0" as *const u8
             as *const ::core::ffi::c_char,
         0 as zend_long,
@@ -5635,7 +5635,7 @@ pub unsafe fn zm_startup_sqlite3(
             type_0,
         );
     }
-    php_sqlite3_exception_ce.set(register_class_SQLite3Exception(zend_ce_exception));
+    php_sqlite3_exception_ce.set(register_class_SQLite3Exception(zend_ce_exception.get()));
     memcpy(
         sqlite3_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

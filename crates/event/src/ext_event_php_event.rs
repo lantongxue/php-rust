@@ -1403,7 +1403,7 @@ pub unsafe fn php_event_get_exception_base(
     if root == 0 {
         return spl_ce_RuntimeException.get();
     }
-    return zend_ce_exception;
+    return zend_ce_exception.get();
 }
 pub unsafe fn php_event_get_exception() -> *mut zend_class_entry {
     return php_event_exception_ce.get();

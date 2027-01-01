@@ -486,15 +486,12 @@ pub static zend_ce_traversable: php_zend_helpers::SyncCell<*mut zend_class_entry
 pub static zend_ce_aggregate: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_iterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
-pub static mut zend_ce_arrayaccess: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_arrayaccess: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_serializable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
-pub static mut zend_ce_countable: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_countable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
-pub static mut zend_ce_stringable: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_stringable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_internal_iterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_internal_iterator_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -1905,16 +1902,16 @@ pub unsafe fn zend_register_interfaces() {
            ,
     )
        ;
-    zend_ce_arrayaccess = register_class_ArrayAccess();
-    (*zend_ce_arrayaccess)
+    zend_ce_arrayaccess.set(register_class_ArrayAccess());
+    (*zend_ce_arrayaccess.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_arrayaccess
            ,
     )
        ;
-    zend_ce_countable = register_class_Countable();
-    zend_ce_stringable = register_class_Stringable();
+    zend_ce_countable.set(register_class_Countable());
+    zend_ce_stringable.set(register_class_Stringable());
     zend_ce_internal_iterator.set(register_class_InternalIterator(zend_ce_iterator.get()));
     (*zend_ce_internal_iterator.get()).c2rust_unnamed_0.create_object = Some(
         zend_internal_iterator_create

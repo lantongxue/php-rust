@@ -1973,7 +1973,7 @@ pub unsafe fn random_register_classes() {
     random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error.get()));
     random_ce_Random_BrokenRandomEngineError =
         register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError.get());
-    random_ce_Random_RandomException.set(register_class_Random_RandomException(zend_ce_exception));
+    random_ce_Random_RandomException.set(register_class_Random_RandomException(zend_ce_exception.get()));
     random_ce_Random_Engine_Mt19937.set(register_class_Random_Engine_Mt19937(random_ce_Random_Engine.get()));
     (*random_ce_Random_Engine_Mt19937.get())
         .c2rust_unnamed_0

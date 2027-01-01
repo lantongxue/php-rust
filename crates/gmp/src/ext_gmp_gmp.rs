@@ -1017,7 +1017,7 @@ unsafe fn binop_operator_helper(
         }) == 0 as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1034,7 +1034,7 @@ unsafe fn binop_operator_helper(
         }) == 0 as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1136,7 +1136,7 @@ unsafe fn shift_operator_helper(
         12800627514080957624 => {
             if php_zend_type_core::value_is_negative(shift) {
                 zend_throw_error(
-                    zend_ce_value_error as *mut zend_class_entry,
+                    zend_ce_value_error.get() as *mut zend_class_entry,
                     b"%s must be greater than or equal to 0\0" as *const u8
                         as *const ::core::ffi::c_char,
                     if opcode as ::core::ffi::c_int == ZEND_POW {
@@ -2473,7 +2473,7 @@ pub unsafe fn zif_gmp_div_qr(
     }) == 0 as ::core::ffi::c_int
     {
         zend_argument_error(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             2 as uint32_t,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -2684,7 +2684,7 @@ pub unsafe fn zif_gmp_div_r(
     }) == 0 as ::core::ffi::c_int
     {
         zend_argument_error(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             2 as uint32_t,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -2864,7 +2864,7 @@ pub unsafe fn zif_gmp_div_q(
     }) == 0 as ::core::ffi::c_int
     {
         zend_argument_error(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             2 as uint32_t,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3007,7 +3007,7 @@ pub unsafe fn zif_gmp_mod(
     }) == 0 as ::core::ffi::c_int
     {
         zend_argument_error(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             2 as uint32_t,
             b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3127,7 +3127,7 @@ pub unsafe fn zif_gmp_divexact(
     }) == 0 as ::core::ffi::c_int
     {
         zend_argument_error(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             2 as uint32_t,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4777,7 +4777,7 @@ pub unsafe fn zif_gmp_powm(
     } == 0
     {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -5796,7 +5796,7 @@ pub unsafe fn zif_gmp_invert(
     } == 0
     {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );

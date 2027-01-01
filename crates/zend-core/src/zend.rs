@@ -1,3 +1,5 @@
+use crate::zend_exceptions::zend_ce_value_error;
+use crate::zend_exceptions::zend_ce_type_error;
 use crate::zend_exceptions::zend_throw_exception_hook;
 use crate::zend_string::zend_string_init_interned;
 use crate::zend_execute_API::zend_execute_internal;
@@ -212,8 +214,6 @@ extern "C" {
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
 
     fn zend_is_executing() -> bool;
-    static mut zend_ce_type_error: *mut zend_class_entry;
-    static mut zend_ce_value_error: *mut zend_class_entry;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
@@ -3300,7 +3300,7 @@ pub unsafe extern "C" fn zend_type_error(mut format: *const ::core::ffi::c_char,
     // message (round-3 lossy version).
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, va.as_va_list());
-    zend_throw_exception(zend_ce_type_error, &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
+    zend_throw_exception(zend_ce_type_error.get(), &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
     zend_string_release(message as *mut zend_string);
 }
 #[no_mangle]
@@ -3325,7 +3325,7 @@ pub unsafe extern "C" fn zend_value_error(mut format: *const ::core::ffi::c_char
     // message (round-3 lossy version).
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, va.as_va_list());
-    zend_throw_exception(zend_ce_value_error, &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
+    zend_throw_exception(zend_ce_value_error.get(), &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
     zend_string_release(message as *mut zend_string);
 }
 pub unsafe extern "C" fn zend_output_debug_string(

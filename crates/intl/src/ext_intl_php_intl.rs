@@ -1007,8 +1007,8 @@ pub unsafe fn zm_startup_intl(
     timezone_register_IntlTimeZone_class(); // Round 522 stage 5
     calendar_register_IntlCalendar_class(); // Round 522 stage 5
     spoofchecker_register_Spoofchecker_class(); // Round 523 stage 6
-    IntlException_ce_ptr = register_class_IntlException(zend_ce_exception);
-    (*IntlException_ce_ptr).c2rust_unnamed_0.create_object = (*zend_ce_exception)
+    IntlException_ce_ptr = register_class_IntlException(zend_ce_exception.get());
+    (*IntlException_ce_ptr).c2rust_unnamed_0.create_object = (*zend_ce_exception.get())
         .c2rust_unnamed_0
         .create_object;
     intl_register_common_symbols(module_number);

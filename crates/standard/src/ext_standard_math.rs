@@ -4624,7 +4624,7 @@ pub unsafe fn zif_intdiv(
     }
     if php_zend_type_core::value_is_zero(divisor) {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4633,7 +4633,7 @@ pub unsafe fn zif_intdiv(
         && dividend == ZEND_LONG_MIN as zend_long
     {
         zend_throw_exception_ex(
-            zend_ce_arithmetic_error,
+            zend_ce_arithmetic_error.get(),
             0 as zend_long,
             b"Division of PHP_INT_MIN by -1 is not an integer\0" as *const u8
                 as *const ::core::ffi::c_char,

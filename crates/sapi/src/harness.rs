@@ -4380,7 +4380,7 @@ pub unsafe fn request_startup() {
     // (php_date_arginfo.h) registers DateTime/DateTimeImmutable/
     // DateTimeZone/DateInterval/DatePeriod and the Date* exception
     // classes. Same spot as the core registrars above: it needs
-    // EG(current_module) (set above) and zend_ce_exception (registered
+    // EG(current_module) (set above) and zend_ce_exception.get() (registered
     // above) for the Date*Exception parents. Round 16: current_module
     // is the date entry for this call, so the classes carry
     // module "date" (ReflectionExtension::getClasses("date")).
@@ -5815,7 +5815,7 @@ pub unsafe fn request_startup() {
     // wrappers need it: `php_stream_get_uri_parser`
     // (main/streams.c) calls `php_uri_get_parser(NULL)` on every
     // URL open, and without the MINIT that is a gen-shim abort.
-    // Needs zend_ce_exception / zend_ce_error.get() (registered above)
+    // Needs zend_ce_exception.get() / zend_ce_error.get() (registered above)
     // and EG(current_module) (set above). The whatwg RINIT is not
     // called — it only initialises per-request whatwg state, and
     // the stream stack uses the php_parse_url parser. Round 16:
@@ -5828,7 +5828,7 @@ pub unsafe fn request_startup() {
     // MINIT order has json after hash; it used to run right after
     // the opcache table, before the date/hash/pcre tables.
     // Round 9: json MINIT — JsonSerializable/JsonException classes
-    // + JSON_* constants. Needs zend_ce_exception (registered above).
+    // + JSON_* constants. Needs zend_ce_exception.get() (registered above).
     // Round 19: current_module here is the opcache entry from the
     // table above, NOT json (the old comment claimed otherwise) —
     // the two classes used to register under "Zend OPcache". Set
@@ -5865,9 +5865,9 @@ pub unsafe fn request_startup() {
     // setup inside each MINIT is idempotent). C order from
     // zm_startup_spl: exceptions, iterators, array, directory,
     // dllist, heap, fixedarray, observer. They need
-    // EG(current_module) (set above), zend_ce_exception /
-    // zend_ce_iterator.get() / zend_ce_aggregate.get() / zend_ce_arrayaccess /
-    // zend_ce_serializable.get() / zend_ce_countable / zend_ce_stringable
+    // EG(current_module) (set above), zend_ce_exception.get() /
+    // zend_ce_iterator.get() / zend_ce_aggregate.get() / zend_ce_arrayaccess.get() /
+    // zend_ce_serializable.get() / zend_ce_countable.get() / zend_ce_stringable.get()
     // (all from the default-classes sequence above) and
     // php_json_serializable_ce.get() (from the json MINIT above —
     // SplFixedArray's parent list needs it). The top-level
@@ -6148,7 +6148,7 @@ pub unsafe fn request_startup() {
     // per request like the date/hash classes (the class table is
     // rebuilt per request; the handler-struct setup inside is
     // idempotent). They need EG(current_module) (set above) and
-    // zend_ce_exception/zend_ce_error.get() (registered above). The
+    // zend_ce_exception.get()/zend_ce_error.get() (registered above). The
     // classes + MT_RAND_MT19937/MT_RAND_PHP constants + RINIT
     // moved to after pdo_sqlite in round 46 (C's sorted order
     // has random after pdo_sqlite); the table runs in phase 1 above
@@ -6732,7 +6732,7 @@ pub unsafe fn request_startup() {
     // free_obj/clone_obj/write_property/get_gc) and
     // REFLECTION_G(key_initialized) = 0 — per request like the SPL
     // sub-MINITs above (the class table is rebuilt per request).
-    // It needs EG(current_module) (set above) and zend_ce_exception
+    // It needs EG(current_module) (set above) and zend_ce_exception.get()
     // (default-classes sequence above). The module has no
     // ext_functions table (NULL in the module entry) and no
     // constants, so there is nothing else to register. Round 16:

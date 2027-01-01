@@ -979,7 +979,7 @@ pub unsafe extern "C" fn pdo_raise_impl_error(
         let mut pdo_ex: *mut zend_class_entry = php_pdo_get_exception();
         object_init_ex(&raw mut ex, pdo_ex);
         zend_update_property_str(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             ex.value.obj as *mut zend_object,
             b"message\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -987,7 +987,7 @@ pub unsafe extern "C" fn pdo_raise_impl_error(
             message,
         );
         zend_update_property_string(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             ex.value.obj as *mut zend_object,
             b"code\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -1116,7 +1116,7 @@ pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mu
         let mut pdo_ex: *mut zend_class_entry = php_pdo_get_exception();
         object_init_ex(&raw mut ex, pdo_ex);
         zend_update_property_str(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             ex.value.obj as *mut zend_object,
             b"message\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -1124,7 +1124,7 @@ pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mu
             message,
         );
         zend_update_property_string(
-            zend_ce_exception,
+            zend_ce_exception.get(),
             ex.value.obj as *mut zend_object,
             b"code\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

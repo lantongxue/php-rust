@@ -1939,7 +1939,7 @@ pub unsafe fn zm_startup_imagick(
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagick_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
-        zend_ce_exception,
+        zend_ce_exception.get(),
     ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -1958,7 +1958,7 @@ pub unsafe fn zm_startup_imagick(
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickdraw_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
-        zend_ce_exception,
+        zend_ce_exception.get(),
     ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -1979,7 +1979,7 @@ pub unsafe fn zm_startup_imagick(
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickpixeliterator_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
-        zend_ce_exception,
+        zend_ce_exception.get(),
     ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -1998,7 +1998,7 @@ pub unsafe fn zm_startup_imagick(
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickpixel_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
-        zend_ce_exception,
+        zend_ce_exception.get(),
     ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -2017,7 +2017,7 @@ pub unsafe fn zm_startup_imagick(
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickkernel_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
-        zend_ce_exception,
+        zend_ce_exception.get(),
     ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -2066,7 +2066,7 @@ pub unsafe fn zm_startup_imagick(
         php_imagick_sc_entry.get(),
         2 as ::core::ffi::c_int,
         zend_ce_iterator.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     );
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,

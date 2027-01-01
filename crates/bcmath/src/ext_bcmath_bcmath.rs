@@ -4102,7 +4102,7 @@ unsafe fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
     match crate::bcmath_core::pow_error(status as ::core::ffi::c_uint) {
         Some(crate::bcmath_core::PowError::DivideByZero) => {
             zend_throw_exception_ex(
-                zend_ce_division_by_zero_error,
+                zend_ce_division_by_zero_error.get(),
                 0 as zend_long,
                 b"Negative power of zero\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -4864,7 +4864,7 @@ pub unsafe fn zif_bcdiv(
         );
     } else if !bc_divide(first, second, &raw mut result, scale as size_t) {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -5057,7 +5057,7 @@ pub unsafe fn zif_bcmod(
         );
     } else if !bc_modulo(first, second, &raw mut result, scale as size_t) {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -5260,7 +5260,7 @@ pub unsafe fn zif_bcdivmod(
         );
     } else if !bc_divmod(first, second, &raw mut quot, &raw mut rem, scale as size_t) {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -5564,7 +5564,7 @@ pub unsafe fn zif_bcpowmod(
             }
             5 => {
                 zend_throw_exception_ex(
-                    zend_ce_division_by_zero_error,
+                    zend_ce_division_by_zero_error.get(),
                     0 as zend_long,
                     b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -6829,7 +6829,7 @@ unsafe fn bcmath_number_cast_object(
     return zend_std_cast_object_tostring(obj, ret as *mut zval, type_0);
 }
 unsafe fn bcmath_number_register_class() {
-    bcmath_number_ce.set(register_class_BcMath_Number(zend_ce_stringable));
+    bcmath_number_ce.set(register_class_BcMath_Number(zend_ce_stringable.get()));
     (*bcmath_number_ce.get()).c2rust_unnamed_0.create_object = Some(
         bcmath_number_create
            ,
@@ -6985,7 +6985,7 @@ unsafe fn bcmath_number_div_internal(
     }
     if !bc_divide(n1, n2, ret, *scale) {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -7024,7 +7024,7 @@ unsafe fn bcmath_number_mod_internal(
     }
     if !bc_modulo(n1, n2, ret, *scale) {
         zend_throw_exception_ex(
-            zend_ce_division_by_zero_error,
+            zend_ce_division_by_zero_error.get(),
             0 as zend_long,
             b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -8076,7 +8076,7 @@ pub unsafe fn zim_BcMath_Number_divmod(
             }
             if !bc_divmod((*intern).num, num, &raw mut quot, &raw mut rem, scale) {
                 zend_throw_exception_ex(
-                    zend_ce_division_by_zero_error,
+                    zend_ce_division_by_zero_error.get(),
                     0 as zend_long,
                     b"Division by zero\0" as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -8364,7 +8364,7 @@ pub unsafe fn zim_BcMath_Number_powmod(
                     }
                     5 => {
                         zend_throw_exception_ex(
-                            zend_ce_division_by_zero_error,
+                            zend_ce_division_by_zero_error.get(),
                             0 as zend_long,
                             b"Modulo by zero\0" as *const u8
                                 as *const ::core::ffi::c_char,

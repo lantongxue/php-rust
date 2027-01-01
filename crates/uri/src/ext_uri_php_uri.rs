@@ -1605,16 +1605,16 @@ pub unsafe fn zim_Uri_WhatWg_InvalidUrlException___construct(
                                                     if !zend_parse_arg_object(
                                                         _arg,
                                                         &raw mut previous,
-                                                        zend_ce_throwable,
+                                                        zend_ce_throwable.get(),
                                                         true,
                                                     )
                                                         as ::core::ffi::c_int
                                                         as ::core::ffi::c_long
                                                         != 0
                                                     {
-                                                        if php_zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
+                                                        if php_zend_type_core::ptr_is_present((*zend_ce_throwable.as_ptr()).is_null()) {
                                                             _error =
-                                                                &raw mut (*(*zend_ce_throwable)
+                                                                &raw mut (*(*zend_ce_throwable.get())
                                                                     .name)
                                                                     .val
                                                                     as *mut ::core::ffi::c_char;
@@ -3622,7 +3622,7 @@ pub unsafe fn zm_startup_uri(
         php_uri_object_handler_clone,
     );
     php_uri_ce_comparison_mode.set(register_class_Uri_UriComparisonMode());
-    php_uri_ce_exception.set(register_class_Uri_UriException(zend_ce_exception));
+    php_uri_ce_exception.set(register_class_Uri_UriException(zend_ce_exception.get()));
     php_uri_ce_error.set(register_class_Uri_UriError(zend_ce_error.get()));
     php_uri_ce_invalid_uri_exception.set(register_class_Uri_InvalidUriException(php_uri_ce_exception.get()));
     php_uri_ce_whatwg_invalid_url_exception.set(register_class_Uri_WhatWg_InvalidUrlException(php_uri_ce_invalid_uri_exception.get()));

@@ -6067,7 +6067,7 @@ pub unsafe fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplFileInfo.set(register_class_SplFileInfo(zend_ce_stringable));
+    spl_ce_SplFileInfo.set(register_class_SplFileInfo(zend_ce_stringable.get()));
     (*spl_ce_SplFileInfo.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
@@ -6130,7 +6130,7 @@ pub unsafe fn zm_startup_spl_directory(
         spl_filesystem_object_get_method_check
            ,
     );
-    spl_ce_GlobIterator.set(register_class_GlobIterator(spl_ce_FilesystemIterator.get(), zend_ce_countable));
+    spl_ce_GlobIterator.set(register_class_GlobIterator(spl_ce_FilesystemIterator.get(), zend_ce_countable.get()));
     (*spl_ce_GlobIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,

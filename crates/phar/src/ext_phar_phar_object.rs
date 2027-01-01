@@ -11433,15 +11433,15 @@ pub unsafe fn zim_PharFileInfo_decompress(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 pub unsafe fn phar_object_init() {
-    phar_ce_PharException.set(register_class_PharException(zend_ce_exception));
+    phar_ce_PharException.set(register_class_PharException(zend_ce_exception.get()));
     phar_ce_archive.set(register_class_Phar(
         spl_ce_RecursiveDirectoryIterator.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
         zend_ce_arrayaccess,
     ));
     phar_ce_data.set(register_class_PharData(
         spl_ce_RecursiveDirectoryIterator.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
         zend_ce_arrayaccess,
     ));
     phar_ce_entry.set(register_class_PharFileInfo(spl_ce_SplFileInfo.get()));

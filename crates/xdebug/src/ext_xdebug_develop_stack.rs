@@ -1046,7 +1046,7 @@ unsafe fn xdebug_append_error_description_from_object(
         u2: C2RustUnnamed { next: 0 },
     };
     if zval_get_type(exception_obj) as ::core::ffi::c_int != IS_OBJECT
-        || !instanceof_function((*(*exception_obj).value.obj).ce, zend_ce_throwable)
+        || !instanceof_function((*(*exception_obj).value.obj).ce, zend_ce_throwable.get())
     {
         return;
     }
@@ -3255,7 +3255,7 @@ pub unsafe fn zif_xdebug_get_function_stack(
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
         if !value.is_null() && zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT
-            && instanceof_function((*(*value).value.obj).ce, zend_ce_throwable)
+            && instanceof_function((*(*value).value.obj).ce, zend_ce_throwable.get())
                 as ::core::ffi::c_int != 0
         {
             let mut z_previous_exception: *mut zval = last_exception_find_trace(

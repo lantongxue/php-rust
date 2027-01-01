@@ -3767,7 +3767,7 @@ unsafe fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object 
     let mut newobj: *mut php_hashcontext_object = php_hashcontext_from_object(znew);
     if php_zend_type_core::ptr_is_absent((*oldobj).context.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"Cannot clone a finalized HashContext\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );

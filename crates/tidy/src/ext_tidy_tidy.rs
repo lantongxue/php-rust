@@ -4394,7 +4394,7 @@ pub unsafe fn zim_tidy___construct(
         contents = php_tidy_file_to_mem(inputfile, use_include_path);
         if php_zend_type_core::ptr_is_absent(contents.is_null()) {
             zend_throw_error(
-                zend_ce_exception as *mut zend_class_entry,
+                zend_ce_exception.get() as *mut zend_class_entry,
                 b"Cannot load \"%s\" into memory%s\0" as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*inputfile).val as *mut ::core::ffi::c_char,

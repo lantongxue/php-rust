@@ -3488,7 +3488,7 @@ pub unsafe fn zm_startup_dom(
     );
     _zend_hash_init(&raw mut classes, 0 as uint32_t, None, true);
     dom_adjacent_position_class_entry.set(register_class_Dom_AdjacentPosition());
-    dom_domexception_class_entry.set(register_class_DOMException(zend_ce_exception));
+    dom_domexception_class_entry.set(register_class_DOMException(zend_ce_exception.get()));
     dom_parentnode_class_entry.set(register_class_DOMParentNode());
     dom_modern_parentnode_class_entry.set(register_class_Dom_ParentNode());
     dom_childnode_class_entry.set(register_class_DOMChildNode());
@@ -5221,7 +5221,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_nodelist_class_entry.set(register_class_DOMNodeList(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_nodelist_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
@@ -5262,7 +5262,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_modern_nodelist_class_entry.set(register_class_Dom_NodeList(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_modern_nodelist_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
@@ -5281,7 +5281,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_namednodemap_class_entry.set(register_class_DOMNamedNodeMap(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
@@ -5322,7 +5322,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_modern_namednodemap_class_entry.set(register_class_Dom_NamedNodeMap(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_modern_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
@@ -5341,7 +5341,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_modern_dtd_namednodemap_class_entry.set(register_class_Dom_DtdNamedNodeMap(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_modern_dtd_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
@@ -5360,7 +5360,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_html_collection_class_entry.set(register_class_Dom_HTMLCollection(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_html_collection_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
@@ -7458,7 +7458,7 @@ pub unsafe fn zm_startup_dom(
     );
     dom_token_list_class_entry.set(register_class_Dom_TokenList(
         zend_ce_aggregate.get(),
-        zend_ce_countable,
+        zend_ce_countable.get(),
     ));
     (*dom_token_list_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_token_list_new

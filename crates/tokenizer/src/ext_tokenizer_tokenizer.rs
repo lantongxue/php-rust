@@ -1466,7 +1466,7 @@ pub unsafe fn zm_startup_tokenizer(
 ) -> zend_result {
     register_tokenizer_data_symbols(module_number);
     register_tokenizer_symbols(module_number);
-    php_token_ce.set(register_class_PhpToken(zend_ce_stringable));
+    php_token_ce.set(register_class_PhpToken(zend_ce_stringable.get()));
     return SUCCESS;
 }
 pub unsafe fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {

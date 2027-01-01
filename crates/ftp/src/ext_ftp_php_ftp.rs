@@ -1082,7 +1082,7 @@ pub unsafe fn zif_ftp_login(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1122,7 +1122,7 @@ pub unsafe fn zif_ftp_pwd(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1170,7 +1170,7 @@ pub unsafe fn zif_ftp_cdup(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1215,7 +1215,7 @@ pub unsafe fn zif_ftp_chdir(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1260,7 +1260,7 @@ pub unsafe fn zif_ftp_exec(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1305,7 +1305,7 @@ pub unsafe fn zif_ftp_raw(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1339,7 +1339,7 @@ pub unsafe fn zif_ftp_mkdir(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1393,7 +1393,7 @@ pub unsafe fn zif_ftp_rmdir(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1440,7 +1440,7 @@ pub unsafe fn zif_ftp_chmod(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1486,7 +1486,7 @@ pub unsafe fn zif_ftp_alloc(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1573,7 +1573,7 @@ pub unsafe fn zif_ftp_nlist(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1636,7 +1636,7 @@ pub unsafe fn zif_ftp_rawlist(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1702,7 +1702,7 @@ pub unsafe fn zif_ftp_mlsd(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1775,7 +1775,7 @@ pub unsafe fn zif_ftp_systype(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2042,7 +2042,7 @@ pub unsafe fn zif_ftp_fget(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2321,7 +2321,7 @@ pub unsafe fn zif_ftp_nb_fget(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2399,7 +2399,7 @@ pub unsafe fn zif_ftp_pasv(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2455,7 +2455,7 @@ pub unsafe fn zif_ftp_get(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2588,7 +2588,7 @@ pub unsafe fn zif_ftp_nb_get(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2724,7 +2724,7 @@ pub unsafe fn zif_ftp_nb_continue(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3003,7 +3003,7 @@ pub unsafe fn zif_ftp_fput(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3285,7 +3285,7 @@ pub unsafe fn zif_ftp_nb_fput(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3382,7 +3382,7 @@ pub unsafe fn zif_ftp_put(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3477,7 +3477,7 @@ pub unsafe fn zif_ftp_append(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3561,7 +3561,7 @@ pub unsafe fn zif_ftp_nb_put(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3660,7 +3660,7 @@ pub unsafe fn zif_ftp_size(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3695,7 +3695,7 @@ pub unsafe fn zif_ftp_mdtm(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3736,7 +3736,7 @@ pub unsafe fn zif_ftp_rename(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3781,7 +3781,7 @@ pub unsafe fn zif_ftp_delete(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3826,7 +3826,7 @@ pub unsafe fn zif_ftp_site(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3905,7 +3905,7 @@ pub unsafe fn zif_ftp_set_option(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -4017,7 +4017,7 @@ pub unsafe fn zif_ftp_get_option(
     ftp = (*ftp_object_from_zend_object((*z_ftp).value.obj as *mut zend_object)).ftp;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         zend_throw_exception(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             b"FTP\\Connection is already closed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,

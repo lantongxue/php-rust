@@ -2221,14 +2221,14 @@ pub unsafe fn zm_startup_spl_exceptions(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_LogicException.set(register_class_LogicException(zend_ce_exception));
+    spl_ce_LogicException.set(register_class_LogicException(zend_ce_exception.get()));
     spl_ce_BadFunctionCallException.set(register_class_BadFunctionCallException(spl_ce_LogicException.get()));
     spl_ce_BadMethodCallException.set(register_class_BadMethodCallException(spl_ce_BadFunctionCallException.get()));
     spl_ce_DomainException.set(register_class_DomainException(spl_ce_LogicException.get()));
     spl_ce_InvalidArgumentException.set(register_class_InvalidArgumentException(spl_ce_LogicException.get()));
     spl_ce_LengthException.set(register_class_LengthException(spl_ce_LogicException.get()));
     spl_ce_OutOfRangeException.set(register_class_OutOfRangeException(spl_ce_LogicException.get()));
-    spl_ce_RuntimeException.set(register_class_RuntimeException(zend_ce_exception));
+    spl_ce_RuntimeException.set(register_class_RuntimeException(zend_ce_exception.get()));
     spl_ce_OutOfBoundsException.set(register_class_OutOfBoundsException(spl_ce_RuntimeException.get()));
     spl_ce_OverflowException.set(register_class_OverflowException(spl_ce_RuntimeException.get()));
     spl_ce_RangeException.set(register_class_RangeException(spl_ce_RuntimeException.get()));

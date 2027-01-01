@@ -2216,13 +2216,13 @@ pub unsafe fn zim_Generator_throw(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut exception,
-                    zend_ce_throwable,
+                    zend_ce_throwable.get(),
                     false,
                 )
                 {
-                    if crate::zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*zend_ce_throwable.as_ptr()).is_null()) {
                         _error =
-                            &raw mut (*(*zend_ce_throwable).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*zend_ce_throwable.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -2631,7 +2631,7 @@ pub unsafe fn zend_register_generator_ce() {
         zend_generator_get_constructor
            ,
     );
-    zend_ce_ClosedGeneratorException.set(register_class_ClosedGeneratorException(zend_ce_exception));
+    zend_ce_ClosedGeneratorException.set(register_class_ClosedGeneratorException(zend_ce_exception.get()));
 }
 static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 static ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;

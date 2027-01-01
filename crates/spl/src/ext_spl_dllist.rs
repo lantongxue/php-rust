@@ -2555,8 +2555,8 @@ pub unsafe fn zm_startup_spl_dllist(
 ) -> zend_result {
     spl_ce_SplDoublyLinkedList.set(register_class_SplDoublyLinkedList(
         zend_ce_iterator.get(),
-        zend_ce_countable,
-        zend_ce_arrayaccess,
+        zend_ce_countable.get(),
+        zend_ce_arrayaccess.get(),
         zend_ce_serializable.get(),
     ));
     (*spl_ce_SplDoublyLinkedList.get()).c2rust_unnamed_0.create_object = Some(

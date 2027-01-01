@@ -1974,7 +1974,7 @@ pub unsafe fn zim_Dom_TokenList_supports(
         return;
     }
     zend_throw_error(
-        zend_ce_type_error as *mut zend_class_entry,
+        zend_ce_type_error.get() as *mut zend_class_entry,
         b"Attribute \"class\" does not define any supported tokens\0" as *const u8
             as *const ::core::ffi::c_char,
     );

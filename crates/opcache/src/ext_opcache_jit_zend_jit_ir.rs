@@ -70,6 +70,8 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
+use php_zend_core::zend_exceptions::zend_ce_arithmetic_error;
 use php_zend_core::zend::zend_dtrace_enabled;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -3226,8 +3228,6 @@ extern "C" {
     fn zend_timeout();
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut c_void, ()>;
     fn zend_throw_error();
-    static mut zend_ce_arithmetic_error: *mut c_void;
-    static mut zend_ce_division_by_zero_error: *mut c_void;
     fn zend_cannot_pass_by_reference();
     static mut zend_func_info_rid: c_int;
     fn _zend_new_array_0() -> *mut c_void;
@@ -3704,7 +3704,7 @@ unsafe fn jit_throw_error_call(
 pub unsafe fn zend_jit_negative_shift_stub(jit: *mut zend_jit_ctx) -> c_int {
     jit_throw_error_call(
         jit,
-        zend_ce_arithmetic_error as usize,
+        zend_ce_arithmetic_error.get() as usize,
         c"Bit shift by negative number".as_ptr(),
     );
     let addr = jit_stub_addr(
@@ -3718,7 +3718,7 @@ pub unsafe fn zend_jit_negative_shift_stub(jit: *mut zend_jit_ctx) -> c_int {
 pub unsafe fn zend_jit_mod_by_zero_stub(jit: *mut zend_jit_ctx) -> c_int {
     jit_throw_error_call(
         jit,
-        zend_ce_division_by_zero_error as usize,
+        zend_ce_division_by_zero_error.get() as usize,
         c"Modulo by zero".as_ptr(),
     );
     let addr = jit_stub_addr(

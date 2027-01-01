@@ -2010,7 +2010,7 @@ unsafe extern "C" fn php_openssl_check_path_error(
     va = args.clone();
     if type_0 == E_ERROR {
         zend_argument_error_variadic(
-            zend_ce_value_error,
+            zend_ce_value_error.get(),
             arg_num,
             format,
             va.clone(),

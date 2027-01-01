@@ -10991,7 +10991,7 @@ pub unsafe extern "C" fn zend_do_link_class(
         }
         if crate::zend_type_core::ptr_is_present((*ce).__tostring.is_null())
             && crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t)
-            && !zend_class_implements_interface(ce, zend_ce_stringable)
+            && !zend_class_implements_interface(ce, zend_ce_stringable.get())
         {
             (*ce).ce_flags |= ZEND_ACC_RESOLVED_INTERFACES as uint32_t;
             (*ce).num_interfaces = (*ce).num_interfaces.wrapping_add(1);
@@ -11013,8 +11013,8 @@ pub unsafe extern "C" fn zend_do_link_class(
                 .c2rust_unnamed_1
                 .interfaces
                 .offset((*ce).num_interfaces.wrapping_sub(1 as uint32_t) as isize);
-            *fresh10 = zend_ce_stringable as *mut zend_class_entry;
-            do_interface_implementation(ce, zend_ce_stringable);
+            *fresh10 = zend_ce_stringable.get() as *mut zend_class_entry;
+            do_interface_implementation(ce, zend_ce_stringable.get());
         }
         zend_build_properties_info_table(ce);
     } else {

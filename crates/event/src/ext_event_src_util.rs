@@ -374,7 +374,7 @@ pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
                 || (*stream).ops == &raw const php_stream_temp_ops as *const _
             {
                 zend_throw_exception(
-                    zend_ce_exception,
+                    zend_ce_exception.get(),
                     b"Cannot fetch file descriptor from memory based stream\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -389,7 +389,7 @@ pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
             ) as *mut php_stream;
             if stream.is_null() {
                 zend_throw_exception(
-                    zend_ce_exception,
+                    zend_ce_exception.get(),
                     b"Failed obtaining fd\0" as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
                 );
@@ -453,7 +453,7 @@ pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
             }
         } else {
             zend_throw_exception(
-                zend_ce_exception,
+                zend_ce_exception.get(),
                 b"valid PHP stream resource expected\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -473,15 +473,15 @@ pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
     } else if zval_get_type(pfd) as ::core::ffi::c_int == IS_LONG {
         file_desc = (*pfd).value.lval as php_socket_t;
         if file_desc < 0 as ::core::ffi::c_int {
-            zend_throw_exception(zend_ce_exception, invalid_fd_error, 0 as zend_long);
+            zend_throw_exception(zend_ce_exception.get(), invalid_fd_error, 0 as zend_long);
             return -(1 as php_socket_t);
         }
     } else {
-        zend_throw_exception(zend_ce_exception, invalid_fd_error, 0 as zend_long);
+        zend_throw_exception(zend_ce_exception.get(), invalid_fd_error, 0 as zend_long);
         return -(1 as php_socket_t);
     }
     if !(file_desc >= 0 as ::core::ffi::c_int) {
-        zend_throw_exception(zend_ce_exception, invalid_fd_error, 0 as zend_long);
+        zend_throw_exception(zend_ce_exception.get(), invalid_fd_error, 0 as zend_long);
         return -(1 as php_socket_t);
     }
     return file_desc;

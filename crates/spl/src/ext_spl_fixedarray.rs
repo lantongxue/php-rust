@@ -3574,8 +3574,8 @@ pub unsafe fn zm_startup_spl_fixedarray(
 ) -> zend_result {
     spl_ce_SplFixedArray.set(register_class_SplFixedArray(
         zend_ce_aggregate.get(),
-        zend_ce_arrayaccess,
-        zend_ce_countable,
+        zend_ce_arrayaccess.get(),
+        zend_ce_countable.get(),
         php_json_serializable_ce.get(),
     ));
     (*spl_ce_SplFixedArray.get()).c2rust_unnamed_0.create_object =

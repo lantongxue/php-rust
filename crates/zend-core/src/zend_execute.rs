@@ -1,3 +1,5 @@
+use crate::zend_interfaces::zend_ce_countable;
+use crate::zend_exceptions::zend_ce_division_by_zero_error;
 use crate::zend_observer::zend_observer_fcall_internal_function_extension;
 use crate::zend_observer::zend_observer_fcall_op_array_extension;
 use crate::zend_string::zend_one_char_string;
@@ -288,8 +290,6 @@ extern "C" {
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     static mut zend_extensions: zend_llist;
-    static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
-    static mut zend_ce_countable: *mut zend_class_entry;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
@@ -12286,7 +12286,7 @@ unsafe fn zend_mod_by_zero_helper_SPEC(
 ) -> *const zend_op {
     (*execute_data).opline = opline as *const zend_op;
     zend_throw_exception_ex(
-        zend_ce_division_by_zero_error,
+        zend_ce_division_by_zero_error.get(),
         0 as zend_long,
         b"Modulo by zero\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -39138,7 +39138,7 @@ unsafe fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
                         break;
                     }
                 }
-                if zend_class_implements_interface((*zobj).ce, zend_ce_countable) {
+                if zend_class_implements_interface((*zobj).ce, zend_ce_countable.get()) {
                     let mut retval: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -56927,7 +56927,7 @@ unsafe fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
                         break;
                     }
                 }
-                if zend_class_implements_interface((*zobj).ce, zend_ce_countable) {
+                if zend_class_implements_interface((*zobj).ce, zend_ce_countable.get()) {
                     let mut retval: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -151668,7 +151668,7 @@ unsafe fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
                         break;
                     }
                 }
-                if zend_class_implements_interface((*zobj).ce, zend_ce_countable) {
+                if zend_class_implements_interface((*zobj).ce, zend_ce_countable.get()) {
                     let mut retval: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },

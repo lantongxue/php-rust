@@ -7,6 +7,8 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_interfaces::zend_ce_stringable;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_interfaces::zend_ce_traversable;
 use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_exceptions::zend_ce_error;
@@ -150,11 +152,9 @@ extern "C" {
 
 
 
-    static mut zend_ce_exception: *mut zend_class_entry;
     // Round 19: TypeError ce — ZPP type failures (and
     // zend_argument_type_error) throw it, not ReflectionException;
     // the hand-written ctors below passed reflection_exception_ptr.get().
-    static mut zend_ce_stringable: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -20215,9 +20215,9 @@ pub unsafe fn zm_startup_reflection(
         reflection_get_gc
            ,
     );
-    reflection_exception_ptr.set(register_class_ReflectionException(zend_ce_exception));
+    reflection_exception_ptr.set(register_class_ReflectionException(zend_ce_exception.get()));
     reflection_ptr.set(register_class_Reflection());
-    reflector_ptr.set(register_class_Reflector(zend_ce_stringable));
+    reflector_ptr.set(register_class_Reflector(zend_ce_stringable.get()));
     reflection_function_abstract_ptr.set(register_class_ReflectionFunctionAbstract(reflector_ptr.get()));
     (*reflection_function_abstract_ptr.get()).default_object_handlers =
         reflection_object_handlers.as_ptr();
@@ -20245,7 +20245,7 @@ pub unsafe fn zm_startup_reflection(
     )
        ;
     (*reflection_parameter_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
-    reflection_type_ptr.set(register_class_ReflectionType(zend_ce_stringable));
+    reflection_type_ptr.set(register_class_ReflectionType(zend_ce_stringable.get()));
     (*reflection_type_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
@@ -36860,7 +36860,7 @@ unsafe fn instantiate_reflection_method(
                 // ReflectionException (same for the array/resource
                 // branch below).
                 zend_argument_error(
-                    zend_ce_type_error,
+                    zend_ce_type_error.get(),
                     1 as uint32_t,
                     b"must be of type object|string, %s given\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -36908,7 +36908,7 @@ unsafe fn instantiate_reflection_method(
             }
         } else {
             zend_argument_error(
-                zend_ce_type_error,
+                zend_ce_type_error.get(),
                 1 as uint32_t,
                 b"must be of type object|string, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -37101,7 +37101,7 @@ pub unsafe fn zim_ReflectionFunction___construct(
             // (ZPP), whose type failure is a TypeError — not the
             // ReflectionException the hand-write threw. Same below.
             zend_argument_error(
-                zend_ce_type_error,
+                zend_ce_type_error.get(),
                 1 as uint32_t,
                 b"must be of type Closure|string, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -37113,7 +37113,7 @@ pub unsafe fn zim_ReflectionFunction___construct(
         fname = (*arg1).value.str_0 as *mut zend_string;
     } else {
         zend_argument_error(
-            zend_ce_type_error,
+            zend_ce_type_error.get(),
             1 as uint32_t,
             b"must be of type Closure|string, %s given\0" as *const u8
                 as *const ::core::ffi::c_char,

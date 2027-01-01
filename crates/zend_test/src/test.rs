@@ -8176,7 +8176,7 @@ unsafe fn zend_test_internal_dnf_arguments(
     let mut type_matches: bool = instanceof_function((*obj).ce, zend_ce_iterator.get())
         as ::core::ffi::c_int != 0
         || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_traversable.get()) as ::core::ffi::c_int)
-            && instanceof_function((*obj).ce, zend_ce_countable) as ::core::ffi::c_int
+            && instanceof_function((*obj).ce, zend_ce_countable.get()) as ::core::ffi::c_int
                 != 0;
     if !type_matches {
         let mut ty: *mut zend_string = zend_type_to_string(

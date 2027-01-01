@@ -1012,14 +1012,14 @@ pub unsafe fn zif_assert(
                         if !zend_parse_arg_obj_or_str(
                             _arg,
                             &raw mut description_obj,
-                            zend_ce_throwable,
+                            zend_ce_throwable.get(),
                             &raw mut description_str,
                             true,
                             _i,
                         )
                         {
-                            if php_zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
-                                _error = &raw mut (*(*zend_ce_throwable).name).val
+                            if php_zend_type_core::ptr_is_present((*zend_ce_throwable.as_ptr()).is_null()) {
+                                _error = &raw mut (*(*zend_ce_throwable.get()).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code = if true {
                                     ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL

@@ -6979,9 +6979,9 @@ pub unsafe fn zm_startup_spl_iterators(
            ;
     spl_ce_CachingIterator.set(register_class_CachingIterator(
         spl_ce_IteratorIterator.get(),
-        zend_ce_arrayaccess,
-        zend_ce_countable,
-        zend_ce_stringable,
+        zend_ce_arrayaccess.get(),
+        zend_ce_countable.get(),
+        zend_ce_stringable.get(),
     ));
     (*spl_ce_CachingIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
