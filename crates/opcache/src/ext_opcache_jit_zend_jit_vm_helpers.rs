@@ -189,7 +189,7 @@ fn ex_read_u32(mut execute_data: *mut zend_execute_data, offset: usize) -> u32 {
 
 /// EX(opline) read.
 fn ex_opline(execute_data: *mut zend_execute_data) -> *const zend_op {
-    unsafe {
+    {
     ex_read_ptr(execute_data, EX_OPLINE_OFFSET) as *const zend_op
     }
 }

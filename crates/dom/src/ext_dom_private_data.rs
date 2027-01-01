@@ -302,7 +302,7 @@ use php_dom_helpers::php_dom_next_in_tree_order;
 extern "C" fn php_dom_libxml_private_data_destroy(
     mut header: *mut php_libxml_private_data_header,
 ) {
-    unsafe {
+    {
     php_dom_private_data_destroy(header as *mut php_dom_private_data);
     }
 }
@@ -310,7 +310,7 @@ extern "C" fn php_dom_libxml_private_data_ns_hook(
     mut header: *mut php_libxml_private_data_header,
     mut node: xmlNodePtr,
 ) {
-    unsafe {
+    {
     php_dom_remove_templated_content(
         header as *mut php_dom_private_data,
         node as *const xmlNode,

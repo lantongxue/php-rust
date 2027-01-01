@@ -837,7 +837,7 @@ fn mbfl_filt_conv_wchar_8859_2(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -850,7 +850,7 @@ fn mbfl_filt_conv_8859_2_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -1032,7 +1032,7 @@ fn mbfl_filt_conv_wchar_8859_3(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -1064,7 +1064,7 @@ fn mbfl_filt_conv_8859_3_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -1428,7 +1428,7 @@ fn mbfl_filt_conv_wchar_8859_4(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -1479,7 +1479,7 @@ fn mbfl_filt_conv_8859_4_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -1614,7 +1614,7 @@ fn mbfl_filt_conv_wchar_8859_5(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -1660,7 +1660,7 @@ fn mbfl_filt_conv_8859_5_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -1893,7 +1893,7 @@ fn mbfl_filt_conv_wchar_8859_6(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -2000,7 +2000,7 @@ fn mbfl_filt_conv_8859_6_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -2322,7 +2322,7 @@ fn mbfl_filt_conv_wchar_8859_7(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -2373,7 +2373,7 @@ fn mbfl_filt_conv_8859_7_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -2541,7 +2541,7 @@ fn mbfl_filt_conv_wchar_8859_8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -2573,7 +2573,7 @@ fn mbfl_filt_conv_8859_8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -2956,7 +2956,7 @@ fn mbfl_filt_conv_8859_9_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -2969,7 +2969,7 @@ fn mbfl_filt_conv_wchar_8859_9(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -3161,7 +3161,7 @@ fn mbfl_filt_conv_wchar_8859_10(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -3193,7 +3193,7 @@ fn mbfl_filt_conv_8859_10_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -3534,7 +3534,7 @@ fn mbfl_filt_conv_wchar_8859_13(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -3566,7 +3566,7 @@ fn mbfl_filt_conv_8859_13_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -3735,7 +3735,7 @@ fn mbfl_filt_conv_wchar_8859_14(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -3767,7 +3767,7 @@ fn mbfl_filt_conv_8859_14_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -4056,7 +4056,7 @@ fn mbfl_filt_conv_wchar_8859_15(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -4088,7 +4088,7 @@ fn mbfl_filt_conv_8859_15_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -4429,7 +4429,7 @@ fn mbfl_filt_conv_wchar_8859_16(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -4461,7 +4461,7 @@ fn mbfl_filt_conv_8859_16_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -4760,7 +4760,7 @@ fn mbfl_filt_conv_wchar_cp1251(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -4773,7 +4773,7 @@ fn mbfl_filt_conv_cp1251_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -5390,7 +5390,7 @@ fn mbfl_filt_conv_wchar_cp1254(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -5441,7 +5441,7 @@ fn mbfl_filt_conv_cp1254_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -5642,7 +5642,7 @@ fn mbfl_filt_conv_wchar_cp866(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -5674,7 +5674,7 @@ fn mbfl_filt_conv_cp866_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -6071,7 +6071,7 @@ fn mbfl_filt_conv_cp850_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -6084,7 +6084,7 @@ fn mbfl_filt_conv_wchar_cp850(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -6381,7 +6381,7 @@ fn mbfl_filt_conv_koi8r_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
@@ -6432,7 +6432,7 @@ fn mbfl_filt_conv_wchar_koi8r(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -6729,7 +6729,7 @@ fn mbfl_filt_conv_wchar_koi8u(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
@@ -6761,7 +6761,7 @@ fn mbfl_filt_conv_koi8u_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return mbfl_conv_singlebyte_table(
         c,
         filter,

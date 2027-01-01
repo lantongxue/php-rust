@@ -2040,7 +2040,7 @@ fn sapi_cgi_log_message(
     mut message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     zlog_msg_ex(
         b"sapi_cgi_log_message\0" as *const u8 as *const ::core::ffi::c_char,
         631 as ::core::ffi::c_int,

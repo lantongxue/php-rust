@@ -628,7 +628,7 @@ use php_zend_helpers::add_next_index_zval;
 fn zend_llist_get_first(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return zend_llist_get_first_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
 }
@@ -636,7 +636,7 @@ fn zend_llist_get_first(
 fn zend_llist_get_next(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return zend_llist_get_next_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
 }
@@ -5911,7 +5911,7 @@ pub fn cluster_variant_resp_strings(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
+    {
     cluster_variant_resp_generic(
         execute_data,
         return_value,
@@ -7101,7 +7101,7 @@ pub fn cluster_acl_getuser_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
+    {
     cluster_acl_custom_resp(
         execute_data,
         return_value,
@@ -7120,7 +7120,7 @@ pub fn cluster_acl_log_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
+    {
     cluster_acl_custom_resp(
         execute_data,
         return_value,
@@ -7582,7 +7582,7 @@ pub fn cluster_mbulk_dbl_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
+    {
     cluster_gen_mbulk_resp(
         execute_data,
         return_value,
@@ -7602,7 +7602,7 @@ pub fn cluster_mbulk_assoc_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
+    {
     cluster_gen_mbulk_resp(
         execute_data,
         return_value,

@@ -1994,7 +1994,7 @@ fn phpdbg_bucket_watch_element_collides(
     mut zv: *mut zval,
     mut element: *mut phpdbg_watch_element,
 ) -> bool {
-    unsafe {
+    {
     return phpdbg_watch_element_collides(
         zv as *mut Bucket as *mut ::core::ffi::c_void,
         WATCH_ON_BUCKET,
@@ -5039,7 +5039,7 @@ static phpdbg_pagesize: php_zend_helpers::SyncCell<::core::ffi::c_long> = php_ze
 fn phpdbg_get_page_boundary(
     mut addr: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return (addr as size_t & !(phpdbg_pagesize.get() - 1 as ::core::ffi::c_long) as size_t)
         as *mut ::core::ffi::c_void;
     }
@@ -5049,7 +5049,7 @@ fn phpdbg_get_total_page_size(
     mut addr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> size_t {
-    unsafe {
+    {
     return (phpdbg_get_page_boundary(
         (addr as size_t).wrapping_add(size).wrapping_sub(1 as size_t)
             as *mut ::core::ffi::c_void,

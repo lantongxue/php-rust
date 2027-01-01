@@ -5611,7 +5611,7 @@ fn accel_move_code_to_huge_pages() {
     }
 }
 pub fn start_accel_extension() {
-    unsafe {
+    {
     zend_register_extension(opcache_extension_entry.as_ptr() as *mut _, NULL_0);
     }
 }

@@ -809,7 +809,7 @@ pub fn _php_stream_fopen_temporary_file(
 pub fn _php_stream_fopen_tmpfile(
     mut dummy: ::core::ffi::c_int,
 ) -> *mut php_stream {
-    unsafe {
+    {
     return _php_stream_fopen_temporary_file(
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"php\0" as *const u8 as *const ::core::ffi::c_char,

@@ -300,7 +300,7 @@ pub fn lxb_unicode_idna_processing(
     mut ctx: *mut ::core::ffi::c_void,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_unicode_idna_processing_body(
         idna,
         data as *const ::core::ffi::c_void,
@@ -320,7 +320,7 @@ pub fn lxb_unicode_idna_processing_cp(
     mut ctx: *mut ::core::ffi::c_void,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_unicode_idna_processing_body(
         idna,
         cps as *const ::core::ffi::c_void,
@@ -639,7 +639,7 @@ pub extern "C" fn lxb_unicode_idna_to_ascii(
     mut ctx: *mut ::core::ffi::c_void,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_unicode_idna_to_ascii_body(
         idna,
         data as *const ::core::ffi::c_void,
@@ -805,7 +805,7 @@ pub fn lxb_unicode_idna_validity_criteria_cp(
     mut length: size_t,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> bool {
-    unsafe {
+    {
     return lxb_unicode_idna_validity_criteria_h(
         data as *const ::core::ffi::c_void,
         length,
@@ -963,7 +963,7 @@ pub extern "C" fn lxb_unicode_idna_to_unicode(
     mut ctx: *mut ::core::ffi::c_void,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_unicode_idna_to_unicode_body(
         idna,
         data as *const ::core::ffi::c_void,

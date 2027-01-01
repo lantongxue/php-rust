@@ -719,7 +719,7 @@ fn _PHP_XXH3_Init(
     }
 }
 pub fn PHP_XXH3_64_Init(mut ctx: *mut PHP_XXH3_64_CTX, mut args: *mut HashTable) {
-    unsafe {
+    {
     _PHP_XXH3_Init(
         ctx,
         args,
@@ -845,7 +845,7 @@ pub fn PHP_XXH3_128_Init(
     mut ctx: *mut PHP_XXH3_128_CTX,
     mut args: *mut HashTable,
 ) {
-    unsafe {
+    {
     _PHP_XXH3_Init(
         ctx as *mut PHP_XXH3_64_CTX,
         args,

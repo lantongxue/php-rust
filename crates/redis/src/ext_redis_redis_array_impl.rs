@@ -2273,7 +2273,7 @@ fn ra_index_change_keys(
     }
 }
 pub fn ra_index_del(mut z_keys: *mut zval, mut z_redis: *mut zval) {
-    unsafe {
+    {
     ra_index_change_keys(
         b"SREM\0" as *const u8 as *const ::core::ffi::c_char,
         z_keys,

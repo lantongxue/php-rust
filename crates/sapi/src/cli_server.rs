@@ -1564,13 +1564,13 @@ fn log_response(req: &Request, status: i32, peer: &str, message: Option<&str>) {
         line.push_str(&format!(" - {m}"));
     }
     let mut effective_status = status;
-    if let Some((msg, file, lineno)) = unsafe { crate::harness::last_fatal_error() } {
+    if let Some((msg, file, lineno)) = { crate::harness::last_fatal_error() } {
         if status == 200 {
             effective_status = 500;
         }
         line.push_str(&format!(" - {msg} in {file} on line {lineno}"));
     }
-    if unsafe { crate::harness::cli_server_color() }
+    if { crate::harness::cli_server_color() }
         && unsafe { libc::isatty(libc::STDOUT_FILENO) } != 0
     {
         let color = if effective_status >= 500 {
@@ -1816,7 +1816,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // arming); the first request re-runs request_startup whole.
     // It also runs run_script_inner's pre-startup setup (MM init,
     // cli_error_cb, interned-strings activation) itself.
-    unsafe { crate::harness::server_module_startup() };
+    { crate::harness::server_module_startup() };
     // Round 506: fork workers here (see startup_workers) — C
     // forks in the ctor after listen, before the banner, so
     // every process prints its own banner line.
@@ -1840,7 +1840,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // the translated init here as well so the real thread errno
     // matches C's (SERVER_ERRNO already tracks the same value
     // for the error pages — see below).
-    unsafe { crate::zend_signal::zend_signal_init() };
+    { crate::zend_signal::zend_signal_init() };
 
     // Round 506: poll event loop, like C's
     // php_cli_server_poller (php_cli_server.c:2763 accept,
@@ -1957,7 +1957,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
                     // Round 54: C logs every dropped connection
                     // (php_cli_server_recv_event_read_request,
                     // php_cli_server.c:2668-2678).
-                    unsafe { crate::harness::clear_last_error() };
+                    { crate::harness::clear_last_error() };
                     match fail {
                         ReadFail::EofBeforeRequest => log_line(&format!(
                             "{} Closed without sending a request; it was probably just an unused speculative preconnection",
@@ -3711,7 +3711,7 @@ pub fn server_ub_write(bytes: &[u8]) -> bool {
     if failed {
         // No locks held: php_handle_aborted_connection bails
         // out (longjmp) when ignore_user_abort is off.
-        unsafe { crate::harness::handle_aborted_connection() };
+        { crate::harness::handle_aborted_connection() };
     }
     true
 }
@@ -3775,7 +3775,7 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
     // that never starts a PHP request (static file, 404, 501,
     // dropped request) would skip that clear, so clear here too,
     // at the start of every connection.
-    unsafe { crate::harness::clear_last_error() };
+    { crate::harness::clear_last_error() };
 
     // Round 62: the request-line URL machine in read_request
     // (parse_request_url) already reduced the target to the
@@ -4164,11 +4164,11 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
             // dispatch below emits them first when the router's
             // headers were sent during execution (see the
             // prefix write there).
-            let (status, _) = unsafe { crate::harness::server_response_headers() };
+            let (status, _) = { crate::harness::server_response_headers() };
             // Round 55: the header block carries the stored lines
             // verbatim (see send_header_block) — the split-pair
             // form mangled the spelling (sp1-sp6).
-            let headers = unsafe { crate::harness::server_response_header_lines() };
+            let headers = { crate::harness::server_response_header_lines() };
             declined_status = status;
             declined_headers = headers;
             // Round 55: the router's custom status line and Date
@@ -4176,23 +4176,23 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
             // send_header_block): C sent the router's block during
             // the router's execution with the same rules.
             declined_status_line =
-                unsafe { crate::harness::server_status_line() };
+                { crate::harness::server_status_line() };
             declined_suppress_date =
-                unsafe { crate::harness::server_has_date_header() };
+                { crate::harness::server_has_date_header() };
             declined_headers_sent = crate::harness::router_headers_sent();
             declined_written = headers_written;
             declined_body = body;
             declined_to_static = true;
         } else {
-            let (status, _) = unsafe { crate::harness::server_response_headers() };
+            let (status, _) = { crate::harness::server_response_headers() };
             // Round 55: the header block carries the stored lines
             // verbatim (see send_header_block).
-            let headers = unsafe { crate::harness::server_response_header_lines() };
+            let headers = { crate::harness::server_response_header_lines() };
             // Round 55: custom status line + Date suppression
             // (see send_header_block).
-            let status_line = unsafe { crate::harness::server_status_line() };
+            let status_line = { crate::harness::server_status_line() };
             let suppress_date =
-                unsafe { crate::harness::server_has_date_header() };
+                { crate::harness::server_has_date_header() };
             if headers_written {
                 // Round 506: the header block already went to
                 // the socket during execution (or the tail);
@@ -4228,7 +4228,7 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
                 None
             };
             log_response(&req, log_status, peer, log_message.as_deref());
-            unsafe { crate::harness::server_after_request() };
+            { crate::harness::server_after_request() };
             return;
         }
     }
@@ -4342,6 +4342,6 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
     );
     log_response(&req, 200, peer, None);
     if declined_to_static {
-        unsafe { crate::harness::server_after_request() };
+        { crate::harness::server_after_request() };
     }
 }

@@ -438,7 +438,7 @@ use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 pub(crate) fn zend_accel_hash_load_entry(
     mut ptr: *const uintptr_t,
 ) -> *mut zend_accel_hash_entry {
-    unsafe {
+    {
     return zend_atomic_load_acquire_uintptr(ptr) as *mut zend_accel_hash_entry;
     }
 }

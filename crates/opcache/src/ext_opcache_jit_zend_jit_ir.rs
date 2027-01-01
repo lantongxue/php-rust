@@ -1252,7 +1252,7 @@ pub fn jit_const_func_proto(
 }
 
 pub fn jit_const_func(jit: *mut zend_jit_ctx, addr: usize, _flags: u16) -> ir_ref {
-    unsafe {
+    {
     // IR_TARGET_X64: proto = 0 (zend_jit_ir.c:588-590)
     let proto = 0;
     jit_const_func_proto(jit, addr, proto)
@@ -1263,7 +1263,7 @@ pub fn jit_const_opcode_handler_func(
     jit: *mut zend_jit_ctx,
     handler: zend_vm_opcode_handler_t,
 ) -> ir_ref {
-    unsafe {
+    {
     jit_const_func(
         jit,
         handler.map(|f| f as usize).unwrap_or(0),
@@ -1912,12 +1912,12 @@ fn jctx(jit: *mut zend_jit_ctx) -> *mut ir_ctx {
     &raw mut php_zend_helpers::ptr_mut(jit).ctx
     }
 fn binop(jit: *mut zend_jit_ctx, op: u8, type_: u8, a: ir_ref, b: ir_ref) -> ir_ref {
-    unsafe {
+    {
     ir_fold2(jctx(jit), ir_opt(op as u32, type_ as u32), a, b)
     }
 }
 fn cmpop(jit: *mut zend_jit_ctx, op: u8, a: ir_ref, b: ir_ref) -> ir_ref {
-    unsafe {
+    {
     binop(jit, op, IR_BOOL, a, b)
     }
 }
@@ -1937,7 +1937,7 @@ pub const EX_CALL_OFFSET: usize = 8;
 pub const EX_PREV_EXECUTE_DATA_OFFSET: usize = 48;
 
 pub fn jit_call(jit: *mut zend_jit_ctx, call: ir_ref, offset: usize) -> ir_ref {
-    unsafe {
+    {
     jit_add_offset(jit, call, offset)
     }
 }
@@ -1948,7 +1948,7 @@ pub fn jit_ex(jit: *mut zend_jit_ctx, offset: usize) -> ir_ref {
     }
 }
 pub fn jit_rx(jit: *mut zend_jit_ctx, offset: usize) -> ir_ref {
-    unsafe {
+    {
     let ip = jit_ip(jit);
     jit_call(jit, ip, offset)
     }
@@ -2026,19 +2026,19 @@ pub fn jit_store_fp(jit: *mut zend_jit_ctx, ref_: ir_ref) {
 }
 
 pub fn jit_ip(jit: *mut zend_jit_ctx) -> ir_ref {
-    unsafe {
+    {
     _ir_rload(jctx(jit), IR_ADDR as ir_type, ZREG_IP as ir_ref)
     }
 }
 
 pub fn jit_store_ip(jit: *mut zend_jit_ctx, ref_: ir_ref) {
-    unsafe {
+    {
     _ir_rstore(jctx(jit), ZREG_IP as ir_ref, ref_);
     }
 }
 
 pub fn jit_ip32(jit: *mut zend_jit_ctx) -> ir_ref {
-    unsafe {
+    {
     _ir_rload(jctx(jit), IR_U32 as ir_type, ZREG_IP as ir_ref)
     }
 }
@@ -2200,7 +2200,7 @@ pub fn jit_zval_addr(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> ir_ref {
 }
 
 pub fn jit_z_type_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     // offsetof(zval, u1.v.type) == 8
     let a = jit_add_offset(jit, ref_, 8);
     _ir_load(jctx(jit), IR_U8 as ir_type, a)
@@ -2231,7 +2231,7 @@ pub fn jit_z_type(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> ir_ref {
 }
 
 pub fn jit_z_type_flags_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     // offsetof(zval, u1.v.type_flags) == 9
     let a = jit_add_offset(jit, ref_, 9);
     _ir_load(jctx(jit), IR_U8 as ir_type, a)
@@ -2263,7 +2263,7 @@ pub fn jit_z_type_flags(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> ir_ref {
 }
 
 pub fn jit_z_type_info_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     // offsetof(zval, u1.type_info) == 8
     let a = jit_add_offset(jit, ref_, 8);
     _ir_load(jctx(jit), IR_U32 as ir_type, a)
@@ -2432,7 +2432,7 @@ pub fn jit_if_refcounted(
     jit: *mut zend_jit_ctx,
     addr: zend_jit_addr,
 ) -> ir_ref {
-    unsafe {
+    {
     let f = jit_z_type_flags(jit, addr);
     _ir_if(jctx(jit), f)
     }
@@ -2451,13 +2451,13 @@ pub fn jit_if_collectable_ref(
 }
 
 pub fn jit_z_lval_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     _ir_load(jctx(jit), IR_I64 as ir_type, ref_)
     }
 }
 
 pub fn jit_z_dval_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     _ir_load(jctx(jit), IR_DOUBLE as ir_type, ref_)
     }
 }
@@ -2836,7 +2836,7 @@ pub fn jit_set_z_dval(
 }
 
 pub fn jit_z_ptr_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     _ir_load(jctx(jit), IR_ADDR as ir_type, ref_)
     }
 }
@@ -2864,7 +2864,7 @@ pub fn jit_set_z_ptr(
 }
 
 pub fn jit_gc_refcount(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
+    {
     _ir_load(jctx(jit), IR_U32 as ir_type, ref_)
     }
 }
@@ -3513,7 +3513,7 @@ pub fn zend_string_release(s: *mut zend_string) {
 // before the const-func hash insert inside
 // jit_CONST_FUNC_PROTO; keep that order.
 fn jit_throw_error_func(jit: *mut zend_jit_ctx) -> ir_ref {
-    unsafe {
+    {
     let proto = ir_proto_2(
         jctx(jit),
         IR_VARARG_FUNC as u8,
@@ -3711,7 +3711,7 @@ fn zend_jit_exception_handler_free_op_stub(
 pub fn zend_jit_exception_handler_free_op1_op2_stub(
     jit: *mut zend_jit_ctx,
 ) -> c_int {
-    unsafe {
+    {
     zend_jit_exception_handler_free_op_stub(
         jit,
         OP_OP1_TYPE_OFFSET,
@@ -3722,7 +3722,7 @@ pub fn zend_jit_exception_handler_free_op1_op2_stub(
 }
 
 pub fn zend_jit_exception_handler_free_op2_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_exception_handler_free_op_stub(
         jit,
         OP_OP2_TYPE_OFFSET,
@@ -4109,14 +4109,14 @@ fn zend_jit_icall_leave_throw_common(
 }
 
 pub fn zend_jit_icall_throw_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     // JIT: zend_rethrow_exception(zend_execute_data *)
     zend_jit_icall_leave_throw_common(jit, false)
     }
 }
 
 pub fn zend_jit_leave_throw_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_icall_leave_throw_common(jit, true)
     }
 }
@@ -4606,19 +4606,19 @@ fn zend_jit_assign_stub(
 }
 
 pub fn zend_jit_assign_const_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_assign_stub(jit, IS_CONST, MAY_BE_ANY | MAY_BE_RC1 | MAY_BE_RCN)
     }
 }
 
 pub fn zend_jit_assign_tmp_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_assign_stub(jit, IS_TMP_VAR, MAY_BE_ANY | MAY_BE_RC1 | MAY_BE_RCN)
     }
 }
 
 pub fn zend_jit_assign_var_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_assign_stub(
         jit,
         IS_VAR,
@@ -4628,7 +4628,7 @@ pub fn zend_jit_assign_var_stub(jit: *mut zend_jit_ctx) -> c_int {
 }
 
 pub fn zend_jit_assign_cv_noref_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_assign_stub(
         jit,
         IS_CV,
@@ -4652,7 +4652,7 @@ pub fn zend_jit_new_array_stub(jit: *mut zend_jit_ctx) -> c_int {
 }
 
 pub fn zend_jit_assign_cv_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     zend_jit_assign_stub(
         jit,
         IS_CV,
@@ -4705,7 +4705,7 @@ pub static zend_jit_stubs: [zend_jit_stub; jit_stub_id::jit_last_stub as usize] 
 // (zend_jit_ir.c:885: ctx->snapshot_create =
 // (ir_snapshot_create_t)jit_SNAPSHOT).
 fn jit_snapshot_create(ctx: *mut ir_ctx, addr: ir_ref) {
-    unsafe {
+    {
     jit_snapshot(ctx as *mut zend_jit_ctx, addr)
     }
 }
@@ -6240,7 +6240,7 @@ pub fn zend_jit_call(
     opline: *const zend_op,
     _next_block: u32,
 ) -> c_int {
-    unsafe {
+    {
     zend_jit_tail_handler(jit, opline)
     }
 }
@@ -16528,17 +16528,17 @@ pub fn zend_check_arg_send_type(
 // ARG_MUST/SHOULD/MAY_BE_SENT_BY_REF
 // (zend_compile.h:1155-1163).
 pub fn arg_must_be_sent_by_ref(zf: *const zend_function, arg_num: u32) -> bool {
-    unsafe {
+    {
     zend_check_arg_send_type(zf, arg_num, ZEND_SEND_BY_REF)
     }
 }
 pub fn arg_should_be_sent_by_ref(zf: *const zend_function, arg_num: u32) -> bool {
-    unsafe {
+    {
     zend_check_arg_send_type(zf, arg_num, ZEND_SEND_BY_REF | ZEND_SEND_PREFER_REF)
     }
 }
 pub fn arg_may_be_sent_by_ref(zf: *const zend_function, arg_num: u32) -> bool {
-    unsafe {
+    {
     zend_check_arg_send_type(zf, arg_num, ZEND_SEND_PREFER_REF)
     }
 }
@@ -20939,7 +20939,7 @@ pub fn zend_jit_free_op(
     info: u32,
     var_offset: u32,
 ) -> c_int {
-    unsafe {
+    {
     if info
         & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT | MAY_BE_RESOURCE | MAY_BE_REF)
         != 0
@@ -34255,7 +34255,7 @@ pub fn zend_jit_preserve_parent_regs(
 
 // zend_jit_ir.c:17518-17521. jit is unused upstream.
 pub fn zend_jit_trace_begin_loop(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     // ir_LOOP_BEGIN(ir_END())
     let end = _ir_end(jctx(jit));
     crate::ext_opcache_jit_ir::_ir_loop_begin(jctx(jit), end)
@@ -34361,7 +34361,7 @@ pub fn zend_jit_link_side_trace(
     exit_num: u32,
     addr: *const c_void,
 ) -> c_int {
-    unsafe {
+    {
     // ir_patch arguments evaluate right-to-left:
     // zend_jit_trace_get_exit_addr before the call.
     let exit_addr = zend_jit_trace_get_exit_addr(exit_num);
@@ -36758,7 +36758,7 @@ pub fn smart_str_appendl(
     src: *const c_char,
     length: usize,
 ) {
-    unsafe {
+    {
     smart_str_appendl_ex(dest, src, length, false);
     }
 }
@@ -36781,7 +36781,7 @@ pub fn smart_str_append_long_ex(
     );
     }
 pub fn smart_str_append_long(dest: *mut smart_str, num: zend_long) {
-    unsafe {
+    {
     smart_str_append_long_ex(dest, num, false);
     }
 }
@@ -36798,7 +36798,7 @@ pub fn smart_str_appends_ex(
     }
 }
 pub fn smart_str_appends(dest: *mut smart_str, src: *const c_char) {
-    unsafe {
+    {
     smart_str_appends_ex(dest, src, false);
     }
 }
@@ -36817,7 +36817,7 @@ pub fn smart_str_appendc_ex(
     }
 }
 pub fn smart_str_appendc(dest: *mut smart_str, ch: c_char) {
-    unsafe {
+    {
     smart_str_appendc_ex(dest, ch, false);
     }
 }

@@ -2034,7 +2034,7 @@ fn pdo_pgsql_transaction_cmd(
     }
 }
 fn pgsql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
+    {
     return pdo_pgsql_transaction_cmd(
         b"BEGIN\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,

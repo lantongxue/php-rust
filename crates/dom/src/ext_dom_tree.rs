@@ -312,7 +312,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 pub fn dom_parent_node_children(
     mut obj: *mut dom_object,
 ) -> *mut zval {
-    unsafe {
+    {
     return dom_get_prop_checked_offset(
         obj,
         0 as uint32_t,
@@ -411,7 +411,7 @@ pub fn dom_parent_node_child_element_count(
     return SUCCESS;
     }
 fn dom_cannot_create_temp_nodes() {
-    unsafe {
+    {
     php_dom_throw_error_with_message(
         INVALID_MODIFICATION_ERR,
         b"Unable to allocate temporary nodes\0" as *const u8

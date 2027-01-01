@@ -671,7 +671,7 @@ pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as 
 fn zend_llist_get_last(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return zend_llist_get_last_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
 }
@@ -1066,7 +1066,7 @@ pub fn redis_sock_free_auth(mut redis_sock: *mut RedisSock) {
     }
 #[inline]
 fn redis_array_release(mut ht: *mut HashTable) {
-    unsafe {
+    {
     zend_array_release(ht as *mut zend_array);
     }
 }
@@ -6746,7 +6746,7 @@ pub fn redis_read_xinfo_response(
     mut z_ret: *mut zval,
     mut elements: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_read_xinfo_response_depth(
         redis_sock,
         z_ret,
@@ -7494,7 +7494,7 @@ pub fn redis_acl_getuser_reply(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_acl_custom_reply(
         execute_data,
         return_value,
@@ -7515,7 +7515,7 @@ pub fn redis_acl_log_reply(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_acl_custom_reply(
         execute_data,
         return_value,
@@ -7536,7 +7536,7 @@ pub fn redis_mbulk_reply_zipped_raw(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_mbulk_reply_zipped(
         execute_data,
         return_value,
@@ -7554,7 +7554,7 @@ pub fn redis_mbulk_reply_zipped_keys_int(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_mbulk_reply_zipped(
         execute_data,
         return_value,
@@ -7572,7 +7572,7 @@ pub fn redis_mbulk_reply_zipped_keys_dbl(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_mbulk_reply_zipped(
         execute_data,
         return_value,
@@ -7590,7 +7590,7 @@ pub fn redis_mbulk_reply_zipped_vals(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_mbulk_reply_zipped(
         execute_data,
         return_value,
@@ -8164,7 +8164,7 @@ fn redis_uniqid(
 fn redis_stream_liveness_check(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return if _php_stream_set_option(
         stream,
         12 as ::core::ffi::c_int,
@@ -9339,7 +9339,7 @@ fn redis_sock_connect_impl(
 pub extern "C" fn redis_sock_connect(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_sock_connect_impl(redis_sock, false);
     }
 }
@@ -12171,7 +12171,7 @@ pub extern "C" fn redis_read_multibulk_recursive(
     mut status_strings: ::core::ffi::c_int,
     mut z_ret: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_read_multibulk_depth(
         redis_sock,
         elements,
@@ -12319,7 +12319,7 @@ pub fn redis_read_variant_reply_strings(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return variant_reply_generic(
         execute_data,
         return_value,

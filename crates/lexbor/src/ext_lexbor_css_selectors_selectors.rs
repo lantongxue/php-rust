@@ -353,7 +353,7 @@ pub fn lxb_css_selectors_parse_complex_list(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_selector_list_t {
-    unsafe {
+    {
     return lxb_css_selectors_parse_list(
         parser,
         &raw const lxb_css_selectors_complex_list_cb as *const _,

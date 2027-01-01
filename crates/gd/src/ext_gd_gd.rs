@@ -7113,7 +7113,7 @@ pub fn zif_imagecreatefromxpm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     _php_image_create_from(
         execute_data,
         return_value,
@@ -7173,7 +7173,7 @@ pub fn zif_imagecreatefromgd2part(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     _php_image_create_from(
         execute_data,
         return_value,
@@ -7947,7 +7947,7 @@ pub fn zif_imagegd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     _php_image_output(
         execute_data,
         return_value,
@@ -7960,7 +7960,7 @@ pub fn zif_imagegd2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     _php_image_output(
         execute_data,
         return_value,

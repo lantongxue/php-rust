@@ -2643,7 +2643,7 @@ fn php_libxml_streams_IO_open_wrapper(
 fn php_libxml_streams_IO_open_read_wrapper(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return php_libxml_streams_IO_open_wrapper(
         filename,
         b"rb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2654,7 +2654,7 @@ fn php_libxml_streams_IO_open_read_wrapper(
 fn php_libxml_streams_IO_open_write_wrapper(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return php_libxml_streams_IO_open_wrapper(
         filename,
         b"wb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3346,7 +3346,7 @@ fn php_libxml_structured_error_handler(
     mut userData: *mut ::core::ffi::c_void,
     mut error: xmlErrorPtr,
 ) {
-    unsafe {
+    {
     php_list_set_error_structure(
         error as *mut xmlError,
         ::core::ptr::null::<::core::ffi::c_char>(),

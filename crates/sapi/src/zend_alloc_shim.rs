@@ -129,7 +129,7 @@ fn sapi_free_header(
 /// llist dtor wrapper for the headers list (zend_llist_init takes
 /// `fn(*mut c_void)`; the element data is a sapi_header_struct).
 fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     sapi_free_header(data as *mut crate::ext_opcache_zend_accelerator::sapi_header_struct);
     }
 }
@@ -2230,43 +2230,43 @@ pub extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // body (zend_jit.c:4130) does nothing.
 // ---------------------------------------------------------------------------
 pub fn zend_jit_init() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_init()
     }
 }
 
 pub fn zend_jit_activate() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_activate()
     }
 }
 
 pub fn zend_jit_deactivate() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_deactivate()
     }
 }
 
 pub fn zend_jit_restart() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_restart()
     }
 }
 
 pub fn zend_jit_shutdown() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown()
     }
 }
 
 pub fn zend_jit_protect() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_protect()
     }
 }
 
 pub fn zend_jit_unprotect() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_unprotect()
     }
 }
@@ -2275,7 +2275,7 @@ pub fn zend_jit_unprotect() {
 // vm_helpers module (abort stub deleted).
 
 pub fn zend_jit_save_restart_point() {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_save_restart_point()
     }
 }

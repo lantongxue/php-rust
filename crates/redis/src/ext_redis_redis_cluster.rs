@@ -11663,7 +11663,7 @@ pub fn zim_RedisCluster_sscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_kscan_cmd(execute_data, return_value, TYPE_SSCAN);
     }
 }
@@ -11671,7 +11671,7 @@ pub fn zim_RedisCluster_zscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_kscan_cmd(execute_data, return_value, TYPE_ZSCAN);
     }
 }
@@ -11679,7 +11679,7 @@ pub fn zim_RedisCluster_hscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_kscan_cmd(execute_data, return_value, TYPE_HSCAN);
     }
 }
@@ -11725,7 +11725,7 @@ pub fn zim_RedisCluster_flushdb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_flush_cmd(
         execute_data,
         return_value,
@@ -11742,7 +11742,7 @@ pub fn zim_RedisCluster_flushall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_flush_cmd(
         execute_data,
         return_value,

@@ -1247,7 +1247,7 @@ fn php_imagick_object_new_ex(
 fn php_imagick_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     return php_imagick_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagick_object>(),
@@ -1293,7 +1293,7 @@ fn php_imagickdraw_object_new_ex(
 fn php_imagickdraw_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     return php_imagickdraw_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagickdraw_object>(),
@@ -1346,7 +1346,7 @@ fn php_imagickpixel_object_new_ex(
 fn php_imagickpixel_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     return php_imagickpixel_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagickpixel_object>(),
@@ -1378,7 +1378,7 @@ fn php_imagickkernel_object_new_ex(
 fn php_imagickkernel_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     return php_imagickkernel_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagickkernel_object>(),

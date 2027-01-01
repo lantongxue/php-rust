@@ -1939,7 +1939,7 @@ fn msgpack_pack_str_body(
     mut b: *const ::core::ffi::c_void,
     mut l: size_t,
 ) {
-    unsafe {
+    {
     smart_str_appendl(
         x,
         b as *const ::core::ffi::c_uchar as *const ::core::ffi::c_void

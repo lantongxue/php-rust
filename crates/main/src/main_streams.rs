@@ -2873,7 +2873,7 @@ pub fn _php_stream_truncate_set_size(
     mut stream: *mut php_stream,
     mut newsize: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return _php_stream_set_option(
         stream,
         10 as ::core::ffi::c_int,

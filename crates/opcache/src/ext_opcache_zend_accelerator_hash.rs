@@ -427,7 +427,7 @@ pub fn zend_accel_hash_find_entry(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
 ) -> *mut zend_accel_hash_entry {
-    unsafe {
+    {
     return zend_accel_hash_find_ex(accel_hash, key, 0 as ::core::ffi::c_int)
         as *mut zend_accel_hash_entry;
     }

@@ -293,7 +293,7 @@ pub fn retval_stringl(rv: *mut zval, s: *const ::core::ffi::c_char, len: usize) 
     }
 }
 pub fn retval_empty_string(rv: *mut zval) {
-    unsafe {
+    {
     retval_stringl(rv, b"\0".as_ptr() as *const ::core::ffi::c_char, 0);
     }
 }

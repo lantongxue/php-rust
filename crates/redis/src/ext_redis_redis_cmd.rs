@@ -343,7 +343,7 @@ fn smart_str_append_unsigned(
     mut dest: *mut smart_str,
     mut num: zend_ulong,
 ) {
-    unsafe {
+    {
     smart_str_append_unsigned_ex(dest, num, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
@@ -627,7 +627,7 @@ fn print_u32_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut n: uint32_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return print_u64_to_buf(buf, n as uint64_t);
     }
 }

@@ -672,7 +672,7 @@ macro_rules! factory {
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
-            unsafe {
+            {
             bi_factory(execute_data, return_value, $type);
                     }
         }
@@ -889,7 +889,7 @@ macro_rules! no_args_method {
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
-            unsafe {
+            {
             bi_no_args(execute_data, return_value, $f);
                     }
         }
@@ -907,7 +907,7 @@ macro_rules! int32_method {
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
-            unsafe {
+            {
             bi_int32_arg(execute_data, return_value, $f);
                     }
         }

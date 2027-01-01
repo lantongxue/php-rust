@@ -263,7 +263,7 @@ use crate::ext_opcache_jit_zend_jit_vm_helpers::ex_read_ptr as helpa_ex_read_ptr
 
 /// EG(current_execute_data).
 fn helpa_eg_current_execute_data() -> *mut zend_execute_data {
-    unsafe {
+    {
     helpa_eg_read_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data
     }
 }
@@ -275,7 +275,7 @@ fn helpa_eg_exception() -> bool {
 
 /// EX(opline) read.
 fn helpa_ex_opline(mut execute_data: *mut zend_execute_data) -> *const zend_op {
-    unsafe {
+    {
     helpa_ex_read_ptr(execute_data, EX_OPLINE_OFFSET) as *const zend_op
     }
 }
@@ -1470,7 +1470,7 @@ use self::helpa_eg_read_ptr as helpb_eg_ptr;
 
 /// EG(current_execute_data).
 fn helpb_eg_current_execute_data() -> *mut zend_execute_data {
-    unsafe {
+    {
     helpb_eg_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data
     }
 }
@@ -3924,7 +3924,7 @@ use self::helpa_eg_read_ptr as help603a_eg_ptr;
 
 /// EG(current_execute_data).
 fn help603a_eg_current_execute_data() -> *mut zend_execute_data {
-    unsafe {
+    {
     help603a_eg_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data
     }
 }
@@ -4032,7 +4032,7 @@ fn help603a_zstr_h(mut s: *const zend_string) -> zend_ulong {
 
 /// Z_STRLEN_P(zv) / Z_STRVAL_P(zv): through Z_STR_P(zv).
 fn help603a_z_strlen_p(zv: *const zval) -> usize {
-    unsafe {
+    {
     help603a_zstr_len(help603a_z_ptr_p(zv) as *const zend_string)
     }
 }
@@ -5816,7 +5816,7 @@ use self::helpa_eg_read_ptr as help603b_eg_ptr;
 
 /// EG(current_execute_data).
 fn help603b_eg_current_execute_data() -> *mut zend_execute_data {
-    unsafe {
+    {
     help603b_eg_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data
     }
 }

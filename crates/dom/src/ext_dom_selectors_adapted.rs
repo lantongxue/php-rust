@@ -607,7 +607,7 @@ fn lxb_selectors_adapted_has_attr(
     mut node: *const xmlNode,
     mut name: *const ::core::ffi::c_char,
 ) -> bool {
-    unsafe {
+    {
     return !lxb_selectors_adapted_attr(node, name as *const lxb_char_t).is_null();
     }
 }

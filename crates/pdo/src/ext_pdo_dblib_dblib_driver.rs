@@ -787,7 +787,7 @@ fn pdo_dblib_transaction_cmd(
     }
 }
 fn dblib_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
+    {
     return pdo_dblib_transaction_cmd(
         b"BEGIN TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
@@ -795,7 +795,7 @@ fn dblib_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     }
 }
 fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
+    {
     return pdo_dblib_transaction_cmd(
         b"COMMIT TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
@@ -803,7 +803,7 @@ fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     }
 }
 fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
+    {
     return pdo_dblib_transaction_cmd(
         b"ROLLBACK TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,

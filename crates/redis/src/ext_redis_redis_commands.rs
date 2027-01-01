@@ -984,7 +984,7 @@ fn redis_cmd_set_ctx_mode(
 }
 #[inline(always)]
 fn redis_cmd_set_ctx_u64(mut cmd: *mut RedisCmd, mut u64: uint64_t) {
-    unsafe {
+    {
     redis_cmd_set_ctx(cmd, u64 as uintptr_t as *mut ::core::ffi::c_void);
     }
 }

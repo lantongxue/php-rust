@@ -2761,7 +2761,7 @@ fn lxb_html_video_element_interface_destroy_wrapper(
     ) as *mut ::core::ffi::c_void;
     }
 }
-static lxb_html_interface_res_constructors: php_zend_helpers::SyncStatic<php_zend_helpers::SyncStatic<[[lxb_dom_interface_constructor_f; 8]; 198]>> = php_zend_helpers::SyncStatic(php_zend_helpers::SyncStatic(unsafe {
+static lxb_html_interface_res_constructors: php_zend_helpers::SyncStatic<php_zend_helpers::SyncStatic<[[lxb_dom_interface_constructor_f; 8]; 198]>> = php_zend_helpers::SyncStatic(php_zend_helpers::SyncStatic({
     [
         [
             Some(lxb_dom_element_interface_create_wrapper),
@@ -4745,7 +4745,7 @@ static lxb_html_interface_res_constructors: php_zend_helpers::SyncStatic<php_zen
         ],
     ]
 }));
-static lxb_html_interface_res_destructor: php_zend_helpers::SyncStatic<[[lxb_dom_interface_destructor_f; 8]; 198]> = php_zend_helpers::SyncStatic(unsafe {
+static lxb_html_interface_res_destructor: php_zend_helpers::SyncStatic<[[lxb_dom_interface_destructor_f; 8]; 198]> = php_zend_helpers::SyncStatic({
     [
         [
             Some(lxb_dom_element_interface_destroy_wrapper),

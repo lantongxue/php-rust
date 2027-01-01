@@ -934,7 +934,7 @@ pub fn dom_get_prop_checked_offset(
 pub fn dom_element_class_list_zval(
     mut obj: *mut dom_object,
 ) -> *mut zval {
-    unsafe {
+    {
     return dom_get_prop_checked_offset(
         obj,
         1 as uint32_t,

@@ -363,7 +363,7 @@ fn range(
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
-    unsafe {
+    {
     return php_random_range(
         _php_random_algo_with_state {
             algo: &raw const php_random_algo_pcgoneseq128xslrr64,

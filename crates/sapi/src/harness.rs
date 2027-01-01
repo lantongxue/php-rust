@@ -375,7 +375,7 @@ fn capture_write(s: *const c_char, len: usize) -> usize {
 }
 
 pub fn activate_interned_strings() {
-    ACTIVATE_INTERNED.call_once(|| unsafe { zend_interned_strings_activate() });
+    ACTIVATE_INTERNED.call_once(|| { zend_interned_strings_activate() });
 }
 
 // Round 16: the module registry (ReflectionExtension). C keeps a
@@ -777,7 +777,7 @@ fn standard_module_entry() -> *mut c::_zend_module_entry {
         module.deps = deps.as_ptr();
         STANDARD_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { STANDARD_ENTRY.get() }
+    { STANDARD_ENTRY.get() }
 }
 
 // Round 19: the real "Core" module entry (Zend/zend.c,
@@ -812,7 +812,7 @@ fn core_module_entry() -> *mut c::_zend_module_entry {
         module.module_number = CORE_MODULE_NUMBER;
         CORE_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { CORE_ENTRY.get() }
+    { CORE_ENTRY.get() }
 }
 
 // Round 35: the "cli_server" module entry (sapi/cli/php_cli_server.c:491).
@@ -914,7 +914,7 @@ fn cgi_module_entry() -> *mut c::_zend_module_entry {
         module.module_number = CGI_MODULE_NUMBER;
         CGI_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { CGI_ENTRY.get() }
+    { CGI_ENTRY.get() }
 }
 
 fn cli_server_module_entry() -> *mut c::_zend_module_entry {
@@ -929,7 +929,7 @@ fn cli_server_module_entry() -> *mut c::_zend_module_entry {
         module.module_number = CLI_SERVER_MODULE_NUMBER;
         CLI_SERVER_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { CLI_SERVER_ENTRY.get() }
+    { CLI_SERVER_ENTRY.get() }
 }
 
 fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
@@ -8233,7 +8233,7 @@ pub fn run_script_file(
     // Some only for a router dispatch; None everywhere else.
     decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
-    unsafe {
+    {
     run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, None, chdir_to_script, decline, false)
     }
 }

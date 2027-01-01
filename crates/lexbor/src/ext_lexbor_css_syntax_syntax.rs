@@ -288,7 +288,7 @@ use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_creat
 pub(crate) fn lxb_css_rule_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_list_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_list_t>() as size_t,
@@ -300,7 +300,7 @@ pub(crate) fn lxb_css_rule_list_create(
 pub(crate) fn lxb_css_rule_declaration_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_declaration_list_t>() as size_t,

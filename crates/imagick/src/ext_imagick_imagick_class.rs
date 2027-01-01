@@ -18319,7 +18319,7 @@ fn s_add_assoc_str(
     mut key: *const ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     add_assoc_string(
         array,
         key,

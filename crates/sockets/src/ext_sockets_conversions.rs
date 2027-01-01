@@ -1525,7 +1525,7 @@ fn from_zval_write_sockaddr_in(
     mut sockaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    unsafe {
+    {
     from_zval_write_aggregation(
         container,
         sockaddr,
@@ -1539,7 +1539,7 @@ fn to_zval_read_sockaddr_in(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     to_zval_read_aggregation(
         data,
         zv,
@@ -1731,7 +1731,7 @@ fn from_zval_write_sockaddr_in6(
     mut sockaddr6: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    unsafe {
+    {
     from_zval_write_aggregation(
         container,
         sockaddr6,
@@ -1745,7 +1745,7 @@ fn to_zval_read_sockaddr_in6(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     to_zval_read_aggregation(
         data,
         zv,
@@ -1875,7 +1875,7 @@ fn from_zval_write_sockaddr_un(
     mut sockaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    unsafe {
+    {
     from_zval_write_aggregation(
         container,
         sockaddr,
@@ -1889,7 +1889,7 @@ fn to_zval_read_sockaddr_un(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     to_zval_read_aggregation(
         data,
         zv,
@@ -3211,7 +3211,7 @@ pub extern "C" fn from_zval_write_in6_pktinfo(
     mut in6_pktinfo_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    unsafe {
+    {
     from_zval_write_aggregation(
         container,
         in6_pktinfo_c,
@@ -3310,7 +3310,7 @@ pub extern "C" fn from_zval_write_ucred(
     mut ucred_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    unsafe {
+    {
     from_zval_write_aggregation(
         container,
         ucred_c,

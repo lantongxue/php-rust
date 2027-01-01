@@ -31936,7 +31936,7 @@ pub fn ir_needs_thunk(
     code_buffer: *const ir_code_buffer,
     addr: *mut c_void,
 ) -> bool {
-    unsafe {
+    {
     core::mem::size_of::<*mut c_void>() == 8
         && !ir_may_use_32bit_addr(code_buffer as *mut ir_code_buffer, addr)
     }

@@ -10016,7 +10016,7 @@ fn set_ns_prop(
     }
 }
 fn set_xsi_nil(mut node: xmlNodePtr) {
-    unsafe {
+    {
     set_ns_prop(
         node,
         XSI_NAMESPACE.as_ptr() as *mut ::core::ffi::c_char,
@@ -10029,7 +10029,7 @@ fn set_xsi_type(
     mut node: xmlNodePtr,
     mut type_0: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     set_ns_prop(
         node,
         XSI_NAMESPACE.as_ptr() as *mut ::core::ffi::c_char,

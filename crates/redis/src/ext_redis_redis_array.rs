@@ -2217,7 +2217,7 @@ pub fn zim_RedisArray_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     multihost_distribute(
         execute_data,
         return_value,
@@ -2229,7 +2229,7 @@ pub fn zim_RedisArray_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     multihost_distribute(
         execute_data,
         return_value,
@@ -2241,7 +2241,7 @@ pub fn zim_RedisArray_flushdb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     multihost_distribute_flush(
         execute_data,
         return_value,
@@ -2253,7 +2253,7 @@ pub fn zim_RedisArray_flushall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     multihost_distribute_flush(
         execute_data,
         return_value,
@@ -2265,7 +2265,7 @@ pub fn zim_RedisArray_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     multihost_distribute(
         execute_data,
         return_value,
@@ -2277,7 +2277,7 @@ pub fn zim_RedisArray_bgsave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     multihost_distribute(
         execute_data,
         return_value,

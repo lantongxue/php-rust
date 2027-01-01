@@ -8272,7 +8272,7 @@ pub fn zim_DateTime___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_do_date_time_wakeup(
         execute_data,
         return_value,
@@ -8284,7 +8284,7 @@ pub fn zim_DateTimeImmutable___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_do_date_time_wakeup(
         execute_data,
         return_value,

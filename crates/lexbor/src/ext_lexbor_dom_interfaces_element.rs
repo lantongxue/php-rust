@@ -767,7 +767,7 @@ pub fn lxb_dom_element_create(
 pub fn lxb_dom_element_destroy(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
-    unsafe {
+    {
     return lxb_dom_document_destroy_interface(element as *mut ::core::ffi::c_void)
         as *mut lxb_dom_element_t;
     }

@@ -2193,7 +2193,7 @@ fn php_mb_zend_encoding_list_parser(
     mut return_size: *mut size_t,
     mut persistent: bool,
 ) -> zend_result {
-    unsafe {
+    {
     return php_mb_parse_encoding_list(
         encoding_list,
         encoding_list_len,
@@ -6640,7 +6640,7 @@ pub fn zif_mb_strstr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_mb_strstr_variants(execute_data, return_value, MB_STRSTR as ::core::ffi::c_uint);
     }
 }
@@ -6648,7 +6648,7 @@ pub fn zif_mb_strrchr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_mb_strstr_variants(
         execute_data,
         return_value,
@@ -6660,7 +6660,7 @@ pub fn zif_mb_stristr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_mb_strstr_variants(
         execute_data,
         return_value,
@@ -6672,7 +6672,7 @@ pub fn zif_mb_strrichr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_mb_strstr_variants(
         execute_data,
         return_value,
@@ -9282,7 +9282,7 @@ pub fn zif_mb_ucfirst(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_mb_ulcfirst(execute_data, return_value, PHP_UNICODE_CASE_TITLE);
     }
 }
@@ -9290,7 +9290,7 @@ pub fn zif_mb_lcfirst(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_mb_ulcfirst(execute_data, return_value, PHP_UNICODE_CASE_LOWER);
     }
 }
@@ -9748,7 +9748,7 @@ pub fn zif_mb_trim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_do_mb_trim(execute_data, return_value, MB_BOTH_TRIM);
     }
 }
@@ -9756,7 +9756,7 @@ pub fn zif_mb_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_do_mb_trim(execute_data, return_value, MB_LTRIM);
     }
 }
@@ -9764,7 +9764,7 @@ pub fn zif_mb_rtrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_do_mb_trim(execute_data, return_value, MB_RTRIM);
     }
 }

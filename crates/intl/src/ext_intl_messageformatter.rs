@@ -1394,7 +1394,7 @@ fn rewrite_arg(
     if occ.arg_type == ArgType::Int64 {
         let v = value.as_int64();
         if !crate::intl_core::int32_arg_valid(v) {
-            let text = unsafe { format_int64_literal(locale, v) };
+            let text = { format_int64_literal(locale, v) };
             quote_literal(out, &text);
             return;
         }

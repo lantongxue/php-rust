@@ -8451,7 +8451,7 @@ pub fn lxb_css_property_word_spacing_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_type_sr(
         style as *const lxb_css_value_length_type_t,
         cb,
@@ -8481,7 +8481,7 @@ pub fn lxb_css_property_letter_spacing_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_type_sr(
         style as *const lxb_css_value_length_type_t,
         cb,
@@ -8705,7 +8705,7 @@ pub fn lxb_css_property_font_stretch_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_percentage_type_sr(
         style as *const lxb_css_value_percentage_type_t,
         cb,

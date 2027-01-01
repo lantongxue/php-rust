@@ -727,7 +727,7 @@ pub extern "C" fn pdo_find_driver(
     mut name: *const ::core::ffi::c_char,
     mut namelen: ::core::ffi::c_int,
 ) -> *mut pdo_driver_t {
-    unsafe {
+    {
     return zend_hash_str_find_ptr(pdo_driver_hash.as_ptr(), name, namelen as size_t)
         as *mut pdo_driver_t;
     }

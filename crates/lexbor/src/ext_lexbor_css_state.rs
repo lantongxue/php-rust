@@ -647,7 +647,7 @@ fn lxb_css_rule_create(
 fn lxb_css_rule_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_list_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_list_t>() as size_t,
@@ -685,7 +685,7 @@ fn lxb_css_rule_list_append(
 fn lxb_css_rule_style_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_style_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_style_t>() as size_t,
@@ -697,7 +697,7 @@ fn lxb_css_rule_style_create(
 fn lxb_css_rule_bad_style_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_bad_style_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_bad_style_t>() as size_t,
@@ -709,7 +709,7 @@ fn lxb_css_rule_bad_style_create(
 fn lxb_css_rule_declaration_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_declaration_list_t>() as size_t,
@@ -738,7 +738,7 @@ fn lxb_css_rule_declaration_list_append(
 fn lxb_css_rule_declaration_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_t {
-    unsafe {
+    {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_declaration_t>() as size_t,

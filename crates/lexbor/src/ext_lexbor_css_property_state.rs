@@ -3243,7 +3243,7 @@ pub fn lxb_css_property_state_margin(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp(
         parser,
         token,
@@ -3257,7 +3257,7 @@ pub fn lxb_css_property_state_margin_top(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3271,7 +3271,7 @@ pub fn lxb_css_property_state_margin_right(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3285,7 +3285,7 @@ pub fn lxb_css_property_state_margin_bottom(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3299,7 +3299,7 @@ pub fn lxb_css_property_state_margin_left(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3313,7 +3313,7 @@ pub fn lxb_css_property_state_padding(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp(
         parser,
         token,
@@ -3327,7 +3327,7 @@ pub fn lxb_css_property_state_padding_top(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3341,7 +3341,7 @@ pub fn lxb_css_property_state_padding_right(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3355,7 +3355,7 @@ pub fn lxb_css_property_state_padding_bottom(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3369,7 +3369,7 @@ pub fn lxb_css_property_state_padding_left(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,
@@ -3758,7 +3758,7 @@ pub fn lxb_css_property_state_top(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_property_state_mp_top(
         parser,
         token,

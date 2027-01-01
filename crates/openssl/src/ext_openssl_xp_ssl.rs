@@ -2643,7 +2643,7 @@ fn php_openssl_info_callback(
     mut where_0: ::core::ffi::c_int,
     mut ret: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     if php_zend_type_core::flags_any_set(where_0, SSL_CB_HANDSHAKE_START) {
         php_openssl_limit_handshake_reneg(ssl);
     }
@@ -4182,7 +4182,7 @@ fn php_openssl_sockop_read(
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
-    unsafe {
+    {
     return php_openssl_sockop_io(1 as ::core::ffi::c_int, stream, buf, count);
     }
 }
@@ -4191,7 +4191,7 @@ fn php_openssl_sockop_write(
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
-    unsafe {
+    {
     return php_openssl_sockop_io(
         0 as ::core::ffi::c_int,
         stream,

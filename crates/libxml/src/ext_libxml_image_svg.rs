@@ -520,7 +520,7 @@ pub fn php_libxml_svg_image_handle(
 pub fn php_libxml_svg_image_identify(
     mut stream: *mut php_stream,
 ) -> zend_result {
-    unsafe {
+    {
     return php_libxml_svg_image_handle(
         stream,
         ::core::ptr::null_mut::<*mut php_gfxinfo>(),
@@ -552,7 +552,7 @@ static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_
     }
 });
 pub fn php_libxml_register_image_svg_handler() {
-    unsafe {
+    {
     svg_image_type_id.set(php_image_register_handler(&raw const svg_image_handler as *const _));
     }
 }
