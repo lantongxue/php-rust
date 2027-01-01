@@ -335,10 +335,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_remove_by_node(
+pub extern "C" fn lxb_html_tree_open_elements_remove_by_node(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     let mut delta: size_t = 0;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut len: size_t = (*(*tree).open_elements).length;
@@ -363,14 +364,16 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_remove_by_node(
             .wrapping_sub(1);
         break;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_tag_id(
+pub extern "C" fn lxb_html_tree_open_elements_pop_until_tag_id(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
     mut exclude: bool,
 ) {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     while (*(*tree).open_elements).length != 0 as size_t {
@@ -389,11 +392,13 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_tag_id(
         }
         break;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_h123456(
+pub extern "C" fn lxb_html_tree_open_elements_pop_until_h123456(
     mut tree: *mut lxb_html_tree_t,
 ) {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     while (*(*tree).open_elements).length != 0 as size_t {
@@ -411,11 +416,13 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_h123456(
             _ => {}
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_open_elements_pop_until_td_th(
+pub fn lxb_html_tree_open_elements_pop_until_td_th(
     mut tree: *mut lxb_html_tree_t,
 ) {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     while (*(*tree).open_elements).length != 0 as size_t {
@@ -433,13 +440,15 @@ pub unsafe fn lxb_html_tree_open_elements_pop_until_td_th(
             _ => {}
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_node(
+pub extern "C" fn lxb_html_tree_open_elements_pop_until_node(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut exclude: bool,
 ) {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     while (*(*tree).open_elements).length != 0 as size_t {
         (*(*tree).open_elements).length = (*(*tree).open_elements)
@@ -457,14 +466,16 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_node(
         }
         break;
     }
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node(
+pub extern "C" fn lxb_html_tree_open_elements_find_by_node(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut return_pos: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut i: size_t = 0 as size_t;
     while i < (*(*tree).open_elements).length {
@@ -480,13 +491,15 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node(
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node_reverse(
+pub extern "C" fn lxb_html_tree_open_elements_find_by_node_reverse(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut return_pos: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut len: size_t = (*(*tree).open_elements).length;
     while php_zend_type_core::value_is_nonzero(len) {
@@ -502,14 +515,16 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node_reverse(
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_find(
+pub extern "C" fn lxb_html_tree_open_elements_find(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
     mut return_index: *mut size_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut i: size_t = 0 as size_t;
@@ -527,14 +542,16 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find(
         *return_index = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_find_reverse(
+pub extern "C" fn lxb_html_tree_open_elements_find_reverse(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
     mut return_index: *mut size_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut len: size_t = (*(*tree).open_elements).length;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -552,4 +569,5 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_reverse(
         *return_index = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }

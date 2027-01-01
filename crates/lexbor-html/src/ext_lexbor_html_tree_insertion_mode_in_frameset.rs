@@ -525,10 +525,11 @@ fn lxb_html_tree_open_elements_pop(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insertion_mode_in_frameset(
+pub fn lxb_html_tree_insertion_mode_in_frameset(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         if (*token).tag_id == LXB_TAG_FRAMESET as ::core::ffi::c_int as lxb_tag_id_t {
@@ -665,4 +666,5 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_frameset(
         _ => {}
     }
     return true_0 != 0;
+    }
 }

@@ -681,15 +681,17 @@ fn lxb_html_tree_template_insertion_pop(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insertion_mode_in_head(
+pub fn lxb_html_tree_insertion_mode_in_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         return lxb_html_tree_insertion_mode_in_head_closed(tree, token);
     }
     return lxb_html_tree_insertion_mode_in_head_open(tree, token);
+    }
 }
 fn lxb_html_tree_insertion_mode_in_head_open(
     mut tree: *mut lxb_html_tree_t,

@@ -1112,10 +1112,11 @@ fn cluster_slot_sock(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_read_resp(
+pub extern "C" fn cluster_read_resp(
     mut c: *const redisCluster,
     mut status_strings: ::core::ffi::c_int,
 ) -> *mut clusterReply {
+    unsafe {
     return cluster_read_sock_resp(
         (*c).cmd_sock,
         (*c).reply_type,
@@ -1126,6 +1127,7 @@ pub unsafe extern "C" fn cluster_read_resp(
         },
         (*c).reply_len,
     );
+    }
 }
 pub fn cluster_read_sock_resp(
     mut redis_sock: *mut RedisSock,
@@ -1356,10 +1358,11 @@ fn cluster_send_multi(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_send_exec(
+pub extern "C" fn cluster_send_exec(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let retval: ::core::ffi::c_int = cluster_send_slot(
         c,
         slot,
@@ -1376,6 +1379,7 @@ pub unsafe extern "C" fn cluster_send_exec(
         -(1 as ::core::ffi::c_int)
     }) as ::core::ffi::c_schar;
     return retval;
+    }
 }
 pub fn cluster_send_discard(
     mut c: *mut redisCluster,
@@ -1767,11 +1771,12 @@ fn cluster_dl_add_key(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_dist_add_key(
+pub extern "C" fn cluster_dist_add_key(
     mut c: *const redisCluster,
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut dl: *mut clusterDistList = ::core::ptr::null_mut::<clusterDistList>();
     key = redis_key_prefix_zstr((*c).flags, key);
     let slot: ::core::ffi::c_short = cluster_hash_key_zstr(key) as ::core::ffi::c_short;
@@ -1790,17 +1795,21 @@ pub unsafe extern "C" fn cluster_dist_add_key(
     }
     cluster_dl_add_key(dl, key);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_multi_free(mut mc: *mut clusterMultiCmd) {
+pub extern "C" fn cluster_multi_free(mut mc: *mut clusterMultiCmd) {
+    unsafe {
     redis_cmd_free((*mc).cmd);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_multi_add(
+pub extern "C" fn cluster_multi_add(
     mut mc: *mut clusterMultiCmd,
     mut data: *const ::core::ffi::c_char,
     mut data_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*mc).cmd.is_null()) {
         (*mc).cmd = redis_cmd_create(
             ::core::ptr::null_mut::<RedisSock>(),
@@ -1810,15 +1819,18 @@ pub unsafe extern "C" fn cluster_multi_add(
     }
     (*mc).argc += 1;
     redis_cmd_cat_str((*mc).cmd, data, data_len as size_t);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_multi_fini(mut mc: *mut clusterMultiCmd) {
+pub extern "C" fn cluster_multi_fini(mut mc: *mut clusterMultiCmd) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*mc).cmd.is_null()) {
         (*mc).cmd = redis_cmd_create(
             ::core::ptr::null_mut::<RedisSock>(),
             (*mc).kw,
             (*mc).kw_len as size_t,
         );
+    }
     }
 }
 fn cluster_set_err(
@@ -2670,12 +2682,13 @@ fn slot_range_list_clone(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_create(
+pub extern "C" fn cluster_create(
     mut timeout: ::core::ffi::c_double,
     mut read_timeout: ::core::ffi::c_double,
     mut failover: ::core::ffi::c_int,
     mut persistent: ::core::ffi::c_int,
 ) -> *mut redisCluster {
+    unsafe {
     let mut c: *mut redisCluster = ::core::ptr::null_mut::<redisCluster>();
     c = _ecalloc(1 as size_t, ::core::mem::size_of::<redisCluster>() as size_t)
         as *mut redisCluster;
@@ -2844,12 +2857,14 @@ pub unsafe extern "C" fn cluster_create(
         false,
     );
     return c;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_free(
+pub extern "C" fn cluster_free(
     mut c: *mut redisCluster,
     mut free_ctx: ::core::ffi::c_int,
 ) {
+    unsafe {
     cluster_disconnect(c, 0 as ::core::ffi::c_int);
     if !(*(*c).flags).prefix.is_null() {
         zend_string_release((*(*c).flags).prefix as *mut zend_string);
@@ -2875,6 +2890,7 @@ pub unsafe extern "C" fn cluster_free(
     }
     if php_zend_type_core::value_is_nonzero(free_ctx) {
         _efree(c as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn cluster_cache_create(
@@ -3065,10 +3081,11 @@ pub fn cluster_cache_free(mut rcc: *mut redisCachedCluster) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_init_cache(
+pub extern "C" fn cluster_init_cache(
     mut c: *mut redisCluster,
     mut cc: *const redisCachedCluster,
 ) {
+    unsafe {
     let mut sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     let mut mnode: *mut redisClusterNode = ::core::ptr::null_mut::<redisClusterNode>();
     let mut slave: *mut redisClusterNode = ::core::ptr::null_mut::<redisClusterNode>();
@@ -3289,13 +3306,15 @@ pub unsafe extern "C" fn cluster_init_cache(
         i = i.wrapping_add(1);
     }
     _efree(map as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_init_seeds(
+pub extern "C" fn cluster_init_seeds(
     mut c: *mut redisCluster,
     mut seeds: *const *mut zend_string,
     mut nseeds: uint32_t,
 ) {
+    unsafe {
     let mut sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     let mut seed: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -3349,11 +3368,13 @@ pub unsafe extern "C" fn cluster_init_seeds(
         i += 1;
     }
     _efree(map as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_map_keyspace(
+pub extern "C" fn cluster_map_keyspace(
     mut c: *mut redisCluster,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut seed: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     let mut slots: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut mapped: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3413,6 +3434,7 @@ pub unsafe extern "C" fn cluster_map_keyspace(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 fn cluster_set_redirection(
     mut c: *mut redisCluster,
@@ -3585,10 +3607,11 @@ fn cluster_check_response(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_disconnect(
+pub extern "C" fn cluster_disconnect(
     mut c: *mut redisCluster,
     mut force: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut node: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut slave: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut __ht: *const HashTable = (*c).nodes;
@@ -3645,6 +3668,7 @@ pub unsafe extern "C" fn cluster_disconnect(
         }
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 pub fn cluster_set_read_timeout(mut c: *mut redisCluster) {
@@ -3730,9 +3754,10 @@ pub fn cluster_set_read_timeout(mut c: *mut redisCluster) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_reconnect(
+pub extern "C" fn cluster_reconnect(
     mut c: *mut redisCluster,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut node: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut slave: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut socks: *mut *mut RedisSock = ::core::ptr::null_mut::<*mut RedisSock>();
@@ -3861,6 +3886,7 @@ pub unsafe extern "C" fn cluster_reconnect(
     }
     _efree(socks as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
 fn cluster_dist_write(
     mut c: *mut redisCluster,
@@ -4289,9 +4315,10 @@ fn cluster_update_slot(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_abort_exec(
+pub extern "C" fn cluster_abort_exec(
     mut c: *mut redisCluster,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fi: *const clusterFoldItem = (*c).multi_head;
     while php_zend_type_core::ptr_is_present(fi.is_null()) {
         if (*cluster_slot_master_sock(c, (*fi).slot)).mode as ::core::ffi::c_int == MULTI
@@ -4311,13 +4338,15 @@ pub unsafe extern "C" fn cluster_abort_exec(
     }
     (*(*c).flags).mode = ATOMIC as ::core::ffi::c_short;
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_find_slot(
+pub extern "C" fn cluster_find_slot(
     mut c: *const redisCluster,
     mut host: *const ::core::ffi::c_char,
     mut port: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_short {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < REDIS_CLUSTER_SLOTS {
@@ -4338,15 +4367,17 @@ pub unsafe extern "C" fn cluster_find_slot(
         i += 1;
     }
     return -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_send_slot(
+pub extern "C" fn cluster_send_slot(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *const ::core::ffi::c_char,
     mut cmd_len: ::core::ffi::c_int,
     mut rtype: REDIS_REPLY_TYPE,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (slot as ::core::ffi::c_int) < 0 as ::core::ffi::c_int
         || slot as ::core::ffi::c_int >= REDIS_CLUSTER_SLOTS
         || cluster_slot(&*(c), slot as ::core::ffi::c_ushort).is_null()
@@ -4402,14 +4433,16 @@ pub unsafe extern "C" fn cluster_send_slot(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_send_command(
+pub extern "C" fn cluster_send_command(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *const ::core::ffi::c_char,
     mut cmd_len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_short {
+    unsafe {
     let mut resp: ::core::ffi::c_int = 0;
     let mut timedout: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (slot as ::core::ffi::c_int) < 0 as ::core::ffi::c_int
@@ -4554,6 +4587,7 @@ pub unsafe extern "C" fn cluster_send_command(
     }
     (*c).redir_type = REDIR_NONE;
     return 0 as ::core::ffi::c_short;
+    }
 }
 pub fn cluster_bulk_raw_resp(
     mut execute_data: *mut zend_execute_data,
@@ -6028,13 +6062,14 @@ fn cluster_gen_mbulk_resp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_scan_resp(
+pub extern "C" fn cluster_scan_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
     mut type_0: REDIS_SCAN_TYPE,
     mut cursor: *mut uint64_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pit: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -6084,6 +6119,7 @@ pub unsafe extern "C" fn cluster_scan_resp(
     } else {
         FAILURE as ::core::ffi::c_int
     };
+    }
 }
 pub fn cluster_info_resp(
     mut execute_data: *mut zend_execute_data,

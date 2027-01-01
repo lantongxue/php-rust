@@ -1004,7 +1004,8 @@ pub fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char {
     return g_shared_model.get();
     }
 #[no_mangle]
-pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
+pub extern "C" fn zend_accel_shared_protect(mut protected: bool) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent((*smm_shared_globals.as_ptr()).is_null()) {
         return;
@@ -1022,6 +1023,7 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
             mode,
         );
         i += 1;
+    }
     }
 }
 pub fn zend_accel_in_shm(mut ptr: *mut ::core::ffi::c_void) -> bool {

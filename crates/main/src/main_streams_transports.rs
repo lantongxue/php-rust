@@ -450,10 +450,11 @@ static xport_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::Syn
 pub extern "C" fn php_stream_xport_get_hash() -> *mut HashTable {
     return xport_hash.as_ptr();
 }
-pub unsafe fn php_stream_xport_register(
+pub fn php_stream_xport_register(
     mut protocol: *const ::core::ffi::c_char,
     mut factory: php_stream_transport_factory,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut str: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         protocol,
         strlen(protocol),
@@ -466,6 +467,7 @@ pub unsafe fn php_stream_xport_register(
     );
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn php_stream_xport_unregister(
     mut protocol: *const ::core::ffi::c_char,

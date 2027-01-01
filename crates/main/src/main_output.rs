@@ -762,11 +762,14 @@ pub fn php_output_deactivate() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_output_set_status(mut status: ::core::ffi::c_int) {
+pub extern "C" fn php_output_set_status(mut status: ::core::ffi::c_int) {
+    unsafe {
     (*output_globals.as_ptr()).flags =
         (*output_globals.as_ptr()).flags & !(0xf as ::core::ffi::c_int) | status & 0xf as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_output_get_status() -> ::core::ffi::c_int {
+pub fn php_output_get_status() -> ::core::ffi::c_int {
+    unsafe {
     return ((*output_globals.as_ptr()).flags
         | (if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
             PHP_OUTPUT_ACTIVE
@@ -779,6 +782,7 @@ pub unsafe fn php_output_get_status() -> ::core::ffi::c_int {
             0 as ::core::ffi::c_int
         }))
         & 0xff as ::core::ffi::c_int;
+    }
 }
 pub fn php_output_write_unbuffered(
     mut str: *const ::core::ffi::c_char,
@@ -792,10 +796,11 @@ pub fn php_output_write_unbuffered(
     }
 }
 #[no_mangle]
-pub unsafe fn php_output_write(
+pub fn php_output_write(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     if php_zend_type_core::flags_any_set((*output_globals.as_ptr()).flags, PHP_OUTPUT_ACTIVATED) {
         php_output_op(PHP_OUTPUT_HANDLER_WRITE, str, len);
         return len;
@@ -804,6 +809,7 @@ pub unsafe fn php_output_write(
         return 0 as size_t;
     }
     return (*php_output_direct.as_ptr()).expect("non-null function pointer")(str, len);
+    }
 }
 pub fn php_output_flush() -> zend_result {
     unsafe {
@@ -882,14 +888,18 @@ pub fn php_output_end() -> zend_result {
     return FAILURE;
     }
 #[no_mangle]
-pub unsafe extern "C" fn php_output_end_all() {
+pub extern "C" fn php_output_end_all() {
+    unsafe {
     while php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) && php_output_stack_pop(PHP_OUTPUT_POP_FORCE) != 0 {}
+    }
 }
-pub unsafe fn php_output_discard() -> zend_result {
+pub fn php_output_discard() -> zend_result {
+    unsafe {
     if php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 pub fn php_output_discard_all() {
     unsafe {

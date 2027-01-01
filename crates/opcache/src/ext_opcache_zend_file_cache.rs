@@ -5942,15 +5942,18 @@ static file_cache_validate_success_script: php_zend_helpers::SyncCell<zend_persi
     },
 });
 #[no_mangle]
-pub unsafe extern "C" fn zend_file_cache_script_load(
+pub extern "C" fn zend_file_cache_script_load(
     mut file_handle: *mut zend_file_handle,
 ) -> *mut zend_persistent_script {
+    unsafe {
     return zend_file_cache_script_load_ex(file_handle, false_0 != 0);
+    }
 }
-pub unsafe fn zend_file_cache_script_load_ex(
+pub fn zend_file_cache_script_load_ex(
     mut file_handle: *mut zend_file_handle,
     mut validate_only: bool,
 ) -> *mut zend_persistent_script {
+    unsafe {
     let mut current_block: u64;
     let mut full_path: *mut zend_string = (*file_handle).opened_path as *mut zend_string;
     let mut fd: ::core::ffi::c_int = 0;
@@ -6248,6 +6251,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 }
             }
         }
+    }
     }
 }
 pub fn zend_file_cache_invalidate(mut full_path: *mut zend_string) {

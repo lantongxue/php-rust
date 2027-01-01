@@ -869,9 +869,10 @@ fn ra_find_name(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ra_load_array(
+pub extern "C" fn ra_load_array(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut RedisArray {
+    unsafe {
     let mut z_data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1406,6 +1407,7 @@ pub unsafe extern "C" fn ra_load_array(
     zval_ptr_dtor_nogc(&raw mut z_dist);
     zval_ptr_dtor_nogc(&raw mut z_fun);
     return ra;
+    }
 }
 fn ra_points_cmp(
     mut v1: *const ::core::ffi::c_void,
@@ -1503,7 +1505,7 @@ fn ra_make_continuum(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ra_make_array(
+pub extern "C" fn ra_make_array(
     mut hosts: *mut HashTable,
     mut z_fun: *mut zval,
     mut z_dist: *mut zval,
@@ -1519,6 +1521,7 @@ pub unsafe extern "C" fn ra_make_array(
     mut user: *mut zend_string,
     mut pass: *mut zend_string,
 ) -> *mut RedisArray {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut count: ::core::ffi::c_int = 0;
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
@@ -1730,6 +1733,7 @@ pub unsafe extern "C" fn ra_make_array(
         (*ra).continuum = ra_make_continuum((*ra).hosts, (*ra).count);
     }
     return ra;
+    }
 }
 fn ra_call_extractor(
     mut ra: *mut RedisArray,
@@ -1882,12 +1886,13 @@ fn ra_call_distributor(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ra_find_node(
+pub extern "C" fn ra_find_node(
     mut ra: *mut RedisArray,
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut out_pos: *mut ::core::ffi::c_int,
 ) -> *mut zval {
+    unsafe {
     let mut pos: ::core::ffi::c_int = 0;
     let mut out: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     out = ra_extract_key(ra, key, key_len);
@@ -2134,12 +2139,14 @@ pub unsafe extern "C" fn ra_find_node(
         *out_pos = pos;
     }
     return (*ra).redis.offset(pos as isize) as *mut zval;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ra_find_node_by_name(
+pub extern "C" fn ra_find_node_by_name(
     mut ra: *mut RedisArray,
     mut host: *mut zend_string,
 ) -> *mut zval {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*ra).count {
@@ -2149,6 +2156,7 @@ pub unsafe extern "C" fn ra_find_node_by_name(
         i += 1;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
 pub fn ra_index_multi(
     mut z_redis: *mut zval,
@@ -2635,11 +2643,12 @@ pub fn ra_index_unwatch(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ra_is_write_cmd(
+pub extern "C" fn ra_is_write_cmd(
     mut ra: *mut RedisArray,
     mut cmd: *const ::core::ffi::c_char,
     mut cmd_len: ::core::ffi::c_int,
 ) -> zend_bool {
+    unsafe {
     let mut ret: zend_bool = false;
     let mut i: ::core::ffi::c_int = 0;
     let mut cmd_up: *mut ::core::ffi::c_char = (if false {
@@ -2743,6 +2752,7 @@ pub unsafe extern "C" fn ra_is_write_cmd(
     ret = zend_hash_str_exists((*ra).pure_cmds, cmd_up, cmd_len as size_t) as zend_bool;
     _efree(cmd_up as *mut ::core::ffi::c_void);
     return !ret;
+    }
 }
 fn ra_get_key_type(
     mut z_redis: *mut zval,
@@ -3970,11 +3980,12 @@ fn ra_rehash_server(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ra_rehash(
+pub extern "C" fn ra_rehash(
     mut ra: *mut RedisArray,
     mut z_cb: *mut zend_fcall_info,
     mut z_cb_cache: *mut zend_fcall_info_cache,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent((*ra).prev.is_null()) {
         return;
@@ -3990,6 +4001,7 @@ pub unsafe extern "C" fn ra_rehash(
             z_cb_cache,
         );
         i += 1;
+    }
     }
 }
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

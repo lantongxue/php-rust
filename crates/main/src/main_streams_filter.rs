@@ -336,12 +336,14 @@ static stream_filters_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_hel
 pub extern "C" fn php_get_stream_filters_hash_global() -> *mut HashTable {
     return stream_filters_hash.as_ptr();
 }
-pub unsafe fn _php_get_stream_filters_hash() -> *mut HashTable {
+pub fn _php_get_stream_filters_hash() -> *mut HashTable {
+    unsafe {
     return if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_filters.is_null()) {
         (*file_globals.as_ptr()).stream_filters
     } else {
         stream_filters_hash.as_ptr()
     };
+    }
 }
 pub fn php_stream_filter_register_factory(
     mut filterpattern: *const ::core::ffi::c_char,
@@ -894,11 +896,12 @@ pub fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_filter_create(
+pub extern "C" fn php_stream_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut filter_hash: *mut HashTable = if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_filters.is_null()) {
         (*file_globals.as_ptr()).stream_filters
     } else {
@@ -970,6 +973,7 @@ pub unsafe extern "C" fn php_stream_filter_create(
         }
     }
     return filter;
+    }
 }
 pub fn _php_stream_filter_alloc(
     mut fops: *const php_stream_filter_ops,
@@ -1219,10 +1223,11 @@ pub fn php_stream_filter_append_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_filter_append(
+pub extern "C" fn _php_stream_filter_append(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
 ) {
+    unsafe {
     if php_stream_filter_append_ex(chain, filter) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
     {
@@ -1233,6 +1238,7 @@ pub unsafe extern "C" fn _php_stream_filter_append(
             (*(*filter).prev).next = ::core::ptr::null_mut::<php_stream_filter>();
             (*chain).tail = (*filter).prev;
         }
+    }
     }
 }
 pub fn _php_stream_filter_flush(

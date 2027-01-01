@@ -564,7 +564,8 @@ fn php_ini_displayer_cb(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry) {
+pub extern "C" fn display_ini_entries(mut module: *mut zend_module_entry) {
+    unsafe {
     let mut module_number: ::core::ffi::c_int = 0;
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut first: bool = true;
@@ -646,6 +647,7 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
     }
     if !first {
         php_info_print_table_end();
+    }
     }
 }
 pub fn config_zval_dtor(mut zvalue: *mut zval) {
@@ -1736,10 +1738,11 @@ pub fn php_ini_has_per_dir_config() -> bool {
     return has_per_dir_config.get();
     }
 #[no_mangle]
-pub unsafe extern "C" fn php_ini_activate_per_dir_config(
+pub extern "C" fn php_ini_activate_per_dir_config(
     mut path: *mut ::core::ffi::c_char,
     mut path_len: size_t,
 ) {
+    unsafe {
     let mut tmp2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if path_len > MAXPATHLEN as size_t {
@@ -1761,21 +1764,26 @@ pub unsafe extern "C" fn php_ini_activate_per_dir_config(
             ptr = ptr.offset(1);
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_ini_has_per_host_config() -> bool {
+pub extern "C" fn php_ini_has_per_host_config() -> bool {
+    unsafe {
     return has_per_host_config.get();
+    }
 }
-pub unsafe fn php_ini_activate_per_host_config(
+pub fn php_ini_activate_per_host_config(
     mut host: *const ::core::ffi::c_char,
     mut host_len: size_t,
 ) {
+    unsafe {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::value_is_nonzero(has_per_host_config.get() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(host.is_null()) && php_zend_type_core::value_is_nonzero(host_len) {
         tmp = zend_hash_str_find(configuration_hash.as_ptr(), host, host_len) as *mut zval;
         if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             php_ini_activate_config((*tmp).value.arr, PHP_INI_SYSTEM, PHP_INI_STAGE_ACTIVATE);
         }
+    }
     }
 }
 pub fn cfg_get_entry_ex(mut name: *mut zend_string) -> *mut zval {

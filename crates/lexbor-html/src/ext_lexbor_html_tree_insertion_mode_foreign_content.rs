@@ -854,10 +854,11 @@ fn lxb_html_tree_insertion_mode_foreign_content_all(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
+pub extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         match (*token).tag_id {
@@ -893,6 +894,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
             );
         }
     };
+    }
 }
 fn run_static_initializers() {
 }

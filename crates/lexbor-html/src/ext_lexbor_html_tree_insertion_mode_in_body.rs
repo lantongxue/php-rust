@@ -872,10 +872,11 @@ fn lxb_html_tree_insertion_mode_in_body_text(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_text_append(
+pub extern "C" fn lxb_html_tree_insertion_mode_in_body_text_append(
     mut tree: *mut lxb_html_tree_t,
     mut str: *mut lexbor_str_t,
 ) -> lxb_status_t {
+    unsafe {
     (*tree).status = lxb_html_tree_active_formatting_reconstruct_elements(tree);
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return (*tree).status;
@@ -903,6 +904,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_text_append(
         return (*tree).status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_html_tree_insertion_mode_in_body_comment(
@@ -2706,10 +2708,11 @@ fn lxb_html_tree_insertion_mode_in_body_anything_else_closed(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insertion_mode_in_body(
+pub fn lxb_html_tree_insertion_mode_in_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         match (*token).tag_id {
@@ -2807,4 +2810,5 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_body(
         }
         _ => return lxb_html_tree_insertion_mode_in_body_anything_else(tree, token),
     };
+    }
 }

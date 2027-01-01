@@ -2500,10 +2500,11 @@ fn zend_get_stream_timestamp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_file_handle_timestamp(
+pub extern "C" fn zend_get_file_handle_timestamp(
     mut file_handle: *mut zend_file_handle,
     mut size: *mut size_t,
 ) -> accel_time_t {
+    unsafe {
     let mut statbuf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
         st_ino: 0,
@@ -2668,6 +2669,7 @@ pub unsafe extern "C" fn zend_get_file_handle_timestamp(
         *size = statbuf.st_size as size_t;
     }
     return statbuf.st_mtim.tv_sec as accel_time_t;
+    }
 }
 #[inline]
 fn do_validate_timestamps(
@@ -2782,10 +2784,11 @@ pub fn validate_timestamp_and_record(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn validate_timestamp_and_record_ex(
+pub extern "C" fn validate_timestamp_and_record_ex(
     mut persistent_script: *mut zend_persistent_script,
     mut file_handle: *mut zend_file_handle,
 ) -> zend_result {
+    unsafe {
     if (*accel_globals.as_ptr()).accel_directives.protect_memory {
         zend_accel_shared_protect(false_0 != 0);
     }
@@ -2795,6 +2798,7 @@ pub unsafe extern "C" fn validate_timestamp_and_record_ex(
         zend_accel_shared_protect(true_0 != 0);
     }
     return ret;
+    }
 }
 pub fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_string {
     unsafe {
@@ -4131,10 +4135,11 @@ fn check_persistent_script_access(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn persistent_compile_file(
+pub extern "C" fn persistent_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut persistent_script: *mut zend_persistent_script =
         ::core::ptr::null_mut::<zend_persistent_script>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4694,6 +4699,7 @@ pub unsafe extern "C" fn persistent_compile_file(
         );
     }
     return zend_accel_load_script(persistent_script, from_shared_memory as ::core::ffi::c_int);
+    }
 }
 #[inline(always)]
 fn zend_accel_inheritance_cache_find(

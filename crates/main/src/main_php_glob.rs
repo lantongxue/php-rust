@@ -127,12 +127,13 @@ pub const PHP_GLOB_LIMIT_MALLOC: ::core::ffi::c_int = 65536 as ::core::ffi::c_in
 pub const PHP_GLOB_LIMIT_STAT: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
 pub const PHP_GLOB_LIMIT_READDIR: ::core::ffi::c_int = 16384 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn php_glob(
+pub extern "C" fn php_glob(
     mut pattern: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
     mut errfunc: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut patnext: *const uint8_t = ::core::ptr::null::<uint8_t>();
     let mut c: ::core::ffi::c_int = 0;
     let mut bufnext: *mut Char = ::core::ptr::null_mut::<Char>();
@@ -213,6 +214,7 @@ pub unsafe extern "C" fn php_glob(
     } else {
         return glob0(&raw mut patbuf as *mut Char, pglob, &raw mut limit);
     };
+    }
 }
 fn globexp1(
     mut pattern: *const Char,
@@ -1332,7 +1334,8 @@ fn match_0(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
+pub extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
+    unsafe {
     let mut i: size_t = 0;
     let mut pp: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_present((*pglob).gl_pathv.is_null()) {
@@ -1358,6 +1361,7 @@ pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
         }
         free((*pglob).gl_statv as *mut ::core::ffi::c_void);
         (*pglob).gl_statv = ::core::ptr::null_mut::<*mut zend_stat_t>();
+    }
     }
 }
 fn g_opendir(mut str: *mut Char, mut pglob: *mut php_glob_t) -> *mut DIR {

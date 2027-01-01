@@ -430,10 +430,11 @@ pub(crate) fn lxb_html_tree_open_elements_first(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insertion_mode_after_body(
+pub fn lxb_html_tree_insertion_mode_after_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut current_block_29: u64;
     match (*token).tag_id {
         4 => {
@@ -503,4 +504,5 @@ pub unsafe fn lxb_html_tree_insertion_mode_after_body(
         }
     }
     return true_0 != 0;
+    }
 }

@@ -1734,10 +1734,11 @@ pub fn php_socket_error_str(mut err: ::core::ffi::c_long) -> *mut zend_string {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
+pub extern "C" fn _php_stream_sock_open_from_socket(
     mut socket_0: php_socket_t,
     mut persistent_id: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut sock: *mut php_netstream_data_t = ::core::ptr::null_mut::<php_netstream_data_t>();
     sock = (if if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
@@ -1847,6 +1848,7 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
         (*stream).flags |= PHP_STREAM_FLAG_AVOID_BLOCKING as uint32_t;
     }
     return stream;
+    }
 }
 pub fn _php_stream_sock_open_host(
     mut host: *const ::core::ffi::c_char,

@@ -1062,13 +1062,14 @@ fn redis_cmd_cat_channel_zval(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_empty_cmd(
+pub extern "C" fn redis_empty_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -1084,12 +1085,14 @@ pub unsafe extern "C" fn redis_empty_cmd(
     cmd = redis_cmd_create(redis_sock, kw, kw_len);
     redis_cmd_randslot(cmd);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_build_raw_cmd(
+pub extern "C" fn redis_build_raw_cmd(
     mut z_args: *const zval,
     mut argc: ::core::ffi::c_int,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut i: ::core::ffi::c_int = 0;
     if zval_get_type(z_args.offset(0 as ::core::ffi::c_int as isize) as *const zval)
@@ -1140,12 +1143,14 @@ pub unsafe extern "C" fn redis_build_raw_cmd(
         i += 1;
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_build_script_cmd(
+pub extern "C" fn redis_build_script_cmd(
     mut argc: ::core::ffi::c_int,
     mut z_args: *mut zval,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut current_block: u64;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut i: ::core::ffi::c_int = 0;
@@ -1329,15 +1334,17 @@ pub unsafe extern "C" fn redis_build_script_cmd(
         }
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_opt_str_cmd(
+pub extern "C" fn redis_opt_str_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1414,15 +1421,17 @@ pub unsafe extern "C" fn redis_opt_str_cmd(
         redis_cmd_cat_zstr(cmd, arg);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_str_cmd(
+pub extern "C" fn redis_str_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1496,15 +1505,17 @@ pub unsafe extern "C" fn redis_str_cmd(
     cmd = redis_cmd_create(redis_sock, kw, kw_len);
     redis_cmd_cat_zstr(cmd, arg);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_long_val_cmd(
+pub extern "C" fn redis_key_long_val_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut expire: zend_long = 0;
     let mut z_val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1644,15 +1655,17 @@ pub unsafe extern "C" fn redis_key_long_val_cmd(
         expire,
         z_val,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_long_str_cmd(
+pub extern "C" fn redis_key_long_str_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lval: zend_long = 0;
@@ -1798,15 +1811,17 @@ pub unsafe extern "C" fn redis_key_long_str_cmd(
     redis_cmd_cat_long(cmd, lval);
     redis_cmd_cat_zstr(cmd, val);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_kv_cmd(
+pub extern "C" fn redis_kv_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1909,15 +1924,17 @@ pub unsafe extern "C" fn redis_kv_cmd(
         key,
         zv,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_str_cmd(
+pub extern "C" fn redis_key_str_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2029,15 +2046,17 @@ pub unsafe extern "C" fn redis_key_str_cmd(
         key,
         val,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_str_str_cmd(
+pub extern "C" fn redis_key_str_str_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2182,15 +2201,17 @@ pub unsafe extern "C" fn redis_key_str_str_cmd(
     redis_cmd_cat_zstr(cmd, str1);
     redis_cmd_cat_zstr(cmd, str2);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_key_cmd(
+pub extern "C" fn redis_key_key_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -2303,15 +2324,17 @@ pub unsafe extern "C" fn redis_key_key_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_long_cmd(
+pub extern "C" fn redis_key_long_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lval: zend_long = 0 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2424,15 +2447,17 @@ pub unsafe extern "C" fn redis_key_long_cmd(
         key,
         lval,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_long_long_cmd(
+pub extern "C" fn redis_long_long_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut l1: zend_long = 0 as zend_long;
     let mut l2: zend_long = 0 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2546,15 +2571,17 @@ pub unsafe extern "C" fn redis_long_long_cmd(
         l1,
         l2,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_long_long_cmd(
+pub extern "C" fn redis_key_long_long_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut val1: zend_long = 0;
     let mut val2: zend_long = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2704,15 +2731,17 @@ pub unsafe extern "C" fn redis_key_long_long_cmd(
         val1,
         val2,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_cmd(
+pub extern "C" fn redis_key_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2789,13 +2818,15 @@ pub unsafe extern "C" fn redis_key_cmd(
         b"K\0" as *const u8 as *const ::core::ffi::c_char,
         key,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_failover_cmd(
+pub extern "C" fn redis_failover_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut abort: zend_bool = false;
     let mut force: zend_bool = false;
     let mut timeout: zend_long = 0 as zend_long;
@@ -3090,15 +3121,17 @@ pub unsafe extern "C" fn redis_failover_cmd(
         redis_cmd_cat_long(cmd, timeout);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_flush_cmd(
+pub extern "C" fn redis_flush_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut sync: zend_bool = false;
     let mut is_null: zend_bool = true;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -3191,15 +3224,17 @@ pub unsafe extern "C" fn redis_flush_cmd(
         }
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_dbl_cmd(
+pub extern "C" fn redis_key_dbl_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3312,25 +3347,29 @@ pub unsafe extern "C" fn redis_key_dbl_cmd(
         key,
         val,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_scan_cmd_create(
+pub extern "C" fn redis_scan_cmd_create(
     mut redis_sock: *mut RedisSock,
     mut type_0: REDIS_SCAN_TYPE,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_cmd_create(
         redis_sock,
         keywords[type_0 as usize].str_0,
         keywords[type_0 as usize].len,
     );
+    }
 }
-pub unsafe fn redis_scan_cmd_append(
+pub fn redis_scan_cmd_append(
     mut cmd: *mut RedisCmd,
     mut cursor: uint64_t,
     mut pat: *const ::core::ffi::c_char,
     mut pat_len: size_t,
     mut count: zend_long,
 ) {
+    unsafe {
     redis_cmd_cat_u64(cmd, cursor);
     if php_zend_type_core::value_is_nonzero(count) {
         redis_cmd_cat_str(
@@ -3350,9 +3389,10 @@ pub unsafe fn redis_scan_cmd_append(
         );
         redis_cmd_cat_str(cmd, pat, pat_len);
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_fmt_scan_cmd(
+pub extern "C" fn redis_fmt_scan_cmd(
     mut redis_sock: *mut RedisSock,
     mut type_0: REDIS_SCAN_TYPE,
     mut key: *const ::core::ffi::c_char,
@@ -3362,6 +3402,7 @@ pub unsafe extern "C" fn redis_fmt_scan_cmd(
     mut pat_len: ::core::ffi::c_int,
     mut count: ::core::ffi::c_long,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut cmd: *mut RedisCmd = redis_scan_cmd_create(redis_sock, type_0);
     if type_0 as ::core::ffi::c_uint
         != TYPE_SCAN as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3372,6 +3413,7 @@ pub unsafe extern "C" fn redis_fmt_scan_cmd(
     }
     redis_scan_cmd_append(cmd, it, pat, pat_len as size_t, count as zend_long);
     return cmd;
+    }
 }
 fn redis_get_zcmd_options(
     mut dst: *mut redisZcmdOptions,
@@ -3763,13 +3805,14 @@ fn validate_zlex_arg_zval(mut z: *const zval) -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zrange_cmd(
+pub extern "C" fn redis_zrange_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut zoptions: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zstart: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zend: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4142,6 +4185,7 @@ pub unsafe extern "C" fn redis_zrange_cmd(
             REDIS_CTX_DEFAULT as ::core::ffi::c_int
         }) as RedisCtxMode);
     return cmd;
+    }
 }
 fn redis_build_config_get_cmd(
     mut redis_sock: *mut RedisSock,
@@ -4346,11 +4390,12 @@ fn redis_build_config_set_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_config_cmd(
+pub extern "C" fn redis_config_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -4550,13 +4595,15 @@ pub unsafe extern "C" fn redis_config_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_function_cmd(
+pub extern "C" fn redis_function_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4968,15 +5015,17 @@ pub unsafe extern "C" fn redis_function_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_fcall_cmd(
+pub extern "C" fn redis_fcall_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut args: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut fn_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5182,13 +5231,15 @@ pub unsafe extern "C" fn redis_fcall_cmd(
         redis_cmd_randslot(cmd);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zrandmember_cmd(
+pub extern "C" fn redis_zrandmember_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut withscores: zend_bool = false;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zstr: *const zend_string = ::core::ptr::null::<zend_string>();
@@ -5401,13 +5452,15 @@ pub unsafe extern "C" fn redis_zrandmember_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zdiff_cmd(
+pub extern "C" fn redis_zdiff_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut z_keys: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_opts: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_key: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5584,6 +5637,7 @@ pub unsafe extern "C" fn redis_zdiff_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     return cmd;
+    }
 }
 fn redis_cmd_cat_score(
     mut cmd: *mut RedisCmd,
@@ -5657,13 +5711,14 @@ fn redis_cmd_cat_score(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_intercard_cmd(
+pub extern "C" fn redis_intercard_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut limit: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -5825,15 +5880,17 @@ pub unsafe extern "C" fn redis_intercard_cmd(
         redis_cmd_cat_long(cmd, limit);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_replicaof_cmd(
+pub extern "C" fn redis_replicaof_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut port: zend_long = 6379 as zend_long;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -5968,15 +6025,17 @@ pub unsafe extern "C" fn redis_replicaof_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zinterunion_cmd(
+pub extern "C" fn redis_zinterunion_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut z_keys: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_weights: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_opts: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6238,13 +6297,15 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zdiffstore_cmd(
+pub extern "C" fn redis_zdiffstore_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut nkeys: zend_ulong = 0;
@@ -6394,15 +6455,17 @@ pub unsafe extern "C" fn redis_zdiffstore_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zinterunionstore_cmd(
+pub extern "C" fn redis_zinterunionstore_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut weights: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -6724,13 +6787,15 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
         redis_cmd_cat_zstr(cmd, agg);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_pubsub_cmd(
+pub extern "C" fn redis_pubsub_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut channels: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pattern: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -6955,15 +7020,17 @@ pub unsafe extern "C" fn redis_pubsub_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_subscribe_cmd(
+pub extern "C" fn redis_subscribe_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut z_arr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_chan: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ht_chan: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -7176,15 +7243,17 @@ pub unsafe extern "C" fn redis_subscribe_cmd(
         redis_cmd_randslot(cmd);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_unsubscribe_cmd(
+pub extern "C" fn redis_unsubscribe_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut sctx: *mut subscribeContext = ::core::ptr::null_mut::<subscribeContext>();
     let mut channels: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut channel: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -7293,15 +7362,17 @@ pub unsafe extern "C" fn redis_unsubscribe_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zrangebylex_cmd(
+pub extern "C" fn redis_zrangebylex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut min: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut max: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -7554,15 +7625,17 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
         redis_cmd_cat_long(cmd, count);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_gen_zlex_cmd(
+pub extern "C" fn redis_gen_zlex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut min: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut max: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -7719,15 +7792,17 @@ pub unsafe extern "C" fn redis_gen_zlex_cmd(
         min,
         max,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_eval_cmd(
+pub extern "C" fn redis_eval_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut num_keys: zend_long = 0 as zend_long;
@@ -7912,15 +7987,17 @@ pub unsafe extern "C" fn redis_eval_cmd(
         redis_cmd_randslot(cmd);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_varval_cmd(
+pub extern "C" fn redis_key_varval_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -8024,6 +8101,7 @@ pub unsafe extern "C" fn redis_key_varval_cmd(
         i = i.wrapping_add(1);
     }
     return cmd;
+    }
 }
 fn gen_key_arr_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -8174,13 +8252,14 @@ fn gen_key_arr_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_val_arr_cmd(
+pub extern "C" fn redis_key_val_arr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_key_arr_cmd(
         execute_data,
         return_value,
@@ -8189,15 +8268,17 @@ pub unsafe extern "C" fn redis_key_val_arr_cmd(
         kw_len,
         true,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_key_str_arr_cmd(
+pub extern "C" fn redis_key_str_arr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_key_arr_cmd(
         execute_data,
         return_value,
@@ -8206,6 +8287,7 @@ pub unsafe extern "C" fn redis_key_str_arr_cmd(
         kw_len,
         false,
     );
+    }
 }
 pub fn gen_vararg_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -8350,13 +8432,14 @@ fn redis_cmd_cat_mset_kvals(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_mset_cmd(
+pub extern "C" fn redis_mset_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut kvals: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8438,6 +8521,7 @@ pub unsafe extern "C" fn redis_mset_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     return cmd;
+    }
 }
 fn gen_varkey_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -8609,13 +8693,14 @@ fn gen_varkey_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_mpop_cmd(
+pub extern "C" fn redis_mpop_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut from: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut timeout: ::core::ffi::c_double = 0.0f64;
@@ -8969,13 +9054,15 @@ pub unsafe extern "C" fn redis_mpop_cmd(
             REDIS_CTX_DEFAULT as ::core::ffi::c_int
         }) as RedisCtxMode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_info_cmd(
+pub extern "C" fn redis_info_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_vararg_cmd(
         execute_data,
         return_value,
@@ -8985,13 +9072,15 @@ pub unsafe extern "C" fn redis_info_cmd(
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_script_cmd(
+pub extern "C" fn redis_script_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -9049,15 +9138,17 @@ pub unsafe extern "C" fn redis_script_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     return redis_build_script_cmd(argc, argv);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_blocking_pop_cmd(
+pub extern "C" fn redis_blocking_pop_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_varkey_cmd(
         execute_data,
         return_value,
@@ -9066,15 +9157,17 @@ pub unsafe extern "C" fn redis_blocking_pop_cmd(
         kw_len,
         true,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_pop_cmd(
+pub extern "C" fn redis_pop_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut count: zend_long = 0 as zend_long;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -9188,13 +9281,15 @@ pub unsafe extern "C" fn redis_pop_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_COUNT);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_acl_cmd(
+pub extern "C" fn redis_acl_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_args: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -9510,13 +9605,15 @@ pub unsafe extern "C" fn redis_acl_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_waitaof_cmd(
+pub extern "C" fn redis_waitaof_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut numlocal: zend_long = 0;
     let mut numreplicas: zend_long = 0;
     let mut timeout: zend_long = 0;
@@ -9679,6 +9776,7 @@ pub unsafe extern "C" fn redis_waitaof_cmd(
     redis_cmd_cat_long(cmd, numreplicas);
     redis_cmd_cat_long(cmd, timeout);
     return cmd;
+    }
 }
 fn redis_try_get_expiry(
     mut zv: *mut zval,
@@ -10178,11 +10276,12 @@ fn redis_cmd_cat_set_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_msetex_cmd(
+pub extern "C" fn redis_msetex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut opt: redisSetOptions = redisSetOptions {
         type_0: REDIS_SET_NONE,
         get: false,
@@ -10322,13 +10421,15 @@ pub unsafe extern "C" fn redis_msetex_cmd(
     redis_cmd_cat_set_type(cmd, opt.type_0);
     redis_cmd_cat_expiry(cmd, &raw mut opt.expiry);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_set_cmd(
+pub extern "C" fn redis_set_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut z_value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_opts: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut opt: redisSetOptions = redisSetOptions {
@@ -10523,13 +10624,15 @@ pub unsafe extern "C" fn redis_set_cmd(
     }
     redis_cmd_cat_expiry(cmd, &raw mut opt.expiry);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_mget_cmd(
+pub extern "C" fn redis_mget_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut zkey: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -10641,13 +10744,15 @@ pub unsafe extern "C" fn redis_mget_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_getex_cmd(
+pub extern "C" fn redis_getex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut exp_type: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -10921,13 +11026,15 @@ pub unsafe extern "C" fn redis_getex_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_brpoplpush_cmd(
+pub extern "C" fn redis_brpoplpush_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut src: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut timeout: ::core::ffi::c_double = 0 as ::core::ffi::c_int
@@ -11109,6 +11216,7 @@ pub unsafe extern "C" fn redis_brpoplpush_cmd(
         }
     }
     return cmd;
+    }
 }
 pub const TYPE_INCR: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TYPE_DECR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -11260,27 +11368,32 @@ fn redis_atomic_increment(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_incr_cmd(
+pub extern "C" fn redis_incr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_atomic_increment(execute_data, return_value, TYPE_INCR, redis_sock);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_decr_cmd(
+pub extern "C" fn redis_decr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_atomic_increment(execute_data, return_value, TYPE_DECR, redis_sock);
+    }
 }
-unsafe fn get_increx_bound(
+fn get_increx_bound(
     mut dst: *mut redisIncrExNumber,
     mut byfloat: zend_bool,
     mut name: *const ::core::ffi::c_char,
     mut zv: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_LONG {
         if byfloat {
             (*dst).v.dval = (*zv).value.lval as ::core::ffi::c_double;
@@ -11307,6 +11420,7 @@ unsafe fn get_increx_bound(
     }
     (*dst).set = true;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 fn get_increx_options(
     mut dst: *mut redisIncrExOptions,
@@ -11539,11 +11653,12 @@ fn redis_cmd_cat_increx_arg(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_increx_cmd(
+pub extern "C" fn redis_increx_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut opts: redisIncrExOptions = redisIncrExOptions {
         byfloat: false,
         by: redisIncrExNumber {
@@ -11791,6 +11906,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_INCR);
     }
     return cmd;
+    }
 }
 pub fn redis_bless_op(
     mut execute_data: *mut zend_execute_data,
@@ -12326,37 +12442,42 @@ fn redis_bless_cmd_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_bless_cmd(
+pub extern "C" fn redis_bless_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_bless_cmd_ex(
         execute_data,
         return_value,
         redis_sock,
         false,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_cluster_bless_cmd(
+pub extern "C" fn redis_cluster_bless_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_bless_cmd_ex(
         execute_data,
         return_value,
         redis_sock,
         true,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_delex_cmd(
+pub extern "C" fn redis_delex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut type_0: redisEqType = REDIS_IF_NONE;
     let mut opt_type: redisEqType = REDIS_IF_NONE;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -12560,13 +12681,15 @@ pub unsafe extern "C" fn redis_delex_cmd(
     redis_cmd_cat_key_zstr(cmd, key);
     redis_cmd_cat_eq_clause(cmd, type_0, zarg);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hincrby_cmd(
+pub extern "C" fn redis_hincrby_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mem: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut byval: zend_long = 0;
@@ -12714,13 +12837,15 @@ pub unsafe extern "C" fn redis_hincrby_cmd(
         mem,
         byval,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hincrbyfloat_cmd(
+pub extern "C" fn redis_hincrbyfloat_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mem: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dval: ::core::ffi::c_double = 0.;
@@ -12868,6 +12993,7 @@ pub unsafe extern "C" fn redis_hincrbyfloat_cmd(
         mem,
         dval,
     );
+    }
 }
 #[inline]
 fn coerce_hash_field(
@@ -13193,11 +13319,12 @@ pub extern "C" fn redis_cmd_ctx_hash_dtor(mut ptr: *mut ::core::ffi::c_void) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hmget_cmd(
+pub extern "C" fn redis_hmget_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut fields: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut htctx: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -13336,13 +13463,15 @@ pub unsafe extern "C" fn redis_hmget_cmd(
         ),
     );
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hmset_cmd(
+pub extern "C" fn redis_hmset_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut fields: uint32_t = 0;
@@ -13512,13 +13641,15 @@ pub unsafe extern "C" fn redis_hmset_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hstrlen_cmd(
+pub extern "C" fn redis_hstrlen_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut field: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -13629,6 +13760,7 @@ pub unsafe extern "C" fn redis_hstrlen_cmd(
         key,
         field,
     );
+    }
 }
 fn redis_get_lcs_options(
     mut dst: *mut redisLcsOptions,
@@ -13791,11 +13923,12 @@ fn redis_get_lcs_options(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_lcs_cmd(
+pub extern "C" fn redis_lcs_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -13990,13 +14123,15 @@ pub unsafe extern "C" fn redis_lcs_cmd(
         redis_cmd_cat_long(cmd, opt.minmatchlen);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_slowlog_cmd(
+pub extern "C" fn redis_slowlog_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut mode: C2RustUnnamed_18 = SLOWLOG_GET;
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg: zend_long = 0 as zend_long;
@@ -14164,6 +14299,7 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
         redis_cmd_cat_long(cmd, arg);
     }
     return cmd;
+    }
 }
 pub fn redis_get_restore_options(
     mut dst: *mut redisRestoreOptions,
@@ -14323,11 +14459,12 @@ pub fn redis_get_restore_options(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_restore_cmd(
+pub extern "C" fn redis_restore_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -14556,13 +14693,15 @@ pub unsafe extern "C" fn redis_restore_cmd(
         redis_cmd_cat_long(cmd, opt.freq);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_bitpos_cmd(
+pub extern "C" fn redis_bitpos_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut start: zend_long = 0 as zend_long;
     let mut end: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut bit: zend_bool = false;
@@ -14798,13 +14937,15 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
+pub extern "C" fn redis_bitrangeintarray_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut start: zend_long = 0;
@@ -15163,13 +15304,15 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_bitop_cmd(
+pub extern "C" fn redis_bitop_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dstkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut srckey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -15356,13 +15499,15 @@ pub unsafe extern "C" fn redis_bitop_cmd(
         i += 1;
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_bitcount_cmd(
+pub extern "C" fn redis_bitcount_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut start: zend_long = 0 as zend_long;
     let mut end: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut isbit: zend_bool = false;
@@ -15559,6 +15704,7 @@ pub unsafe extern "C" fn redis_bitcount_cmd(
         );
     }
     return cmd;
+    }
 }
 fn redis_gen_pf_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -15713,11 +15859,12 @@ fn redis_gen_pf_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_pfadd_cmd(
+pub extern "C" fn redis_pfadd_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_gen_pf_cmd(
         execute_data,
         return_value,
@@ -15727,13 +15874,15 @@ pub unsafe extern "C" fn redis_pfadd_cmd(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_pfmerge_cmd(
+pub extern "C" fn redis_pfmerge_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_gen_pf_cmd(
         execute_data,
         return_value,
@@ -15743,13 +15892,15 @@ pub unsafe extern "C" fn redis_pfmerge_cmd(
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_pfcount_cmd(
+pub extern "C" fn redis_pfcount_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut zarg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut keys: uint32_t = 0;
@@ -15863,13 +16014,15 @@ pub unsafe extern "C" fn redis_pfcount_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_auth_cmd(
+pub extern "C" fn redis_auth_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut user: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pass: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -15958,13 +16111,15 @@ pub unsafe extern "C" fn redis_auth_cmd(
         zend_string_release(pass as *mut zend_string);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_setbit_cmd(
+pub extern "C" fn redis_setbit_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut offset: zend_long = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: zend_bool = false;
@@ -16125,15 +16280,17 @@ pub unsafe extern "C" fn redis_setbit_cmd(
     redis_cmd_cat_long(cmd, offset);
     redis_cmd_cat_long(cmd, val as zend_long);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_lmove_cmd(
+pub extern "C" fn redis_lmove_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut src: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut from: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -16437,6 +16594,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
         redis_cmd_cat_double(cmd, timeout);
     }
     return cmd;
+    }
 }
 fn redis_get_lmovem_options(
     mut dst: *mut redisLmovemOptions,
@@ -17031,13 +17189,14 @@ fn redis_lmovem_cmd_impl(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_lmovem_cmd(
+pub extern "C" fn redis_lmovem_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_lmovem_cmd_impl(
         execute_data,
         return_value,
@@ -17046,15 +17205,17 @@ pub unsafe extern "C" fn redis_lmovem_cmd(
         kw_len,
         false,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_blmovem_cmd(
+pub extern "C" fn redis_blmovem_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_lmovem_cmd_impl(
         execute_data,
         return_value,
@@ -17063,13 +17224,15 @@ pub unsafe extern "C" fn redis_blmovem_cmd(
         kw_len,
         true,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_linsert_cmd(
+pub extern "C" fn redis_linsert_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pos: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -17265,13 +17428,15 @@ pub unsafe extern "C" fn redis_linsert_cmd(
     redis_cmd_cat_zval(cmd, z_pivot);
     redis_cmd_cat_zval(cmd, z_val);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_lrem_cmd(
+pub extern "C" fn redis_lrem_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut count: zend_long = 0 as zend_long;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -17413,13 +17578,15 @@ pub unsafe extern "C" fn redis_lrem_cmd(
     redis_cmd_cat_long(cmd, count);
     redis_cmd_cat_zval(cmd, z_val);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_lpos_cmd(
+pub extern "C" fn redis_lpos_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut withrank: zend_bool = false;
     let mut rank: zend_long = 0 as zend_long;
@@ -17687,13 +17854,15 @@ pub unsafe extern "C" fn redis_lpos_cmd(
         redis_cmd_cat_long(cmd, maxlen);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_smove_cmd(
+pub extern "C" fn redis_smove_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut src: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -17838,6 +18007,7 @@ pub unsafe extern "C" fn redis_smove_cmd(
     }
     redis_cmd_cat_zval(cmd, zv);
     return cmd;
+    }
 }
 fn fill_sunioncard_options(
     mut dst: *mut sunioncardOptions,
@@ -18123,11 +18293,12 @@ fn gen_suniondiffcard_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_sunioncard_cmd(
+pub extern "C" fn redis_sunioncard_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_suniondiffcard_cmd(
         execute_data,
         return_value,
@@ -18137,13 +18308,15 @@ pub unsafe extern "C" fn redis_sunioncard_cmd(
             .wrapping_sub(1 as size_t),
         true,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_sdiffcard_cmd(
+pub extern "C" fn redis_sdiffcard_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_suniondiffcard_cmd(
         execute_data,
         return_value,
@@ -18153,13 +18326,15 @@ pub unsafe extern "C" fn redis_sdiffcard_cmd(
             .wrapping_sub(1 as size_t),
         false,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hset_cmd(
+pub extern "C" fn redis_hset_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut argc: ::core::ffi::c_int = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -18348,13 +18523,15 @@ pub unsafe extern "C" fn redis_hset_cmd(
         }
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hsetnx_cmd(
+pub extern "C" fn redis_hsetnx_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mem: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -18495,13 +18672,15 @@ pub unsafe extern "C" fn redis_hsetnx_cmd(
     redis_cmd_cat_zstr(cmd, mem);
     redis_cmd_cat_zval(cmd, z_val);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hrandfield_cmd(
+pub extern "C" fn redis_hrandfield_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut ht_opts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut withvalues: zend_bool = false;
     let mut zkey: *const zend_string = ::core::ptr::null::<zend_string>();
@@ -18733,13 +18912,15 @@ pub unsafe extern "C" fn redis_hrandfield_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_select_cmd(
+pub extern "C" fn redis_select_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut db: zend_long = 0 as zend_long;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -18823,15 +19004,17 @@ pub unsafe extern "C" fn redis_select_cmd(
     redis_cmd_cat_long(cmd, db);
     redis_cmd_set_ctx(cmd, db as uintptr_t as *mut ::core::ffi::c_void);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_randmember_cmd(
+pub extern "C" fn redis_randmember_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let argc: uint32_t = (*execute_data).This.u2.num_args;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut count: zend_long = 0 as zend_long;
@@ -18948,13 +19131,15 @@ pub unsafe extern "C" fn redis_randmember_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_COUNT);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zincrby_cmd(
+pub extern "C" fn redis_zincrby_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut incrby: ::core::ffi::c_double = 0.;
@@ -19096,15 +19281,17 @@ pub unsafe extern "C" fn redis_zincrby_cmd(
     redis_cmd_cat_double(cmd, incrby);
     redis_cmd_cat_zval(cmd, z_val);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_sort_cmd(
+pub extern "C" fn redis_sort_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut opts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -19485,13 +19672,15 @@ pub unsafe extern "C" fn redis_sort_cmd(
         }
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hdel_cmd(
+pub extern "C" fn redis_hdel_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut argc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -19600,13 +19789,15 @@ pub unsafe extern "C" fn redis_hdel_cmd(
         i += 1;
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_zadd_cmd(
+pub extern "C" fn redis_zadd_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut exp_type: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -19867,13 +20058,15 @@ pub unsafe extern "C" fn redis_zadd_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_INCR);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_object_cmd(
+pub extern "C" fn redis_object_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut subcmd: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mode: RedisCtxMode = REDIS_CTX_DEFAULT;
@@ -20032,13 +20225,15 @@ pub unsafe extern "C" fn redis_object_cmd(
     redis_cmd_cat_key_zstr(cmd, key);
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_geoadd_cmd(
+pub extern "C" fn redis_geoadd_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut mode: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_ele: *const zval = ::core::ptr::null::<zval>();
@@ -20218,13 +20413,15 @@ pub unsafe extern "C" fn redis_geoadd_cmd(
         i += 1;
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_geodist_cmd(
+pub extern "C" fn redis_geodist_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut source: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -20413,6 +20610,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
         redis_cmd_cat_zstr(cmd, unit);
     }
     return cmd;
+    }
 }
 pub fn get_georadius_store_type(
     mut key: *const zend_string,
@@ -20958,13 +21156,14 @@ pub fn append_georadius_opts(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_georadius_cmd(
+pub extern "C" fn redis_georadius_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut unit: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lng: ::core::ffi::c_double = 0 as ::core::ffi::c_int
@@ -21247,15 +21446,17 @@ pub unsafe extern "C" fn redis_georadius_cmd(
         zend_string_release(gopts.key as *mut zend_string);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_georadiusbymember_cmd(
+pub extern "C" fn redis_georadiusbymember_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mem: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut unit: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -21497,13 +21698,15 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
         zend_string_release(gopts.key as *mut zend_string);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_geosearch_cmd(
+pub extern "C" fn redis_geosearch_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut position: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shape: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_ele: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -21944,13 +22147,15 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
     }
     redis_cmd_set_ctx_u64(cmd, response_options);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_geosearchstore_cmd(
+pub extern "C" fn redis_geosearchstore_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut position: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shape: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_ele: *const zval = ::core::ptr::null::<zval>();
@@ -22357,15 +22562,17 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_httl_cmd(
+pub extern "C" fn redis_httl_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut fields: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -22511,6 +22718,7 @@ pub unsafe extern "C" fn redis_httl_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 fn get_hgetex_expiry_opts(
     mut dst: *mut redisHGetExOptions,
@@ -22605,11 +22813,12 @@ fn get_hgetex_expiry_opts(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hgetex_cmd(
+pub extern "C" fn redis_hgetex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut opts: redisHGetExOptions = redisHGetExOptions {
         exp_type: ::core::ptr::null_mut::<zend_string>(),
         exp_arg: 0,
@@ -22802,6 +23011,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
         ),
     );
     return cmd;
+    }
 }
 pub fn get_hsetex_expiry_options(
     mut dst: *mut redisHSetExOptions,
@@ -22962,11 +23172,12 @@ pub fn get_hsetex_expiry_options(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hsetex_cmd(
+pub extern "C" fn redis_hsetex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut fields: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut expiry: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut opts: redisHSetExOptions = redisHSetExOptions {
@@ -23198,13 +23409,15 @@ pub unsafe extern "C" fn redis_hsetex_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hgetdel_cmd(
+pub extern "C" fn redis_hgetdel_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut fields: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut htctx: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -23356,6 +23569,7 @@ pub unsafe extern "C" fn redis_hgetdel_cmd(
         ),
     );
     return cmd;
+    }
 }
 fn get_himport_op(
     mut dst: *mut himportOp,
@@ -23574,11 +23788,12 @@ fn redis_cmd_set_slot_zstr(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_himport_cmd(
+pub extern "C" fn redis_himport_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fieldset: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -24016,15 +24231,17 @@ pub unsafe extern "C" fn redis_himport_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_LONG);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_hexpire_cmd(
+pub extern "C" fn redis_hexpire_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut option: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fields: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -24246,13 +24463,15 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_migrate_cmd(
+pub extern "C" fn redis_migrate_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut user: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pass: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -24682,15 +24901,17 @@ pub unsafe extern "C" fn redis_migrate_cmd(
         }
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_varkey_cmd(
+pub extern "C" fn redis_varkey_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return gen_varkey_cmd(
         execute_data,
         return_value,
@@ -24699,6 +24920,7 @@ pub unsafe extern "C" fn redis_varkey_cmd(
         kw_len,
         false,
     );
+    }
 }
 fn redis_build_client_list_command(
     mut redis_sock: *mut RedisSock,
@@ -25599,11 +25821,12 @@ fn redis_build_client_tracking_command(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_client_cmd(
+pub extern "C" fn redis_client_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -26325,13 +26548,15 @@ pub unsafe extern "C" fn redis_client_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_command_cmd(
+pub extern "C" fn redis_command_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_args: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -26531,13 +26756,15 @@ pub unsafe extern "C" fn redis_command_cmd(
     redis_cmd_randslot(cmd);
     redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_copy_cmd(
+pub extern "C" fn redis_copy_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut src: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut opts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -26805,6 +27032,7 @@ pub unsafe extern "C" fn redis_copy_cmd(
         );
     }
     return cmd;
+    }
 }
 fn zstr_to_xdelex_mode(
     mut dst: *mut xdelExMode,
@@ -26897,11 +27125,12 @@ fn redis_cmd_cat_delex_mode(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xdelex_cmd(
+pub extern "C" fn redis_xdelex_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut mode: xdelExMode = REDIS_XDELEX_NONE;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -27094,13 +27323,15 @@ pub unsafe extern "C" fn redis_xdelex_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xackdel_cmd(
+pub extern "C" fn redis_xackdel_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mode: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -27329,13 +27560,15 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xadd_cmd(
+pub extern "C" fn redis_xadd_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arrkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -27681,13 +27914,15 @@ pub unsafe extern "C" fn redis_xadd_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xpending_cmd(
+pub extern "C" fn redis_xpending_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut start: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -28005,6 +28240,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
         }
     }
     return cmd;
+    }
 }
 fn redis_xrange_generic_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -28210,13 +28446,14 @@ fn redis_xrange_generic_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xrange_cmd(
+pub extern "C" fn redis_xrange_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_xrange_generic_cmd(
         execute_data,
         return_value,
@@ -28225,15 +28462,17 @@ pub unsafe extern "C" fn redis_xrange_cmd(
         kw_len,
         true,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vrange_cmd(
+pub extern "C" fn redis_vrange_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     return redis_xrange_generic_cmd(
         execute_data,
         return_value,
@@ -28242,6 +28481,7 @@ pub unsafe extern "C" fn redis_vrange_cmd(
         kw_len,
         false,
     );
+    }
 }
 fn redis_cmd_cat_stream_args(
     mut cmd: *mut RedisCmd,
@@ -28329,11 +28569,12 @@ fn redis_cmd_cat_stream_args(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xread_cmd(
+pub extern "C" fn redis_xread_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut count: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut block: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut streams: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -28509,13 +28750,15 @@ pub unsafe extern "C" fn redis_xread_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xreadgroup_cmd(
+pub extern "C" fn redis_xreadgroup_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut count_is_null: zend_bool = true;
     let mut block_is_null: zend_bool = true;
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -28782,13 +29025,15 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xack_cmd(
+pub extern "C" fn redis_xack_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_ids: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -28964,6 +29209,7 @@ pub unsafe extern "C" fn redis_xack_cmd(
         _count = _count.wrapping_sub(1);
     }
     return cmd;
+    }
 }
 fn zval_get_i64(
     mut zv: *const zval,
@@ -29197,11 +29443,12 @@ fn redis_cmd_cat_xclaim_options(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xautoclaim_cmd(
+pub extern "C" fn redis_xautoclaim_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut consumer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -29515,13 +29762,15 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
     }
     redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_XAUTOCLAIM);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xclaim_cmd(
+pub extern "C" fn redis_xclaim_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut consumer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -29817,13 +30066,15 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
     }
     redis_cmd_cat_xclaim_options(cmd, &raw mut opts);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xgroup_cmd(
+pub extern "C" fn redis_xgroup_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -30217,13 +30468,15 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
         redis_cmd_randslot(cmd);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xinfo_cmd(
+pub extern "C" fn redis_xinfo_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -30451,13 +30704,15 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
         redis_cmd_randslot(cmd);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_xtrim_cmd(
+pub extern "C" fn redis_xtrim_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut threshold: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut approx: zend_bool = false;
@@ -30734,15 +30989,17 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_expire_cmd(
+pub extern "C" fn redis_expire_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mode: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut timeout: zend_long = 0 as zend_long;
@@ -30942,6 +31199,7 @@ pub unsafe extern "C" fn redis_expire_cmd(
         redis_cmd_cat_zstr(cmd, mode);
     }
     return cmd;
+    }
 }
 fn generic_expiremember_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -31143,11 +31401,12 @@ fn generic_expiremember_cmd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_expiremember_cmd(
+pub extern "C" fn redis_expiremember_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return generic_expiremember_cmd(
         execute_data,
         return_value,
@@ -31157,13 +31416,15 @@ pub unsafe extern "C" fn redis_expiremember_cmd(
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_expirememberat_cmd(
+pub extern "C" fn redis_expirememberat_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     return generic_expiremember_cmd(
         execute_data,
         return_value,
@@ -31173,15 +31434,17 @@ pub unsafe extern "C" fn redis_expirememberat_cmd(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_sentinel_cmd(
+pub extern "C" fn redis_sentinel_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -31200,15 +31463,17 @@ pub unsafe extern "C" fn redis_sentinel_cmd(
         kw,
         kw_len,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_sentinel_str_cmd(
+pub extern "C" fn redis_sentinel_str_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -31286,6 +31551,7 @@ pub unsafe extern "C" fn redis_sentinel_str_cmd(
         kw_len,
         name,
     );
+    }
 }
 fn validate_vadd_integer(
     mut name: *const zend_string,
@@ -31614,11 +31880,12 @@ fn redis_cmd_cat_fp32_values(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vadd_cmd(
+pub extern "C" fn redis_vadd_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut vector: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut opts: redisVAddOptions = redisVAddOptions {
@@ -31907,6 +32174,7 @@ pub unsafe extern "C" fn redis_vadd_cmd(
     }
     free_vadd_options(&raw mut opts);
     return cmd;
+    }
 }
 fn free_vsim_options(mut opts: *mut redisVSimOptions) {
     unsafe {
@@ -32157,11 +32425,12 @@ fn detect_vsim_type(mut zv: *const zval) -> redisVSimMemberType {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vsim_cmd(
+pub extern "C" fn redis_vsim_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut opts: redisVSimOptions = redisVSimOptions {
         type_0: REDIS_VSIM_NONE,
@@ -32434,13 +32703,15 @@ pub unsafe extern "C" fn redis_vsim_cmd(
     }
     free_vsim_options(&raw mut opts);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vemb_cmd(
+pub extern "C" fn redis_vemb_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut raw: zend_bool = false;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -32589,13 +32860,15 @@ pub unsafe extern "C" fn redis_vemb_cmd(
         );
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vlinks_cmd(
+pub extern "C" fn redis_vlinks_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut withscores: zend_bool = false;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -32745,13 +33018,15 @@ pub unsafe extern "C" fn redis_vlinks_cmd(
         redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vgetattr_cmd(
+pub extern "C" fn redis_vgetattr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut raw: zend_bool = false;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -32897,13 +33172,15 @@ pub unsafe extern "C" fn redis_vgetattr_cmd(
             REDIS_CTX_DECODE_JSON as ::core::ffi::c_int
         }) as RedisCtxMode);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_vsetattr_cmd(
+pub extern "C" fn redis_vsetattr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut attr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut member: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -33040,13 +33317,15 @@ pub unsafe extern "C" fn redis_vsetattr_cmd(
     redis_cmd_cat_zstr(cmd, attr);
     zend_string_release(attr as *mut zend_string);
     return cmd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_gcra_cmd(
+pub extern "C" fn redis_gcra_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut max_burst: zend_long = 0;
     let mut req_per_period: zend_long = 0;
     let mut period: zend_long = 0;
@@ -33281,6 +33560,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
         redis_cmd_cat_long(cmd, tokens);
     }
     return cmd;
+    }
 }
 pub fn redis_getoption_handler(
     mut execute_data: *mut zend_execute_data,

@@ -176,26 +176,29 @@ fn php_ini_builder_realloc(b: *mut php_ini_builder, delta: usize) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_ini_builder_prepend(
+pub extern "C" fn php_ini_builder_prepend(
     b: *mut php_ini_builder,
     src: *const c_char,
     length: usize,
 ) {
+    unsafe {
     php_ini_builder_realloc(b, length);
     if php_zend_type_core::value_is_positive((*b).length) {
         std::ptr::copy((*b).value, (*b).value.add(length), (*b).length);
     }
     std::ptr::copy_nonoverlapping(src, (*b).value, length);
     (*b).length += length;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_ini_builder_unquoted(
+pub extern "C" fn php_ini_builder_unquoted(
     b: *mut php_ini_builder,
     name: *const c_char,
     name_length: usize,
     value: *const c_char,
     value_length: usize,
 ) {
+    unsafe {
     php_ini_builder_realloc(b, name_length + 1 + value_length + 1);
     std::ptr::copy_nonoverlapping(name, (*b).value.add((*b).length), name_length);
     (*b).length += name_length;
@@ -205,6 +208,7 @@ pub unsafe extern "C" fn php_ini_builder_unquoted(
     (*b).length += value_length;
     *(*b).value.add((*b).length) = b'\n' as c_char;
     (*b).length += 1;
+    }
 }
 
 pub fn php_ini_builder_quoted(
@@ -231,7 +235,8 @@ pub fn php_ini_builder_quoted(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_char) {
+pub extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_char) {
+    unsafe {
     let len = libc::strlen(arg);
     let val = libc::strchr(arg, b'=' as c_int);
     if php_zend_type_core::ptr_is_present(val.is_null()) {
@@ -254,6 +259,7 @@ pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *c
         }
     } else {
         php_ini_builder_unquoted(b, arg, len, b"1\0".as_ptr() as *const c_char, 1);
+    }
     }
 }
 

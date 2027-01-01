@@ -4886,10 +4886,11 @@ pub extern "C" fn php_stream_open_for_zend(mut handle: *mut zend_file_handle) ->
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_open_for_zend_ex(
+pub extern "C" fn php_stream_open_for_zend_ex(
     mut handle: *mut zend_file_handle,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut opened_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -4935,6 +4936,7 @@ pub unsafe extern "C" fn php_stream_open_for_zend_ex(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 pub fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_string {
     unsafe {
@@ -5081,16 +5083,19 @@ pub fn php_on_timeout(mut seconds: ::core::ffi::c_int) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_child_init() {
+pub extern "C" fn php_child_init() {
+    unsafe {
     refresh_memory_manager();
     php_clear_stat_cache(
         true_0 != 0,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn php_request_startup() -> zend_result {
+pub fn php_request_startup() -> zend_result {
+    unsafe {
     let mut retval: zend_result = SUCCESS;
     zend_interned_strings_activate();
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -5185,9 +5190,11 @@ pub unsafe fn php_request_startup() -> zend_result {
         zend_mm_set_max_allocs(atoll(max) as uint64_t);
     }
     return retval;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_void) {
+pub extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut report_memleaks: bool = false;
     (*executor_globals.as_ptr()).flags =
         ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int | EG_FLAGS_IN_SHUTDOWN) as uint8_t;
@@ -5364,6 +5371,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     zend_set_memory_limit((*core_globals.as_ptr()).memory_limit as size_t);
     zend_signal_deactivate();
     (*core_globals.as_ptr()).modules_activated = false;
+    }
 }
 
 fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
@@ -5389,10 +5397,11 @@ pub fn zm_info_php_core(mut zend_module: *mut zend_module_entry) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_register_extensions(
+pub extern "C" fn php_register_extensions(
     mut ptr: *const *mut zend_module_entry,
     mut count: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut end: *const *mut zend_module_entry = ptr.offset(count as isize);
     while ptr < end {
         if php_zend_type_core::ptr_is_present((*ptr).is_null()) {
@@ -5403,6 +5412,7 @@ pub unsafe extern "C" fn php_register_extensions(
         ptr = ptr.offset(1);
     }
     return SUCCESS;
+    }
 }
 pub fn php_module_startup(
     mut sf: *mut sapi_module_struct,
@@ -6008,13 +6018,16 @@ pub fn php_execute_script_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_execute_script(mut primary_file: *mut zend_file_handle) -> bool {
+pub extern "C" fn php_execute_script(mut primary_file: *mut zend_file_handle) -> bool {
+    unsafe {
     return php_execute_script_ex(primary_file, ::core::ptr::null_mut::<zval>());
+    }
 }
-pub unsafe extern "C" fn php_execute_simple_script(
+pub extern "C" fn php_execute_simple_script(
     mut primary_file: *mut zend_file_handle,
     mut ret: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut old_cwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut use_heap: bool = false;
@@ -6138,6 +6151,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
         _efree(old_cwd as *mut ::core::ffi::c_void);
     }
     return (*executor_globals.as_ptr()).exit_status;
+    }
 }
 pub fn php_handle_aborted_connection() {
     unsafe {

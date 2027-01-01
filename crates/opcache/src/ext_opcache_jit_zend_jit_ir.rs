@@ -58178,9 +58178,10 @@ pub fn zend_jit_blacklist_root_trace(
 
 // zend_jit_trace.c:7779-7795 (ZEND_EXT_API).
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_blacklist_function(
+pub extern "C" fn zend_jit_blacklist_function(
     op_array: *mut zend_op_array,
 ) {
+    unsafe {
     let jit_extension = zend_func_info_of(op_array)
         as *mut zend_jit_op_array_trace_extension;
     // !jit_extension ||
@@ -58204,6 +58205,7 @@ pub unsafe extern "C" fn zend_jit_blacklist_function(
     zend_jit_protect();
     shm_protect();
     zend_shared_alloc_unlock();
+    }
 }
 
 // zend_jit_trace.c:7797-7830. offset is only
@@ -67992,7 +67994,8 @@ pub fn zend_real_jit_func(
 // jit_deferred_abort! stub this body replaces
 // (integrator deletes the stub at module line
 // 3154). No #[no_mangle] in this part.
-pub unsafe fn zend_runtime_jit() {
+pub fn zend_runtime_jit() {
+    unsafe {
     // #if GCC_GLOBAL_REGS
     let execute_data: *mut zend_execute_data;
     let mut opline: *mut zend_op;
@@ -68092,6 +68095,7 @@ pub unsafe fn zend_runtime_jit() {
     // ZEND_VM_CONTINUE. The global-register IP
     // still points at the original opline, whose
     // handler was restored / JIT-ed above.
+    }
 }
 
 // zend_jit.c:3239-3270. is_method is unused
@@ -68194,10 +68198,11 @@ pub fn zend_jit_check_funcs(
 // constant for a two-argument call, so this
 // C-faithful signature is compatible. No
 // #[no_mangle] in this part.
-pub unsafe fn zend_jit_hot_func(
+pub fn zend_jit_hot_func(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) {
+    unsafe {
     // zend_op_array *op_array = &EX(func)->op_array
     let op_array: *mut zend_op_array =
         *((execute_data as *const u8).add(EX_FUNC_OFFSET)
@@ -68286,6 +68291,7 @@ pub unsafe fn zend_jit_hot_func(
         );
     }
     /* JIT-ed code is going to be called by VM */
+    }
 }
 
 // zend_jit.c:3313-3338.
@@ -68951,10 +68957,11 @@ fn zend_string_equals_ci(
 // zend_jit.c:3397-3474. No #[no_mangle]: the
 // exported symbol stays the gen-shim abort stub
 // until the true-enable round (see header).
-pub unsafe fn zend_jit_op_array(
+pub fn zend_jit_op_array(
     op_array: *mut zend_op_array,
     script: *mut zend_script,
 ) -> c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*dasm_ptr.as_ptr()).is_null()) {
         return FAILURE;
     }
@@ -69088,6 +69095,7 @@ pub unsafe fn zend_jit_op_array(
         debug_assert!(false);
     }
     FAILURE
+    }
 }
 
 // zend_jit.c:3476-3485 (static upstream).
@@ -69670,10 +69678,11 @@ pub fn zend_jit_parse_config_num(
 // exported symbol stays the faithful hand-written
 // version in src/zend_alloc_shim.rs until the
 // true-enable round (see header).
-pub unsafe fn zend_jit_config(
+pub fn zend_jit_config(
     jit: *mut zend_string,
     stage: c_int,
 ) -> c_int {
+    unsafe {
     if stage != ZEND_INI_STAGE_STARTUP && !jit_globals.enabled {
         if stage == ZEND_INI_STAGE_RUNTIME {
             zend_error(
@@ -69753,17 +69762,19 @@ pub unsafe fn zend_jit_config(
         jit_globals.enabled = true;
         return SUCCESS;
     }
+    }
 }
 
 // zend_jit.c:3808-3819. No #[no_mangle]: the
 // exported symbol stays the faithful hand-written
 // version in src/zend_alloc_shim.rs until the
 // true-enable round (see header).
-pub unsafe fn zend_jit_debug_config(
+pub fn zend_jit_debug_config(
     old_val: zend_long,
     new_val: zend_long,
     stage: c_int,
 ) -> c_int {
+    unsafe {
     if stage != ZEND_INI_STAGE_STARTUP {
         if (old_val ^ new_val) & ZEND_JIT_DEBUG_PERSISTENT != 0 {
             if stage == ZEND_INI_STAGE_RUNTIME {
@@ -69777,6 +69788,7 @@ pub unsafe fn zend_jit_debug_config(
         }
     }
     SUCCESS
+    }
 }
 
 // ---- zend_jit.c:3821-4139 (round 599 part C: file

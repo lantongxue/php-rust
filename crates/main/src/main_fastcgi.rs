@@ -830,11 +830,13 @@ pub fn fcgi_terminate() {
     in_shutdown.set(1 as ::core::ffi::c_int);
     }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_request_set_keep(
+pub extern "C" fn fcgi_request_set_keep(
     mut req: *mut fcgi_request,
     mut new_value: ::core::ffi::c_int,
 ) {
+    unsafe {
     (*req).keep = new_value;
+    }
 }
 // Round 551: C fastcgi.c defines fcgi_log as a weak symbol
 // (HAVE_ATTRIBUTE_WEAK) that sapi/fpm's strong definition
@@ -1248,12 +1250,13 @@ pub fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
 }
 fn fcgi_hook_dummy() {}
 #[no_mangle]
-pub unsafe fn fcgi_init_request(
+pub fn fcgi_init_request(
     mut listen_socket: ::core::ffi::c_int,
     mut on_accept: php_zend_layout::OptRustFn0<()>,
     mut on_read: php_zend_layout::OptRustFn0<()>,
     mut on_close: php_zend_layout::OptRustFn0<()>,
 ) -> *mut fcgi_request {
+    unsafe {
     let mut req: *mut fcgi_request = calloc(
         1 as size_t,
         ::core::mem::size_of::<fcgi_request>() as size_t,
@@ -1279,18 +1282,22 @@ pub unsafe fn fcgi_init_request(
     });
     fcgi_hash_init(&raw mut (*req).env);
     return req;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_destroy_request(mut req: *mut fcgi_request) {
+pub extern "C" fn fcgi_destroy_request(mut req: *mut fcgi_request) {
+    unsafe {
     fcgi_hash_destroy(&raw mut (*req).env);
     free(req as *mut ::core::ffi::c_void);
+    }
 }
 #[inline]
-unsafe fn safe_write(
+fn safe_write(
     mut req: *mut fcgi_request,
     mut buf: *const ::core::ffi::c_void,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut n: size_t = 0 as size_t;
     loop {
@@ -1314,6 +1321,7 @@ unsafe fn safe_write(
         }
     }
     return n as ssize_t;
+    }
 }
 #[inline]
 fn safe_read(
@@ -1897,11 +1905,12 @@ fn fcgi_read_request(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_read(
+pub extern "C" fn fcgi_read(
     mut req: *mut fcgi_request,
     mut str: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = 0;
     let mut rest: ::core::ffi::c_int = 0;
@@ -1977,13 +1986,15 @@ pub unsafe extern "C" fn fcgi_read(
         }
     }
     return n;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_close(
+pub extern "C" fn fcgi_close(
     mut req: *mut fcgi_request,
     mut force: ::core::ffi::c_int,
     mut destroy: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(destroy) && php_zend_type_core::value_is_nonzero((*req).has_env) {
         fcgi_hash_clean(&raw mut (*req).env);
         (*req).has_env = 0 as ::core::ffi::c_int;
@@ -2006,14 +2017,18 @@ pub unsafe extern "C" fn fcgi_close(
         (*req).in_len = 0 as ::core::ffi::c_int;
         (*req).hook.on_close.expect("non-null function pointer")();
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_is_closed(
+pub extern "C" fn fcgi_is_closed(
     mut req: *mut fcgi_request,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return ((*req).fd < 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+    }
 }
-unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
+fn fcgi_is_allowed() -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_UNIX {
         return 1 as ::core::ffi::c_int;
@@ -2079,11 +2094,13 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_accept_request(
+pub extern "C" fn fcgi_accept_request(
     mut req: *mut fcgi_request,
 ) -> ::core::ffi::c_int {
+    unsafe {
     loop {
         if (*req).fd < 0 as ::core::ffi::c_int {
             loop {
@@ -2185,6 +2202,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
             fcgi_close(req, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
         }
     };
+    }
 }
 #[inline]
 fn open_packet(
@@ -2225,10 +2243,11 @@ fn close_packet(mut req: *mut fcgi_request) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_flush(
+pub extern "C" fn fcgi_flush(
     mut req: *mut fcgi_request,
     mut end: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: ::core::ffi::c_int = 0;
     close_packet(req);
     len = (*req)
@@ -2269,14 +2288,16 @@ pub unsafe extern "C" fn fcgi_flush(
     }
     (*req).out_pos = &raw mut (*req).out_buf as *mut ::core::ffi::c_uchar;
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_write(
+pub extern "C" fn fcgi_write(
     mut req: *mut fcgi_request,
     mut type_0: fcgi_request_type,
     mut str: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut limit: ::core::ffi::c_int = 0;
     let mut rest: ::core::ffi::c_int = 0;
     if len <= 0 as ::core::ffi::c_int {
@@ -2399,27 +2420,32 @@ pub unsafe extern "C" fn fcgi_write(
         }
     }
     return len;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_end(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
+pub extern "C" fn fcgi_end(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if php_zend_type_core::value_is_zero((*req).ended) {
         ret = fcgi_flush(req, 1 as ::core::ffi::c_int);
         (*req).ended = 1 as ::core::ffi::c_int;
     }
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_finish_request(
+pub extern "C" fn fcgi_finish_request(
     mut req: *mut fcgi_request,
     mut force_close: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if (*req).fd >= 0 as ::core::ffi::c_int {
         ret = fcgi_end(req);
         fcgi_close(req, force_close, 1 as ::core::ffi::c_int);
     }
     return ret;
+    }
 }
 pub fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
     unsafe {
@@ -2427,11 +2453,12 @@ pub fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_getenv(
+pub extern "C" fn fcgi_getenv(
     mut req: *mut fcgi_request,
     mut var: *const ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val_len: ::core::ffi::c_uint = 0;
     if php_zend_type_core::ptr_is_absent(req.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2459,14 +2486,16 @@ pub unsafe extern "C" fn fcgi_getenv(
         var_len as ::core::ffi::c_uint,
         &raw mut val_len,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_quick_getenv(
+pub extern "C" fn fcgi_quick_getenv(
     mut req: *mut fcgi_request,
     mut var: *const ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_int,
     mut hash_value: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val_len: ::core::ffi::c_uint = 0;
     return fcgi_hash_get(
         &raw mut (*req).env,
@@ -2475,6 +2504,7 @@ pub unsafe extern "C" fn fcgi_quick_getenv(
         var_len as ::core::ffi::c_uint,
         &raw mut val_len,
     );
+    }
 }
 pub fn fcgi_putenv(
     mut req: *mut fcgi_request,
@@ -2539,13 +2569,14 @@ pub fn fcgi_putenv(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_quick_putenv(
+pub extern "C" fn fcgi_quick_putenv(
     mut req: *mut fcgi_request,
     mut var: *mut ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_int,
     mut hash_value: ::core::ffi::c_uint,
     mut val: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(val.is_null()) {
         fcgi_hash_del(
             &raw mut (*req).env,
@@ -2564,21 +2595,25 @@ pub unsafe extern "C" fn fcgi_quick_putenv(
             strlen(val) as ::core::ffi::c_uint,
         )
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn fcgi_loadenv(
+pub fn fcgi_loadenv(
     mut req: *mut fcgi_request,
     mut func: fcgi_apply_func,
     mut array: *mut zval,
 ) {
+    unsafe {
     fcgi_hash_apply(&raw mut (*req).env, func, array as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn fcgi_set_mgmt_var(
+pub fn fcgi_set_mgmt_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
     mut value_len: size_t,
 ) {
+    unsafe {
     let mut zvalue: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2599,6 +2634,7 @@ pub unsafe fn fcgi_set_mgmt_var(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     zend_hash_add(fcgi_mgmt_vars.as_ptr(), key as *mut zend_string, &raw mut zvalue);
     zend_string_release_ex(key as *mut zend_string, true);
+    }
 }
 pub fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
     unsafe {

@@ -852,12 +852,13 @@ fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_fopen_from_fd(
+pub extern "C" fn _php_stream_fopen_from_fd(
     mut fd: ::core::ffi::c_int,
     mut mode: *const ::core::ffi::c_char,
     mut persistent_id: *const ::core::ffi::c_char,
     mut zero_position: bool,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = _php_stream_fopen_from_fd_int(fd, mode, persistent_id);
     if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut self_0: *mut php_stdio_stream_data =
@@ -879,12 +880,14 @@ pub unsafe extern "C" fn _php_stream_fopen_from_fd(
         }
     }
     return stream;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_fopen_from_file(
+pub extern "C" fn _php_stream_fopen_from_file(
     mut file: *mut FILE,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = _php_stream_fopen_from_file_int(file, mode);
     if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut self_0: *mut php_stdio_stream_data =
@@ -898,12 +901,14 @@ pub unsafe extern "C" fn _php_stream_fopen_from_file(
         }
     }
     return stream;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_fopen_from_pipe(
+pub extern "C" fn _php_stream_fopen_from_pipe(
     mut file: *mut FILE,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_stdio_stream_data = ::core::ptr::null_mut::<php_stdio_stream_data>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     self_0 = (if false {
@@ -996,6 +1001,7 @@ pub unsafe extern "C" fn _php_stream_fopen_from_pipe(
     );
     (*stream).flags |= PHP_STREAM_FLAG_NO_SEEK as uint32_t;
     return stream;
+    }
 }
 fn php_stdiop_write(
     mut stream: *mut php_stream,

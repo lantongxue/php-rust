@@ -708,15 +708,17 @@ pub static php_stream_memory_ops: php_zend_helpers::SyncStatic<php_stream_ops> =
     }
 });
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_mode_from_str(
+pub extern "C" fn php_stream_mode_from_str(
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if !strpbrk(mode, b"a\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
         return TEMP_STREAM_APPEND;
     } else if !strpbrk(mode, b"w+\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
         return TEMP_STREAM_DEFAULT;
     }
     return TEMP_STREAM_READONLY;
+    }
 }
 pub fn _php_stream_mode_to_str(
     mut mode: ::core::ffi::c_int,
@@ -729,9 +731,10 @@ pub fn _php_stream_mode_to_str(
     return b"w+b\0" as *const u8 as *const ::core::ffi::c_char;
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_memory_create(
+pub extern "C" fn _php_stream_memory_create(
     mut mode: ::core::ffi::c_int,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_stream_memory_data = ::core::ptr::null_mut::<php_stream_memory_data>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     self_0 = (if false {
@@ -816,6 +819,7 @@ pub unsafe extern "C" fn _php_stream_memory_create(
     );
     (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t;
     return stream;
+    }
 }
 pub fn _php_stream_memory_open(
     mut mode: ::core::ffi::c_int,
@@ -1086,11 +1090,12 @@ pub static php_stream_temp_ops: php_zend_helpers::SyncStatic<php_stream_ops> = p
     }
 });
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_temp_create_ex(
+pub extern "C" fn _php_stream_temp_create_ex(
     mut mode: ::core::ffi::c_int,
     mut max_memory_usage: size_t,
     mut tmpdir: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_stream_temp_data = ::core::ptr::null_mut::<php_stream_temp_data>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     self_0 = _ecalloc(
@@ -1113,17 +1118,20 @@ pub unsafe extern "C" fn _php_stream_temp_create_ex(
     (*self_0).innerstream = _php_stream_memory_create(mode);
     php_stream_encloses(stream, (*self_0).innerstream);
     return stream;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_temp_create(
+pub extern "C" fn _php_stream_temp_create(
     mut mode: ::core::ffi::c_int,
     mut max_memory_usage: size_t,
 ) -> *mut php_stream {
+    unsafe {
     return _php_stream_temp_create_ex(
         mode,
         max_memory_usage,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
+    }
 }
 
 pub static php_stream_rfc2397_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({

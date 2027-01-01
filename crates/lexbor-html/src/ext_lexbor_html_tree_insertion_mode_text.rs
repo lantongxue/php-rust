@@ -450,10 +450,11 @@ pub(crate) fn lxb_html_tree_open_elements_pop(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insertion_mode_text(
+pub fn lxb_html_tree_insertion_mode_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut pcb: *const lxb_html_document_parse_cb_t = ::core::ptr::null::<
         lxb_html_document_parse_cb_t,
@@ -514,4 +515,5 @@ pub unsafe fn lxb_html_tree_insertion_mode_text(
         }
     }
     return true_0 != 0;
+    }
 }
