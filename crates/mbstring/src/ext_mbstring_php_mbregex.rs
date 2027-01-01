@@ -1639,10 +1639,11 @@ unsafe fn mb_regex_substitute(
         smart_str_appendl(pbuf, p, eos.offset_from(p) as ::core::ffi::c_long as size_t);
     }
 }
-pub unsafe fn zif_mb_regex_encoding(
+pub fn zif_mb_regex_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut encoding: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut encoding_len: size_t = 0;
     if zend_parse_parameters(
@@ -1677,6 +1678,7 @@ pub unsafe fn zif_mb_regex_encoding(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
 unsafe fn _php_mb_onig_search(
     mut reg: *mut php_mb_regex_t,
@@ -1832,17 +1834,21 @@ unsafe fn _php_mb_regex_ereg_exec(
         onig_region_free(regs, 1 as ::core::ffi::c_int);
     }
 }
-pub unsafe fn zif_mb_ereg(
+pub fn zif_mb_ereg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_exec(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_mb_eregi(
+pub fn zif_mb_eregi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_exec(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
 unsafe fn _php_mb_regex_ereg_replace_exec(
     mut execute_data: *mut zend_execute_data,
@@ -2139,43 +2145,50 @@ unsafe fn _php_mb_regex_ereg_replace_exec(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe fn zif_mb_ereg_replace(
+pub fn zif_mb_ereg_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_replace_exec(
         execute_data,
         return_value,
         0 as OnigOptionType,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zif_mb_eregi_replace(
+pub fn zif_mb_eregi_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_replace_exec(
         execute_data,
         return_value,
         ONIG_OPTION_IGNORECASE,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zif_mb_ereg_replace_callback(
+pub fn zif_mb_ereg_replace_callback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_replace_exec(
         execute_data,
         return_value,
         0 as OnigOptionType,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zif_mb_split(
+pub fn zif_mb_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg_pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut arg_pattern_len: size_t = 0;
     let mut re: *mut php_mb_regex_t = ::core::ptr::null_mut::<php_mb_regex_t>();
@@ -2307,11 +2320,13 @@ pub unsafe fn zif_mb_split(
             0 as size_t,
         );
     };
+    }
 }
-pub unsafe fn zif_mb_ereg_match(
+pub fn zif_mb_ereg_match(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg_pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut arg_pattern_len: size_t = 0;
     let mut string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2388,6 +2403,7 @@ pub unsafe fn zif_mb_ereg_match(
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
+    }
 }
 unsafe fn _php_mb_regex_ereg_search_exec(
     mut execute_data: *mut zend_execute_data,
@@ -2601,28 +2617,35 @@ unsafe fn _php_mb_regex_ereg_search_exec(
         (*mbstring_globals.mb_regex_globals).search_regs = NULL_0 as *mut OnigRegion;
     }
 }
-pub unsafe fn zif_mb_ereg_search(
+pub fn zif_mb_ereg_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_mb_ereg_search_pos(
+pub fn zif_mb_ereg_search_pos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_mb_ereg_search_regs(
+pub fn zif_mb_ereg_search_regs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 2 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_mb_ereg_search_init(
+pub fn zif_mb_ereg_search_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg_pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut arg_options: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2700,11 +2723,13 @@ pub unsafe fn zif_mb_ereg_search_init(
         );
         (*mbstring_globals.mb_regex_globals).search_regs = ::core::ptr::null_mut::<OnigRegion>();
     }
+    }
 }
-pub unsafe fn zif_mb_ereg_search_getregs(
+pub fn zif_mb_ereg_search_getregs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut n: size_t = 0;
     let mut i: size_t = 0;
     let mut len: size_t = 0;
@@ -2786,11 +2811,13 @@ pub unsafe fn zif_mb_ereg_search_getregs(
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_mb_ereg_search_getpos(
+pub fn zif_mb_ereg_search_getpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2806,11 +2833,13 @@ pub unsafe fn zif_mb_ereg_search_getpos(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*mbstring_globals.mb_regex_globals).search_pos as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mb_ereg_search_setpos(
+pub fn zif_mb_ereg_search_setpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut position: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2851,6 +2880,7 @@ pub unsafe fn zif_mb_ereg_search_setpos(
     }
     (*mbstring_globals.mb_regex_globals).search_pos = position as size_t;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn _php_mb_regex_set_options(
     mut options: OnigOptionType,
@@ -2867,10 +2897,11 @@ unsafe fn _php_mb_regex_set_options(
     (*mbstring_globals.mb_regex_globals).regex_default_options = options;
     (*mbstring_globals.mb_regex_globals).regex_default_syntax = syntax;
 }
-pub unsafe fn zif_mb_regex_set_options(
+pub fn zif_mb_regex_set_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut opt: OnigOptionType = 0;
     let mut prev_opt: OnigOptionType = 0;
     let mut syntax: *mut OnigSyntaxType = ::core::ptr::null_mut::<OnigSyntaxType>();
@@ -2908,6 +2939,7 @@ pub unsafe fn zif_mb_regex_set_options(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const ONIGURUMA_VERSION_MAJOR: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ONIGURUMA_VERSION_MINOR: ::core::ffi::c_int = 9 as ::core::ffi::c_int;

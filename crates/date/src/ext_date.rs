@@ -3019,22 +3019,27 @@ pub unsafe fn php_idate(
     timelib_time_dtor(t);
     return retval;
 }
-pub unsafe fn zif_date(
+pub fn zif_date(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_date(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zif_gmdate(
+pub fn zif_gmdate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_date(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zif_idate(
+pub fn zif_idate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut format: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ts: zend_long = 0;
     let mut ts_is_null: bool = true;
@@ -3168,13 +3173,15 @@ pub unsafe fn zif_idate(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 
 
-pub unsafe fn zif_strtotime(
+pub fn zif_strtotime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut times: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut parse_error: ::core::ffi::c_int = 0;
     let mut epoch_does_not_fit_in_zend_long: ::core::ffi::c_int = 0;
@@ -3343,6 +3350,7 @@ pub unsafe fn zif_strtotime(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = ts;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub unsafe fn php_mktime(
     mut execute_data: *mut zend_execute_data,
@@ -3691,22 +3699,27 @@ pub unsafe fn php_mktime(
     (*__z_5).value.lval = ts;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe fn zif_mktime(
+pub fn zif_mktime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_mktime(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zif_gmmktime(
+pub fn zif_gmmktime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_mktime(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zif_checkdate(
+pub fn zif_checkdate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut m: zend_long = 0;
     let mut d: zend_long = 0;
     let mut y: zend_long = 0;
@@ -3855,6 +3868,7 @@ pub unsafe fn zif_checkdate(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub unsafe fn php_strftime(
     mut execute_data: *mut zend_execute_data,
@@ -4062,22 +4076,27 @@ pub unsafe fn php_strftime(
     zend_string_efree(buf as *mut zend_string);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zif_strftime(
+pub fn zif_strftime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_strftime(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zif_gmstrftime(
+pub fn zif_gmstrftime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_strftime(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zif_time(
+pub fn zif_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4088,11 +4107,13 @@ pub unsafe fn zif_time(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = php_time() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_localtime(
+pub fn zif_localtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timestamp: zend_long = 0;
     let mut timestamp_is_null: bool = true;
     let mut associative: bool = false;
@@ -4286,11 +4307,13 @@ pub unsafe fn zif_localtime(
         add_next_index_long(return_value, (*ts).dst as zend_long);
     }
     timelib_time_dtor(ts);
+    }
 }
-pub unsafe fn zif_getdate(
+pub fn zif_getdate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timestamp: zend_long = 0;
     let mut timestamp_is_null: bool = true;
     let mut tzi: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
@@ -4434,6 +4457,7 @@ pub unsafe fn zif_getdate(
     );
     add_index_long(return_value, 0 as zend_ulong, timestamp);
     timelib_time_dtor(ts);
+    }
 }
 unsafe fn create_date_period_datetime(
     mut datetime: *mut timelib_time,
@@ -5986,10 +6010,11 @@ pub unsafe fn php_date_initialize_from_ts_double(
     php_date_initialize_from_ts_long(dateobj, sec, usec);
     return true_0 != 0;
 }
-pub unsafe fn zif_date_create(
+pub fn zif_date_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut time_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut time_str_len: size_t = 0 as size_t;
@@ -6115,11 +6140,13 @@ pub unsafe fn zif_date_create(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_date_create_immutable(
+pub fn zif_date_create_immutable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut time_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut time_str_len: size_t = 0 as size_t;
@@ -6245,11 +6272,13 @@ pub unsafe fn zif_date_create_immutable(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_date_create_from_format(
+pub fn zif_date_create_from_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut time_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut format_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -6426,11 +6455,13 @@ pub unsafe fn zif_date_create_from_format(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_date_create_immutable_from_format(
+pub fn zif_date_create_immutable_from_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut time_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut format_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -6607,11 +6638,13 @@ pub unsafe fn zif_date_create_immutable_from_format(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zim_DateTime___construct(
+pub fn zim_DateTime___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut time_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut time_str_len: size_t = 0 as size_t;
@@ -6732,11 +6765,13 @@ pub unsafe fn zim_DateTime___construct(
         timezone_object,
         PHP_DATE_INIT_CTOR,
     );
+    }
 }
-pub unsafe fn zim_DateTimeImmutable___construct(
+pub fn zim_DateTimeImmutable___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut time_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut time_str_len: size_t = 0 as size_t;
@@ -6857,11 +6892,13 @@ pub unsafe fn zim_DateTimeImmutable___construct(
         timezone_object,
         PHP_DATE_INIT_CTOR,
     );
+    }
 }
-pub unsafe fn zim_DateTime_createFromImmutable(
+pub fn zim_DateTime_createFromImmutable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut datetimeimmutable_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut old_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
@@ -6958,11 +6995,13 @@ pub unsafe fn zim_DateTime_createFromImmutable(
     }
     new_obj = php_date_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*new_obj).time = timelib_time_clone((*old_obj).time);
+    }
 }
-pub unsafe fn zim_DateTime_createFromInterface(
+pub fn zim_DateTime_createFromInterface(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut datetimeinterface_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut old_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
@@ -7059,11 +7098,13 @@ pub unsafe fn zim_DateTime_createFromInterface(
     }
     new_obj = php_date_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*new_obj).time = timelib_time_clone((*old_obj).time);
+    }
 }
-pub unsafe fn zim_DateTime_createFromTimestamp(
+pub fn zim_DateTime_createFromTimestamp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -7167,11 +7208,13 @@ pub unsafe fn zim_DateTime_createFromTimestamp(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_createFromMutable(
+pub fn zim_DateTimeImmutable_createFromMutable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut datetime_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut old_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
@@ -7265,11 +7308,13 @@ pub unsafe fn zim_DateTimeImmutable_createFromMutable(
     }
     new_obj = php_date_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*new_obj).time = timelib_time_clone((*old_obj).time);
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_createFromInterface(
+pub fn zim_DateTimeImmutable_createFromInterface(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut datetimeinterface_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut old_obj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
@@ -7366,11 +7411,13 @@ pub unsafe fn zim_DateTimeImmutable_createFromInterface(
     }
     new_obj = php_date_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*new_obj).time = timelib_time_clone((*old_obj).time);
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_createFromTimestamp(
+pub fn zim_DateTimeImmutable_createFromTimestamp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -7474,6 +7521,7 @@ pub unsafe fn zim_DateTimeImmutable_createFromTimestamp(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn php_date_initialize_from_hash(
     mut dateobj: *mut *mut php_date_obj,
@@ -7571,10 +7619,11 @@ unsafe fn php_date_initialize_from_hash(
     }
     return false_0 != 0;
 }
-pub unsafe fn zim_DateTime___set_state(
+pub fn zim_DateTime___set_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -7651,11 +7700,13 @@ pub unsafe fn zim_DateTime___set_state(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_DateTimeImmutable___set_state(
+pub fn zim_DateTimeImmutable___set_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -7732,11 +7783,13 @@ pub unsafe fn zim_DateTimeImmutable___set_state(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_DateTime___serialize(
+pub fn zim_DateTime___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -7767,11 +7820,13 @@ pub unsafe fn zim_DateTime___serialize(
     myht = (*return_value).value.arr as *mut HashTable;
     date_object_to_hash(dateobj, myht);
     add_common_properties(myht, &raw mut (*dateobj).std);
+    }
 }
-pub unsafe fn zim_DateTimeImmutable___serialize(
+pub fn zim_DateTimeImmutable___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -7802,6 +7857,7 @@ pub unsafe fn zim_DateTimeImmutable___serialize(
     myht = (*return_value).value.arr as *mut HashTable;
     date_object_to_hash(dateobj, myht);
     add_common_properties(myht, &raw mut (*dateobj).std);
+    }
 }
 unsafe fn date_time_is_internal_property(mut name: *const zend_string) -> bool {
     if zend_string_equals_cstr(
@@ -7881,10 +7937,11 @@ unsafe fn restore_custom_datetime_properties(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zim_DateTime___unserialize(
+pub fn zim_DateTime___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -7961,11 +8018,13 @@ pub unsafe fn zim_DateTime___unserialize(
         return;
     }
     restore_custom_datetime_properties(object, myht);
+    }
 }
-pub unsafe fn zim_DateTimeImmutable___unserialize(
+pub fn zim_DateTimeImmutable___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -8042,6 +8101,7 @@ pub unsafe fn zim_DateTimeImmutable___unserialize(
         return;
     }
     restore_custom_datetime_properties(object, myht);
+    }
 }
 unsafe fn php_do_date_time_wakeup(
     mut execute_data: *mut zend_execute_data,
@@ -8072,25 +8132,29 @@ unsafe fn php_do_date_time_wakeup(
         return;
     }
 }
-pub unsafe fn zim_DateTime___wakeup(
+pub fn zim_DateTime___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_date_time_wakeup(
         execute_data,
         return_value,
         b"DateTime\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_DateTimeImmutable___wakeup(
+pub fn zim_DateTimeImmutable___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_date_time_wakeup(
         execute_data,
         return_value,
         b"DateTimeImmutable\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 unsafe fn zval_from_error_container(
     mut z: *mut zval,
@@ -8165,10 +8229,11 @@ unsafe fn zval_from_error_container(
         &raw mut element,
     );
 }
-pub unsafe fn zif_date_get_last_errors(
+pub fn zif_date_get_last_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -8194,6 +8259,7 @@ pub unsafe fn zif_date_get_last_errors(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 unsafe fn php_date_do_return_parsed_time(
     mut execute_data: *mut zend_execute_data,
@@ -8474,10 +8540,11 @@ unsafe fn php_date_do_return_parsed_time(
     }
     timelib_time_dtor(parsed_time);
 }
-pub unsafe fn zif_date_parse(
+pub fn zif_date_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut date: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut error: *mut timelib_error_container =
         ::core::ptr::null_mut::<timelib_error_container>();
@@ -8559,11 +8626,13 @@ pub unsafe fn zif_date_parse(
         ),
     );
     php_date_do_return_parsed_time(execute_data, return_value, parsed_time, error);
+    }
 }
-pub unsafe fn zif_date_parse_from_format(
+pub fn zif_date_parse_from_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut date: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut format: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut error: *mut timelib_error_container =
@@ -8682,11 +8751,13 @@ pub unsafe fn zif_date_parse_from_format(
         ),
     );
     php_date_do_return_parsed_time(execute_data, return_value, parsed_time, error);
+    }
 }
-pub unsafe fn zif_date_format(
+pub fn zif_date_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -8727,6 +8798,7 @@ pub unsafe fn zif_date_format(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 unsafe fn php_date_modify(
     mut object: *mut zval,
@@ -8846,10 +8918,11 @@ unsafe fn php_date_modify(
     );
     return true;
 }
-pub unsafe fn zif_date_modify(
+pub fn zif_date_modify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut modify: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut modify_len: size_t = 0;
@@ -8879,11 +8952,13 @@ pub unsafe fn zif_date_modify(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTime_modify(
+pub fn zim_DateTime_modify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut modify: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut modify_len: size_t = 0;
@@ -8970,11 +9045,13 @@ pub unsafe fn zim_DateTime_modify(
     zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_modify(
+pub fn zim_DateTimeImmutable_modify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -9066,6 +9143,7 @@ pub unsafe fn zim_DateTimeImmutable_modify(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn php_date_add(
     mut object: *mut zval,
@@ -9093,10 +9171,11 @@ unsafe fn php_date_add(
     timelib_time_dtor((*dateobj).time);
     (*dateobj).time = new_time;
 }
-pub unsafe fn zif_date_add(
+pub fn zif_date_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut interval: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -9122,11 +9201,13 @@ pub unsafe fn zif_date_add(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_add(
+pub fn zim_DateTimeImmutable_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut interval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
@@ -9212,6 +9293,7 @@ pub unsafe fn zim_DateTimeImmutable_add(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn php_date_sub(
     mut object: *mut zval,
@@ -9249,10 +9331,11 @@ unsafe fn php_date_sub(
     timelib_time_dtor((*dateobj).time);
     (*dateobj).time = new_time;
 }
-pub unsafe fn zif_date_sub(
+pub fn zif_date_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut interval: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -9278,11 +9361,13 @@ pub unsafe fn zif_date_sub(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTime_sub(
+pub fn zim_DateTime_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut interval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zeh: zend_error_handling = zend_error_handling {
@@ -9318,11 +9403,13 @@ pub unsafe fn zim_DateTime_sub(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_sub(
+pub fn zim_DateTimeImmutable_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut interval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
@@ -9418,6 +9505,7 @@ pub unsafe fn zim_DateTimeImmutable_sub(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn set_timezone_from_timelib_time(
     mut tzobj: *mut php_timezone_obj,
@@ -9443,10 +9531,11 @@ unsafe fn set_timezone_from_timelib_time(
         _ => {}
     };
 }
-pub unsafe fn zif_date_timezone_get(
+pub fn zif_date_timezone_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     if zend_parse_method_parameters(
@@ -9478,6 +9567,7 @@ pub unsafe fn zif_date_timezone_get(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 unsafe fn php_date_timezone_set(
     mut object: *mut zval,
@@ -9506,10 +9596,11 @@ unsafe fn php_date_timezone_set(
     }
     timelib_unixtime2local((*dateobj).time, (*(*dateobj).time).sse);
 }
-pub unsafe fn zif_date_timezone_set(
+pub fn zif_date_timezone_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut timezone_object: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -9535,11 +9626,13 @@ pub unsafe fn zif_date_timezone_set(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_setTimezone(
+pub fn zim_DateTimeImmutable_setTimezone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -9625,11 +9718,13 @@ pub unsafe fn zim_DateTimeImmutable_setTimezone(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_date_offset_get(
+pub fn zif_date_offset_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut offset: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
@@ -9684,6 +9779,7 @@ pub unsafe fn zif_date_offset_get(
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
 unsafe fn php_date_time_set(
     mut object: *mut zval,
@@ -9706,10 +9802,11 @@ unsafe fn php_date_time_set(
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
     timelib_update_from_sse((*dateobj).time);
 }
-pub unsafe fn zif_date_time_set(
+pub fn zif_date_time_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut h: zend_long = 0;
     let mut i: zend_long = 0;
@@ -9740,11 +9837,13 @@ pub unsafe fn zif_date_time_set(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_setTime(
+pub fn zim_DateTimeImmutable_setTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -9942,6 +10041,7 @@ pub unsafe fn zim_DateTimeImmutable_setTime(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.obj = new_object.value.obj;
     (*__z_3).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn php_date_date_set(
     mut object: *mut zval,
@@ -9961,10 +10061,11 @@ unsafe fn php_date_date_set(
     (*(*dateobj).time).d = d as timelib_sll;
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
 }
-pub unsafe fn zif_date_date_set(
+pub fn zif_date_date_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut y: zend_long = 0;
     let mut m: zend_long = 0;
@@ -9993,11 +10094,13 @@ pub unsafe fn zif_date_date_set(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_setDate(
+pub fn zim_DateTimeImmutable_setDate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10150,6 +10253,7 @@ pub unsafe fn zim_DateTimeImmutable_setDate(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.obj = new_object.value.obj;
     (*__z_2).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn php_date_isodate_set(
     mut object: *mut zval,
@@ -10177,10 +10281,11 @@ unsafe fn php_date_isodate_set(
     (*(*dateobj).time).have_relative = 1 as ::core::ffi::c_uint;
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
 }
-pub unsafe fn zif_date_isodate_set(
+pub fn zif_date_isodate_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut y: zend_long = 0;
     let mut w: zend_long = 0;
@@ -10209,11 +10314,13 @@ pub unsafe fn zif_date_isodate_set(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_setISODate(
+pub fn zim_DateTimeImmutable_setISODate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10367,6 +10474,7 @@ pub unsafe fn zim_DateTimeImmutable_setISODate(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.obj = new_object.value.obj;
     (*__z_2).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn php_date_timestamp_set(
     mut object: *mut zval,
@@ -10383,10 +10491,11 @@ unsafe fn php_date_timestamp_set(
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
     php_date_set_time_fraction(&mut *((*dateobj).time), 0 as ::core::ffi::c_int);
 }
-pub unsafe fn zif_date_timestamp_set(
+pub fn zif_date_timestamp_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut timestamp: zend_long = 0;
     if zend_parse_method_parameters(
@@ -10411,11 +10520,13 @@ pub unsafe fn zif_date_timestamp_set(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_setTimestamp(
+pub fn zim_DateTimeImmutable_setTimestamp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10492,11 +10603,13 @@ pub unsafe fn zim_DateTimeImmutable_setTimestamp(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTimeImmutable_setMicrosecond(
+pub fn zim_DateTimeImmutable_setMicrosecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_object: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10590,11 +10703,13 @@ pub unsafe fn zim_DateTimeImmutable_setMicrosecond(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTime_setMicrosecond(
+pub fn zim_DateTime_setMicrosecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut us: zend_long = 0;
@@ -10682,11 +10797,13 @@ pub unsafe fn zim_DateTime_setMicrosecond(
     zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_date_timestamp_get(
+pub fn zif_date_timestamp_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut timestamp: zend_long = 0;
@@ -10726,11 +10843,13 @@ pub unsafe fn zif_date_timestamp_get(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = timestamp;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_DateTime_getMicrosecond(
+pub fn zim_DateTime_getMicrosecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -10749,11 +10868,13 @@ pub unsafe fn zim_DateTime_getMicrosecond(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*(*dateobj).time).us as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_date_diff(
+pub fn zif_date_diff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut object2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj1: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
@@ -10796,6 +10917,7 @@ pub unsafe fn zif_date_diff(
     }
     (*interval).initialized = true;
     (*interval).civil_or_wall = PHP_DATE_CIVIL;
+    }
 }
 unsafe fn timezone_initialize(
     mut tzobj: *mut php_timezone_obj,
@@ -10909,10 +11031,11 @@ unsafe fn timezone_initialize(
         return true_0 != 0;
     };
 }
-pub unsafe fn zif_timezone_open(
+pub fn zif_timezone_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tz: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut warning_message: *mut ::core::ffi::c_char =
@@ -10996,11 +11119,13 @@ pub unsafe fn zif_timezone_open(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zim_DateTimeZone___construct(
+pub fn zim_DateTimeZone___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tz: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut exception_message: *mut ::core::ffi::c_char =
@@ -11078,6 +11203,7 @@ pub unsafe fn zim_DateTimeZone___construct(
         _efree(exception_message as *mut ::core::ffi::c_void);
         return;
     }
+    }
 }
 unsafe fn php_date_timezone_initialize_from_hash(
     mut return_value: *mut *mut zval,
@@ -11123,10 +11249,11 @@ unsafe fn php_date_timezone_initialize_from_hash(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
     );
 }
-pub unsafe fn zim_DateTimeZone___set_state(
+pub fn zim_DateTimeZone___set_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -11202,11 +11329,13 @@ pub unsafe fn zim_DateTimeZone___set_state(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_DateTimeZone___wakeup(
+pub fn zim_DateTimeZone___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
@@ -11229,11 +11358,13 @@ pub unsafe fn zim_DateTimeZone___wakeup(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_DateTimeZone___serialize(
+pub fn zim_DateTimeZone___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -11264,6 +11395,7 @@ pub unsafe fn zim_DateTimeZone___serialize(
     myht = (*return_value).value.arr as *mut HashTable;
     date_timezone_object_to_hash(tzobj, myht);
     add_common_properties(myht, &raw mut (*tzobj).std);
+    }
 }
 unsafe fn date_timezone_is_internal_property(mut name: *const zend_string) -> bool {
     if zend_string_equals_cstr(
@@ -11336,10 +11468,11 @@ unsafe fn restore_custom_datetimezone_properties(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zim_DateTimeZone___unserialize(
+pub fn zim_DateTimeZone___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -11416,11 +11549,13 @@ pub unsafe fn zim_DateTimeZone___unserialize(
         return;
     }
     restore_custom_datetimezone_properties(object, myht);
+    }
 }
-pub unsafe fn zif_timezone_name_get(
+pub fn zif_timezone_name_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     if zend_parse_method_parameters(
@@ -11444,11 +11579,13 @@ pub unsafe fn zif_timezone_name_get(
         return;
     }
     php_timezone_to_string(tzobj, return_value);
+    }
 }
-pub unsafe fn zif_timezone_name_from_abbr(
+pub fn zif_timezone_name_from_abbr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut abbr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tzid: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut gmtoffset: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
@@ -11607,11 +11744,13 @@ pub unsafe fn zif_timezone_name_from_abbr(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_timezone_offset_get(
+pub fn zif_timezone_offset_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobject: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
@@ -11668,11 +11807,13 @@ pub unsafe fn zif_timezone_offset_get(
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn zif_timezone_transitions_get(
+pub fn zif_timezone_transitions_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut element: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -12264,11 +12405,13 @@ pub unsafe fn zif_timezone_transitions_get(
             i_0 += 1;
         }
     }
+    }
 }
-pub unsafe fn zif_timezone_location_get(
+pub fn zif_timezone_location_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     if zend_parse_method_parameters(
@@ -12327,6 +12470,7 @@ pub unsafe fn zif_timezone_location_get(
         b"comments\0" as *const u8 as *const ::core::ffi::c_char,
         (*(*tzobj).tzi.tz).location.comments,
     );
+    }
 }
 unsafe fn date_interval_initialize(
     mut rt: *mut *mut timelib_rel_time,
@@ -12636,10 +12780,11 @@ unsafe fn date_interval_get_property_ptr_ptr(
     }
     return ret;
 }
-pub unsafe fn zim_DateInterval___construct(
+pub fn zim_DateInterval___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut interval_string: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut reltime: *mut timelib_rel_time = ::core::ptr::null_mut::<timelib_rel_time>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -12716,6 +12861,7 @@ pub unsafe fn zim_DateInterval___construct(
     (*diobj).diff = reltime;
     (*diobj).initialized = true;
     (*diobj).civil_or_wall = PHP_DATE_WALL;
+    }
 }
 unsafe fn php_date_interval_initialize_from_hash(
     mut return_value: *mut *mut zval,
@@ -12984,10 +13130,11 @@ unsafe fn php_date_interval_initialize_from_hash(
     }
     (**intobj).initialized = true;
 }
-pub unsafe fn zim_DateInterval___set_state(
+pub fn zim_DateInterval___set_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -13056,11 +13203,13 @@ pub unsafe fn zim_DateInterval___set_state(
     php_date_instantiate(date_ce_interval.get(), return_value);
     intobj = php_interval_obj_from_obj((*return_value).value.obj as *mut zend_object);
     php_date_interval_initialize_from_hash(&raw mut return_value, &raw mut intobj, myht);
+    }
 }
-pub unsafe fn zim_DateInterval___serialize(
+pub fn zim_DateInterval___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intervalobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -13091,6 +13240,7 @@ pub unsafe fn zim_DateInterval___serialize(
     myht = (*return_value).value.arr as *mut HashTable;
     date_interval_object_to_hash(intervalobj, myht);
     add_common_properties(myht, &raw mut (*intervalobj).std);
+    }
 }
 unsafe fn date_interval_is_internal_property(mut name: *const zend_string) -> bool {
     if zend_string_equals_cstr(
@@ -13226,10 +13376,11 @@ unsafe fn restore_custom_dateinterval_properties(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zim_DateInterval___unserialize(
+pub fn zim_DateInterval___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intervalobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -13299,11 +13450,13 @@ pub unsafe fn zim_DateInterval___unserialize(
     intervalobj = php_interval_obj_from_obj((*object).value.obj as *mut zend_object);
     php_date_interval_initialize_from_hash(&raw mut object, &raw mut intervalobj, myht);
     restore_custom_dateinterval_properties(object, myht);
+    }
 }
-pub unsafe fn zim_DateInterval___wakeup(
+pub fn zim_DateInterval___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
@@ -13319,6 +13472,7 @@ pub unsafe fn zim_DateInterval___wakeup(
         .get_properties
         .expect("non-null function pointer")((*object).value.obj as *mut zend_object);
     php_date_interval_initialize_from_hash(&raw mut return_value, &raw mut intobj, myht);
+    }
 }
 unsafe fn date_interval_instantiate_from_time(
     mut return_value: *mut zval,
@@ -13334,10 +13488,11 @@ unsafe fn date_interval_instantiate_from_time(
     (*diobj).from_string = true_0 != 0;
     (*diobj).date_string = zend_string_copy(time_str as *mut zend_string) as *mut zend_string;
 }
-pub unsafe fn zif_date_interval_create_from_date_string(
+pub fn zif_date_interval_create_from_date_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut time_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut time_0: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     let mut err: *mut timelib_error_container = ::core::ptr::null_mut::<timelib_error_container>();
@@ -13461,11 +13616,13 @@ pub unsafe fn zif_date_interval_create_from_date_string(
     }
     timelib_time_dtor(time_0);
     timelib_error_container_dtor(err);
+    }
 }
-pub unsafe fn zim_DateInterval_createFromDateString(
+pub fn zim_DateInterval_createFromDateString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut time_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut time_0: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     let mut err: *mut timelib_error_container = ::core::ptr::null_mut::<timelib_error_container>();
@@ -13585,6 +13742,7 @@ pub unsafe fn zim_DateInterval_createFromDateString(
     }
     timelib_time_dtor(time_0);
     timelib_error_container_dtor(err);
+    }
 }
 unsafe fn date_interval_format(
     mut format: *const ::core::ffi::c_char,
@@ -13791,10 +13949,11 @@ unsafe fn date_interval_format(
     }
     return string.s;
 }
-pub unsafe fn zif_date_interval_format(
+pub fn zif_date_interval_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut diobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut format: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -13830,6 +13989,7 @@ pub unsafe fn zif_date_interval_format(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 unsafe fn date_period_initialize(
     mut st: *mut *mut timelib_time,
@@ -14000,10 +14160,11 @@ unsafe fn date_period_init_finish(
     (*dpobj).initialized = true;
     return true_0 != 0;
 }
-pub unsafe fn zim_DatePeriod_createFromISO8601String(
+pub fn zim_DatePeriod_createFromISO8601String(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut recurrences: zend_long = 0 as zend_long;
     let mut options: zend_long = 0 as zend_long;
@@ -14135,6 +14296,7 @@ pub unsafe fn zim_DatePeriod_createFromISO8601String(
     if !date_period_init_finish(dpobj, options, recurrences) {
         return;
     }
+    }
 }
 unsafe fn date_period_reset(mut period_obj: *mut php_period_obj) {
     if php_zend_type_core::ptr_is_present((*period_obj).start.is_null()) {
@@ -14155,10 +14317,11 @@ unsafe fn date_period_reset(mut period_obj: *mut php_period_obj) {
         48 as size_t,
     );
 }
-pub unsafe fn zim_DatePeriod___construct(
+pub fn zim_DatePeriod___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut start: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -14285,11 +14448,13 @@ pub unsafe fn zim_DatePeriod___construct(
     if !date_period_init_finish(dpobj, options, recurrences) {
         return;
     }
+    }
 }
-pub unsafe fn zim_DatePeriod_getStartDate(
+pub fn zim_DatePeriod_getStartDate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14316,11 +14481,13 @@ pub unsafe fn zim_DatePeriod_getStartDate(
     if !(*(*dpobj).start).tz_info.is_null() {
         (*(*dateobj).time).tz_info = (*(*dpobj).start).tz_info;
     }
+    }
 }
-pub unsafe fn zim_DatePeriod_getEndDate(
+pub fn zim_DatePeriod_getEndDate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14344,11 +14511,13 @@ pub unsafe fn zim_DatePeriod_getEndDate(
     if !(*(*dpobj).end).tz_info.is_null() {
         (*(*dateobj).time).tz_info = (*(*dpobj).end).tz_info;
     }
+    }
 }
-pub unsafe fn zim_DatePeriod_getDateInterval(
+pub fn zim_DatePeriod_getDateInterval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut diobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14369,11 +14538,13 @@ pub unsafe fn zim_DatePeriod_getDateInterval(
     diobj = php_interval_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*diobj).diff = timelib_rel_time_clone((*dpobj).interval);
     (*diobj).initialized = true;
+    }
 }
-pub unsafe fn zim_DatePeriod_getRecurrences(
+pub fn zim_DatePeriod_getRecurrences(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -14395,11 +14566,13 @@ pub unsafe fn zim_DatePeriod_getRecurrences(
         - (*dpobj).include_start_date as ::core::ffi::c_int
         - (*dpobj).include_end_date as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_DatePeriod_getIterator(
+pub fn zim_DatePeriod_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -14408,6 +14581,7 @@ pub unsafe fn zim_DatePeriod_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 unsafe fn check_id_allowed(
     mut id: *const ::core::ffi::c_char,
@@ -14514,10 +14688,11 @@ unsafe fn check_id_allowed(
     }
     return false;
 }
-pub unsafe fn zif_timezone_identifiers_list(
+pub fn zif_timezone_identifiers_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tzdb: *const timelib_tzdb = ::core::ptr::null::<timelib_tzdb>();
     let mut table: *const timelib_tzdb_index_entry =
         ::core::ptr::null::<timelib_tzdb_index_entry>();
@@ -14684,11 +14859,13 @@ pub unsafe fn zif_timezone_identifiers_list(
         }
         i += 1;
     }
+    }
 }
-pub unsafe fn zif_timezone_version_get(
+pub fn zif_timezone_version_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tzdb: *const timelib_tzdb = ::core::ptr::null::<timelib_tzdb>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -14708,11 +14885,13 @@ pub unsafe fn zif_timezone_version_get(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_timezone_abbreviations_list(
+pub fn zif_timezone_abbreviations_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut table: *const timelib_tz_lookup_table = ::core::ptr::null::<timelib_tz_lookup_table>();
     let mut entry: *const timelib_tz_lookup_table = ::core::ptr::null::<timelib_tz_lookup_table>();
     let mut element: zval = _zval_struct {
@@ -14823,11 +15002,13 @@ pub unsafe fn zif_timezone_abbreviations_list(
             break;
         }
     }
+    }
 }
-pub unsafe fn zif_date_default_timezone_set(
+pub fn zif_date_default_timezone_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zone: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut zone_len: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -14917,11 +15098,13 @@ pub unsafe fn zif_date_default_timezone_set(
     }
     (*date_globals.as_ptr()).timezone = _estrndup(zone, zone_len);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_date_default_timezone_get(
+pub fn zif_date_default_timezone_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut default_tz: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -14940,6 +15123,7 @@ pub unsafe fn zif_date_default_timezone_get(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 unsafe fn php_do_date_sunrise_sunset(
     mut execute_data: *mut zend_execute_data,
@@ -15362,22 +15546,27 @@ unsafe fn php_do_date_sunrise_sunset(
         _ => {}
     };
 }
-pub unsafe fn zif_date_sunrise(
+pub fn zif_date_sunrise(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_date_sunrise_sunset(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zif_date_sunset(
+pub fn zif_date_sunset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_date_sunrise_sunset(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zif_date_sun_info(
+pub fn zif_date_sun_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut time_0: zend_long = 0;
     let mut latitude: ::core::ffi::c_double = 0.;
     let mut longitude: ::core::ffi::c_double = 0.;
@@ -15778,6 +15967,7 @@ pub unsafe fn zif_date_sun_info(
     }
     timelib_time_dtor(t);
     timelib_time_dtor(t2);
+    }
 }
 use self::date_object_get_gc as date_object_get_gc_period;
 unsafe fn date_period_object_to_hash(
@@ -16001,10 +16191,11 @@ unsafe fn php_date_period_initialize_from_hash(
     (*period_obj).initialized = true;
     return true;
 }
-pub unsafe fn zim_DatePeriod___set_state(
+pub fn zim_DatePeriod___set_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut period_obj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -16080,11 +16271,13 @@ pub unsafe fn zim_DatePeriod___set_state(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_DatePeriod___serialize(
+pub fn zim_DatePeriod___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut period_obj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -16115,6 +16308,7 @@ pub unsafe fn zim_DatePeriod___serialize(
     myht = (*return_value).value.arr as *mut HashTable;
     date_period_object_to_hash(period_obj, myht);
     add_common_properties(myht, &raw mut (*period_obj).std);
+    }
 }
 unsafe fn date_period_is_internal_property(mut name: *const zend_string) -> bool {
     if zend_string_equals_cstr(
@@ -16222,10 +16416,11 @@ unsafe fn restore_custom_dateperiod_properties(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zim_DatePeriod___unserialize(
+pub fn zim_DatePeriod___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut period_obj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -16302,11 +16497,13 @@ pub unsafe fn zim_DatePeriod___unserialize(
         return;
     }
     restore_custom_dateperiod_properties(object, myht);
+    }
 }
-pub unsafe fn zim_DatePeriod___wakeup(
+pub fn zim_DatePeriod___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut period_obj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
@@ -16330,6 +16527,7 @@ pub unsafe fn zim_DatePeriod___wakeup(
         return;
     }
     restore_custom_dateperiod_properties(object, myht);
+    }
 }
 unsafe fn date_period_has_property(
     mut object: *mut zend_object,

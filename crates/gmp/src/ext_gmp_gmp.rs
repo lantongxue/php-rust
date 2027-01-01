@@ -1721,10 +1721,11 @@ unsafe fn gmp_initialize_number(
     __gmpz_set_si(gmp_number, arg_l as ::core::ffi::c_long);
     return SUCCESS;
 }
-pub unsafe fn zif_gmp_init(
+pub fn zif_gmp_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmp_number: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut arg_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg_l: zend_long = 0 as zend_long;
@@ -1843,6 +1844,7 @@ pub unsafe fn zif_gmp_init(
     {
         return;
     }
+    }
 }
 unsafe fn gmp_import_export_validate(
     mut size: zend_long,
@@ -1886,10 +1888,11 @@ unsafe fn gmp_import_export_validate(
     }
     return true_0 != 0;
 }
-pub unsafe fn zif_gmp_import(
+pub fn zif_gmp_import(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1931,11 +1934,13 @@ pub unsafe fn zif_gmp_import(
         0 as size_t,
         data as *const ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zif_gmp_export(
+pub fn zif_gmp_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut size: zend_long = 1 as zend_long;
     let mut options: zend_long = (GMP_MSW_FIRST | GMP_NATIVE_ENDIAN) as zend_long;
     let mut order: ::core::ffi::c_int = 0;
@@ -2132,11 +2137,13 @@ pub unsafe fn zif_gmp_export(
         (*__z_3).value.str_0 = __s_0 as *mut zend_string;
         (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_gmp_intval(
+pub fn zif_gmp_intval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2207,11 +2214,13 @@ pub unsafe fn zif_gmp_intval(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = __gmpz_get_si(gmpnum as mpz_srcptr) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_strval(
+pub fn zif_gmp_strval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut base: zend_long = 10 as zend_long;
     let mut gmpnum: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2325,11 +2334,13 @@ pub unsafe fn zif_gmp_strval(
         return;
     }
     gmp_strval(return_value, gmpnum as *mut __mpz_struct, base as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_gmp_div_qr(
+pub fn zif_gmp_div_qr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut round: zend_long = GMP_ROUND_ZERO as zend_long;
@@ -2535,11 +2546,13 @@ pub unsafe fn zif_gmp_div_qr(
             unreachable!();
         }
     };
+    }
 }
-pub unsafe fn zif_gmp_div_r(
+pub fn zif_gmp_div_r(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -2715,11 +2728,13 @@ pub unsafe fn zif_gmp_div_r(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_gmp_div_q(
+pub fn zif_gmp_div_q(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -2895,11 +2910,13 @@ pub unsafe fn zif_gmp_div_q(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_gmp_mod(
+pub fn zif_gmp_mod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3015,11 +3032,13 @@ pub unsafe fn zif_gmp_mod(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_mod(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_divexact(
+pub fn zif_gmp_divexact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3135,11 +3154,13 @@ pub unsafe fn zif_gmp_divexact(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_divexact(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_neg(
+pub fn zif_gmp_neg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3210,11 +3231,13 @@ pub unsafe fn zif_gmp_neg(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_neg(gmpnum_result, gmpnum_a as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_abs(
+pub fn zif_gmp_abs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3285,11 +3308,13 @@ pub unsafe fn zif_gmp_abs(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_abs(gmpnum_result, gmpnum_a as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_com(
+pub fn zif_gmp_com(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3360,11 +3385,13 @@ pub unsafe fn zif_gmp_com(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_com(gmpnum_result, gmpnum_a as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_nextprime(
+pub fn zif_gmp_nextprime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3435,11 +3462,13 @@ pub unsafe fn zif_gmp_nextprime(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_nextprime(gmpnum_result, gmpnum_a as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_add(
+pub fn zif_gmp_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3542,11 +3571,13 @@ pub unsafe fn zif_gmp_add(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_add(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_sub(
+pub fn zif_gmp_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3649,11 +3680,13 @@ pub unsafe fn zif_gmp_sub(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_sub(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_mul(
+pub fn zif_gmp_mul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3756,11 +3789,13 @@ pub unsafe fn zif_gmp_mul(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_mul(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_gcd(
+pub fn zif_gmp_gcd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3863,11 +3898,13 @@ pub unsafe fn zif_gmp_gcd(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_gcd(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_lcm(
+pub fn zif_gmp_lcm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -3970,11 +4007,13 @@ pub unsafe fn zif_gmp_lcm(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_lcm(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_and(
+pub fn zif_gmp_and(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -4077,11 +4116,13 @@ pub unsafe fn zif_gmp_and(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_and(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_xor(
+pub fn zif_gmp_xor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -4184,11 +4225,13 @@ pub unsafe fn zif_gmp_xor(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_xor(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_or(
+pub fn zif_gmp_or(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -4291,11 +4334,13 @@ pub unsafe fn zif_gmp_or(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_ior(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_fact(
+pub fn zif_gmp_fact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4375,11 +4420,13 @@ pub unsafe fn zif_gmp_fact(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_fac_ui(gmpnum_result, __gmpz_get_ui(gmpnum as mpz_srcptr));
+    }
 }
-pub unsafe fn zif_gmp_binomial(
+pub fn zif_gmp_binomial(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_n: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut k: zend_long = 0;
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -4493,11 +4540,13 @@ pub unsafe fn zif_gmp_binomial(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_bin_ui(gmpnum_result, gmpnum_n as mpz_srcptr, k as ::core::ffi::c_ulong);
+    }
 }
-pub unsafe fn zif_gmp_pow(
+pub fn zif_gmp_pow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_base: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut exp: zend_long = 0;
@@ -4611,11 +4660,13 @@ pub unsafe fn zif_gmp_pow(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_pow_ui(gmpnum_result, gmpnum_base as mpz_srcptr, exp as ::core::ffi::c_ulong);
+    }
 }
-pub unsafe fn zif_gmp_powm(
+pub fn zif_gmp_powm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_base: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_exp: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_mod: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -4790,11 +4841,13 @@ pub unsafe fn zif_gmp_powm(
         gmpnum_exp as mpz_srcptr,
         gmpnum_mod as mpz_srcptr,
     );
+    }
 }
-pub unsafe fn zif_gmp_sqrt(
+pub fn zif_gmp_sqrt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4874,11 +4927,13 @@ pub unsafe fn zif_gmp_sqrt(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_sqrt(gmpnum_result, gmpnum_a as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_sqrtrem(
+pub fn zif_gmp_sqrtrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result1: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result2: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -4975,11 +5030,13 @@ pub unsafe fn zif_gmp_sqrtrem(
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     __gmpz_sqrtrem(gmpnum_result1, gmpnum_result2, gmpnum_a as mpz_srcptr);
+    }
 }
-pub unsafe fn zif_gmp_root(
+pub fn zif_gmp_root(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nth: zend_long = 0;
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -5100,11 +5157,13 @@ pub unsafe fn zif_gmp_root(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_root(gmpnum_result, gmpnum_a as mpz_srcptr, nth as ::core::ffi::c_ulong);
+    }
 }
-pub unsafe fn zif_gmp_rootrem(
+pub fn zif_gmp_rootrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nth: zend_long = 0;
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result1: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -5248,11 +5307,13 @@ pub unsafe fn zif_gmp_rootrem(
         gmpnum_a as mpz_srcptr,
         nth as ::core::ffi::c_ulong,
     );
+    }
 }
-pub unsafe fn zif_gmp_perfect_square(
+pub fn zif_gmp_perfect_square(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5327,11 +5388,13 @@ pub unsafe fn zif_gmp_perfect_square(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_perfect_power(
+pub fn zif_gmp_perfect_power(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5406,11 +5469,13 @@ pub unsafe fn zif_gmp_perfect_power(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_prob_prime(
+pub fn zif_gmp_prob_prime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut reps: zend_long = 10 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5520,11 +5585,13 @@ pub unsafe fn zif_gmp_prob_prime(
         reps as ::core::ffi::c_int,
     ) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_gcdext(
+pub fn zif_gmp_gcdext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_t: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -5679,11 +5746,13 @@ pub unsafe fn zif_gmp_gcdext(
         gmpnum_a as mpz_srcptr,
         gmpnum_b as mpz_srcptr,
     );
+    }
 }
-pub unsafe fn zif_gmp_invert(
+pub fn zif_gmp_invert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -5809,11 +5878,13 @@ pub unsafe fn zif_gmp_invert(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_gmp_jacobi(
+pub fn zif_gmp_jacobi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5917,11 +5988,13 @@ pub unsafe fn zif_gmp_jacobi(
     (*__z_1).value.lval = __gmpz_jacobi(gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr)
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_legendre(
+pub fn zif_gmp_legendre(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6025,11 +6098,13 @@ pub unsafe fn zif_gmp_legendre(
     (*__z_1).value.lval = __gmpz_jacobi(gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr)
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_kronecker(
+pub fn zif_gmp_kronecker(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6133,11 +6208,13 @@ pub unsafe fn zif_gmp_kronecker(
     (*__z_1).value.lval = __gmpz_jacobi(gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr)
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_cmp(
+pub fn zif_gmp_cmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6250,11 +6327,13 @@ pub unsafe fn zif_gmp_cmp(
         1 as ::core::ffi::c_int
     }) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_sign(
+pub fn zif_gmp_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -6325,6 +6404,7 @@ pub unsafe fn zif_gmp_sign(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn gmp_init_random() {
     if !(*gmp_globals.as_ptr()).rand_initialized {
@@ -6341,10 +6421,11 @@ unsafe fn gmp_init_random() {
         (*gmp_globals.as_ptr()).rand_initialized = true;
     }
 }
-pub unsafe fn zif_gmp_random_seed(
+pub fn zif_gmp_random_seed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_seed: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -6417,11 +6498,13 @@ pub unsafe fn zif_gmp_random_seed(
         &raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr,
         gmpnum_seed as mpz_srcptr,
     );
+    }
 }
-pub unsafe fn zif_gmp_random_bits(
+pub fn zif_gmp_random_bits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bits: zend_long = 0;
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     if zend_parse_parameters(
@@ -6448,11 +6531,13 @@ pub unsafe fn zif_gmp_random_bits(
         &raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr,
         bits as mp_bitcnt_t,
     );
+    }
 }
-pub unsafe fn zif_gmp_random_range(
+pub fn zif_gmp_random_range(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_min: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_max: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -6580,14 +6665,16 @@ pub unsafe fn zif_gmp_random_range(
         gmpnum_range as mpz_srcptr,
     );
     __gmpz_add(gmpnum_result, gmpnum_result as mpz_srcptr, gmpnum_min as mpz_srcptr);
+    }
 }
 fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
     return crate::gmp_core::bit_index_valid(index, GMP_NUMB_BITS as zend_long);
 }
-pub unsafe fn zif_gmp_setbit(
+pub fn zif_gmp_setbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a_arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut index: zend_long = 0;
     let mut set: bool = true;
@@ -6621,11 +6708,13 @@ pub unsafe fn zif_gmp_setbit(
     } else {
         __gmpz_clrbit(gmpnum_a, index as mp_bitcnt_t);
     };
+    }
 }
-pub unsafe fn zif_gmp_clrbit(
+pub fn zif_gmp_clrbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a_arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut index: zend_long = 0;
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -6653,11 +6742,13 @@ pub unsafe fn zif_gmp_clrbit(
        )((*a_arg).value.obj as *mut zend_object))
         .num as *mut __mpz_struct as mpz_ptr;
     __gmpz_clrbit(gmpnum_a, index as mp_bitcnt_t);
+    }
 }
-pub unsafe fn zif_gmp_testbit(
+pub fn zif_gmp_testbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6779,11 +6870,13 @@ pub unsafe fn zif_gmp_testbit(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_popcount(
+pub fn zif_gmp_popcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -6854,11 +6947,13 @@ pub unsafe fn zif_gmp_popcount(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = __gmpz_popcount(gmpnum_a as mpz_srcptr) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_hamdist(
+pub fn zif_gmp_hamdist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmpnum_b: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6962,11 +7057,13 @@ pub unsafe fn zif_gmp_hamdist(
     (*__z_1).value.lval = __gmpz_hamdist(gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr)
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_scan0(
+pub fn zif_gmp_scan0(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut start: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7083,11 +7180,13 @@ pub unsafe fn zif_gmp_scan0(
     (*__z_1).value.lval = __gmpz_scan0(gmpnum_a as mpz_srcptr, start as mp_bitcnt_t)
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gmp_scan1(
+pub fn zif_gmp_scan1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gmpnum_a: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut start: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7204,11 +7303,13 @@ pub unsafe fn zif_gmp_scan1(
     (*__z_1).value.lval = __gmpz_scan1(gmpnum_a as mpz_srcptr, start as mp_bitcnt_t)
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_GMP___construct(
+pub fn zim_GMP___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg_l: zend_long = 0 as zend_long;
     let mut base: zend_long = 0 as zend_long;
@@ -7329,11 +7430,13 @@ pub unsafe fn zim_GMP___construct(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_GMP___serialize(
+pub fn zim_GMP___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -7379,11 +7482,13 @@ pub unsafe fn zim_GMP___serialize(
             &raw mut zv,
         );
     }
+    }
 }
-pub unsafe fn zim_GMP___unserialize(
+pub fn zim_GMP___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7489,6 +7594,7 @@ pub unsafe fn zim_GMP___unserialize(
             (*execute_data).This.value.obj as *mut zend_object,
             (*props).value.arr as *mut HashTable,
         );
+    }
     }
 }
 pub const PHP_GMP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
