@@ -1059,9 +1059,9 @@ unsafe fn php_xpath_eval(
         &raw mut expr_len,
         &raw mut context,
         (if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-            dom_modern_node_class_entry
+            dom_modern_node_class_entry.get()
         } else {
-            dom_node_class_entry
+            dom_node_class_entry.get()
         }),
         &raw mut register_node_ns,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int

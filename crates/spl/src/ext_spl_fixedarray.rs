@@ -3090,7 +3090,7 @@ pub unsafe fn zim_SplFixedArray_fromArray(
                     str_index = (*_p).key as *mut zend_string;
                     if php_zend_type_core::ptr_is_present(str_index.is_null()) || (num_index as zend_long) < 0 as zend_long {
                         zend_throw_exception_ex(
-                            spl_ce_InvalidArgumentException,
+                            spl_ce_InvalidArgumentException.get(),
                             0 as zend_long,
                             b"array must contain only positive integer keys\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -3106,7 +3106,7 @@ pub unsafe fn zim_SplFixedArray_fromArray(
             tmp = max_index.wrapping_add(1 as zend_ulong) as zend_long;
             if php_zend_type_core::value_is_nonpositive(tmp) {
                 zend_throw_exception_ex(
-                    spl_ce_InvalidArgumentException,
+                    spl_ce_InvalidArgumentException.get(),
                     0 as zend_long,
                     b"integer overflow detected\0" as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -3576,7 +3576,7 @@ pub unsafe fn zm_startup_spl_fixedarray(
         zend_ce_aggregate,
         zend_ce_arrayaccess,
         zend_ce_countable,
-        php_json_serializable_ce,
+        php_json_serializable_ce.get(),
     ));
     (*spl_ce_SplFixedArray.get()).c2rust_unnamed_0.create_object =
         Some(spl_fixedarray_new)

@@ -1412,7 +1412,7 @@ pub unsafe extern "C" fn php_json_encode_zval(
                 );
             }
             IS_OBJECT => {
-                if instanceof_function((*(*val).value.obj).ce, php_json_serializable_ce) {
+                if instanceof_function((*(*val).value.obj).ce, php_json_serializable_ce.get()) {
                     return php_json_encode_serializable_object(
                         buf,
                         (*val).value.obj as *mut zend_object,

@@ -1606,7 +1606,7 @@ pub unsafe fn rfc1867_post_handler(
     if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.request_info.content_length > post_max_size {
         if throw_exceptions {
             zend_throw_exception_ex(
-                zend_ce_request_parse_body_exception,
+                zend_ce_request_parse_body_exception.get(),
                 0 as zend_long,
                 b"POST Content-Length of %ld bytes exceeds the limit of %ld bytes\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1655,7 +1655,7 @@ pub unsafe fn rfc1867_post_handler(
     } {
         if throw_exceptions {
             zend_throw_exception_ex(
-                zend_ce_request_parse_body_exception,
+                zend_ce_request_parse_body_exception.get(),
                 0 as zend_long,
                 b"Missing boundary in multipart/form-data POST data\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1678,7 +1678,7 @@ pub unsafe fn rfc1867_post_handler(
         if php_zend_type_core::ptr_is_absent(boundary_end.is_null()) {
             if throw_exceptions {
                 zend_throw_exception_ex(
-                    zend_ce_request_parse_body_exception,
+                    zend_ce_request_parse_body_exception.get(),
                     0 as zend_long,
                     b"Invalid boundary in multipart/form-data POST data\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -1904,7 +1904,7 @@ pub unsafe fn rfc1867_post_handler(
                 if php_zend_type_core::value_is_negative(body_parts_cnt) {
                     if throw_exceptions {
                         zend_throw_exception_ex(
-                            zend_ce_request_parse_body_exception,
+                            zend_ce_request_parse_body_exception.get(),
                             0 as zend_long,
                             b"Multipart body parts limit exceeded %d. To increase the limit change max_multipart_body_parts in php.ini.\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -2191,7 +2191,7 @@ pub unsafe fn rfc1867_post_handler(
                                 if count == max_input_vars + 1 as zend_long {
                                     if throw_exceptions {
                                         zend_throw_exception_ex(
-                                            zend_ce_request_parse_body_exception,
+                                            zend_ce_request_parse_body_exception.get(),
                                             0 as zend_long,
                                             b"Input variables exceeded %ld. To increase the limit change max_input_vars in php.ini.\0"
                                                 as *const u8 as *const ::core::ffi::c_char,
@@ -2266,7 +2266,7 @@ pub unsafe fn rfc1867_post_handler(
                                 upload_cnt -= 1;
                                 if throw_exceptions {
                                     zend_throw_exception_ex(
-                                        zend_ce_request_parse_body_exception,
+                                        zend_ce_request_parse_body_exception.get(),
                                         0 as zend_long,
                                         b"Maximum number of allowable file uploads has been exceeded\0"
                                             as *const u8 as *const ::core::ffi::c_char,
@@ -2284,7 +2284,7 @@ pub unsafe fn rfc1867_post_handler(
                         if php_zend_type_core::ptr_is_absent(param.is_null()) && php_zend_type_core::ptr_is_absent(filename.is_null()) {
                             if throw_exceptions {
                                 zend_throw_exception_ex(
-                                    zend_ce_request_parse_body_exception,
+                                    zend_ce_request_parse_body_exception.get(),
                                     0 as zend_long,
                                     b"File Upload Mime headers garbled\0" as *const u8
                                         as *const ::core::ffi::c_char,
@@ -2502,7 +2502,7 @@ pub unsafe fn rfc1867_post_handler(
                                     if fd == -(1 as ::core::ffi::c_int) {
                                         if throw_exceptions {
                                             zend_throw_exception_ex(
-                                                zend_ce_request_parse_body_exception,
+                                                zend_ce_request_parse_body_exception.get(),
                                                 0 as zend_long,
                                                 b"File upload error - unable to create a temporary file\0"
                                                     as *const u8 as *const ::core::ffi::c_char,

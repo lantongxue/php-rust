@@ -2303,7 +2303,7 @@ pub unsafe fn zm_startup_mysqli(
         b"MySqli persistent connection\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     ));
-    mysqli_exception_class_entry.set(register_class_mysqli_sql_exception(spl_ce_RuntimeException));
+    mysqli_exception_class_entry.set(register_class_mysqli_sql_exception(spl_ce_RuntimeException.get()));
     mysqli_driver_class_entry.set(register_class_mysqli_driver());
     (*mysqli_driver_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)

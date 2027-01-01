@@ -1295,7 +1295,7 @@ static accelerator_orig_inheritance_cache_get: php_zend_helpers::SyncCell<php_ze
 static accelerator_orig_inheritance_cache_add: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 static accelerator_orig_zend_stream_open_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>> = php_zend_helpers::SyncCell::new(None);
 static accelerator_orig_zend_resolve_path: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
-static mut orig_chdir: zif_handler = None;
+static orig_chdir: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 static orig_include_path_on_modify: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn6<*mut zend_ini_entry, *mut zend_string, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>> = php_zend_helpers::SyncCell::new(None);
 static orig_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub const ZCG_KEY_LEN: ::core::ffi::c_int = MAXPATHLEN * 8 as ::core::ffi::c_int;
@@ -1322,7 +1322,7 @@ unsafe fn zif_accel_chdir(
     mut return_value: *mut zval,
 ) {
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
-    orig_chdir.expect("non-null function pointer")(
+    (*orig_chdir.as_ptr()).expect("non-null function pointer")(
         execute_data as *mut zend_execute_data,
         return_value,
     );
@@ -5769,7 +5769,7 @@ unsafe fn accel_post_startup() -> zend_result {
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(func.is_null()) && (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
-        orig_chdir = (*func).internal_function.handler;
+        orig_chdir.set((*func).internal_function.handler);
         (*func).internal_function.handler =
             Some(zif_accel_chdir);
     }
@@ -5815,18 +5815,18 @@ unsafe fn accel_post_startup() -> zend_result {
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
     {
-        accelerator_orig_inheritance_cache_get.set(zend_inheritance_cache_get);
-        accelerator_orig_inheritance_cache_add.set(zend_inheritance_cache_add);
-        zend_inheritance_cache_get = Some(
+        accelerator_orig_inheritance_cache_get.set(zend_inheritance_cache_get.get());
+        accelerator_orig_inheritance_cache_add.set(zend_inheritance_cache_add.get());
+        zend_inheritance_cache_get.set(Some(
             zend_accel_inheritance_cache_get
                ,
         )
-           ;
-        zend_inheritance_cache_add = Some(
+           );
+        zend_inheritance_cache_add.set(Some(
             zend_accel_inheritance_cache_add
                ,
         )
-           ;
+           );
     }
     return SUCCESS;
 }
@@ -5860,8 +5860,8 @@ pub unsafe fn accel_shutdown() {
         free(accel_shared_globals as *mut ::core::ffi::c_void);
     }
     zend_compile_file = accelerator_orig_compile_file.get();
-    zend_inheritance_cache_get = accelerator_orig_inheritance_cache_get.get();
-    zend_inheritance_cache_add = accelerator_orig_inheritance_cache_add.get();
+    zend_inheritance_cache_get.set(accelerator_orig_inheritance_cache_get.get());
+    zend_inheritance_cache_add.set(accelerator_orig_inheritance_cache_add.get());
     ini_entry = zend_hash_str_find_ptr(
         executor_globals.ini_directives,
         b"include_path\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9198,7 +9198,7 @@ unsafe fn accel_activate() {
 // request, so the chdir override accel_post_startup installs once in
 // C must be re-installed per request (same reason phar re-installs
 // its handlers). This mirrors the post_startup snippet exactly:
-// save the current (fresh) chdir handler as orig_chdir and replace
+// save the current (fresh) chdir handler as orig_chdir.get() and replace
 // it with zif_accel_chdir. No-op unless the accelerator started.
 pub unsafe fn accel_override_chdir() {
     if !accel_globals.enabled || !accel_startup_ok {
@@ -9212,11 +9212,11 @@ pub unsafe fn accel_override_chdir() {
     if php_zend_type_core::ptr_is_present(func.is_null()) && (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
         // On the first request accel_post_startup already installed
         // the override on this same table; re-saving it as
-        // orig_chdir would make zif_accel_chdir call itself.
+        // orig_chdir.get() would make zif_accel_chdir call itself.
         let accel_handler: zif_handler =
             Some(zif_accel_chdir);
         if (*func).internal_function.handler != accel_handler {
-            orig_chdir = (*func).internal_function.handler;
+            orig_chdir.set((*func).internal_function.handler);
             (*func).internal_function.handler = accel_handler;
         }
     }

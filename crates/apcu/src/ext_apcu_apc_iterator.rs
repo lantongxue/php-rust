@@ -1999,7 +1999,7 @@ pub unsafe fn apc_iterator_init(
            ,
     );
     (*apc_iterator_ce.get()).ce_flags |= ZEND_ACC_NOT_SERIALIZABLE as uint32_t;
-    zend_class_implements(apc_iterator_ce.get(), 1 as ::core::ffi::c_int, zend_ce_iterator);
+    zend_class_implements(apc_iterator_ce.get(), 1 as ::core::ffi::c_int, zend_ce_iterator.get());
     zend_register_long_constant(
         b"APC_LIST_ACTIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)

@@ -2672,13 +2672,13 @@ pub unsafe fn zim_DOMNode_removeChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_node_remove_child(execute_data, return_value, dom_node_class_entry);
+    dom_node_remove_child(execute_data, return_value, dom_node_class_entry.get());
 }
 pub unsafe fn zim_Dom_Node_removeChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_node_remove_child(execute_data, return_value, dom_modern_node_class_entry);
+    dom_node_remove_child(execute_data, return_value, dom_modern_node_class_entry.get());
 }
 unsafe fn dom_node_append_child_legacy(
     mut return_value: *mut zval,
@@ -2872,12 +2872,12 @@ pub unsafe fn zim_DOMNode_appendChild(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut node,
-                    dom_node_class_entry,
+                    dom_node_class_entry.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_node_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_node_class_entry).name).val
+                    if php_zend_type_core::ptr_is_present((*dom_node_class_entry.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*dom_node_class_entry.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2981,12 +2981,12 @@ pub unsafe fn zim_Dom_Node_appendChild(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut node,
-                    dom_modern_node_class_entry,
+                    dom_modern_node_class_entry.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_modern_node_class_entry).name).val
+                    if php_zend_type_core::ptr_is_present((*dom_modern_node_class_entry.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*dom_modern_node_class_entry.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3123,7 +3123,7 @@ pub unsafe fn zim_DOMNode_cloneNode(
         if php_zend_type_core::value_is_nonzero(clone_document as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(private_data.is_null()) {
             php_dom_private_data_destroy(private_data);
         }
-        if instanceof_function((*intern).std.ce, dom_modern_node_class_entry) {
+        if instanceof_function((*intern).std.ce, dom_modern_node_class_entry.get()) {
             php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
             return;
         }
@@ -3349,12 +3349,12 @@ pub unsafe fn zim_DOMNode_isSameNode(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut node,
-                    dom_node_class_entry,
+                    dom_node_class_entry.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_node_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_node_class_entry).name).val
+                    if php_zend_type_core::ptr_is_present((*dom_node_class_entry.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*dom_node_class_entry.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3434,12 +3434,12 @@ pub unsafe fn zim_Dom_Node_isSameNode(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut node,
-                    dom_modern_node_class_entry,
+                    dom_modern_node_class_entry.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_modern_node_class_entry).name).val
+                    if php_zend_type_core::ptr_is_present((*dom_modern_node_class_entry.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*dom_modern_node_class_entry.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5146,7 +5146,7 @@ pub unsafe fn zim_DOMNode_contains(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (!instanceof_function((*(*other).value.obj).ce, dom_node_class_entry)
+    if (!instanceof_function((*(*other).value.obj).ce, dom_node_class_entry.get())
         && !instanceof_function(
             (*(*other).value.obj).ce,
             dom_namespace_node_class_entry.get(),
@@ -5244,12 +5244,12 @@ pub unsafe fn zim_Dom_Node_contains(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut other,
-                    dom_modern_node_class_entry,
+                    dom_modern_node_class_entry.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_modern_node_class_entry).name).val
+                    if php_zend_type_core::ptr_is_present((*dom_modern_node_class_entry.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*dom_modern_node_class_entry.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5674,7 +5674,7 @@ pub unsafe fn zim_DOMNode_compareDocumentPosition(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_node_compare_document_position(execute_data, return_value, dom_node_class_entry);
+    dom_node_compare_document_position(execute_data, return_value, dom_node_class_entry.get());
 }
 pub unsafe fn zim_Dom_Node_compareDocumentPosition(
     mut execute_data: *mut zend_execute_data,
@@ -5683,7 +5683,7 @@ pub unsafe fn zim_Dom_Node_compareDocumentPosition(
     dom_node_compare_document_position(
         execute_data,
         return_value,
-        dom_modern_node_class_entry,
+        dom_modern_node_class_entry.get(),
     );
 }
 pub unsafe fn zim_Dom_Node___construct(

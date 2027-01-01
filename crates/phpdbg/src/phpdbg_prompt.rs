@@ -3541,7 +3541,7 @@ pub unsafe fn phpdbg_do_generator(
             .offset(i as isize);
         if (i as uint32_t) < executor_globals.objects_store.top && php_zend_type_core::ptr_is_present((*obj).is_null())
             && php_zend_type_core::flags_are_clear(*obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t)
-            && (**obj).ce == zend_ce_generator
+            && (**obj).ce == zend_ce_generator.get()
         {
             let mut gen: *mut zend_generator = *obj as *mut zend_generator;
             if php_zend_type_core::ptr_is_present((*gen).execute_data.is_null()) {
@@ -3580,7 +3580,7 @@ pub unsafe fn phpdbg_do_generator(
                 .offset(i as isize);
             if php_zend_type_core::ptr_is_present(obj_0.is_null())
                 && php_zend_type_core::flags_are_clear(obj_0 as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t)
-                && (*obj_0).ce == zend_ce_generator
+                && (*obj_0).ce == zend_ce_generator.get()
             {
                 let mut gen_0: *mut zend_generator = obj_0 as *mut zend_generator;
                 let mut current: *mut zend_generator = zend_generator_get_current(gen_0);

@@ -414,8 +414,7 @@ use php_zend_helpers::smart_str_extract_ex;
 
 use php_zend_helpers::smart_str_extract;
 
-pub static mut php_json_serializable_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static php_json_serializable_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static php_json_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut json_globals: zend_json_globals = _zend_json_globals {
     encoder_depth: 0,
@@ -433,8 +432,8 @@ pub unsafe fn zm_startup_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    php_json_serializable_ce = register_class_JsonSerializable();
-    (*php_json_serializable_ce)
+    php_json_serializable_ce.set(register_class_JsonSerializable());
+    (*php_json_serializable_ce.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         php_json_implement_json_serializable

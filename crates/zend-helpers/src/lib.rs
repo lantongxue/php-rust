@@ -59,7 +59,7 @@ impl<T> SyncCell<T> {
     pub const fn new(v: T) -> Self {
         SyncCell(::core::cell::UnsafeCell::new(v))
     }
-    pub fn as_ptr(&self) -> *mut T {
+    pub const fn as_ptr(&self) -> *mut T {
         self.0.get()
     }
 }

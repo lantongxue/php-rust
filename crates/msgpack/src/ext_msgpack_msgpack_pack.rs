@@ -1300,7 +1300,7 @@ unsafe fn msgpack_serialize_object(
     } else {
         val_noref = val;
     }
-    if (*(*val_noref).value.obj).ce == php_ce_incomplete_class {
+    if (*(*val_noref).value.obj).ce == php_ce_incomplete_class.get() {
         class_name = php_lookup_class_name((*val_noref).value.obj as *mut zend_object);
         if class_name.is_null() {
             class_name = zend_string_init(

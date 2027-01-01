@@ -1792,7 +1792,7 @@ static redis_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 5]> = php_zend
 pub static mut redis_globals: zend_redis_globals = _zend_redis_globals {
     salt: [0; 65],
 };
-pub static mut redis_module_entry: zend_module_entry = {
+pub static redis_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1825,9 +1825,9 @@ pub static mut redis_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub extern "C" fn get_module() -> *mut zend_module_entry {
-    return &raw mut redis_module_entry;
+    return redis_module_entry.as_ptr();
 }
 pub static redis_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -2433,7 +2433,7 @@ unsafe fn redis_bless_scan_get_gc(
     return (*object).properties;
 }
 unsafe fn redis_bless_scan_register() {
-    redis_bless_scan_ce.set(register_class_RedisBlessScanIterator(zend_ce_iterator));
+    redis_bless_scan_ce.set(register_class_RedisBlessScanIterator(zend_ce_iterator.get()));
     redis_class_deny_serialization(redis_bless_scan_ce.get());
     (*redis_bless_scan_ce.get()).c2rust_unnamed_0.create_object = Some(
         redis_bless_scan_create
@@ -2802,7 +2802,7 @@ pub unsafe fn zm_startup_redis(
         module_number,
     ));
     }
-    redis_exception_ce.set(register_class_RedisException(spl_ce_RuntimeException));
+    redis_exception_ce.set(register_class_RedisException(spl_ce_RuntimeException.get()));
     redis_bless_scan_register();
     if redis_first_minit {
         php_session_register_module(&raw mut ps_mod_redis);

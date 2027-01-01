@@ -3796,7 +3796,7 @@ pub unsafe fn zim_PDO_getAvailableDrivers(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = &raw mut pdo_driver_hash;
+    let mut __ht: *const HashTable = pdo_driver_hash.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

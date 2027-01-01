@@ -873,7 +873,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_BadMethodCallException,
+        spl_ce_BadMethodCallException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -943,7 +943,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_InvalidArgumentException,
+        spl_ce_InvalidArgumentException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1055,7 +1055,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveDirectoryIterator,
+        spl_ce_RecursiveDirectoryIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1069,14 +1069,14 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveIterator,
+        spl_ce_RecursiveIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveIteratorIterator,
+        spl_ce_RecursiveIteratorIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1097,14 +1097,14 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RegexIterator,
+        spl_ce_RegexIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RuntimeException,
+        spl_ce_RuntimeException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1125,7 +1125,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFileInfo,
+        spl_ce_SplFileInfo.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -2756,7 +2756,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_BadMethodCallException,
+        spl_ce_BadMethodCallException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2826,7 +2826,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_InvalidArgumentException,
+        spl_ce_InvalidArgumentException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2938,7 +2938,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveDirectoryIterator,
+        spl_ce_RecursiveDirectoryIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2952,14 +2952,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveIterator,
+        spl_ce_RecursiveIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveIteratorIterator,
+        spl_ce_RecursiveIteratorIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2980,14 +2980,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RegexIterator,
+        spl_ce_RegexIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RuntimeException,
+        spl_ce_RuntimeException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -3008,7 +3008,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFileInfo,
+        spl_ce_SplFileInfo.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -3182,7 +3182,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_BadMethodCallException,
+        spl_ce_BadMethodCallException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3252,7 +3252,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_InvalidArgumentException,
+        spl_ce_InvalidArgumentException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3364,7 +3364,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveDirectoryIterator,
+        spl_ce_RecursiveDirectoryIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3378,14 +3378,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveIterator,
+        spl_ce_RecursiveIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveIteratorIterator,
+        spl_ce_RecursiveIteratorIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3406,14 +3406,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RegexIterator,
+        spl_ce_RegexIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RuntimeException,
+        spl_ce_RuntimeException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3434,7 +3434,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFileInfo,
+        spl_ce_SplFileInfo.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),

@@ -2277,7 +2277,7 @@ unsafe fn spl_array_set_array(
                     .is_some()
             {
                 zend_throw_exception_ex(
-                    spl_ce_InvalidArgumentException,
+                    spl_ce_InvalidArgumentException.get(),
                     0 as zend_long,
                     b"Overloaded object of type %s is not compatible with %s\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -2291,7 +2291,7 @@ unsafe fn spl_array_set_array(
                 != 0)
             {
                 zend_throw_exception_ex(
-                    spl_ce_InvalidArgumentException,
+                    spl_ce_InvalidArgumentException.get(),
                     0 as zend_long,
                     b"Enums are not compatible with %s\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -3348,7 +3348,7 @@ pub unsafe fn zim_ArrayObject___unserialize(
             && zval_get_type(storage_zv) as ::core::ffi::c_int != IS_ARRAY
         {
             zend_throw_exception(
-                spl_ce_InvalidArgumentException,
+                spl_ce_InvalidArgumentException.get(),
                 b"Passed variable is not an array or object\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -3385,7 +3385,7 @@ pub unsafe fn zim_ArrayObject___unserialize(
             );
             return;
         }
-        if !instanceof_function(ce, zend_ce_iterator) {
+        if !instanceof_function(ce, zend_ce_iterator.get()) {
             zend_throw_exception_ex(
                 spl_ce_UnexpectedValueException,
                 0 as zend_long,
@@ -4177,7 +4177,7 @@ pub unsafe fn zm_startup_spl_array(
            ,
     )
        ;
-    spl_ce_RecursiveArrayIterator.set(register_class_RecursiveArrayIterator(spl_ce_ArrayIterator.get(), spl_ce_RecursiveIterator));
+    spl_ce_RecursiveArrayIterator.set(register_class_RecursiveArrayIterator(spl_ce_ArrayIterator.get(), spl_ce_RecursiveIterator.get()));
     (*spl_ce_RecursiveArrayIterator.get())
         .c2rust_unnamed_0
         .create_object = Some(

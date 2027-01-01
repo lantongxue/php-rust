@@ -789,12 +789,10 @@ static spl_filesystem_object_check_handlers: php_zend_helpers::SyncCell<zend_obj
     compare: None,
     get_properties_for: None,
 });
-pub static mut spl_ce_SplFileInfo: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_SplFileInfo: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_DirectoryIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_FilesystemIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut spl_ce_RecursiveDirectoryIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_RecursiveDirectoryIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_GlobIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplFileObject: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplTempFileObject: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -1080,7 +1078,7 @@ unsafe fn spl_filesystem_object_new(
         },
     );
     (*intern).file_class = spl_ce_SplFileObject.get();
-    (*intern).info_class = spl_ce_SplFileInfo;
+    (*intern).info_class = spl_ce_SplFileInfo.get();
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
@@ -1288,7 +1286,7 @@ unsafe fn spl_filesystem_file_open(
     if (*(*intern).file_name).len == 0 || php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_RuntimeException,
+                spl_ce_RuntimeException.get(),
                 0 as zend_long,
                 b"Cannot open file '%s'\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char,
@@ -1464,7 +1462,7 @@ unsafe fn spl_filesystem_object_create_info(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*intern).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    if (*(*ce).constructor).common.scope != spl_ce_SplFileInfo {
+    if (*(*ce).constructor).common.scope != spl_ce_SplFileInfo.get() {
         let mut __z_0: *mut zval = &raw mut arg1;
         let mut __s: *mut zend_string = file_path;
         (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -1515,7 +1513,7 @@ unsafe fn spl_filesystem_object_create_type(
         1 => {
             if (*source).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] == 0 {
                 zend_throw_exception_ex(
-                    spl_ce_RuntimeException,
+                    spl_ce_RuntimeException.get(),
                     0 as zend_long,
                     b"Could not open file\0" as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -1540,7 +1538,7 @@ unsafe fn spl_filesystem_object_create_type(
             {
                 return ::core::ptr::null_mut::<spl_filesystem_object>();
             }
-            if (*(*ce).constructor).common.scope != spl_ce_SplFileInfo {
+            if (*(*ce).constructor).common.scope != spl_ce_SplFileInfo.get() {
                 let mut __z_0: *mut zval = &raw mut arg1;
                 let mut __s: *mut zend_string = (*source).file_name;
                 (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -1631,7 +1629,7 @@ unsafe fn spl_filesystem_object_create_type(
                 (*intern).u.file.zcontext = resource;
                 zend_replace_error_handling(
                     EH_THROW,
-                    spl_ce_RuntimeException as *mut zend_class_entry,
+                    spl_ce_RuntimeException.get() as *mut zend_class_entry,
                     &raw mut error_handling,
                 );
                 if spl_filesystem_file_open(intern, use_include_path) as ::core::ffi::c_int
@@ -1647,7 +1645,7 @@ unsafe fn spl_filesystem_object_create_type(
         }
         1 => {
             zend_throw_exception_ex(
-                spl_ce_RuntimeException,
+                spl_ce_RuntimeException.get(),
                 0 as zend_long,
                 b"Operation not supported\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -1706,7 +1704,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     spl_set_private_debug_info_property(
-        spl_ce_SplFileInfo,
+        spl_ce_SplFileInfo.get(),
         b"pathName\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"pathName\0" as *const u8 as *const ::core::ffi::c_char),
         debug_info,
@@ -1742,7 +1740,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
             zend_string_release_ex(path as *mut zend_string, false_0 != 0);
         }
         spl_set_private_debug_info_property(
-            spl_ce_SplFileInfo,
+            spl_ce_SplFileInfo.get(),
             b"fileName\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"fileName\0" as *const u8 as *const ::core::ffi::c_char),
             debug_info,
@@ -1789,7 +1787,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
             (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
         spl_set_private_debug_info_property(
-            spl_ce_RecursiveDirectoryIterator,
+            spl_ce_RecursiveDirectoryIterator.get(),
             b"subPathName\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"subPathName\0" as *const u8 as *const ::core::ffi::c_char),
             debug_info,
@@ -2778,7 +2776,7 @@ pub unsafe fn zim_SplFileInfo_getPerms(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 0 as ::core::ffi::c_int, return_value);
@@ -2813,7 +2811,7 @@ pub unsafe fn zim_SplFileInfo_getInode(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 1 as ::core::ffi::c_int, return_value);
@@ -2848,7 +2846,7 @@ pub unsafe fn zim_SplFileInfo_getSize(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 2 as ::core::ffi::c_int, return_value);
@@ -2883,7 +2881,7 @@ pub unsafe fn zim_SplFileInfo_getOwner(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 3 as ::core::ffi::c_int, return_value);
@@ -2918,7 +2916,7 @@ pub unsafe fn zim_SplFileInfo_getGroup(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 4 as ::core::ffi::c_int, return_value);
@@ -2953,7 +2951,7 @@ pub unsafe fn zim_SplFileInfo_getATime(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 5 as ::core::ffi::c_int, return_value);
@@ -2988,7 +2986,7 @@ pub unsafe fn zim_SplFileInfo_getMTime(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 6 as ::core::ffi::c_int, return_value);
@@ -3023,7 +3021,7 @@ pub unsafe fn zim_SplFileInfo_getCTime(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 7 as ::core::ffi::c_int, return_value);
@@ -3058,7 +3056,7 @@ pub unsafe fn zim_SplFileInfo_getType(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 8 as ::core::ffi::c_int, return_value);
@@ -3093,7 +3091,7 @@ pub unsafe fn zim_SplFileInfo_isWritable(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 9 as ::core::ffi::c_int, return_value);
@@ -3128,7 +3126,7 @@ pub unsafe fn zim_SplFileInfo_isReadable(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 10 as ::core::ffi::c_int, return_value);
@@ -3163,7 +3161,7 @@ pub unsafe fn zim_SplFileInfo_isExecutable(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 11 as ::core::ffi::c_int, return_value);
@@ -3198,7 +3196,7 @@ pub unsafe fn zim_SplFileInfo_isFile(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 12 as ::core::ffi::c_int, return_value);
@@ -3233,7 +3231,7 @@ pub unsafe fn zim_SplFileInfo_isDir(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 13 as ::core::ffi::c_int, return_value);
@@ -3268,7 +3266,7 @@ pub unsafe fn zim_SplFileInfo_isLink(
     }
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     php_stat((*intern).file_name, 14 as ::core::ffi::c_int, return_value);
@@ -3343,7 +3341,7 @@ pub unsafe fn zim_SplFileInfo_getLinkTarget(
     }
     if ret == -(1 as ::core::ffi::c_int) as ssize_t {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"Unable to read link %s, error: %s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char,
@@ -3455,7 +3453,7 @@ pub unsafe fn zim_SplFileInfo_setInfoClass(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
-    let mut ce: *mut zend_class_entry = spl_ce_SplFileInfo;
+    let mut ce: *mut zend_class_entry = spl_ce_SplFileInfo.get();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"|C\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3510,12 +3508,12 @@ pub unsafe fn zim_SplFileInfo_getPathInfo(
     }
     if php_zend_type_core::ptr_is_absent(ce.is_null()) {
         ce = (*intern).info_class;
-    } else if !instanceof_function(ce, spl_ce_SplFileInfo) {
+    } else if !instanceof_function(ce, spl_ce_SplFileInfo.get()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a class name derived from %s or null, %s given\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut (*(*spl_ce_SplFileInfo).name).val as *mut ::core::ffi::c_char,
+            &raw mut (*(*spl_ce_SplFileInfo.get()).name).val as *mut ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
         return;
@@ -4339,7 +4337,7 @@ unsafe fn spl_filesystem_tree_get_iterator(
 }
 unsafe fn spl_filesystem_file_cannot_read(mut intern: *mut spl_filesystem_object) {
     zend_throw_exception_ex(
-        spl_ce_RuntimeException,
+        spl_ce_RuntimeException.get(),
         0 as zend_long,
         b"Cannot read from file %s\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char,
@@ -4620,7 +4618,7 @@ unsafe fn spl_filesystem_file_rewind(
         == _php_stream_seek((*intern).u.file.stream, 0 as zend_off_t, SEEK_SET)
     {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"Cannot rewind file %s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char,
@@ -4678,7 +4676,7 @@ pub unsafe fn zim_SplFileObject___construct(
     (*intern).u.file.zcontext = stream_context;
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     let mut retval: zend_result = spl_filesystem_file_open(intern, use_include_path);
@@ -4767,7 +4765,7 @@ pub unsafe fn zim_SplTempFileObject___construct(
     ) as *mut zend_string;
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_RuntimeException as *mut zend_class_entry,
+        spl_ce_RuntimeException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     if spl_filesystem_file_open(intern, false_0 != 0) as ::core::ffi::c_int
@@ -6069,13 +6067,13 @@ pub unsafe fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplFileInfo = register_class_SplFileInfo(zend_ce_stringable);
-    (*spl_ce_SplFileInfo).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplFileInfo.set(register_class_SplFileInfo(zend_ce_stringable));
+    (*spl_ce_SplFileInfo.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
-    (*spl_ce_SplFileInfo).default_object_handlers = spl_filesystem_object_handlers.as_ptr();
+    (*spl_ce_SplFileInfo.get()).default_object_handlers = spl_filesystem_object_handlers.as_ptr();
     memcpy(
         spl_filesystem_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -6089,7 +6087,7 @@ pub unsafe fn zm_startup_spl_directory(
         Some(spl_filesystem_object_destroy_object);
     (*spl_filesystem_object_handlers.as_ptr()).free_obj =
         Some(spl_filesystem_object_free_storage);
-    spl_ce_DirectoryIterator.set(register_class_DirectoryIterator(spl_ce_SplFileInfo, spl_ce_SeekableIterator.get()));
+    spl_ce_DirectoryIterator.set(register_class_DirectoryIterator(spl_ce_SplFileInfo.get(), spl_ce_SeekableIterator.get()));
     (*spl_ce_DirectoryIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
@@ -6111,11 +6109,11 @@ pub unsafe fn zm_startup_spl_directory(
            ,
     )
        ;
-    spl_ce_RecursiveDirectoryIterator = register_class_RecursiveDirectoryIterator(
+    spl_ce_RecursiveDirectoryIterator.set(register_class_RecursiveDirectoryIterator(
         spl_ce_FilesystemIterator.get(),
-        spl_ce_RecursiveIterator,
-    );
-    (*spl_ce_RecursiveDirectoryIterator)
+        spl_ce_RecursiveIterator.get(),
+    ));
+    (*spl_ce_RecursiveDirectoryIterator.get())
         .c2rust_unnamed_0
         .create_object = Some(
         spl_filesystem_object_new
@@ -6140,8 +6138,8 @@ pub unsafe fn zm_startup_spl_directory(
        ;
     (*spl_ce_GlobIterator.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
     spl_ce_SplFileObject.set(register_class_SplFileObject(
-        spl_ce_SplFileInfo,
-        spl_ce_RecursiveIterator,
+        spl_ce_SplFileInfo.get(),
+        spl_ce_RecursiveIterator.get(),
         spl_ce_SeekableIterator.get(),
     ));
     (*spl_ce_SplFileObject.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();

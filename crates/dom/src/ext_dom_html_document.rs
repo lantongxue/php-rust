@@ -3305,7 +3305,7 @@ pub unsafe fn zim_Dom_HTMLDocument_saveHtml(
         (*execute_data).This.u2.num_args,
         b"|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut nodep,
-        dom_modern_node_class_entry,
+        dom_modern_node_class_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

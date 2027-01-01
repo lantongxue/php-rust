@@ -5496,7 +5496,7 @@ pub unsafe fn zm_startup_simplexml(
     ce_SimpleXMLElement.set(register_class_SimpleXMLElement(
         zend_ce_stringable,
         zend_ce_countable,
-        spl_ce_RecursiveIterator,
+        spl_ce_RecursiveIterator.get(),
     ));
     (*ce_SimpleXMLElement.get()).c2rust_unnamed_0.create_object = Some(
         sxe_object_new,

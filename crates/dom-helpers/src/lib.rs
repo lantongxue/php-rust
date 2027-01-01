@@ -127,9 +127,9 @@ pub unsafe fn php_dom_next_in_tree_order(
 
 pub unsafe fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_node_class_entry
+        dom_modern_node_class_entry.get()
     } else {
-        dom_node_class_entry
+        dom_node_class_entry.get()
     };
 }
 
@@ -307,7 +307,5 @@ pub type uint16_t = __uint16_t;
 pub type __uint16_t = u16;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_layout::{OptRustFn1, OptRustFn3, OptRustFn4};
-pub static mut dom_node_class_entry: *mut zend_class_entry =
-    ::core::ptr::null_mut();
-pub static mut dom_modern_node_class_entry: *mut zend_class_entry =
-    ::core::ptr::null_mut();
+pub static dom_node_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static dom_modern_node_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());

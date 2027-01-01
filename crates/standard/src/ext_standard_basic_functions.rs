@@ -2532,10 +2532,10 @@ pub unsafe fn zm_startup_basic(
 ) -> zend_result {
     basic_globals_ctor(&raw mut basic_globals);
     register_basic_functions_symbols(module_number);
-    php_ce_incomplete_class = register_class___PHP_Incomplete_Class();
+    php_ce_incomplete_class.set(register_class___PHP_Incomplete_Class());
     php_register_incomplete_class_handlers();
-    assertion_error_ce = register_class_AssertionError(zend_ce_error);
-    rounding_mode_ce = register_class_RoundingMode();
+    assertion_error_ce.set(register_class_AssertionError(zend_ce_error));
+    rounding_mode_ce.set(register_class_RoundingMode());
     if zm_startup_var(type_0, module_number) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return FAILURE;

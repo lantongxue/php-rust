@@ -5761,7 +5761,7 @@ pub unsafe fn zim_ReflectionGenerator___construct(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut generator,
-        zend_ce_generator,
+        zend_ce_generator.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5776,7 +5776,7 @@ pub unsafe fn zim_ReflectionGenerator___construct(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*intern).ce = zend_ce_generator;
+    (*intern).ce = zend_ce_generator.get();
 }
 pub unsafe fn zim_ReflectionGenerator_getTrace(
     mut execute_data: *mut zend_execute_data,
@@ -19274,12 +19274,12 @@ pub unsafe fn zim_ReflectionFiber___construct(
                 if !zend_parse_arg_object(
                     _arg as *mut zval,
                     &raw mut fiber,
-                    zend_ce_fiber,
+                    zend_ce_fiber.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ce_fiber.is_null()) {
-                        _error = &raw mut (*(*zend_ce_fiber).name).val as *mut ::core::ffi::c_char;
+                    if php_zend_type_core::ptr_is_present((*zend_ce_fiber.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*zend_ce_fiber.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -19312,7 +19312,7 @@ pub unsafe fn zim_ReflectionFiber___construct(
     zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*intern).ce = zend_ce_fiber;
+    (*intern).ce = zend_ce_fiber.get();
 }
 pub unsafe fn zim_ReflectionFiber_getFiber(
     mut execute_data: *mut zend_execute_data,

@@ -1534,7 +1534,7 @@ unsafe fn spl_heap_consistency_validations(
 ) -> zend_result {
     if php_zend_type_core::flags_any_set((*(*intern).heap).flags, SPL_HEAP_CORRUPTED) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Heap is corrupted, heap properties are no longer ensured.\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1543,7 +1543,7 @@ unsafe fn spl_heap_consistency_validations(
     }
     if php_zend_type_core::value_is_nonzero(write as ::core::ffi::c_int) && php_zend_type_core::flags_any_set((*(*intern).heap).flags, SPL_HEAP_WRITE_LOCKED) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Heap cannot be changed when it is already being modified.\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -1657,7 +1657,7 @@ pub unsafe fn zim_SplHeap_extract(
         == FAILURE as ::core::ffi::c_int
     {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't extract from an empty heap\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1858,7 +1858,7 @@ pub unsafe fn zim_SplPriorityQueue_extract(
         == FAILURE as ::core::ffi::c_int
     {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't extract from an empty heap\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1895,7 +1895,7 @@ pub unsafe fn zim_SplPriorityQueue_top(
     elem = spl_ptr_heap_top((*intern).heap) as *mut spl_pqueue_elem;
     if php_zend_type_core::ptr_is_absent(elem.is_null()) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't peek at an empty heap\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1921,7 +1921,7 @@ pub unsafe fn zim_SplPriorityQueue_setExtractFlags(
     value &= SPL_PQUEUE_EXTR_MASK as zend_long;
     if php_zend_type_core::value_is_zero(value) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Must specify at least one extract flag\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2052,7 +2052,7 @@ pub unsafe fn zim_SplHeap_top(
     value = spl_ptr_heap_top((*intern).heap) as *mut zval;
     if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't peek at an empty heap\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2689,7 +2689,7 @@ unsafe fn spl_heap_serialize_internal(
     }
     if php_zend_type_core::flags_any_set((*(*intern).heap).flags, SPL_HEAP_WRITE_LOCKED) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Cannot serialize heap while it is being modified.\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3246,7 +3246,7 @@ pub unsafe fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator, zend_ce_countable));
+    spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator.get(), zend_ce_countable));
     (*spl_ce_SplHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
@@ -3295,7 +3295,7 @@ pub unsafe fn zm_startup_spl_heap(
            ,
     )
        ;
-    spl_ce_SplPriorityQueue.set(register_class_SplPriorityQueue(zend_ce_iterator, zend_ce_countable));
+    spl_ce_SplPriorityQueue.set(register_class_SplPriorityQueue(zend_ce_iterator.get(), zend_ce_countable));
     (*spl_ce_SplPriorityQueue.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )

@@ -1235,7 +1235,7 @@ pub unsafe fn zim_SplDoublyLinkedList_pop(
     spl_ptr_llist_pop((*intern).llist, return_value);
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_UNDEF {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't pop from an empty datastructure\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1263,7 +1263,7 @@ pub unsafe fn zim_SplDoublyLinkedList_shift(
     spl_ptr_llist_shift((*intern).llist, return_value);
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_UNDEF {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't shift from an empty datastructure\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1292,7 +1292,7 @@ pub unsafe fn zim_SplDoublyLinkedList_top(
     value = spl_ptr_llist_last((*intern).llist);
     if php_zend_type_core::ptr_is_absent(value.is_null()) || zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't peek at an empty datastructure\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1341,7 +1341,7 @@ pub unsafe fn zim_SplDoublyLinkedList_bottom(
     value = spl_ptr_llist_first((*intern).llist);
     if php_zend_type_core::ptr_is_absent(value.is_null()) || zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Can't peek at an empty datastructure\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1440,7 +1440,7 @@ pub unsafe fn zim_SplDoublyLinkedList_setIteratorMode(
             != value & SPL_DLLIST_IT_LIFO as zend_long
     {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Iterators' LIFO/FIFO modes for SplStack/SplQueue objects are frozen\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2554,7 +2554,7 @@ pub unsafe fn zm_startup_spl_dllist(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     spl_ce_SplDoublyLinkedList.set(register_class_SplDoublyLinkedList(
-        zend_ce_iterator,
+        zend_ce_iterator.get(),
         zend_ce_countable,
         zend_ce_arrayaccess,
         zend_ce_serializable,

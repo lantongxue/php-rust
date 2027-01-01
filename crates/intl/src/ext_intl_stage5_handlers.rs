@@ -1511,7 +1511,7 @@ unsafe fn intliterator_get_iterator(
 /// intl_register_common_symbols (IntlIterator part; constants
 /// already registered in stage 1).
 pub unsafe fn intl_register_intliterator_class() {
-    // register_class_IntlIterator(zend_ce_iterator)
+    // register_class_IntlIterator(zend_ce_iterator.get())
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = interned(b"IntlIterator\0");
     ce.default_object_handlers = &raw const std_object_handlers as *const ::core::ffi::c_void;
@@ -1522,7 +1522,7 @@ pub unsafe fn intl_register_intliterator_class() {
         ::core::ptr::null_mut(),
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    zend_class_implements(class_entry, 1, zend_ce_iterator);
+    zend_class_implements(class_entry, 1, zend_ce_iterator.get());
     IntlIterator_ce_ptr.set(class_entry);
     (*class_entry).create_object = Some(intliterator_create_object);
     (*class_entry).default_object_handlers =

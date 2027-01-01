@@ -471,7 +471,7 @@ pub static pdo_dbh_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_z
 pub static pdo_dbstmt_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static pdo_row_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static pdo_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut pdo_driver_hash: HashTable = _zend_array {
+pub static pdo_driver_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_6 { type_info: 0 },
@@ -494,7 +494,7 @@ pub static mut pdo_driver_hash: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub static pdo_driver_specific_ce_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -555,7 +555,7 @@ pub unsafe fn zif_pdo_drivers(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = &raw mut pdo_driver_hash;
+    let mut __ht: *const HashTable = pdo_driver_hash.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -654,7 +654,7 @@ pub unsafe fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_r
         );
     }
     return (if !zend_hash_str_add_ptr(
-        &raw mut pdo_driver_hash,
+        pdo_driver_hash.as_ptr(),
         (*driver).driver_name,
         (*driver).driver_name_len,
         driver as *mut ::core::ffi::c_void,
@@ -681,7 +681,7 @@ pub unsafe extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver
         (*driver).driver_name_len,
     );
     zend_hash_str_del(
-        &raw mut pdo_driver_hash,
+        pdo_driver_hash.as_ptr(),
         (*driver).driver_name,
         (*driver).driver_name_len,
     );
@@ -720,7 +720,7 @@ pub unsafe extern "C" fn pdo_find_driver(
     mut name: *const ::core::ffi::c_char,
     mut namelen: ::core::ffi::c_int,
 ) -> *mut pdo_driver_t {
-    return zend_hash_str_find_ptr(&raw mut pdo_driver_hash, name, namelen as size_t)
+    return zend_hash_str_find_ptr(pdo_driver_hash.as_ptr(), name, namelen as size_t)
         as *mut pdo_driver_t;
 }
 pub unsafe fn php_pdo_parse_data_source(
@@ -980,7 +980,7 @@ pub unsafe fn zm_startup_pdo(
 ) -> zend_result {
     pdo_sqlstate_init_error_table();
     _zend_hash_init(
-        &raw mut pdo_driver_hash,
+        pdo_driver_hash.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -997,7 +997,7 @@ pub unsafe fn zm_startup_pdo(
         b"PDO persistent database\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     ));
-    pdo_exception_ce.set(register_class_PDOException(spl_ce_RuntimeException));
+    pdo_exception_ce.set(register_class_PDOException(spl_ce_RuntimeException.get()));
     pdo_dbh_init(module_number);
     pdo_stmt_init();
     return SUCCESS;
@@ -1006,7 +1006,7 @@ pub unsafe fn zm_shutdown_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut pdo_driver_hash);
+    zend_hash_destroy(pdo_driver_hash.as_ptr());
     zend_hash_destroy(pdo_driver_specific_ce_hash.as_ptr());
     pdo_sqlstate_fini_error_table();
     return SUCCESS;
@@ -1022,7 +1022,7 @@ pub unsafe fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
         b"PDO support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    let mut __ht: *const HashTable = &raw mut pdo_driver_hash;
+    let mut __ht: *const HashTable = pdo_driver_hash.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

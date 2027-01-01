@@ -3264,7 +3264,7 @@ unsafe fn from_zval_write_fd_array_aux(
     let mut iarr: *mut ::core::ffi::c_int = *args
         .offset(0 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_int;
     if zval_get_type(elem) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*elem).value.obj).ce == socket_ce
+        && (*(*elem).value.obj).ce == socket_ce.get()
     {
         let mut sock: *mut php_socket = socket_from_obj(
             (*elem).value.obj as *mut zend_object,
@@ -3433,7 +3433,7 @@ pub unsafe extern "C" fn to_zval_read_fd_array(
             return;
         }
         if statbuf.st_mode & __S_IFMT as __mode_t == 0o140000 as __mode_t {
-            object_init_ex(&raw mut elem, socket_ce);
+            object_init_ex(&raw mut elem, socket_ce.get());
             let mut sock: *mut php_socket = socket_from_obj(
                 elem.value.obj as *mut zend_object,
             );

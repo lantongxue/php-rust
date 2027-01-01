@@ -6810,7 +6810,7 @@ pub unsafe fn zm_startup_snmp(
         );
         i += 1;
     }
-    php_snmp_exception_ce.set(register_class_SNMPException(spl_ce_RuntimeException));
+    php_snmp_exception_ce.set(register_class_SNMPException(spl_ce_RuntimeException.get()));
     register_snmp_symbols(module_number);
     return SUCCESS;
 }

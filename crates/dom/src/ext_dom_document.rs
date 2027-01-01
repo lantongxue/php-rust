@@ -2261,7 +2261,7 @@ pub unsafe fn zim_DOMDocument_importNode(
         (*execute_data).This.u2.num_args,
         b"O|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut node,
-        dom_node_class_entry,
+        dom_node_class_entry.get(),
         &raw mut recursive,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -2411,14 +2411,14 @@ pub unsafe fn zim_Dom_Document_importNode(
     dom_modern_document_import_node(
         execute_data,
         return_value,
-        dom_modern_node_class_entry,
+        dom_modern_node_class_entry.get(),
     );
 }
 pub unsafe fn zim_Dom_Document_importLegacyNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_modern_document_import_node(execute_data, return_value, dom_node_class_entry);
+    dom_modern_document_import_node(execute_data, return_value, dom_node_class_entry.get());
 }
 pub unsafe fn zim_DOMDocument_createElementNS(
     mut execute_data: *mut zend_execute_data,
@@ -3845,13 +3845,13 @@ pub unsafe fn zim_DOMDocument_saveXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_document_save_xml(execute_data, return_value, dom_node_class_entry);
+    dom_document_save_xml(execute_data, return_value, dom_node_class_entry.get());
 }
 pub unsafe fn zim_Dom_XMLDocument_saveXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_document_save_xml(execute_data, return_value, dom_modern_node_class_entry);
+    dom_document_save_xml(execute_data, return_value, dom_modern_node_class_entry.get());
 }
 unsafe fn dom_xinclude_strip_references_for_attributes(
     mut basep: xmlNodePtr,
@@ -4876,7 +4876,7 @@ pub unsafe fn zim_DOMDocument_saveHTML(
         (*execute_data).This.u2.num_args,
         b"|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut nodep,
-        dom_node_class_entry,
+        dom_node_class_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

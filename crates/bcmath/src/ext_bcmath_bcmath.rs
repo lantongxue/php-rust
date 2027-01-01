@@ -6372,12 +6372,12 @@ pub unsafe fn zif_bcround(
                                         if !zend_parse_arg_obj(
                                             _arg,
                                             &raw mut mode_object,
-                                            rounding_mode_ce,
+                                            rounding_mode_ce.get(),
                                             false,
                                         )
                                         {
-                                            if php_zend_type_core::ptr_is_present(rounding_mode_ce.is_null()) {
-                                                _error = &raw mut (*(*rounding_mode_ce).name).val
+                                            if php_zend_type_core::ptr_is_present((*rounding_mode_ce.as_ptr()).is_null()) {
+                                                _error = &raw mut (*(*rounding_mode_ce.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if false {
                                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8820,12 +8820,12 @@ pub unsafe fn zim_BcMath_Number_round(
                             if !zend_parse_arg_obj(
                                 _arg,
                                 &raw mut mode_object,
-                                rounding_mode_ce,
+                                rounding_mode_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(rounding_mode_ce.is_null()) {
-                                    _error = &raw mut (*(*rounding_mode_ce).name).val
+                                if php_zend_type_core::ptr_is_present((*rounding_mode_ce.as_ptr()).is_null()) {
+                                    _error = &raw mut (*(*rounding_mode_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL

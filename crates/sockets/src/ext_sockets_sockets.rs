@@ -773,8 +773,8 @@ pub static mut sockets_globals: zend_sockets_globals = _zend_sockets_globals {
     last_error: 0,
     strerror_buf: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };
-pub static mut socket_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+pub static socket_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static socket_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1198,12 +1198,12 @@ pub unsafe fn zm_startup_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    socket_ce = register_class_Socket();
-    (*socket_ce).c2rust_unnamed_0.create_object = Some(
+    socket_ce.set(register_class_Socket());
+    (*socket_ce.get()).c2rust_unnamed_0.create_object = Some(
         socket_create_object
            ,
     );
-    (*socket_ce).default_object_handlers = socket_object_handlers.as_ptr();
+    (*socket_ce.get()).default_object_handlers = socket_object_handlers.as_ptr();
     memcpy(
         socket_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1315,7 +1315,7 @@ unsafe fn php_sock_array_to_fd_set(
                 element = &raw mut (*(*element).value.ref_0).val as *mut zval;
             }
             if zval_get_type(element) as ::core::ffi::c_int != IS_OBJECT
-                || (*(*element).value.obj).ce != socket_ce
+                || (*(*element).value.obj).ce != socket_ce.get()
             {
                 zend_argument_type_error(
                     arg_num,
@@ -1945,7 +1945,7 @@ pub unsafe fn zif_socket_create_listen(
         );
         return;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     php_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     if !php_open_listen_sock(
         php_sock,
@@ -2019,12 +2019,12 @@ pub unsafe fn zif_socket_accept(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2060,7 +2060,7 @@ pub unsafe fn zif_socket_accept(
         );
         return;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     new_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     if !php_accept_connect(
         php_sock,
@@ -2125,12 +2125,12 @@ pub unsafe fn zif_socket_set_nonblock(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2267,12 +2267,12 @@ pub unsafe fn zif_socket_set_block(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2410,12 +2410,12 @@ pub unsafe fn zif_socket_listen(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2562,12 +2562,12 @@ pub unsafe fn zif_socket_close(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2691,12 +2691,12 @@ pub unsafe fn zif_socket_write(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2896,12 +2896,12 @@ pub unsafe fn zif_socket_read(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3144,12 +3144,12 @@ pub unsafe fn zif_socket_getsockname(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3641,12 +3641,12 @@ pub unsafe fn zif_socket_getpeername(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4147,7 +4147,7 @@ pub unsafe fn zif_socket_create(
     if protocol <= USHRT_MAX as zend_long && domain == AF_PACKET as zend_long {
         protocol = __bswap_16(protocol as __uint16_t) as zend_long;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     php_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     (*php_sock).bsd_socket = socket(
         domain as ::core::ffi::c_int,
@@ -4228,12 +4228,12 @@ pub unsafe fn zif_socket_connect(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut resource_socket,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4642,12 +4642,12 @@ pub unsafe fn zif_socket_bind(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4950,12 +4950,12 @@ pub unsafe fn zif_socket_recv(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut php_sock_res,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5237,12 +5237,12 @@ pub unsafe fn zif_socket_send(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5503,12 +5503,12 @@ pub unsafe fn zif_socket_recvfrom(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6238,12 +6238,12 @@ pub unsafe fn zif_socket_sendto(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6675,12 +6675,12 @@ pub unsafe fn zif_socket_get_option(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7273,12 +7273,12 @@ pub unsafe fn zif_socket_set_option(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9073,7 +9073,7 @@ pub unsafe fn zif_socket_create_pair(
     object_init_ex(
         (&raw mut retval as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
-        socket_ce,
+        socket_ce.get(),
     );
     php_sock[0 as ::core::ffi::c_int as usize] = socket_from_obj(
         retval[0 as ::core::ffi::c_int as usize].value.obj as *mut zend_object,
@@ -9081,7 +9081,7 @@ pub unsafe fn zif_socket_create_pair(
     object_init_ex(
         (&raw mut retval as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
-        socket_ce,
+        socket_ce.get(),
     );
     php_sock[1 as ::core::ffi::c_int as usize] = socket_from_obj(
         retval[1 as ::core::ffi::c_int as usize].value.obj as *mut zend_object,
@@ -9163,12 +9163,12 @@ pub unsafe fn zif_socket_shutdown(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9326,12 +9326,12 @@ pub unsafe fn zif_socket_atmark(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9445,12 +9445,12 @@ pub unsafe fn zif_socket_last_error(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9549,12 +9549,12 @@ pub unsafe fn zif_socket_clear_error(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    socket_ce,
+                    socket_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9763,7 +9763,7 @@ pub unsafe fn zif_socket_import_stream(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     retsock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     if !socket_import_file_descriptor(socket_0, retsock) {
         (*retsock).bsd_socket = -(1 as ::core::ffi::c_int) as PHP_SOCKET;
@@ -9847,12 +9847,12 @@ pub unsafe fn zif_socket_export_stream(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut zsocket,
-                    socket_ce,
+                    socket_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
-                        _error = &raw mut (*(*socket_ce).name).val
+                    if php_zend_type_core::ptr_is_present((*socket_ce.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*socket_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10548,7 +10548,7 @@ pub unsafe fn zif_socket_addrinfo_bind(
         (*ai).addrinfo.ai_protocol = __bswap_16((*ai).addrinfo.ai_protocol as __uint16_t)
             as ::core::ffi::c_int;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     php_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     (*php_sock).bsd_socket = socket(
         (*ai).addrinfo.ai_family,
@@ -10689,7 +10689,7 @@ pub unsafe fn zif_socket_addrinfo_connect(
         (*ai).addrinfo.ai_protocol = __bswap_16((*ai).addrinfo.ai_protocol as __uint16_t)
             as ::core::ffi::c_int;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     php_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     (*php_sock).bsd_socket = socket(
         (*ai).addrinfo.ai_family,

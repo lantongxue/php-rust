@@ -14,3 +14,4 @@ php-zend-core = { path = "../zend-core" } # pure-Rust line round 174
 php-zend-layout = { path = "../zend-layout" }
 php-xml-layout = { path = "../xml-layout" }
 php-zend-type-core = { path = "../zend-type-core" }
+php-zend-helpers = { path = "../zend-helpers" }

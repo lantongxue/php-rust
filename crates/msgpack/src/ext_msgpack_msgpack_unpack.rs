@@ -844,7 +844,7 @@ unsafe fn msgpack_unserialize_class(
                 == '\0' as i32
         {
             incomplete_class = 1 as ::core::ffi::c_int != 0;
-            ce = php_ce_incomplete_class;
+            ce = php_ce_incomplete_class.get();
         } else {
             let mut _s: *const ::core::ffi::c_char = core_globals
                 .unserialize_callback_func;
@@ -888,7 +888,7 @@ unsafe fn msgpack_unserialize_class(
                     );
                 }
                 incomplete_class = 1 as ::core::ffi::c_int != 0;
-                ce = php_ce_incomplete_class;
+                ce = php_ce_incomplete_class.get();
             } else {
                 ce = zend_lookup_class(class_name);
                 if ce.is_null() {
@@ -903,7 +903,7 @@ unsafe fn msgpack_unserialize_class(
                         );
                     }
                     incomplete_class = 1 as ::core::ffi::c_int != 0;
-                    ce = php_ce_incomplete_class;
+                    ce = php_ce_incomplete_class.get();
                 }
             }
         }
@@ -1939,7 +1939,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         (*key).value.str_0 as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
                     );
-                    if ce.is_null() || ce == php_ce_incomplete_class {
+                    if ce.is_null() || ce == php_ce_incomplete_class.get() {
                         if msgpack_globals.error_display {
                             zend_error(
                                 E_WARNING,
@@ -2360,7 +2360,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                 }
             }
             IS_STRING => {
-                if (*(*container_val).value.obj).ce != php_ce_incomplete_class {
+                if (*(*container_val).value.obj).ce != php_ce_incomplete_class.get() {
                     nval = update_property(
                         (*(*container_val).value.obj).ce,
                         (*(*(*container_val).value.obj).handlers)
@@ -2616,7 +2616,7 @@ pub unsafe fn msgpack_unserialize_map_item(
         (*unpack).deps -= 1;
         if msgpack_globals.php_only as ::core::ffi::c_int != 0
             && zval_get_type(container_val) as ::core::ffi::c_int == IS_OBJECT
-            && (*(*container_val).value.obj).ce != php_ce_incomplete_class
+            && (*(*container_val).value.obj).ce != php_ce_incomplete_class.get()
             && zend_hash_str_exists(
                 &raw mut (*(*(*container_val).value.obj).ce).function_table,
                 b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,

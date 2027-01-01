@@ -1539,7 +1539,7 @@ pub unsafe fn zif_request_parse_body(
         17233182392562552756 => {
             if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.content_type.is_null()) {
                 zend_throw_error(
-                    zend_ce_request_parse_body_exception as *mut zend_class_entry,
+                    zend_ce_request_parse_body_exception.get() as *mut zend_class_entry,
                     b"Request does not provide a content type\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -1547,7 +1547,7 @@ pub unsafe fn zif_request_parse_body(
                 sapi_read_post_data();
                 if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.post_entry.is_null()) {
                     zend_throw_error(
-                        zend_ce_request_parse_body_exception as *mut zend_class_entry,
+                        zend_ce_request_parse_body_exception.get() as *mut zend_class_entry,
                         b"Content-Type \"%s\" is not supported\0" as *const u8
                             as *const ::core::ffi::c_char,
                         sapi_globals.request_info.content_type,

@@ -461,7 +461,7 @@ pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
             return -(1 as php_socket_t);
         }
     } else if zval_get_type(pfd) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*pfd).value.obj).ce == socket_ce
+        && (*(*pfd).value.obj).ce == socket_ce.get()
     {
         php_sock = socket_from_obj((*pfd).value.obj as *mut zend_object);
         if (*php_sock).error != 0 {

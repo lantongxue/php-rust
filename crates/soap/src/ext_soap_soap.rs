@@ -5200,7 +5200,7 @@ pub unsafe fn zim_SoapServer_handle(
                     if ((*(*tmp_soap_p).value.obj).ce == (*service).soap_class.ce)
                     {
                         soap_obj = tmp_soap_p;
-                    } else if (*(*tmp_soap_p).value.obj).ce == php_ce_incomplete_class {
+                    } else if (*(*tmp_soap_p).value.obj).ce == php_ce_incomplete_class.get() {
                         soap_server_fault_en(
                             b"Server\0" as *const u8 as *const ::core::ffi::c_char
                                 as *mut ::core::ffi::c_char,

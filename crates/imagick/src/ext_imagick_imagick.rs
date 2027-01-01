@@ -2065,7 +2065,7 @@ pub unsafe fn zm_startup_imagick(
     zend_class_implements(
         php_imagick_sc_entry.get(),
         2 as ::core::ffi::c_int,
-        zend_ce_iterator,
+        zend_ce_iterator.get(),
         zend_ce_countable,
     );
     memset(
@@ -2131,7 +2131,7 @@ pub unsafe fn zm_startup_imagick(
     zend_class_implements(
         php_imagickpixeliterator_sc_entry.get(),
         1 as ::core::ffi::c_int,
-        zend_ce_iterator,
+        zend_ce_iterator.get(),
     );
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -2382,7 +2382,7 @@ static imagick_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_ze
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-pub static mut imagick_module_entry: zend_module_entry = {
+pub static imagick_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -2423,7 +2423,7 @@ pub static mut imagick_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 
 pub const MagickLibVersion: ::core::ffi::c_int = 0x69c as ::core::ffi::c_int;
 use php_zend_helpers::php_imagick_fetch_object;

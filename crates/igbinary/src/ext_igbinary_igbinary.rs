@@ -1115,7 +1115,7 @@ static igbinary_module_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> 
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-pub static mut igbinary_module_entry: zend_module_entry = {
+pub static igbinary_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1150,7 +1150,7 @@ pub static mut igbinary_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub static mut igbinary_globals: zend_igbinary_globals = _zend_igbinary_globals {
     compact_strings: false,
     unserialize_max_depth: 0,
@@ -4281,7 +4281,7 @@ unsafe fn igbinary_serialize_object(
     if (*ce).serialize.is_some() {
         return igbinary_serialize_object_old_serializer_class(igsd, z, ce);
     }
-    if ce != php_ce_incomplete_class {
+    if ce != php_ce_incomplete_class.get() {
         let mut sleep_fn: *mut zend_function = zend_hash_str_find_ptr(
             &raw mut (*ce).function_table,
             b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4292,7 +4292,7 @@ unsafe fn igbinary_serialize_object(
             return igbinary_serialize_object_sleep(igsd, z, ce, sleep_fn);
         }
     }
-    if (*(*z).value.obj).ce == php_ce_incomplete_class {
+    if (*(*z).value.obj).ce == php_ce_incomplete_class.get() {
         class_name = php_lookup_class_name((*z).value.obj as *mut zend_object);
         if class_name.is_null() {
             class_name = zend_string_init(
@@ -6864,7 +6864,7 @@ unsafe fn igbinary_unserialize_object_ser(
             b"Class %s has no unserializer\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
-        if ce != php_ce_incomplete_class {
+        if ce != php_ce_incomplete_class.get() {
             return 1 as ::core::ffi::c_int;
         }
         if (object_init_ex(z, ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
@@ -7106,7 +7106,7 @@ unsafe fn igbinary_unserialize_object(
             return igbinary_unserialize_invalid_class_name(igsd, class_name);
         }
         incomplete_class = 1 as ::core::ffi::c_int != 0;
-        ce = php_ce_incomplete_class;
+        ce = php_ce_incomplete_class.get();
     } else {
         basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
         ce = zend_lookup_class(class_name);
@@ -7129,7 +7129,7 @@ unsafe fn igbinary_unserialize_object(
                     as ::core::ffi::c_int == '\0' as i32
             {
                 incomplete_class = 1 as ::core::ffi::c_int != 0;
-                ce = php_ce_incomplete_class;
+                ce = php_ce_incomplete_class.get();
             } else {
                 let mut _s: *const ::core::ffi::c_char = user_func_name;
                 let mut __z: *mut zval = &raw mut user_func;
@@ -7174,7 +7174,7 @@ unsafe fn igbinary_unserialize_object(
                         &raw mut (*user_func.value.str_0).val as *mut ::core::ffi::c_char,
                     );
                     incomplete_class = 1 as ::core::ffi::c_int != 0;
-                    ce = php_ce_incomplete_class;
+                    ce = php_ce_incomplete_class.get();
                     zval_ptr_dtor_nogc(&raw mut user_func);
                 } else {
                     zval_ptr_dtor(&raw mut retval);
@@ -7203,7 +7203,7 @@ unsafe fn igbinary_unserialize_object(
                                 as *mut ::core::ffi::c_char,
                         );
                         incomplete_class = true_0 != 0;
-                        ce = php_ce_incomplete_class;
+                        ce = php_ce_incomplete_class.get();
                     }
                     zval_ptr_dtor_str(&raw mut user_func);
                 }
@@ -8068,7 +8068,7 @@ unsafe fn igbinary_unserialize_object(
             );
             return 1 as ::core::ffi::c_int;
         }
-        if (*object).ce != php_ce_incomplete_class {
+        if (*object).ce != php_ce_incomplete_class.get() {
             if zend_hash_str_exists(
                 &raw mut (*(*object).ce).function_table,
                 b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,

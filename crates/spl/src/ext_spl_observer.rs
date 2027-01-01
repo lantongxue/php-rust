@@ -2333,7 +2333,7 @@ pub unsafe fn zim_SplObjectStorage_current(
         as *mut spl_SplObjectStorageElement;
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         zend_throw_exception(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             b"Called current() on invalid iterator\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3137,13 +3137,13 @@ pub unsafe fn zim_MultipleIterator_attachIterator(
                 if !zend_parse_arg_obj(
                     _arg,
                     &raw mut iterator,
-                    zend_ce_iterator,
+                    zend_ce_iterator.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ce_iterator.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*zend_ce_iterator.as_ptr()).is_null()) {
                         _error =
-                            &raw mut (*(*zend_ce_iterator).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*zend_ce_iterator.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -3235,7 +3235,7 @@ pub unsafe fn zim_MultipleIterator_attachIterator(
             }
             if fast_is_identical_function(&raw mut zinfo, &raw mut (*element).inf) {
                 zend_throw_exception(
-                    spl_ce_InvalidArgumentException,
+                    spl_ce_InvalidArgumentException.get(),
                     b"Key duplication error\0" as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
                 );
@@ -3259,7 +3259,7 @@ pub unsafe fn zim_MultipleIterator_detachIterator(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut iterator,
-        zend_ce_iterator,
+        zend_ce_iterator.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3280,7 +3280,7 @@ pub unsafe fn zim_MultipleIterator_containsIterator(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut iterator,
-        zend_ce_iterator,
+        zend_ce_iterator.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3481,7 +3481,7 @@ unsafe fn spl_multiple_iterator_get_all(
     num_elements = zend_hash_num_elements(&(*intern).storage) as ::core::ffi::c_int;
     if num_elements < 1 as ::core::ffi::c_int {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"Called %s() on an invalid iterator\0" as *const u8 as *const ::core::ffi::c_char,
             if get_type == SPL_MULTIPLE_ITERATOR_GET_ALL_CURRENT {
@@ -3558,7 +3558,7 @@ unsafe fn spl_multiple_iterator_get_all(
                 zend_object_release(it);
                 zval_ptr_dtor(&raw mut inf);
                 zend_throw_exception(
-                    spl_ce_RuntimeException,
+                    spl_ce_RuntimeException.get(),
                     b"Failed to call sub iterator method\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -3570,14 +3570,14 @@ unsafe fn spl_multiple_iterator_get_all(
             zval_ptr_dtor(&raw mut inf);
             if SPL_MULTIPLE_ITERATOR_GET_ALL_CURRENT == get_type {
                 zend_throw_exception(
-                    spl_ce_RuntimeException,
+                    spl_ce_RuntimeException.get(),
                     b"Called current() with non valid sub iterator\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
                 );
             } else {
                 zend_throw_exception(
-                    spl_ce_RuntimeException,
+                    spl_ce_RuntimeException.get(),
                     b"Called key() with non valid sub iterator\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -3604,7 +3604,7 @@ unsafe fn spl_multiple_iterator_get_all(
                     zend_object_release(it);
                     zval_ptr_dtor(&raw mut inf);
                     zend_throw_exception(
-                        spl_ce_InvalidArgumentException,
+                        spl_ce_InvalidArgumentException.get(),
                         b"Sub-Iterator is associated with NULL\0" as *const u8
                             as *const ::core::ffi::c_char,
                         0 as zend_long,
@@ -3721,7 +3721,7 @@ pub unsafe fn zm_startup_spl_observer(
         spl_multiple_iterator_write_dimension
            ,
     );
-    spl_ce_MultipleIterator.set(register_class_MultipleIterator(zend_ce_iterator));
+    spl_ce_MultipleIterator.set(register_class_MultipleIterator(zend_ce_iterator.get()));
     (*spl_ce_MultipleIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_SplObjectStorage_new,
     )

@@ -544,8 +544,7 @@ pub static mut assert_globals: zend_assert_globals = _zend_assert_globals {
     warning: false,
     exception: false,
 };
-pub static mut assertion_error_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static assertion_error_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub const ZEND_INI_STAGE_ASSERT_OPTIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 #[inline]
@@ -1134,7 +1133,7 @@ pub unsafe fn zif_assert(
     }
     if assert_globals.exception {
         zend_throw_exception(
-            assertion_error_ce,
+            assertion_error_ce.get(),
             if php_zend_type_core::ptr_is_present(description_str.is_null()) {
                 &raw mut (*description_str).val as *mut ::core::ffi::c_char
             } else {

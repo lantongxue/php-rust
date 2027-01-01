@@ -2204,15 +2204,12 @@ unsafe fn register_class_UnexpectedValueException(
 }
 pub static spl_ce_LogicException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_BadFunctionCallException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut spl_ce_BadMethodCallException: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_BadMethodCallException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_DomainException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut spl_ce_InvalidArgumentException: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_InvalidArgumentException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_LengthException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_OutOfRangeException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut spl_ce_RuntimeException: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_RuntimeException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_OutOfBoundsException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_OverflowException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_RangeException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -2226,19 +2223,17 @@ pub unsafe fn zm_startup_spl_exceptions(
 ) -> zend_result {
     spl_ce_LogicException.set(register_class_LogicException(zend_ce_exception));
     spl_ce_BadFunctionCallException.set(register_class_BadFunctionCallException(spl_ce_LogicException.get()));
-    spl_ce_BadMethodCallException =
-        register_class_BadMethodCallException(spl_ce_BadFunctionCallException.get());
+    spl_ce_BadMethodCallException.set(register_class_BadMethodCallException(spl_ce_BadFunctionCallException.get()));
     spl_ce_DomainException.set(register_class_DomainException(spl_ce_LogicException.get()));
-    spl_ce_InvalidArgumentException =
-        register_class_InvalidArgumentException(spl_ce_LogicException.get());
+    spl_ce_InvalidArgumentException.set(register_class_InvalidArgumentException(spl_ce_LogicException.get()));
     spl_ce_LengthException.set(register_class_LengthException(spl_ce_LogicException.get()));
     spl_ce_OutOfRangeException.set(register_class_OutOfRangeException(spl_ce_LogicException.get()));
-    spl_ce_RuntimeException = register_class_RuntimeException(zend_ce_exception);
-    spl_ce_OutOfBoundsException.set(register_class_OutOfBoundsException(spl_ce_RuntimeException));
-    spl_ce_OverflowException.set(register_class_OverflowException(spl_ce_RuntimeException));
-    spl_ce_RangeException.set(register_class_RangeException(spl_ce_RuntimeException));
-    spl_ce_UnderflowException.set(register_class_UnderflowException(spl_ce_RuntimeException));
+    spl_ce_RuntimeException.set(register_class_RuntimeException(zend_ce_exception));
+    spl_ce_OutOfBoundsException.set(register_class_OutOfBoundsException(spl_ce_RuntimeException.get()));
+    spl_ce_OverflowException.set(register_class_OverflowException(spl_ce_RuntimeException.get()));
+    spl_ce_RangeException.set(register_class_RangeException(spl_ce_RuntimeException.get()));
+    spl_ce_UnderflowException.set(register_class_UnderflowException(spl_ce_RuntimeException.get()));
     spl_ce_UnexpectedValueException =
-        register_class_UnexpectedValueException(spl_ce_RuntimeException);
+        register_class_UnexpectedValueException(spl_ce_RuntimeException.get());
     return SUCCESS;
 }

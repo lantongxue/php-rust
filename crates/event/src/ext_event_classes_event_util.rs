@@ -553,7 +553,7 @@ pub unsafe fn zim_EventUtil_createSocket(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, socket_ce);
+    object_init_ex(return_value, socket_ce.get());
     php_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     socket_import_file_descriptor(fd as PHP_SOCKET, php_sock);
 }

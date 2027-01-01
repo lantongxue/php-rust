@@ -1916,7 +1916,7 @@ pub unsafe fn zm_startup_redis_cluster(
     );
     redis_class_deny_serialization(redis_cluster_ce.get());
     redis_cluster_exception_ce.set(register_class_RedisClusterException(
-        spl_ce_RuntimeException,
+        spl_ce_RuntimeException.get(),
     ));
     redis_cluster_init_object_handlers();
     return SUCCESS;

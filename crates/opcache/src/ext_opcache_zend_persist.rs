@@ -4663,7 +4663,7 @@ pub unsafe fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
                 )
                     as *mut zend_function;
             }
-            if zend_class_implements_interface(ce, zend_ce_iterator) {
+            if zend_class_implements_interface(ce, zend_ce_iterator.get()) {
                 (*(*ce).iterator_funcs_ptr).zf_rewind = zend_hash_str_find_ptr(
                     &raw mut (*ce).function_table,
                     b"rewind\0" as *const u8 as *const ::core::ffi::c_char,

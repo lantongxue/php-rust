@@ -611,7 +611,7 @@ pub unsafe fn zif_socket_sendmsg(
         (*execute_data).This.u2.num_args,
         b"Oa|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zsocket,
-        socket_ce,
+        socket_ce.get(),
         &raw mut zmsg,
         &raw mut flags,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -701,7 +701,7 @@ pub unsafe fn zif_socket_recvmsg(
         (*execute_data).This.u2.num_args,
         b"Oa|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zsocket,
-        socket_ce,
+        socket_ce.get(),
         &raw mut zmsg,
         &raw mut flags,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int

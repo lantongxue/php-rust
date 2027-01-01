@@ -3309,7 +3309,7 @@ pub unsafe fn zim_Phar___construct(
     }
     if php_zend_type_core::ptr_is_present((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3435,7 +3435,7 @@ pub unsafe fn zim_Phar___construct(
     (*__z_0).value.lval = flags;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     zend_call_known_instance_method_with_2_params(
-        (*spl_ce_RecursiveDirectoryIterator).constructor as *mut zend_function,
+        (*spl_ce_RecursiveDirectoryIterator.get()).constructor as *mut zend_function,
         (*zobj).value.obj as *mut zend_object,
         ::core::ptr::null_mut::<zval>(),
         &raw mut arg1,
@@ -3822,7 +3822,7 @@ unsafe fn phar_build(
             ) as *mut php_stream;
             if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Iterator %s returned an invalid stream handle\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -3881,7 +3881,7 @@ unsafe fn phar_build(
             current_block = 9545749319694579423;
         }
         IS_OBJECT => {
-            if instanceof_function((*(*value).value.obj).ce, spl_ce_SplFileInfo) {
+            if instanceof_function((*(*value).value.obj).ce, spl_ce_SplFileInfo.get()) {
                 let mut test: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
@@ -3891,7 +3891,7 @@ unsafe fn phar_build(
                     as *mut spl_filesystem_object;
                 if php_zend_type_core::value_is_zero(base_len) {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Iterator %s returns an SplFileInfo object, so base directory must be specified\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -4250,7 +4250,7 @@ unsafe fn phar_build(
     );
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Entry %s cannot be created: %s\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4384,7 +4384,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4403,12 +4403,12 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         return;
     }
     if SUCCESS as ::core::ffi::c_int
-        != object_init_ex(&raw mut iter, spl_ce_RecursiveDirectoryIterator)
+        != object_init_ex(&raw mut iter, spl_ce_RecursiveDirectoryIterator.get())
             as ::core::ffi::c_int
     {
         zval_ptr_dtor(&raw mut iter);
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Unable to instantiate directory iterator for %s\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4430,7 +4430,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     zend_call_known_instance_method_with_2_params(
-        (*spl_ce_RecursiveDirectoryIterator).constructor as *mut zend_function,
+        (*spl_ce_RecursiveDirectoryIterator.get()).constructor as *mut zend_function,
         iter.value.obj as *mut zend_object,
         ::core::ptr::null_mut::<zval>(),
         &raw mut arg,
@@ -4441,13 +4441,13 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         return;
     }
     if SUCCESS as ::core::ffi::c_int
-        != object_init_ex(&raw mut iteriter, spl_ce_RecursiveIteratorIterator)
+        != object_init_ex(&raw mut iteriter, spl_ce_RecursiveIteratorIterator.get())
             as ::core::ffi::c_int
     {
         zval_ptr_dtor(&raw mut iter);
         zval_ptr_dtor(&raw mut iteriter);
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Unable to instantiate directory iterator for %s\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4456,7 +4456,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         return;
     }
     zend_call_known_instance_method_with_1_params(
-        (*spl_ce_RecursiveIteratorIterator).constructor as *mut zend_function,
+        (*spl_ce_RecursiveIteratorIterator.get()).constructor as *mut zend_function,
         iteriter.value.obj as *mut zend_object,
         ::core::ptr::null_mut::<zval>(),
         &raw mut iter,
@@ -4470,13 +4470,13 @@ pub unsafe fn zim_Phar_buildFromDirectory(
     if php_zend_type_core::ptr_is_present(regex.is_null()) && php_zend_type_core::value_is_positive((*regex).len) {
         apply_reg = true;
         if SUCCESS as ::core::ffi::c_int
-            != object_init_ex(&raw mut regexiter, spl_ce_RegexIterator)
+            != object_init_ex(&raw mut regexiter, spl_ce_RegexIterator.get())
                 as ::core::ffi::c_int
         {
             zval_ptr_dtor(&raw mut iteriter);
             zval_ptr_dtor(&raw mut regexiter);
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unable to instantiate regex iterator for %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -4494,7 +4494,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
             IS_STRING_EX
         }) as uint32_t;
         zend_call_known_instance_method_with_2_params(
-            (*spl_ce_RegexIterator).constructor as *mut zend_function,
+            (*spl_ce_RegexIterator.get()).constructor as *mut zend_function,
             regexiter.value.obj as *mut zend_object,
             ::core::ptr::null_mut::<zval>(),
             &raw mut iteriter,
@@ -4631,7 +4631,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4740,7 +4740,7 @@ pub unsafe fn zim_Phar_count(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4772,7 +4772,7 @@ pub unsafe fn zim_Phar_isFileFormat(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5029,7 +5029,7 @@ unsafe fn phar_rename_archive(
     {
         if (*phar).is_data() != 0 {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"data phar converted from \"%s\" has invalid extension %s\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -5038,7 +5038,7 @@ unsafe fn phar_rename_archive(
             );
         } else {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"phar converted from \"%s\" has invalid extension %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -5133,7 +5133,7 @@ unsafe fn phar_rename_archive(
         }
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Unable to add newly converted phar \"%s\" to the list of phars, new phar name is in phar.cache_list\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5177,7 +5177,7 @@ unsafe fn phar_rename_archive(
                 1420115656732134564 => {}
                 _ => {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Unable to add newly converted phar \"%s\" to the list of phars, a phar with that name already exists\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5201,7 +5201,7 @@ unsafe fn phar_rename_archive(
                     )
                 {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"phar \"%s\" exists and must be unlinked prior to conversion\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5222,7 +5222,7 @@ unsafe fn phar_rename_archive(
                             ) as ::core::ffi::c_int
                         {
                             zend_throw_exception_ex(
-                                spl_ce_BadMethodCallException,
+                                spl_ce_BadMethodCallException.get(),
                                 0 as zend_long,
                                 b"phar \"%s\" has invalid extension %s\0" as *const u8
                                     as *const ::core::ffi::c_char,
@@ -5270,7 +5270,7 @@ unsafe fn phar_rename_archive(
                         ) as ::core::ffi::c_int
                     {
                         zend_throw_exception_ex(
-                            spl_ce_BadMethodCallException,
+                            spl_ce_BadMethodCallException.get(),
                             0 as zend_long,
                             b"data phar \"%s\" has invalid extension %s\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -5301,7 +5301,7 @@ unsafe fn phar_rename_archive(
                                     .is_null()
                             {
                                 zend_throw_exception_ex(
-                                    spl_ce_BadMethodCallException,
+                                    spl_ce_BadMethodCallException.get(),
                                     0 as zend_long,
                                     b"Unable to add newly converted phar \"%s\" to the list of phars\0"
                                         as *const u8 as *const ::core::ffi::c_char,
@@ -5322,7 +5322,7 @@ unsafe fn phar_rename_archive(
                                     );
                                     *sphar = ::core::ptr::null_mut::<phar_archive_data>();
                                     zend_throw_exception_ex(
-                                        spl_ce_BadMethodCallException,
+                                        spl_ce_BadMethodCallException.get(),
                                         0 as zend_long,
                                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                                         error,
@@ -5341,7 +5341,7 @@ unsafe fn phar_rename_archive(
                                     {
                                         zval_ptr_dtor(&raw mut ret);
                                         zend_throw_exception_ex(
-                                            spl_ce_BadMethodCallException,
+                                            spl_ce_BadMethodCallException.get(),
                                             0 as zend_long,
                                             b"Unable to instantiate phar object when converting archive \"%s\"\0"
                                                 as *const u8 as *const ::core::ffi::c_char,
@@ -5611,7 +5611,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5643,7 +5643,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
         1 | 2 | 3 => {}
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unknown file format specified, please pass one of Phar::PHAR, Phar::TAR or Phar::ZIP\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -5665,7 +5665,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
             4096 => {
                 if format == PHAR_FORMAT_ZIP as zend_long {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with gzip, zip archives do not support whole-archive compression\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5674,7 +5674,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
                 }
                 if !phar_globals.has_zlib {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with gzip, enable ext/zlib in php.ini\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5686,7 +5686,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
             8192 => {
                 if format == PHAR_FORMAT_ZIP as zend_long {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with bz2, zip archives do not support whole-archive compression\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5695,7 +5695,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
                 }
                 if !phar_globals.has_bz2 {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with bz2, enable ext/bz2 in php.ini\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5706,7 +5706,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
             }
             _ => {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Unknown compression specified, please pass one of Phar::GZ or Phar::BZ2\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -5769,7 +5769,7 @@ pub unsafe fn zim_Phar_convertToData(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5807,7 +5807,7 @@ pub unsafe fn zim_Phar_convertToData(
         2 | 3 => {}
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unknown file format specified, please pass one of Phar::TAR or Phar::ZIP\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -5829,7 +5829,7 @@ pub unsafe fn zim_Phar_convertToData(
             4096 => {
                 if format == PHAR_FORMAT_ZIP as zend_long {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with gzip, zip archives do not support whole-archive compression\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5838,7 +5838,7 @@ pub unsafe fn zim_Phar_convertToData(
                 }
                 if !phar_globals.has_zlib {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with gzip, enable ext/zlib in php.ini\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5850,7 +5850,7 @@ pub unsafe fn zim_Phar_convertToData(
             8192 => {
                 if format == PHAR_FORMAT_ZIP as zend_long {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with bz2, zip archives do not support whole-archive compression\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5859,7 +5859,7 @@ pub unsafe fn zim_Phar_convertToData(
                 }
                 if !phar_globals.has_bz2 {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress entire archive with bz2, enable ext/bz2 in php.ini\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -5870,7 +5870,7 @@ pub unsafe fn zim_Phar_convertToData(
             }
             _ => {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Unknown compression specified, please pass one of Phar::GZ or Phar::BZ2\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -5920,7 +5920,7 @@ pub unsafe fn zim_Phar_isCompressed(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5982,7 +5982,7 @@ pub unsafe fn zim_Phar_isWritable(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6043,7 +6043,7 @@ pub unsafe fn zim_Phar_delete(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6089,7 +6089,7 @@ pub unsafe fn zim_Phar_delete(
         }
     } else {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Entry %s does not exist and cannot be deleted\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6132,7 +6132,7 @@ pub unsafe fn zim_Phar_getAlias(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6175,7 +6175,7 @@ pub unsafe fn zim_Phar_getPath(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6223,7 +6223,7 @@ pub unsafe fn zim_Phar_setAlias(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6426,7 +6426,7 @@ pub unsafe fn zim_Phar_getVersion(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6466,7 +6466,7 @@ pub unsafe fn zim_Phar_startBuffering(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6497,7 +6497,7 @@ pub unsafe fn zim_Phar_isBuffering(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6537,7 +6537,7 @@ pub unsafe fn zim_Phar_stopBuffering(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6585,7 +6585,7 @@ pub unsafe fn zim_Phar_setStub(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6784,7 +6784,7 @@ pub unsafe fn zim_Phar_setDefaultStub(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6904,7 +6904,7 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6991,7 +6991,7 @@ pub unsafe fn zim_Phar_getSignature(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7108,7 +7108,7 @@ pub unsafe fn zim_Phar_getModified(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7255,7 +7255,7 @@ pub unsafe fn zim_Phar_compress(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7289,7 +7289,7 @@ pub unsafe fn zim_Phar_compress(
         4096 => {
             if !phar_globals.has_zlib {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Cannot compress entire archive with gzip, enable ext/zlib in php.ini\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -7301,7 +7301,7 @@ pub unsafe fn zim_Phar_compress(
         8192 => {
             if !phar_globals.has_bz2 {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Cannot compress entire archive with bz2, enable ext/bz2 in php.ini\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -7312,7 +7312,7 @@ pub unsafe fn zim_Phar_compress(
         }
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unknown compression specified, please pass one of Phar::GZ or Phar::BZ2\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -7360,7 +7360,7 @@ pub unsafe fn zim_Phar_decompress(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7436,7 +7436,7 @@ pub unsafe fn zim_Phar_compressFiles(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7447,7 +7447,7 @@ pub unsafe fn zim_Phar_compressFiles(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar is readonly, cannot change compression\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7458,7 +7458,7 @@ pub unsafe fn zim_Phar_compressFiles(
         4096 => {
             if !phar_globals.has_zlib {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Cannot compress files within archive with gzip, enable ext/zlib in php.ini\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -7470,7 +7470,7 @@ pub unsafe fn zim_Phar_compressFiles(
         8192 => {
             if !phar_globals.has_bz2 {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Cannot compress files within archive with bz2, enable ext/bz2 in php.ini\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -7481,7 +7481,7 @@ pub unsafe fn zim_Phar_compressFiles(
         }
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unknown compression specified, please pass one of Phar::GZ or Phar::BZ2\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -7491,7 +7491,7 @@ pub unsafe fn zim_Phar_compressFiles(
     }
     if (*(*phar_obj).archive).is_tar() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot compress with Gzip compression, tar archives cannot compress individual files, use compress() to compress the whole archive\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7501,14 +7501,14 @@ pub unsafe fn zim_Phar_compressFiles(
     if pharobj_cancompress(&raw mut (*(*phar_obj).archive).manifest) == 0 {
         if flags == 0x1000 as uint32_t {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Cannot compress all files as Gzip, some are compressed as bzip2 and cannot be decompressed\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
         } else {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Cannot compress all files as Bzip2, some are compressed as gzip and cannot be decompressed\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -7537,7 +7537,7 @@ pub unsafe fn zim_Phar_compressFiles(
         ) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -7549,7 +7549,7 @@ pub unsafe fn zim_Phar_compressFiles(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -7582,7 +7582,7 @@ pub unsafe fn zim_Phar_decompressFiles(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7593,7 +7593,7 @@ pub unsafe fn zim_Phar_decompressFiles(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar is readonly, cannot change compression\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7602,7 +7602,7 @@ pub unsafe fn zim_Phar_decompressFiles(
     }
     if pharobj_cancompress(&raw mut (*(*phar_obj).archive).manifest) == 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot decompress all files, some are compressed as bzip2 or gzip and cannot be decompressed\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7634,7 +7634,7 @@ pub unsafe fn zim_Phar_decompressFiles(
             ) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -7647,7 +7647,7 @@ pub unsafe fn zim_Phar_decompressFiles(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -7731,7 +7731,7 @@ pub unsafe fn zim_Phar_copy(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7923,7 +7923,7 @@ pub unsafe fn zim_Phar_offsetExists(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7992,7 +7992,7 @@ pub unsafe fn zim_Phar_offsetGet(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8009,7 +8009,7 @@ pub unsafe fn zim_Phar_offsetGet(
     );
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Entry %s does not exist%s%s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*file_name).val as *mut ::core::ffi::c_char,
@@ -8036,7 +8036,7 @@ pub unsafe fn zim_Phar_offsetGet(
                 .wrapping_sub(1 as size_t),
         ) {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Cannot get stub \".phar/stub.php\" directly in phar \"%s\", use getStub\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -8051,7 +8051,7 @@ pub unsafe fn zim_Phar_offsetGet(
                 .wrapping_sub(1 as size_t),
         ) {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Cannot get alias \".phar/alias.txt\" directly in phar \"%s\", use getAlias\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -8061,7 +8061,7 @@ pub unsafe fn zim_Phar_offsetGet(
         }
         if phar_is_magic_phar(file_name) {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Cannot directly get any files or directories in magic \".phar\" directory\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -8129,7 +8129,7 @@ unsafe fn phar_add_file(
     };
     if phar_is_magic_phar(file_name) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot create any files in magic \".phar\" directory\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8152,7 +8152,7 @@ unsafe fn phar_add_file(
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Entry %s does not exist and cannot be created: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -8162,7 +8162,7 @@ unsafe fn phar_add_file(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Entry %s does not exist and cannot be created\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -8184,7 +8184,7 @@ unsafe fn phar_add_file(
                 ) as size_t;
                 if written_len != contents_len {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Entry %s could not be written to\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -8204,7 +8204,7 @@ unsafe fn phar_add_file(
                 ) as *mut php_stream;
                 if php_zend_type_core::ptr_is_absent(contents_file.is_null()) {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Entry %s could not be written to\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -8292,7 +8292,7 @@ unsafe fn phar_mkdir(
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Directory %s does not exist and cannot be created: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -8302,7 +8302,7 @@ unsafe fn phar_mkdir(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Directory %s does not exist and cannot be created\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -8360,7 +8360,7 @@ pub unsafe fn zim_Phar_offsetSet(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8371,7 +8371,7 @@ pub unsafe fn zim_Phar_offsetSet(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Write operations disabled by the php.ini setting phar.readonly\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8385,7 +8385,7 @@ pub unsafe fn zim_Phar_offsetSet(
             .wrapping_sub(1 as size_t),
     ) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot set stub \".phar/stub.php\" directly in phar \"%s\", use setStub\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8400,7 +8400,7 @@ pub unsafe fn zim_Phar_offsetSet(
             .wrapping_sub(1 as size_t),
     ) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot set alias \".phar/alias.txt\" directly in phar \"%s\", use setAlias\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8410,7 +8410,7 @@ pub unsafe fn zim_Phar_offsetSet(
     }
     if phar_is_magic_phar(file_name) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot set any files or directories in magic \".phar\" directory\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8443,7 +8443,7 @@ pub unsafe fn zim_Phar_offsetUnset(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8454,7 +8454,7 @@ pub unsafe fn zim_Phar_offsetUnset(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Write operations disabled by the php.ini setting phar.readonly\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8527,7 +8527,7 @@ pub unsafe fn zim_Phar_addEmptyDir(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8536,7 +8536,7 @@ pub unsafe fn zim_Phar_addEmptyDir(
     }
     if phar_is_magic_phar(dir_name) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot create a directory in magic \".phar\" directory\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8573,7 +8573,7 @@ pub unsafe fn zim_Phar_addFile(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8589,7 +8589,7 @@ pub unsafe fn zim_Phar_addFile(
             != 0
     {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"phar error: unable to open file \"%s\" to add to phar archive, open_basedir restrictions prevent this\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8606,7 +8606,7 @@ pub unsafe fn zim_Phar_addFile(
     );
     if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"phar error: unable to open file \"%s\" to add to phar archive\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8651,7 +8651,7 @@ pub unsafe fn zim_Phar_addFromString(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8694,7 +8694,7 @@ pub unsafe fn zim_Phar_getStub(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8764,7 +8764,7 @@ pub unsafe fn zim_Phar_getStub(
             }
             if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 zend_throw_exception_ex(
-                    spl_ce_RuntimeException,
+                    spl_ce_RuntimeException.get(),
                     0 as zend_long,
                     b"Unable to read stub\0" as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -8800,7 +8800,7 @@ pub unsafe fn zim_Phar_getStub(
         }
         if php_zend_type_core::ptr_is_absent(fp.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_RuntimeException,
+                spl_ce_RuntimeException.get(),
                 0 as zend_long,
                 b"Unable to read stub\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -8817,7 +8817,7 @@ pub unsafe fn zim_Phar_getStub(
             _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
         }
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"Unable to read stub\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -8866,7 +8866,7 @@ pub unsafe fn zim_Phar_hasMetadata(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8968,7 +8968,7 @@ pub unsafe fn zim_Phar_getMetadata(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9057,7 +9057,7 @@ pub unsafe fn zim_Phar_setMetadata(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9068,7 +9068,7 @@ pub unsafe fn zim_Phar_setMetadata(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Write operations disabled by the php.ini setting phar.readonly\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -9133,7 +9133,7 @@ pub unsafe fn zim_Phar_delMetadata(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9144,7 +9144,7 @@ pub unsafe fn zim_Phar_delMetadata(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Write operations disabled by the php.ini setting phar.readonly\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -9881,7 +9881,7 @@ pub unsafe fn zim_Phar_extractTo(
         as *mut phar_archive_object;
     if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized Phar object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9897,7 +9897,7 @@ pub unsafe fn zim_Phar_extractTo(
     );
     if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_InvalidArgumentException,
+            spl_ce_InvalidArgumentException.get(),
             0 as zend_long,
             b"Invalid argument, %s cannot be found\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9908,7 +9908,7 @@ pub unsafe fn zim_Phar_extractTo(
     _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
     if pathto_len < 1 as size_t {
         zend_throw_exception_ex(
-            spl_ce_InvalidArgumentException,
+            spl_ce_InvalidArgumentException.get(),
             0 as zend_long,
             b"Invalid argument, extraction path must be non-zero length\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9918,7 +9918,7 @@ pub unsafe fn zim_Phar_extractTo(
     if pathto_len >= MAXPATHLEN as size_t {
         let mut tmp: *mut ::core::ffi::c_char = _estrndup(pathto, 50 as size_t);
         zend_throw_exception_ex(
-            spl_ce_InvalidArgumentException,
+            spl_ce_InvalidArgumentException.get(),
             0 as zend_long,
             b"Cannot extract to \"%s...\", destination directory is too long for filesystem\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -9942,7 +9942,7 @@ pub unsafe fn zim_Phar_extractTo(
         );
         if php_zend_type_core::value_is_zero(ret) {
             zend_throw_exception_ex(
-                spl_ce_RuntimeException,
+                spl_ce_RuntimeException.get(),
                 0 as zend_long,
                 b"Unable to create path \"%s\" for extraction\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -9952,7 +9952,7 @@ pub unsafe fn zim_Phar_extractTo(
         }
     } else if php_zend_type_core::flags_are_clear(ssb.sb.st_mode, S_IFDIR as __mode_t) {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"Unable to use path \"%s\" for extraction, it is a file, must be a directory\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -9989,7 +9989,7 @@ pub unsafe fn zim_Phar_extractTo(
                 }
                 if IS_STRING != zval_get_type(zval_file) as ::core::ffi::c_int {
                     zend_throw_exception_ex(
-                        spl_ce_InvalidArgumentException,
+                        spl_ce_InvalidArgumentException.get(),
                         0 as zend_long,
                         b"Invalid argument, array of filenames to extract contains non-string value\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -10117,7 +10117,7 @@ pub unsafe fn zim_PharFileInfo___construct(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_present((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -10142,7 +10142,7 @@ pub unsafe fn zim_PharFileInfo___construct(
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"'%s' is not a valid phar archive URL (must have at least phar://filename.phar)\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10164,7 +10164,7 @@ pub unsafe fn zim_PharFileInfo___construct(
         _efree(entry as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_RuntimeException,
+                spl_ce_RuntimeException.get(),
                 0 as zend_long,
                 b"Cannot open phar file '%s': %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10174,7 +10174,7 @@ pub unsafe fn zim_PharFileInfo___construct(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                spl_ce_RuntimeException,
+                spl_ce_RuntimeException.get(),
                 0 as zend_long,
                 b"Cannot open phar file '%s'\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10193,7 +10193,7 @@ pub unsafe fn zim_PharFileInfo___construct(
     );
     if php_zend_type_core::ptr_is_absent(entry_info.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_RuntimeException,
+            spl_ce_RuntimeException.get(),
             0 as zend_long,
             b"Cannot access phar file entry '%s' in archive '%s'%s%s\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10232,7 +10232,7 @@ pub unsafe fn zim_PharFileInfo___construct(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     zend_call_known_instance_method_with_1_params(
-        (*spl_ce_SplFileInfo).constructor as *mut zend_function,
+        (*spl_ce_SplFileInfo.get()).constructor as *mut zend_function,
         (*zobj).value.obj as *mut zend_object,
         ::core::ptr::null_mut::<zval>(),
         &raw mut arg1,
@@ -10298,7 +10298,7 @@ pub unsafe fn zim_PharFileInfo_getCompressedSize(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10331,7 +10331,7 @@ pub unsafe fn zim_PharFileInfo_isCompressed(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10381,7 +10381,7 @@ pub unsafe fn zim_PharFileInfo_isCompressed(
         }
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unknown compression type specified\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10412,7 +10412,7 @@ pub unsafe fn zim_PharFileInfo_getCRC32(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10421,7 +10421,7 @@ pub unsafe fn zim_PharFileInfo_getCRC32(
     }
     if (*(*entry_obj).entry).is_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry is a directory, does not have a CRC\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10435,7 +10435,7 @@ pub unsafe fn zim_PharFileInfo_getCRC32(
         return;
     } else {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry was not CRC checked\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10465,7 +10465,7 @@ pub unsafe fn zim_PharFileInfo_isCRCChecked(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10502,7 +10502,7 @@ pub unsafe fn zim_PharFileInfo_getPharFlags(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10538,7 +10538,7 @@ pub unsafe fn zim_PharFileInfo_chmod(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10547,7 +10547,7 @@ pub unsafe fn zim_PharFileInfo_chmod(
     }
     if (*(*entry_obj).entry).is_temp_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry \"%s\" is a temporary directory (not an actual entry in the archive), cannot chmod\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10635,7 +10635,7 @@ pub unsafe fn zim_PharFileInfo_hasMetadata(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10737,7 +10737,7 @@ pub unsafe fn zim_PharFileInfo_getMetadata(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10781,7 +10781,7 @@ pub unsafe fn zim_PharFileInfo_setMetadata(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10792,7 +10792,7 @@ pub unsafe fn zim_PharFileInfo_setMetadata(
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Write operations disabled by the php.ini setting phar.readonly\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10801,7 +10801,7 @@ pub unsafe fn zim_PharFileInfo_setMetadata(
     }
     if (*(*entry_obj).entry).is_temp_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry is a temporary directory (not an actual entry in the archive), cannot set metadata\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10873,7 +10873,7 @@ pub unsafe fn zim_PharFileInfo_delMetadata(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10884,7 +10884,7 @@ pub unsafe fn zim_PharFileInfo_delMetadata(
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Write operations disabled by the php.ini setting phar.readonly\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10893,7 +10893,7 @@ pub unsafe fn zim_PharFileInfo_delMetadata(
     }
     if (*(*entry_obj).entry).is_temp_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry is a temporary directory (not an actual entry in the archive), cannot delete metadata\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10976,7 +10976,7 @@ pub unsafe fn zim_PharFileInfo_getContent(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10985,7 +10985,7 @@ pub unsafe fn zim_PharFileInfo_getContent(
     }
     if (*(*entry_obj).entry).is_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"phar error: Cannot retrieve contents, \"%s\" in phar \"%s\" is a directory\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11003,7 +11003,7 @@ pub unsafe fn zim_PharFileInfo_getContent(
             as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"phar error: Cannot retrieve contents, \"%s\" in phar \"%s\": %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11017,7 +11017,7 @@ pub unsafe fn zim_PharFileInfo_getContent(
     fp = phar_get_efp(link, 0 as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"phar error: Cannot retrieve contents of \"%s\" in phar \"%s\"\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11080,7 +11080,7 @@ pub unsafe fn zim_PharFileInfo_compress(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11089,7 +11089,7 @@ pub unsafe fn zim_PharFileInfo_compress(
     }
     if (*(*entry_obj).entry).is_tar() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot compress with Gzip compression, not possible with tar-based phar archives\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11098,7 +11098,7 @@ pub unsafe fn zim_PharFileInfo_compress(
     }
     if (*(*entry_obj).entry).is_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry is a directory, cannot set compression\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11109,7 +11109,7 @@ pub unsafe fn zim_PharFileInfo_compress(
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar is readonly, cannot change compression\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11118,7 +11118,7 @@ pub unsafe fn zim_PharFileInfo_compress(
     }
     if (*(*entry_obj).entry).is_deleted() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot compress deleted file\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -11152,7 +11152,7 @@ pub unsafe fn zim_PharFileInfo_compress(
             if (*(*entry_obj).entry).flags & 0x2000 as uint32_t != 0 as uint32_t {
                 if !phar_globals.has_bz2 {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress with gzip compression, file is already compressed with bzip2 compression and bz2 extension is not enabled, cannot decompress\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -11167,7 +11167,7 @@ pub unsafe fn zim_PharFileInfo_compress(
                     ) as ::core::ffi::c_int
                 {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"phar error: Cannot decompress bzip2-compressed file \"%s\" in phar \"%s\" in order to compress with gzip: %s\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -11182,7 +11182,7 @@ pub unsafe fn zim_PharFileInfo_compress(
             }
             if !phar_globals.has_zlib {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Cannot compress with gzip compression, zlib extension is not enabled\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -11201,7 +11201,7 @@ pub unsafe fn zim_PharFileInfo_compress(
             if (*(*entry_obj).entry).flags & 0x1000 as uint32_t != 0 as uint32_t {
                 if !phar_globals.has_zlib {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"Cannot compress with bzip2 compression, file is already compressed with gzip compression and zlib extension is not enabled, cannot decompress\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -11216,7 +11216,7 @@ pub unsafe fn zim_PharFileInfo_compress(
                     ) as ::core::ffi::c_int
                 {
                     zend_throw_exception_ex(
-                        spl_ce_BadMethodCallException,
+                        spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
                         b"phar error: Cannot decompress gzip-compressed file \"%s\" in phar \"%s\" in order to compress with bzip2: %s\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -11231,7 +11231,7 @@ pub unsafe fn zim_PharFileInfo_compress(
             }
             if !phar_globals.has_bz2 {
                 zend_throw_exception_ex(
-                    spl_ce_BadMethodCallException,
+                    spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
                     b"Cannot compress with bzip2 compression, bz2 extension is not enabled\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -11244,7 +11244,7 @@ pub unsafe fn zim_PharFileInfo_compress(
         }
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Unknown compression type specified\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -11295,7 +11295,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         as *mut phar_entry_object;
     if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot call method on an uninitialized PharFileInfo object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11304,7 +11304,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
     }
     if (*(*entry_obj).entry).is_dir() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar entry is a directory, cannot set compression\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11320,7 +11320,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar is readonly, cannot decompress\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11329,7 +11329,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
     }
     if (*(*entry_obj).entry).is_deleted() != 0 {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot compress deleted file\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -11339,7 +11339,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         && !phar_globals.has_zlib
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot decompress Gzip-compressed file, zlib extension is not enabled\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11350,7 +11350,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         && !phar_globals.has_bz2
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Cannot decompress Bzip2-compressed file, bz2 extension is not enabled\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11387,7 +11387,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         }
         _ => {
             zend_throw_exception_ex(
-                spl_ce_BadMethodCallException,
+                spl_ce_BadMethodCallException.get(),
                 0 as zend_long,
                 b"Cannot decompress file compressed with unknown compression type\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -11403,7 +11403,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         ) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            spl_ce_BadMethodCallException,
+            spl_ce_BadMethodCallException.get(),
             0 as zend_long,
             b"Phar error: Cannot decompress %s-compressed file \"%s\" in phar \"%s\": %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -11435,16 +11435,16 @@ pub unsafe fn zim_PharFileInfo_decompress(
 pub unsafe fn phar_object_init() {
     phar_ce_PharException.set(register_class_PharException(zend_ce_exception));
     phar_ce_archive.set(register_class_Phar(
-        spl_ce_RecursiveDirectoryIterator,
+        spl_ce_RecursiveDirectoryIterator.get(),
         zend_ce_countable,
         zend_ce_arrayaccess,
     ));
     phar_ce_data.set(register_class_PharData(
-        spl_ce_RecursiveDirectoryIterator,
+        spl_ce_RecursiveDirectoryIterator.get(),
         zend_ce_countable,
         zend_ce_arrayaccess,
     ));
-    phar_ce_entry.set(register_class_PharFileInfo(spl_ce_SplFileInfo));
+    phar_ce_entry.set(register_class_PharFileInfo(spl_ce_SplFileInfo.get()));
 }
 static arginfo_class_Phar___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
