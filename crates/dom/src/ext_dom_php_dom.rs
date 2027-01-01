@@ -3534,7 +3534,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd,
     );
-    static mut hnd_0: dom_prop_handler = {
+    static hnd_0: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
@@ -3553,7 +3553,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_0,
     );
-    static mut hnd_1: dom_prop_handler = {
+    static hnd_1: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_type_read
@@ -3569,7 +3569,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_1,
     );
-    static mut hnd_2: dom_prop_handler = {
+    static hnd_2: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_node_read
@@ -3585,7 +3585,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_2,
     );
-    static mut hnd_3: dom_prop_handler = {
+    static hnd_3: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_element_read
@@ -3601,7 +3601,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_3,
     );
-    static mut hnd_4: dom_prop_handler = {
+    static hnd_4: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_child_nodes_read
@@ -3617,7 +3617,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_4,
     );
-    static mut hnd_5: dom_prop_handler = {
+    static hnd_5: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_first_child_read
@@ -3633,7 +3633,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_5,
     );
-    static mut hnd_6: dom_prop_handler = {
+    static hnd_6: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_last_child_read
@@ -3649,7 +3649,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_6,
     );
-    static mut hnd_7: dom_prop_handler = {
+    static hnd_7: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_sibling_read
@@ -3665,7 +3665,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_7,
     );
-    static mut hnd_8: dom_prop_handler = {
+    static hnd_8: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_sibling_read
@@ -3681,7 +3681,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_8,
     );
-    static mut hnd_9: dom_prop_handler = {
+    static hnd_9: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_attributes_read
@@ -3697,7 +3697,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_9,
     );
-    static mut hnd_10: dom_prop_handler = {
+    static hnd_10: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_is_connected_read
@@ -3713,7 +3713,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_10,
     );
-    static mut hnd_11: dom_prop_handler = {
+    static hnd_11: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_owner_document_read
@@ -3729,7 +3729,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_11,
     );
-    static mut hnd_12: dom_prop_handler = {
+    static hnd_12: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
@@ -3745,7 +3745,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_12,
     );
-    static mut hnd_13: dom_prop_handler = {
+    static hnd_13: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_prefix_read
@@ -3764,7 +3764,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_13,
     );
-    static mut hnd_14: dom_prop_handler = {
+    static hnd_14: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
@@ -3780,7 +3780,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_14,
     );
-    static mut hnd_15: dom_prop_handler = {
+    static hnd_15: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_base_uri_read
@@ -3796,7 +3796,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_15,
     );
-    static mut hnd_16: dom_prop_handler = {
+    static hnd_16: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
@@ -3832,7 +3832,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_17: dom_prop_handler = {
+    static hnd_17: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_type_read
@@ -3848,7 +3848,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_17,
     );
-    static mut hnd_18: dom_prop_handler = {
+    static hnd_18: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_name_read
@@ -3864,7 +3864,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_18,
     );
-    static mut hnd_19: dom_prop_handler = {
+    static hnd_19: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_base_uri_read
@@ -3880,7 +3880,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_19,
     );
-    static mut hnd_20: dom_prop_handler = {
+    static hnd_20: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_is_connected_read
@@ -3896,7 +3896,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_20,
     );
-    static mut hnd_21: dom_prop_handler = {
+    static hnd_21: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_owner_document_read
@@ -3912,7 +3912,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_21,
     );
-    static mut hnd_22: dom_prop_handler = {
+    static hnd_22: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_node_read
@@ -3928,7 +3928,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_22,
     );
-    static mut hnd_23: dom_prop_handler = {
+    static hnd_23: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_element_read
@@ -3944,7 +3944,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_23,
     );
-    static mut hnd_24: dom_prop_handler = {
+    static hnd_24: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_child_nodes_read
@@ -3960,7 +3960,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_24,
     );
-    static mut hnd_25: dom_prop_handler = {
+    static hnd_25: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_first_child_read
@@ -3976,7 +3976,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_25,
     );
-    static mut hnd_26: dom_prop_handler = {
+    static hnd_26: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_last_child_read
@@ -3992,7 +3992,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_26,
     );
-    static mut hnd_27: dom_prop_handler = {
+    static hnd_27: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_sibling_read
@@ -4008,7 +4008,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_27,
     );
-    static mut hnd_28: dom_prop_handler = {
+    static hnd_28: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_sibling_read
@@ -4024,7 +4024,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_28,
     );
-    static mut hnd_29: dom_prop_handler = {
+    static hnd_29: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
@@ -4040,7 +4040,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_29,
     );
-    static mut hnd_30: dom_prop_handler = {
+    static hnd_30: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
@@ -4073,7 +4073,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_31: dom_prop_handler = {
+    static hnd_31: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_name_read
@@ -4089,7 +4089,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_31,
     );
-    static mut hnd_32: dom_prop_handler = {
+    static hnd_32: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
@@ -4105,7 +4105,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_32,
     );
-    static mut hnd_33: dom_prop_handler = {
+    static hnd_33: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_type_read
@@ -4121,7 +4121,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_33,
     );
-    static mut hnd_34: dom_prop_handler = {
+    static hnd_34: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_prefix_read
@@ -4137,7 +4137,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_34,
     );
-    static mut hnd_35: dom_prop_handler = {
+    static hnd_35: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
@@ -4153,7 +4153,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_35,
     );
-    static mut hnd_36: dom_prop_handler = {
+    static hnd_36: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
@@ -4169,7 +4169,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_36,
     );
-    static mut hnd_37: dom_prop_handler = {
+    static hnd_37: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_is_connected_read
@@ -4185,7 +4185,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_37,
     );
-    static mut hnd_38: dom_prop_handler = {
+    static hnd_38: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_owner_document_read
@@ -4201,7 +4201,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_38,
     );
-    static mut hnd_39: dom_prop_handler = {
+    static hnd_39: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_node_read
@@ -4217,7 +4217,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_39,
     );
-    static mut hnd_40: dom_prop_handler = {
+    static hnd_40: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_element_read
@@ -4254,7 +4254,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_41: dom_prop_handler = {
+    static hnd_41: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
@@ -4270,7 +4270,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_41,
     );
-    static mut hnd_42: dom_prop_handler = {
+    static hnd_42: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
@@ -4286,7 +4286,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_42,
     );
-    static mut hnd_43: dom_prop_handler = {
+    static hnd_43: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
@@ -4328,7 +4328,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_44: dom_prop_handler = {
+    static hnd_44: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_children_read
@@ -4344,7 +4344,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_44,
     );
-    static mut hnd_45: dom_prop_handler = {
+    static hnd_45: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
@@ -4360,7 +4360,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_45,
     );
-    static mut hnd_46: dom_prop_handler = {
+    static hnd_46: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
@@ -4376,7 +4376,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_46,
     );
-    static mut hnd_47: dom_prop_handler = {
+    static hnd_47: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
@@ -4398,7 +4398,7 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    static mut hnd_48: dom_prop_handler = {
+    static hnd_48: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
@@ -4433,7 +4433,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_49: dom_prop_handler = {
+    static hnd_49: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_document_implementation_read
@@ -4449,7 +4449,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_49,
     );
-    static mut hnd_50: dom_prop_handler = {
+    static hnd_50: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_uri_read
@@ -4468,7 +4468,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_50,
     );
-    static mut hnd_51: dom_prop_handler = {
+    static hnd_51: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_uri_read
@@ -4487,7 +4487,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_51,
     );
-    static mut hnd_52: dom_prop_handler = {
+    static hnd_52: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
@@ -4506,7 +4506,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_52,
     );
-    static mut hnd_53: dom_prop_handler = {
+    static hnd_53: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
@@ -4525,7 +4525,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_53,
     );
-    static mut hnd_54: dom_prop_handler = {
+    static hnd_54: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
@@ -4544,7 +4544,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_54,
     );
-    static mut hnd_55: dom_prop_handler = {
+    static hnd_55: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_doctype_read
@@ -4560,7 +4560,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_55,
     );
-    static mut hnd_56: dom_prop_handler = {
+    static hnd_56: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_element_read
@@ -4576,7 +4576,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_56,
     );
-    static mut hnd_57: dom_prop_handler = {
+    static hnd_57: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_children_read
@@ -4592,7 +4592,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_57,
     );
-    static mut hnd_58: dom_prop_handler = {
+    static hnd_58: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
@@ -4608,7 +4608,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_58,
     );
-    static mut hnd_59: dom_prop_handler = {
+    static hnd_59: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
@@ -4624,7 +4624,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_59,
     );
-    static mut hnd_60: dom_prop_handler = {
+    static hnd_60: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
@@ -4640,7 +4640,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_60,
     );
-    static mut hnd_61: dom_prop_handler = {
+    static hnd_61: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_html_document_body_read
@@ -4659,7 +4659,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_61,
     );
-    static mut hnd_62: dom_prop_handler = {
+    static hnd_62: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_html_document_head_read
@@ -4675,7 +4675,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_62,
     );
-    static mut hnd_63: dom_prop_handler = {
+    static hnd_63: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_html_document_title_read
@@ -4715,7 +4715,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_64: dom_prop_handler = {
+    static hnd_64: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_doctype_read
@@ -4731,7 +4731,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_64,
     );
-    static mut hnd_65: dom_prop_handler = {
+    static hnd_65: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_implementation_read
@@ -4747,7 +4747,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_65,
     );
-    static mut hnd_66: dom_prop_handler = {
+    static hnd_66: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_element_read
@@ -4763,7 +4763,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_66,
     );
-    static mut hnd_67: dom_prop_handler = {
+    static hnd_67: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_actual_encoding_read
@@ -4779,7 +4779,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_67,
     );
-    static mut hnd_68: dom_prop_handler = {
+    static hnd_68: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
@@ -4798,7 +4798,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_68,
     );
-    static mut hnd_69: dom_prop_handler = {
+    static hnd_69: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
@@ -4814,7 +4814,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_69,
     );
-    static mut hnd_70: dom_prop_handler = {
+    static hnd_70: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_standalone_read
@@ -4833,7 +4833,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_70,
     );
-    static mut hnd_71: dom_prop_handler = {
+    static hnd_71: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_standalone_read
@@ -4852,7 +4852,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_71,
     );
-    static mut hnd_72: dom_prop_handler = {
+    static hnd_72: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_version_read
@@ -4871,7 +4871,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_72,
     );
-    static mut hnd_73: dom_prop_handler = {
+    static hnd_73: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_version_read
@@ -4890,7 +4890,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_73,
     );
-    static mut hnd_74: dom_prop_handler = {
+    static hnd_74: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_strict_error_checking_read
@@ -4909,7 +4909,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_74,
     );
-    static mut hnd_75: dom_prop_handler = {
+    static hnd_75: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_uri_read
@@ -4928,7 +4928,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_75,
     );
-    static mut hnd_76: dom_prop_handler = {
+    static hnd_76: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_config_read
@@ -4944,7 +4944,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_76,
     );
-    static mut hnd_77: dom_prop_handler = {
+    static hnd_77: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_format_output_read
@@ -4963,7 +4963,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_77,
     );
-    static mut hnd_78: dom_prop_handler = {
+    static hnd_78: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_validate_on_parse_read
@@ -4982,7 +4982,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_78,
     );
-    static mut hnd_79: dom_prop_handler = {
+    static hnd_79: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_resolve_externals_read
@@ -5001,7 +5001,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_79,
     );
-    static mut hnd_80: dom_prop_handler = {
+    static hnd_80: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_preserve_whitespace_read
@@ -5020,7 +5020,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_80,
     );
-    static mut hnd_81: dom_prop_handler = {
+    static hnd_81: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_recover_read
@@ -5039,7 +5039,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_81,
     );
-    static mut hnd_82: dom_prop_handler = {
+    static hnd_82: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_substitute_entities_read
@@ -5058,7 +5058,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_82,
     );
-    static mut hnd_83: dom_prop_handler = {
+    static hnd_83: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
@@ -5074,7 +5074,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_83,
     );
-    static mut hnd_84: dom_prop_handler = {
+    static hnd_84: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
@@ -5090,7 +5090,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_84,
     );
-    static mut hnd_85: dom_prop_handler = {
+    static hnd_85: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
@@ -5136,7 +5136,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_86: dom_prop_handler = {
+    static hnd_86: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
@@ -5152,7 +5152,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_86,
     );
-    static mut hnd_87: dom_prop_handler = {
+    static hnd_87: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_standalone_read
@@ -5171,7 +5171,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_87,
     );
-    static mut hnd_88: dom_prop_handler = {
+    static hnd_88: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_version_read
@@ -5190,7 +5190,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_88,
     );
-    static mut hnd_89: dom_prop_handler = {
+    static hnd_89: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_document_format_output_read
@@ -5240,7 +5240,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_90: dom_prop_handler = {
+    static hnd_90: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_nodelist_length_read
@@ -5300,7 +5300,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_91: dom_prop_handler = {
+    static hnd_91: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_namednodemap_length_read
@@ -5393,7 +5393,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_92: dom_prop_handler = {
+    static hnd_92: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_data_read
@@ -5412,7 +5412,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_92,
     );
-    static mut hnd_93: dom_prop_handler = {
+    static hnd_93: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_length_read
@@ -5428,7 +5428,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_93,
     );
-    static mut hnd_94: dom_prop_handler = {
+    static hnd_94: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
@@ -5444,7 +5444,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_94,
     );
-    static mut hnd_95: dom_prop_handler = {
+    static hnd_95: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
@@ -5486,7 +5486,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_96: dom_prop_handler = {
+    static hnd_96: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_data_read
@@ -5505,7 +5505,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_96,
     );
-    static mut hnd_97: dom_prop_handler = {
+    static hnd_97: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_length_read
@@ -5521,7 +5521,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_97,
     );
-    static mut hnd_98: dom_prop_handler = {
+    static hnd_98: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
@@ -5537,7 +5537,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_98,
     );
-    static mut hnd_99: dom_prop_handler = {
+    static hnd_99: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
@@ -5559,7 +5559,7 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    static mut hnd_100: dom_prop_handler = {
+    static hnd_100: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
@@ -5578,7 +5578,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_100,
     );
-    static mut hnd_101: dom_prop_handler = {
+    static hnd_101: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
@@ -5614,7 +5614,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_102: dom_prop_handler = {
+    static hnd_102: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_name_read
@@ -5630,7 +5630,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_102,
     );
-    static mut hnd_103: dom_prop_handler = {
+    static hnd_103: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_specified_read
@@ -5646,7 +5646,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_103,
     );
-    static mut hnd_104: dom_prop_handler = {
+    static hnd_104: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_value_read
@@ -5665,7 +5665,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_104,
     );
-    static mut hnd_105: dom_prop_handler = {
+    static hnd_105: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_owner_element_read
@@ -5681,7 +5681,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_105,
     );
-    static mut hnd_106: dom_prop_handler = {
+    static hnd_106: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_schema_type_info_read
@@ -5720,7 +5720,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_107: dom_prop_handler = {
+    static hnd_107: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
@@ -5736,7 +5736,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_107,
     );
-    static mut hnd_108: dom_prop_handler = {
+    static hnd_108: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_prefix_read
@@ -5752,7 +5752,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_108,
     );
-    static mut hnd_109: dom_prop_handler = {
+    static hnd_109: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
@@ -5768,7 +5768,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_109,
     );
-    static mut hnd_110: dom_prop_handler = {
+    static hnd_110: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_name_read
@@ -5784,7 +5784,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_110,
     );
-    static mut hnd_111: dom_prop_handler = {
+    static hnd_111: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_value_read
@@ -5803,7 +5803,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_111,
     );
-    static mut hnd_112: dom_prop_handler = {
+    static hnd_112: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_owner_element_read
@@ -5819,7 +5819,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_112,
     );
-    static mut hnd_113: dom_prop_handler = {
+    static hnd_113: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_attr_specified_read
@@ -5841,7 +5841,7 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    static mut hnd_114: dom_prop_handler = {
+    static hnd_114: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
@@ -5860,7 +5860,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_114,
     );
-    static mut hnd_115: dom_prop_handler = {
+    static hnd_115: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
@@ -5900,7 +5900,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_116: dom_prop_handler = {
+    static hnd_116: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_tag_name_read
@@ -5916,7 +5916,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_116,
     );
-    static mut hnd_117: dom_prop_handler = {
+    static hnd_117: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_class_name_read
@@ -5935,7 +5935,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_117,
     );
-    static mut hnd_118: dom_prop_handler = {
+    static hnd_118: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_id_read
@@ -5954,7 +5954,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_118,
     );
-    static mut hnd_119: dom_prop_handler = {
+    static hnd_119: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_schema_type_info_read
@@ -5970,7 +5970,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_119,
     );
-    static mut hnd_120: dom_prop_handler = {
+    static hnd_120: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
@@ -5986,7 +5986,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_120,
     );
-    static mut hnd_121: dom_prop_handler = {
+    static hnd_121: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
@@ -6002,7 +6002,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_121,
     );
-    static mut hnd_122: dom_prop_handler = {
+    static hnd_122: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
@@ -6018,7 +6018,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_122,
     );
-    static mut hnd_123: dom_prop_handler = {
+    static hnd_123: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
@@ -6034,7 +6034,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_123,
     );
-    static mut hnd_124: dom_prop_handler = {
+    static hnd_124: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
@@ -6077,7 +6077,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_125: dom_prop_handler = {
+    static hnd_125: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
@@ -6093,7 +6093,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_125,
     );
-    static mut hnd_126: dom_prop_handler = {
+    static hnd_126: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_prefix_read
@@ -6109,7 +6109,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_126,
     );
-    static mut hnd_127: dom_prop_handler = {
+    static hnd_127: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
@@ -6125,7 +6125,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_127,
     );
-    static mut hnd_128: dom_prop_handler = {
+    static hnd_128: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_tag_name_read
@@ -6141,7 +6141,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_128,
     );
-    static mut hnd_129: dom_prop_handler = {
+    static hnd_129: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_id_read
@@ -6160,7 +6160,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_129,
     );
-    static mut hnd_130: dom_prop_handler = {
+    static hnd_130: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_class_name_read
@@ -6179,7 +6179,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_130,
     );
-    static mut hnd_131: dom_prop_handler = {
+    static hnd_131: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_class_list_read
@@ -6195,7 +6195,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_131,
     );
-    static mut hnd_132: dom_prop_handler = {
+    static hnd_132: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_attributes_read
@@ -6211,7 +6211,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_132,
     );
-    static mut hnd_133: dom_prop_handler = {
+    static hnd_133: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_children_read
@@ -6227,7 +6227,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_133,
     );
-    static mut hnd_134: dom_prop_handler = {
+    static hnd_134: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
@@ -6243,7 +6243,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_134,
     );
-    static mut hnd_135: dom_prop_handler = {
+    static hnd_135: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
@@ -6259,7 +6259,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_135,
     );
-    static mut hnd_136: dom_prop_handler = {
+    static hnd_136: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
@@ -6275,7 +6275,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_136,
     );
-    static mut hnd_137: dom_prop_handler = {
+    static hnd_137: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
@@ -6291,7 +6291,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_137,
     );
-    static mut hnd_138: dom_prop_handler = {
+    static hnd_138: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
@@ -6307,7 +6307,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_138,
     );
-    static mut hnd_139: dom_prop_handler = {
+    static hnd_139: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_inner_html_read
@@ -6326,7 +6326,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_139,
     );
-    static mut hnd_140: dom_prop_handler = {
+    static hnd_140: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_element_outer_html_read
@@ -6345,7 +6345,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_140,
     );
-    static mut hnd_141: dom_prop_handler = {
+    static hnd_141: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_element_substituted_node_value_read
@@ -6370,7 +6370,7 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    static mut hnd_142: dom_prop_handler = {
+    static hnd_142: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
@@ -6419,7 +6419,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_143: dom_prop_handler = {
+    static hnd_143: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_text_whole_text_read
@@ -6460,7 +6460,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_144: dom_prop_handler = {
+    static hnd_144: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_text_whole_text_read
@@ -6547,7 +6547,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_145: dom_prop_handler = {
+    static hnd_145: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_name_read
@@ -6563,7 +6563,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_145,
     );
-    static mut hnd_146: dom_prop_handler = {
+    static hnd_146: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_entities_read
@@ -6579,7 +6579,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_146,
     );
-    static mut hnd_147: dom_prop_handler = {
+    static hnd_147: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_notations_read
@@ -6595,7 +6595,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_147,
     );
-    static mut hnd_148: dom_prop_handler = {
+    static hnd_148: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_public_id_read
@@ -6611,7 +6611,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_148,
     );
-    static mut hnd_149: dom_prop_handler = {
+    static hnd_149: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_system_id_read
@@ -6627,7 +6627,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_149,
     );
-    static mut hnd_150: dom_prop_handler = {
+    static hnd_150: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_internal_subset_read
@@ -6669,7 +6669,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_151: dom_prop_handler = {
+    static hnd_151: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_name_read
@@ -6685,7 +6685,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_151,
     );
-    static mut hnd_152: dom_prop_handler = {
+    static hnd_152: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_entities_read
@@ -6701,7 +6701,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_152,
     );
-    static mut hnd_153: dom_prop_handler = {
+    static hnd_153: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_notations_read
@@ -6717,7 +6717,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_153,
     );
-    static mut hnd_154: dom_prop_handler = {
+    static hnd_154: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_public_id_read
@@ -6733,7 +6733,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_154,
     );
-    static mut hnd_155: dom_prop_handler = {
+    static hnd_155: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_system_id_read
@@ -6749,7 +6749,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_155,
     );
-    static mut hnd_156: dom_prop_handler = {
+    static hnd_156: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_internal_subset_read
@@ -6788,7 +6788,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_157: dom_prop_handler = {
+    static hnd_157: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_notation_public_id_read
@@ -6804,7 +6804,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_157,
     );
-    static mut hnd_158: dom_prop_handler = {
+    static hnd_158: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_notation_system_id_read
@@ -6845,7 +6845,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_159: dom_prop_handler = {
+    static hnd_159: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_notation_public_id_read
@@ -6861,7 +6861,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_159,
     );
-    static mut hnd_160: dom_prop_handler = {
+    static hnd_160: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_notation_system_id_read
@@ -6900,7 +6900,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_161: dom_prop_handler = {
+    static hnd_161: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_public_id_read
@@ -6916,7 +6916,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_161,
     );
-    static mut hnd_162: dom_prop_handler = {
+    static hnd_162: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_system_id_read
@@ -6932,7 +6932,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_162,
     );
-    static mut hnd_163: dom_prop_handler = {
+    static hnd_163: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_notation_name_read
@@ -6948,7 +6948,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_163,
     );
-    static mut hnd_164: dom_prop_handler = {
+    static hnd_164: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_actual_encoding_read
@@ -6964,7 +6964,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_164,
     );
-    static mut hnd_165: dom_prop_handler = {
+    static hnd_165: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_encoding_read
@@ -6980,7 +6980,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_165,
     );
-    static mut hnd_166: dom_prop_handler = {
+    static hnd_166: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_version_read
@@ -7021,7 +7021,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_167: dom_prop_handler = {
+    static hnd_167: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_public_id_read
@@ -7037,7 +7037,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_167,
     );
-    static mut hnd_168: dom_prop_handler = {
+    static hnd_168: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_system_id_read
@@ -7053,7 +7053,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_168,
     );
-    static mut hnd_169: dom_prop_handler = {
+    static hnd_169: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_notation_name_read
@@ -7100,7 +7100,7 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    static mut hnd_170: dom_prop_handler = {
+    static hnd_170: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
@@ -7116,7 +7116,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_170,
     );
-    static mut hnd_171: dom_prop_handler = {
+    static hnd_171: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
@@ -7132,7 +7132,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_171,
     );
-    static mut hnd_172: dom_prop_handler = {
+    static hnd_172: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_text_content_read
@@ -7148,7 +7148,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_172,
     );
-    static mut hnd_173: dom_prop_handler = {
+    static hnd_173: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_nodes_read
@@ -7189,7 +7189,7 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    static mut hnd_174: dom_prop_handler = {
+    static hnd_174: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
@@ -7205,7 +7205,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_174,
     );
-    static mut hnd_175: dom_prop_handler = {
+    static hnd_175: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
@@ -7221,7 +7221,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_175,
     );
-    static mut hnd_176: dom_prop_handler = {
+    static hnd_176: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_text_content_read
@@ -7237,7 +7237,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_176,
     );
-    static mut hnd_177: dom_prop_handler = {
+    static hnd_177: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_modern_entity_reference_child_nodes_read
@@ -7272,7 +7272,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_178: dom_prop_handler = {
+    static hnd_178: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_target_read
@@ -7288,7 +7288,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_178,
     );
-    static mut hnd_179: dom_prop_handler = {
+    static hnd_179: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_data_read
@@ -7332,7 +7332,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_180: dom_prop_handler = {
+    static hnd_180: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_target_read
@@ -7348,7 +7348,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_180,
     );
-    static mut hnd_181: dom_prop_handler = {
+    static hnd_181: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_data_read
@@ -7406,7 +7406,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_182: dom_prop_handler = {
+    static hnd_182: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_xpath_document_read
@@ -7422,7 +7422,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_182,
     );
-    static mut hnd_183: dom_prop_handler = {
+    static hnd_183: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_xpath_register_node_ns_read
@@ -7477,7 +7477,7 @@ pub unsafe fn zm_startup_dom(
         None,
         true,
     );
-    static mut hnd_184: dom_prop_handler = {
+    static hnd_184: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_token_list_length_read
@@ -7493,7 +7493,7 @@ pub unsafe fn zm_startup_dom(
             .wrapping_sub(1 as size_t),
         &raw const hnd_184,
     );
-    static mut hnd_185: dom_prop_handler = {
+    static hnd_185: dom_prop_handler = {
         dom_prop_handler {
             read_func: Some(
                 dom_token_list_value_read
