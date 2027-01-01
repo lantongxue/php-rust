@@ -5720,7 +5720,7 @@ fn register_class_Random_Randomizer() -> *mut zend_class_entry {
     }
 }
 fn register_class_Random_IntervalBoundary() -> *mut zend_class_entry {
-    unsafe {
+    {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Random\\IntervalBoundary\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,

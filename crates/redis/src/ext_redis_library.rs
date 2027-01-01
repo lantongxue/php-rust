@@ -2522,7 +2522,7 @@ fn append_auth_hash(
     mut user: *const zend_string,
     mut pass: *const zend_string,
 ) {
-    unsafe {
+    {
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     s = redis_hash_auth(user, pass);
     if php_zend_type_core::ptr_is_present(s.is_null()) {
@@ -8181,7 +8181,7 @@ fn redis_stream_liveness_check(
 fn redis_stream_fd_for_select(
     mut stream: *mut php_stream,
 ) -> php_socket_t {
-    unsafe {
+    {
     let mut fd: php_socket_t = 0;
     let mut flags: ::core::ffi::c_int = 0;
     flags = PHP_STREAM_AS_FD_FOR_SELECT | PHP_STREAM_CAST_INTERNAL;
@@ -8215,7 +8215,7 @@ fn redis_detect_dirty_config() -> ::core::ffi::c_int {
     }
 }
 fn redis_pool_poll_timeout() -> ::core::ffi::c_int {
-    unsafe {
+    {
     let val: ::core::ffi::c_int = zend_ini_long(
         b"redis.pconnect.pool_poll_timeout\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)

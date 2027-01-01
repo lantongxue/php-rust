@@ -3501,7 +3501,7 @@ pub fn dom_html_document_element_read_helper(
     mut retval: *mut zval,
     mut accept: php_zend_layout::OptRustFn1<*const xmlChar, bool>,
 ) -> zend_result {
-    unsafe {
+    {
     let mut docp: *const xmlDoc = dom_object_get_node(obj) as *const xmlDoc;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);

@@ -1114,7 +1114,7 @@ pub fn php_msgpack_serialize(
     mut buf: *mut smart_str,
     mut val: *mut zval,
 ) {
-    unsafe {
+    {
     let mut var_hash: msgpack_serialize_data_t = ::core::ptr::null_mut::<HashTable>();
     msgpack_serialize_var_init(&raw mut var_hash);
     msgpack_serialize_zval(buf, val, var_hash as *mut HashTable);

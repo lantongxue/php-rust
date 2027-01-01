@@ -490,7 +490,7 @@ fn php_unicode_toupper_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
+    {
     if code < 0xb5 as ::core::ffi::c_uint {
         if code >= 0x61 as ::core::ffi::c_uint && code <= 0x7a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x69 as ::core::ffi::c_uint)

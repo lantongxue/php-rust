@@ -7990,7 +7990,7 @@ pub fn zim_DateTimeImmutable___serialize(
     }
 }
 fn date_time_is_internal_property(mut name: *const zend_string) -> bool {
-    unsafe {
+    {
     if zend_string_equals_cstr(
         name as *const zend_string,
         b"date\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11560,7 +11560,7 @@ pub fn zim_DateTimeZone___serialize(
     }
 }
 fn date_timezone_is_internal_property(mut name: *const zend_string) -> bool {
-    unsafe {
+    {
     if zend_string_equals_cstr(
         name as *const zend_string,
         b"timezone_type\0" as *const u8 as *const ::core::ffi::c_char,

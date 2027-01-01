@@ -3703,7 +3703,7 @@ fn ra_move_set(
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut cmd_list: [*const ::core::ffi::c_char; 1] = [
         b"SMEMBERS\0" as *const u8 as *const ::core::ffi::c_char,
     ];
@@ -3730,7 +3730,7 @@ fn ra_move_list(
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut cmd_list: [*const ::core::ffi::c_char; 3] = [
         b"LRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         b"0\0" as *const u8 as *const ::core::ffi::c_char,

@@ -768,7 +768,7 @@ pub fn php_filter_encoded(
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
+    {
     php_filter_strip(value, flags);
     php_filter_encode_url(
         value,

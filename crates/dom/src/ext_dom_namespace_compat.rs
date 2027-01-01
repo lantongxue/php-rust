@@ -356,7 +356,7 @@ use php_dom_helpers::php_dom_next_in_tree_order;
 pub static php_dom_ns_is_html_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token
 });
-static decl_php_dom_ns_is_html_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_16> = php_zend_helpers::SyncStatic(unsafe {
+static decl_php_dom_ns_is_html_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_16> = php_zend_helpers::SyncStatic({
     C2RustUnnamed_16 {
         val: { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
@@ -365,7 +365,7 @@ static decl_php_dom_ns_is_html_magic_token: php_zend_helpers::SyncStatic<C2RustU
 pub static php_dom_ns_is_mathml_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_mathml_magic_token as *const php_dom_ns_magic_token
 });
-static decl_php_dom_ns_is_mathml_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_17> = php_zend_helpers::SyncStatic(unsafe {
+static decl_php_dom_ns_is_mathml_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_17> = php_zend_helpers::SyncStatic({
     C2RustUnnamed_17 {
         val: { const __S: &[u8; 35] = b"http://www.w3.org/1998/Math/MathML\0"; let mut __a = [0 as ::core::ffi::c_char; 35]; let mut __i = 0usize; while __i < 35 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
@@ -374,7 +374,7 @@ static decl_php_dom_ns_is_mathml_magic_token: php_zend_helpers::SyncStatic<C2Rus
 pub static php_dom_ns_is_svg_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_svg_magic_token as *const php_dom_ns_magic_token
 });
-static decl_php_dom_ns_is_svg_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_18> = php_zend_helpers::SyncStatic(unsafe {
+static decl_php_dom_ns_is_svg_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_18> = php_zend_helpers::SyncStatic({
     C2RustUnnamed_18 {
         val: { const __S: &[u8; 27] = b"http://www.w3.org/2000/svg\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
@@ -383,7 +383,7 @@ static decl_php_dom_ns_is_svg_magic_token: php_zend_helpers::SyncStatic<C2RustUn
 pub static php_dom_ns_is_xlink_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_xlink_magic_token as *const php_dom_ns_magic_token
 });
-static decl_php_dom_ns_is_xlink_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_19> = php_zend_helpers::SyncStatic(unsafe {
+static decl_php_dom_ns_is_xlink_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_19> = php_zend_helpers::SyncStatic({
     C2RustUnnamed_19 {
         val: { const __S: &[u8; 29] = b"http://www.w3.org/1999/xlink\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
@@ -392,7 +392,7 @@ static decl_php_dom_ns_is_xlink_magic_token: php_zend_helpers::SyncStatic<C2Rust
 pub static php_dom_ns_is_xml_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_xml_magic_token as *const php_dom_ns_magic_token
 });
-static decl_php_dom_ns_is_xml_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_20> = php_zend_helpers::SyncStatic(unsafe {
+static decl_php_dom_ns_is_xml_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_20> = php_zend_helpers::SyncStatic({
     C2RustUnnamed_20 {
         val: { const __S: &[u8; 37] = b"http://www.w3.org/XML/1998/namespace\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
@@ -402,7 +402,7 @@ static decl_php_dom_ns_is_xml_magic_token: php_zend_helpers::SyncStatic<C2RustUn
 pub static php_dom_ns_is_xmlns_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_xmlns_magic_token as *const php_dom_ns_magic_token
 });
-static decl_php_dom_ns_is_xmlns_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_15> = php_zend_helpers::SyncStatic(unsafe {
+static decl_php_dom_ns_is_xmlns_magic_token: php_zend_helpers::SyncStatic<C2RustUnnamed_15> = php_zend_helpers::SyncStatic({
     C2RustUnnamed_15 {
         val: { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,

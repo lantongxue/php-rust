@@ -1423,7 +1423,7 @@ fn uriParsePathRootlessA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
+    {
     let afterSegmentNz: *const ::core::ffi::c_char = uriParseSegmentNzA(
         state,
         first,
@@ -3531,7 +3531,7 @@ fn uriParsePathRootlessW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
-    unsafe {
+    {
     let afterSegmentNz: *const wchar_t = uriParseSegmentNzW(
         state,
         first,

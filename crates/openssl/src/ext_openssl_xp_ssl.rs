@@ -5326,7 +5326,7 @@ fn php_openssl_get_crypto_method(
     mut ctx: *mut php_stream_context,
     mut crypto_method: zend_long,
 ) -> zend_long {
-    unsafe {
+    {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_present(ctx.is_null())
         && {

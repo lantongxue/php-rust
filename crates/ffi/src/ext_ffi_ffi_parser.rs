@@ -12132,7 +12132,7 @@ fn parse_designation(
     }
 }
 fn parse_expr_list(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut dummy: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },

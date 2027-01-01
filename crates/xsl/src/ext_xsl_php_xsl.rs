@@ -1140,7 +1140,7 @@ fn xsl_objects_write_property(
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
+    {
     if zend_string_equals_cstr(
         member,
         b"maxTemplateDepth\0" as *const u8 as *const ::core::ffi::c_char,

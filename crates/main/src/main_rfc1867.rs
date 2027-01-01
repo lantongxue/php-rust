@@ -973,7 +973,7 @@ fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
     }
 }
 fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     let mut ptr: *mut ::core::ffi::c_char = next_line(self_0);
     if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         fill_buffer(self_0);

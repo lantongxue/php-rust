@@ -1051,7 +1051,7 @@ fn redis_cmd_cat_channel_zval(
     mut cmd: *mut RedisCmd,
     mut zv: *mut zval,
 ) {
-    unsafe {
+    {
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     zstr = zval_get_tmp_string(zv as *mut zval, &raw mut tmp);
@@ -3400,7 +3400,7 @@ pub extern "C" fn redis_fmt_scan_cmd(
     mut pat_len: ::core::ffi::c_int,
     mut count: ::core::ffi::c_long,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     let mut cmd: *mut RedisCmd = redis_scan_cmd_create(redis_sock, type_0);
     if type_0 as ::core::ffi::c_uint
         != TYPE_SCAN as ::core::ffi::c_int as ::core::ffi::c_uint

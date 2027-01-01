@@ -2195,7 +2195,7 @@ fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
 }
 pub fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
-    unsafe {
+    {
     let mut avif_stream: php_avif_stream = php_avif_stream {
         stream: ::core::ptr::null_mut::<php_stream>(),
         buffer: [0; 64],

@@ -1158,7 +1158,7 @@ pub fn zend_hash_find_ptr_lc(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let mut result: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut lc_key: *mut zend_string = zend_string_tolower(key);
     result = zend_hash_find_ptr(ht, lc_key as *mut zend_string);

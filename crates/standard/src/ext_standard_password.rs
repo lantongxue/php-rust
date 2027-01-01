@@ -628,7 +628,7 @@ fn php_password_bcrypt_get_info(
     mut return_value: *mut zval,
     mut hash: *const zend_string,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut cost: zend_long = 0;
     if !php_password_bcrypt_get_cost(hash, &raw mut cost) {
         return FAILURE as ::core::ffi::c_int;

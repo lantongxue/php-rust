@@ -1999,7 +1999,7 @@ fn zend_mm_alloc_heap(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();

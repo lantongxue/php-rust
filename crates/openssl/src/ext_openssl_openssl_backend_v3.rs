@@ -2582,7 +2582,7 @@ static php_openssl_digest_names: php_zend_helpers::SyncStatic<[*const ::core::ff
 pub fn php_openssl_get_evp_md_from_algo(
     mut algo: zend_long,
 ) -> *const EVP_MD {
-    unsafe {
+    {
     if php_zend_type_core::value_is_negative(algo)
         || algo
             >= (::core::mem::size_of::<[*const ::core::ffi::c_char; 11]>() as usize)
@@ -2631,7 +2631,7 @@ pub fn php_openssl_get_evp_cipher_by_name(
 pub fn php_openssl_get_evp_cipher_from_algo(
     mut algo: zend_long,
 ) -> *const EVP_CIPHER {
-    unsafe {
+    {
     if php_zend_type_core::value_is_negative(algo)
         || algo
             >= (::core::mem::size_of::<[*const ::core::ffi::c_char; 8]>() as usize)

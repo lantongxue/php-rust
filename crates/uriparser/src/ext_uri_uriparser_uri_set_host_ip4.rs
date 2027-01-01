@@ -49,7 +49,7 @@ pub fn uriIsWellFormedHostIp4A(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
@@ -72,7 +72,7 @@ pub fn uriIsWellFormedHostIp4W(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }

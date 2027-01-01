@@ -2078,7 +2078,7 @@ pub fn zend_print_zval_r_to_str(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,

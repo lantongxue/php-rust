@@ -4613,7 +4613,7 @@ fn php_zlib_output_conflict_check(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
 ) -> zend_result {
-    unsafe {
+    {
     if php_output_get_level() > 0 as ::core::ffi::c_int {
         if php_output_handler_conflict(
             handler_name,
@@ -15663,7 +15663,7 @@ fn zm_shutdown_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_unregister_url_stream_wrapper(
         b"zlib\0" as *const u8 as *const ::core::ffi::c_char,
     );

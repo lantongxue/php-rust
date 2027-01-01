@@ -569,7 +569,7 @@ pub fn zm_startup_user_streams(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     le_protocols.set(zend_register_list_destructors_ex(
         Some(stream_wrapper_dtor),
         None,

@@ -1872,7 +1872,7 @@ fn is_property_visibility_changed(
 }
 #[inline(always)]
 fn is_incomplete_class_reserved_member(mut name: *const zend_string) -> bool {
-    unsafe {
+    {
     return zend_string_equals_cstr(
         name as *const zend_string,
         b"__PHP_Incomplete_Class_Name\0" as *const u8 as *const ::core::ffi::c_char,

@@ -2873,7 +2873,7 @@ fn zend_add_literal_string(mut str: *mut *mut zend_string) -> ::core::ffi::c_int
     }
 }
 fn zend_add_func_name_literal(mut name: *mut zend_string) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = zend_add_literal_string(&raw mut name);
     let mut lc_name: *mut zend_string = zend_string_tolower(name);
     zend_add_literal_string(&raw mut lc_name);
@@ -7239,7 +7239,7 @@ fn zend_compile_expr_with_potential_assign_to_self(
     mut expr_ast: *mut zend_ast,
     mut var_ast: *mut zend_ast,
 ) {
-    unsafe {
+    {
     if crate::zend_type_core::value_is_nonzero(zend_is_assign_to_self(var_ast, expr_ast) as ::core::ffi::c_int)
         && !is_this_fetch(expr_ast)
     {
@@ -23106,7 +23106,7 @@ fn zend_compile_var(
     mut type_0: uint32_t,
     mut by_ref: bool,
 ) -> *mut zend_op {
-    unsafe {
+    {
     zend_check_stack_limit();
     let mut checkpoint: uint32_t = zend_short_circuiting_checkpoint();
     let mut opcode: *mut zend_op = zend_compile_var_inner(result, ast, type_0, by_ref);

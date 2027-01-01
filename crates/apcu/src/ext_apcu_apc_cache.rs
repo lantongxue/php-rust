@@ -9690,7 +9690,7 @@ pub fn apc_cache_exists(
     mut key: *mut zend_string,
     mut t: time_t,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return false;

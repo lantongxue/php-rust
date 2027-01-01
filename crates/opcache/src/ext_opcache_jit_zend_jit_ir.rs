@@ -2179,7 +2179,7 @@ pub fn jit_set_ex_opline(jit: *mut zend_jit_ctx, target: *const zend_op) {
 }
 
 pub fn jit_zval_addr(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> ir_ref {
-    unsafe {
+    {
     if z_mode(addr) == IS_MEM_ZVAL {
         let reg: ir_ref;
         if z_reg(addr) == ZREG_FP {
@@ -4420,7 +4420,7 @@ pub fn zend_jit_trace_halt_stub(jit: *mut zend_jit_ctx) -> c_int {
 }
 
 pub fn zend_jit_trace_escape_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(GCC_GLOBAL_REGS) || ZEND_VM_KIND == ZEND_VM_KIND_TAILCALL {
         let ip = jit_ip(jit);
         let target = _ir_load(jctx(jit), IR_ADDR as ir_type, ip);
@@ -4578,7 +4578,7 @@ fn zend_jit_assign_stub(
     val_type: u8,
     val_info: u32,
 ) -> c_int {
-    unsafe {
+    {
     let var = _ir_param(jctx(jit), IR_ADDR as ir_type, c"var".as_ptr(), 1);
     let val = _ir_param(jctx(jit), IR_ADDR as ir_type, c"val".as_ptr(), 2);
     let var_addr = zend_addr_ref_zval(var);
@@ -4638,7 +4638,7 @@ pub fn zend_jit_assign_cv_noref_stub(jit: *mut zend_jit_ctx) -> c_int {
 }
 
 pub fn zend_jit_new_array_stub(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     let var = _ir_param(jctx(jit), IR_ADDR as ir_type, c"var".as_ptr(), 1);
     let var_addr = zend_addr_ref_zval(var);
     let func = jit_const_func(jit, _zend_new_array_0 as usize, IR_FASTCALL_FUNC);
@@ -5909,7 +5909,7 @@ pub fn zend_jit_set_cond(
 
 /* PHP JIT handlers */
 pub fn zend_jit_check_exception(jit: *mut zend_jit_ctx) {
-    unsafe {
+    {
     // ir_GUARD_NOT arguments evaluate right-to-left:
     // jit_STUB_ADDR before jit_EG_exception/load.
     let addr = jit_stub_addr(jit, jit_stub_id::jit_stub_exception_handler);
@@ -6347,7 +6347,7 @@ pub fn zend_jit_load_reg(
     dst: zend_jit_addr,
     info: u32,
 ) -> c_int {
-    unsafe {
+    {
     debug_assert!(z_mode(src) == IS_MEM_ZVAL);
     debug_assert!(z_mode(dst) == IS_REG);
 
@@ -20876,7 +20876,7 @@ pub fn zend_jit_verify_return_type(
 //     Preserved.
 
 pub fn zend_jit_leave_frame(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
+    {
     // JIT: EG(current_execute_data) = EX(prev_execute_data);
     // ir_STORE(jit_EG(..), ir_LOAD_A(jit_EX(..)))
     // right-to-left.
@@ -27618,7 +27618,7 @@ pub fn zend_jit_fe_fetch(
 
 // zend_jit_ir.c:14215
 pub fn zend_jit_load_this(jit: *mut zend_jit_ctx, var: u32) -> c_int {
-    unsafe {
+    {
     // offsetof(zend_execute_data, This) is
     // EX_THIS_OFFSET.
     let this_addr = zend_addr_mem_zval(ZREG_FP as i32, EX_THIS_OFFSET);
@@ -33578,7 +33578,7 @@ pub fn zend_jit_trace_opline_guard(
     jit: *mut zend_jit_ctx,
     opline: *const zend_op,
 ) -> c_int {
-    unsafe {
+    {
     let exit_point = zend_jit_trace_get_exit_point(core::ptr::null(), 0);
     let exit_addr = zend_jit_trace_get_exit_addr(exit_point);
 
@@ -44545,7 +44545,7 @@ pub fn zend_jit_trace_stack_needs_deoptimization(
     stack: *mut zend_jit_trace_stack,
     stack_size: u32,
 ) -> c_int {
-    unsafe {
+    {
     let mut i: u32 = 0;
     while i < stack_size {
         if stack_flags(stack, i) & !(ZREG_LOAD | ZREG_STORE | ZREG_LAST_USE)
@@ -57457,7 +57457,7 @@ pub fn zend_jit_trace_escape_name(
     trace_num: u32,
     exit_num: u32,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut buf = smart_str {
         s: ::core::ptr::null_mut(),
         a: 0,

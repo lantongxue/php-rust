@@ -410,7 +410,7 @@ pub fn dom_attr_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut attrp: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);

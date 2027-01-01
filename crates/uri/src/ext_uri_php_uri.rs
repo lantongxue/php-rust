@@ -7648,7 +7648,7 @@ fn register_class_Uri_InvalidUriException(
     }
 }
 fn register_class_Uri_UriComparisonMode() -> *mut zend_class_entry {
-    unsafe {
+    {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Uri\\UriComparisonMode\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,

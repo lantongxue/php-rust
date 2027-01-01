@@ -914,7 +914,7 @@ static php_hashcontext_handlers: php_zend_helpers::SyncCell<zend_object_handlers
 });
 #[no_mangle]
 pub extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *const php_hash_ops {
-    unsafe {
+    {
     let mut lower: *mut zend_string = zend_string_tolower(algo);
     let mut ops: *const php_hash_ops =
         zend_hash_find_ptr(php_hash_hashtable.as_ptr(), lower as *mut zend_string)

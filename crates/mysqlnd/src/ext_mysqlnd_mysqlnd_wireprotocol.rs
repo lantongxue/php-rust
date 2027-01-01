@@ -7155,7 +7155,7 @@ pub extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
     mut conn: *mut MYSQLND_CONN_DATA,
     persistent: bool,
 ) -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY {
-    unsafe {
+    {
     let mut ret: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY =
         ::core::ptr::null_mut::<MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY>();
     DBG_ENTER(

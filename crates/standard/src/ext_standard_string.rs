@@ -12459,7 +12459,7 @@ fn try_setlocale_zval(
     mut cat: zend_long,
     mut loc_zv: *mut zval,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut tmp_loc_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut loc_str: *mut zend_string =
         zval_try_get_tmp_string(loc_zv as *mut zval, &raw mut tmp_loc_str);

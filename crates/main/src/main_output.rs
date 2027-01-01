@@ -943,7 +943,7 @@ pub fn php_output_get_length(mut p: *mut zval) -> zend_result {
 }
 
 pub fn php_output_start_default() -> zend_result {
-    unsafe {
+    {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     handler = php_output_handler_create_internal(
         &raw const php_output_default_handler_name as *const ::core::ffi::c_char,
@@ -968,7 +968,7 @@ pub fn php_output_start_user(
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     if php_zend_type_core::ptr_is_present(output_handler.is_null()) {
         handler = php_output_handler_create_user(output_handler, chunk_size, flags);

@@ -11486,7 +11486,7 @@ fn _adddynproperty(
     mut ce: *mut zend_class_entry,
     mut retval: *mut zval,
 ) {
-    unsafe {
+    {
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

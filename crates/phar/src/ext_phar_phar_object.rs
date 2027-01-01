@@ -7321,7 +7321,7 @@ fn pharobj_set_compression(
 fn pharobj_cancompress(
     mut manifest: *mut HashTable,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut test: ::core::ffi::c_int = 0;
     test = 1 as ::core::ffi::c_int;
     zend_hash_apply_with_argument(
