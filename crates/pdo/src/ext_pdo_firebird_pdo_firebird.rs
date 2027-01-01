@@ -685,9 +685,10 @@ static class_Pdo_Firebird_methods: php_zend_helpers::SyncStatic<[zend_function_e
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_Pdo_Firebird(
+fn register_class_Pdo_Firebird(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1080,6 +1081,7 @@ unsafe fn register_class_Pdo_Firebird(
     );
     zend_string_release(const_WRITABLE_TRANSACTION_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

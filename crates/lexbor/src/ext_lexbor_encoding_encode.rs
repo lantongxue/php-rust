@@ -117,11 +117,12 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const UINT16_MAX: ::core::ffi::c_int = 65535 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lexbor_shs_hash_get_static(
+fn lexbor_shs_hash_get_static(
     mut table: *const lexbor_shs_hash_t,
     table_size: size_t,
     key: uint32_t,
 ) -> *const lexbor_shs_hash_t {
+    unsafe {
     let mut entry: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     entry = table
         .offset(
@@ -137,6 +138,7 @@ unsafe fn lexbor_shs_hash_get_static(
         }
     }
     return ::core::ptr::null::<lexbor_shs_hash_t>();
+    }
 }
 pub const LXB_ENCODING_RANGE_INDEX_GB18030_SIZE: ::core::ffi::c_int = 207
     as ::core::ffi::c_int;
@@ -1975,11 +1977,12 @@ pub unsafe fn lxb_encoding_encode_shift_jis(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_utf_16_write(
+fn lxb_encoding_encode_utf_16_write(
     mut ctx: *mut lxb_encoding_encode_t,
     mut is_be: bool,
     mut cp: lxb_codepoint_t,
 ) {
+    unsafe {
     if is_be {
         let fresh75 = (*ctx).buffer_used;
         (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
@@ -1999,14 +2002,16 @@ unsafe fn lxb_encoding_encode_utf_16_write(
     (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
     *(*ctx).buffer_out.wrapping_offset(fresh78 as isize) = (cp >> 8 as ::core::ffi::c_int)
         as lxb_char_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_encode_utf_16(
+fn lxb_encoding_encode_utf_16(
     mut ctx: *mut lxb_encoding_encode_t,
     mut is_be: bool,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
         cp = **cps;
@@ -2026,6 +2031,7 @@ unsafe fn lxb_encoding_encode_utf_16(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as int8_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_encoding_encode_utf_16be(
@@ -2136,9 +2142,10 @@ pub unsafe fn lxb_encoding_encode_utf_8(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_gb18030_range(
+fn lxb_encoding_encode_gb18030_range(
     mut cp: lxb_codepoint_t,
 ) -> uint32_t {
+    unsafe {
     let mut mid: size_t = 0;
     let mut left: size_t = 0;
     let mut right: size_t = 0;
@@ -2176,6 +2183,7 @@ unsafe fn lxb_encoding_encode_gb18030_range(
     return ((*range.offset(mid as isize)).index as uint32_t)
         .wrapping_add(cp as uint32_t)
         .wrapping_sub((*range.offset(mid as isize)).codepoint as uint32_t);
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_encoding_encode_gb18030(
@@ -4031,11 +4039,12 @@ pub unsafe fn lxb_encoding_encode_shift_jis_single(
     return 2 as int8_t;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_utf_16_write_single(
+fn lxb_encoding_encode_utf_16_write_single(
     mut is_be: bool,
     mut data: *mut *mut lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) {
+    unsafe {
     if is_be {
         let fresh188 = *data;
         *data = (*data).wrapping_offset(1);
@@ -4051,15 +4060,17 @@ unsafe fn lxb_encoding_encode_utf_16_write_single(
     let fresh191 = *data;
     *data = (*data).wrapping_offset(1);
     *fresh191 = (cp >> 8 as ::core::ffi::c_int) as lxb_char_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_encode_utf_16_single(
+fn lxb_encoding_encode_utf_16_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut is_be: bool,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     if (*data).offset(2 as ::core::ffi::c_int as isize) > end as *mut lxb_char_t {
         return LXB_ENCODING_ENCODE_SMALL_BUFFER as ::core::ffi::c_int as int8_t;
     }
@@ -4074,6 +4085,7 @@ unsafe fn lxb_encoding_encode_utf_16_single(
     lxb_encoding_encode_utf_16_write_single(is_be, data, 0xd800 as lxb_codepoint_t | cp >> 0xa as ::core::ffi::c_int,);
     lxb_encoding_encode_utf_16_write_single(is_be, data, 0xdc00 as lxb_codepoint_t | cp & 0x3ff as lxb_codepoint_t);
     return 4 as int8_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_encoding_encode_utf_16be_single(

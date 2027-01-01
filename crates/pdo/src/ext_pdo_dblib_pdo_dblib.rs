@@ -792,9 +792,10 @@ pub const SYBEFCON: ::core::ffi::c_int = 20002;
 pub const SYBEMEM: ::core::ffi::c_int = 20010;
 pub const SYBEPWD: ::core::ffi::c_int = 20014;
 pub const SYBESEOF: ::core::ffi::c_int = 20017;
-unsafe fn register_class_Pdo_Dblib(
+fn register_class_Pdo_Dblib(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1160,6 +1161,7 @@ unsafe fn register_class_Pdo_Dblib(
     );
     zend_string_release(const_ATTR_DATETIME_CONVERT_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

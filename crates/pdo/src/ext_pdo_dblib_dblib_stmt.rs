@@ -730,27 +730,32 @@ fn pdo_dblib_get_field_name(
         }
     };
 }
-unsafe fn pdo_dblib_stmt_cursor_closer(
+fn pdo_dblib_stmt_cursor_closer(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     dbsetuserdata((*H).link, &raw mut (*S).err as *mut BYTE);
     dbcancel((*H).link);
     pdo_dblib_err_dtor(&raw mut (*H).err);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_dtor(
+fn pdo_dblib_stmt_dtor(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     pdo_dblib_err_dtor(&raw mut (*S).err);
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_next_rowset_no_cancel(
+fn pdo_dblib_stmt_next_rowset_no_cancel(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     let mut ret: RETCODE = 0;
@@ -786,10 +791,12 @@ unsafe fn pdo_dblib_stmt_next_rowset_no_cancel(
     (*stmt).row_count = dbcount((*H).link) as zend_long;
     (*stmt).column_count = num_fields as int32_t;
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_next_rowset(
+fn pdo_dblib_stmt_next_rowset(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     let mut ret: RETCODE = SUCCESS as ::core::ffi::c_int as RETCODE;
@@ -809,10 +816,12 @@ unsafe fn pdo_dblib_stmt_next_rowset(
         }
     }
     return pdo_dblib_stmt_next_rowset_no_cancel(stmt);
+    }
 }
-unsafe fn pdo_dblib_stmt_execute(
+fn pdo_dblib_stmt_execute(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     dbsetuserdata((*H).link, &raw mut (*S).err as *mut BYTE);
@@ -833,12 +842,14 @@ unsafe fn pdo_dblib_stmt_execute(
     (*stmt).row_count = dbcount((*H).link) as zend_long;
     (*stmt).column_count = dbnumcols((*H).link) as int32_t;
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_fetch(
+fn pdo_dblib_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: RETCODE = 0;
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
@@ -859,11 +870,13 @@ unsafe fn pdo_dblib_stmt_fetch(
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_describe(
+fn pdo_dblib_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     let mut col: *mut pdo_column_data = ::core::ptr::null_mut::<pdo_column_data>();
@@ -913,11 +926,13 @@ unsafe fn pdo_dblib_stmt_describe(
     }
     (*col).maxlen = dbcollen((*H).link, colno + 1 as ::core::ffi::c_int) as size_t;
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_should_stringify_col(
+fn pdo_dblib_stmt_should_stringify_col(
     mut stmt: *mut pdo_stmt_t,
     mut coltype: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     match coltype {
@@ -954,13 +969,15 @@ unsafe fn pdo_dblib_stmt_should_stringify_col(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_stringify_col(
+fn pdo_dblib_stmt_stringify_col(
     mut coltype: ::core::ffi::c_int,
     mut data: LPBYTE,
     mut data_len: DBINT,
     mut zv: *mut zval,
 ) {
+    unsafe {
     let mut tmp_data: *mut DBCHAR = ::core::ptr::null_mut::<DBCHAR>();
     let mut tmp_data_len: DBINT = 32 as DBINT + 2 as DBINT * data_len;
     match coltype {
@@ -1071,13 +1088,15 @@ unsafe fn pdo_dblib_stmt_stringify_col(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     _efree(tmp_data as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn pdo_dblib_stmt_get_col(
+fn pdo_dblib_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut zv: *mut zval,
     mut type_0: *mut pdo_param_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     let mut coltype: ::core::ffi::c_int = 0;
@@ -1266,12 +1285,14 @@ unsafe fn pdo_dblib_stmt_get_col(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_dblib_stmt_get_column_meta(
+fn pdo_dblib_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     let mut dbtypeinfo: *mut DBTYPEINFO = ::core::ptr::null_mut::<DBTYPEINFO>();
@@ -1353,6 +1374,7 @@ unsafe fn pdo_dblib_stmt_get_column_meta(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub static dblib_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {

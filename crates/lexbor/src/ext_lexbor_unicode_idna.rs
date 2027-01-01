@@ -326,7 +326,7 @@ pub fn lxb_unicode_idna_processing_cp(
     );
     }
 }
-unsafe fn lxb_unicode_idna_processing_body(
+fn lxb_unicode_idna_processing_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
     mut len: size_t,
@@ -335,6 +335,7 @@ unsafe fn lxb_unicode_idna_processing_body(
     mut flags: lxb_unicode_idna_flag_t,
     mut is_cp: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut need: bool = false;
     let mut i: size_t = 0;
@@ -510,12 +511,14 @@ unsafe fn lxb_unicode_idna_processing_body(
         lexbor_free(buf as *mut ::core::ffi::c_void);
     }
     return status;
+    }
 }
-unsafe fn lxb_unicode_idna_norm_c_cb(
+fn lxb_unicode_idna_norm_c_cb(
     mut cps: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut context: *mut lxb_unicode_idna_ctx_t = ctx as *mut lxb_unicode_idna_ctx_t;
     let mut p: *const lxb_codepoint_t = ::core::ptr::null::<lxb_codepoint_t>();
@@ -540,12 +543,14 @@ unsafe fn lxb_unicode_idna_norm_c_cb(
         return lxb_unicode_idna_norm_c_send(cps, p, context);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_unicode_idna_norm_c_send(
+fn lxb_unicode_idna_norm_c_send(
     mut cps: *const lxb_codepoint_t,
     mut p: *const lxb_codepoint_t,
     mut context: *mut lxb_unicode_idna_ctx_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cr: bool = false;
     let mut status: lxb_status_t = 0;
     if p.offset_from(cps) as ::core::ffi::c_long >= 4 as ::core::ffi::c_long
@@ -591,12 +596,14 @@ unsafe fn lxb_unicode_idna_norm_c_send(
         (*context).context,
         status,
     );
+    }
 }
-unsafe fn lxb_unicode_idna_punycode_cb(
+fn lxb_unicode_idna_punycode_cb(
     mut cps: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut cr: bool = false;
     let mut context: *mut lxb_unicode_idna_ctx_t = ctx as *mut lxb_unicode_idna_ctx_t;
     let mut asc: *mut lxb_unicode_idna_ascii_ctx_t = (*context).context
@@ -615,6 +622,7 @@ unsafe fn lxb_unicode_idna_punycode_cb(
         (*context).context,
         LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
@@ -636,7 +644,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
     );
 }
 
-unsafe fn lxb_unicode_idna_to_ascii_body(
+fn lxb_unicode_idna_to_ascii_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
@@ -645,6 +653,7 @@ unsafe fn lxb_unicode_idna_to_ascii_body(
     mut flags: lxb_unicode_idna_flag_t,
     mut is_cp: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut len: size_t = 0;
     let mut status: lxb_status_t = 0;
     let mut context: lxb_unicode_idna_ascii_ctx_t = lxb_unicode_idna_ascii_ctx_t {
@@ -696,13 +705,15 @@ unsafe fn lxb_unicode_idna_to_ascii_body(
         lexbor_free(context.buf as *mut ::core::ffi::c_void);
     }
     return status;
+    }
 }
-unsafe fn lxb_unicode_idna_to_ascii_cb(
+fn lxb_unicode_idna_to_ascii_cb(
     mut part: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut status: lxb_status_t,
 ) -> lxb_status_t {
+    unsafe {
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
@@ -715,13 +726,15 @@ unsafe fn lxb_unicode_idna_to_ascii_cb(
         ),
         ctx,
     );
+    }
 }
-unsafe fn lxb_unicode_idna_ascii_puny_cb(
+fn lxb_unicode_idna_ascii_puny_cb(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut unchanged: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut nlen: size_t = 0;
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut asc: *mut lxb_unicode_idna_ascii_ctx_t = ctx
@@ -776,6 +789,7 @@ unsafe fn lxb_unicode_idna_ascii_puny_cb(
     *fresh2 = '.' as i32 as lxb_char_t;
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 pub fn lxb_unicode_idna_validity_criteria_cp(
@@ -792,12 +806,13 @@ pub fn lxb_unicode_idna_validity_criteria_cp(
     );
     }
 }
-unsafe fn lxb_unicode_idna_validity_criteria_h(
+fn lxb_unicode_idna_validity_criteria_h(
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
     mut flags: lxb_unicode_idna_flag_t,
     mut is_cp: bool,
 ) -> bool {
+    unsafe {
     let mut len: size_t = 0;
     let mut cp: lxb_codepoint_t = 0;
     let mut cps: *const lxb_codepoint_t = ::core::ptr::null::<lxb_codepoint_t>();
@@ -929,6 +944,7 @@ unsafe fn lxb_unicode_idna_validity_criteria_h(
         }
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
@@ -950,7 +966,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
     );
 }
 
-unsafe fn lxb_unicode_idna_to_unicode_body(
+fn lxb_unicode_idna_to_unicode_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
@@ -959,6 +975,7 @@ unsafe fn lxb_unicode_idna_to_unicode_body(
     mut flags: lxb_unicode_idna_flag_t,
     mut is_cp: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut len: size_t = 0;
     let mut status: lxb_status_t = 0;
     let mut context: lxb_unicode_idna_ascii_ctx_t = lxb_unicode_idna_ascii_ctx_t {
@@ -1010,13 +1027,15 @@ unsafe fn lxb_unicode_idna_to_unicode_body(
         lexbor_free(context.buf as *mut ::core::ffi::c_void);
     }
     return status;
+    }
 }
-unsafe fn lxb_unicode_idna_to_unicode_cb(
+fn lxb_unicode_idna_to_unicode_cb(
     mut part: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut status: lxb_status_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut res: int8_t = 0;
     let mut length: size_t = 0;
     let mut nlen: size_t = 0;
@@ -1088,6 +1107,7 @@ unsafe fn lxb_unicode_idna_to_unicode_cb(
     *fresh5 = '.' as i32 as lxb_char_t;
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 fn run_static_initializers() {
 }

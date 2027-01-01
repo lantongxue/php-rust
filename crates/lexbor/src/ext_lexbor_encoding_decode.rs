@@ -2749,12 +2749,13 @@ pub unsafe fn lxb_encoding_decode_shift_jis(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_utf_16(
+fn lxb_encoding_decode_utf_16(
     mut ctx: *mut lxb_encoding_decode_t,
     mut is_be: bool,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut lead: ::core::ffi::c_uint = 0;
     let mut unit: lxb_codepoint_t = 0;
@@ -2932,6 +2933,7 @@ unsafe fn lxb_encoding_decode_utf_16(
         current_block = 15657803321167860789;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_encoding_decode_utf_16be(
@@ -3367,9 +3369,10 @@ pub unsafe fn lxb_encoding_decode_utf_8(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_gb18030_range(
+fn lxb_encoding_decode_gb18030_range(
     mut index: uint32_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut mid: size_t = 0;
     let mut left: size_t = 0;
     let mut right: size_t = 0;
@@ -3415,6 +3418,7 @@ unsafe fn lxb_encoding_decode_gb18030_range(
         .codepoint
         .wrapping_add(index as lxb_codepoint_t)
         .wrapping_sub((*range.offset(mid as isize)).index as lxb_codepoint_t);
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_encoding_decode_gb18030(
@@ -5479,12 +5483,13 @@ pub unsafe fn lxb_encoding_decode_shift_jis_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_utf_16_single(
+fn lxb_encoding_decode_utf_16_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut is_be: bool,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut current_block: u64;
     let mut lead: ::core::ffi::c_uint = 0;
     let mut unit: lxb_codepoint_t = 0;
@@ -5568,6 +5573,7 @@ unsafe fn lxb_encoding_decode_utf_16_single(
         }
     }
     return unit;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_encoding_decode_utf_16be_single(

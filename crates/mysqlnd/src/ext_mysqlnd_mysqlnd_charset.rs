@@ -77,10 +77,11 @@ pub const LOWEST_MB_UTF16: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LOWEST_MB_UTF32: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LOWEST_MB_CP932: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const LOWEST_MB_GB18030: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn check_mb_utf8mb3_sequence(
+fn check_mb_utf8mb3_sequence(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut c: zend_uchar = 0;
     if (start >= end) {
         return 0 as ::core::ffi::c_uint;
@@ -125,11 +126,13 @@ unsafe fn check_mb_utf8mb3_sequence(
         return 3 as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_uint;
+    }
 }
-unsafe fn check_mb_utf8_sequence(
+fn check_mb_utf8_sequence(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut c: zend_uchar = 0;
     if (start >= end) {
         return 0 as ::core::ffi::c_uint;
@@ -202,28 +205,33 @@ unsafe fn check_mb_utf8_sequence(
         return 4 as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_uint;
+    }
 }
-unsafe fn check_mb_utf8mb3_valid(
+fn check_mb_utf8mb3_valid(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut len: ::core::ffi::c_uint = check_mb_utf8mb3_sequence(start, end);
     return if len > 1 as ::core::ffi::c_uint {
         len
     } else {
         0 as ::core::ffi::c_uint
     };
+    }
 }
-unsafe fn check_mb_utf8_valid(
+fn check_mb_utf8_valid(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut len: ::core::ffi::c_uint = check_mb_utf8_sequence(start, end);
     return if len > 1 as ::core::ffi::c_uint {
         len
     } else {
         0 as ::core::ffi::c_uint
     };
+    }
 }
 fn mysqlnd_mbcharlen_utf8mb3(utf8: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     if utf8 < 0x80 as ::core::ffi::c_uint {
@@ -258,10 +266,11 @@ fn mysqlnd_mbcharlen_utf8(utf8: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     }
     return 0 as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_big5(
+fn check_mb_big5(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return (if 0xa1 as ::core::ffi::c_int <= *start as zend_uchar as ::core::ffi::c_int
         && *start as zend_uchar as ::core::ffi::c_int <= 0xf9 as ::core::ffi::c_int
         && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
@@ -280,6 +289,7 @@ unsafe fn check_mb_big5(
     } else {
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_big5(big5: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0xa1 as ::core::ffi::c_int <= big5 as zend_uchar as ::core::ffi::c_int
@@ -290,10 +300,11 @@ fn mysqlnd_mbcharlen_big5(big5: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_cp932(
+fn check_mb_cp932(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return (if (0x81 as ::core::ffi::c_int
         <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
         && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -318,6 +329,7 @@ unsafe fn check_mb_cp932(
     } else {
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_cp932(cp932: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0x81 as ::core::ffi::c_int <= cp932 as zend_uchar as ::core::ffi::c_int
@@ -330,10 +342,11 @@ fn mysqlnd_mbcharlen_cp932(cp932: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_euckr(
+fn check_mb_euckr(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if end.offset_from(start) as ::core::ffi::c_long <= 1 as ::core::ffi::c_long {
         return 0 as ::core::ffi::c_uint;
     }
@@ -348,6 +361,7 @@ unsafe fn check_mb_euckr(
         return 2 as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_euckr(kr: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0xa1 as ::core::ffi::c_int <= kr as zend_uchar as ::core::ffi::c_int
@@ -358,10 +372,11 @@ fn mysqlnd_mbcharlen_euckr(kr: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_eucjpms(
+fn check_mb_eucjpms(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if (*(start as *mut zend_uchar) as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_uint;
     }
@@ -414,6 +429,7 @@ unsafe fn check_mb_eucjpms(
         return 3 as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_eucjpms(jpms: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     if jpms & 0xff as ::core::ffi::c_uint >= 0xa1 as ::core::ffi::c_uint
@@ -427,10 +443,11 @@ fn mysqlnd_mbcharlen_eucjpms(jpms: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     }
     return 1 as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_gb2312(
+fn check_mb_gb2312(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return (if 0xa1 as ::core::ffi::c_int
         <= *start.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint as zend_uchar
             as ::core::ffi::c_int
@@ -449,6 +466,7 @@ unsafe fn check_mb_gb2312(
     } else {
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_gb2312(gb: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0xa1 as ::core::ffi::c_int <= gb as zend_uchar as ::core::ffi::c_int
@@ -459,10 +477,11 @@ fn mysqlnd_mbcharlen_gb2312(gb: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_gbk(
+fn check_mb_gbk(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return (if 0x81 as ::core::ffi::c_int
         <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
         && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -483,6 +502,7 @@ unsafe fn check_mb_gbk(
     } else {
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_gbk(gbk: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0x81 as ::core::ffi::c_int <= gbk as zend_uchar as ::core::ffi::c_int
@@ -514,10 +534,11 @@ fn check_mb_ucs2(
 fn mysqlnd_mbcharlen_ucs2(ucs2: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return 2 as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_ujis(
+fn check_mb_ujis(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if (*(start as *mut zend_uchar) as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_uint;
     }
@@ -560,6 +581,7 @@ unsafe fn check_mb_ujis(
         return 3 as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_ujis(ujis: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0xa1 as ::core::ffi::c_uint <= ujis & 0xff as ::core::ffi::c_uint
@@ -574,10 +596,11 @@ fn mysqlnd_mbcharlen_ujis(ujis: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_utf16(
+fn check_mb_utf16(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if start.wrapping_offset(2 as ::core::ffi::c_int as isize) > end {
         return 0 as ::core::ffi::c_uint;
     }
@@ -600,6 +623,7 @@ unsafe fn check_mb_utf16(
         return 0 as ::core::ffi::c_uint;
     }
     return 2 as ::core::ffi::c_uint;
+    }
 }
 fn mysqlnd_mbcharlen_utf16(utf16: ::core::ffi::c_uint) -> uint32_t {
     return (if utf16 as zend_uchar as ::core::ffi::c_int & 0xfc as ::core::ffi::c_int
@@ -655,10 +679,11 @@ fn mysqlnd_mbcharlen_gb18030(c: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     }
     return 0 as ::core::ffi::c_uint;
 }
-unsafe fn my_ismbchar_gb18030(
+fn my_ismbchar_gb18030(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if end.offset_from(start) as ::core::ffi::c_long <= 1 as ::core::ffi::c_long
         || !(0x81 as ::core::ffi::c_int
             <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -694,6 +719,7 @@ unsafe fn my_ismbchar_gb18030(
         return 4 as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_uint;
+    }
 }
 pub const UTF8_MB4: [::core::ffi::c_char; 8] =
     { const __S: &[u8; 8] = b"utf8mb4\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -733,11 +759,12 @@ fn mysqlnd_mbcharlen_dispatch(
         _ => return mysqlnd_mbcharlen_null(c),
     };
 }
-unsafe fn mysqlnd_mbvalid_dispatch(
+fn mysqlnd_mbvalid_dispatch(
     mut encoding: mysqlnd_encoding_valid,
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     match encoding as ::core::ffi::c_uint {
         0 => return check_null(start, end),
         1 => return check_mb_big5(start, end),
@@ -756,6 +783,7 @@ unsafe fn mysqlnd_mbvalid_dispatch(
         14 => return my_ismbchar_gb18030(start, end),
         _ => return check_null(start, end),
     };
+    }
 }
 pub static mysqlnd_charsets: php_zend_helpers::SyncStatic<[MYSQLND_CHARSET; 247]> = php_zend_helpers::SyncStatic([
     st_mysqlnd_charset {

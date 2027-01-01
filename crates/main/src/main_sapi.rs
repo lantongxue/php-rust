@@ -27,16 +27,21 @@ use php_zend_core::sapi_globals::{sapi_globals_struct, sapi_module_struct};
 use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 
-unsafe fn efree(ptr: *mut c_void) {
+fn efree(ptr: *mut c_void) {
+    unsafe {
     _efree(ptr);
+    }
 }
 
 // main/SAPI.c:48-63 (_type_dtor, sapi_globals_ctor/dtor).
-unsafe fn type_dtor(zv: *mut zval) {
+fn type_dtor(zv: *mut zval) {
+    unsafe {
     libc::free((*zv).value.ptr);
+    }
 }
 
-unsafe fn sapi_globals_ctor(globals: *mut sapi_globals_struct) {
+fn sapi_globals_ctor(globals: *mut sapi_globals_struct) {
+    unsafe {
     std::ptr::write_bytes(globals, 0, 1);
     _zend_hash_init(
         &raw mut (*globals).known_post_content_types,
@@ -45,10 +50,13 @@ unsafe fn sapi_globals_ctor(globals: *mut sapi_globals_struct) {
         true,
     );
     php_setup_sapi_content_types();
+    }
 }
 
-unsafe fn sapi_globals_dtor(globals: *mut sapi_globals_struct) {
+fn sapi_globals_dtor(globals: *mut sapi_globals_struct) {
+    unsafe {
     zend_hash_destroy(&raw mut (*globals).known_post_content_types);
+    }
 }
 
 // main/SAPI.c:68-103 (sapi_startup / sapi_shutdown; NTS, so
@@ -164,8 +172,10 @@ pub struct php_ini_builder {
 }
 
 // php_ini_builder.h:62-66 static inline.
-unsafe fn php_ini_builder_realloc(b: *mut php_ini_builder, delta: usize) {
+fn php_ini_builder_realloc(b: *mut php_ini_builder, delta: usize) {
+    unsafe {
     (*b).value = libc::realloc((*b).value as *mut c_void, (*b).length + delta + 1) as *mut c_char;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_ini_builder_prepend(

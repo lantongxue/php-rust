@@ -546,10 +546,11 @@ pub fn php_stream_parse_fopen_modes(
     return SUCCESS as ::core::ffi::c_int;
     }
 }
-unsafe fn do_fstat(
+fn do_fstat(
     mut d: *mut php_stdio_stream_data,
     mut force: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*d).cached_fstat() == 0 || php_zend_type_core::value_is_nonzero(force) && (*d).no_forced_fstat() == 0 {
         let mut fd: ::core::ffi::c_int = 0;
         let mut r: ::core::ffi::c_int = 0;
@@ -566,12 +567,14 @@ unsafe fn do_fstat(
         return r;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn _php_stream_fopen_from_fd_int(
+fn _php_stream_fopen_from_fd_int(
     mut fd: ::core::ffi::c_int,
     mut mode: *const ::core::ffi::c_char,
     mut persistent_id: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_stdio_stream_data = ::core::ptr::null_mut::<php_stdio_stream_data>();
     self_0 = (if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
         __zend_malloc(::core::mem::size_of::<php_stdio_stream_data>() as size_t)
@@ -663,11 +666,13 @@ unsafe fn _php_stream_fopen_from_fd_int(
         persistent_id,
         mode,
     );
+    }
 }
-unsafe fn _php_stream_fopen_from_file_int(
+fn _php_stream_fopen_from_file_int(
     mut file: *mut FILE,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_stdio_stream_data = ::core::ptr::null_mut::<php_stdio_stream_data>();
     self_0 = (if false {
         if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 8 as usize {
@@ -757,6 +762,7 @@ unsafe fn _php_stream_fopen_from_file_int(
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
     );
+    }
 }
 pub fn _php_stream_fopen_temporary_file(
     mut dir: *const ::core::ffi::c_char,
@@ -811,7 +817,8 @@ pub fn _php_stream_fopen_tmpfile(
     );
     }
 }
-unsafe fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
+fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
+    unsafe {
     if (*self_0).fd >= 0 as ::core::ffi::c_int
         && do_fstat(self_0, 0 as ::core::ffi::c_int) == 0 as ::core::ffi::c_int
     {
@@ -841,6 +848,7 @@ unsafe fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
             ((*self_0).sb.st_mode & __S_IFMT as __mode_t == 0o10000 as __mode_t)
                 as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
         );
+    }
     }
 }
 #[no_mangle]
@@ -989,11 +997,12 @@ pub unsafe extern "C" fn _php_stream_fopen_from_pipe(
     (*stream).flags |= PHP_STREAM_FLAG_NO_SEEK as uint32_t;
     return stream;
 }
-unsafe fn php_stdiop_write(
+fn php_stdiop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     let mut bytes_written: ssize_t = 0;
     if (*data).fd >= 0 as ::core::ffi::c_int {
@@ -1038,12 +1047,14 @@ unsafe fn php_stdiop_write(
         );
     }
     return bytes_written;
+    }
 }
-unsafe fn php_stdiop_read(
+fn php_stdiop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     let mut ret: ssize_t = 0;
     if (*data).fd >= 0 as ::core::ffi::c_int {
@@ -1095,11 +1106,13 @@ unsafe fn php_stdiop_read(
         );
     }
     return ret;
+    }
 }
-unsafe fn php_stdiop_close(
+fn php_stdiop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     if php_zend_type_core::ptr_is_present((*data).last_mapped_addr.is_null()) {
@@ -1146,8 +1159,10 @@ unsafe fn php_stdiop_close(
         _efree(data as *mut ::core::ffi::c_void);
     };
     return ret;
+    }
 }
-unsafe fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     if php_zend_type_core::ptr_is_present((*data).file.is_null()) {
         if (*executor_globals.as_ptr()).active {
@@ -1160,11 +1175,13 @@ unsafe fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
         return fflush((*data).file);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_stdiop_sync(
+fn php_stdiop_sync(
     mut stream: *mut php_stream,
     mut dataonly: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut fd: ::core::ffi::c_int = 0;
@@ -1191,13 +1208,15 @@ unsafe fn php_stdiop_sync(
         }
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn php_stdiop_seek(
+fn php_stdiop_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     let mut ret: ::core::ffi::c_int = 0;
     if (*data).is_seekable() == 0 {
@@ -1221,12 +1240,14 @@ unsafe fn php_stdiop_seek(
         *newoffset = ftell((*data).file) as zend_off_t;
         return ret;
     };
+    }
 }
-unsafe fn php_stdiop_cast(
+fn php_stdiop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: php_socket_t = 0;
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     match castas {
@@ -1283,11 +1304,13 @@ unsafe fn php_stdiop_cast(
         }
         _ => return FAILURE as ::core::ffi::c_int,
     };
+    }
 }
-unsafe fn php_stdiop_stat(
+fn php_stdiop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     ret = do_fstat(data, 1 as ::core::ffi::c_int);
@@ -1299,13 +1322,15 @@ unsafe fn php_stdiop_stat(
         );
     }
     return ret;
+    }
 }
-unsafe fn php_stdiop_set_option(
+fn php_stdiop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     let mut size: size_t = 0;
     let mut fd: ::core::ffi::c_int = 0;
@@ -1547,6 +1572,7 @@ unsafe fn php_stdiop_set_option(
         }
         _ => return PHP_STREAM_OPTION_RETURN_NOTIMPL,
     };
+    }
 }
 pub static php_stream_stdio_ops: php_zend_helpers::SyncCell<php_stream_ops> = php_zend_helpers::SyncCell::new({
     _php_stream_ops {
@@ -1584,11 +1610,12 @@ pub static php_stream_stdio_ops: php_zend_helpers::SyncCell<php_stream_ops> = ph
         ),
     }
 });
-unsafe fn php_plain_files_dirstream_read(
+fn php_plain_files_dirstream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut dir: *mut DIR = (*stream).abstract_0 as *mut DIR;
     let mut result: *mut dirent = ::core::ptr::null_mut::<dirent>();
     let mut ent: *mut php_stream_dirent = buf as *mut php_stream_dirent;
@@ -1611,21 +1638,26 @@ unsafe fn php_plain_files_dirstream_read(
         return ::core::mem::size_of::<php_stream_dirent>() as ssize_t;
     }
     return 0 as ssize_t;
+    }
 }
-unsafe fn php_plain_files_dirstream_close(
+fn php_plain_files_dirstream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return closedir((*stream).abstract_0 as *mut DIR);
+    }
 }
-unsafe fn php_plain_files_dirstream_rewind(
+fn php_plain_files_dirstream_rewind(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     rewinddir((*stream).abstract_0 as *mut DIR);
     return 0 as ::core::ffi::c_int;
+    }
 }
 static php_plain_files_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -1649,7 +1681,7 @@ static php_plain_files_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_op
         set_option: None,
     }
 });
-unsafe fn php_plain_files_dir_opener(
+fn php_plain_files_dir_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1657,6 +1689,7 @@ unsafe fn php_plain_files_dir_opener(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut dir: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     if php_zend_type_core::flags_any_set(options, STREAM_USE_GLOB_DIR_OPEN) {
@@ -1689,6 +1722,7 @@ unsafe fn php_plain_files_dir_opener(
         }
     }
     return stream;
+    }
 }
 pub fn _php_stream_fopen(
     mut filename: *const ::core::ffi::c_char,
@@ -1816,7 +1850,7 @@ pub fn _php_stream_fopen(
     return ::core::ptr::null_mut::<php_stream>();
     }
 }
-unsafe fn php_plain_files_stream_opener(
+fn php_plain_files_stream_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1824,20 +1858,23 @@ unsafe fn php_plain_files_stream_opener(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     if php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR)
         && php_check_open_basedir(path) != 0
     {
         return ::core::ptr::null_mut::<php_stream>();
     }
     return _php_stream_fopen(path, mode, opened_path, options);
+    }
 }
-unsafe fn php_plain_files_url_stater(
+fn php_plain_files_url_stater(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
     mut ssb: *mut php_stream_statbuf,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_are_clear(flags, PHP_STREAM_URL_STAT_IGNORE_OPEN_BASEDIR) {
         if strncasecmp(
             url,
@@ -1868,13 +1905,15 @@ unsafe fn php_plain_files_url_stater(
     } else {
         return stat(url, &raw mut (*ssb).sb);
     };
+    }
 }
-unsafe fn php_plain_files_unlink(
+fn php_plain_files_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     if strncasecmp(
         url,
@@ -1914,14 +1953,16 @@ unsafe fn php_plain_files_unlink(
         0 as size_t,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_plain_files_rename(
+fn php_plain_files_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(url_from.is_null()) || php_zend_type_core::ptr_is_absent(url_to.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -2078,14 +2119,16 @@ unsafe fn php_plain_files_rename(
         0 as size_t,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_plain_files_mkdir(
+fn php_plain_files_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut dir: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strncasecmp(
         dir,
         b"file://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2269,13 +2312,15 @@ unsafe fn php_plain_files_mkdir(
             return 1 as ::core::ffi::c_int;
         }
     }
+    }
 }
-unsafe fn php_plain_files_rmdir(
+fn php_plain_files_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strncasecmp(
         url,
         b"file://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2311,14 +2356,16 @@ unsafe fn php_plain_files_rmdir(
         0 as size_t,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_plain_files_metadata(
+fn php_plain_files_metadata(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut option: ::core::ffi::c_int,
     mut value: *mut ::core::ffi::c_void,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut newtime: *mut utimbuf = ::core::ptr::null_mut::<utimbuf>();
     let mut uid: uid_t = 0;
     let mut gid: gid_t = 0;
@@ -2436,6 +2483,7 @@ unsafe fn php_plain_files_metadata(
         0 as size_t,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
 static php_plain_files_wrapper_ops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {

@@ -551,7 +551,8 @@ static client_sa: php_zend_helpers::SyncCell<sa_t> = php_zend_helpers::SyncCell:
         sa_data: [0; 14],
     },
 });
-unsafe fn fcgi_hash_init(mut h: *mut fcgi_hash) {
+fn fcgi_hash_init(mut h: *mut fcgi_hash) {
+    unsafe {
     memset(
         &raw mut (*h).hash_table as *mut *mut fcgi_hash_bucket
             as *mut ::core::ffi::c_void,
@@ -571,8 +572,10 @@ unsafe fn fcgi_hash_init(mut h: *mut fcgi_hash) {
     (*(*h).data).pos = &raw mut (*(*h).data).data as *mut ::core::ffi::c_char;
     (*(*h).data).end = (*(*h).data).pos.offset(FCGI_HASH_SEG_SIZE as isize);
     (*(*h).data).next = ::core::ptr::null_mut::<_fcgi_data_seg>();
+    }
 }
-unsafe fn fcgi_hash_destroy(mut h: *mut fcgi_hash) {
+fn fcgi_hash_destroy(mut h: *mut fcgi_hash) {
+    unsafe {
     let mut b: *mut fcgi_hash_buckets = ::core::ptr::null_mut::<fcgi_hash_buckets>();
     let mut p: *mut fcgi_data_seg = ::core::ptr::null_mut::<fcgi_data_seg>();
     b = (*h).buckets;
@@ -587,8 +590,10 @@ unsafe fn fcgi_hash_destroy(mut h: *mut fcgi_hash) {
         p = (*p).next as *mut fcgi_data_seg;
         free(q_0 as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn fcgi_hash_clean(mut h: *mut fcgi_hash) {
+fn fcgi_hash_clean(mut h: *mut fcgi_hash) {
+    unsafe {
     memset(
         &raw mut (*h).hash_table as *mut *mut fcgi_hash_bucket
             as *mut ::core::ffi::c_void,
@@ -608,13 +613,15 @@ unsafe fn fcgi_hash_clean(mut h: *mut fcgi_hash) {
         free(q_0 as *mut ::core::ffi::c_void);
     }
     (*(*h).data).pos = &raw mut (*(*h).data).data as *mut ::core::ffi::c_char;
+    }
 }
 #[inline]
-unsafe fn fcgi_hash_strndup(
+fn fcgi_hash_strndup(
     mut h: *mut fcgi_hash,
     mut str: *mut ::core::ffi::c_char,
     mut str_len: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -652,8 +659,9 @@ unsafe fn fcgi_hash_strndup(
         .pos
         .offset(str_len.wrapping_add(1 as ::core::ffi::c_uint) as isize);
     return ret;
+    }
 }
-unsafe fn fcgi_hash_set(
+fn fcgi_hash_set(
     mut h: *mut fcgi_hash,
     mut hash_value: ::core::ffi::c_uint,
     mut var: *mut ::core::ffi::c_char,
@@ -661,6 +669,7 @@ unsafe fn fcgi_hash_set(
     mut val: *mut ::core::ffi::c_char,
     mut val_len: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut idx: ::core::ffi::c_uint = hash_value
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut fcgi_hash_bucket = (*h).hash_table[idx as usize];
@@ -701,13 +710,15 @@ unsafe fn fcgi_hash_set(
     (*p).val_len = val_len;
     (*p).val = fcgi_hash_strndup(h, val, val_len);
     return (*p).val;
+    }
 }
-unsafe fn fcgi_hash_del(
+fn fcgi_hash_del(
     mut h: *mut fcgi_hash,
     mut hash_value: ::core::ffi::c_uint,
     mut var: *mut ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut idx: ::core::ffi::c_uint = hash_value
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut *mut fcgi_hash_bucket = (&raw mut (*h).hash_table
@@ -728,14 +739,16 @@ unsafe fn fcgi_hash_del(
         }
         p = &raw mut (**p).next as *mut *mut fcgi_hash_bucket;
     }
+    }
 }
-unsafe fn fcgi_hash_get(
+fn fcgi_hash_get(
     mut h: *mut fcgi_hash,
     mut hash_value: ::core::ffi::c_uint,
     mut var: *mut ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_uint,
     mut val_len: *mut ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut idx: ::core::ffi::c_uint = hash_value
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut fcgi_hash_bucket = (*h).hash_table[idx as usize];
@@ -753,12 +766,14 @@ unsafe fn fcgi_hash_get(
         p = (*p).next as *mut fcgi_hash_bucket;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fcgi_hash_apply(
+fn fcgi_hash_apply(
     mut h: *mut fcgi_hash,
     mut func: fcgi_apply_func,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut p: *mut fcgi_hash_bucket = (*h).list;
     while php_zend_type_core::ptr_is_present(p.is_null()) {
         if php_zend_type_core::ptr_is_present((*p).val.is_null()) {
@@ -769,13 +784,15 @@ unsafe fn fcgi_hash_apply(
         }
         p = (*p).list_next as *mut fcgi_hash_bucket;
     }
+    }
 }
 fn fcgi_signal_handler(mut signo: ::core::ffi::c_int) {
     if signo == SIGUSR1 || signo == SIGTERM {
         in_shutdown.set(1 as ::core::ffi::c_int);
     }
 }
-unsafe fn fcgi_setup_signals() {
+fn fcgi_setup_signals() {
+    unsafe {
     let mut new_sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_25 {
             sa_handler: None,
@@ -802,6 +819,7 @@ unsafe fn fcgi_setup_signals() {
     sigaction(SIGPIPE, ::core::ptr::null::<sigaction>(), &raw mut old_sa);
     if old_sa.__sigaction_handler.sa_handler.is_none() {
         sigaction(SIGPIPE, &raw mut new_sa, ::core::ptr::null_mut::<sigaction>());
+    }
     }
 }
 
@@ -894,9 +912,10 @@ pub fn fcgi_shutdown() {
     }
     }
 }
-unsafe fn is_port_number(
+fn is_port_number(
     mut bindpath: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     while *bindpath != 0 {
         if (*bindpath as ::core::ffi::c_int) < '0' as i32
             || *bindpath as ::core::ffi::c_int > '9' as i32
@@ -906,6 +925,7 @@ unsafe fn is_port_number(
         bindpath = bindpath.wrapping_offset(1);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn fcgi_listen(
     mut path: *const ::core::ffi::c_char,
@@ -1296,11 +1316,12 @@ unsafe fn safe_write(
     return n as ssize_t;
 }
 #[inline]
-unsafe fn safe_read(
+fn safe_read(
     mut req: *mut fcgi_request,
     mut buf: *mut ::core::ffi::c_void,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut n: size_t = 0 as size_t;
     loop {
@@ -1328,14 +1349,16 @@ unsafe fn safe_read(
         }
     }
     return n as ssize_t;
+    }
 }
 #[inline]
-unsafe fn fcgi_make_header(
+fn fcgi_make_header(
     mut hdr: *mut fcgi_header,
     mut type_0: fcgi_request_type,
     mut req_id: ::core::ffi::c_int,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pad: ::core::ffi::c_int = (len + 7 as ::core::ffi::c_int
         & !(7 as ::core::ffi::c_int)) - len;
     (*hdr).contentLengthB0 = (len & 0xff as ::core::ffi::c_int) as ::core::ffi::c_uchar;
@@ -1358,12 +1381,14 @@ unsafe fn fcgi_make_header(
         );
     }
     return pad;
+    }
 }
-unsafe fn fcgi_get_params(
+fn fcgi_get_params(
     mut req: *mut fcgi_request,
     mut p: *mut ::core::ffi::c_uchar,
     mut end: *mut ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut name_len: ::core::ffi::c_uint = 0;
     let mut val_len: ::core::ffi::c_uint = 0;
     while p < end {
@@ -1460,10 +1485,12 @@ unsafe fn fcgi_get_params(
         p = p.offset(name_len.wrapping_add(val_len) as isize);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fcgi_read_request(
+fn fcgi_read_request(
     mut req: *mut fcgi_request,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut hdr: fcgi_header = _fcgi_header {
         version: 0,
         type_0: 0,
@@ -1867,6 +1894,7 @@ unsafe fn fcgi_read_request(
         return 0 as ::core::ffi::c_int
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_read(
@@ -2159,19 +2187,22 @@ pub unsafe extern "C" fn fcgi_accept_request(
     };
 }
 #[inline]
-unsafe fn open_packet(
+fn open_packet(
     mut req: *mut fcgi_request,
     mut type_0: fcgi_request_type,
 ) -> *mut fcgi_header {
+    unsafe {
     (*req).out_hdr = (*req).out_pos as *mut fcgi_header;
     (*(*req).out_hdr).type_0 = type_0 as ::core::ffi::c_uchar;
     (*req).out_pos = (*req)
         .out_pos
         .wrapping_offset(::core::mem::size_of::<fcgi_header>() as usize as isize);
     return (*req).out_hdr;
+    }
 }
 #[inline]
-unsafe fn close_packet(mut req: *mut fcgi_request) {
+fn close_packet(mut req: *mut fcgi_request) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*req).out_hdr.is_null()) {
         let mut len: ::core::ffi::c_int = (*req)
             .out_pos
@@ -2190,6 +2221,7 @@ unsafe fn close_packet(mut req: *mut fcgi_request) {
                 ) as isize,
             );
         (*req).out_hdr = ::core::ptr::null_mut::<fcgi_header>();
+    }
     }
 }
 #[no_mangle]

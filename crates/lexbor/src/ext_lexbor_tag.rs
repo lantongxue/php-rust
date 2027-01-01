@@ -258,10 +258,11 @@ use php_lexbor_helpers::decl::{lexbor_hash_insert, lexbor_hash_search, lexbor_sh
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
 #[inline]
-unsafe fn lxb_tag_name_by_id(
+fn lxb_tag_name_by_id(
     mut tag_id: lxb_tag_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut data: *const lxb_tag_data_t = lxb_tag_data_by_id(tag_id);
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         if php_zend_type_core::ptr_is_present(len.is_null()) {
@@ -273,6 +274,7 @@ unsafe fn lxb_tag_name_by_id(
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
+    }
 }
 use self::lxb_tag_name_by_id as lxb_tag_name_upper_by_id;
 

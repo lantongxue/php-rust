@@ -239,12 +239,13 @@ pub const S_NULL: [::core::ffi::c_char; 7] =
 pub const S_NULL_LEN: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const FLOAT_DIGITS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const NUM_BUF_SIZE: ::core::ffi::c_int = ZEND_DOUBLE_MAX_LENGTH;
-unsafe fn xbuf_format_converter(
+fn xbuf_format_converter(
     mut xbuf: *mut ::core::ffi::c_void,
     mut is_char: bool,
     mut fmt: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut ap = VaListImpl::from_va_list(ap);
 
     let mut current_block: u64;
@@ -1962,12 +1963,14 @@ unsafe fn xbuf_format_converter(
         }
         fmt = fmt.offset(1);
     }
+    }
 }
-pub unsafe extern "C" fn php_printf_to_smart_string(
+pub extern "C" fn php_printf_to_smart_string(
     mut buf: *mut smart_string,
     mut format: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut ap = VaListImpl::from_va_list(ap);
 
     xbuf_format_converter(
@@ -1976,12 +1979,14 @@ pub unsafe extern "C" fn php_printf_to_smart_string(
         format,
         ap.as_va_list(),
     );
+    }
 }
-pub unsafe extern "C" fn php_printf_to_smart_str(
+pub extern "C" fn php_printf_to_smart_str(
     mut buf: *mut smart_str,
     mut format: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut ap = VaListImpl::from_va_list(ap);
 
     xbuf_format_converter(
@@ -1990,6 +1995,7 @@ pub unsafe extern "C" fn php_printf_to_smart_str(
         format,
         ap.as_va_list(),
     );
+    }
 }
 use php_zend_helpers::smart_str_falloc;
 

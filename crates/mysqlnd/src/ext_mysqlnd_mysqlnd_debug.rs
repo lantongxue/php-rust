@@ -332,13 +332,14 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn zend_hash_str_add_mem(
+fn zend_hash_str_add_mem(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut pData: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -427,6 +428,7 @@ unsafe fn zend_hash_str_add_mem(
         return (*zv).value.ptr;
     }
     return NULL_0;
+    }
 }
 use php_zend_helpers::zend_hash_str_find_ptr;
 
@@ -450,10 +452,11 @@ pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mysqlnd_debug_default_trace_file: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"/tmp/mysqlnd.trace\0" as *const u8 as *const ::core::ffi::c_char);
 static mysqlnd_debug_empty_string: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"\0" as *const u8 as *const ::core::ffi::c_char);
-unsafe fn mysqlnd_mysqlnd_debug_open_pub(
+fn mysqlnd_mysqlnd_debug_open_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut reopen: bool,
 ) -> enum_func_status {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null()) {
         return FAIL;
     }
@@ -475,8 +478,9 @@ unsafe fn mysqlnd_mysqlnd_debug_open_pub(
     } else {
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_debug_log_pub(
+fn mysqlnd_mysqlnd_debug_log_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut line: ::core::ffi::c_uint,
     file: *const ::core::ffi::c_char,
@@ -484,6 +488,7 @@ unsafe fn mysqlnd_mysqlnd_debug_log_pub(
     mut type_0: *const ::core::ffi::c_char,
     mut message: *const ::core::ffi::c_char,
 ) -> enum_func_status {
+    unsafe {
     let mut pipe_buffer: [::core::ffi::c_char; 512] = [0; 512];
     let mut ret: enum_func_status = PASS;
     let mut i: ::core::ffi::c_int = 0;
@@ -643,6 +648,7 @@ unsafe fn mysqlnd_mysqlnd_debug_log_pub(
         (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(TRUE));
     }
     return ret;
+    }
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     mut self_0: *mut MYSQLND_DEBUG,
@@ -818,13 +824,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     }
     return ret;
 }
-unsafe fn mysqlnd_mysqlnd_debug_func_enter_pub(
+fn mysqlnd_mysqlnd_debug_func_enter_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut line: ::core::ffi::c_uint,
     file: *const ::core::ffi::c_char,
     func_name: *const ::core::ffi::c_char,
     mut func_name_len: ::core::ffi::c_uint,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*self_0).flags, MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint)
         || php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null())
     {
@@ -889,14 +896,16 @@ unsafe fn mysqlnd_mysqlnd_debug_func_enter_pub(
         func_name,
     );
     return php_zend_type_core::value_is_nonzero(TRUE);
+    }
 }
 pub const PROFILE_UNDERPERFORM_THRESHOLD: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-unsafe fn mysqlnd_mysqlnd_debug_func_leave_pub(
+fn mysqlnd_mysqlnd_debug_func_leave_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut line: ::core::ffi::c_uint,
     file: *const ::core::ffi::c_char,
     mut call_time: uint64_t,
 ) -> enum_func_status {
+    unsafe {
     let mut func_name: *mut *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     let mut parent_non_own_time_ptr: *mut uint64_t = ::core::ptr::null_mut::<uint64_t>();
@@ -1071,10 +1080,12 @@ unsafe fn mysqlnd_mysqlnd_debug_func_leave_pub(
     }
     zend_stack_del_top(&raw mut (*self_0).call_stack);
     return PASS;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_debug_close_pub(
+fn mysqlnd_mysqlnd_debug_close_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
         if php_zend_type_core::flags_are_clear((*self_0).flags, MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint)
             && php_zend_type_core::flags_any_set((*self_0).flags, MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint)
@@ -1148,10 +1159,12 @@ unsafe fn mysqlnd_mysqlnd_debug_close_pub(
         (*self_0).stream = ::core::ptr::null_mut::<php_stream>();
     }
     return PASS;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_debug_free_pub(
+fn mysqlnd_mysqlnd_debug_free_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*self_0).file_name.is_null())
         && (*self_0).file_name != (*mysqlnd_debug_default_trace_file) as *mut ::core::ffi::c_char
     {
@@ -1164,11 +1177,13 @@ unsafe fn mysqlnd_mysqlnd_debug_free_pub(
     zend_hash_destroy(&raw mut (*self_0).function_profiles);
     free(self_0 as *mut ::core::ffi::c_void);
     return PASS;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_debug_set_mode_pub(
+fn mysqlnd_mysqlnd_debug_set_mode_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mode: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut mode_len: ::core::ffi::c_uint = 0;
     let mut i: ::core::ffi::c_uint = 0;
     let mut state: mysqlnd_debug_parser_state = PARSER_WAIT_MODIFIER;
@@ -1453,6 +1468,7 @@ unsafe fn mysqlnd_mysqlnd_debug_set_mode_pub(
         }
         i = i.wrapping_add(1);
     }
+    }
 }
 pub static mysqlnd_mysqlnd_debug_methods: php_zend_helpers::SyncCell<st_mysqlnd_debug_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_debug_methods {
@@ -1490,8 +1506,10 @@ pub static mysqlnd_mysqlnd_debug_methods: php_zend_helpers::SyncCell<st_mysqlnd_
         ),
     }
 });
-unsafe fn free_ptr(mut zv: *mut zval) {
+fn free_ptr(mut zv: *mut zval) {
+    unsafe {
     _efree((*zv).value.ptr);
+    }
 }
 pub fn mysqlnd_debug_init(
     mut skip_functions: *mut *const ::core::ffi::c_char,

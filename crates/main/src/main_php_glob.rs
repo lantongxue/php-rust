@@ -214,11 +214,12 @@ pub unsafe extern "C" fn php_glob(
         return glob0(&raw mut patbuf as *mut Char, pglob, &raw mut limit);
     };
 }
-unsafe fn globexp1(
+fn globexp1(
     mut pattern: *const Char,
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ptr: *const Char = pattern;
     if *pattern.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == LBRACE
         && *pattern.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == RBRACE
@@ -231,13 +232,15 @@ unsafe fn globexp1(
         return globexp2(ptr, pattern, pglob, limitp);
     }
     return glob0(pattern, pglob, limitp);
+    }
 }
-unsafe fn globexp2(
+fn globexp2(
     mut ptr: *const Char,
     mut pattern: *const Char,
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut rv: ::core::ffi::c_int = 0;
     let mut lm: *mut Char = ::core::ptr::null_mut::<Char>();
@@ -356,13 +359,15 @@ unsafe fn globexp2(
         pm = pm.offset(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn globtilde(
+fn globtilde(
     mut pattern: *const Char,
     mut patbuf: *mut Char,
     mut patbuf_len: size_t,
     mut pglob: *mut php_glob_t,
 ) -> *const Char {
+    unsafe {
     let mut pwstore: passwd = passwd {
         pw_name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         pw_passwd: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -446,12 +451,14 @@ unsafe fn globtilde(
     } {}
     *b = EOS as Char;
     return patbuf;
+    }
 }
-unsafe fn g_strncmp(
+fn g_strncmp(
     mut s1: *const Char,
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rv: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     loop {
         let fresh52 = n;
@@ -473,11 +480,13 @@ unsafe fn g_strncmp(
         }
     }
     return rv;
+    }
 }
-unsafe fn g_charclass(
+fn g_charclass(
     mut patternp: *mut *const Char,
     mut bufnextp: *mut *mut Char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pattern: *const Char = (*patternp).offset(1 as ::core::ffi::c_int as isize);
     let mut bufnext: *mut Char = *bufnextp;
     let mut colon: *const Char = ::core::ptr::null::<Char>();
@@ -514,12 +523,14 @@ unsafe fn g_charclass(
     *bufnextp = bufnext;
     *patternp = (*patternp).offset(len.wrapping_add(3 as size_t) as isize);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn glob0(
+fn glob0(
     mut pattern: *const Char,
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut qpatnext: *const Char = ::core::ptr::null::<Char>();
     let mut c: ::core::ffi::c_int = 0;
     let mut err: ::core::ffi::c_int = 0;
@@ -729,30 +740,36 @@ unsafe fn glob0(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn compare(
+fn compare(
     mut p: *const ::core::ffi::c_void,
     mut q: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return strcmp(
         *(p as *mut *mut ::core::ffi::c_char),
         *(q as *mut *mut ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn compare_gps(
+fn compare_gps(
     mut _p: *const ::core::ffi::c_void,
     mut _q: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *const glob_path_stat = _p as *const glob_path_stat;
     let mut q: *const glob_path_stat = _q as *const glob_path_stat;
     return strcmp((*p).gps_path, (*q).gps_path);
+    }
 }
-unsafe fn glob1(
+fn glob1(
     mut pattern: *mut Char,
     mut pattern_last: *mut Char,
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pathbuf: [Char; 4096] = [0; 4096];
     if *pattern as ::core::ffi::c_int == EOS {
         return 0 as ::core::ffi::c_int;
@@ -771,8 +788,9 @@ unsafe fn glob1(
         pglob,
         limitp,
     );
+    }
 }
-unsafe fn glob2(
+fn glob2(
     mut pathbuf: *mut Char,
     mut pathbuf_last: *mut Char,
     mut pathend: *mut Char,
@@ -782,6 +800,7 @@ unsafe fn glob2(
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sb: zend_stat_t = stat {
         st_dev: 0,
         st_ino: 0,
@@ -890,8 +909,9 @@ unsafe fn glob2(
             );
         }
     }
+    }
 }
-unsafe fn glob3(
+fn glob3(
     mut pathbuf: *mut Char,
     mut pathbuf_last: *mut Char,
     mut pathend: *mut Char,
@@ -902,6 +922,7 @@ unsafe fn glob3(
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut dp: *mut dirent = ::core::ptr::null_mut::<dirent>();
     let mut dirp: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut err: ::core::ffi::c_int = 0;
@@ -1009,13 +1030,15 @@ unsafe fn glob3(
         closedir(dirp);
     }
     return err;
+    }
 }
-unsafe fn globextend(
+fn globextend(
     mut path: *const Char,
     mut pglob: *mut php_glob_t,
     mut limitp: *mut glob_lim,
     mut sb: *mut zend_stat_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut pathv: *mut *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
@@ -1195,12 +1218,14 @@ unsafe fn globextend(
     free((*pglob).gl_statv as *mut ::core::ffi::c_void);
     (*pglob).gl_statv = ::core::ptr::null_mut::<*mut zend_stat_t>();
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn match_0(
+fn match_0(
     mut name: *mut Char,
     mut pat: *mut Char,
     mut patend: *mut Char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ok: ::core::ffi::c_int = 0;
     let mut negate_range: ::core::ffi::c_int = 0;
     let mut c: Char = 0;
@@ -1304,6 +1329,7 @@ unsafe fn match_0(
         name = nextn;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
@@ -1334,7 +1360,8 @@ pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
         (*pglob).gl_statv = ::core::ptr::null_mut::<*mut zend_stat_t>();
     }
 }
-unsafe fn g_opendir(mut str: *mut Char, mut pglob: *mut php_glob_t) -> *mut DIR {
+fn g_opendir(mut str: *mut Char, mut pglob: *mut php_glob_t) -> *mut DIR {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     if *str == 0 {
         strlcpy(
@@ -1353,12 +1380,14 @@ unsafe fn g_opendir(mut str: *mut Char, mut pglob: *mut php_glob_t) -> *mut DIR 
         ) as *mut DIR;
     }
     return opendir(&raw mut buf as *mut ::core::ffi::c_char);
+    }
 }
-unsafe fn g_lstat(
+fn g_lstat(
     mut fn_0: *mut Char,
     mut sb: *mut zend_stat_t,
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     if g_Ctoc(fn_0, &raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t) != 0
     {
@@ -1371,12 +1400,14 @@ unsafe fn g_lstat(
         );
     }
     return lstat(&raw mut buf as *mut ::core::ffi::c_char, sb as *mut stat);
+    }
 }
-unsafe fn g_stat(
+fn g_stat(
     mut fn_0: *mut Char,
     mut sb: *mut zend_stat_t,
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     if g_Ctoc(fn_0, &raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t) != 0
     {
@@ -1389,8 +1420,10 @@ unsafe fn g_stat(
         );
     }
     return stat(&raw mut buf as *mut ::core::ffi::c_char, sb as *mut stat);
+    }
 }
-unsafe fn g_strchr(mut str: *const Char, mut ch: ::core::ffi::c_int) -> *mut Char {
+fn g_strchr(mut str: *const Char, mut ch: ::core::ffi::c_int) -> *mut Char {
+    unsafe {
     loop {
         if *str as ::core::ffi::c_int == ch {
             return str as *mut Char;
@@ -1402,12 +1435,14 @@ unsafe fn g_strchr(mut str: *const Char, mut ch: ::core::ffi::c_int) -> *mut Cha
         }
     }
     return ::core::ptr::null_mut::<Char>();
+    }
 }
-unsafe fn g_Ctoc(
+fn g_Ctoc(
     mut str: *const Char,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     loop {
         let fresh31 = len;
         len = len.wrapping_sub(1);
@@ -1424,6 +1459,7 @@ unsafe fn g_Ctoc(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 static cclasses: php_zend_helpers::SyncStatic<[cclass; 13]> = php_zend_helpers::SyncStatic({
     [

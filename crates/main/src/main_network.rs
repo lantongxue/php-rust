@@ -726,10 +726,11 @@ fn sub_times(mut a: timeval, mut b: timeval, result: &mut timeval) {
     }
 }
 #[inline]
-unsafe fn php_network_set_limit_time(
+fn php_network_set_limit_time(
     mut limit_time: *mut timeval,
     mut timeout: *mut timeval,
 ) {
+    unsafe {
     gettimeofday(limit_time, NULL);
     let timeoutmax: ::core::ffi::c_double =
         PHP_TIMEOUT_ULL_MAX as ::core::ffi::c_double / 1000000.0f64;
@@ -738,6 +739,7 @@ unsafe fn php_network_set_limit_time(
     if (*limit_time).tv_usec >= 1000000 as __suseconds_t {
         (*limit_time).tv_usec -= 1000000 as __suseconds_t;
         (*limit_time).tv_sec += 1;
+    }
     }
 }
 pub fn php_network_connect_socket(
@@ -1912,12 +1914,13 @@ pub fn _php_emit_fd_setsize_warning(mut max_fd: ::core::ffi::c_int) {
     );
     }
 }
-unsafe fn gethostname_re(
+fn gethostname_re(
     mut host: *const ::core::ffi::c_char,
     mut hostbuf: *mut hostent,
     mut tmphstbuf: *mut *mut ::core::ffi::c_char,
     mut hstbuflen: *mut size_t,
 ) -> *mut hostent {
+    unsafe {
     let mut hp: *mut hostent = ::core::ptr::null_mut::<hostent>();
     let mut herr: ::core::ffi::c_int = 0;
     let mut res: ::core::ffi::c_int = 0;
@@ -1945,6 +1948,7 @@ unsafe fn gethostname_re(
         return ::core::ptr::null_mut::<hostent>();
     }
     return hp;
+    }
 }
 pub fn php_network_gethostbyname(
     mut name: *const ::core::ffi::c_char,
@@ -1980,7 +1984,8 @@ pub const STREAM_SOCKOP_TCP_NODELAY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
-pub(crate) unsafe fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
+pub(crate) fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(timeouttv.is_null())
         && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
         && (*timeouttv).tv_sec
@@ -1990,13 +1995,15 @@ pub(crate) unsafe fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_i
             + (*timeouttv).tv_usec / 1000 as __suseconds_t) as ::core::ffi::c_int;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 #[inline]
-pub(crate) unsafe fn php_pollfd_for(
+pub(crate) fn php_pollfd_for(
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
     mut timeouttv: *mut timeval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: php_pollfd = pollfd {
         fd: 0,
         events: 0,
@@ -2011,6 +2018,7 @@ pub(crate) unsafe fn php_pollfd_for(
         return p.revents as ::core::ffi::c_int;
     }
     return n;
+    }
 }
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

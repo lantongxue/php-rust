@@ -1051,10 +1051,11 @@ pub fn mysqlnd_library_init() {
     }
     }
 }
-unsafe fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
+fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
     mut factory: *mut st_mysqlnd_object_factory_methods,
     persistent: bool,
 ) -> *mut MYSQLND {
+    unsafe {
     let alloc_size_ret: size_t = (::core::mem::size_of::<MYSQLND>() as size_t).wrapping_add(
         (mysqlnd_plugin_count() as size_t)
             .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
@@ -1142,10 +1143,12 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
         return ::core::ptr::null_mut::<MYSQLND>();
     }
     return new_object;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
+fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
     mut to_be_cloned: *mut MYSQLND,
 ) -> *mut MYSQLND {
+    unsafe {
     let alloc_size_ret: size_t = (::core::mem::size_of::<MYSQLND>() as size_t).wrapping_add(
         (mysqlnd_plugin_count() as size_t)
             .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
@@ -1181,10 +1184,12 @@ unsafe fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
         new_object = ::core::ptr::null_mut::<MYSQLND>();
     }
     return new_object;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
+fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> *mut MYSQLND_STMT {
+    unsafe {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_STMT>() as size_t).wrapping_add(
         (mysqlnd_plugin_count() as size_t)
             .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
@@ -1232,12 +1237,14 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
         .get_reference
         .expect("non-null function pointer")(conn);
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
+fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
     persistent: bool,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_PFC {
+    unsafe {
     let pfc_alloc_size: size_t = (::core::mem::size_of::<MYSQLND_PFC>() as size_t)
         .wrapping_add(
             (mysqlnd_plugin_count() as size_t)
@@ -1276,12 +1283,14 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
         (*(*pfc).data).m.init.expect("non-null function pointer")(pfc, stats, error_info);
     }
     return pfc;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
+fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
     persistent: bool,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_VIO {
+    unsafe {
     let vio_alloc_size: size_t = (::core::mem::size_of::<MYSQLND_VIO>() as size_t)
         .wrapping_add(
             (mysqlnd_plugin_count() as size_t)
@@ -1319,11 +1328,13 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
         (*(*vio).data).m.init.expect("non-null function pointer")(vio, stats, error_info);
     }
     return vio;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pub(
+fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     persistent: bool,
 ) -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY {
+    unsafe {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY>()
         as size_t)
         .wrapping_add(
@@ -1350,6 +1361,7 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pu
         (*ret).m = mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods;
     }
     return ret;
+    }
 }
 pub static mysqlnd_mysqlnd_object_factory_methods: php_zend_helpers::SyncCell<st_mysqlnd_object_factory_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_object_factory_methods {

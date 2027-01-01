@@ -332,12 +332,13 @@ pub fn _php_glob_stream_get_count(
     };
     }
 }
-unsafe fn php_glob_stream_path_split(
+fn php_glob_stream_path_split(
     mut pglob: *mut glob_s_t,
     mut path: *const ::core::ffi::c_char,
     mut get_path: ::core::ffi::c_int,
     mut p_file: *mut *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut pos: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut gpath: *const ::core::ffi::c_char = path;
     pos = strrchr(path, '/' as i32);
@@ -355,12 +356,14 @@ unsafe fn php_glob_stream_path_split(
         (*pglob).path_len = path.offset_from(gpath) as ::core::ffi::c_long as size_t;
         (*pglob).path = _estrndup(gpath, (*pglob).path_len);
     }
+    }
 }
-unsafe fn php_glob_stream_read(
+fn php_glob_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
     let mut ent: *mut php_stream_dirent = buf as *mut php_stream_dirent;
     let mut path: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -408,11 +411,13 @@ unsafe fn php_glob_stream_read(
         }
     }
     return -(1 as ::core::ffi::c_int) as ssize_t;
+    }
 }
-unsafe fn php_glob_stream_close(
+fn php_glob_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
     if php_zend_type_core::ptr_is_present(pglob.is_null()) {
         (*pglob).index = 0 as size_t;
@@ -429,13 +434,15 @@ unsafe fn php_glob_stream_close(
     }
     _efree((*stream).abstract_0);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_glob_stream_rewind(
+fn php_glob_stream_rewind(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
     if php_zend_type_core::ptr_is_present(pglob.is_null()) {
         (*pglob).index = 0 as size_t;
@@ -445,6 +452,7 @@ unsafe fn php_glob_stream_rewind(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub static php_glob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -468,7 +476,7 @@ pub static php_glob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = p
         set_option: None,
     }
 });
-unsafe fn php_glob_stream_opener(
+fn php_glob_stream_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -476,6 +484,7 @@ unsafe fn php_glob_stream_opener(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut pglob: *mut glob_s_t = ::core::ptr::null_mut::<glob_s_t>();
     let mut ret: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
@@ -561,6 +570,7 @@ unsafe fn php_glob_stream_opener(
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
     );
+    }
 }
 static php_glob_stream_wrapper_ops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {

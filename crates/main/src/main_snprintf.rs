@@ -241,7 +241,7 @@ use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-unsafe fn __cvt(
+fn __cvt(
     mut value: ::core::ffi::c_double,
     mut ndigit: ::core::ffi::c_int,
     mut decpt: *mut ::core::ffi::c_int,
@@ -249,6 +249,7 @@ unsafe fn __cvt(
     mut fmode: ::core::ffi::c_int,
     mut pad: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut rve: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -319,14 +320,16 @@ unsafe fn __cvt(
         *rve = '\0' as i32 as ::core::ffi::c_char;
     }
     return s;
+    }
 }
 #[inline]
-unsafe fn php_ecvt(
+fn php_ecvt(
     mut value: ::core::ffi::c_double,
     mut ndigit: ::core::ffi::c_int,
     mut decpt: *mut ::core::ffi::c_int,
     mut sign: *mut bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return __cvt(
         value,
         ndigit,
@@ -335,14 +338,16 @@ unsafe fn php_ecvt(
         0 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
+    }
 }
 #[inline]
-unsafe fn php_fcvt(
+fn php_fcvt(
     mut value: ::core::ffi::c_double,
     mut ndigit: ::core::ffi::c_int,
     mut decpt: *mut ::core::ffi::c_int,
     mut sign: *mut bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return __cvt(
         value,
         ndigit,
@@ -351,6 +356,7 @@ unsafe fn php_fcvt(
         1 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
+    }
 }
 pub const NUL: ::core::ffi::c_int = '\0' as i32;
 pub const S_NULL: [::core::ffi::c_char; 7] =
@@ -604,11 +610,12 @@ pub fn ap_php_conv_p2(
     }
 }
 pub const NUM_BUF_SIZE: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
-unsafe fn format_converter(
+fn format_converter(
     mut odp: *mut buffy,
     mut fmt: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) -> size_t {
+    unsafe {
     let mut ap = VaListImpl::from_va_list(ap);
 
     let mut current_block: u64;
@@ -2236,13 +2243,15 @@ unsafe fn format_converter(
     }
     (*odp).nextb = sp;
     return cc;
+    }
 }
-unsafe fn strx_printv(
+fn strx_printv(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut format: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) -> size_t {
+    unsafe {
     let mut ap = VaListImpl::from_va_list(ap);
 
     let mut od: buffy = buf_area {
@@ -2262,6 +2271,7 @@ unsafe fn strx_printv(
         *od.nextb = '\0' as i32 as ::core::ffi::c_char;
     }
     return cc;
+    }
 }
 pub unsafe extern "C" fn ap_php_slprintf(
     mut buf: *mut ::core::ffi::c_char,

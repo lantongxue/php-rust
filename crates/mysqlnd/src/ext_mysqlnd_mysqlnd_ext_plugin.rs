@@ -773,10 +773,11 @@ use php_zend_helpers::DBG_ENTER;
 static mysqlnd_conn_methods: php_zend_helpers::SyncCell<*mut st_mysqlnd_conn_methods> = php_zend_helpers::SyncCell::new(::core::ptr::null::<st_mysqlnd_conn_methods>() as *mut st_mysqlnd_conn_methods);
 static mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<*mut st_mysqlnd_conn_data_methods> = php_zend_helpers::SyncCell::new(::core::ptr::null::<st_mysqlnd_conn_data_methods>() as *mut st_mysqlnd_conn_data_methods);
 static mysqlnd_stmt_methods: php_zend_helpers::SyncCell<*mut st_mysqlnd_stmt_methods> = php_zend_helpers::SyncCell::new(::core::ptr::null::<st_mysqlnd_stmt_methods>() as *mut st_mysqlnd_stmt_methods);
-unsafe fn mysqlnd_plugin__get_plugin_connection_data(
+fn mysqlnd_plugin__get_plugin_connection_data(
     mut conn: *const MYSQLND,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_plugin__get_plugin_connection_data\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -794,11 +795,13 @@ unsafe fn mysqlnd_plugin__get_plugin_connection_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_connection_data_data(
+fn mysqlnd_plugin__get_plugin_connection_data_data(
     mut conn: *const MYSQLND_CONN_DATA,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_plugin__get_plugin_connection_data_data\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -817,11 +820,13 @@ unsafe fn mysqlnd_plugin__get_plugin_connection_data_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_result_data(
+fn mysqlnd_plugin__get_plugin_result_data(
     mut result: *const MYSQLND_RES,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_plugin__get_plugin_result_data\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -839,11 +844,13 @@ unsafe fn mysqlnd_plugin__get_plugin_result_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
+fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
     mut result: *const MYSQLND_RES_UNBUFFERED,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_plugin__get_plugin_result_unbuffered_data\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -862,11 +869,13 @@ unsafe fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_result_buffered_data(
+fn mysqlnd_plugin__get_plugin_result_buffered_data(
     mut result: *const MYSQLND_RES_BUFFERED,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_plugin__get_plugin_result_buffered_data\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -885,11 +894,13 @@ unsafe fn mysqlnd_plugin__get_plugin_result_buffered_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_protocol_data(
+fn mysqlnd_plugin__get_plugin_protocol_data(
     mut factory: *const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_plugin__get_plugin_protocol_data\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -909,11 +920,13 @@ unsafe fn mysqlnd_plugin__get_plugin_protocol_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_stmt_data(
+fn mysqlnd_plugin__get_plugin_stmt_data(
     mut stmt: *const MYSQLND_STMT,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(b"mysqlnd_plugin__get_plugin_stmt_data\0" as *const u8 as *const ::core::ffi::c_char);
     DBG_INF_FMT(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -929,11 +942,13 @@ unsafe fn mysqlnd_plugin__get_plugin_stmt_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn mysqlnd_plugin__get_plugin_pfc_data(
+fn mysqlnd_plugin__get_plugin_pfc_data(
     mut pfc: *const MYSQLND_PFC,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(b"mysqlnd_plugin__get_plugin_pfc_data\0" as *const u8 as *const ::core::ffi::c_char);
     DBG_INF_FMT(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -949,6 +964,7 @@ unsafe fn mysqlnd_plugin__get_plugin_pfc_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
 
 
@@ -956,10 +972,12 @@ fn _mysqlnd_object_factory_get_methods() -> *mut st_mysqlnd_object_factory_metho
 {
     return mysqlnd_mysqlnd_object_factory_methods.as_ptr() as *mut _;
 }
-unsafe fn _mysqlnd_object_factory_set_methods(
+fn _mysqlnd_object_factory_set_methods(
     mut methods: *mut st_mysqlnd_object_factory_methods,
 ) {
+    unsafe {
     mysqlnd_mysqlnd_object_factory_methods.set(php_zend_helpers::transmute_const(*methods));
+    }
 }
 fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
     return mysqlnd_conn_methods.get();
@@ -978,26 +996,32 @@ fn _mysqlnd_conn_data_set_methods(
 fn _mysqlnd_result_get_methods() -> *mut st_mysqlnd_res_methods {
     return &raw mut mysqlnd_mysqlnd_res_methods;
 }
-unsafe fn _mysqlnd_result_set_methods(mut methods: *mut st_mysqlnd_res_methods) {
+fn _mysqlnd_result_set_methods(mut methods: *mut st_mysqlnd_res_methods) {
+    unsafe {
     mysqlnd_mysqlnd_res_methods = *methods;
+    }
 }
 fn _mysqlnd_result_unbuffered_get_methods(
 ) -> *mut st_mysqlnd_result_unbuffered_methods {
     return &raw mut mysqlnd_mysqlnd_result_unbuffered_methods;
 }
-unsafe fn _mysqlnd_result_unbuffered_set_methods(
+fn _mysqlnd_result_unbuffered_set_methods(
     mut methods: *mut st_mysqlnd_result_unbuffered_methods,
 ) {
+    unsafe {
     mysqlnd_mysqlnd_result_unbuffered_methods = *methods;
+    }
 }
 fn _mysqlnd_result_buffered_get_methods(
 ) -> *mut st_mysqlnd_result_buffered_methods {
     return &raw mut mysqlnd_mysqlnd_result_buffered_methods;
 }
-unsafe fn _mysqlnd_result_buffered_set_methods(
+fn _mysqlnd_result_buffered_set_methods(
     mut methods: *mut st_mysqlnd_result_buffered_methods,
 ) {
+    unsafe {
     mysqlnd_mysqlnd_result_buffered_methods = *methods;
+    }
 }
 fn _mysqlnd_stmt_get_methods() -> *mut st_mysqlnd_stmt_methods {
     return mysqlnd_stmt_methods.get();
@@ -1009,39 +1033,49 @@ fn _mysqlnd_protocol_payload_decoder_factory_get_methods(
 ) -> *mut st_mysqlnd_protocol_payload_decoder_factory_methods {
     return &raw mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods;
 }
-unsafe fn _mysqlnd_protocol_payload_decoder_factory_set_methods(
+fn _mysqlnd_protocol_payload_decoder_factory_set_methods(
     mut methods: *mut st_mysqlnd_protocol_payload_decoder_factory_methods,
 ) {
+    unsafe {
     mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods = *methods;
+    }
 }
 fn _mysqlnd_pfc_get_methods(
 ) -> *mut st_mysqlnd_protocol_packet_frame_codec_methods {
     return &raw mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods;
 }
-unsafe fn _mysqlnd_pfc_set_methods(
+fn _mysqlnd_pfc_set_methods(
     mut methods: *mut st_mysqlnd_protocol_packet_frame_codec_methods,
 ) {
+    unsafe {
     mysqlnd_mysqlnd_protocol_packet_frame_codec_methods = *methods;
+    }
 }
 fn _mysqlnd_vio_get_methods() -> *mut st_mysqlnd_vio_methods {
     return mysqlnd_mysqlnd_vio_methods.as_ptr();
 }
-unsafe fn _mysqlnd_vio_set_methods(mut methods: *mut st_mysqlnd_vio_methods) {
+fn _mysqlnd_vio_set_methods(mut methods: *mut st_mysqlnd_vio_methods) {
+    unsafe {
     mysqlnd_mysqlnd_vio_methods.set(*methods);
+    }
 }
 fn _mysqlnd_command_factory_get() -> *mut st_mysqlnd_command_methods {
     return &raw mut mysqlnd_mysqlnd_command_methods;
 }
-unsafe fn _mysqlnd_command_factory_set(mut methods: *mut st_mysqlnd_command_methods) {
+fn _mysqlnd_command_factory_set(mut methods: *mut st_mysqlnd_command_methods) {
+    unsafe {
     mysqlnd_mysqlnd_command_methods = *methods;
+    }
 }
 fn _mysqlnd_error_info_get_methods() -> *mut st_mysqlnd_error_info_methods {
     return mysqlnd_mysqlnd_error_info_methods.as_ptr();
 }
-unsafe fn _mysqlnd_error_info_set_methods(
+fn _mysqlnd_error_info_set_methods(
     mut methods: *mut st_mysqlnd_error_info_methods,
 ) {
+    unsafe {
     mysqlnd_mysqlnd_error_info_methods.set(*methods);
+    }
 }
 #[no_mangle]
 pub static mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters = {

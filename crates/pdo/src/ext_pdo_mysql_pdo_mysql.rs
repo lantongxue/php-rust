@@ -1054,13 +1054,14 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
 use php_zend_helpers::zend_add_class_constant_attribute;
 
 #[inline]
-unsafe fn pdo_declare_deprecated_class_constant_long(
+fn pdo_declare_deprecated_class_constant_long(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
     mut value: zend_long,
     mut since: *mut zend_string,
     mut message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut zvalue: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1127,19 +1128,23 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
                 IS_STRING_EX
             }) as uint32_t;
     }
+    }
 }
 #[inline]
-pub(crate) unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+pub(crate) fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+    unsafe {
     return (*((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t))
         .inner;
+    }
 }
 
 static pdo_mysql_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static pdo_mysql_globals: php_zend_helpers::SyncCell<zend_pdo_mysql_globals> = php_zend_helpers::SyncCell::new(_zend_pdo_mysql_globals {
     default_socket: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 });
-unsafe fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
+fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
         && instanceof_function((*(*zv).value.obj).ce, php_pdo_get_dbh_ce()) as ::core::ffi::c_int
             != 0
@@ -1158,6 +1163,7 @@ unsafe fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
         return (*((*dbh).driver_data as *mut pdo_mysql_db_handle)).server;
     }
     return ::core::ptr::null_mut::<MYSQLND>();
+    }
 }
 static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = php_zend_helpers::SyncStatic({
     st_mysqlnd_reverse_api {
@@ -1395,15 +1401,18 @@ pub fn zm_startup_pdo_mysql(
     return php_pdo_register_driver_specific_ce(&raw const pdo_mysql_driver, pdo_mysql_ce.get());
     }
 }
-unsafe fn zm_shutdown_pdo_mysql(
+fn zm_shutdown_pdo_mysql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_pdo_unregister_driver(&raw const pdo_mysql_driver);
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-unsafe fn zm_info_pdo_mysql(mut zend_module: *mut zend_module_entry) {
+fn zm_info_pdo_mysql(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1417,11 +1426,14 @@ unsafe fn zm_info_pdo_mysql(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-unsafe fn zm_globals_ctor_pdo_mysql(
+fn zm_globals_ctor_pdo_mysql(
     mut pdo_mysql_globals_0: *mut zend_pdo_mysql_globals,
 ) {
+    unsafe {
     (*pdo_mysql_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 static pdo_mysql_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
@@ -1553,9 +1565,10 @@ static class_Pdo_Mysql_methods: php_zend_helpers::SyncStatic<[zend_function_entr
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_Pdo_Mysql(
+fn register_class_Pdo_Mysql(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2126,6 +2139,7 @@ unsafe fn register_class_Pdo_Mysql(
     );
     zend_string_release(const_ATTR_LOCAL_INFILE_DIRECTORY_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

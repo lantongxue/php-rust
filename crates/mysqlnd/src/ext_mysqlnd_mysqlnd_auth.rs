@@ -1078,13 +1078,14 @@ pub fn mysqlnd_run_authentication(
     return ret;
     }
 }
-unsafe fn mysqlnd_switch_to_ssl_if_needed(
+fn mysqlnd_switch_to_ssl_if_needed(
     conn: *mut MYSQLND_CONN_DATA,
     mut charset_no: ::core::ffi::c_uint,
     server_capabilities: size_t,
     session_options: *const MYSQLND_SESSION_OPTIONS,
     mysql_flags: zend_ulong,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = FAIL;
     let mut charset: *const MYSQLND_CHARSET = ::core::ptr::null::<MYSQLND_CHARSET>();
     DBG_ENTER(b"mysqlnd_switch_to_ssl_if_needed\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1104,6 +1105,7 @@ unsafe fn mysqlnd_switch_to_ssl_if_needed(
         charset_no,
     );
     return ret;
+    }
 }
 pub fn mysqlnd_connect_run_authentication(
     conn: *mut MYSQLND_CONN_DATA,
@@ -1960,12 +1962,13 @@ pub fn mysqlnd_auth_change_user(
     return ret;
     }
 }
-unsafe fn php_mysqlnd_crypt(
+fn php_mysqlnd_crypt(
     mut buffer: *mut zend_uchar,
     mut s1: *const zend_uchar,
     mut s2: *const zend_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     let mut s1_end: *const zend_uchar = s1.offset(len as isize);
     while s1 < s1_end {
         let fresh0 = s1;
@@ -1975,6 +1978,7 @@ unsafe fn php_mysqlnd_crypt(
         let fresh2 = buffer;
         buffer = buffer.offset(1);
         *fresh2 = (*fresh0 as ::core::ffi::c_int ^ *fresh1 as ::core::ffi::c_int) as zend_uchar;
+    }
     }
 }
 pub fn php_mysqlnd_scramble(
@@ -2025,7 +2029,7 @@ pub fn php_mysqlnd_scramble(
     );
     }
 }
-unsafe fn mysqlnd_native_auth_get_auth_data(
+fn mysqlnd_native_auth_get_auth_data(
     mut self_0: *mut st_mysqlnd_authentication_plugin,
     mut auth_data_len: *mut size_t,
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -2038,6 +2042,7 @@ unsafe fn mysqlnd_native_auth_get_auth_data(
     pfc_data: *const MYSQLND_PFC_DATA,
     mysql_flags: zend_ulong,
 ) -> *mut zend_uchar {
+    unsafe {
     let mut ret: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
     DBG_ENTER(b"mysqlnd_native_auth_get_auth_data\0" as *const u8 as *const ::core::ffi::c_char);
     *auth_data_len = 0 as size_t;
@@ -2071,6 +2076,7 @@ unsafe fn mysqlnd_native_auth_get_auth_data(
         php_mysqlnd_scramble(ret, auth_plugin_data, passwd as *mut zend_uchar, passwd_len);
     }
     return ret;
+    }
 }
 static mysqlnd_native_auth_plugin: php_zend_helpers::SyncCell<st_mysqlnd_authentication_plugin> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_authentication_plugin {
@@ -2102,7 +2108,7 @@ static mysqlnd_native_auth_plugin: php_zend_helpers::SyncCell<st_mysqlnd_authent
         },
     }
 });
-unsafe fn mysqlnd_pam_auth_get_auth_data(
+fn mysqlnd_pam_auth_get_auth_data(
     mut self_0: *mut st_mysqlnd_authentication_plugin,
     mut auth_data_len: *mut size_t,
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -2115,10 +2121,12 @@ unsafe fn mysqlnd_pam_auth_get_auth_data(
     pfc_data: *const MYSQLND_PFC_DATA,
     mysql_flags: zend_ulong,
 ) -> *mut zend_uchar {
+    unsafe {
     let mut ret: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
     ret = zend_strndup(passwd, passwd_len) as *mut zend_uchar;
     *auth_data_len = passwd_len.wrapping_add(1 as size_t);
     return ret;
+    }
 }
 static mysqlnd_pam_authentication_plugin: php_zend_helpers::SyncCell<st_mysqlnd_authentication_plugin> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_authentication_plugin {
@@ -2163,12 +2171,13 @@ pub fn mysqlnd_register_builtin_authentication_plugins() {
 use php_zend_helpers::mysqlnd_set_string;
 
 #[inline]
-pub(crate) unsafe fn mysqlnd_set_persistent_string(
+pub(crate) fn mysqlnd_set_persistent_string(
     mut buf: *mut MYSQLND_STRING,
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,
     mut persistent: bool,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*buf).s.is_null()) {
         mysqlnd_allocator
             .m_pefree
@@ -2183,6 +2192,7 @@ pub(crate) unsafe fn mysqlnd_set_persistent_string(
             .m_pestrndup
             .expect("non-null function pointer")(string, len, persistent);
         (*buf).l = len;
+    }
     }
 }
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;

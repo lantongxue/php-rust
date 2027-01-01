@@ -537,11 +537,12 @@ pub const DBSETAPP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBSETCHARSET: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const DBSETDBNAME: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
 
-unsafe fn dblib_fetch_error(
+fn dblib_fetch_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
 ) {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     let mut einfo: *mut pdo_dblib_err = &raw mut (*H).err;
     let mut S: *mut pdo_dblib_stmt = ::core::ptr::null_mut::<pdo_dblib_stmt>();
@@ -591,8 +592,10 @@ unsafe fn dblib_fetch_error(
     if php_zend_type_core::ptr_is_present((*einfo).oserrstr.is_null()) {
         add_next_index_string(info, (*einfo).oserrstr);
     }
+    }
 }
-unsafe fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
+fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         if php_zend_type_core::ptr_is_present((*H).link.is_null()) {
@@ -612,19 +615,23 @@ unsafe fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
         };
         (*dbh).driver_data = NULL;
     }
+    }
 }
-unsafe fn dblib_handle_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+fn dblib_handle_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) && (*dbh).refcount <= 2 as uint32_t {
         pdo_dblib_err_dtor(&raw mut (*H).err);
     }
+    }
 }
-unsafe fn dblib_handle_preparer(
+fn dblib_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
     mut driver_options: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     let mut S: *mut pdo_dblib_stmt = _ecalloc(
         1 as size_t,
@@ -640,11 +647,13 @@ unsafe fn dblib_handle_preparer(
     (*S).computed_column_name_count = 0 as ::core::ffi::c_uint;
     (*S).err.sqlstate = &raw mut (*stmt).error_code as *mut ::core::ffi::c_char;
     return true_0 != 0;
+    }
 }
-unsafe fn dblib_handle_doer(
+fn dblib_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     let mut ret: RETCODE = 0;
     let mut resret: RETCODE = 0;
@@ -668,12 +677,14 @@ unsafe fn dblib_handle_doer(
     }
     dbcanquery((*H).link);
     return dbcount((*H).link) as zend_long;
+    }
 }
-unsafe fn dblib_handle_quoter(
+fn dblib_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     let mut use_national_character_set: bool = false;
     let mut i: size_t = 0;
@@ -759,11 +770,13 @@ unsafe fn dblib_handle_quoter(
     *fresh5 = '\'' as i32 as ::core::ffi::c_char;
     *q = '\0' as i32 as ::core::ffi::c_char;
     return quoted_str;
+    }
 }
-unsafe fn pdo_dblib_transaction_cmd(
+fn pdo_dblib_transaction_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     dbsetuserdata((*H).link, &raw mut (*H).err as *mut BYTE);
     if FAIL == dbcmd((*H).link, cmd as *const ::core::ffi::c_char) {
@@ -773,24 +786,31 @@ unsafe fn pdo_dblib_transaction_cmd(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn dblib_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+fn dblib_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     return pdo_dblib_transaction_cmd(
         b"BEGIN TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     );
+    }
 }
-unsafe fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     return pdo_dblib_transaction_cmd(
         b"COMMIT TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     );
+    }
 }
-unsafe fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     return pdo_dblib_transaction_cmd(
         b"ROLLBACK TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     );
+    }
 }
 pub fn dblib_handle_last_id(
     mut dbh: *mut pdo_dbh_t,
@@ -847,11 +867,12 @@ pub fn dblib_handle_last_id(
     ) as *mut zend_string;
     }
 }
-unsafe fn dblib_set_attr(
+fn dblib_set_attr(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     let mut lval: zend_long = 0;
     let mut bval: bool = false;
@@ -908,11 +929,13 @@ unsafe fn dblib_set_attr(
         }
         _ => return false_0 != 0,
     };
+    }
 }
-unsafe fn dblib_get_tds_version(
+fn dblib_get_tds_version(
     mut return_value: *mut zval,
     mut tds: ::core::ffi::c_int,
 ) {
+    unsafe {
     match tds {
         DBTDS_2_0 => {
             let mut _s: *const ::core::ffi::c_char = b"2.0\0" as *const u8
@@ -1062,12 +1085,14 @@ unsafe fn dblib_get_tds_version(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
         }
     };
+    }
 }
-unsafe fn dblib_get_attribute(
+fn dblib_get_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     match attr {
         21 => {
@@ -1128,6 +1153,7 @@ unsafe fn dblib_get_attribute(
         _ => return 0 as ::core::ffi::c_int,
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
@@ -1177,10 +1203,11 @@ static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
         scanner: None,
     }
 });
-unsafe fn pdo_dblib_handle_factory(
+fn pdo_dblib_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut H: *mut pdo_dblib_db_handle = ::core::ptr::null_mut::<pdo_dblib_db_handle>();
     let mut i: ::core::ffi::c_int = 0;
@@ -1591,6 +1618,7 @@ unsafe fn pdo_dblib_handle_factory(
         );
     }
     return ret;
+    }
 }
 #[no_mangle]
 pub static pdo_dblib_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {

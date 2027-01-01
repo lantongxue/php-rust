@@ -10,7 +10,8 @@ use php_zend_helpers::zend_arena_create;
 
 
 #[inline(always)]
-unsafe fn zend_arena_destroy(mut arena: *mut zend_arena) {
+fn zend_arena_destroy(mut arena: *mut zend_arena) {
+    unsafe {
     loop {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
@@ -18,6 +19,7 @@ unsafe fn zend_arena_destroy(mut arena: *mut zend_arena) {
         if php_zend_type_core::ptr_is_absent(arena.is_null()) {
             break;
         }
+    }
     }
 }
 use php_zend_helpers::zend_arena_alloc;
@@ -28,12 +30,14 @@ use php_zend_helpers::zend_arena_release;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe fn mysqlnd_mempool_get_chunk(
+fn mysqlnd_mempool_get_chunk(
     mut pool: *mut MYSQLND_MEMORY_POOL,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(b"mysqlnd_mempool_get_chunk\0" as *const u8 as *const ::core::ffi::c_char);
     return zend_arena_alloc(&raw mut (*pool).arena, size);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mempool_create(

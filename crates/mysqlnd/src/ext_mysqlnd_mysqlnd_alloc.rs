@@ -466,7 +466,8 @@ pub const EXTRA_SIZE: usize = (::core::mem::size_of::<size_t>() as usize)
     .wrapping_add(ZEND_MM_ALIGNMENT)
     .wrapping_sub(1 as usize)
     & ZEND_MM_ALIGNMENT_MASK;
-unsafe fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_emalloc_name as *const ::core::ffi::c_char);
@@ -912,11 +913,13 @@ unsafe fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_pemalloc(
+fn _mysqlnd_pemalloc(
     mut size: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pemalloc_name as *const ::core::ffi::c_char);
@@ -1384,11 +1387,13 @@ unsafe fn _mysqlnd_pemalloc(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_ecalloc(
+fn _mysqlnd_ecalloc(
     mut nmemb: ::core::ffi::c_uint,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_ecalloc_name as *const ::core::ffi::c_char);
@@ -1449,12 +1454,14 @@ unsafe fn _mysqlnd_ecalloc(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_pecalloc(
+fn _mysqlnd_pecalloc(
     mut nmemb: ::core::ffi::c_uint,
     mut size: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pecalloc_name as *const ::core::ffi::c_char);
@@ -1533,11 +1540,13 @@ unsafe fn _mysqlnd_pecalloc(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_erealloc(
+fn _mysqlnd_erealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut new_size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     let mut old_size: size_t = if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int)
@@ -1613,12 +1622,14 @@ unsafe fn _mysqlnd_erealloc(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_perealloc(
+fn _mysqlnd_perealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut new_size: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     let mut old_size: size_t = if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int)
@@ -1732,8 +1743,10 @@ unsafe fn _mysqlnd_perealloc(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
+fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut free_amount: size_t = 0 as size_t;
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_efree_name as *const ::core::ffi::c_char);
@@ -1783,8 +1796,10 @@ unsafe fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
             }
         }
     }
+    }
 }
-unsafe fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: bool) {
+fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: bool) {
+    unsafe {
     let mut free_amount: size_t = 0 as size_t;
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pefree_name as *const ::core::ffi::c_char);
@@ -1864,12 +1879,14 @@ unsafe fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: boo
             }
         }
     }
+    }
 }
-unsafe fn _mysqlnd_pememdup(
+fn _mysqlnd_pememdup(
     ptr: *const ::core::ffi::c_char,
     mut length: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pememdup_name as *const ::core::ffi::c_char);
@@ -2329,12 +2346,14 @@ unsafe fn _mysqlnd_pememdup(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_pestrndup(
+fn _mysqlnd_pestrndup(
     ptr: *const ::core::ffi::c_char,
     mut length: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pestrndup_name as *const ::core::ffi::c_char);
@@ -2803,11 +2822,13 @@ unsafe fn _mysqlnd_pestrndup(
     } else {
         ret
     };
+    }
 }
-unsafe fn _mysqlnd_pestrdup(
+fn _mysqlnd_pestrdup(
     ptr: *const ::core::ffi::c_char,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut tmp_str: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -3279,6 +3300,7 @@ unsafe fn _mysqlnd_pestrdup(
     } else {
         ret
     };
+    }
 }
 #[no_mangle]
 pub static mysqlnd_allocator: st_mysqlnd_allocator_methods = {

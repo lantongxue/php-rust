@@ -791,10 +791,11 @@ pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLND_NET_CMD_BUFFER_MIN_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 
-unsafe fn mysqlnd_minfo_dump_loaded_plugins(
+fn mysqlnd_minfo_dump_loaded_plugins(
     mut el: *mut zval,
     mut buf: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buffer: *mut smart_str = buf as *mut smart_str;
     let mut plugin_header: *mut st_mysqlnd_plugin_header =
         (*el).value.ptr as *mut st_mysqlnd_plugin_header;
@@ -805,8 +806,10 @@ unsafe fn mysqlnd_minfo_dump_loaded_plugins(
         smart_str_appends(buffer, (*plugin_header).plugin_name);
     }
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
+fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
+    unsafe {
     let mut ht: *mut HashTable = mysqlnd_reverse_api_get_api_list();
     let mut ext: *mut MYSQLND_REVERSE_API = ::core::ptr::null_mut::<MYSQLND_REVERSE_API>();
     let mut __ht: *const HashTable = ht;
@@ -832,6 +835,7 @@ unsafe fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
             smart_str_appends(buffer, (*(*ext).module).name);
         }
         _p = _p.offset(1);
+    }
     }
 }
 pub fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
@@ -991,7 +995,7 @@ pub fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals)
     (*mysqlnd_globals_0).sha256_server_public_key = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe fn OnUpdateNetCmdBufferSize(
+fn OnUpdateNetCmdBufferSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -999,6 +1003,7 @@ unsafe fn OnUpdateNetCmdBufferSize(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut long_value: zend_long =
         atoll(&raw mut (*new_value).val as *mut ::core::ffi::c_char) as zend_long;
     if long_value < MYSQLND_NET_CMD_BUFFER_MIN_SIZE as zend_long {
@@ -1006,6 +1011,7 @@ unsafe fn OnUpdateNetCmdBufferSize(
     }
     (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size = long_value;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -1237,13 +1243,15 @@ pub fn zm_startup_mysqlnd(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_mysqlnd(
+fn zm_shutdown_mysqlnd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     mysqlnd_library_end();
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
 static mysqlnd_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

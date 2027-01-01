@@ -456,16 +456,20 @@ pub const ZEND_ACC_IMPLICIT_ABSTRACT_CLASS: ::core::ffi::c_int =
 pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
+fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
+    unsafe {
     add_property_null_ex(arg, key, strlen(key));
+    }
 }
 #[inline(always)]
-unsafe fn add_property_resource(
+fn add_property_resource(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut r: *mut zend_resource,
 ) {
+    unsafe {
     add_property_resource_ex(arg, key, strlen(key), r);
+    }
 }
 use php_zend_helpers::zend_call_known_instance_method;
 
@@ -554,10 +558,12 @@ static user_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = 
         ),
     }
 });
-unsafe fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
+fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper = (*rsrc).ptr as *mut php_user_stream_wrapper;
     _efree((*uwrap).protoname as *mut ::core::ffi::c_void);
     _efree(uwrap as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zm_startup_user_streams(
     mut type_0: ::core::ffi::c_int,
@@ -577,11 +583,12 @@ pub fn zm_startup_user_streams(
     return SUCCESS;
     }
 }
-unsafe fn user_stream_create_object(
+fn user_stream_create_object(
     mut uwrap: *mut php_user_stream_wrapper,
     mut context: *mut php_stream_context,
     mut object: *mut zval,
 ) {
+    unsafe {
     if (*(*uwrap).ce).ce_flags
         & (ZEND_ACC_INTERFACE
             | ZEND_ACC_TRAIT
@@ -621,8 +628,9 @@ unsafe fn user_stream_create_object(
             ::core::ptr::null_mut::<zval>(),
         );
     }
+    }
 }
-unsafe fn user_wrapper_opener(
+fn user_wrapper_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -630,6 +638,7 @@ unsafe fn user_wrapper_opener(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut func_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut call_result: zend_result = SUCCESS;
     let mut uwrap: *mut php_user_stream_wrapper =
@@ -930,17 +939,20 @@ unsafe fn user_wrapper_opener(
         _efree(us as *mut ::core::ffi::c_void);
     }
     return stream;
+    }
 }
-unsafe fn user_wrapper_close(
+fn user_wrapper_close(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     zend_list_delete((*uwrap).resource);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn user_wrapper_opendir(
+fn user_wrapper_opendir(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -948,6 +960,7 @@ unsafe fn user_wrapper_opendir(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut func_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut call_result: zend_result = SUCCESS;
     let mut uwrap: *mut php_user_stream_wrapper =
@@ -1124,6 +1137,7 @@ unsafe fn user_wrapper_opendir(
         _efree(us as *mut ::core::ffi::c_void);
     }
     return stream;
+    }
 }
 pub fn zif_stream_wrapper_register(
     mut execute_data: *mut zend_execute_data,
@@ -1294,11 +1308,12 @@ pub fn zif_stream_wrapper_restore(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_userstreamop_write(
+fn php_userstreamop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1375,12 +1390,14 @@ unsafe fn php_userstreamop_write(
     }
     zval_ptr_dtor(&raw mut retval);
     return didwrite;
+    }
 }
-unsafe fn php_userstreamop_read(
+fn php_userstreamop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1495,11 +1512,13 @@ unsafe fn php_userstreamop_read(
     (*stream).flags &= !PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     (*stream).flags |= orig_no_fclose;
     return -(1 as ::core::ffi::c_int) as ssize_t;
+    }
 }
-unsafe fn php_userstreamop_close(
+fn php_userstreamop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1524,8 +1543,10 @@ unsafe fn php_userstreamop_close(
     (*us).object.u1.type_info = IS_UNDEF as uint32_t;
     _efree(us as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1560,13 +1581,15 @@ unsafe fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_
     };
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-unsafe fn php_userstreamop_seek(
+fn php_userstreamop_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1655,11 +1678,13 @@ unsafe fn php_userstreamop_seek(
     (*stream).flags &= !PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     (*stream).flags |= orig_no_fclose;
     return ret;
+    }
 }
-unsafe fn statbuf_from_array(
+fn statbuf_from_array(
     mut array: *const HashTable,
     mut ssb: *mut php_stream_statbuf,
 ) {
+    unsafe {
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     memset(
         ssb as *mut ::core::ffi::c_void,
@@ -1770,11 +1795,13 @@ unsafe fn statbuf_from_array(
     if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_blocks = zval_get_long(elem) as __blkcnt_t;
     }
+    }
 }
-unsafe fn php_userstreamop_stat(
+fn php_userstreamop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1818,10 +1845,12 @@ unsafe fn php_userstreamop_stat(
     }
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-unsafe fn user_stream_set_check_liveliness(
+fn user_stream_set_check_liveliness(
     mut us: *const php_userstream_data_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1877,11 +1906,13 @@ unsafe fn user_stream_set_check_liveliness(
         zval_ptr_dtor(&raw mut retval);
         return PHP_STREAM_OPTION_RETURN_ERR;
     };
+    }
 }
-unsafe fn user_stream_set_locking(
+fn user_stream_set_locking(
     mut us: *const php_userstream_data_t,
     mut value: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1951,12 +1982,14 @@ unsafe fn user_stream_set_locking(
     }
     zval_ptr_dtor(&raw mut retval);
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
+    }
 }
-unsafe fn user_stream_set_truncation(
+fn user_stream_set_truncation(
     mut us: *const php_userstream_data_t,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_truncate\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_truncate\0" as *const u8 as *const ::core::ffi::c_char),
@@ -2056,13 +2089,15 @@ unsafe fn user_stream_set_truncation(
         zval_ptr_dtor(&raw mut retval);
         return PHP_STREAM_OPTION_RETURN_ERR;
     };
+    }
 }
-unsafe fn user_stream_set_option(
+fn user_stream_set_option(
     mut us: *const php_userstream_data_t,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut args: [zval; 3] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2143,13 +2178,15 @@ unsafe fn user_stream_set_option(
     }
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-unsafe fn php_userstreamop_set_option(
+fn php_userstreamop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut us: *mut php_userstream_data_t = (*stream).abstract_0 as *mut php_userstream_data_t;
     match option {
         PHP_STREAM_OPTION_CHECK_LIVENESS => return user_stream_set_check_liveliness(us),
@@ -2165,13 +2202,15 @@ unsafe fn php_userstreamop_set_option(
         }
         _ => return PHP_STREAM_OPTION_RETURN_NOTIMPL,
     };
+    }
 }
-unsafe fn user_wrapper_unlink(
+fn user_wrapper_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     let mut zretval: zval = _zval_struct {
@@ -2236,14 +2275,16 @@ unsafe fn user_wrapper_unlink(
     }
     zval_ptr_dtor(&raw mut zretval);
     return ret;
+    }
 }
-unsafe fn user_wrapper_rename(
+fn user_wrapper_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     let mut zretval: zval = _zval_struct {
@@ -2318,14 +2359,16 @@ unsafe fn user_wrapper_rename(
     }
     zval_ptr_dtor(&raw mut zretval);
     return ret;
+    }
 }
-unsafe fn user_wrapper_mkdir(
+fn user_wrapper_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     let mut zretval: zval = _zval_struct {
@@ -2398,13 +2441,15 @@ unsafe fn user_wrapper_mkdir(
     }
     zval_ptr_dtor(&raw mut zretval);
     return ret;
+    }
 }
-unsafe fn user_wrapper_rmdir(
+fn user_wrapper_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     let mut zretval: zval = _zval_struct {
@@ -2473,14 +2518,16 @@ unsafe fn user_wrapper_rmdir(
     }
     zval_ptr_dtor(&raw mut zretval);
     return ret;
+    }
 }
-unsafe fn user_wrapper_metadata(
+fn user_wrapper_metadata(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut option: ::core::ffi::c_int,
     mut value: *mut ::core::ffi::c_void,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     let mut zretval: zval = _zval_struct {
@@ -2612,14 +2659,16 @@ unsafe fn user_wrapper_metadata(
     }
     zval_ptr_dtor(&raw mut zretval);
     return ret;
+    }
 }
-unsafe fn user_wrapper_stat_url(
+fn user_wrapper_stat_url(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
     mut ssb: *mut php_stream_statbuf,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
         (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
     let mut zretval: zval = _zval_struct {
@@ -2693,12 +2742,14 @@ unsafe fn user_wrapper_stat_url(
     }
     zval_ptr_dtor(&raw mut zretval);
     return ret;
+    }
 }
-unsafe fn php_userstreamop_readdir(
+fn php_userstreamop_readdir(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2768,11 +2819,13 @@ unsafe fn php_userstreamop_readdir(
     }
     zval_ptr_dtor(&raw mut retval);
     return didread as ssize_t;
+    }
 }
-unsafe fn php_userstreamop_closedir(
+fn php_userstreamop_closedir(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2797,13 +2850,15 @@ unsafe fn php_userstreamop_closedir(
     (*us).object.u1.type_info = IS_UNDEF as uint32_t;
     _efree(us as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_userstreamop_rewinddir(
+fn php_userstreamop_rewinddir(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2825,12 +2880,14 @@ unsafe fn php_userstreamop_rewinddir(
     zend_string_release_ex(func_name as *mut zend_string, false_0 != 0);
     zval_ptr_dtor(&raw mut retval);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_userstreamop_cast(
+fn php_userstreamop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut retptr: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut us: *mut php_userstream_data_t = (*stream).abstract_0 as *mut php_userstream_data_t;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2925,6 +2982,7 @@ unsafe fn php_userstreamop_cast(
     (*stream).flags &= !PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     (*stream).flags |= orig_no_fclose;
     return ret;
+    }
 }
 pub static php_stream_userspace_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -2992,7 +3050,8 @@ pub const PHP_LOCK_SH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_LOCK_UN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const PHP_LOCK_NB: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe fn register_userspace_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_userspace_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"STREAM_USE_PATH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -3154,6 +3213,7 @@ unsafe fn register_userspace_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

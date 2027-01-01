@@ -1460,7 +1460,7 @@ pub fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
     }
     return 9 as size_t;
 }
-unsafe fn php_mysqlnd_read_error_from_line(
+fn php_mysqlnd_read_error_from_line(
     buf: *const zend_uchar,
     buf_len: size_t,
     mut error: *mut ::core::ffi::c_char,
@@ -1468,6 +1468,7 @@ unsafe fn php_mysqlnd_read_error_from_line(
     mut error_no: *mut ::core::ffi::c_uint,
     mut sqlstate: *mut ::core::ffi::c_char,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut p: *const zend_uchar = buf;
     let mut error_msg_len: size_t = 0 as size_t;
@@ -1529,14 +1530,16 @@ unsafe fn php_mysqlnd_read_error_from_line(
     *sqlstate.offset(MYSQLND_SQLSTATE_LENGTH as isize) = '\0' as i32 as ::core::ffi::c_char;
     *error.offset(error_msg_len as isize) = '\0' as i32 as ::core::ffi::c_char;
     return FAIL;
+    }
 }
-unsafe fn mysqlnd_read_header(
+fn mysqlnd_read_header(
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut header: *mut MYSQLND_PACKET_HEADER,
     mut conn_stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> enum_func_status {
+    unsafe {
     let mut buffer: [zend_uchar; 4] = [0; 4];
     DBG_ENTER(&raw const mysqlnd_read_header_name as *const ::core::ffi::c_char);
     DBG_INF_FMT(
@@ -1658,8 +1661,9 @@ unsafe fn mysqlnd_read_header(
         (*header).size,
     );
     return FAIL;
+    }
 }
-unsafe fn mysqlnd_read_packet_header_and_body(
+fn mysqlnd_read_packet_header_and_body(
     mut packet_header: *mut MYSQLND_PACKET_HEADER,
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
@@ -1671,6 +1675,7 @@ unsafe fn mysqlnd_read_packet_header_and_body(
     packet_type_as_text: *const ::core::ffi::c_char,
     mut packet_type: mysqlnd_packet_type,
 ) -> enum_func_status {
+    unsafe {
     DBG_ENTER(b"mysqlnd_read_packet_header_and_body\0" as *const u8 as *const ::core::ffi::c_char);
     DBG_INF_FMT(
         b"buf=%p size=%zu\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1796,11 +1801,13 @@ unsafe fn mysqlnd_read_packet_header_and_body(
         }
     }
     return PASS;
+    }
 }
-unsafe fn php_mysqlnd_greet_read(
+fn php_mysqlnd_greet_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut version_nul_byte: *const ::core::ffi::c_char =
         ::core::ptr::null::<::core::ffi::c_char>();
     let mut current_block: u64;
@@ -2442,8 +2449,10 @@ unsafe fn php_mysqlnd_greet_read(
         b"GREET packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_GREET = _packet as *mut MYSQLND_PACKET_GREET;
     if php_zend_type_core::ptr_is_present((*p).server_version.is_null()) {
         _efree((*p).server_version as *mut ::core::ffi::c_void);
@@ -2460,11 +2469,13 @@ unsafe fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c_void) {
         _efree((*p).auth_protocol as *mut ::core::ffi::c_void);
         (*p).auth_protocol = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-unsafe fn php_mysqlnd_auth_write(
+fn php_mysqlnd_auth_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut buffer: [zend_uchar; 5397] = [0; 5397];
     let mut p: *mut zend_uchar =
         (&raw mut buffer as *mut zend_uchar).offset(MYSQLND_HEADER_SIZE as isize);
@@ -2744,11 +2755,13 @@ unsafe fn php_mysqlnd_auth_write(
         }
         return sent;
     };
+    }
 }
-unsafe fn php_mysqlnd_auth_response_read(
+fn php_mysqlnd_auth_response_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_AUTH_RESPONSE =
         _packet as *mut MYSQLND_PACKET_AUTH_RESPONSE;
@@ -3020,8 +3033,10 @@ unsafe fn php_mysqlnd_auth_response_read(
         b"AUTH_RESPONSE packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_AUTH_RESPONSE = _packet as *mut MYSQLND_PACKET_AUTH_RESPONSE;
     if php_zend_type_core::ptr_is_present((*p).message.is_null()) {
         mysqlnd_allocator
@@ -3047,11 +3062,13 @@ unsafe fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core::ffi::c_vo
         (*p).new_auth_protocol_data = ::core::ptr::null_mut::<zend_uchar>();
     }
     (*p).new_auth_protocol_data_len = 0 as size_t;
+    }
 }
-unsafe fn php_mysqlnd_change_auth_response_write(
+fn php_mysqlnd_change_auth_response_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut packet: *mut MYSQLND_PACKET_CHANGE_AUTH_RESPONSE =
         _packet as *mut MYSQLND_PACKET_CHANGE_AUTH_RESPONSE;
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
@@ -3100,11 +3117,13 @@ unsafe fn php_mysqlnd_change_auth_response_write(
             .expect("non-null function pointer")(connection_state, CONN_QUIT_SENT);
     }
     return sent;
+    }
 }
-unsafe fn php_mysqlnd_ok_read(
+fn php_mysqlnd_ok_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut len_ll: MYSQLND_OPTIONAL_UINT64_T = st_mysqlnd_optional_uint64_t {
         value: 0,
         has_value: false,
@@ -3320,8 +3339,10 @@ unsafe fn php_mysqlnd_ok_read(
         b"OK packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_OK = _packet as *mut MYSQLND_PACKET_OK;
     if php_zend_type_core::ptr_is_present((*p).message.is_null()) {
         mysqlnd_allocator
@@ -3329,11 +3350,13 @@ unsafe fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_void) {
             .expect("non-null function pointer")((*p).message as *mut ::core::ffi::c_void);
         (*p).message = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-unsafe fn php_mysqlnd_eof_read(
+fn php_mysqlnd_eof_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_EOF = _packet as *mut MYSQLND_PACKET_EOF;
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
@@ -3456,6 +3479,7 @@ unsafe fn php_mysqlnd_eof_read(
         b"EOF packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
 pub fn php_mysqlnd_cmd_write(
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -3570,10 +3594,11 @@ pub fn php_mysqlnd_cmd_write(
     return sent;
     }
 }
-unsafe fn php_mysqlnd_rset_header_read(
+fn php_mysqlnd_rset_header_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut field_count: zend_ulong = 0;
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_RSET_HEADER = _packet as *mut MYSQLND_PACKET_RSET_HEADER;
@@ -3832,8 +3857,10 @@ unsafe fn php_mysqlnd_rset_header_read(
         b"RSET_HEADER packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_rset_header_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+fn php_mysqlnd_rset_header_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_RSET_HEADER = _packet as *mut MYSQLND_PACKET_RSET_HEADER;
     DBG_ENTER(b"php_mysqlnd_rset_header_free_mem\0" as *const u8 as *const ::core::ffi::c_char);
     mysqlnd_set_string(
@@ -3841,11 +3868,13 @@ unsafe fn php_mysqlnd_rset_header_free_mem(mut _packet: *mut ::core::ffi::c_void
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
+    }
 }
-unsafe fn php_mysqlnd_rset_field_read(
+fn php_mysqlnd_rset_field_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_RES_FIELD = _packet as *mut MYSQLND_PACKET_RES_FIELD;
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
@@ -4326,13 +4355,15 @@ unsafe fn php_mysqlnd_rset_field_read(
             as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn set_packet_error(
+fn set_packet_error(
     mut info: *mut MYSQLND_ERROR_INFO,
     mut err_no: ::core::ffi::c_uint,
     mut sqlstate: *const ::core::ffi::c_char,
     mut error: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     (*info).error_no = err_no;
     strlcpy(
         &raw mut (*info).sqlstate as *mut ::core::ffi::c_char,
@@ -4344,8 +4375,9 @@ unsafe fn set_packet_error(
         error,
         ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as size_t,
     );
+    }
 }
-unsafe fn php_mysqlnd_read_row_ex(
+fn php_mysqlnd_read_row_ex(
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut stats: *mut MYSQLND_STATS,
@@ -4355,6 +4387,7 @@ unsafe fn php_mysqlnd_read_row_ex(
     mut buffer: *mut MYSQLND_ROW_BUFFER,
     data_size: *mut size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = PASS;
     let mut header: MYSQLND_PACKET_HEADER = st_mysqlnd_packet_header {
         size: 0,
@@ -4456,6 +4489,7 @@ unsafe fn php_mysqlnd_read_row_ex(
         }
     }
     return ret;
+    }
 }
 pub fn php_mysqlnd_rowp_read_binary_protocol(
     mut row_buffer: *mut MYSQLND_ROW_BUFFER,
@@ -4989,10 +5023,11 @@ pub fn php_mysqlnd_rowp_read_text_protocol(
     return PASS;
     }
 }
-unsafe fn php_mysqlnd_rowp_read(
+fn php_mysqlnd_rowp_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut packet: *mut MYSQLND_PACKET_ROW = _packet as *mut MYSQLND_PACKET_ROW;
     let mut error_info: *mut MYSQLND_ERROR_INFO = &raw mut (*packet).error_info;
     let mut pfc: *mut MYSQLND_PFC = (*conn).protocol_frame_codec;
@@ -5121,11 +5156,13 @@ unsafe fn php_mysqlnd_rowp_read(
         }
     }
     return ret;
+    }
 }
-unsafe fn php_mysqlnd_stats_read(
+fn php_mysqlnd_stats_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut packet: *mut MYSQLND_PACKET_STATS = _packet as *mut MYSQLND_PACKET_STATS;
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
     let mut pfc: *mut MYSQLND_PFC = (*conn).protocol_frame_codec;
@@ -5165,21 +5202,25 @@ unsafe fn php_mysqlnd_stats_read(
         '\0' as i32 as ::core::ffi::c_char;
     (*packet).message.l = (*packet).header.size;
     return PASS;
+    }
 }
-unsafe fn php_mysqlnd_stats_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+fn php_mysqlnd_stats_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_STATS = _packet as *mut MYSQLND_PACKET_STATS;
     mysqlnd_set_string(
         &raw mut (*p).message,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
+    }
 }
 pub const PREPARE_RESPONSE_SIZE_41: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const PREPARE_RESPONSE_SIZE_50: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
-unsafe fn php_mysqlnd_prepare_read(
+fn php_mysqlnd_prepare_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_PREPARE_RESPONSE =
         _packet as *mut MYSQLND_PACKET_PREPARE_RESPONSE;
@@ -5356,11 +5397,13 @@ unsafe fn php_mysqlnd_prepare_read(
         b"PREPARE packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_chg_user_read(
+fn php_mysqlnd_chg_user_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_CHG_USER_RESPONSE =
         _packet as *mut MYSQLND_PACKET_CHG_USER_RESPONSE;
@@ -5512,8 +5555,10 @@ unsafe fn php_mysqlnd_chg_user_read(
         b"CHANGE_USER packet shorter than expected\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_CHG_USER_RESPONSE =
         _packet as *mut MYSQLND_PACKET_CHG_USER_RESPONSE;
     if php_zend_type_core::ptr_is_present((*p).new_auth_protocol.is_null()) {
@@ -5534,11 +5579,13 @@ unsafe fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi::c_void) {
         (*p).new_auth_protocol_data = ::core::ptr::null_mut::<zend_uchar>();
     }
     (*p).new_auth_protocol_data_len = 0 as size_t;
+    }
 }
-unsafe fn php_mysqlnd_sha256_pk_request_write(
+fn php_mysqlnd_sha256_pk_request_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
     let mut pfc: *mut MYSQLND_PFC = (*conn).protocol_frame_codec;
     let mut vio: *mut MYSQLND_VIO = (*conn).vio;
@@ -5557,11 +5604,13 @@ unsafe fn php_mysqlnd_sha256_pk_request_write(
         error_info,
     );
     return sent;
+    }
 }
-unsafe fn php_mysqlnd_sha256_pk_request_response_read(
+fn php_mysqlnd_sha256_pk_request_response_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut packet: *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE =
         _packet as *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE;
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
@@ -5643,10 +5692,12 @@ unsafe fn php_mysqlnd_sha256_pk_request_response_read(
             as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
-unsafe fn php_mysqlnd_sha256_pk_request_response_free_mem(
+fn php_mysqlnd_sha256_pk_request_response_free_mem(
     mut _packet: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut p: *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE =
         _packet as *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE;
     if php_zend_type_core::ptr_is_present((*p).public_key.is_null()) {
@@ -5658,11 +5709,13 @@ unsafe fn php_mysqlnd_sha256_pk_request_response_free_mem(
         (*p).public_key = ::core::ptr::null_mut::<zend_uchar>();
     }
     (*p).public_key_len = 0 as size_t;
+    }
 }
-unsafe fn php_mysqlnd_cached_sha2_result_write(
+fn php_mysqlnd_cached_sha2_result_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut packet: *mut MYSQLND_PACKET_CACHED_SHA2_RESULT =
         _packet as *mut MYSQLND_PACKET_CACHED_SHA2_RESULT;
@@ -5924,11 +5977,13 @@ unsafe fn php_mysqlnd_cached_sha2_result_write(
         _efree(buffer as *mut ::core::ffi::c_void);
     }
     return sent;
+    }
 }
-unsafe fn php_mysqlnd_cached_sha2_result_read(
+fn php_mysqlnd_cached_sha2_result_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut packet: *mut MYSQLND_PACKET_CACHED_SHA2_RESULT =
         _packet as *mut MYSQLND_PACKET_CACHED_SHA2_RESULT;
@@ -6110,6 +6165,7 @@ unsafe fn php_mysqlnd_cached_sha2_result_read(
             as *const ::core::ffi::c_char,
     );
     return FAIL;
+    }
 }
 static packet_methods: php_zend_helpers::SyncCell<[mysqlnd_packet_methods; 16]> = php_zend_helpers::SyncCell::new({
     [
@@ -6264,9 +6320,10 @@ static packet_methods: php_zend_helpers::SyncCell<[mysqlnd_packet_methods; 16]> 
         },
     ]
 });
-unsafe fn mysqlnd_mysqlnd_protocol_init_greet_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_greet_packet_pub(
     mut packet: *mut st_mysqlnd_packet_greet,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_protocol::init_greet_packet\0" as *const u8 as *const ::core::ffi::c_char);
     memset(
         packet as *mut ::core::ffi::c_void,
@@ -6276,10 +6333,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_greet_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_GREET_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_auth_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_auth_packet_pub(
     mut packet: *mut st_mysqlnd_packet_auth,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_protocol::init_auth_packet\0" as *const u8 as *const ::core::ffi::c_char);
     memset(
         packet as *mut ::core::ffi::c_void,
@@ -6289,10 +6348,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_auth_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_AUTH_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_auth_response_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_auth_response_packet_pub(
     mut packet: *mut st_mysqlnd_packet_auth_response,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_auth_response_packet\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -6304,10 +6365,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_auth_response_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_AUTH_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_change_auth_response_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_change_auth_response_packet_pub(
     mut packet: *mut st_mysqlnd_packet_change_auth_response,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_change_auth_response_packet\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6320,10 +6383,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_change_auth_response_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CHANGE_AUTH_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_ok_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_ok_packet_pub(
     mut packet: *mut st_mysqlnd_packet_ok,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_protocol::init_ok_packet\0" as *const u8 as *const ::core::ffi::c_char);
     memset(
         packet as *mut ::core::ffi::c_void,
@@ -6333,10 +6398,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_ok_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_OK_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_eof_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_eof_packet_pub(
     mut packet: *mut st_mysqlnd_packet_eof,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_protocol::init_eof_packet\0" as *const u8 as *const ::core::ffi::c_char);
     memset(
         packet as *mut ::core::ffi::c_void,
@@ -6346,10 +6413,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_eof_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_EOF_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_command_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_command_packet_pub(
     mut packet: *mut st_mysqlnd_packet_command,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_command_packet\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -6361,10 +6430,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_command_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CMD_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_rset_header_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_rset_header_packet_pub(
     mut packet: *mut st_mysqlnd_packet_rset_header,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::get_rset_header_packet\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -6376,10 +6447,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_rset_header_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_RSET_HEADER_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_result_field_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_result_field_packet_pub(
     mut packet: *mut st_mysqlnd_packet_res_field,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_result_field_packet\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -6391,10 +6464,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_result_field_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_RSET_FLD_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_row_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_row_packet_pub(
     mut packet: *mut st_mysqlnd_packet_row,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_protocol::init_row_packet\0" as *const u8 as *const ::core::ffi::c_char);
     memset(
         packet as *mut ::core::ffi::c_void,
@@ -6404,10 +6479,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_row_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_ROW_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_stats_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_stats_packet_pub(
     mut packet: *mut st_mysqlnd_packet_stats,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_protocol::init_stats_packet\0" as *const u8 as *const ::core::ffi::c_char);
     memset(
         packet as *mut ::core::ffi::c_void,
@@ -6417,10 +6494,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_stats_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_STATS_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_prepare_response_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_prepare_response_packet_pub(
     mut packet: *mut st_mysqlnd_packet_prepare_response,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_prepare_response_packet\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6433,10 +6512,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_prepare_response_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_PREPARE_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_change_user_response_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_change_user_response_packet_pub(
     mut packet: *mut st_mysqlnd_packet_chg_user_resp,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_change_user_response_packet\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6449,10 +6530,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_change_user_response_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CHG_USER_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_packet_pub(
     mut packet: *mut st_mysqlnd_packet_sha256_pk_request,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_sha256_pk_request_packet\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6465,10 +6548,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_SHA256_PK_REQUEST_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_response_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_response_packet_pub(
     mut packet: *mut st_mysqlnd_packet_sha256_pk_request_response,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_sha256_pk_request_response_packet\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6481,10 +6566,12 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_response_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_SHA256_PK_REQUEST_RESPONSE_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_init_cached_sha2_result_packet_pub(
+fn mysqlnd_mysqlnd_protocol_init_cached_sha2_result_packet_pub(
     mut packet: *mut st_mysqlnd_packet_cached_sha2_result,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol::init_cached_sha2_result_packet\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6497,8 +6584,9 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_cached_sha2_result_packet_pub(
     (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CACHED_SHA2_RESULT_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_send_command_pub(
+fn mysqlnd_mysqlnd_protocol_send_command_pub(
     mut payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     command: php_mysqlnd_server_command,
     arg: *const zend_uchar,
@@ -6511,6 +6599,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_pub(
     mut send_close: func_mysqlnd_conn_data__send_close,
     mut send_close_ctx: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = PASS;
     let mut cmd_packet: MYSQLND_PACKET_COMMAND = st_mysqlnd_packet_command {
         header: st_mysqlnd_packet_header {
@@ -6659,14 +6748,16 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_OK_pub(
+fn mysqlnd_mysqlnd_protocol_send_command_handle_OK_pub(
     payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     error_info: *mut MYSQLND_ERROR_INFO,
     upsert_status: *mut MYSQLND_UPSERT_STATUS,
     ignore_upsert_status: bool,
     last_message: *mut MYSQLND_STRING,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = FAIL;
     let mut ok_response: MYSQLND_PACKET_OK = st_mysqlnd_packet_ok {
         header: st_mysqlnd_packet_header {
@@ -6766,12 +6857,14 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_OK_pub(
         },
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_EOF_pub(
+fn mysqlnd_mysqlnd_protocol_send_command_handle_EOF_pub(
     payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     error_info: *mut MYSQLND_ERROR_INFO,
     upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = FAIL;
     let mut response: MYSQLND_PACKET_EOF = st_mysqlnd_packet_eof {
         header: st_mysqlnd_packet_header {
@@ -6882,8 +6975,9 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_EOF_pub(
         },
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_response_pub(
+fn mysqlnd_mysqlnd_protocol_send_command_handle_response_pub(
     mut payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     ok_packet: mysqlnd_packet_type,
     silent: bool,
@@ -6893,6 +6987,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_response_pub(
     mut upsert_status: *mut MYSQLND_UPSERT_STATUS,
     mut last_message: *mut MYSQLND_STRING,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(
         b"mysqlnd_protocol::send_command_handle_response\0" as *const u8
@@ -6967,6 +7062,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_handle_response_pub(
         },
     );
     return ret;
+    }
 }
 #[no_mangle]
 pub static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:

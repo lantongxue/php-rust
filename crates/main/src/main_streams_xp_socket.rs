@@ -554,11 +554,12 @@ pub static php_stream_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> =
         ),
     }
 });
-unsafe fn php_sockop_write(
+fn php_sockop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut estr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut err: ::core::ffi::c_int = 0;
     let mut current_block: u64;
@@ -720,12 +721,14 @@ unsafe fn php_sockop_write(
         }
     }
     return didwrite;
+    }
 }
-unsafe fn php_sock_stream_wait_for_data(
+fn php_sock_stream_wait_for_data(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut has_buffered_data: bool,
 ) {
+    unsafe {
     let mut retval: ::core::ffi::c_int = 0;
     let mut ptimeout: *mut timeval = ::core::ptr::null_mut::<timeval>();
     let mut zero_timeout: timeval = timeval {
@@ -757,12 +760,14 @@ unsafe fn php_sock_stream_wait_for_data(
             break;
         }
     }
+    }
 }
-unsafe fn php_sockop_read(
+fn php_sockop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
     if php_zend_type_core::ptr_is_absent(sock.is_null()) || (*sock).socket == -(1 as ::core::ffi::c_int) {
         return -(1 as ::core::ffi::c_int) as ssize_t;
@@ -885,11 +890,13 @@ unsafe fn php_sockop_read(
         }
     }
     return nr_bytes;
+    }
 }
-unsafe fn php_sockop_close(
+fn php_sockop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
     if php_zend_type_core::ptr_is_absent(sock.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -906,19 +913,22 @@ unsafe fn php_sockop_close(
         _efree(sock as *mut ::core::ffi::c_void);
     };
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn php_sockop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn php_sockop_stat(
+fn php_sockop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
     return fstat((*sock).socket as ::core::ffi::c_int, &raw mut (*ssb).sb);
+    }
 }
 #[inline]
-unsafe fn sock_sendto(
+fn sock_sendto(
     mut sock: *mut php_netstream_data_t,
     mut buf: *const ::core::ffi::c_char,
     mut buflen: size_t,
@@ -926,6 +936,7 @@ unsafe fn sock_sendto(
     mut addr: *mut sockaddr,
     mut addrlen: socklen_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present(addr.is_null()) {
         ret = sendto(
@@ -953,9 +964,10 @@ unsafe fn sock_sendto(
     } else {
         ret
     };
+    }
 }
 #[inline]
-unsafe fn sock_recvfrom(
+fn sock_recvfrom(
     mut sock: *mut php_netstream_data_t,
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
@@ -964,6 +976,7 @@ unsafe fn sock_recvfrom(
     mut addr: *mut *mut sockaddr,
     mut addrlen: *mut socklen_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut want_addr: ::core::ffi::c_int =
         (php_zend_type_core::ptr_is_present(textaddr.is_null()) || php_zend_type_core::ptr_is_present(addr.is_null())) as ::core::ffi::c_int;
@@ -1020,13 +1033,15 @@ unsafe fn sock_recvfrom(
         };
     }
     return ret;
+    }
 }
-unsafe fn php_sockop_set_option(
+fn php_sockop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut oldmode: ::core::ffi::c_int = 0;
     let mut flags: ::core::ffi::c_int = 0;
     let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
@@ -1258,12 +1273,14 @@ unsafe fn php_sockop_set_option(
         _ => {}
     }
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
+    }
 }
-unsafe fn php_sockop_cast(
+fn php_sockop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
     if php_zend_type_core::ptr_is_absent(sock.is_null()) {
         return FAILURE as ::core::ffi::c_int;
@@ -1291,6 +1308,7 @@ unsafe fn php_sockop_cast(
         }
         _ => return FAILURE as ::core::ffi::c_int,
     };
+    }
 }
 static php_stream_udp_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -1392,10 +1410,11 @@ static php_stream_unixdg_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops
     }
 });
 #[inline]
-unsafe fn parse_unix_address(
+fn parse_unix_address(
     mut xparam: *mut php_stream_xport_param,
     mut unix_addr: *mut sockaddr_un,
 ) -> ::core::ffi::c_int {
+    unsafe {
     memset(
         unix_addr as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1430,12 +1449,14 @@ unsafe fn parse_unix_address(
         (*xparam).inputs.namelen,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn parse_port(
+fn parse_port(
     mut str: *const ::core::ffi::c_char,
     mut portno: *mut ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut port: zend_long = strtoll(
         str,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
@@ -1446,15 +1467,17 @@ unsafe fn parse_port(
     }
     *portno = port as ::core::ffi::c_int;
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn parse_ip_address_ex(
+fn parse_ip_address_ex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut portno: *mut ::core::ffi::c_int,
     mut get_err: ::core::ffi::c_int,
     mut err: *mut *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut colon: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if !memchr(str as *const ::core::ffi::c_void, '\0' as i32, str_len).is_null() {
@@ -1537,12 +1560,14 @@ unsafe fn parse_ip_address_ex(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return host;
+    }
 }
 #[inline]
-unsafe fn parse_ip_address(
+fn parse_ip_address(
     mut xparam: *mut php_stream_xport_param,
     mut portno: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return parse_ip_address_ex(
         (*xparam).inputs.name,
         (*xparam).inputs.namelen,
@@ -1550,13 +1575,15 @@ unsafe fn parse_ip_address(
         (*xparam).want_errortext() as ::core::ffi::c_int,
         &raw mut (*xparam).outputs.error_text,
     );
+    }
 }
 #[inline]
-unsafe fn php_tcp_sockop_bind(
+fn php_tcp_sockop_bind(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut portno: ::core::ffi::c_int = 0;
     let mut err: ::core::ffi::c_int = 0;
@@ -1707,13 +1734,15 @@ unsafe fn php_tcp_sockop_bind(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
 #[inline]
-unsafe fn php_tcp_sockop_connect(
+fn php_tcp_sockop_connect(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut bindto: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut portno: ::core::ffi::c_int = 0;
@@ -1899,13 +1928,15 @@ unsafe fn php_tcp_sockop_connect(
         return 1 as ::core::ffi::c_int;
     }
     return ret;
+    }
 }
 #[inline]
-unsafe fn php_tcp_sockop_accept(
+fn php_tcp_sockop_accept(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut nodelay: bool = false;
     let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
     (*xparam).outputs.client = ::core::ptr::null_mut::<php_stream>();
@@ -2054,13 +2085,15 @@ unsafe fn php_tcp_sockop_accept(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_tcp_sockop_set_option(
+fn php_tcp_sockop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
     let mut xparam: *mut php_stream_xport_param = ::core::ptr::null_mut::<php_stream_xport_param>();
     match option {
@@ -2085,8 +2118,9 @@ unsafe fn php_tcp_sockop_set_option(
         _ => {}
     }
     return php_sockop_set_option(stream, option, value, ptrparam);
+    }
 }
-pub unsafe extern "C" fn php_stream_generic_socket_factory(
+pub extern "C" fn php_stream_generic_socket_factory(
     mut proto: *const ::core::ffi::c_char,
     mut protolen: size_t,
     mut resourcename: *const ::core::ffi::c_char,
@@ -2097,6 +2131,7 @@ pub unsafe extern "C" fn php_stream_generic_socket_factory(
     mut timeout: *mut timeval,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut sock: *mut php_netstream_data_t = ::core::ptr::null_mut::<php_netstream_data_t>();
     let mut ops: *const php_stream_ops = ::core::ptr::null::<php_stream_ops>();
@@ -2237,6 +2272,7 @@ pub unsafe extern "C" fn php_stream_generic_socket_factory(
         return ::core::ptr::null_mut::<php_stream>();
     }
     return stream;
+    }
 }
 pub const SOCK_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SOCK_CONN_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);

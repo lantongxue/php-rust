@@ -10,14 +10,17 @@ use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_helpers::DBG_ENTER;
 use php_zend_helpers::sys::{memcpy};
 
-unsafe fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
+fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
+    unsafe {
     return if php_zend_type_core::value_is_nonzero((*buffer).len) { FALSE } else { TRUE } != 0;
+    }
 }
-unsafe fn mysqlnd_read_buffer_read(
+fn mysqlnd_read_buffer_read(
     mut buffer: *mut MYSQLND_READ_BUFFER,
     count: size_t,
     mut dest: *mut zend_uchar,
 ) {
+    unsafe {
     if (*buffer).len >= count {
         memcpy(
             dest as *mut ::core::ffi::c_void,
@@ -27,11 +30,15 @@ unsafe fn mysqlnd_read_buffer_read(
         (*buffer).offset = (*buffer).offset.wrapping_add(count);
         (*buffer).len = (*buffer).len.wrapping_sub(count);
     }
+    }
 }
-unsafe fn mysqlnd_read_buffer_bytes_left(buffer: *const MYSQLND_READ_BUFFER) -> size_t {
+fn mysqlnd_read_buffer_bytes_left(buffer: *const MYSQLND_READ_BUFFER) -> size_t {
+    unsafe {
     return (*buffer).len;
+    }
 }
-unsafe fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
+fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_read_buffer_free\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present((*buffer).is_null()) {
         mysqlnd_allocator
@@ -43,6 +50,7 @@ unsafe fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
             .m_efree
             .expect("non-null function pointer")(*buffer as *mut ::core::ffi::c_void);
         *buffer = ::core::ptr::null_mut::<MYSQLND_READ_BUFFER>();
+    }
     }
 }
 pub fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQLND_READ_BUFFER {

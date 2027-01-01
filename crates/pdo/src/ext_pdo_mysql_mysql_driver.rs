@@ -1025,11 +1025,12 @@ pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]
-unsafe fn pdo_attr_strval(
+fn pdo_attr_strval(
     mut options: *mut zval,
     mut option_name: ::core::ffi::c_uint,
     mut defval: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_present(options.is_null()) && {
         v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong) as *mut zval;
@@ -1042,6 +1043,7 @@ unsafe fn pdo_attr_strval(
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
+    }
 }
 pub const CLIENT_FOUND_ROWS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const CLIENT_ODBC: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
@@ -1209,11 +1211,12 @@ pub fn _pdo_mysql_error(
     return (*einfo).errcode as ::core::ffi::c_int;
     }
 }
-unsafe fn pdo_mysql_fetch_error_func(
+fn pdo_mysql_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
 ) {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     let mut einfo: *mut pdo_mysql_error_info = &raw mut (*H).einfo;
     PDO_DBG_ENTER(
@@ -1235,8 +1238,10 @@ unsafe fn pdo_mysql_fetch_error_func(
         add_next_index_long(info, (*einfo).errcode as zend_long);
         add_next_index_string(info, (*einfo).errmsg);
     }
+    }
 }
-unsafe fn mysql_handle_closer(mut dbh: *mut pdo_dbh_t) {
+fn mysql_handle_closer(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"mysql_handle_closer\0" as *const u8 as *const ::core::ffi::c_char
@@ -1270,13 +1275,15 @@ unsafe fn mysql_handle_closer(mut dbh: *mut pdo_dbh_t) {
         };
         (*dbh).driver_data = NULL_1;
     }
+    }
 }
-unsafe fn mysql_handle_preparer(
+fn mysql_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
     mut driver_options: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     let mut S: *mut pdo_mysql_stmt = _ecalloc(
         1 as size_t,
@@ -1394,11 +1401,13 @@ unsafe fn mysql_handle_preparer(
         PDO_PLACEHOLDER_NONE as ::core::ffi::c_int as uint16_t as uint16_t,
     );
     return true;
+    }
 }
-unsafe fn mysql_handle_doer(
+fn mysql_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"mysql_handle_doer\0" as *const u8 as *const ::core::ffi::c_char
@@ -1483,11 +1492,13 @@ unsafe fn mysql_handle_doer(
             return c as ::core::ffi::c_int as zend_long;
         }
     };
+    }
 }
-unsafe fn pdo_mysql_last_insert_id(
+fn pdo_mysql_last_insert_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"pdo_mysql_last_insert_id\0" as *const u8 as *const ::core::ffi::c_char
@@ -1498,12 +1509,14 @@ unsafe fn pdo_mysql_last_insert_id(
         .expect("non-null function pointer")(
         (*(*H).server).data
     ));
+    }
 }
-unsafe fn mysql_handle_quoter(
+fn mysql_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     let mut use_national_character_set: bool = false;
     let mut use_binary: bool = false;
@@ -1610,8 +1623,10 @@ unsafe fn mysql_handle_quoter(
     quoted_str = zend_string_truncate(quoted_str as *mut zend_string, quotedlen, false_0 != 0)
         as *mut zend_string;
     return quoted_str;
+    }
 }
-unsafe fn mysql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+fn mysql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut return_value: zend_long = 0;
     let mut command: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     PDO_DBG_ENTER(
@@ -1630,8 +1645,10 @@ unsafe fn mysql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     return_value = mysql_handle_doer(dbh, command);
     zend_string_release_ex(command as *mut zend_string, false);
     return 0 as zend_long <= return_value;
+    }
 }
-unsafe fn mysql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+fn mysql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     PDO_DBG_ENTER(
         b"mysql_handle_commit\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -1660,8 +1677,10 @@ unsafe fn mysql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
         return false;
     }
     return true;
+    }
 }
-unsafe fn mysql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+fn mysql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     PDO_DBG_ENTER(
         b"mysql_handle_rollback\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -1690,9 +1709,11 @@ unsafe fn mysql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
         return false;
     }
     return true;
+    }
 }
 #[inline]
-unsafe fn mysql_handle_autocommit(mut dbh: *mut pdo_dbh_t) -> ::core::ffi::c_int {
+fn mysql_handle_autocommit(mut dbh: *mut pdo_dbh_t) -> ::core::ffi::c_int {
+    unsafe {
     PDO_DBG_ENTER(
         b"mysql_handle_autocommit\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -1724,12 +1745,14 @@ unsafe fn mysql_handle_autocommit(mut dbh: *mut pdo_dbh_t) -> ::core::ffi::c_int
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_mysql_set_attribute(
+fn pdo_mysql_set_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> bool {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut bval: bool = false;
     PDO_DBG_ENTER(
@@ -1823,12 +1846,14 @@ unsafe fn pdo_mysql_set_attribute(
         }
         _ => return false,
     };
+    }
 }
-unsafe fn pdo_mysql_get_attribute(
+fn pdo_mysql_get_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"pdo_mysql_get_attribute\0" as *const u8 as *const ::core::ffi::c_char
@@ -1971,8 +1996,10 @@ unsafe fn pdo_mysql_get_attribute(
         _ => return 0 as ::core::ffi::c_int,
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_mysql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
+fn pdo_mysql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"pdo_mysql_check_liveness\0" as *const u8 as *const ::core::ffi::c_char
@@ -1990,8 +2017,10 @@ unsafe fn pdo_mysql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn pdo_mysql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+fn pdo_mysql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     PDO_DBG_ENTER(
         b"pdo_mysql_request_shutdown\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -2006,8 +2035,10 @@ unsafe fn pdo_mysql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
             .end_psession
             .expect("non-null function pointer")((*(*H).server).data);
     }
+    }
 }
-unsafe fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"pdo_mysql_in_transaction\0" as *const u8 as *const ::core::ffi::c_char
@@ -2018,6 +2049,7 @@ unsafe fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
         .expect("non-null function pointer")((*(*H).server).data)
         & 1 as ::core::ffi::c_uint
         != 0 as ::core::ffi::c_uint;
+    }
 }
 static mysql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
@@ -2069,10 +2101,11 @@ static mysql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
         ),
     }
 });
-unsafe fn pdo_mysql_handle_factory(
+fn pdo_mysql_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut local_infile: ::core::ffi::c_uint = 0;
     let mut int_and_float_native: ::core::ffi::c_uint = 0;
     let mut current_block: u64;
@@ -2722,6 +2755,7 @@ unsafe fn pdo_mysql_handle_factory(
     }
     (*dbh).methods = &raw const mysql_methods as *const _;
     return ret;
+    }
 }
 #[no_mangle]
 pub static pdo_mysql_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {

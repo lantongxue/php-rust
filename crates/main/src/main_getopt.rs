@@ -31,7 +31,7 @@ pub const PHP_GETOPT_INVALID_ARG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int
 pub const OPTERRCOLON: ::core::ffi::c_int = 1;
 pub const OPTERRNF: ::core::ffi::c_int = 2;
 pub const OPTERRARG: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe fn php_opt_error(
+fn php_opt_error(
     mut argc: ::core::ffi::c_int,
     mut argv: *const *mut ::core::ffi::c_char,
     mut optint: ::core::ffi::c_int,
@@ -39,6 +39,7 @@ unsafe fn php_opt_error(
     mut err: ::core::ffi::c_int,
     mut show_err: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(show_err) {
         fprintf(
             stderr,
@@ -76,6 +77,7 @@ unsafe fn php_opt_error(
         }
     }
     return PHP_GETOPT_INVALID_ARG;
+    }
 }
 pub static php_optidx: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 pub fn php_getopt(

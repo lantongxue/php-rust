@@ -254,11 +254,12 @@ use php_zend_helpers::zend_mempcpy;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const CWD_REALPATH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static base32alphabet: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"0123456789abcdefghijklmnopqrstuv\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn php_do_open_temporary_file(
+fn php_do_open_temporary_file(
     mut path: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut opened_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut trailing_slash: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -416,6 +417,7 @@ unsafe fn php_do_open_temporary_file(
     _efree(new_state.cwd as *mut ::core::ffi::c_void);
     _efree(random_prefix as *mut ::core::ffi::c_void);
     return fd;
+    }
 }
 pub fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
     unsafe {

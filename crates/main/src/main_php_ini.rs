@@ -500,10 +500,11 @@ static extension_lists: php_zend_helpers::SyncCell<php_extension_lists> = php_ze
 });
 pub static php_ini_scanned_path: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
 pub static php_ini_scanned_files: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
-unsafe fn php_ini_displayer_cb(
+fn php_ini_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     if (*ini_entry).displayer.is_some() {
         (*ini_entry).displayer.expect("non-null function pointer")(ini_entry, type_0);
     } else {
@@ -560,6 +561,7 @@ unsafe fn php_ini_displayer_cb(
             php_output_write(display_string, display_string_length);
         }
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry) {
@@ -659,13 +661,14 @@ pub fn config_zval_dtor(mut zvalue: *mut zval) {
     }
     }
 }
-unsafe fn php_ini_parser_cb(
+fn php_ini_parser_cb(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
     mut callback_type: ::core::ffi::c_int,
     mut target_hash: *mut HashTable,
 ) {
+    unsafe {
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut active_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut extension_name: *mut ::core::ffi::c_char =
@@ -865,8 +868,10 @@ unsafe fn php_ini_parser_cb(
         }
         _ => {}
     };
+    }
 }
-unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+    unsafe {
     // Round 519 (H6): start_now=1. Upstream passes 0 and runs the
     // DL module's MINIT/RINIT later via zend_startup_modules /
     // php_request_startup iterating module_registry.get(); the harness
@@ -890,8 +895,10 @@ unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
             1 as ::core::ffi::c_int
         },
     );
+    }
 }
-unsafe fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = *(arg as *mut *mut ::core::ffi::c_char);
     if let Some(cname) = zend_static_extension_name(filename) {
         zend_error(
@@ -988,12 +995,14 @@ unsafe fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
         zend_load_extension_handle(handle, libpath);
         _efree(libpath as *mut ::core::ffi::c_void);
     };
+    }
 }
-unsafe fn append_ini_path(
+fn append_ini_path(
     mut php_ini_search_path: *mut ::core::ffi::c_char,
     mut search_path_size: size_t,
     mut path: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     static paths_separator: [::core::ffi::c_char; 2] = [
         ZEND_PATHS_SEPARATOR as ::core::ffi::c_char,
         0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -1006,6 +1015,7 @@ unsafe fn append_ini_path(
         );
     }
     strlcat(php_ini_search_path, path, search_path_size);
+    }
 }
 pub fn php_init_config() {
     unsafe {

@@ -775,9 +775,10 @@ pub const PDO_FB_DEF_TIME_FMT: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] 
 pub const PDO_FIREBIRD_HANDLE_INITIALIZER: ::core::ffi::c_uint = 0
     as ::core::ffi::c_uint;
 #[inline(always)]
-unsafe fn php_get_isc_int64_from_sqldata(
+fn php_get_isc_int64_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_INT64 {
+    unsafe {
     let mut ret: ISC_INT64 = 0;
     memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
@@ -785,11 +786,13 @@ unsafe fn php_get_isc_int64_from_sqldata(
         ::core::mem::size_of::<ISC_INT64>() as size_t,
     );
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn php_get_isc_long_from_sqldata(
+fn php_get_isc_long_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_LONG {
+    unsafe {
     let mut ret: ISC_LONG = 0;
     memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
@@ -797,11 +800,13 @@ unsafe fn php_get_isc_long_from_sqldata(
         ::core::mem::size_of::<ISC_LONG>() as size_t,
     );
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn php_get_double_from_sqldata(
+fn php_get_double_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut ret: ::core::ffi::c_double = 0.;
     memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
@@ -809,11 +814,13 @@ unsafe fn php_get_double_from_sqldata(
         ::core::mem::size_of::<::core::ffi::c_double>() as size_t,
     );
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn php_get_float_from_sqldata(
+fn php_get_float_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ::core::ffi::c_float {
+    unsafe {
     let mut ret: ::core::ffi::c_float = 0.;
     memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
@@ -821,11 +828,13 @@ unsafe fn php_get_float_from_sqldata(
         ::core::mem::size_of::<::core::ffi::c_float>() as size_t,
     );
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn php_get_isc_timestamp_from_sqldata(
+fn php_get_isc_timestamp_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_TIMESTAMP {
+    unsafe {
     let mut ret: ISC_TIMESTAMP = ISC_TIMESTAMP {
         timestamp_date: 0,
         timestamp_time: 0,
@@ -836,11 +845,13 @@ unsafe fn php_get_isc_timestamp_from_sqldata(
         ::core::mem::size_of::<ISC_TIMESTAMP>() as size_t,
     );
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn php_get_isc_quad_from_sqldata(
+fn php_get_isc_quad_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_QUAD {
+    unsafe {
     let mut ret: ISC_QUAD = GDS_QUAD_t {
         gds_quad_high: 0,
         gds_quad_low: 0,
@@ -851,8 +862,10 @@ unsafe fn php_get_isc_quad_from_sqldata(
         ::core::mem::size_of::<ISC_QUAD>() as size_t,
     );
     return ret;
+    }
 }
-unsafe fn php_firebird_free_sqlda(mut sqlda: *const XSQLDA) {
+fn php_firebird_free_sqlda(mut sqlda: *const XSQLDA) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*sqlda).sqld as ::core::ffi::c_int {
@@ -863,10 +876,12 @@ unsafe fn php_firebird_free_sqlda(mut sqlda: *const XSQLDA) {
         }
         i += 1;
     }
+    }
 }
-unsafe fn pdo_firebird_stmt_dtor(
+fn pdo_firebird_stmt_dtor(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut result: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if php_zend_type_core::value_is_nonzero(php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int)
@@ -970,10 +985,12 @@ unsafe fn pdo_firebird_stmt_dtor(
     php_firebird_free_sqlda(&raw mut (*S).out_sqlda);
     _efree(S as *mut ::core::ffi::c_void);
     return result;
+    }
 }
-unsafe fn pdo_firebird_stmt_execute(
+fn pdo_firebird_stmt_execute(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut H: *mut pdo_firebird_db_handle = (*S).H;
@@ -1178,12 +1195,14 @@ unsafe fn pdo_firebird_stmt_execute(
         0 as size_t,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_stmt_fetch(
+fn pdo_firebird_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut H: *mut pdo_firebird_db_handle = (*S).H;
     if (*stmt).executed() == 0 {
@@ -1231,11 +1250,13 @@ unsafe fn pdo_firebird_stmt_fetch(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_stmt_describe(
+fn pdo_firebird_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut col: *mut pdo_column_data = (*stmt).columns.offset(colno as isize)
         as *mut pdo_column_data;
@@ -1282,12 +1303,14 @@ unsafe fn pdo_firebird_stmt_describe(
     *cp.offset((*var).aliasname_length as ::core::ffi::c_int as isize) = '\0' as i32
         as ::core::ffi::c_char;
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_stmt_get_column_meta(
+fn pdo_firebird_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut var: *mut XSQLVAR = ::core::ptr::null_mut::<XSQLVAR>();
     let mut param_type: pdo_param_type = PDO_PARAM_NULL;
@@ -1333,13 +1356,15 @@ unsafe fn pdo_firebird_stmt_get_column_meta(
         param_type as zend_long,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_firebird_fetch_blob(
+fn php_firebird_fetch_blob(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
     mut blob_id: *mut ISC_QUAD,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut H: *mut pdo_firebird_db_handle = (*S).H;
@@ -1540,13 +1565,15 @@ unsafe fn php_firebird_fetch_blob(
         return 0 as ::core::ffi::c_int;
     }
     return retval;
+    }
 }
-unsafe fn pdo_firebird_stmt_get_col(
+fn pdo_firebird_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
     mut type_0: *mut pdo_param_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut var: *const XSQLVAR = (&raw mut (*S).out_sqlda.sqlvar as *mut XSQLVAR)
         .offset(colno as isize) as *mut XSQLVAR;
@@ -1818,12 +1845,14 @@ unsafe fn pdo_firebird_stmt_get_col(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_firebird_bind_blob(
+fn php_firebird_bind_blob(
     mut stmt: *mut pdo_stmt_t,
     mut blob_id: *mut ISC_QUAD,
     mut param: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut H: *mut pdo_firebird_db_handle = (*S).H;
     let mut h: isc_blob_handle = PDO_FIREBIRD_HANDLE_INITIALIZER;
@@ -1917,12 +1946,14 @@ unsafe fn php_firebird_bind_blob(
         return 0 as ::core::ffi::c_int;
     }
     return result;
+    }
 }
-unsafe fn pdo_firebird_stmt_param_hook(
+fn pdo_firebird_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
     mut event_type: pdo_param_event,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut sqlda: *mut XSQLDA = if php_zend_type_core::value_is_nonzero((*param).is_param) {
         (*S).in_sqlda
@@ -2677,12 +2708,14 @@ unsafe fn pdo_firebird_stmt_param_hook(
         _ => {}
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_stmt_set_attribute(
+fn pdo_firebird_stmt_set_attribute(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     match attr {
         9 => {
@@ -2732,12 +2765,14 @@ unsafe fn pdo_firebird_stmt_set_attribute(
         _ => return 0 as ::core::ffi::c_int,
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_stmt_get_attribute(
+fn pdo_firebird_stmt_get_attribute(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     match attr {
         9 => {
@@ -2759,10 +2794,12 @@ unsafe fn pdo_firebird_stmt_get_attribute(
         _ => return 0 as ::core::ffi::c_int,
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_stmt_cursor_closer(
+fn pdo_firebird_stmt_cursor_closer(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     if (*(&raw mut (*S).name as *mut ::core::ffi::c_char) as ::core::ffi::c_int != 0
         || php_zend_type_core::value_is_nonzero((*S).cursor_open() as ::core::ffi::c_int))
@@ -2785,6 +2822,7 @@ unsafe fn pdo_firebird_stmt_cursor_closer(
     *(&raw mut (*S).name as *mut ::core::ffi::c_char) = 0 as ::core::ffi::c_char;
     (*S).set_cursor_open(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub static firebird_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {

@@ -650,11 +650,12 @@ use php_zend_helpers::zend_hash_str_update_ptr;
 use php_zend_helpers::zend_hash_str_update_mem;
 
 #[inline(always)]
-unsafe fn zend_hash_find_ex_ptr(
+fn zend_hash_find_ex_ptr(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find_ex(ht, key, known_hash);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
@@ -662,6 +663,7 @@ unsafe fn zend_hash_find_ex_ptr(
     } else {
         return NULL;
     };
+    }
 }
 use php_zend_helpers::zend_hash_str_find_ptr;
 
@@ -861,9 +863,10 @@ pub fn php_stream_escape_persistent_key(
     return escaped;
     }
 }
-unsafe fn php_get_wrapper_errors_list(
+fn php_get_wrapper_errors_list(
     mut wrapper: *mut php_stream_wrapper,
 ) -> *mut zend_llist {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*file_globals.as_ptr()).wrapper_errors.is_null()) {
         return ::core::ptr::null_mut::<zend_llist>();
     } else {
@@ -873,12 +876,14 @@ unsafe fn php_get_wrapper_errors_list(
             ::core::mem::size_of::<*mut php_stream_wrapper>() as size_t,
         ) as *mut zend_llist;
     };
+    }
 }
-unsafe fn php_stream_display_wrapper_errors(
+fn php_stream_display_wrapper_errors(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut caption: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut errstr: [::core::ffi::c_char; 256] = [0; 256];
@@ -1027,8 +1032,10 @@ unsafe fn php_stream_display_wrapper_errors(
     if php_zend_type_core::value_is_nonzero(free_msg) {
         _efree(msg as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper) {
+fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(wrapper.is_null()) && php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).wrapper_errors.is_null()) {
         zend_hash_str_del(
             (*file_globals.as_ptr()).wrapper_errors,
@@ -1036,14 +1043,19 @@ unsafe fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper
             ::core::mem::size_of::<*mut php_stream_wrapper>() as size_t,
         );
     }
+    }
 }
-unsafe fn wrapper_error_dtor(mut error: *mut ::core::ffi::c_void) {
+fn wrapper_error_dtor(mut error: *mut ::core::ffi::c_void) {
+    unsafe {
     _efree(*(error as *mut *mut ::core::ffi::c_char) as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn wrapper_list_dtor(mut item: *mut zval) {
+fn wrapper_list_dtor(mut item: *mut zval) {
+    unsafe {
     let mut list: *mut zend_llist = (*item).value.ptr as *mut zend_llist;
     zend_llist_destroy(list);
     _efree(list as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_wrapper_log_error(
@@ -1328,12 +1340,14 @@ pub fn _php_stream_free_enclosed(
     return _php_stream_free(stream_enclosed, close_options | 32 as ::core::ffi::c_int);
     }
 }
-unsafe fn _php_stream_free_persistent(
+fn _php_stream_free_persistent(
     mut zv: *mut zval,
     mut pStream: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut le: *mut zend_resource = (*zv).value.res;
     return ((*le).ptr == pStream) as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_stream_free(
@@ -2246,13 +2260,14 @@ pub unsafe extern "C" fn _php_stream_get_line(
     }
     return bufstart;
 }
-unsafe fn _php_stream_search_delim(
+fn _php_stream_search_delim(
     mut stream: *const php_stream,
     mut maxlen: size_t,
     mut skiplen: size_t,
     mut delim: *const ::core::ffi::c_char,
     mut delim_len: size_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut seek_len: size_t = 0;
     seek_len = if (((*stream).writepos - (*stream).readpos) as size_t) < maxlen {
         ((*stream).writepos - (*stream).readpos) as size_t
@@ -2285,6 +2300,7 @@ unsafe fn _php_stream_search_delim(
                 as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_char,
         );
     };
+    }
 }
 pub fn php_stream_get_record(
     mut stream: *mut php_stream,
@@ -2384,11 +2400,12 @@ pub fn php_stream_get_record(
     return ret_buf;
     }
 }
-unsafe fn _php_stream_write_buffer(
+fn _php_stream_write_buffer(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut current_block: u64;
     let mut didwrite: ssize_t = 0 as ssize_t;
     let mut retval: ssize_t = 0;
@@ -2492,13 +2509,15 @@ unsafe fn _php_stream_write_buffer(
         }
     }
     return retval;
+    }
 }
-unsafe fn _php_stream_write_filtered(
+fn _php_stream_write_filtered(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> ssize_t {
+    unsafe {
     let mut consumed: size_t = 0 as size_t;
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut brig_in: php_stream_bucket_brigade = _php_stream_bucket_brigade {
@@ -2592,6 +2611,7 @@ unsafe fn _php_stream_write_filtered(
         _ => {}
     }
     return consumed as ssize_t;
+    }
 }
 pub fn _php_stream_flush(
     mut stream: *mut php_stream,
@@ -3258,12 +3278,14 @@ pub fn _php_stream_copy_to_stream_ex(
     }
 }
 
-unsafe fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) {
+fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) {
+    unsafe {
     let mut stream: *mut php_stream = (*rsrc).ptr as *mut php_stream;
     (*file_globals.as_ptr()).pclose_ret = _php_stream_free(
         stream,
         1 as ::core::ffi::c_int | 2 as ::core::ffi::c_int | 8 as ::core::ffi::c_int,
     );
+    }
 }
 use self::stream_resource_regular_dtor as stream_resource_persistent_dtor;
 pub fn php_shutdown_stream_hashes() {
@@ -3369,10 +3391,11 @@ pub fn php_shutdown_stream_wrappers(mut module_number: ::core::ffi::c_int) {
     }
 }
 #[inline]
-unsafe fn php_stream_wrapper_scheme_validate(
+fn php_stream_wrapper_scheme_validate(
     mut protocol: *const ::core::ffi::c_char,
     mut protocol_len: size_t,
 ) -> zend_result {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     while i < protocol_len {
         if *(*__ctype_b_loc()).offset(
@@ -3389,6 +3412,7 @@ unsafe fn php_stream_wrapper_scheme_validate(
         i = i.wrapping_add(1);
     }
     return SUCCESS;
+    }
 }
 pub fn php_register_url_stream_wrapper(
     mut protocol: *const ::core::ffi::c_char,
@@ -3434,7 +3458,8 @@ pub fn php_unregister_url_stream_wrapper(
     );
     }
 }
-unsafe fn clone_wrapper_hash() {
+fn clone_wrapper_hash() {
+    unsafe {
     (*file_globals.as_ptr()).stream_wrappers = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
@@ -3515,6 +3540,7 @@ unsafe fn clone_wrapper_hash() {
         url_stream_wrappers_hash.as_ptr(),
         None,
     );
+    }
 }
 pub fn php_register_url_stream_wrapper_volatile(
     mut protocol: *mut zend_string,

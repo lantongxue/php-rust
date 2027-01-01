@@ -971,16 +971,18 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe fn mysqlnd_mysqlnd_pfc_reset_pub(
+fn mysqlnd_mysqlnd_pfc_reset_pub(
     pfc: *mut MYSQLND_PFC,
     conn_stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_pfc::reset\0" as *const u8 as *const ::core::ffi::c_char);
     (*(*pfc).data).compressed_envelope_packet_no = 0 as zend_uchar;
     (*(*pfc).data).packet_no = (*(*pfc).data).compressed_envelope_packet_no;
+    }
 }
-unsafe fn write_compressed_packet(
+fn write_compressed_packet(
     mut pfc: *const MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut conn_stats: *mut MYSQLND_STATS,
@@ -989,6 +991,7 @@ unsafe fn write_compressed_packet(
     mut to_be_sent: size_t,
     mut compress_buf: *mut zend_uchar,
 ) -> ssize_t {
+    unsafe {
     DBG_ENTER(b"write_compressed_packet\0" as *const u8 as *const ::core::ffi::c_char);
     let mut tmp_complen: size_t = to_be_sent;
     let mut payload_size: size_t = 0;
@@ -1057,8 +1060,9 @@ unsafe fn write_compressed_packet(
     (*(*pfc).data).compressed_envelope_packet_no =
         (*(*pfc).data).compressed_envelope_packet_no.wrapping_add(1);
     return bytes_sent;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
+fn mysqlnd_mysqlnd_pfc_send_pub(
     pfc: *mut MYSQLND_PFC,
     vio: *mut MYSQLND_VIO,
     buffer: *mut zend_uchar,
@@ -1066,6 +1070,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
     conn_stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) -> size_t {
+    unsafe {
     let mut safe_buf: [zend_uchar; 4] = [0; 4];
     let mut safe_storage: *mut zend_uchar = &raw mut safe_buf as *mut zend_uchar;
     let mut packets_sent: size_t = 1 as size_t;
@@ -1324,14 +1329,16 @@ unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
         bytes_sent = 0 as ssize_t;
     }
     return bytes_sent as size_t;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_fill_read_buffer_pub(
+fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_fill_read_buffer_pub(
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut net_payload_size: size_t,
     mut conn_stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> enum_func_status {
+    unsafe {
     let mut decompressed_size: size_t = 0;
     let mut retval: enum_func_status = PASS;
     let mut compressed_data: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
@@ -1419,13 +1426,15 @@ unsafe fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_fill_read_b
         );
     }
     return retval;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_decode_pub(
+fn mysqlnd_mysqlnd_pfc_decode_pub(
     uncompressed_data: *mut zend_uchar,
     uncompressed_data_len: size_t,
     compressed_data: *const zend_uchar,
     compressed_data_len: size_t,
 ) -> enum_func_status {
+    unsafe {
     DBG_ENTER(b"mysqlnd_pfc::decode\0" as *const u8 as *const ::core::ffi::c_char);
 
     // Keep the previous zlib length widths; received frame lengths are at most 24 bits.
@@ -1481,13 +1490,15 @@ unsafe fn mysqlnd_mysqlnd_pfc_decode_pub(
     } else {
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_encode_pub(
+fn mysqlnd_mysqlnd_pfc_encode_pub(
     mut compress_buffer: *mut zend_uchar,
     mut compress_buffer_len: *mut size_t,
     uncompressed_data: *const zend_uchar,
     uncompressed_data_len: size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut error: ::core::ffi::c_int = 0;
     let mut tmp_complen: uLongf = *compress_buffer_len as uLongf;
     DBG_ENTER(b"mysqlnd_pfc::encode\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1519,8 +1530,9 @@ unsafe fn mysqlnd_mysqlnd_pfc_encode_pub(
     } else {
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_receive_pub(
+fn mysqlnd_mysqlnd_pfc_receive_pub(
     pfc: *mut MYSQLND_PFC,
     vio: *mut MYSQLND_VIO,
     buffer: *mut zend_uchar,
@@ -1528,6 +1540,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_receive_pub(
     conn_stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) -> enum_func_status {
+    unsafe {
     let mut to_read: size_t = count;
     let mut p: *mut zend_uchar = buffer;
     DBG_ENTER(b"mysqlnd_pfc::receive\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1653,12 +1666,14 @@ unsafe fn mysqlnd_mysqlnd_pfc_receive_pub(
         .m
         .network_read
         .expect("non-null function pointer")(vio, p, to_read, conn_stats, error_info);
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_set_client_option_pub(
+fn mysqlnd_mysqlnd_pfc_set_client_option_pub(
     pfc: *mut MYSQLND_PFC,
     mut option: enum_mysqlnd_client_option,
     value: *const ::core::ffi::c_char,
 ) -> enum_func_status {
+    unsafe {
     DBG_ENTER(b"mysqlnd_pfc::set_client_option\0" as *const u8 as *const ::core::ffi::c_char);
     DBG_INF_FMT(
         b"option=%u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1720,8 +1735,10 @@ unsafe fn mysqlnd_mysqlnd_pfc_set_client_option_pub(
         _ => return FAIL,
     }
     return PASS;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_free_contents_pub(mut pfc: *mut MYSQLND_PFC) {
+fn mysqlnd_mysqlnd_pfc_free_contents_pub(mut pfc: *mut MYSQLND_PFC) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_pfc::free_contents\0" as *const u8 as *const ::core::ffi::c_char);
     if !(*(*pfc).data).uncompressed_data.is_null() {
         (*(*(*pfc).data).uncompressed_data)
@@ -1737,12 +1754,14 @@ unsafe fn mysqlnd_mysqlnd_pfc_free_contents_pub(mut pfc: *mut MYSQLND_PFC) {
         );
         (*(*pfc).data).sha256_server_public_key = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_init_pub(
+fn mysqlnd_mysqlnd_pfc_init_pub(
     pfc: *mut MYSQLND_PFC,
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
+    unsafe {
     let mut buf_size: ::core::ffi::c_uint = 0;
     DBG_ENTER(b"mysqlnd_pfc::init\0" as *const u8 as *const ::core::ffi::c_char);
     buf_size = (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size as ::core::ffi::c_uint;
@@ -1754,12 +1773,14 @@ unsafe fn mysqlnd_mysqlnd_pfc_init_pub(
         MYSQLND_OPT_NET_CMD_BUFFER_SIZE,
         &raw mut buf_size as *mut ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn mysqlnd_mysqlnd_pfc_dtor_pub(
+fn mysqlnd_mysqlnd_pfc_dtor_pub(
     pfc: *mut MYSQLND_PFC,
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_pfc::dtor\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(pfc.is_null()) {
         (*(*pfc).data)
@@ -1782,6 +1803,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_dtor_pub(
             pfc as *mut ::core::ffi::c_void,
             (*pfc).persistent,
         );
+    }
     }
 }
 #[no_mangle]

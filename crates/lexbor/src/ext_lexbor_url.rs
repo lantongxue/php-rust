@@ -454,21 +454,26 @@ use php_lexbor_helpers::lexbor_mraw_data_size;
 use php_lexbor_helpers::lexbor_str_size;
 
 #[inline]
-unsafe fn lexbor_plog_create() -> *mut lexbor_plog_t {
+fn lexbor_plog_create() -> *mut lexbor_plog_t {
+    unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)
         as *mut lexbor_plog_t;
+    }
 }
 #[inline]
-unsafe fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
+fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
+    unsafe {
     lexbor_array_obj_clean(&raw mut (*plog).list);
+    }
 }
 #[inline]
-unsafe fn lexbor_plog_push(
+fn lexbor_plog_push(
     mut plog: *mut lexbor_plog_t,
     mut data: *const lxb_char_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut id: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut entry: *mut lexbor_plog_entry_t = ::core::ptr::null_mut::<
         lexbor_plog_entry_t,
     >();
@@ -483,12 +488,14 @@ unsafe fn lexbor_plog_push(
     (*entry).context = ctx;
     (*entry).id = id;
     return entry as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_encode_init_single(
+fn lxb_encoding_encode_init_single(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -499,6 +506,7 @@ unsafe fn lxb_encoding_encode_init_single(
     );
     (*encode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub const LXB_URL_BUFFER_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 pub const LXB_URL_BUFFER_NUM_SIZE: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
@@ -1911,11 +1919,12 @@ pub unsafe extern "C" fn lxb_url_parser_destroy(
     return parser;
 }
 
-unsafe fn lxb_url_log_append(
+fn lxb_url_log_append(
     mut parser: *mut lxb_url_parser_t,
     mut pos: *const lxb_char_t,
     mut type_0: lxb_url_error_type_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut entry: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -1936,12 +1945,14 @@ unsafe fn lxb_url_log_append(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_str_init(
+fn lxb_url_str_init(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut size: size_t = 0;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
@@ -1961,12 +1972,14 @@ unsafe fn lxb_url_str_init(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_str_copy(
+fn lxb_url_str_copy(
     mut src: *const lexbor_str_t,
     mut dst: *mut lexbor_str_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*src).data.is_null()) {
         *dst = *src;
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1988,6 +2001,7 @@ unsafe fn lxb_url_str_copy(
     } else {
         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
     }) as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_url_is_noncharacter(mut cp: lxb_codepoint_t) -> bool {
@@ -2037,10 +2051,11 @@ fn lxb_url_scheme_is_special(
         != LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe fn lxb_url_scheme_is_equal(
+fn lxb_url_scheme_is_equal(
     mut first: *const lxb_url_scheme_t,
     mut second: *const lxb_url_scheme_t,
 ) -> bool {
+    unsafe {
     if (*first).type_0 as ::core::ffi::c_uint != (*second).type_0 as ::core::ffi::c_uint
     {
         return false_0 != 0;
@@ -2058,6 +2073,7 @@ unsafe fn lxb_url_scheme_is_equal(
         ) == 0 as ::core::ffi::c_int;
     }
     return true_0 != 0;
+    }
 }
 #[inline]
 fn lxb_url_scheme_equal_port(
@@ -2067,21 +2083,25 @@ fn lxb_url_scheme_equal_port(
     return lxb_url_scheme_res[type_0 as usize].port as ::core::ffi::c_int
         == port as ::core::ffi::c_int;
 }
-unsafe fn lxb_url_scheme_copy(
+fn lxb_url_scheme_copy(
     mut src: *const lxb_url_scheme_t,
     mut dst: *mut lxb_url_scheme_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     (*dst).type_0 = (*src).type_0;
     return lxb_url_str_copy(&raw const (*src).name, &raw mut (*dst).name, dst_mraw);
+    }
 }
-unsafe fn lxb_url_scheme_copy_special(
+fn lxb_url_scheme_copy_special(
     mut src: *const lxb_url_scheme_data_t,
     mut dst: *mut lxb_url_scheme_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     (*dst).type_0 = (*src).type_0;
     return lxb_url_str_copy(&raw const (*src).name, &raw mut (*dst).name, dst_mraw);
+    }
 }
 pub fn lxb_url_path_set_null(mut url: *mut lxb_url_t) {
     unsafe {
@@ -2094,10 +2114,11 @@ pub fn lxb_url_path_set_null(mut url: *mut lxb_url_t) {
     (*url).path.opaque = false_0 != 0;
     }
 }
-unsafe fn lxb_url_path_copy(
+fn lxb_url_path_copy(
     mut src: *const lxb_url_t,
     mut dst: *mut lxb_url_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut to: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut str: *const lexbor_str_t = ::core::ptr::null::<lexbor_str_t>();
     if php_zend_type_core::ptr_is_present((*dst).path.str_0.data.is_null()) {
@@ -2122,8 +2143,10 @@ unsafe fn lxb_url_path_copy(
     );
     (*to).length = (*str).length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_path_shorten(mut url: *mut lxb_url_t) {
+fn lxb_url_path_shorten(mut url: *mut lxb_url_t) {
+    unsafe {
     let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -2162,12 +2185,14 @@ unsafe fn lxb_url_path_shorten(mut url: *mut lxb_url_t) {
         break;
     }
     (*str).length = p.offset_from(begin) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn lxb_url_path_append_wo_slash(
+fn lxb_url_path_append_wo_slash(
     mut url: *mut lxb_url_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if php_zend_type_core::ptr_is_absent((*url).path.str_0.data.is_null()) {
         p = lexbor_str_init(&raw mut (*url).path.str_0, (*url).mraw, length);
@@ -2182,12 +2207,14 @@ unsafe fn lxb_url_path_append_wo_slash(
     } else {
         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
     }) as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_path_append(
+fn lxb_url_path_append(
     mut url: *mut lxb_url_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
@@ -2213,28 +2240,34 @@ unsafe fn lxb_url_path_append(
     (*str).length = (*str).length.wrapping_add(length.wrapping_add(1 as size_t));
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_path_list_push(
+fn lxb_url_path_list_push(
     mut url: *mut lxb_url_t,
     mut data: *mut lexbor_str_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_url_path_append_wo_slash(url, (*data).data, (*data).length);
+    }
 }
 #[inline]
-unsafe fn lxb_url_query_copy(
+fn lxb_url_query_copy(
     mut src: *const lexbor_str_t,
     mut dst: *mut lexbor_str_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_url_str_copy(src, dst, dst_mraw);
+    }
 }
 use self::lxb_url_query_copy as lxb_url_username_copy;
 use self::lxb_url_query_copy as lxb_url_password_copy;
-unsafe fn lxb_url_host_copy(
+fn lxb_url_host_copy(
     mut src: *const lxb_url_host_t,
     mut dst: *mut lxb_url_host_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*dst).type_0 as ::core::ffi::c_uint
         != LXB_URL_HOST_TYPE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2294,12 +2327,14 @@ unsafe fn lxb_url_host_copy(
         (*dst).u.ipv4 = (*src).u.ipv4;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_url_host_destroy(
+fn lxb_url_host_destroy(
     mut host: *mut lxb_url_host_t,
     mut mraw: *mut lexbor_mraw_t,
 ) {
+    unsafe {
     if (*host).type_0 as ::core::ffi::c_uint
         != LXB_URL_HOST_TYPE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2308,6 +2343,7 @@ unsafe fn lxb_url_host_destroy(
         {
             lexbor_str_destroy(&raw mut (*host).u.domain, mraw, false_0 != 0);
         }
+    }
     }
 }
 pub fn lxb_url_host_set_empty(
@@ -2320,7 +2356,8 @@ pub fn lxb_url_host_set_empty(
     }
 }
 #[inline]
-unsafe fn lxb_url_host_is_empty(mut host: *const lxb_url_host_t) -> bool {
+fn lxb_url_host_is_empty(mut host: *const lxb_url_host_t) -> bool {
+    unsafe {
     if (*host).type_0 as ::core::ffi::c_uint
         == LXB_URL_HOST_TYPE_EMPTY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2337,12 +2374,14 @@ unsafe fn lxb_url_host_is_empty(mut host: *const lxb_url_host_t) -> bool {
         return php_zend_type_core::value_is_zero((*host).u.opaque.length);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn lxb_url_host_eq(
+fn lxb_url_host_eq(
     mut host: *mut lxb_url_host_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> bool {
+    unsafe {
     let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     if (*host).type_0 as ::core::ffi::c_uint
         != LXB_URL_HOST_TYPE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -2360,6 +2399,7 @@ unsafe fn lxb_url_host_eq(
         }
     }
     return false_0 != 0;
+    }
 }
 #[inline]
 fn lxb_url_port_set(url: &mut lxb_url_t, mut port: uint16_t) {
@@ -2375,16 +2415,20 @@ pub fn lxb_url_fragment_set_null(mut url: *mut lxb_url_t) {
     }
 }
 #[inline]
-unsafe fn lxb_url_includes_credentials(mut url: *const lxb_url_t) -> bool {
+fn lxb_url_includes_credentials(mut url: *const lxb_url_t) -> bool {
+    unsafe {
     return php_zend_type_core::value_is_nonzero((*url).username.length)
         || php_zend_type_core::value_is_nonzero((*url).password.length);
+    }
 }
 #[inline]
-unsafe fn lxb_url_encoding_init(
+fn lxb_url_encoding_init(
     mut encoding: *const lxb_encoding_data_t,
     mut encode: *mut lxb_encoding_encode_t,
 ) {
+    unsafe {
     lxb_encoding_encode_init_single(encode, encoding);
+    }
 }
 #[inline]
 fn lxb_url_output_encoding(
@@ -2395,10 +2439,11 @@ fn lxb_url_output_encoding(
         _ => return encoding,
     };
 }
-unsafe fn lxb_url_start_windows_drive_letter(
+fn lxb_url_start_windows_drive_letter(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     let mut length: size_t = end.offset_from(data) as ::core::ffi::c_long as size_t;
     if length < 2 as size_t {
         return false_0 != 0;
@@ -2431,11 +2476,13 @@ unsafe fn lxb_url_start_windows_drive_letter(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_url_windows_drive_letter(
+fn lxb_url_windows_drive_letter(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     let mut length: size_t = end.offset_from(data) as ::core::ffi::c_long as size_t;
     if length < 2 as size_t {
         return false_0 != 0;
@@ -2452,11 +2499,13 @@ unsafe fn lxb_url_windows_drive_letter(
             == ':' as i32
             || *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '|' as i32);
+    }
 }
-unsafe fn lxb_url_normalized_windows_drive_letter(
+fn lxb_url_normalized_windows_drive_letter(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     let mut length: size_t = end.offset_from(data) as ::core::ffi::c_long as size_t;
     if length < 2 as size_t {
         return false_0 != 0;
@@ -2471,15 +2520,18 @@ unsafe fn lxb_url_normalized_windows_drive_letter(
                 <= 'Z' as i32)
         && *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == ':' as i32;
+    }
 }
-unsafe fn lxb_url_cannot_have_user_pass_port(
+fn lxb_url_cannot_have_user_pass_port(
     mut url: *mut lxb_url_t,
 ) -> bool {
+    unsafe {
     return php_zend_type_core::value_is_nonzero(lxb_url_host_is_empty(&raw mut (*url).host) as ::core::ffi::c_int)
         || (*url).host.type_0 as ::core::ffi::c_uint
             == LXB_URL_HOST_TYPE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*url).scheme.type_0 as ::core::ffi::c_uint
             == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_parse(
@@ -2528,7 +2580,7 @@ pub fn lxb_url_parse_basic(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
-unsafe fn lxb_url_parse_basic_h(
+fn lxb_url_parse_basic_h(
     mut parser: *mut lxb_url_parser_t,
     mut url: *mut lxb_url_t,
     mut base_url: *const lxb_url_t,
@@ -2537,6 +2589,7 @@ unsafe fn lxb_url_parse_basic_h(
     mut override_state: lxb_url_state_t,
     mut encoding: lxb_encoding_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut at_sign: bool = false;
     let mut inside_bracket: bool = false;
@@ -4312,14 +4365,16 @@ unsafe fn lxb_url_parse_basic_h(
                 as lxb_status_t;
         }
     };
+    }
 }
-unsafe fn lxb_url_path_fast_path(
+fn lxb_url_path_fast_path(
     mut parser: *mut lxb_url_parser_t,
     mut url: *mut lxb_url_t,
     mut p: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut bqs: bool,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut current_block: u64;
     let mut count: size_t = 0;
     let mut x: lxb_char_t = 0;
@@ -4473,6 +4528,7 @@ unsafe fn lxb_url_path_fast_path(
             return p;
         }
     };
+    }
 }
 pub fn lxb_url_path_slow_path(
     mut parser: *mut lxb_url_parser_t,
@@ -5015,7 +5071,7 @@ pub fn lxb_url_path_slow_path(
     return ::core::ptr::null::<lxb_char_t>();
     }
 }
-unsafe fn lxb_url_path_try_dot(
+fn lxb_url_path_try_dot(
     mut parser: *mut lxb_url_parser_t,
     mut url: *mut lxb_url_t,
     mut begin: *mut *const lxb_char_t,
@@ -5024,6 +5080,7 @@ unsafe fn lxb_url_path_try_dot(
     mut end: *const lxb_char_t,
     mut bqs: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut count: ::core::ffi::c_uint = 0;
     let mut c: lxb_char_t = 0;
     let mut status: lxb_status_t = 0;
@@ -5105,8 +5162,9 @@ unsafe fn lxb_url_path_try_dot(
     *begin = p.offset(1 as ::core::ffi::c_int as isize);
     *last = *begin;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_path_dot_count(
+fn lxb_url_path_dot_count(
     mut parser: *mut lxb_url_parser_t,
     mut url: *mut lxb_url_t,
     mut p: *const lxb_char_t,
@@ -5117,6 +5175,7 @@ unsafe fn lxb_url_path_dot_count(
     mut path_count: *mut size_t,
     mut bqs: bool,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut count: ::core::ffi::c_uint = 0;
     let mut c: lxb_char_t = 0;
     let mut last_p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -5195,13 +5254,15 @@ unsafe fn lxb_url_path_dot_count(
         }
     }
     return p;
+    }
 }
-unsafe fn lxb_url_path_fix_windows_drive(
+fn lxb_url_path_fix_windows_drive(
     mut url: *mut lxb_url_t,
     mut sbuf: *mut lxb_char_t,
     mut last: *const lxb_char_t,
     mut count: size_t,
 ) {
+    unsafe {
     if (*url).scheme.type_0 as ::core::ffi::c_uint
         == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_zend_type_core::value_is_zero(count)
@@ -5213,12 +5274,14 @@ unsafe fn lxb_url_path_fix_windows_drive(
     {
         *sbuf.offset(1 as ::core::ffi::c_int as isize) = ':' as i32 as lxb_char_t;
     }
+    }
 }
-unsafe fn lxb_url_leading_trailing(
+fn lxb_url_leading_trailing(
     mut parser: *mut lxb_url_parser_t,
     mut data: *mut *const lxb_char_t,
     mut length: *mut size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut c: lxb_char_t = 0;
     let mut status: lxb_status_t = 0;
     let mut cp: lxb_codepoint_t = 0;
@@ -5277,12 +5340,14 @@ unsafe fn lxb_url_leading_trailing(
     *data = p;
     *length = end.offset_from(p) as ::core::ffi::c_long as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_remove_tab_newline(
+fn lxb_url_remove_tab_newline(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut length: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut current_block: u64;
     let mut len: size_t = 0;
     let mut c: lxb_char_t = 0;
@@ -5354,11 +5419,13 @@ unsafe fn lxb_url_remove_tab_newline(
             return buf;
         }
     };
+    }
 }
-unsafe fn lxb_url_scheme_find(
+fn lxb_url_scheme_find(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_url_scheme_data_t {
+    unsafe {
     let mut schm: *const lxb_url_scheme_data_t = ::core::ptr::null::<
         lxb_url_scheme_data_t,
     >();
@@ -5377,8 +5444,9 @@ unsafe fn lxb_url_scheme_find(
     return (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
         .offset(LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as isize)
         as *const lxb_url_scheme_data_t;
+    }
 }
-unsafe fn lxb_url_percent_encode_after_encoding(
+fn lxb_url_percent_encode_after_encoding(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut str: *mut lexbor_str_t,
@@ -5387,6 +5455,7 @@ unsafe fn lxb_url_percent_encode_after_encoding(
     mut enmap: lxb_url_map_type_t,
     mut space_as_plus: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut len: int8_t = 0;
     let mut length: size_t = 0;
     let mut size: size_t = 0;
@@ -5540,8 +5609,9 @@ unsafe fn lxb_url_percent_encode_after_encoding(
         buf = &raw mut buffer as *mut lxb_char_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_percent_encode_after_utf_8(
+fn lxb_url_percent_encode_after_utf_8(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut str: *mut lexbor_str_t,
@@ -5549,6 +5619,7 @@ unsafe fn lxb_url_percent_encode_after_utf_8(
     mut enmap: lxb_url_map_type_t,
     mut space_as_plus: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut length: size_t = 0;
     let mut status: lxb_status_t = 0;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -5608,8 +5679,9 @@ unsafe fn lxb_url_percent_encode_after_utf_8(
                 as ::core::ffi::c_long as size_t,
         );
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_host_parse(
+fn lxb_url_host_parse(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5617,6 +5689,7 @@ unsafe fn lxb_url_host_parse(
     mut mraw: *mut lexbor_mraw_t,
     mut opt: lxb_url_host_opt_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut ipv4: uint32_t = 0;
     let mut c: lxb_char_t = 0;
     let mut status: lxb_status_t = 0;
@@ -5761,12 +5834,14 @@ unsafe fn lxb_url_host_parse(
     }
     (*host).type_0 = LXB_URL_HOST_TYPE_DOMAIN;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_host_idna_cb(
+fn lxb_url_host_idna_cb(
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut idna: *mut lxb_url_idna_ctx_t = ctx as *mut lxb_url_idna_ctx_t;
     if lexbor_str_size((*idna).str_0) < len.wrapping_add(1 as size_t) {
@@ -5788,9 +5863,10 @@ unsafe fn lxb_url_host_idna_cb(
     (*(*idna).str_0).length = len;
     *(*(*idna).str_0).data.offset(len as isize) = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_url_ipv4_append(
+fn lxb_url_ipv4_append(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5798,6 +5874,7 @@ unsafe fn lxb_url_ipv4_append(
     mut out_of: *mut ::core::ffi::c_int,
     mut i: ::core::ffi::c_uint,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut type_0: lxb_url_error_type_t = LXB_URL_ERROR_TYPE_DOMAIN_TO_ASCII;
     status = lxb_url_ipv4_number_parse(data, end, ipv.offset(i as isize) as *mut uint64_t);
@@ -5835,13 +5912,15 @@ unsafe fn lxb_url_ipv4_append(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_ipv4_parse(
+fn lxb_url_ipv4_parse(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut ipv4: *mut uint32_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut out_of: ::core::ffi::c_int = 0;
     let mut ip: uint32_t = 0;
@@ -5978,12 +6057,14 @@ unsafe fn lxb_url_ipv4_parse(
         return status;
     }
     return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_ipv4_number_parse(
+fn lxb_url_ipv4_number_parse(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut num: *mut uint64_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut n: uint64_t = 0;
     let mut r: ::core::ffi::c_uint = 0;
@@ -6050,12 +6131,14 @@ unsafe fn lxb_url_ipv4_number_parse(
     }
     *num = 0 as uint64_t;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_is_ipv4(
+fn lxb_url_is_ipv4(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     let mut isit: bool = false;
     let mut first: bool = false;
     let mut num: uint64_t = 0;
@@ -6120,13 +6203,15 @@ unsafe fn lxb_url_is_ipv4(
     }
     status = lxb_url_ipv4_number_parse(p, end, &raw mut num);
     return status != LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_ipv6_parse(
+fn lxb_url_ipv6_parse(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut ipv6: *mut uint16_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut i: size_t = 0;
     let mut idx: size_t = 0;
@@ -6299,13 +6384,15 @@ unsafe fn lxb_url_ipv6_parse(
         return status;
     }
     return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_ipv4_in_ipv6_parse(
+fn lxb_url_ipv4_in_ipv6_parse(
     mut parser: *mut lxb_url_parser_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut pieces: *mut *mut uint16_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut ipv4: int16_t = 0;
     let mut piece: *mut uint16_t = ::core::ptr::null_mut::<uint16_t>();
@@ -6396,14 +6483,16 @@ unsafe fn lxb_url_ipv4_in_ipv6_parse(
         return status;
     }
     return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_url_opaque_host_parse(
+fn lxb_url_opaque_host_parse(
     mut parser: *mut lxb_url_parser_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut host: *mut lxb_url_host_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut c: lxb_char_t = 0;
     let mut status: lxb_status_t = 0;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -6441,14 +6530,16 @@ unsafe fn lxb_url_opaque_host_parse(
         LXB_URL_MAP_C0,
         false_0 != 0,
     );
+    }
 }
-unsafe fn lxb_url_percent_decode(
+fn lxb_url_percent_decode(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut opt: *mut lxb_url_host_opt_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut c: lxb_char_t = 0;
     let mut dp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut status: lxb_status_t = 0;
@@ -6499,6 +6590,7 @@ unsafe fn lxb_url_percent_decode(
     *dp = '\0' as i32 as lxb_char_t;
     (*str).length = dp.offset_from((*str).data) as ::core::ffi::c_long as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 pub fn lxb_url_erase(mut url: *mut lxb_url_t) {
@@ -6542,11 +6634,12 @@ pub unsafe extern "C" fn lxb_url_destroy(mut url: *mut lxb_url_t) -> *mut lxb_ur
         as *mut lxb_url_t;
 }
 
-unsafe fn lxb_url_path_part_by_index(
+fn lxb_url_path_part_by_index(
     mut url: *const lxb_url_t,
     mut index: size_t,
     mut out_length: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut length: size_t = 0;
     let mut begin: size_t = 0;
@@ -6568,6 +6661,7 @@ unsafe fn lxb_url_path_part_by_index(
     }
     *out_length = 0 as size_t;
     return ::core::ptr::null::<lxb_char_t>();
+    }
 }
 
 #[no_mangle]
@@ -6672,13 +6766,14 @@ pub unsafe extern "C" fn lxb_url_api_hostname_set(
         LXB_URL_STATE_HOSTNAME_STATE,
     );
 }
-unsafe fn lxb_url_host_set_h(
+fn lxb_url_host_set_h(
     mut url: *mut lxb_url_t,
     mut parser: *mut lxb_url_parser_t,
     mut host: *const lxb_char_t,
     mut length: size_t,
     mut override_state: lxb_url_state_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut old: lxb_url_host_t = lxb_url_host_t {
         type_0: LXB_URL_HOST_TYPE__UNDEF,
@@ -6736,6 +6831,7 @@ unsafe fn lxb_url_host_set_h(
         lxb_url_host_destroy(&raw mut old, (*url).mraw);
     }
     return status;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_api_port_set(
@@ -6915,13 +7011,14 @@ pub unsafe extern "C" fn lxb_url_api_hash_set(
     }
     return status;
 }
-unsafe fn lxb_url_serialize_body(
+fn lxb_url_serialize_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut url: *const lxb_url_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut exclude_fragment: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut str: *const lexbor_str_t = ::core::ptr::null::<lexbor_str_t>();
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -7061,6 +7158,7 @@ unsafe fn lxb_url_serialize_body(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_url_serialize(
@@ -7441,13 +7539,14 @@ pub const LEXBOR_SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
 pub const LEXBOR_SWAR_IS_LITTLE_ENDIAN: ::core::ffi::c_uchar = 1;
 #[inline]
-unsafe fn lexbor_swar_seek3(
+fn lexbor_swar_seek3(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut c1: lxb_char_t,
     mut c2: lxb_char_t,
     mut c3: lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut bytes: size_t = 0;
     let mut matches: size_t = 0;
     let mut t1: size_t = 0;
@@ -7486,6 +7585,7 @@ unsafe fn lexbor_swar_seek3(
         }
     }
     return data;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

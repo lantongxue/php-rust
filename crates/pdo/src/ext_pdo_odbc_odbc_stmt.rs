@@ -822,7 +822,8 @@ fn pdo_odbc_ucs22utf8(
 ) -> ::core::ffi::c_int {
     return PDO_ODBC_CONV_NOT_REQUIRED as ::core::ffi::c_int;
 }
-unsafe fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
+fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*S).cols.is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
@@ -836,11 +837,15 @@ unsafe fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
         (*S).cols = ::core::ptr::null_mut::<pdo_odbc_column>();
         (*S).set_col_count(0 as ::core::ffi::c_int as ::core::ffi::c_int);
     }
+    }
 }
-unsafe fn odbc_free_out_buffer(mut el: *mut zval) {
+fn odbc_free_out_buffer(mut el: *mut zval) {
+    unsafe {
     _efree((*el).value.ptr);
+    }
 }
-unsafe fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null())
         && php_zend_type_core::value_is_nonzero(php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int)
@@ -937,11 +942,13 @@ unsafe fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     }
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_bind_param(
+fn odbc_bind_param(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
 ) -> bool {
+    unsafe {
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     let mut P: *mut pdo_odbc_param = (*param).driver_data as *mut pdo_odbc_param;
     let mut rc: RETCODE = 0;
@@ -981,8 +988,10 @@ unsafe fn odbc_bind_param(
         194 as ::core::ffi::c_int,
     );
     return false_0 != 0;
+    }
 }
-unsafe fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+    unsafe {
     let mut rc: RETCODE = 0;
     let mut rc1: RETCODE = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
@@ -1278,12 +1287,14 @@ unsafe fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
         (*S).set_going_long(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_param_hook(
+fn odbc_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
     mut event_type: pdo_param_event,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     let mut rc: RETCODE = 0;
     let mut sqltype: SQLSMALLINT = 0 as SQLSMALLINT;
@@ -2178,12 +2189,14 @@ unsafe fn odbc_stmt_param_hook(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_fetch(
+fn odbc_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rc: RETCODE = 0;
     let mut odbcori: SQLSMALLINT = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
@@ -2245,11 +2258,13 @@ unsafe fn odbc_stmt_fetch(
         636 as ::core::ffi::c_int,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_describe(
+fn odbc_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     let mut col: *mut pdo_column_data = (*stmt).columns.offset(colno as isize)
         as *mut pdo_column_data;
@@ -2795,12 +2810,14 @@ unsafe fn odbc_stmt_describe(
         (*(*S).cols.offset(colno as isize)).is_long = 1 as ::core::ffi::c_uint;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_get_column_meta(
+fn odbc_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2819,13 +2836,15 @@ unsafe fn odbc_stmt_get_column_meta(
         PDO_PARAM_STR as ::core::ffi::c_int as zend_long,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_get_col(
+fn odbc_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
     mut type_0: *mut pdo_param_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     let mut C: *mut pdo_odbc_column = (*S).cols.offset(colno as isize)
@@ -3082,12 +3101,14 @@ unsafe fn odbc_stmt_get_col(
         _ => {}
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_set_param(
+fn odbc_stmt_set_param(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rc: SQLRETURN = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     match attr {
@@ -3139,12 +3160,14 @@ unsafe fn odbc_stmt_set_param(
             return -(1 as ::core::ffi::c_int);
         }
     };
+    }
 }
-unsafe fn odbc_stmt_get_attr(
+fn odbc_stmt_get_attr(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rc: SQLRETURN = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     match attr {
@@ -3209,10 +3232,12 @@ unsafe fn odbc_stmt_get_attr(
             return -(1 as ::core::ffi::c_int);
         }
     };
+    }
 }
-unsafe fn odbc_stmt_next_rowset(
+fn odbc_stmt_next_rowset(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rc: SQLRETURN = 0;
     let mut colcount: SQLSMALLINT = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
@@ -3232,10 +3257,12 @@ unsafe fn odbc_stmt_next_rowset(
     ) as *mut pdo_odbc_column;
     (*S).set_going_long(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn odbc_stmt_close_cursor(
+fn odbc_stmt_close_cursor(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rc: SQLRETURN = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     rc = SQLCloseCursor((*S).stmt as SQLHSTMT);
@@ -3245,6 +3272,7 @@ unsafe fn odbc_stmt_close_cursor(
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub static odbc_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {

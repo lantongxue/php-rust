@@ -124,12 +124,13 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 #[inline]
-unsafe fn lxb_punycode_encode_realloc(
+fn lxb_punycode_encode_realloc(
     mut p: *mut lxb_char_t,
     mut buf: *mut *mut lxb_char_t,
     mut end: *mut *const lxb_char_t,
     mut buffer: *const lxb_char_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     let mut cur_size: size_t = (*end).offset_from(*buf) as ::core::ffi::c_long as size_t;
     let mut nsize: size_t = cur_size.wrapping_mul(2 as size_t);
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -152,14 +153,16 @@ unsafe fn lxb_punycode_encode_realloc(
     *buf = tmp;
     *end = tmp.offset(nsize as isize);
     return tmp.offset(cur_size as isize);
+    }
 }
 #[inline]
-unsafe fn lxb_punycode_decode_realloc(
+fn lxb_punycode_decode_realloc(
     mut p: *mut lxb_codepoint_t,
     mut buf: *mut *mut lxb_codepoint_t,
     mut end: *mut *const lxb_codepoint_t,
     mut buffer: *const lxb_codepoint_t,
 ) -> *mut lxb_codepoint_t {
+    unsafe {
     let mut cur_size: size_t = (*end).offset_from(*buf) as ::core::ffi::c_long as size_t;
     let mut nsize: size_t = cur_size.wrapping_mul(2 as size_t);
     let mut tmp: *mut lxb_codepoint_t = ::core::ptr::null_mut::<lxb_codepoint_t>();
@@ -187,6 +190,7 @@ unsafe fn lxb_punycode_decode_realloc(
     *buf = tmp;
     *end = tmp.offset(nsize as isize);
     return tmp.offset(cur_size as isize);
+    }
 }
 fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_char {
     return crate::lexbor_core::punycode_encode_digit(d);
@@ -201,7 +205,7 @@ fn lxb_punycode_adapt(
 ) -> size_t {
     return crate::lexbor_core::punycode_adapt(delta, numpoints, firsttime);
 }
-unsafe fn lxb_punycode_encode_body(
+fn lxb_punycode_encode_body(
     mut cps: *const lxb_codepoint_t,
     mut cps_end: *const lxb_codepoint_t,
     mut p: *mut lxb_char_t,
@@ -211,6 +215,7 @@ unsafe fn lxb_punycode_encode_body(
     mut cb: lxb_punycode_encode_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut unchanged: bool = false;
     let mut h: size_t = 0;
@@ -392,6 +397,7 @@ unsafe fn lxb_punycode_encode_body(
         lexbor_free(buf as *mut ::core::ffi::c_void);
     }
     return status;
+    }
 }
 
 pub fn lxb_punycode_encode_cp(

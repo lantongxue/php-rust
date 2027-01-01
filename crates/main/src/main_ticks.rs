@@ -231,15 +231,17 @@ pub fn php_add_tick_function(
     }
 }
 
-unsafe fn php_tick_iterator(
+fn php_tick_iterator(
     mut d: *mut ::core::ffi::c_void,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut data: *mut st_tick_function = d as *mut st_tick_function;
     (*data).func.expect("non-null function pointer")(
         *(arg as *mut ::core::ffi::c_int),
         (*data).arg,
     );
+    }
 }
 pub fn php_run_ticks(mut count: ::core::ffi::c_int) {
     unsafe {

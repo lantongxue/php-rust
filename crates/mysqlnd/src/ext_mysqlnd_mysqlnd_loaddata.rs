@@ -804,10 +804,11 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe fn mysqlnd_local_infile_init(
+fn mysqlnd_local_infile_init(
     mut ptr: *mut *mut ::core::ffi::c_void,
     filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut info: *mut MYSQLND_INFILE_INFO = ::core::ptr::null_mut::<MYSQLND_INFILE_INFO>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     DBG_ENTER(b"mysqlnd_local_infile_init\0" as *const u8 as *const ::core::ffi::c_char);
@@ -853,12 +854,14 @@ unsafe fn mysqlnd_local_infile_init(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mysqlnd_local_infile_read(
+fn mysqlnd_local_infile_read(
     mut ptr: *mut ::core::ffi::c_void,
     mut buf: *mut zend_uchar,
     mut buf_len: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut info: *mut MYSQLND_INFILE_INFO = ptr as *mut MYSQLND_INFILE_INFO;
     DBG_ENTER(b"mysqlnd_local_infile_read\0" as *const u8 as *const ::core::ffi::c_char);
     let mut count: ::core::ffi::c_int = _php_stream_read(
@@ -874,12 +877,14 @@ unsafe fn mysqlnd_local_infile_read(
         (*info).error_no = CR_UNKNOWN_ERROR;
     }
     return count;
+    }
 }
-unsafe fn mysqlnd_local_infile_error(
+fn mysqlnd_local_infile_error(
     mut ptr: *mut ::core::ffi::c_void,
     mut error_buf: *mut ::core::ffi::c_char,
     mut error_buf_len: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut info: *mut MYSQLND_INFILE_INFO = ptr as *mut MYSQLND_INFILE_INFO;
     DBG_ENTER(b"mysqlnd_local_infile_error\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(info.is_null()) {
@@ -906,8 +911,10 @@ unsafe fn mysqlnd_local_infile_error(
         CR_UNKNOWN_ERROR,
     );
     return 2000 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
+fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut info: *mut MYSQLND_INFILE_INFO = ptr as *mut MYSQLND_INFILE_INFO;
     if php_zend_type_core::ptr_is_present(info.is_null()) {
         if php_zend_type_core::ptr_is_present((*info).fd.is_null()) {
@@ -917,6 +924,7 @@ unsafe fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(info as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {

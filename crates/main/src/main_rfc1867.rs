@@ -537,12 +537,16 @@ use php_zend_helpers::zend_gc_addref;
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
-unsafe fn zend_llist_get_first(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
+fn zend_llist_get_first(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
+    unsafe {
     return zend_llist_get_first_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
+    }
 }
 #[inline(always)]
-unsafe fn zend_llist_get_next(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
+fn zend_llist_get_next(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
+    unsafe {
     return zend_llist_get_next_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -595,7 +599,8 @@ static php_rfc1867_basename: php_zend_helpers::SyncCell<php_rfc1867_basename_t> 
 pub static php_rfc1867_callback: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub const MAX_SIZE_OF_INDEX: usize = ::core::mem::size_of::<[::core::ffi::c_char; 12]>();
 pub const MAX_SIZE_ANONNAME: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
-unsafe fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
+fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = varname;
     let mut index: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut indexend: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -659,8 +664,10 @@ unsafe fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
         }
     }
     *s = '\0' as i32 as ::core::ffi::c_char;
+    }
 }
-unsafe fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
+fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
+    unsafe {
     normalize_protected_variable(varname);
     zend_hash_str_add_empty_element(
         &raw mut (*core_globals.as_ptr()).rfc1867_protected_variables,
@@ -669,46 +676,54 @@ unsafe fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool 
     );
     return ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
+    }
 }
-unsafe fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
+fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
+    unsafe {
     normalize_protected_variable(varname);
     return zend_hash_str_exists(
         &raw mut (*core_globals.as_ptr()).rfc1867_protected_variables,
         varname,
         strlen(varname),
     );
+    }
 }
-unsafe fn safe_php_register_variable(
+fn safe_php_register_variable(
     mut var: *mut ::core::ffi::c_char,
     mut strval: *mut ::core::ffi::c_char,
     mut val_len: size_t,
     mut track_vars_array: *mut zval,
     mut override_protection: bool,
 ) -> bool {
+    unsafe {
     if override_protection as ::core::ffi::c_int != 0 || !is_protected_variable(var) {
         php_register_variable_safe(var, strval, val_len, track_vars_array);
     }
     return ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
+    }
 }
-unsafe fn safe_php_register_variable_ex(
+fn safe_php_register_variable_ex(
     mut var: *mut ::core::ffi::c_char,
     mut val: *mut zval,
     mut track_vars_array: *mut zval,
     mut override_protection: bool,
 ) -> bool {
+    unsafe {
     if override_protection as ::core::ffi::c_int != 0 || !is_protected_variable(var) {
         php_register_variable_ex(var, val, track_vars_array);
     }
     return ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
+    }
 }
-unsafe fn register_http_post_files_variable(
+fn register_http_post_files_variable(
     mut strvar: *mut ::core::ffi::c_char,
     mut val: *mut ::core::ffi::c_char,
     mut http_post_files: *mut zval,
     mut override_protection: bool,
 ) -> bool {
+    unsafe {
     return safe_php_register_variable(
         strvar,
         val,
@@ -716,18 +731,23 @@ unsafe fn register_http_post_files_variable(
         http_post_files,
         override_protection,
     );
+    }
 }
-unsafe fn register_http_post_files_variable_ex(
+fn register_http_post_files_variable_ex(
     mut var: *mut ::core::ffi::c_char,
     mut val: *mut zval,
     mut http_post_files: *mut zval,
     mut override_protection: bool,
 ) -> bool {
+    unsafe {
     return safe_php_register_variable_ex(var, val, http_post_files, override_protection);
+    }
 }
-unsafe fn free_filename(mut el: *mut zval) {
+fn free_filename(mut el: *mut zval) {
+    unsafe {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
     zend_string_release_ex(filename as *mut zend_string, false);
+    }
 }
 pub fn destroy_uploaded_files_hash() {
     unsafe {
@@ -834,7 +854,8 @@ pub fn destroy_uploaded_files_hash() {
     }
 }
 pub const FILLUNIT: ::core::ffi::c_int = 1024 as ::core::ffi::c_int * 5 as ::core::ffi::c_int;
-unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
+fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
+    unsafe {
     let mut bytes_to_read: ::core::ffi::c_int = 0;
     let mut total_read: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut actual_read: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -878,15 +899,19 @@ unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
         bytes_to_read -= actual_read;
     }
     return total_read;
+    }
 }
-unsafe fn multipart_buffer_eof(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
+fn multipart_buffer_eof(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
+    unsafe {
     return ((*self_0).bytes_in_buffer == 0 as ::core::ffi::c_int
         && fill_buffer(self_0) < 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
+    }
 }
-unsafe fn multipart_buffer_new(
+fn multipart_buffer_new(
     mut boundary: *mut ::core::ffi::c_char,
     mut boundary_len: ::core::ffi::c_int,
 ) -> *mut multipart_buffer {
+    unsafe {
     let mut self_0: *mut multipart_buffer = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<multipart_buffer>() as size_t,
@@ -923,8 +948,10 @@ unsafe fn multipart_buffer_new(
     }
     (*self_0).input_encoding = ::core::ptr::null::<zend_encoding>();
     return self_0;
+    }
 }
-unsafe fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
+fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut line: *mut ::core::ffi::c_char = (*self_0).buf_begin;
     let mut ptr: *mut ::core::ffi::c_char = memchr(
         (*self_0).buf_begin as *const ::core::ffi::c_void,
@@ -951,27 +978,33 @@ unsafe fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_ch
         (*self_0).bytes_in_buffer = 0 as ::core::ffi::c_int;
     }
     return line;
+    }
 }
-unsafe fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
+fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = next_line(self_0);
     if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         fill_buffer(self_0);
         ptr = next_line(self_0);
     }
     return ptr;
+    }
 }
-unsafe fn php_free_hdr_entry(mut h: *mut mime_header_entry) {
+fn php_free_hdr_entry(mut h: *mut mime_header_entry) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*h).key.is_null()) {
         _efree((*h).key as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::ptr_is_present((*h).value.is_null()) {
         _efree((*h).value as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn find_boundary(
+fn find_boundary(
     mut self_0: *mut multipart_buffer,
     mut boundary: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     loop {
         line = get_line(self_0);
@@ -983,8 +1016,10 @@ unsafe fn find_boundary(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_char) -> bool {
+fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_char) -> bool {
+    unsafe {
     return strcasecmp(
         name,
         b"Content-Disposition\0" as *const u8 as *const ::core::ffi::c_char,
@@ -993,11 +1028,13 @@ unsafe fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_char) -> bool
             name,
             b"Content-Type\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0;
+    }
 }
-unsafe fn multipart_buffer_headers(
+fn multipart_buffer_headers(
     mut self_0: *mut multipart_buffer,
     mut header: *mut zend_llist,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut entry: mime_header_entry = mime_header_entry {
@@ -1107,11 +1144,13 @@ unsafe fn multipart_buffer_headers(
             return 1 as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn php_mime_get_hdr_value(
+fn php_mime_get_hdr_value(
     mut header: zend_llist,
     mut key: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut entry: *mut mime_header_entry = ::core::ptr::null_mut::<mime_header_entry>();
     if php_zend_type_core::ptr_is_absent(key.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1124,12 +1163,14 @@ unsafe fn php_mime_get_hdr_value(
         entry = zend_llist_get_next(&raw mut header) as *mut mime_header_entry;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn php_ap_getword(
+fn php_ap_getword(
     mut encoding: *const zend_encoding,
     mut line: *mut *mut ::core::ffi::c_char,
     mut stop: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut pos: *mut ::core::ffi::c_char = *line;
     let mut quote: ::core::ffi::c_char = 0;
     let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1173,12 +1214,14 @@ unsafe fn php_ap_getword(
     }
     *line = pos;
     return res;
+    }
 }
-unsafe fn substring_conf(
+fn substring_conf(
     mut start: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut quote: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut result: *mut ::core::ffi::c_char = (if false {
         if len.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
@@ -1273,11 +1316,13 @@ unsafe fn substring_conf(
     }
     *resp = '\0' as i32 as ::core::ffi::c_char;
     return result;
+    }
 }
-unsafe fn php_ap_getword_conf(
+fn php_ap_getword_conf(
     mut encoding: *const zend_encoding,
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     while php_zend_type_core::value_is_nonzero(*str as ::core::ffi::c_int)
         && *(*__ctype_b_loc()).offset(*str as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
@@ -1310,11 +1355,13 @@ unsafe fn php_ap_getword_conf(
             0 as ::core::ffi::c_char,
         );
     };
+    }
 }
-unsafe fn php_ap_basename(
+fn php_ap_basename(
     mut encoding: *const zend_encoding,
     mut path: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = strrchr(path, '\\' as i32);
     let mut s2: *mut ::core::ffi::c_char = strrchr(path, '/' as i32);
     if php_zend_type_core::ptr_is_present(s.is_null()) && php_zend_type_core::ptr_is_present(s2.is_null()) {
@@ -1333,14 +1380,16 @@ unsafe fn php_ap_basename(
         return s2;
     }
     return path;
+    }
 }
-unsafe fn php_ap_memstr(
+fn php_ap_memstr(
     mut haystack: *mut ::core::ffi::c_char,
     mut haystacklen: ::core::ffi::c_int,
     mut needle: *mut ::core::ffi::c_char,
     mut needlen: ::core::ffi::c_int,
     mut partial: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut len: ::core::ffi::c_int = haystacklen;
     let mut ptr: *mut ::core::ffi::c_char = haystack;
     loop {
@@ -1367,13 +1416,15 @@ unsafe fn php_ap_memstr(
         len -= 1;
     }
     return ptr as *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn multipart_buffer_read(
+fn multipart_buffer_read(
     mut self_0: *mut multipart_buffer,
     mut buf: *mut ::core::ffi::c_char,
     mut bytes: size_t,
     mut end: *mut ::core::ffi::c_int,
 ) -> size_t {
+    unsafe {
     let mut len: size_t = 0;
     let mut max: size_t = 0;
     let mut bound: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1428,11 +1479,13 @@ unsafe fn multipart_buffer_read(
         (*self_0).buf_begin = (*self_0).buf_begin.offset(len as isize);
     }
     return len;
+    }
 }
-unsafe fn multipart_buffer_read_body(
+fn multipart_buffer_read_body(
     mut self_0: *mut multipart_buffer,
     mut len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 5120] = [0; 5120];
     let mut out: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut total_bytes: size_t = 0 as size_t;
@@ -1478,6 +1531,7 @@ unsafe fn multipart_buffer_read_body(
     }
     *len = total_bytes;
     return out;
+    }
 }
 pub fn rfc1867_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,

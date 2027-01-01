@@ -417,11 +417,13 @@ use php_zend_helpers::zend_char_has_nul_byte;
 use php_zend_helpers::zend_string_forget_hash_val;
 
 #[inline(always)]
-unsafe fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
+fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
+    unsafe {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_delref(&mut (*s).gc);
     }
     return 1 as uint32_t;
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -741,11 +743,12 @@ pub fn php_check_open_basedir_ex(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn php_fopen_and_set_opened_path(
+fn php_fopen_and_set_opened_path(
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
+    unsafe {
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     if php_check_open_basedir(path as *mut ::core::ffi::c_char) != 0 {
         return ::core::ptr::null_mut::<FILE>();
@@ -768,6 +771,7 @@ unsafe fn php_fopen_and_set_opened_path(
         _efree(tmp as *mut ::core::ffi::c_void);
     }
     return fp;
+    }
 }
 pub fn php_fopen_primary_script(
     mut file_handle: *mut zend_file_handle,
@@ -915,7 +919,8 @@ pub fn php_fopen_primary_script(
     return SUCCESS as ::core::ffi::c_int;
     }
 }
-unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_string {
+fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_string {
+    unsafe {
     let mut realpath: *mut ::core::ffi::c_char =
         tsrm_realpath(path, ::core::ptr::null_mut::<::core::ffi::c_char>());
     if php_zend_type_core::ptr_is_absent(realpath.is_null()) {
@@ -926,6 +931,7 @@ unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_s
             as *mut zend_string;
     _efree(realpath as *mut ::core::ffi::c_void);
     return realpath_str;
+    }
 }
 pub fn php_resolve_path(
     mut filename: *const ::core::ffi::c_char,

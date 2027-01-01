@@ -867,10 +867,11 @@ fn php_firebird_classes(
     }
     return classes_array[uidx as usize];
 }
-unsafe fn php_firebird_get_token(
+fn php_firebird_get_token(
     mut begin: *mut *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> FbTokenType {
+    unsafe {
     let mut ret: FbTokenType = ttNone;
     let mut p: *const ::core::ffi::c_char = *begin;
     let fresh6 = p;
@@ -979,13 +980,15 @@ unsafe fn php_firebird_get_token(
     }
     *begin = p;
     return ret;
+    }
 }
-unsafe fn php_firebird_preprocess(
+fn php_firebird_preprocess(
     mut sql: *const zend_string,
     mut sql_out: *mut ::core::ffi::c_char,
     mut sql_out_len: *mut size_t,
     mut named_params: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut passAsIs: bool = true;
     let mut execBlock: bool = false;
     let mut pindex: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
@@ -1233,6 +1236,7 @@ unsafe fn php_firebird_preprocess(
     *sql_out_p = '\0' as i32 as ::core::ffi::c_char;
     *sql_out_len = sql_out_p.offset_from(sql_out) as ::core::ffi::c_long as size_t;
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn php_firebird_set_error(
     mut dbh: *mut pdo_dbh_t,
@@ -1357,7 +1361,8 @@ pub fn php_firebird_set_error(
     }
     }
 }
-unsafe fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
+fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if php_zend_type_core::value_is_nonzero((*H).tr) {
@@ -1417,13 +1422,15 @@ unsafe fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
     } else {
         _efree(H as *mut ::core::ffi::c_void);
     };
+    }
 }
-unsafe fn firebird_handle_preparer(
+fn firebird_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
     mut driver_options: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     let mut S: *mut pdo_firebird_stmt = ::core::ptr::null_mut::<pdo_firebird_stmt>();
@@ -1731,11 +1738,13 @@ unsafe fn firebird_handle_preparer(
         _efree(S as *mut ::core::ffi::c_void);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn firebird_handle_doer(
+fn firebird_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
+    unsafe {
     let mut current_block: u64;
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
@@ -1931,12 +1940,14 @@ unsafe fn firebird_handle_doer(
         );
     }
     return ret as zend_long;
+    }
 }
-unsafe fn firebird_handle_quoter(
+fn firebird_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
+    unsafe {
     let mut qcount: size_t = 0 as size_t;
     let mut co: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut l: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1998,11 +2009,13 @@ unsafe fn firebird_handle_quoter(
     *(&raw mut (*quoted_str).val as *mut ::core::ffi::c_char)
         .offset(quotedlen as isize) = '\0' as i32 as ::core::ffi::c_char;
     return quoted_str;
+    }
 }
-unsafe fn php_firebird_begin_transaction(
+fn php_firebird_begin_transaction(
     mut dbh: *mut pdo_dbh_t,
     mut is_auto_commit_txn: bool,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     let mut tpb: [::core::ffi::c_char; 4] = [
@@ -2066,8 +2079,10 @@ unsafe fn php_firebird_begin_transaction(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero((*H).tr) {
@@ -2080,6 +2095,7 @@ unsafe fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     (*H).in_manually_txn = true;
     return true_0 != 0;
+    }
 }
 pub fn php_firebird_commit_transaction(
     mut dbh: *mut pdo_dbh_t,
@@ -2122,7 +2138,8 @@ pub fn php_firebird_commit_transaction(
     return true_0 != 0;
     }
 }
-unsafe fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if !php_firebird_commit_transaction(dbh, false_0 != 0) {
@@ -2135,8 +2152,10 @@ unsafe fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     (*H).in_manually_txn = false;
     return true_0 != 0;
+    }
 }
-unsafe fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if isc_rollback_transaction(
@@ -2155,8 +2174,10 @@ unsafe fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn firebird_handle_manually_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+fn firebird_handle_manually_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if !php_firebird_rollback_transaction(dbh) {
@@ -2169,14 +2190,16 @@ unsafe fn firebird_handle_manually_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     (*H).in_manually_txn = false;
     return true_0 != 0;
+    }
 }
-unsafe fn php_firebird_alloc_prepare_stmt(
+fn php_firebird_alloc_prepare_stmt(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
     mut out_sqlda: *mut XSQLDA,
     mut s: *mut isc_stmt_handle,
     mut named_params: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     let mut new_sql: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2305,12 +2328,14 @@ unsafe fn php_firebird_alloc_prepare_stmt(
     }
     _efree(new_sql as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_set_attribute(
+fn pdo_firebird_set_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     let mut bval: bool = false;
@@ -2510,12 +2535,14 @@ unsafe fn pdo_firebird_set_attribute(
         _ => {}
     }
     return false_0 != 0;
+    }
 }
 pub const INFO_BUF_LEN: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
-unsafe fn php_firebird_info_cb(
+fn php_firebird_info_cb(
     mut arg: *mut ::core::ffi::c_void,
     mut s: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(arg.is_null()) {
         if *(arg as *mut ::core::ffi::c_char) != 0 {
             strlcat(
@@ -2526,12 +2553,14 @@ unsafe fn php_firebird_info_cb(
         }
         strlcat(arg as *mut ::core::ffi::c_char, s, INFO_BUF_LEN as size_t);
     }
+    }
 }
-unsafe fn pdo_firebird_get_attribute(
+fn pdo_firebird_get_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     let mut tmp: [::core::ffi::c_char; 512] = [0; 512];
@@ -2676,10 +2705,12 @@ unsafe fn pdo_firebird_get_attribute(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_firebird_check_liveness(
+fn pdo_firebird_check_liveness(
     mut dbh: *mut pdo_dbh_t,
 ) -> zend_result {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     return (if fb_ping(&raw mut (*H).isc_status as *mut ISC_STATUS, &raw mut (*H).db)
@@ -2689,12 +2720,14 @@ unsafe fn pdo_firebird_check_liveness(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-unsafe fn pdo_firebird_fetch_error_func(
+fn pdo_firebird_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
 ) {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if (*H).einfo.sqlcode != IS_NULL {
@@ -2703,13 +2736,16 @@ unsafe fn pdo_firebird_fetch_error_func(
     if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) && php_zend_type_core::value_is_nonzero((*H).einfo.errmsg_length) {
         add_next_index_stringl(info, (*H).einfo.errmsg, (*H).einfo.errmsg_length);
     }
+    }
 }
-unsafe fn pdo_firebird_in_manually_transaction(
+fn pdo_firebird_in_manually_transaction(
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     return (*H).in_manually_txn;
+    }
 }
 static firebird_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
@@ -2767,10 +2803,11 @@ static firebird_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zen
         scanner: None,
     }
 });
-unsafe fn pdo_firebird_handle_factory(
+fn pdo_firebird_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut vars: [pdo_data_src_parser; 6] = [
         pdo_data_src_parser {
             optname: b"dbname\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3246,6 +3283,7 @@ unsafe fn pdo_firebird_handle_factory(
         firebird_handle_closer(dbh);
     }
     return ret;
+    }
 }
 #[no_mangle]
 pub static pdo_firebird_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {

@@ -865,7 +865,8 @@ pub static mysqlnd_ps_fetch_functions: php_zend_helpers::SyncCell<[st_mysqlnd_pe
 pub const MYSQLND_PS_SKIP_RESULT_W_LEN: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const MYSQLND_PS_SKIP_RESULT_STR: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 #[inline]
-unsafe fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
+fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
+    unsafe {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
@@ -873,14 +874,16 @@ unsafe fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
             as *const ::core::ffi::c_char,
     );
     *row = ::core::ptr::null::<zend_uchar>();
+    }
 }
 #[inline]
-unsafe fn ps_fetch_is_packet_over_read_with_variable_length(
+fn ps_fetch_is_packet_over_read_with_variable_length(
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
     mut p: *const zend_uchar,
     mut length: ::core::ffi::c_uint,
 ) -> bool {
+    unsafe {
     if pack_len == 0 as ::core::ffi::c_uint {
         return false_0 != 0;
     }
@@ -890,25 +893,29 @@ unsafe fn ps_fetch_is_packet_over_read_with_variable_length(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn ps_fetch_is_packet_over_read_with_static_length(
+fn ps_fetch_is_packet_over_read_with_static_length(
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
     mut length: ::core::ffi::c_uint,
 ) -> bool {
+    unsafe {
     if pack_len > 0 as ::core::ffi::c_uint && length > pack_len {
         ps_fetch_over_read_error(row);
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn ps_fetch_is_length_too_short(
+fn ps_fetch_is_length_too_short(
     mut row: *mut *const zend_uchar,
     length: zend_ulong,
     min_length: ::core::ffi::c_uint,
 ) -> bool {
+    unsafe {
     if (length < min_length as zend_ulong) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -920,6 +927,7 @@ unsafe fn ps_fetch_is_length_too_short(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 pub fn ps_fetch_from_1_to_8_bytes(
     mut zv: *mut zval,
@@ -1332,52 +1340,63 @@ pub fn ps_fetch_from_1_to_8_bytes(
     *row = (*row).offset(byte_count as isize);
     }
 }
-unsafe fn ps_fetch_null(
+fn ps_fetch_null(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     (*zv).u1.type_info = IS_NULL as uint32_t;
+    }
 }
-unsafe fn ps_fetch_int8(
+fn ps_fetch_int8(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 1 as ::core::ffi::c_uint);
+    }
 }
-unsafe fn ps_fetch_int16(
+fn ps_fetch_int16(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 2 as ::core::ffi::c_uint);
+    }
 }
-unsafe fn ps_fetch_int32(
+fn ps_fetch_int32(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 4 as ::core::ffi::c_uint);
+    }
 }
-unsafe fn ps_fetch_int64(
+fn ps_fetch_int64(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 8 as ::core::ffi::c_uint);
+    }
 }
-unsafe fn ps_fetch_float(
+fn ps_fetch_float(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut fval: ::core::ffi::c_float = 0.;
     let mut dval: ::core::ffi::c_double = 0.;
     DBG_ENTER(b"ps_fetch_float\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1408,14 +1427,16 @@ unsafe fn ps_fetch_float(
     let mut __z: *mut zval = zv;
     (*__z).value.dval = dval;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
 pub const NOT_FIXED_DEC: ::core::ffi::c_int = 31 as ::core::ffi::c_int;
-unsafe fn ps_fetch_double(
+fn ps_fetch_double(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut value: ::core::ffi::c_double = 0.;
     DBG_ENTER(b"ps_fetch_double\0" as *const u8 as *const ::core::ffi::c_char);
     if ps_fetch_is_packet_over_read_with_static_length(pack_len, row, 8 as ::core::ffi::c_uint)
@@ -1437,13 +1458,15 @@ unsafe fn ps_fetch_double(
         b"value=%f\0" as *const u8 as *const ::core::ffi::c_char,
         value,
     );
+    }
 }
-unsafe fn ps_fetch_time(
+fn ps_fetch_time(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut t: st_mysqlnd_time = st_mysqlnd_time {
         year: 0,
         month: 0,
@@ -1588,13 +1611,15 @@ unsafe fn ps_fetch_time(
                 IS_STRING_EX
             }) as uint32_t;
     };
+    }
 }
-unsafe fn ps_fetch_date(
+fn ps_fetch_date(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut t: st_mysqlnd_time = st_mysqlnd_time {
         year: 0 as ::core::ffi::c_uint,
         month: 0,
@@ -1662,13 +1687,15 @@ unsafe fn ps_fetch_date(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-unsafe fn ps_fetch_datetime(
+fn ps_fetch_datetime(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut t: st_mysqlnd_time = st_mysqlnd_time {
         year: 0,
         month: 0,
@@ -1794,13 +1821,15 @@ unsafe fn ps_fetch_datetime(
                 IS_STRING_EX
             }) as uint32_t;
     };
+    }
 }
-unsafe fn ps_fetch_string(
+fn ps_fetch_string(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut p: *const zend_uchar = *row;
     let length: zend_ulong = php_mysqlnd_net_field_length(row, pack_len as size_t) as zend_ulong;
     if ps_fetch_is_packet_over_read_with_variable_length(
@@ -1830,13 +1859,15 @@ unsafe fn ps_fetch_string(
             IS_STRING_EX
         }) as uint32_t;
     *row = (*row).offset(length as isize);
+    }
 }
-unsafe fn ps_fetch_bit(
+fn ps_fetch_bit(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
+    unsafe {
     let mut p: *const zend_uchar = *row;
     let length: zend_ulong = php_mysqlnd_net_field_length(row, pack_len as size_t) as zend_ulong;
     if ps_fetch_is_packet_over_read_with_variable_length(
@@ -1849,6 +1880,7 @@ unsafe fn ps_fetch_bit(
         return;
     }
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, length as ::core::ffi::c_uint);
+    }
 }
 pub fn _mysqlnd_init_ps_fetch_subsystem() {
     unsafe {
@@ -2092,12 +2124,13 @@ pub fn _mysqlnd_init_ps_fetch_subsystem() {
         IS_STRING as ::core::ffi::c_uint;
     }
 }
-unsafe fn mysqlnd_stmt_copy_it(
+fn mysqlnd_stmt_copy_it(
     mut copies: *mut *mut zval,
     mut original: *mut zval,
     mut param_count: ::core::ffi::c_uint,
     mut current: ::core::ffi::c_uint,
 ) -> enum_func_status {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*copies).is_null()) {
         *copies = mysqlnd_allocator
             .m_ecalloc
@@ -2119,11 +2152,13 @@ unsafe fn mysqlnd_stmt_copy_it(
         return PASS;
     }
     return FAIL;
+    }
 }
-unsafe fn mysqlnd_stmt_free_copies(
+fn mysqlnd_stmt_free_copies(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(copies.is_null()) {
         let mut i: ::core::ffi::c_uint = 0;
         i = 0 as ::core::ffi::c_uint;
@@ -2135,14 +2170,16 @@ unsafe fn mysqlnd_stmt_free_copies(
             .m_efree
             .expect("non-null function pointer")(copies as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
+fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
     mut buf: *mut *mut zend_uchar,
     mut p: *mut *mut zend_uchar,
     mut buf_len: *mut size_t,
     provided_buffer: *mut zend_uchar,
     mut needed_bytes: size_t,
 ) -> enum_func_status {
+    unsafe {
     let overalloc: size_t = 5 as size_t;
     let mut left: size_t =
         (*buf_len).wrapping_sub((*p).offset_from(*buf) as ::core::ffi::c_long as size_t);
@@ -2170,12 +2207,14 @@ unsafe fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
         *p = (*buf).offset(offset as isize);
     }
     return PASS;
+    }
 }
-unsafe fn mysqlnd_stmt_execute_prepare_param_types(
+fn mysqlnd_stmt_execute_prepare_param_types(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies_param: *mut *mut zval,
     mut resend_types_next_time: *mut ::core::ffi::c_int,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut i: ::core::ffi::c_uint = 0;
     DBG_ENTER(
@@ -2250,12 +2289,14 @@ unsafe fn mysqlnd_stmt_execute_prepare_param_types(
         10500589887261299442 => return FAIL,
         _ => return PASS,
     };
+    }
 }
-unsafe fn mysqlnd_stmt_execute_store_types(
+fn mysqlnd_stmt_execute_store_types(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies: *mut zval,
     mut p: *mut *mut zend_uchar,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
     while i < (*stmt).param_count {
@@ -2296,12 +2337,14 @@ unsafe fn mysqlnd_stmt_execute_store_types(
         *p = (*p).offset(2 as ::core::ffi::c_int as isize);
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
+fn mysqlnd_stmt_execute_calculate_param_values_size(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies_param: *mut *mut zval,
     mut data_size: *mut size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut i: ::core::ffi::c_uint = 0;
     DBG_ENTER(
@@ -3107,14 +3150,16 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
         12012965996921560869 => return FAIL,
         _ => return PASS,
     };
+    }
 }
-unsafe fn mysqlnd_stmt_execute_store_param_values(
+fn mysqlnd_stmt_execute_store_param_values(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies: *mut zval,
     mut buf: *mut zend_uchar,
     mut p: *mut *mut zend_uchar,
     mut null_byte_offset: size_t,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
@@ -3270,13 +3315,15 @@ unsafe fn mysqlnd_stmt_execute_store_param_values(
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn mysqlnd_stmt_execute_store_params(
+fn mysqlnd_stmt_execute_store_params(
     mut s: *mut MYSQLND_STMT,
     mut buf: *mut *mut zend_uchar,
     mut p: *mut *mut zend_uchar,
     mut buf_len: *mut size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut stmt: *mut MYSQLND_STMT_DATA = (*s).data;
     let mut provided_buffer: *mut zend_uchar = *buf;
@@ -3425,6 +3472,7 @@ unsafe fn mysqlnd_stmt_execute_store_params(
         },
     );
     return ret;
+    }
 }
 pub fn mysqlnd_stmt_execute_generate_request(
     s: *mut MYSQLND_STMT,
@@ -3484,10 +3532,11 @@ pub fn mysqlnd_stmt_execute_generate_request(
 }
 pub const MAX_CHAR_BUF_LEN: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 #[inline]
-unsafe fn mysql_float_to_double(
+fn mysql_float_to_double(
     mut fp4: ::core::ffi::c_float,
     mut decimals: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut num_buf: [::core::ffi::c_char; 255] = [0; 255];
     if decimals < 0 as ::core::ffi::c_int {
         zend_gcvt(
@@ -3510,6 +3559,7 @@ unsafe fn mysql_float_to_double(
         &raw mut num_buf as *mut ::core::ffi::c_char,
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

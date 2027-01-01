@@ -40,9 +40,11 @@ pub type ISC_DATE = c_uint;
 
 
 /// `util-><method at vtable index>` helper.
-unsafe fn fb_util_method<T>(util: *mut c_void, index: usize) -> T {
+fn fb_util_method<T>(util: *mut c_void, index: usize) -> T {
+    unsafe {
     let vtable = *((util as *const *mut c_void).add(1)) as *const *const c_void;
     ::core::mem::transmute_copy(&*vtable.add(index))
+    }
 }
 
 

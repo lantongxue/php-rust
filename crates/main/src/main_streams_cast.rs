@@ -304,41 +304,48 @@ pub const PHP_STREAM_CAST_MASK: ::core::ffi::c_uint = PHP_STREAM_CAST_TRY_HARD
     | PHP_STREAM_CAST_INTERNAL as ::core::ffi::c_uint;
 pub const PHP_STREAM_PREFER_STDIO: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FORCE_CONVERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn stream_cookie_reader(
+extern "C" fn stream_cookie_reader(
     mut cookie: *mut ::core::ffi::c_void,
     mut buffer: *mut ::core::ffi::c_char,
     mut size: size_t,
 ) -> __ssize_t {
+    unsafe {
     let mut ret: __ssize_t = 0;
     ret = _php_stream_read(cookie as *mut php_stream, buffer, size) as __ssize_t;
     return ret;
+    }
 }
-unsafe extern "C" fn stream_cookie_writer(
+extern "C" fn stream_cookie_writer(
     mut cookie: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut size: size_t,
 ) -> __ssize_t {
+    unsafe {
     return _php_stream_write(
         cookie as *mut php_stream,
         buffer as *mut ::core::ffi::c_char,
         size,
     ) as __ssize_t;
+    }
 }
-unsafe extern "C" fn stream_cookie_seeker(
+extern "C" fn stream_cookie_seeker(
     mut cookie: *mut ::core::ffi::c_void,
     mut position: *mut off64_t,
     mut whence: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     *position =
         _php_stream_seek(cookie as *mut php_stream, *position as zend_off_t, whence) as off64_t;
     if *position == -(1 as ::core::ffi::c_int) as off64_t {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe extern "C" fn stream_cookie_closer(
+extern "C" fn stream_cookie_closer(
     mut cookie: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = cookie as *mut php_stream;
     (*stream).set_fclose_stdiocast(PHP_STREAM_FCLOSE_NONE as uint16_t as uint16_t);
     return _php_stream_free(
@@ -348,6 +355,7 @@ unsafe extern "C" fn stream_cookie_closer(
             | 64 as ::core::ffi::c_int
             | 8 as ::core::ffi::c_int,
     );
+    }
 }
 static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions_t> = php_zend_helpers::SyncStatic({
     _IO_cookie_io_functions_t {

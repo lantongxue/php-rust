@@ -844,10 +844,11 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe fn mysqlnd_mysqlnd_command_set_option_pub(
+fn mysqlnd_mysqlnd_command_set_option_pub(
     conn: *mut MYSQLND_CONN_DATA,
     option: enum_mysqlnd_server_option,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -887,10 +888,12 @@ unsafe fn mysqlnd_mysqlnd_command_set_option_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_debug_pub(
+fn mysqlnd_mysqlnd_command_debug_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -925,11 +928,13 @@ unsafe fn mysqlnd_mysqlnd_command_debug_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_init_db_pub(
+fn mysqlnd_mysqlnd_command_init_db_pub(
     conn: *mut MYSQLND_CONN_DATA,
     db: MYSQLND_CSTRING,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -967,10 +972,12 @@ unsafe fn mysqlnd_mysqlnd_command_init_db_pub(
         .set_affected_rows_to_error
         .expect("non-null function pointer")((*conn).upsert_status);
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_ping_pub(
+fn mysqlnd_mysqlnd_command_ping_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -1008,11 +1015,13 @@ unsafe fn mysqlnd_mysqlnd_command_ping_pub(
         .set_affected_rows_to_error
         .expect("non-null function pointer")((*conn).upsert_status);
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_statistics_pub(
+fn mysqlnd_mysqlnd_command_statistics_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut message: *mut *mut zend_string,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1073,12 +1082,14 @@ unsafe fn mysqlnd_mysqlnd_command_statistics_pub(
         }
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_process_kill_pub(
+fn mysqlnd_mysqlnd_command_process_kill_pub(
     conn: *mut MYSQLND_CONN_DATA,
     process_id: ::core::ffi::c_uint,
     read_response: bool,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -1138,11 +1149,13 @@ unsafe fn mysqlnd_mysqlnd_command_process_kill_pub(
         (*(*conn).m).send_close.expect("non-null function pointer")(conn);
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_refresh_pub(
+fn mysqlnd_mysqlnd_command_refresh_pub(
     conn: *mut MYSQLND_CONN_DATA,
     options: uint8_t,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -1179,10 +1192,12 @@ unsafe fn mysqlnd_mysqlnd_command_refresh_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_quit_pub(
+fn mysqlnd_mysqlnd_command_quit_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1201,11 +1216,13 @@ unsafe fn mysqlnd_mysqlnd_command_quit_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_query_pub(
+fn mysqlnd_mysqlnd_command_query_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut query: MYSQLND_CSTRING,
 ) -> enum_func_status {
+    unsafe {
     let mut send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1230,12 +1247,14 @@ unsafe fn mysqlnd_mysqlnd_command_query_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_change_user_pub(
+fn mysqlnd_mysqlnd_command_change_user_pub(
     conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
     silent: bool,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1254,10 +1273,12 @@ unsafe fn mysqlnd_mysqlnd_command_change_user_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_reap_result_pub(
+fn mysqlnd_mysqlnd_command_reap_result_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
+    unsafe {
     let state: enum_mysqlnd_connection_state =
         (*(*conn).state.m).get.expect("non-null function pointer")(&raw mut (*conn).state)
             as enum_mysqlnd_connection_state;
@@ -1286,11 +1307,13 @@ unsafe fn mysqlnd_mysqlnd_command_reap_result_pub(
         conn, ::core::ptr::null_mut::<MYSQLND_STMT>()
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_stmt_prepare_pub(
+fn mysqlnd_mysqlnd_command_stmt_prepare_pub(
     conn: *mut MYSQLND_CONN_DATA,
     query: MYSQLND_CSTRING,
 ) -> enum_func_status {
+    unsafe {
     let mut send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1309,11 +1332,13 @@ unsafe fn mysqlnd_mysqlnd_command_stmt_prepare_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_stmt_execute_pub(
+fn mysqlnd_mysqlnd_command_stmt_execute_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
 ) -> enum_func_status {
+    unsafe {
     let mut send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1332,11 +1357,13 @@ unsafe fn mysqlnd_mysqlnd_command_stmt_execute_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_stmt_fetch_pub(
+fn mysqlnd_mysqlnd_command_stmt_fetch_pub(
     conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
 ) -> enum_func_status {
+    unsafe {
     let mut send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1355,11 +1382,13 @@ unsafe fn mysqlnd_mysqlnd_command_stmt_fetch_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_stmt_reset_pub(
+fn mysqlnd_mysqlnd_command_stmt_reset_pub(
     conn: *mut MYSQLND_CONN_DATA,
     stmt_id: zend_ulong,
 ) -> enum_func_status {
+    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
@@ -1406,11 +1435,13 @@ unsafe fn mysqlnd_mysqlnd_command_stmt_reset_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_stmt_send_long_data_pub(
+fn mysqlnd_mysqlnd_command_stmt_send_long_data_pub(
     conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
 ) -> enum_func_status {
+    unsafe {
     let mut send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut ret: enum_func_status = FAIL;
@@ -1429,11 +1460,13 @@ unsafe fn mysqlnd_mysqlnd_command_stmt_send_long_data_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_stmt_close_pub(
+fn mysqlnd_mysqlnd_command_stmt_close_pub(
     conn: *mut MYSQLND_CONN_DATA,
     stmt_id: zend_ulong,
 ) -> enum_func_status {
+    unsafe {
     let mut send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
         (*(*conn).payload_decoder_factory).m.send_command;
     let mut cmd_buf: [zend_uchar; 4] = [0; 4];
@@ -1464,13 +1497,15 @@ unsafe fn mysqlnd_mysqlnd_command_stmt_close_pub(
         conn as *mut ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_enable_ssl_pub(
+fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     conn: *mut MYSQLND_CONN_DATA,
     client_capabilities: size_t,
     server_capabilities: size_t,
     charset_no: ::core::ffi::c_uint,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut ret: enum_func_status = FAIL;
     let mut auth_packet: MYSQLND_PACKET_AUTH = st_mysqlnd_packet_auth {
@@ -1824,14 +1859,16 @@ unsafe fn mysqlnd_mysqlnd_command_enable_ssl_pub(
         );
     }
     return ret;
+    }
 }
-unsafe fn mysqlnd_mysqlnd_command_handshake_pub(
+fn mysqlnd_mysqlnd_command_handshake_pub(
     conn: *mut MYSQLND_CONN_DATA,
     username: MYSQLND_CSTRING,
     password: MYSQLND_CSTRING,
     database: MYSQLND_CSTRING,
     client_flags: size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut read_charset: *const MYSQLND_CHARSET = ::core::ptr::null::<MYSQLND_CHARSET>();
     let user: *const ::core::ffi::c_char = username.s;
     let passwd: *const ::core::ffi::c_char = password.s;
@@ -2017,6 +2054,7 @@ unsafe fn mysqlnd_mysqlnd_command_handshake_pub(
         );
     }
     return FAIL;
+    }
 }
 #[no_mangle]
 pub static mysqlnd_mysqlnd_command_methods: php_zend_helpers::SyncCell<st_mysqlnd_command_methods> = php_zend_helpers::SyncCell::new({
