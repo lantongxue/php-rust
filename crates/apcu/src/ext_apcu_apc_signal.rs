@@ -272,22 +272,25 @@ static apc_signal_info: php_zend_helpers::SyncCell<apc_signal_info_t> = php_zend
     installed: 0 as ::core::ffi::c_int,
     prev: ::core::ptr::null::<*mut apc_signal_entry_t>() as *mut *mut apc_signal_entry_t,
 });
-unsafe fn apc_core_unmap(
+fn apc_core_unmap(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*apc_user_cache.as_ptr()).is_null()) {
         apc_sma_detach((*apc_user_cache.get()).sma);
     }
     apc_rehandle_signal(signo, siginfo, context);
     kill(getpid(), signo);
+    }
 }
-unsafe fn apc_rehandle_signal(
+fn apc_rehandle_signal(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut p_sig: apc_signal_entry_t = apc_signal_entry_t {
         signo: 0 as ::core::ffi::c_int,
@@ -320,11 +323,13 @@ unsafe fn apc_rehandle_signal(
         }
         i += 1;
     }
+    }
 }
-unsafe fn apc_register_signal(
+fn apc_register_signal(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_25 {
             sa_handler: None,
@@ -556,6 +561,7 @@ unsafe fn apc_register_signal(
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
 pub fn apc_set_signals() {
     unsafe {

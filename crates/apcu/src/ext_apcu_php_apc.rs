@@ -456,11 +456,12 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe fn zend_symtable_add_new(
+fn zend_symtable_add_new(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut idx: zend_ulong = 0;
     if _zend_handle_numeric_str(
         &raw mut (*key).val as *mut ::core::ffi::c_char,
@@ -471,6 +472,7 @@ unsafe fn zend_symtable_add_new(
     } else {
         return zend_hash_add_new(ht, key, pData)
     };
+    }
 }
 use php_zend_helpers::zend_string_addref;
 
@@ -561,7 +563,7 @@ pub fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
     (*apcu_globals_0).entry_level = 0 as ::core::ffi::c_uint;
     }
 }
-unsafe fn OnUpdateExpungeThreshold(
+fn OnUpdateExpungeThreshold(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -569,6 +571,7 @@ unsafe fn OnUpdateExpungeThreshold(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_double = zend_strtod(
         &raw mut (*new_value).val as *mut ::core::ffi::c_char,
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
@@ -587,8 +590,9 @@ unsafe fn OnUpdateExpungeThreshold(
     }
     (*apcu_globals.as_ptr()).expunge_threshold = s;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateShmSize(
+fn OnUpdateShmSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -596,6 +600,7 @@ unsafe fn OnUpdateShmSize(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
     if php_zend_type_core::value_is_nonpositive(s) {
         return FAILURE as ::core::ffi::c_int;
@@ -611,8 +616,9 @@ unsafe fn OnUpdateShmSize(
     }
     (*apcu_globals.as_ptr()).shm_size = s;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateMmapHugepageSize(
+fn OnUpdateMmapHugepageSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -620,6 +626,7 @@ unsafe fn OnUpdateMmapHugepageSize(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: zend_long = 0;
     s = zend_ini_parse_quantity_warn(new_value, (*entry).name);
     if php_zend_type_core::value_is_negative(s) {
@@ -642,6 +649,7 @@ unsafe fn OnUpdateMmapHugepageSize(
     }
     (*apcu_globals.as_ptr()).mmap_hugepage_size = s;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 15]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -914,7 +922,8 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 15]> =
         },
     ]);
 
-unsafe fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
+fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -996,6 +1005,7 @@ unsafe fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub fn zm_startup_apcu(
     mut type_0: ::core::ffi::c_int,
@@ -1280,10 +1290,11 @@ pub fn zm_startup_apcu(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_apcu(
+fn zm_shutdown_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_string_release(apc_str_access_time.get() as *mut zend_string);
     zend_string_release(apc_str_creation_time.get() as *mut zend_string);
     zend_string_release(apc_str_deletion_time.get() as *mut zend_string);
@@ -1312,6 +1323,7 @@ unsafe fn zm_shutdown_apcu(
     apc_iterator_shutdown(module_number);
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
 pub fn zm_activate_apcu(
     mut type_0: ::core::ffi::c_int,
@@ -1728,11 +1740,12 @@ pub fn php_apc_update(
     );
     }
 }
-unsafe fn apc_store_helper(
+fn apc_store_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     exclusive: zend_bool,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ttl: zend_long = 0 as zend_long;
@@ -1972,6 +1985,7 @@ unsafe fn apc_store_helper(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 pub fn zif_apcu_enabled(
     mut execute_data: *mut zend_execute_data,
@@ -2012,16 +2026,18 @@ pub fn zif_apcu_add(
     apc_store_helper(execute_data, return_value, true);
     }
 }
-unsafe fn php_inc_updater(
+fn php_inc_updater(
     mut cache: *mut apc_cache_t,
     mut entry: *mut zend_long,
     mut data: *mut ::core::ffi::c_void,
 ) -> zend_bool {
+    unsafe {
     let mut args: *mut php_inc_updater_args = data as *mut php_inc_updater_args;
     let fresh0 = entry;
     let fresh1 = (*args).step;
     (*args).rval = ::core::sync::atomic::AtomicI64::from_ptr(fresh0).fetch_add(fresh1, ::core::sync::atomic::Ordering::SeqCst) + fresh1;
     return true;
+    }
 }
 pub fn zif_apcu_inc(
     mut execute_data: *mut zend_execute_data,
@@ -2523,15 +2539,17 @@ pub fn zif_apcu_dec(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-unsafe fn php_cas_updater(
+fn php_cas_updater(
     mut cache: *mut apc_cache_t,
     mut entry: *mut zend_long,
     mut data: *mut ::core::ffi::c_void,
 ) -> zend_bool {
+    unsafe {
     let mut vals: *mut zend_long = data as *mut zend_long;
     let mut old: zend_long = *vals.offset(0 as ::core::ffi::c_int as isize);
     let mut new: zend_long = *vals.offset(1 as ::core::ffi::c_int as isize);
     return ::core::sync::atomic::AtomicI64::from_ptr(entry).compare_exchange(old, new, ::core::sync::atomic::Ordering::SeqCst, ::core::sync::atomic::Ordering::SeqCst).is_ok();
+    }
 }
 pub fn zif_apcu_cas(
     mut execute_data: *mut zend_execute_data,

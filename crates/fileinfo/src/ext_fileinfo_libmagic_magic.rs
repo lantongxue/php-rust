@@ -396,11 +396,12 @@ pub unsafe extern "C" fn magic_stream(
     }
     return file_or_stream(ms, ::core::ptr::null::<::core::ffi::c_char>(), stream);
 }
-unsafe fn file_or_stream(
+fn file_or_stream(
     mut ms: *mut magic_set,
     mut inname: *const ::core::ffi::c_char,
     mut stream: *mut php_stream,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
             st_dev: 0,
@@ -857,6 +858,7 @@ unsafe fn file_or_stream(
     } else {
         ::core::ptr::null::<::core::ffi::c_char>()
     };
+    }
 }
 pub const SLOP: usize = (1 as usize)
     .wrapping_add(::core::mem::size_of::<VALUETYPE>() as usize);

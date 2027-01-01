@@ -416,10 +416,11 @@ static clsid2desc: php_zend_helpers::SyncStatic<[cv; 2]> = php_zend_helpers::Syn
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ]);
-unsafe fn cdf_clsid_to_mime(
+fn cdf_clsid_to_mime(
     mut clsid: *const uint64_t,
     mut cv: *const cv,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while !(*cv.offset(i as isize)).mime.is_null() {
@@ -433,11 +434,13 @@ unsafe fn cdf_clsid_to_mime(
         i = i.wrapping_add(1);
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
-unsafe fn cdf_app_to_mime(
+fn cdf_app_to_mime(
     mut vbuf: *const ::core::ffi::c_char,
     mut nv: *const nv,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut i: size_t = 0;
     let mut rv: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut vbuf_lower: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -466,13 +469,15 @@ unsafe fn cdf_app_to_mime(
     }
     _efree(vbuf_lower as *mut ::core::ffi::c_void);
     return rv;
+    }
 }
-unsafe fn cdf_file_property_info(
+fn cdf_file_property_info(
     mut ms: *mut magic_set,
     mut info: *const cdf_property_info_t,
     mut count: size_t,
     mut root_storage: *const cdf_directory_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     let mut tp: cdf_timestamp_t = 0;
     let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
@@ -710,12 +715,14 @@ unsafe fn cdf_file_property_info(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cdf_file_catalog(
+fn cdf_file_catalog(
     mut ms: *mut magic_set,
     mut h: *const cdf_header_t,
     mut sst: *const cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut cat: *mut cdf_catalog_t = ::core::ptr::null_mut::<cdf_catalog_t>();
     let mut i: size_t = 0;
     let mut buf: [::core::ffi::c_char; 256] = [0; 256];
@@ -767,13 +774,15 @@ unsafe fn cdf_file_catalog(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cdf_file_summary_info(
+fn cdf_file_summary_info(
     mut ms: *mut magic_set,
     mut h: *const cdf_header_t,
     mut sst: *const cdf_stream_t,
     mut root_storage: *const cdf_directory_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut si: cdf_summary_info_header_t = cdf_summary_info_header_t {
         si_byte_order: 0,
         si_zero: 0,
@@ -880,8 +889,9 @@ unsafe fn cdf_file_summary_info(
     m = cdf_file_property_info(ms, info, count, root_storage);
     _efree(info as *mut ::core::ffi::c_void);
     return if m == -(1 as ::core::ffi::c_int) { -(2 as ::core::ffi::c_int) } else { m };
+    }
 }
-unsafe fn cdf_file_catalog_info(
+fn cdf_file_catalog_info(
     mut ms: *mut magic_set,
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
@@ -891,6 +901,7 @@ unsafe fn cdf_file_catalog_info(
     mut dir: *const cdf_dir_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = cdf_read_user_stream(
         info,
@@ -910,8 +921,9 @@ unsafe fn cdf_file_catalog_info(
         return -(1 as ::core::ffi::c_int);
     }
     return i;
+    }
 }
-unsafe fn cdf_check_summary_info(
+fn cdf_check_summary_info(
     mut ms: *mut magic_set,
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
@@ -923,6 +935,7 @@ unsafe fn cdf_check_summary_info(
     mut root_storage: *const cdf_directory_t,
     mut expn: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut str: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut d: *mut cdf_directory_t = ::core::ptr::null_mut::<cdf_directory_t>();
@@ -983,6 +996,7 @@ unsafe fn cdf_check_summary_info(
         i = cdf_file_catalog_info(ms, info, h, sat, ssat, sst, dir, scn);
     }
     return i;
+    }
 }
 static sectioninfo: php_zend_helpers::SyncCell<[sinfo; 6]> = php_zend_helpers::SyncCell::new([
     sinfo {
@@ -1094,10 +1108,11 @@ static sectioninfo: php_zend_helpers::SyncCell<[sinfo; 6]> = php_zend_helpers::S
         ],
     },
 ]);
-unsafe fn cdf_file_dir_info(
+fn cdf_file_dir_info(
     mut ms: *mut magic_set,
     mut dir: *const cdf_dir_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sd: size_t = 0;
     let mut j: size_t = 0;
     sd = 0 as size_t;
@@ -1142,6 +1157,7 @@ unsafe fn cdf_file_dir_info(
         }
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_trycdf(

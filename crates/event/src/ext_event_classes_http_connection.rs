@@ -285,7 +285,8 @@ use php_zend_helpers::php_event_base_zval_copy;
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe fn get_base(mut evcon: *mut php_event_http_conn_t) -> *mut event_base {
+fn get_base(mut evcon: *mut php_event_http_conn_t) -> *mut event_base {
+    unsafe {
     if evcon.is_null() {
         return ::core::ptr::null_mut::<event_base>();
     }
@@ -293,11 +294,13 @@ unsafe fn get_base(mut evcon: *mut php_event_http_conn_t) -> *mut event_base {
         return ::core::ptr::null_mut::<event_base>();
     }
     return evhttp_connection_get_base((*evcon).conn);
+    }
 }
-unsafe fn _conn_close_cb(
+fn _conn_close_cb(
     mut conn: *mut evhttp_connection,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut evcon: *mut php_event_http_conn_t = arg as *mut php_event_http_conn_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -404,6 +407,7 @@ unsafe fn _conn_close_cb(
         (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
 pub fn zim_EventHttpConnection___construct(
     mut execute_data: *mut zend_execute_data,

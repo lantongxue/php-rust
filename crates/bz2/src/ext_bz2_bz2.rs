@@ -516,7 +516,7 @@ use php_zend_helpers::zend_string_safe_falloc;
 use php_zend_helpers::zend_string_init;
 
 #[inline(always)]
-unsafe fn zend_string_safe_frealloc(
+fn zend_string_safe_frealloc(
     mut s: *mut zend_string,
     mut n: size_t,
     mut m: size_t,
@@ -524,6 +524,7 @@ unsafe fn zend_string_safe_frealloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_refcount(&(*s).gc) == 1 as uint32_t {
@@ -597,16 +598,18 @@ unsafe fn zend_string_safe_frealloc(
         zend_gc_delref(&mut (*s).gc);
     }
     return ret;
+    }
 }
 use php_zend_helpers::zend_string_efree;
 
 #[inline(always)]
-unsafe fn php_stream_zend_parse_arg_into_stream(
+fn php_stream_zend_parse_arg_into_stream(
     mut arg: *mut zval,
     mut destination_stream_ptr: *mut *mut php_stream,
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
     {
         let mut res: *mut zend_resource = (*arg).value.res;
@@ -632,6 +635,7 @@ unsafe fn php_stream_zend_parse_arg_into_stream(
         return false_0 != 0
     }
     return true_0 != 0;
+    }
 }
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -676,11 +680,12 @@ pub static bz2_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_bz2iop_read(
+fn php_bz2iop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut self_0: *mut php_bz2_stream_data_t = (*stream).abstract_0
         as *mut php_bz2_stream_data_t;
     let mut ret: size_t = 0 as size_t;
@@ -714,12 +719,14 @@ unsafe fn php_bz2iop_read(
         }
     }
     return ret as ssize_t;
+    }
 }
-unsafe fn php_bz2iop_write(
+fn php_bz2iop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut wrote: size_t = 0 as size_t;
     let mut self_0: *mut php_bz2_stream_data_t = (*stream).abstract_0
         as *mut php_bz2_stream_data_t;
@@ -751,11 +758,13 @@ unsafe fn php_bz2iop_write(
         }
     }
     return wrote as ssize_t;
+    }
 }
-unsafe fn php_bz2iop_close(
+fn php_bz2iop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_bz2_stream_data_t = (*stream).abstract_0
         as *mut php_bz2_stream_data_t;
     let mut ret: ::core::ffi::c_int = EOF;
@@ -785,13 +794,16 @@ unsafe fn php_bz2iop_close(
     }
     _efree(self_0 as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
-unsafe fn php_bz2iop_flush(
+fn php_bz2iop_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_bz2_stream_data_t = (*stream).abstract_0
         as *mut php_bz2_stream_data_t;
     return BZ2_bzflush((*self_0).bz_file);
+    }
 }
 pub static php_stream_bz2io_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -818,10 +830,11 @@ pub static php_stream_bz2io_ops: php_zend_helpers::SyncStatic<php_stream_ops> = 
         set_option: None,
     }
 });
-unsafe fn php_bz2_bzdopen(
+fn php_bz2_bzdopen(
     mut fd: php_socket_t,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut dup_fd: ::core::ffi::c_int = dup(fd);
     if dup_fd == -(1 as ::core::ffi::c_int) {
         return NULL_0 as *mut ::core::ffi::c_void;
@@ -831,6 +844,7 @@ unsafe fn php_bz2_bzdopen(
         close(dup_fd);
     }
     return bz;
+    }
 }
 pub fn _php_stream_bz2open_from_BZFILE(
     mut bz: *mut ::core::ffi::c_void,
@@ -1098,10 +1112,11 @@ pub fn zm_startup_bz2(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_bz2(
+fn zm_shutdown_bz2(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_unregister_url_stream_wrapper(
         b"compress.bzip2\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1109,8 +1124,10 @@ unsafe fn zm_shutdown_bz2(
         b"bzip2.*\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return SUCCESS;
+    }
 }
-unsafe fn zm_info_bz2(mut zend_module: *mut zend_module_entry) {
+fn zm_info_bz2(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1133,6 +1150,7 @@ unsafe fn zm_info_bz2(mut zend_module: *mut zend_module_entry) {
         BZ2_bzlibVersion() as *mut ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_bzread(
     mut execute_data: *mut zend_execute_data,
@@ -1752,11 +1770,12 @@ pub fn zif_bzdecompress(
     BZ2_bzDecompressEnd(&raw mut bzs);
     }
 }
-unsafe fn php_bz2_error(
+fn php_bz2_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut opt: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut errstr: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -1890,6 +1909,7 @@ unsafe fn php_bz2_error(
         }
         _ => {}
     };
+    }
 }
 pub const PHP_BZ2_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_bzopen: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([

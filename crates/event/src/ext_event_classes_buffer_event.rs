@@ -449,17 +449,20 @@ use php_zend_helpers::php_event_release_base;
 use php_zend_helpers::php_event_base_zval_copy;
 
 #[inline(always)]
-pub(crate) unsafe fn php_event_base_zval_release(mut zv: *mut zval) {
+pub(crate) fn php_event_base_zval_release(mut zv: *mut zval) {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT {
         let mut base_obj: *mut zend_object = (*zv).value.obj as *mut zend_object;
         (*zv).u1.type_info = IS_UNDEF as uint32_t;
         php_event_release_base(base_obj);
     }
+    }
 }
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_base {
+fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_base {
+    unsafe {
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     if bev.is_null() {
         return ::core::ptr::null_mut::<event_base>();
@@ -479,25 +482,29 @@ unsafe fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_base {
         return ::core::ptr::null_mut::<event_base>();
     }
     return (*b).base;
+    }
 }
 #[inline(always)]
-unsafe fn call_function(
+fn call_function(
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,
     mut bev: *mut php_event_bevent_t,
 ) {
+    unsafe {
     let mut base: *mut event_base = get_base(bev);
     if base.is_null() {
         return;
     }
     php_event_call_or_break(base, fci, fcc, None, NULL);
+    }
 }
 #[inline(always)]
-unsafe fn bevent_rw_cb(
+fn bevent_rw_cb(
     mut bevent: *mut bufferevent,
     mut bev: *mut php_event_bevent_t,
     mut pcb: *mut php_event_callback_t,
 ) {
+    unsafe {
     let mut argv: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -598,26 +605,32 @@ unsafe fn bevent_rw_cb(
                 as *mut zval,
         );
     }
+    }
 }
-unsafe fn bevent_read_cb(
+fn bevent_read_cb(
     mut bevent: *mut bufferevent,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
     bevent_rw_cb(bevent, bev, &raw mut (*bev).cb_read);
+    }
 }
-unsafe fn bevent_write_cb(
+fn bevent_write_cb(
     mut bevent: *mut bufferevent,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
     bevent_rw_cb(bevent, bev, &raw mut (*bev).cb_write);
+    }
 }
-unsafe fn bevent_event_cb(
+fn bevent_event_cb(
     mut bevent: *mut bufferevent,
     mut events: ::core::ffi::c_short,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -730,6 +743,7 @@ unsafe fn bevent_event_cb(
             (&raw mut argv as *mut zval).offset(2 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
+    }
     }
 }
 #[inline(always)]

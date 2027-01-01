@@ -549,9 +549,10 @@ fn enchant_broker_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut enchant_broker;
 }
-unsafe fn enchant_broker_create_object(
+fn enchant_broker_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut enchant_broker = zend_object_alloc(
         ::core::mem::size_of::<enchant_broker>() as size_t,
         class_type,
@@ -559,6 +560,7 @@ unsafe fn enchant_broker_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
 pub static enchant_dict_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -598,9 +600,10 @@ fn enchant_dict_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut enchant_dict;
 }
-unsafe fn enchant_dict_create_object(
+fn enchant_dict_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut enchant_dict = zend_object_alloc(
         ::core::mem::size_of::<enchant_dict>() as size_t,
         class_type,
@@ -608,6 +611,7 @@ unsafe fn enchant_dict_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
 pub static enchant_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -642,12 +646,13 @@ pub static enchant_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn enumerate_providers_fn(
+fn enumerate_providers_fn(
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,
     file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut zdesc: *mut zval = ud as *mut zval;
     let mut tmp_array: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -682,14 +687,16 @@ unsafe fn enumerate_providers_fn(
         file,
     );
     add_next_index_zval(zdesc, &raw mut tmp_array);
+    }
 }
-unsafe fn describe_dict_fn(
+fn describe_dict_fn(
     lang: *const ::core::ffi::c_char,
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,
     file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut zdesc: *mut zval = ud as *mut zval;
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -707,14 +714,16 @@ unsafe fn describe_dict_fn(
     add_assoc_string(zdesc, b"name\0" as *const u8 as *const ::core::ffi::c_char, name);
     add_assoc_string(zdesc, b"desc\0" as *const u8 as *const ::core::ffi::c_char, desc);
     add_assoc_string(zdesc, b"file\0" as *const u8 as *const ::core::ffi::c_char, file);
+    }
 }
-unsafe fn php_enchant_list_dicts_fn(
+fn php_enchant_list_dicts_fn(
     lang_tag: *const ::core::ffi::c_char,
     provider_name: *const ::core::ffi::c_char,
     provider_desc: *const ::core::ffi::c_char,
     provider_file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut zdesc: *mut zval = ud as *mut zval;
     let mut tmp_array: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -754,16 +763,20 @@ unsafe fn php_enchant_list_dicts_fn(
         provider_file,
     );
     add_next_index_zval(zdesc, &raw mut tmp_array);
+    }
 }
-unsafe fn php_enchant_broker_free(mut object: *mut zend_object) {
+fn php_enchant_broker_free(mut object: *mut zend_object) {
+    unsafe {
     let mut broker: *mut enchant_broker = enchant_broker_from_obj(object);
     if php_zend_type_core::ptr_is_present((*broker).pbroker.is_null()) {
         enchant_broker_free((*broker).pbroker);
         (*broker).pbroker = ::core::ptr::null_mut::<EnchantBroker>();
     }
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_enchant_dict_free(mut object: *mut zend_object) {
+fn php_enchant_dict_free(mut object: *mut zend_object) {
+    unsafe {
     let mut dict: *mut enchant_dict = enchant_dict_from_obj(object);
     if php_zend_type_core::ptr_is_present((*dict).pdict.is_null()) {
         let mut broker: *mut enchant_broker = enchant_broker_from_obj(
@@ -777,6 +790,7 @@ unsafe fn php_enchant_dict_free(mut object: *mut zend_object) {
         (*dict).pdict = ::core::ptr::null_mut::<EnchantDict>();
     }
     zend_object_std_dtor(object);
+    }
 }
 pub fn zm_startup_enchant(
     mut type_0: ::core::ffi::c_int,
@@ -827,13 +841,15 @@ pub fn zm_startup_enchant(
     return SUCCESS;
     }
 }
-unsafe fn __enumerate_providers_fn(
+fn __enumerate_providers_fn(
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,
     file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     php_info_print_table_row(3 as ::core::ffi::c_int, name, desc, file);
+    }
 }
 pub fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
     unsafe {
@@ -4179,7 +4195,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 26]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     let mut const_ENCHANT_MYSPELL: *mut zend_constant = zend_register_long_constant(
         b"ENCHANT_MYSPELL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
@@ -4596,8 +4613,10 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh13 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
+    }
 }
-unsafe fn register_class_EnchantBroker() -> *mut zend_class_entry {
+fn register_class_EnchantBroker() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4756,8 +4775,10 @@ unsafe fn register_class_EnchantBroker() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_EnchantDictionary() -> *mut zend_class_entry {
+fn register_class_EnchantDictionary() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4916,6 +4937,7 @@ unsafe fn register_class_EnchantDictionary() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

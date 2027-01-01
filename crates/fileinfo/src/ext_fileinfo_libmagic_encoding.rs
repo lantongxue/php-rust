@@ -545,12 +545,13 @@ static text_chars: [::core::ffi::c_char; 256] = [
     I as ::core::ffi::c_char,
     I as ::core::ffi::c_char,
 ];
-unsafe fn looks_ascii(
+fn looks_ascii(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     *ulen = 0 as size_t;
     i = 0 as size_t;
@@ -566,13 +567,15 @@ unsafe fn looks_ascii(
         i = i.wrapping_add(1);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn looks_latin1(
+fn looks_latin1(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     *ulen = 0 as size_t;
     i = 0 as size_t;
@@ -588,13 +591,15 @@ unsafe fn looks_latin1(
         i = i.wrapping_add(1);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn looks_extended(
+fn looks_extended(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     *ulen = 0 as size_t;
     i = 0 as size_t;
@@ -612,6 +617,7 @@ unsafe fn looks_extended(
         i = i.wrapping_add(1);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const XX: ::core::ffi::c_int = 0xf1 as ::core::ffi::c_int;
 pub const AS: ::core::ffi::c_int = 0xf0 as ::core::ffi::c_int;
@@ -1037,12 +1043,13 @@ pub fn file_looks_utf8(
     };
     }
 }
-unsafe fn looks_utf8_with_BOM(
+fn looks_utf8_with_BOM(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if nbytes > 3 as size_t
         && *buf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0xef as ::core::ffi::c_int
@@ -1060,13 +1067,15 @@ unsafe fn looks_utf8_with_BOM(
     } else {
         return -(1 as ::core::ffi::c_int)
     };
+    }
 }
-unsafe fn looks_utf7(
+fn looks_utf7(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if nbytes > 4 as size_t
         && *buf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '+' as i32
@@ -1087,13 +1096,15 @@ unsafe fn looks_utf7(
     } else {
         return -(1 as ::core::ffi::c_int)
     };
+    }
 }
-unsafe fn looks_ucs16(
+fn looks_ucs16(
     mut bf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut bigend: ::core::ffi::c_int = 0;
     let mut hi: uint32_t = 0;
     let mut i: size_t = 0;
@@ -1166,13 +1177,15 @@ unsafe fn looks_ucs16(
         i = i.wrapping_add(2 as size_t);
     }
     return 1 as ::core::ffi::c_int + bigend;
+    }
 }
-unsafe fn looks_ucs32(
+fn looks_ucs32(
     mut bf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut bigend: ::core::ffi::c_int = 0;
     let mut i: size_t = 0;
     if nbytes < 4 as size_t {
@@ -1241,6 +1254,7 @@ unsafe fn looks_ucs32(
         i = i.wrapping_add(4 as size_t);
     }
     return 1 as ::core::ffi::c_int + bigend;
+    }
 }
 static ebcdic_to_ascii: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1500,16 +1514,18 @@ static ebcdic_to_ascii: [::core::ffi::c_uchar; 256] = [
     254 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     255 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe fn from_ebcdic(
+fn from_ebcdic(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut out: *mut ::core::ffi::c_uchar,
 ) {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < nbytes {
         *out.wrapping_offset(i as isize) = ebcdic_to_ascii[*buf.wrapping_offset(i as isize) as usize];
         i = i.wrapping_add(1);
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

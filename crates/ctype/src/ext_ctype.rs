@@ -283,7 +283,8 @@ pub static ctype_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn zm_info_ctype(mut zend_module: *mut zend_module_entry) {
+fn zm_info_ctype(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -291,15 +292,17 @@ unsafe fn zm_info_ctype(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 #[inline(never)]
-unsafe fn ctype_fallback(
+fn ctype_fallback(
     mut c: *mut zval,
     mut return_value: *mut zval,
     mut iswhat: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     mut allow_digits: bool,
     mut allow_minus: bool,
 ) {
+    unsafe {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_DEPRECATED,
@@ -331,6 +334,7 @@ unsafe fn ctype_fallback(
         }
         crate::ctype_core::Fallback::False => IS_FALSE,
     }) as uint32_t;
+    }
 }
 pub fn zif_ctype_alnum(
     mut execute_data: *mut zend_execute_data,

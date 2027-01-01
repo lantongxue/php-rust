@@ -40,7 +40,8 @@ pub const IPC_CREAT: ::core::ffi::c_int = 0o1000 as ::core::ffi::c_int;
 pub const IPC_RMID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IPC_PRIVATE: __key_t = 0 as ::core::ffi::c_int;
 pub const SHM_A: ::core::ffi::c_int = 0o222 as ::core::ffi::c_int;
-unsafe fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
+fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
+    unsafe {
     let mut shmid: ::core::ffi::c_int = 0;
     let mut oflag: ::core::ffi::c_int = 0;
     let mut key: key_t = IPC_PRIVATE;
@@ -58,9 +59,12 @@ unsafe fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
         );
     }
     return shmid;
+    }
 }
-unsafe fn apc_shm_destroy(mut shmid: ::core::ffi::c_int) {
+fn apc_shm_destroy(mut shmid: ::core::ffi::c_int) {
+    unsafe {
     shmctl(shmid, IPC_RMID, ::core::ptr::null_mut::<shmid_ds>());
+    }
 }
 pub fn apc_shm_attach(mut size: size_t) -> *mut ::core::ffi::c_void {
     unsafe {

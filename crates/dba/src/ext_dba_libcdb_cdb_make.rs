@@ -287,21 +287,24 @@ pub struct cdb_make {
 }
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CDB_HPLIST: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-unsafe fn cdb_make_write(
+fn cdb_make_write(
     mut c: *mut cdb_make,
     mut buf: *mut ::core::ffi::c_char,
     mut sz: uint32,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return if _php_stream_write((*c).fp, buf, sz as size_t) == sz as ssize_t {
         0 as ::core::ffi::c_int
     } else {
         -(1 as ::core::ffi::c_int)
     };
+    }
 }
-unsafe fn cdb_posplus(
+fn cdb_posplus(
     mut c: *mut cdb_make,
     mut len: uint32,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut newpos: uint32 = (*c).pos.wrapping_add(len);
     if newpos < len {
         *__errno_location() = ENOMEM;
@@ -309,6 +312,7 @@ unsafe fn cdb_posplus(
     }
     (*c).pos = newpos;
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdb_make_start(

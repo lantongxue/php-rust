@@ -566,7 +566,7 @@ pub unsafe extern "C" fn file_softmagic(
     }
     return rv;
 }
-unsafe fn match_0(
+fn match_0(
     mut ms: *mut magic_set,
     mut magic: *mut magic,
     mut nmagic: size_t,
@@ -583,6 +583,7 @@ unsafe fn match_0(
     mut returnval: *mut ::core::ffi::c_int,
     mut found_match: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut magindex: uint32_t = 0 as uint32_t;
     let mut cont_level: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
@@ -970,12 +971,14 @@ unsafe fn match_0(
         magindex = magindex.wrapping_add(1);
     }
     return *returnval;
+    }
 }
 pub const FLT: ::core::ffi::c_int = STRING_BINTEST | STRING_TEXTTEST;
-unsafe fn check_fmt(
+fn check_fmt(
     mut ms: *mut magic_set,
     mut fmt: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pce: *mut pcre_cache_entry = ::core::ptr::null_mut::<pcre_cache_entry>();
     let mut rv: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut pattern: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1011,13 +1014,15 @@ unsafe fn check_fmt(
     }
     zend_string_release_ex(pattern as *mut zend_string, false);
     return rv;
+    }
 }
-unsafe fn varexpand(
+fn varexpand(
     mut ms: *mut magic_set,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ptr: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut sptr: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -1090,11 +1095,13 @@ unsafe fn varexpand(
     memcpy(buf as *mut ::core::ffi::c_void, sptr as *const ::core::ffi::c_void, l);
     *buf.offset(l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mprint(
+fn mprint(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut v: uint64_t = 0;
     let mut vf: ::core::ffi::c_float = 0.;
     let mut vd: ::core::ffi::c_double = 0.;
@@ -1604,14 +1611,16 @@ unsafe fn mprint(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn moffset(
+fn moffset(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut b: *const buffer,
     mut offset: size_t,
     mut op: *mut int32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut nbytes: size_t = (*b).flen;
     let mut o: int32_t = 0;
     match (*m).type_0 as ::core::ffi::c_int {
@@ -1753,8 +1762,10 @@ unsafe fn moffset(
     }
     *op = o;
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_t {
+fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_t {
+    unsafe {
     v = (v >> 0 as ::core::ffi::c_int & 0x7f as uint32_t) << 0 as ::core::ffi::c_int
         | (v >> 8 as ::core::ffi::c_int & 0x7f as uint32_t) << 7 as ::core::ffi::c_int
         | (v >> 16 as ::core::ffi::c_int & 0x7f as uint32_t) << 14 as ::core::ffi::c_int
@@ -1767,6 +1778,7 @@ unsafe fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_t {
         );
     }
     return v;
+    }
 }
 fn cvt_flip(
     mut type_0: ::core::ffi::c_int,
@@ -1799,10 +1811,11 @@ fn cvt_flip(
         _ => return type_0,
     };
 }
-unsafe fn cvt_8(
+fn cvt_8(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
@@ -1854,11 +1867,13 @@ unsafe fn cvt_8(
         (*p).b = !((*p).b as ::core::ffi::c_int) as uint8_t;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cvt_16(
+fn cvt_16(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
@@ -1910,11 +1925,13 @@ unsafe fn cvt_16(
         (*p).h = !((*p).h as ::core::ffi::c_int) as uint16_t;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cvt_32(
+fn cvt_32(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
@@ -1954,11 +1971,13 @@ unsafe fn cvt_32(
         (*p).l = !(*p).l;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cvt_64(
+fn cvt_64(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
@@ -1998,11 +2017,13 @@ unsafe fn cvt_64(
         (*p).q = !(*p).q;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cvt_float(
+fn cvt_float(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPADD => {
@@ -2026,11 +2047,13 @@ unsafe fn cvt_float(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cvt_double(
+fn cvt_double(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPADD => {
@@ -2054,12 +2077,14 @@ unsafe fn cvt_double(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mconvert(
+fn mconvert(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut flip: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut VALUETYPE = &raw mut (*ms).ms_value;
     match cvt_flip((*m).type_0 as ::core::ffi::c_int, flip) {
         FILE_BYTE => {
@@ -2326,12 +2351,14 @@ unsafe fn mconvert(
         b"zerodivide in mconvert()\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mdebug(
+fn mdebug(
     mut offset: uint32_t,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) {
+    unsafe {
     fprintf(
         stderr,
         b"mget/%zu @%d: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2341,8 +2368,9 @@ unsafe fn mdebug(
     file_showstr(stderr, str, len);
     fputc('\n' as i32, stderr);
     fputc('\n' as i32, stderr);
+    }
 }
-unsafe fn mcopy(
+fn mcopy(
     mut ms: *mut magic_set,
     mut p: *mut VALUETYPE,
     mut type_0: ::core::ffi::c_int,
@@ -2352,6 +2380,7 @@ unsafe fn mcopy(
     mut nbytes: size_t,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut size: size_t = ::core::mem::size_of::<VALUETYPE>() as size_t;
     if indir == 0 as ::core::ffi::c_int {
         match type_0 {
@@ -2548,14 +2577,16 @@ unsafe fn mcopy(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn do_ops(
+fn do_ops(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut rv: *mut uint32_t,
     mut lhs: intmax_t,
     mut off: intmax_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut offset: intmax_t = 0;
     if lhs >= UINT_MAX as intmax_t || lhs <= INT_MIN as intmax_t
         || off >= UINT_MAX as intmax_t || off <= INT_MIN as intmax_t
@@ -2617,8 +2648,9 @@ unsafe fn do_ops(
     }
     *rv = offset as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn msetoffset(
+fn msetoffset(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut bb: *mut buffer,
@@ -2626,6 +2658,7 @@ unsafe fn msetoffset(
     mut o: size_t,
     mut cont_level: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut offset: int32_t = 0;
     let mut current_block_16: u64;
     if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, OFFNEGATIVE) {
@@ -2711,11 +2744,13 @@ unsafe fn msetoffset(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn save_cont(
+fn save_cont(
     mut ms: *mut magic_set,
     mut c: *mut cont,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: size_t = 0;
     *c = (*ms).c;
     len = (*c).len.wrapping_mul(::core::mem::size_of::<level_info>() as size_t);
@@ -2805,12 +2840,15 @@ unsafe fn save_cont(
         len,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn restore_cont(mut ms: *mut magic_set, mut c: *mut cont) {
+fn restore_cont(mut ms: *mut magic_set, mut c: *mut cont) {
+    unsafe {
     _efree((*ms).c.li as *mut ::core::ffi::c_void);
     (*ms).c = *c;
+    }
 }
-unsafe fn mget(
+fn mget(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut b: *const buffer,
@@ -2829,6 +2867,7 @@ unsafe fn mget(
     mut returnval: *mut ::core::ffi::c_int,
     mut found_match: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut eoffset: uint32_t = 0;
     let mut offset: uint32_t = (*ms).offset;
     let mut bb: buffer = buffer {
@@ -3892,14 +3931,16 @@ unsafe fn mget(
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn file_strncmp(
+fn file_strncmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut len: size_t,
     mut maxlen: size_t,
     mut flags: uint32_t,
 ) -> uint64_t {
+    unsafe {
     let mut a: *const ::core::ffi::c_uchar = s1 as uintptr_t
         as *const ::core::ffi::c_uchar;
     let mut b: *const ::core::ffi::c_uchar = s2 as uintptr_t
@@ -4101,21 +4142,25 @@ unsafe fn file_strncmp(
         }
     }
     return v;
+    }
 }
-unsafe fn file_strncmp16(
+fn file_strncmp16(
     mut a: *const ::core::ffi::c_char,
     mut b: *const ::core::ffi::c_char,
     mut len: size_t,
     mut maxlen: size_t,
     mut flags: uint32_t,
 ) -> uint64_t {
+    unsafe {
     flags = 0 as uint32_t;
     return file_strncmp(a, b, len, maxlen, flags);
+    }
 }
-unsafe fn magiccheck(
+fn magiccheck(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut l: uint64_t = (*m).value.q;
     let mut v: uint64_t = 0;
@@ -4622,12 +4667,14 @@ unsafe fn magiccheck(
         );
     }
     return matched;
+    }
 }
-unsafe fn handle_annotation(
+fn handle_annotation(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_APPLE)
         && php_zend_type_core::value_is_nonzero((*m).apple[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
     {
@@ -4689,15 +4736,18 @@ unsafe fn handle_annotation(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn print_sep(
+fn print_sep(
     mut ms: *mut magic_set,
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(firstline) {
         return 0 as ::core::ffi::c_int;
     }
     return file_separator(ms);
+    }
 }
 pub const MAGIC_DEBUG: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;

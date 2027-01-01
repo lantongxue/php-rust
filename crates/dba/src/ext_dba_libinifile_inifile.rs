@@ -520,9 +520,10 @@ pub unsafe extern "C" fn inifile_key_string(
         return ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
 }
-unsafe fn etrim(
+fn etrim(
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -551,11 +552,13 @@ unsafe fn etrim(
         l = l.wrapping_sub(1);
     }
     return _estrndup(val, l);
+    }
 }
-unsafe fn inifile_read(
+fn inifile_read(
     mut dba: *mut inifile,
     mut ln: *mut line_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fline: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -617,11 +620,13 @@ unsafe fn inifile_read(
     }
     inifile_line_free(ln);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn inifile_key_cmp(
+fn inifile_key_cmp(
     mut k1: *const key_type,
     mut k2: *const key_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strcasecmp((*k1).group, (*k2).group) == 0 {
         if strcasecmp((*k1).name, (*k2).name) == 0 {
             return 0 as ::core::ffi::c_int
@@ -631,6 +636,7 @@ unsafe fn inifile_key_cmp(
     } else {
         return 2 as ::core::ffi::c_int
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn inifile_fetch(
@@ -728,10 +734,11 @@ pub unsafe extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::
     (*dba).curr = ln;
     return (php_zend_type_core::ptr_is_present(ln.key.group.is_null()) || php_zend_type_core::ptr_is_present(ln.key.name.is_null())) as ::core::ffi::c_int;
 }
-unsafe fn inifile_truncate(
+fn inifile_truncate(
     mut dba: *mut inifile,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut res: ::core::ffi::c_int = 0;
     res = _php_stream_truncate_set_size((*dba).fp, size);
     if res != 0 as ::core::ffi::c_int {
@@ -745,12 +752,14 @@ unsafe fn inifile_truncate(
     }
     _php_stream_seek((*dba).fp, size as zend_off_t, 0 as ::core::ffi::c_int);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn inifile_find_group(
+fn inifile_find_group(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut pos_grp_start: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
     _php_stream_flush((*dba).fp, 0 as ::core::ffi::c_int);
     _php_stream_seek((*dba).fp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
@@ -787,12 +796,14 @@ unsafe fn inifile_find_group(
         *pos_grp_start = _php_stream_tell((*dba).fp) as size_t;
     }
     return ret;
+    }
 }
-unsafe fn inifile_next_group(
+fn inifile_next_group(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut pos_grp_start: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
     let mut ln: line_type = line_type {
         key: key_type {
@@ -816,13 +827,15 @@ unsafe fn inifile_next_group(
     }
     inifile_line_free(&raw mut ln);
     return ret;
+    }
 }
-unsafe fn inifile_copy_to(
+fn inifile_copy_to(
     mut dba: *mut inifile,
     mut pos_start: size_t,
     mut pos_end: size_t,
     mut ini_copy: *mut *mut inifile,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fp: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     if pos_start == pos_end {
         *ini_copy = ::core::ptr::null_mut::<inifile>();
@@ -866,13 +879,15 @@ unsafe fn inifile_copy_to(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn inifile_filter(
+fn inifile_filter(
     mut dba: *mut inifile,
     mut from: *mut inifile,
     mut key: *const key_type,
     mut found: *mut bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pos_start: size_t = 0 as size_t;
     let mut pos_next: size_t = 0 as size_t;
     let mut pos_curr: size_t = 0;
@@ -958,14 +973,16 @@ unsafe fn inifile_filter(
     }
     inifile_line_free(&raw mut ln);
     return ret;
+    }
 }
-unsafe fn inifile_delete_replace_append(
+fn inifile_delete_replace_append(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut value: *const val_type,
     mut append: ::core::ffi::c_int,
     mut found: *mut bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pos_grp_start: size_t = 0 as size_t;
     let mut pos_grp_next: size_t = 0;
     let mut ini_tmp: *mut inifile = ::core::ptr::null_mut::<inifile>();
@@ -1083,6 +1100,7 @@ unsafe fn inifile_delete_replace_append(
     _php_stream_flush((*dba).fp, 0 as ::core::ffi::c_int);
     _php_stream_seek((*dba).fp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     return ret;
+    }
 }
 
 #[no_mangle]

@@ -385,10 +385,11 @@ pub static curl_CURLFile_class: php_zend_helpers::SyncCell<*mut zend_class_entry
 pub static curl_CURLStringFile_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-unsafe fn curlfile_ctor(
+fn curlfile_ctor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mime: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut postname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -557,6 +558,7 @@ unsafe fn curlfile_ctor(
             postname,
         );
     }
+    }
 }
 pub fn zim_CURLFile___construct(
     mut execute_data: *mut zend_execute_data,
@@ -576,12 +578,13 @@ pub fn zif_curl_file_create(
     curlfile_ctor(execute_data, return_value);
     }
 }
-unsafe fn curlfile_get_property(
+fn curlfile_get_property(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut res: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -620,13 +623,15 @@ unsafe fn curlfile_get_property(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-unsafe fn curlfile_set_property(
+fn curlfile_set_property(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -703,6 +708,7 @@ unsafe fn curlfile_set_property(
         name_len,
         arg,
     );
+    }
 }
 pub fn zim_CURLFile_getFilename(
     mut execute_data: *mut zend_execute_data,
@@ -1687,7 +1693,8 @@ static class_CURLStringFile_methods: php_zend_helpers::SyncStatic<[zend_function
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_CURLFile() -> *mut zend_class_entry {
+fn register_class_CURLFile() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1921,8 +1928,10 @@ unsafe fn register_class_CURLFile() -> *mut zend_class_entry {
     );
     zend_string_release(property_postname_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_CURLStringFile() -> *mut zend_class_entry {
+fn register_class_CURLStringFile() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2153,6 +2162,7 @@ unsafe fn register_class_CURLStringFile() -> *mut zend_class_entry {
     );
     zend_string_release(property_mime_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

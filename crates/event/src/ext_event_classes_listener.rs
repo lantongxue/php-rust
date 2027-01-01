@@ -347,10 +347,11 @@ use php_zend_helpers::php_event_bind_base_obj;
 
 use php_zend_helpers::php_event_unbind_base_obj;
 
-unsafe fn sockaddr_parse(
+fn sockaddr_parse(
     mut in_addr: *const sockaddr,
     mut out_zarr: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 256] = [0; 256];
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
     match (*in_addr).sa_family as ::core::ffi::c_int {
@@ -434,11 +435,13 @@ unsafe fn sockaddr_parse(
         _ => {}
     }
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn event_listener_func_call_cleanup(
+fn event_listener_func_call_cleanup(
     mut data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut cleanup_data: *mut php_event_listener_cb_cleanup = data
         as *mut php_event_listener_cb_cleanup;
     if cleanup_data.is_null() {
@@ -452,14 +455,16 @@ unsafe fn event_listener_func_call_cleanup(
     if (*cleanup_data).fd > 0 as ::core::ffi::c_int {
         evutil_closesocket((*cleanup_data).fd);
     }
+    }
 }
-unsafe fn _php_event_listener_cb(
+fn _php_event_listener_cb(
     mut listener: *mut evconnlistener,
     mut fd: ::core::ffi::c_int,
     mut address: *mut sockaddr,
     mut socklen: ::core::ffi::c_int,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut l: *mut php_event_listener_t = ctx as *mut php_event_listener_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -613,11 +618,13 @@ unsafe fn _php_event_listener_cb(
         (&raw mut argv as *mut zval).offset(3 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-unsafe fn listener_error_cb(
+fn listener_error_cb(
     mut listener: *mut evconnlistener,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut l: *mut php_event_listener_t = ctx as *mut php_event_listener_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -733,6 +740,7 @@ unsafe fn listener_error_cb(
         (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
 pub fn zim_EventListener___construct(
     mut execute_data: *mut zend_execute_data,

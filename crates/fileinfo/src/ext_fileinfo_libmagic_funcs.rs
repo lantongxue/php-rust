@@ -392,17 +392,20 @@ pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 
-unsafe fn file_clearbuf(mut ms: *mut magic_set) {
+fn file_clearbuf(mut ms: *mut magic_set) {
+    unsafe {
     _efree((*ms).o.buf as *mut ::core::ffi::c_void);
     (*ms).o.buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*ms).o.blen = 0 as size_t;
+    }
 }
-unsafe fn file_checkfield(
+fn file_checkfield(
     mut msg: *mut ::core::ffi::c_char,
     mut mlen: size_t,
     mut what: *const ::core::ffi::c_char,
     mut pp: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = *pp;
     let mut fw: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
@@ -431,6 +434,7 @@ unsafe fn file_checkfield(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn file_checkfmt(
     mut msg: *mut ::core::ffi::c_char,
@@ -590,13 +594,14 @@ pub unsafe extern "C" fn file_printf(
     rv = file_vprintf(ms, fmt, ap.clone());
     return rv;
 }
-unsafe fn file_error_core(
+fn file_error_core(
     mut ms: *mut magic_set,
     mut error: ::core::ffi::c_int,
     mut f: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList,
     mut lineno: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return;
     }
@@ -621,6 +626,7 @@ unsafe fn file_error_core(
     }
     (*ms).event_flags |= EVENT_HAD_ERR;
     (*ms).error = error;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_error(
@@ -688,10 +694,11 @@ unsafe fn trim_separator(mut ms: *mut magic_set) {
     }
     *(*ms).o.buf.offset(l as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-unsafe fn checkdone(
+fn checkdone(
     mut ms: *mut magic_set,
     mut rv: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
         return 1 as ::core::ffi::c_int;
     }
@@ -699,6 +706,7 @@ unsafe fn checkdone(
         *rv = -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn file_default(
     mut ms: *mut magic_set,

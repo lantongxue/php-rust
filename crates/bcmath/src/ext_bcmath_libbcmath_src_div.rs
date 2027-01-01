@@ -26,13 +26,14 @@ pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-unsafe fn bc_fast_div(
+fn bc_fast_div(
     mut numerator_vectors: *mut BC_VECTOR,
     mut numerator_arr_size: size_t,
     mut divisor_vector: BC_VECTOR,
     mut quot_vectors: *mut BC_VECTOR,
     mut quot_arr_size: size_t,
 ) {
+    unsafe {
     let mut numerator_top_index: size_t = numerator_arr_size.wrapping_sub(1 as size_t);
     let mut quot_top_index: size_t = quot_arr_size.wrapping_sub(1 as size_t);
     let mut i: size_t = 0 as size_t;
@@ -85,9 +86,10 @@ unsafe fn bc_fast_div(
     *quot_vectors.wrapping_offset(0 as ::core::ffi::c_int as isize) = (*numerator_vectors
         .wrapping_offset(0 as ::core::ffi::c_int as isize))
         .wrapping_div(divisor_vector);
+    }
 }
 #[inline]
-unsafe fn bc_standard_div(
+fn bc_standard_div(
     mut numerator_vectors: *mut BC_VECTOR,
     mut numerator_arr_size: size_t,
     mut divisor_vectors: *const BC_VECTOR,
@@ -96,6 +98,7 @@ unsafe fn bc_standard_div(
     mut quot_vectors: *mut BC_VECTOR,
     mut quot_arr_size: size_t,
 ) {
+    unsafe {
     let mut numerator_top_index: size_t = numerator_arr_size.wrapping_sub(1 as size_t);
     let mut divisor_top_index: size_t = divisor_arr_size.wrapping_sub(1 as size_t);
     let mut quot_top_index: size_t = quot_arr_size.wrapping_sub(1 as size_t);
@@ -225,8 +228,9 @@ unsafe fn bc_standard_div(
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn bc_do_div(
+fn bc_do_div(
     mut numerator: *const ::core::ffi::c_char,
     mut numerator_size: size_t,
     mut numerator_readable_size: size_t,
@@ -235,6 +239,7 @@ unsafe fn bc_do_div(
     mut quot: *mut bc_num,
     mut quot_size: size_t,
 ) {
+    unsafe {
     let mut numerator_arr_size: size_t = numerator_size
         .wrapping_add(BC_VECTOR_SIZE as size_t)
         .wrapping_sub(1 as size_t)
@@ -311,13 +316,15 @@ unsafe fn bc_do_div(
     if allocation_arr_size > BC_STACK_VECTOR_SIZE as size_t {
         _efree(numerator_vectors as *mut ::core::ffi::c_void);
     }
+    }
 }
 #[inline]
-unsafe fn bc_divide_by_one(
+fn bc_divide_by_one(
     mut numerator: bc_num,
     mut quot: *mut bc_num,
     mut quot_scale: size_t,
 ) {
+    unsafe {
     quot_scale = if (*numerator).n_scale > quot_scale {
         quot_scale
     } else {
@@ -334,15 +341,17 @@ unsafe fn bc_divide_by_one(
         (*numerator).n_value as *const ::core::ffi::c_void,
         (*numerator).n_len.wrapping_add(quot_scale),
     );
+    }
 }
 #[inline]
-unsafe fn bc_divide_by_pow_10(
+fn bc_divide_by_pow_10(
     mut numeratorptr: *const ::core::ffi::c_char,
     mut numerator_readable_size: size_t,
     mut quot: *mut bc_num,
     mut quot_size: size_t,
     mut quot_scale: size_t,
 ) {
+    unsafe {
     let mut qptr: *mut ::core::ffi::c_char = (**quot).n_value;
     let mut i: size_t = quot_size;
     while i <= quot_scale {
@@ -380,6 +389,7 @@ unsafe fn bc_divide_by_pow_10(
             .n_scale
             .wrapping_sub(qend.offset_from(qptr) as ::core::ffi::c_long as size_t);
     };
+    }
 }
 pub fn bc_divide(
     mut numerator: bc_num,
@@ -565,12 +575,13 @@ use php_zend_helpers::bc_partial_convert_to_vector;
 use php_zend_helpers::bc_convert_to_vector;
 
 #[inline]
-unsafe fn bc_convert_to_vector_with_zero_pad(
+fn bc_convert_to_vector_with_zero_pad(
     mut n_vector: *mut BC_VECTOR,
     mut nend: *const ::core::ffi::c_char,
     mut nlen: size_t,
     mut zeros: size_t,
 ) {
+    unsafe {
     while zeros >= BC_VECTOR_SIZE as size_t {
         *n_vector = 0 as BC_VECTOR;
         n_vector = n_vector.offset(1);
@@ -599,6 +610,7 @@ unsafe fn bc_convert_to_vector_with_zero_pad(
         return;
     }
     bc_convert_to_vector(n_vector, nend, nlen);
+    }
 }
 use php_zend_helpers::bc_convert_vector_to_char;
 

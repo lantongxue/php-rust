@@ -335,11 +335,12 @@ use php_zend_helpers::php_event_base_zval_copy;
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe fn _new_http_cb(
+fn _new_http_cb(
     mut zbase: *mut zval,
     mut zarg: *mut zval,
     mut zcb: *mut zval,
 ) -> *mut php_event_http_cb_t {
+    unsafe {
     let mut cb: *mut php_event_http_cb_t = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_event_http_cb_t>() as size_t,
@@ -368,9 +369,11 @@ unsafe fn _new_http_cb(
     }
     php_event_copy_callback(&raw mut (*cb).cb, zcb);
     return cb;
+    }
 }
 #[inline(always)]
-unsafe fn get_base(mut cb: *mut php_event_http_cb_t) -> *mut event_base {
+fn get_base(mut cb: *mut php_event_http_cb_t) -> *mut event_base {
+    unsafe {
     let mut b: *mut php_event_base_t = if !(&raw mut (*cb).base).is_null()
     {
         php_event_base_fetch_object((*cb).base.value.obj as *mut zend_object)
@@ -382,11 +385,13 @@ unsafe fn get_base(mut cb: *mut php_event_http_cb_t) -> *mut event_base {
         return ::core::ptr::null_mut::<event_base>();
     }
     return (*b).base;
+    }
 }
 #[inline(always)]
-unsafe fn get_base_from_http(
+fn get_base_from_http(
     mut http: *mut php_event_http_t,
 ) -> *mut event_base {
+    unsafe {
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     if http.is_null() {
         return ::core::ptr::null_mut::<event_base>();
@@ -407,11 +412,13 @@ unsafe fn get_base_from_http(
         return ::core::ptr::null_mut::<event_base>();
     }
     return (*b).base;
+    }
 }
-unsafe fn _http_callback(
+fn _http_callback(
     mut req: *mut evhttp_request,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut cb: *mut php_event_http_cb_t = ::core::ptr::null_mut::<
         php_event_http_cb_t,
     >();
@@ -542,11 +549,13 @@ unsafe fn _http_callback(
                 as *mut zval,
         );
     }
+    }
 }
-unsafe fn _http_default_callback(
+fn _http_default_callback(
     mut req: *mut evhttp_request,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut http: *mut php_event_http_t = arg as *mut php_event_http_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -674,11 +683,13 @@ unsafe fn _http_default_callback(
                 as *mut zval,
         );
     }
+    }
 }
-unsafe fn _bev_ssl_callback(
+fn _bev_ssl_callback(
     mut base: *mut event_base,
     mut arg: *mut ::core::ffi::c_void,
 ) -> *mut bufferevent {
+    unsafe {
     let mut bev: *mut bufferevent = ::core::ptr::null_mut::<bufferevent>();
     let mut ctx: *mut SSL_CTX = arg as *mut SSL_CTX;
     bev = bufferevent_openssl_socket_new(
@@ -689,6 +700,7 @@ unsafe fn _bev_ssl_callback(
         BEV_OPT_CLOSE_ON_FREE as ::core::ffi::c_int,
     );
     return bev;
+    }
 }
 pub fn zim_EventHttp___sleep(
     mut execute_data: *mut zend_execute_data,

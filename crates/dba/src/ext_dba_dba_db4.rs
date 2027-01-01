@@ -1567,11 +1567,12 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 pub const DBA_PERSISTENT: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
-unsafe fn php_dba_db4_errcall_fcn(
+fn php_dba_db4_errcall_fcn(
     mut dbenv: *const DB_ENV,
     mut errpfx: *const ::core::ffi::c_char,
     mut msg: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut function: *const ::core::ffi::c_char = get_active_function_name();
     if php_zend_type_core::ptr_is_present(function.is_null())
         && (strcmp(function, b"dba_popen\0" as *const u8 as *const ::core::ffi::c_char)
@@ -1604,6 +1605,7 @@ unsafe fn php_dba_db4_errcall_fcn(
         },
         msg,
     );
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_open_db4(

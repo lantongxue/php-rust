@@ -344,10 +344,11 @@ use php_zend_helpers::php_event_http_conn_fetch_object;
 use php_zend_helpers::php_event_http_req_fetch_object;
 
 #[inline(always)]
-unsafe fn _get_http_req_headers(
+fn _get_http_req_headers(
     mut http_req: *const php_event_http_req_t,
     type_0: zend_long,
 ) -> *mut evkeyvalq {
+    unsafe {
     let mut headers: *mut evkeyvalq = ::core::ptr::null_mut::<evkeyvalq>();
     if type_0 == PHP_EVENT_REQ_HEADER_OUTPUT as ::core::ffi::c_int as zend_long {
         headers = evhttp_request_get_output_headers((*http_req).ptr);
@@ -355,11 +356,13 @@ unsafe fn _get_http_req_headers(
         headers = evhttp_request_get_input_headers((*http_req).ptr);
     }
     return headers;
+    }
 }
-unsafe fn _req_handler(
+fn _req_handler(
     mut req: *mut evhttp_request,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut http_req: *mut php_event_http_req_t = arg as *mut php_event_http_req_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -469,6 +472,7 @@ unsafe fn _req_handler(
         (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
 pub fn zim_EventHttpRequest___sleep(
     mut execute_data: *mut zend_execute_data,

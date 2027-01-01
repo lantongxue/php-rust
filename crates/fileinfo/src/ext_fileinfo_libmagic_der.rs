@@ -101,11 +101,12 @@ static der__tag: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 37]> 
     b"oid-iri\0" as *const u8 as *const ::core::ffi::c_char,
     b"rel-oid-iri\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-unsafe fn gettag(
+fn gettag(
     mut c: *const uint8_t,
     mut p: *mut size_t,
     mut l: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut tag: uint32_t = 0;
     if *p >= l {
         return DER_BAD;
@@ -132,12 +133,14 @@ unsafe fn gettag(
         }
     }
     return tag;
+    }
 }
-unsafe fn getlength(
+fn getlength(
     mut c: *const uint8_t,
     mut p: *mut size_t,
     mut l: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut digits: uint8_t = 0;
     let mut i: uint8_t = 0;
     let mut len: size_t = 0;
@@ -169,12 +172,14 @@ unsafe fn getlength(
         return DER_BAD;
     }
     return len as uint32_t;
+    }
 }
-unsafe fn der_tag(
+fn der_tag(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut tag: uint32_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if tag < DER_TAG_LAST as uint32_t {
         strlcpy(buf, der__tag[tag as usize], len);
     } else {
@@ -186,14 +191,16 @@ unsafe fn der_tag(
         );
     }
     return buf;
+    }
 }
-unsafe fn der_data(
+fn der_data(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut tag: uint32_t,
     mut q: *const ::core::ffi::c_void,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut d: *const uint8_t = q as *const uint8_t;
     match tag {
@@ -244,6 +251,7 @@ unsafe fn der_data(
         i = i.wrapping_add(1);
     }
     return len.wrapping_mul(2 as uint32_t) as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn der_offs(

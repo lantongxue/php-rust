@@ -1408,19 +1408,24 @@ pub fn php_event_get_exception_base(
 pub fn php_event_get_exception() -> *mut zend_class_entry {
     return php_event_exception_ce.get();
     }
-unsafe fn free_prop_handler(mut el: *mut zval) {
+fn free_prop_handler(mut el: *mut zval) {
+    unsafe {
     if 1 as ::core::ffi::c_int != 0 {
         free((*el).value.ptr);
     } else {
         _efree((*el).value.ptr);
     };
+    }
 }
-unsafe fn php_event_event_dtor_obj(mut object: *mut zend_object) {
+fn php_event_event_dtor_obj(mut object: *mut zend_object) {
+    unsafe {
     zend_objects_destroy_object(object);
+    }
 }
 use self::php_event_event_dtor_obj as php_event_base_dtor_obj;
 use self::php_event_event_dtor_obj as php_event_config_dtor_obj;
-unsafe fn php_event_bevent_dtor_obj(mut object: *mut zend_object) {
+fn php_event_bevent_dtor_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     if !(zval_get_type(&raw mut (*intern).self_0) as ::core::ffi::c_int == IS_UNDEF) {
         if zval_refcount_p(&raw mut (*intern).self_0) > 1 as uint32_t {
@@ -1428,9 +1433,11 @@ unsafe fn php_event_bevent_dtor_obj(mut object: *mut zend_object) {
         }
     }
     zend_objects_destroy_object(object);
+    }
 }
 use self::php_event_event_dtor_obj as php_event_buffer_dtor_obj;
-unsafe fn php_event_event_free_obj(mut object: *mut zend_object) {
+fn php_event_event_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_event_event_t = php_event_event_fetch_object(object);
     if !(*intern).event.is_null() {
         event_free((*intern).event);
@@ -1443,8 +1450,10 @@ unsafe fn php_event_event_free_obj(mut object: *mut zend_object) {
     php_event_free_callback(&raw mut (*intern).cb);
     php_event_unbind_base_obj(&raw mut (*intern).base_obj);
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_event_base_free_obj(mut object: *mut zend_object) {
+fn php_event_base_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut b: *mut php_event_base_t = php_event_base_fetch_object(object);
     if !(*b).internal && !(*b).base.is_null() {
         if (*b).bound_events != 0 {
@@ -1460,16 +1469,20 @@ unsafe fn php_event_base_free_obj(mut object: *mut zend_object) {
         (*b).deferred = ::core::ptr::null_mut::<event_base>();
     }
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_config_free_obj(mut object: *mut zend_object) {
+fn php_event_config_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_event_config_t = php_event_config_fetch_object(object);
     if !(*intern).ptr.is_null() {
         event_config_free((*intern).ptr);
         (*intern).ptr = ::core::ptr::null_mut::<event_config>();
     }
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_bevent_free_obj(mut object: *mut zend_object) {
+fn php_event_bevent_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut ctx: *mut SSL = ::core::ptr::null_mut::<SSL>();
     let mut b: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     if (*b)._internal == 0 && !(*b).bevent.is_null() {
@@ -1499,16 +1512,20 @@ unsafe fn php_event_bevent_free_obj(mut object: *mut zend_object) {
     php_event_free_callback(&raw mut (*b).cb_event);
     php_event_base_zval_release(&raw mut (*b).base);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_buffer_free_obj(mut object: *mut zend_object) {
+fn php_event_buffer_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut b: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     if !(*b).internal && !(*b).buf.is_null() {
         evbuffer_free((*b).buf);
         (*b).buf = ::core::ptr::null_mut::<evbuffer>();
     }
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_dns_base_free_obj(mut object: *mut zend_object) {
+fn php_event_dns_base_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     if !(*dnsb).dns_base.is_null() {
         evdns_base_free((*dnsb).dns_base, 1 as ::core::ffi::c_int);
@@ -1516,8 +1533,10 @@ unsafe fn php_event_dns_base_free_obj(mut object: *mut zend_object) {
     }
     php_event_unbind_base_obj(&raw mut (*dnsb).base_obj);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_listener_free_obj(mut object: *mut zend_object) {
+fn php_event_listener_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut l: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     if !(*l).listener.is_null() {
         evconnlistener_free((*l).listener);
@@ -1531,8 +1550,10 @@ unsafe fn php_event_listener_free_obj(mut object: *mut zend_object) {
     php_event_free_callback(&raw mut (*l).cb_err);
     php_event_unbind_base_obj(&raw mut (*l).base_obj);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_http_conn_free_obj(mut object: *mut zend_object) {
+fn php_event_http_conn_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut evcon: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     if !(*evcon).conn.is_null() && !(*evcon).internal {
         evhttp_connection_set_closecb((*evcon).conn, None, NULL_0);
@@ -1551,8 +1572,10 @@ unsafe fn php_event_http_conn_free_obj(mut object: *mut zend_object) {
     }
     php_event_base_zval_release(&raw mut (*evcon).base);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_http_free_obj(mut object: *mut zend_object) {
+fn php_event_http_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut http: *mut php_event_http_t = php_event_http_fetch_object(object);
     let mut cb: *mut php_event_http_cb_t = ::core::ptr::null_mut::<
         php_event_http_cb_t,
@@ -1578,8 +1601,10 @@ unsafe fn php_event_http_free_obj(mut object: *mut zend_object) {
     }
     php_event_base_zval_release(&raw mut (*http).base);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn php_event_http_req_free_obj(mut object: *mut zend_object) {
+fn php_event_http_req_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut http_req: *mut php_event_http_req_t = php_event_http_req_fetch_object(
         object,
     );
@@ -1593,10 +1618,12 @@ unsafe fn php_event_http_req_free_obj(mut object: *mut zend_object) {
         (*http_req).data.u1.type_info = IS_UNDEF as uint32_t;
     }
     zend_object_std_dtor(object);
+    }
 }
 use self::php_event_event_dtor_obj as php_event_dns_base_dtor_obj;
 use self::php_event_event_dtor_obj as php_event_listener_dtor_obj;
-unsafe fn php_event_http_conn_dtor_obj(mut object: *mut zend_object) {
+fn php_event_http_conn_dtor_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(
         object,
     );
@@ -1607,9 +1634,11 @@ unsafe fn php_event_http_conn_dtor_obj(mut object: *mut zend_object) {
         zval_ptr_dtor(&raw mut (*intern).self_0);
     }
     zend_objects_destroy_object(object);
+    }
 }
 use self::php_event_event_dtor_obj as php_event_http_dtor_obj;
-unsafe fn php_event_http_req_dtor_obj(mut object: *mut zend_object) {
+fn php_event_http_req_dtor_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     if !(zval_get_type(&raw mut (*intern).self_0) as ::core::ffi::c_int == IS_UNDEF) {
         if zval_refcount_p(&raw mut (*intern).self_0) > 1 as uint32_t {
@@ -1617,8 +1646,10 @@ unsafe fn php_event_http_req_dtor_obj(mut object: *mut zend_object) {
         }
     }
     zend_objects_destroy_object(object);
+    }
 }
-unsafe fn php_event_ssl_context_free_obj(mut object: *mut zend_object) {
+fn php_event_ssl_context_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
     );
@@ -1708,16 +1739,20 @@ unsafe fn php_event_ssl_context_free_obj(mut object: *mut zend_object) {
         (*ectx).ht = ::core::ptr::null_mut::<HashTable>();
     }
     zend_object_std_dtor(object);
+    }
 }
 use self::php_event_event_dtor_obj as php_event_ssl_context_dtor_obj;
-unsafe fn event_zend_objects_new(
+fn event_zend_objects_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return zend_objects_new(ce);
+    }
 }
-unsafe fn event_object_create(
+fn event_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_event_t = ::core::ptr::null_mut::<
         php_event_event_t,
     >();
@@ -1731,10 +1766,12 @@ unsafe fn event_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_event_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_base_object_create(
+fn event_base_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     intern = _ecalloc(
         1 as size_t,
@@ -1746,10 +1783,12 @@ unsafe fn event_base_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_base_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_config_object_create(
+fn event_config_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_config_t = ::core::ptr::null_mut::<
         php_event_config_t,
     >();
@@ -1763,10 +1802,12 @@ unsafe fn event_config_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_config_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_bevent_object_create(
+fn event_bevent_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_bevent_t = ::core::ptr::null_mut::<
         php_event_bevent_t,
     >();
@@ -1780,10 +1821,12 @@ unsafe fn event_bevent_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_bevent_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_buffer_object_create(
+fn event_buffer_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_buffer_t = ::core::ptr::null_mut::<
         php_event_buffer_t,
     >();
@@ -1797,10 +1840,12 @@ unsafe fn event_buffer_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_buffer_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_ssl_context_object_create(
+fn event_ssl_context_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_ssl_context_t = ::core::ptr::null_mut::<
         php_event_ssl_context_t,
     >();
@@ -1814,10 +1859,12 @@ unsafe fn event_ssl_context_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_ssl_context_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_dns_base_object_create(
+fn event_dns_base_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -1831,10 +1878,12 @@ unsafe fn event_dns_base_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_dns_base_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_listener_object_create(
+fn event_listener_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_listener_t = ::core::ptr::null_mut::<
         php_event_listener_t,
     >();
@@ -1848,10 +1897,12 @@ unsafe fn event_listener_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_listener_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_http_conn_object_create(
+fn event_http_conn_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_http_conn_t = ::core::ptr::null_mut::<
         php_event_http_conn_t,
     >();
@@ -1865,10 +1916,12 @@ unsafe fn event_http_conn_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_http_conn_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_http_object_create(
+fn event_http_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_http_t = ::core::ptr::null_mut::<php_event_http_t>();
     intern = _ecalloc(
         1 as size_t,
@@ -1880,10 +1933,12 @@ unsafe fn event_http_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_http_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn event_http_req_object_create(
+fn event_http_req_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_event_http_req_t = ::core::ptr::null_mut::<
         php_event_http_req_t,
     >();
@@ -1897,8 +1952,10 @@ unsafe fn event_http_req_object_create(
     object_properties_init(&raw mut (*intern).zo, ce);
     (*intern).zo.handlers = event_http_req_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn fatal_error_cb(mut err: ::core::ffi::c_int) {
+fn fatal_error_cb(mut err: ::core::ffi::c_int) {
+    unsafe {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
@@ -1906,11 +1963,13 @@ unsafe fn fatal_error_cb(mut err: ::core::ffi::c_int) {
             as *const ::core::ffi::c_char,
         err,
     );
+    }
 }
-unsafe fn log_cb(
+fn log_cb(
     mut severity: ::core::ffi::c_int,
     mut msg: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut error_type: ::core::ffi::c_int = 0;
     match severity {
         0 => {
@@ -1935,11 +1994,13 @@ unsafe fn log_cb(
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
         msg,
     );
+    }
 }
-unsafe fn read_property_default(
+fn read_property_default(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     (*retval).u1.type_info = IS_NULL as uint32_t;
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1947,19 +2008,22 @@ unsafe fn read_property_default(
         b"Cannot read property\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return retval;
+    }
 }
-unsafe fn write_property_default(
+fn write_property_default(
     mut obj: *mut ::core::ffi::c_void,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
         b"Cannot write property\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-unsafe fn read_property(
+fn read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1968,6 +2032,7 @@ unsafe fn read_property(
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
 ) -> *mut zval {
+    unsafe {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hnd: *mut php_event_prop_handler_t = ::core::ptr::null_mut::<
         php_event_prop_handler_t,
@@ -1990,8 +2055,9 @@ unsafe fn read_property(
             )(object, member, type_0, cache_slot, rv as *mut zval) as *mut zval;
     }
     return retval;
+    }
 }
-unsafe fn write_property(
+fn write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
@@ -1999,6 +2065,7 @@ unsafe fn write_property(
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
 ) {
+    unsafe {
     let mut hnd: *mut php_event_prop_handler_t = ::core::ptr::null_mut::<
         php_event_prop_handler_t,
     >();
@@ -2016,8 +2083,9 @@ unsafe fn write_property(
                 "non-null function pointer",
             )(object, member, value as *mut zval, cache_slot);
     };
+    }
 }
-unsafe fn object_has_property(
+fn object_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
@@ -2025,6 +2093,7 @@ unsafe fn object_has_property(
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut php_event_prop_handler_t = ::core::ptr::null_mut::<
         php_event_prop_handler_t,
     >();
@@ -2102,13 +2171,15 @@ unsafe fn object_has_property(
             )(object, member, has_set_exists, cache_slot);
     }
     return ret;
+    }
 }
-unsafe fn object_get_debug_info(
+fn object_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
 ) -> *mut HashTable {
+    unsafe {
     let mut props: *mut HashTable = prop_handler;
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut entry: *mut php_event_prop_handler_t = ::core::ptr::null_mut::<
@@ -2247,8 +2318,9 @@ unsafe fn object_get_debug_info(
         _count = _count.wrapping_sub(1);
     }
     return retval;
+    }
 }
-unsafe fn get_property_ptr_ptr(
+fn get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -2256,6 +2328,7 @@ unsafe fn get_property_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
 ) -> *mut zval {
+    unsafe {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hnd: *mut php_event_prop_handler_t = ::core::ptr::null_mut::<
         php_event_prop_handler_t,
@@ -2277,12 +2350,14 @@ unsafe fn get_property_ptr_ptr(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return retval;
+    }
 }
-unsafe fn get_properties(
+fn get_properties(
     mut object: *mut zend_object,
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
 ) -> *mut HashTable {
+    unsafe {
     let mut props: *mut HashTable = zend_std_get_properties(object);
     let mut hnd: *mut php_event_prop_handler_t = ::core::ptr::null_mut::<
         php_event_prop_handler_t,
@@ -2347,19 +2422,23 @@ unsafe fn get_properties(
         _count = _count.wrapping_sub(1);
     }
     return props;
+    }
 }
-unsafe fn get_gc(
+fn get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     *gc_data = ::core::ptr::null_mut::<zval>();
     *gc_count = 0 as ::core::ffi::c_int;
     return zend_std_get_properties(object);
+    }
 }
-unsafe fn php_event_base_get_properties(
+fn php_event_base_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_base_t = php_event_base_fetch_object(object);
     if !obj.is_null() {
@@ -2442,11 +2521,13 @@ unsafe fn php_event_base_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_base_get_debug_info(
+fn php_event_base_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_base_t = php_event_base_fetch_object(object);
     if !obj.is_null()
@@ -2539,13 +2620,15 @@ unsafe fn php_event_base_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_base_has_property(
+fn php_event_base_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_base_t = php_event_base_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -2559,13 +2642,15 @@ unsafe fn php_event_base_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_base_get_property_ptr_ptr(
+fn php_event_base_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_base_t = php_event_base_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -2579,13 +2664,15 @@ unsafe fn php_event_base_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_base_write_property(
+fn php_event_base_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_base_t = php_event_base_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -2598,14 +2685,16 @@ unsafe fn php_event_base_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_base_read_property(
+fn php_event_base_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_base_t = php_event_base_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -2620,14 +2709,16 @@ unsafe fn php_event_base_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_event_read_property(
+fn php_event_event_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_event_t = php_event_event_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -2642,13 +2733,15 @@ unsafe fn php_event_event_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_event_write_property(
+fn php_event_event_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_event_t = php_event_event_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -2661,10 +2754,12 @@ unsafe fn php_event_event_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_event_get_properties(
+fn php_event_event_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_event_t = php_event_event_fetch_object(object);
     if !obj.is_null() {
@@ -2747,11 +2842,13 @@ unsafe fn php_event_event_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_event_get_debug_info(
+fn php_event_event_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_event_t = php_event_event_fetch_object(object);
     if !obj.is_null()
@@ -2844,13 +2941,15 @@ unsafe fn php_event_event_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_event_has_property(
+fn php_event_event_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_event_t = php_event_event_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -2864,13 +2963,15 @@ unsafe fn php_event_event_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_event_get_property_ptr_ptr(
+fn php_event_event_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_event_t = php_event_event_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -2884,13 +2985,15 @@ unsafe fn php_event_event_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_config_has_property(
+fn php_event_config_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_config_t = php_event_config_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -2904,11 +3007,13 @@ unsafe fn php_event_config_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_config_get_debug_info(
+fn php_event_config_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_config_t = php_event_config_fetch_object(object);
     if !obj.is_null()
@@ -3001,13 +3106,15 @@ unsafe fn php_event_config_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_config_write_property(
+fn php_event_config_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_config_t = php_event_config_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -3020,14 +3127,16 @@ unsafe fn php_event_config_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_config_read_property(
+fn php_event_config_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_config_t = php_event_config_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -3042,10 +3151,12 @@ unsafe fn php_event_config_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_config_get_properties(
+fn php_event_config_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_config_t = php_event_config_fetch_object(object);
     if !obj.is_null() {
@@ -3128,13 +3239,15 @@ unsafe fn php_event_config_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_config_get_property_ptr_ptr(
+fn php_event_config_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_config_t = php_event_config_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -3148,13 +3261,15 @@ unsafe fn php_event_config_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_buffer_has_property(
+fn php_event_buffer_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -3168,10 +3283,12 @@ unsafe fn php_event_buffer_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_buffer_get_properties(
+fn php_event_buffer_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     if !obj.is_null() {
@@ -3254,13 +3371,15 @@ unsafe fn php_event_buffer_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_buffer_get_property_ptr_ptr(
+fn php_event_buffer_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -3274,13 +3393,15 @@ unsafe fn php_event_buffer_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_buffer_write_property(
+fn php_event_buffer_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -3293,11 +3414,13 @@ unsafe fn php_event_buffer_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_buffer_get_debug_info(
+fn php_event_buffer_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     if !obj.is_null()
@@ -3390,14 +3513,16 @@ unsafe fn php_event_buffer_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_buffer_read_property(
+fn php_event_buffer_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_buffer_t = php_event_buffer_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -3412,10 +3537,12 @@ unsafe fn php_event_buffer_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_bevent_get_properties(
+fn php_event_bevent_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     if !obj.is_null() {
@@ -3498,11 +3625,13 @@ unsafe fn php_event_bevent_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_bevent_get_debug_info(
+fn php_event_bevent_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     if !obj.is_null()
@@ -3595,13 +3724,15 @@ unsafe fn php_event_bevent_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_bevent_has_property(
+fn php_event_bevent_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -3615,13 +3746,15 @@ unsafe fn php_event_bevent_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_bevent_get_property_ptr_ptr(
+fn php_event_bevent_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -3635,13 +3768,15 @@ unsafe fn php_event_bevent_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_bevent_write_property(
+fn php_event_bevent_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -3654,14 +3789,16 @@ unsafe fn php_event_bevent_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_bevent_read_property(
+fn php_event_bevent_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -3676,11 +3813,13 @@ unsafe fn php_event_bevent_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_dns_base_get_debug_info(
+fn php_event_dns_base_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     if !obj.is_null()
@@ -3773,13 +3912,15 @@ unsafe fn php_event_dns_base_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_dns_base_write_property(
+fn php_event_dns_base_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -3792,13 +3933,15 @@ unsafe fn php_event_dns_base_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_dns_base_get_property_ptr_ptr(
+fn php_event_dns_base_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -3812,13 +3955,15 @@ unsafe fn php_event_dns_base_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_dns_base_has_property(
+fn php_event_dns_base_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -3832,14 +3977,16 @@ unsafe fn php_event_dns_base_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_dns_base_read_property(
+fn php_event_dns_base_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -3854,10 +4001,12 @@ unsafe fn php_event_dns_base_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_dns_base_get_properties(
+fn php_event_dns_base_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_dns_base_t = php_event_dns_base_fetch_object(object);
     if !obj.is_null() {
@@ -3940,10 +4089,12 @@ unsafe fn php_event_dns_base_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_listener_get_properties(
+fn php_event_listener_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     if !obj.is_null() {
@@ -4026,11 +4177,13 @@ unsafe fn php_event_listener_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_listener_get_debug_info(
+fn php_event_listener_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     if !obj.is_null()
@@ -4123,13 +4276,15 @@ unsafe fn php_event_listener_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_listener_has_property(
+fn php_event_listener_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -4143,13 +4298,15 @@ unsafe fn php_event_listener_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_listener_get_property_ptr_ptr(
+fn php_event_listener_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -4163,13 +4320,15 @@ unsafe fn php_event_listener_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_listener_write_property(
+fn php_event_listener_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -4182,14 +4341,16 @@ unsafe fn php_event_listener_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_listener_read_property(
+fn php_event_listener_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_listener_t = php_event_listener_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -4204,13 +4365,15 @@ unsafe fn php_event_listener_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_write_property(
+fn php_event_http_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_t = php_event_http_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -4223,10 +4386,12 @@ unsafe fn php_event_http_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_http_get_properties(
+fn php_event_http_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_http_t = php_event_http_fetch_object(object);
     if !obj.is_null() {
@@ -4309,11 +4474,13 @@ unsafe fn php_event_http_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_http_get_debug_info(
+fn php_event_http_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_http_t = php_event_http_fetch_object(object);
     if !obj.is_null()
@@ -4406,13 +4573,15 @@ unsafe fn php_event_http_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_http_has_property(
+fn php_event_http_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_http_t = php_event_http_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -4426,13 +4595,15 @@ unsafe fn php_event_http_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_http_get_property_ptr_ptr(
+fn php_event_http_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_t = php_event_http_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -4446,14 +4617,16 @@ unsafe fn php_event_http_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_read_property(
+fn php_event_http_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_t = php_event_http_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -4468,11 +4641,13 @@ unsafe fn php_event_http_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_conn_get_debug_info(
+fn php_event_http_conn_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     if !obj.is_null()
@@ -4565,13 +4740,15 @@ unsafe fn php_event_http_conn_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_http_conn_get_property_ptr_ptr(
+fn php_event_http_conn_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -4585,13 +4762,15 @@ unsafe fn php_event_http_conn_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_conn_write_property(
+fn php_event_http_conn_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -4604,14 +4783,16 @@ unsafe fn php_event_http_conn_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_http_conn_read_property(
+fn php_event_http_conn_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -4626,10 +4807,12 @@ unsafe fn php_event_http_conn_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_conn_get_properties(
+fn php_event_http_conn_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     if !obj.is_null() {
@@ -4712,13 +4895,15 @@ unsafe fn php_event_http_conn_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_http_conn_has_property(
+fn php_event_http_conn_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -4732,13 +4917,15 @@ unsafe fn php_event_http_conn_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_http_req_get_property_ptr_ptr(
+fn php_event_http_req_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     return if !obj.is_null() {
         get_property_ptr_ptr(
@@ -4752,14 +4939,16 @@ unsafe fn php_event_http_req_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_req_read_property(
+fn php_event_http_req_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     return if !obj.is_null() {
         read_property(
@@ -4774,11 +4963,13 @@ unsafe fn php_event_http_req_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_http_req_get_debug_info(
+fn php_event_http_req_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     if !obj.is_null()
@@ -4871,13 +5062,15 @@ unsafe fn php_event_http_req_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_http_req_write_property(
+fn php_event_http_req_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     if !obj.is_null() {
         write_property(
@@ -4890,10 +5083,12 @@ unsafe fn php_event_http_req_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_http_req_get_properties(
+fn php_event_http_req_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     if !obj.is_null() {
@@ -4976,13 +5171,15 @@ unsafe fn php_event_http_req_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_http_req_has_property(
+fn php_event_http_req_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     return if !obj.is_null() {
         object_has_property(
@@ -4996,11 +5193,13 @@ unsafe fn php_event_http_req_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_ssl_context_get_debug_info(
+fn php_event_ssl_context_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
@@ -5095,13 +5294,15 @@ unsafe fn php_event_ssl_context_get_debug_info(
     }
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
+    }
 }
-unsafe fn php_event_ssl_context_write_property(
+fn php_event_ssl_context_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
     );
@@ -5116,14 +5317,16 @@ unsafe fn php_event_ssl_context_write_property(
         );
     }
     return value;
+    }
 }
-unsafe fn php_event_ssl_context_read_property(
+fn php_event_ssl_context_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
     );
@@ -5140,13 +5343,15 @@ unsafe fn php_event_ssl_context_read_property(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_ssl_context_get_property_ptr_ptr(
+fn php_event_ssl_context_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
     );
@@ -5162,13 +5367,15 @@ unsafe fn php_event_ssl_context_get_property_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn php_event_ssl_context_has_property(
+fn php_event_ssl_context_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
     );
@@ -5184,10 +5391,12 @@ unsafe fn php_event_ssl_context_has_property(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn php_event_ssl_context_get_properties(
+fn php_event_ssl_context_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut obj: *mut php_event_ssl_context_t = php_event_ssl_context_fetch_object(
         object,
@@ -5272,8 +5481,9 @@ unsafe fn php_event_ssl_context_get_properties(
         }) as *mut HashTable;
     }
     return retval;
+    }
 }
-unsafe fn php_event_add_property(
+fn php_event_add_property(
     mut h: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -5281,6 +5491,7 @@ unsafe fn php_event_add_property(
     mut write_func: php_event_prop_write_t,
     mut get_ptr_ptr_func: php_event_prop_get_ptr_ptr_t,
 ) {
+    unsafe {
     let mut p: php_event_prop_handler_t = _php_event_prop_handler_t {
         name: ::core::ptr::null_mut::<zend_string>(),
         read_func: None,
@@ -5315,9 +5526,11 @@ unsafe fn php_event_add_property(
         ::core::mem::size_of::<php_event_prop_handler_t>() as size_t,
     );
     zend_string_release(p.name as *mut zend_string);
+    }
 }
 #[inline(always)]
-unsafe fn register_classes() {
+fn register_classes() {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut ce_exception: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7644,6 +7857,7 @@ unsafe fn register_classes() {
             .wrapping_sub(1 as size_t),
         ZEND_ACC_PUBLIC,
     );
+    }
 }
 pub fn zm_startup_event(
     mut type_0: ::core::ffi::c_int,
@@ -9139,20 +9353,23 @@ use php_zend_helpers::php_event_release_base;
 use php_zend_helpers::php_event_unbind_base_obj;
 
 #[inline(always)]
-unsafe fn php_event_base_zval_release(mut zv: *mut zval) {
+fn php_event_base_zval_release(mut zv: *mut zval) {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT {
         let mut base_obj: *mut zend_object = (*zv).value.obj as *mut zend_object;
         (*zv).u1.type_info = IS_UNDEF as uint32_t;
         php_event_release_base(base_obj);
     }
+    }
 }
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe fn find_prop_handler(
+fn find_prop_handler(
     mut classes_0: *mut HashTable,
     mut ce: *mut zend_class_entry,
 ) -> *mut HashTable {
+    unsafe {
     let mut ce_parent: *mut zend_class_entry = ce;
     while (*ce_parent).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
         && !(*ce_parent).c2rust_unnamed.parent.is_null()
@@ -9161,6 +9378,7 @@ unsafe fn find_prop_handler(
     }
     return zend_hash_find_ptr(classes_0, (*ce_parent).name as *mut zend_string)
         as *mut HashTable;
+    }
 }
 static arginfo_class_EventConfig___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

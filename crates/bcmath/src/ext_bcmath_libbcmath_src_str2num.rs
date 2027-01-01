@@ -27,10 +27,11 @@ pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 #[inline]
-unsafe fn bc_count_digits(
+fn bc_count_digits(
     mut str: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let offset: __m128i = _mm_set1_epi8(
         (SCHAR_MIN - '0' as i32) as ::core::ffi::c_schar as ::core::ffi::c_char,
     ) as __m128i;
@@ -55,12 +56,14 @@ unsafe fn bc_count_digits(
         str = str.offset(1);
     }
     return str;
+    }
 }
 #[inline]
-unsafe fn bc_skip_zero_reverse(
+fn bc_skip_zero_reverse(
     mut scanner: *const ::core::ffi::c_char,
     mut stop: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let c_zero_repeat: __m128i = _mm_set1_epi8('0' as i32 as ::core::ffi::c_char)
         as __m128i;
     while scanner.offset(-(::core::mem::size_of::<__m128i>() as usize as isize)) >= stop
@@ -84,6 +87,7 @@ unsafe fn bc_skip_zero_reverse(
         scanner = scanner.offset(-1);
     }
     return scanner;
+    }
 }
 pub fn bc_str2num(
     mut num: *mut bc_num,

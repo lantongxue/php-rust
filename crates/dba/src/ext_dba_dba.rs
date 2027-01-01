@@ -719,7 +719,8 @@ pub static dba_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_string {
+fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_string {
+    unsafe {
     let mut group: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut name: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut group_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -760,6 +761,7 @@ unsafe fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_string {
     zend_string_release_ex(group_str as *mut zend_string, false_0 != 0);
     zend_string_release_ex(name_str as *mut zend_string, false_0 != 0);
     return key_str;
+    }
 }
 static handler: php_zend_helpers::SyncCell<[dba_handler; 12]> = php_zend_helpers::SyncCell::new({
     [
@@ -1302,7 +1304,8 @@ static dba_connection_object_handlers: php_zend_helpers::SyncCell<zend_object_ha
     compare: None,
     get_properties_for: None,
 });
-unsafe fn dba_close_info(mut info: *mut dba_info) {
+fn dba_close_info(mut info: *mut dba_info) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*info).hnd.is_null()) {
         (*(*info).hnd).close.expect("non-null function pointer")(info);
         (*info).hnd = ::core::ptr::null::<dba_handler>();
@@ -1340,8 +1343,10 @@ unsafe fn dba_close_info(mut info: *mut dba_info) {
         _efree(info as *mut ::core::ffi::c_void);
     };
     info = ::core::ptr::null_mut::<dba_info>();
+    }
 }
-unsafe fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
+fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
+    unsafe {
     let mut __ht: *const HashTable = &raw mut (*executor_globals.as_ptr()).persistent_list;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -1376,23 +1381,29 @@ unsafe fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
         _count = _count.wrapping_sub(1);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn remove_pconnection_from_list(
+fn remove_pconnection_from_list(
     mut zv: *mut zval,
     mut p: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut le: *mut zend_resource = (*zv).value.res;
     if (*le).ptr == p {
         return ZEND_HASH_APPLY_REMOVE;
     }
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn close_pconnection(mut rsrc: *mut zend_resource) {
+fn close_pconnection(mut rsrc: *mut zend_resource) {
+    unsafe {
     let mut info: *mut dba_info = (*rsrc).ptr as *mut dba_info;
     dba_close_info(info);
     (*rsrc).ptr = NULL_0;
+    }
 }
-unsafe fn dba_close_connection(mut connection: *mut dba_connection) {
+fn dba_close_connection(mut connection: *mut dba_connection) {
+    unsafe {
     let mut persistent: bool = php_zend_type_core::flags_any_set((*(*connection).info).flags, DBA_PERSISTENT);
     if !persistent {
         dba_close_info((*connection).info);
@@ -1414,10 +1425,12 @@ unsafe fn dba_close_connection(mut connection: *mut dba_connection) {
         zend_string_release_ex((*connection).hash as *mut zend_string, persistent);
         (*connection).hash = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-unsafe fn dba_connection_create_object(
+fn dba_connection_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut dba_connection = zend_object_alloc(
         ::core::mem::size_of::<dba_connection>() as size_t,
         class_type,
@@ -1425,22 +1438,26 @@ unsafe fn dba_connection_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn dba_connection_get_constructor(
+fn dba_connection_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Dba\\Connection, use dba_open() or dba_popen() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn dba_connection_cast_object(
+fn dba_connection_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
         (*__z).value.lval = (*obj).handle as zend_long;
@@ -1448,6 +1465,7 @@ unsafe fn dba_connection_cast_object(
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
+    }
 }
 #[inline]
 fn dba_connection_from_obj(
@@ -1456,14 +1474,16 @@ fn dba_connection_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut dba_connection;
 }
-unsafe fn dba_connection_free_obj(mut obj: *mut zend_object) {
+fn dba_connection_free_obj(mut obj: *mut zend_object) {
+    unsafe {
     let mut connection: *mut dba_connection = dba_connection_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*connection).info.is_null()) {
         dba_close_connection(connection);
     }
     zend_object_std_dtor(&raw mut (*connection).std);
+    }
 }
-unsafe fn OnUpdateDefaultHandler(
+fn OnUpdateDefaultHandler(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1471,6 +1491,7 @@ unsafe fn OnUpdateDefaultHandler(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut hptr: *const dba_handler = ::core::ptr::null::<dba_handler>();
     if php_zend_type_core::value_is_zero((*new_value).len) {
         (*dba_globals.as_ptr()).default_hptr = ::core::ptr::null::<dba_handler>();
@@ -1496,6 +1517,7 @@ unsafe fn OnUpdateDefaultHandler(
     }
     (*dba_globals.as_ptr()).default_hptr = hptr;
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -1542,8 +1564,10 @@ pub fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
     );
     }
 }
-unsafe fn zm_globals_dtor_dba(mut dba_globals_0: *mut zend_dba_globals) {
+fn zm_globals_dtor_dba(mut dba_globals_0: *mut zend_dba_globals) {
+    unsafe {
     zend_hash_destroy(&raw mut (*dba_globals_0).connections);
+    }
 }
 pub fn zm_startup_dba(
     mut type_0: ::core::ffi::c_int,
@@ -1650,11 +1674,12 @@ pub fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
     display_ini_entries(zend_module);
     }
 }
-unsafe fn php_dba_update(
+fn php_dba_update(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     let mut key_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -1849,8 +1874,10 @@ unsafe fn php_dba_update(
     if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
+    }
 }
-unsafe fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
+fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = &raw mut (*dba_globals.as_ptr()).connections;
     let mut _p: *mut Bucket = (*__ht)
@@ -1916,12 +1943,14 @@ unsafe fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
         _count = _count.wrapping_sub(1);
     }
     return ::core::ptr::null_mut::<dba_info>();
+    }
 }
 #[inline(always)]
-unsafe fn php_dba_zend_string_dup_safe(
+fn php_dba_zend_string_dup_safe(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         && !persistent
     {
@@ -1935,8 +1964,10 @@ unsafe fn php_dba_zend_string_dup_safe(
         persistent;
         return duplicated_str;
     };
+    }
 }
-unsafe fn php_dba_fixup_regular_list(mut stream: *mut php_stream) {
+fn php_dba_fixup_regular_list(mut stream: *mut php_stream) {
+    unsafe {
     let mut origin_dtor: dtor_func_t = (*executor_globals.as_ptr()).regular_list.pDestructor;
     (*executor_globals.as_ptr()).regular_list.pDestructor = None;
     zend_hash_index_del(
@@ -1946,12 +1977,14 @@ unsafe fn php_dba_fixup_regular_list(mut stream: *mut php_stream) {
     (*executor_globals.as_ptr()).regular_list.pDestructor = origin_dtor;
     _efree((*stream).res as *mut ::core::ffi::c_void);
     (*stream).res = ::core::ptr::null_mut::<zend_resource>();
+    }
 }
-unsafe fn php_dba_open(
+fn php_dba_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut persistent: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut modenr: dba_mode_t = 0 as dba_mode_t;
     let mut hptr: *const dba_handler = ::core::ptr::null::<dba_handler>();
@@ -2637,6 +2670,7 @@ unsafe fn php_dba_open(
     (*connection_0).info = ::core::ptr::null_mut::<dba_info>();
     zval_ptr_dtor(return_value as *mut zval);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub fn zif_dba_popen(
     mut execute_data: *mut zend_execute_data,
@@ -5131,7 +5165,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 16]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_dba_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_dba_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"DBA_LMDB_USE_SUB_DIR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
@@ -5148,8 +5183,10 @@ unsafe fn register_dba_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_Dba_Connection() -> *mut zend_class_entry {
+fn register_class_Dba_Connection() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5308,6 +5345,7 @@ unsafe fn register_class_Dba_Connection() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 use php_zend_helpers::smart_str_falloc;
 

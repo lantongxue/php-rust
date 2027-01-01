@@ -30,13 +30,14 @@ pub const BC_RAISE_STATUS_LEN_IS_OVERFLOW: bc_raise_status = 1;
 pub const BC_RAISE_STATUS_OK: bc_raise_status = 0;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-unsafe fn bc_multiply_vector_ex(
+fn bc_multiply_vector_ex(
     mut n1_vector: *mut *mut BC_VECTOR,
     mut n1_arr_size: size_t,
     mut n2_vector: *mut BC_VECTOR,
     mut n2_arr_size: size_t,
     mut result_vector: *mut *mut BC_VECTOR,
 ) -> size_t {
+    unsafe {
     let mut result_arr_size: size_t = n1_arr_size.wrapping_add(n2_arr_size);
     bc_multiply_vector(
         *n1_vector,
@@ -55,13 +56,15 @@ unsafe fn bc_multiply_vector_ex(
     *n1_vector = *result_vector;
     *result_vector = tmp;
     return result_arr_size;
+    }
 }
 #[inline]
-unsafe fn bc_square_vector_ex(
+fn bc_square_vector_ex(
     mut base_vector: *mut *mut BC_VECTOR,
     mut base_arr_size: size_t,
     mut result_vector: *mut *mut BC_VECTOR,
 ) -> size_t {
+    unsafe {
     return bc_multiply_vector_ex(
         base_vector,
         base_arr_size,
@@ -69,9 +72,10 @@ unsafe fn bc_square_vector_ex(
         base_arr_size,
         result_vector,
     );
+    }
 }
 #[inline]
-unsafe fn bc_fast_raise(
+fn bc_fast_raise(
     mut base_end: *const ::core::ffi::c_char,
     mut exponent: ::core::ffi::c_long,
     mut base_len: size_t,
@@ -79,6 +83,7 @@ unsafe fn bc_fast_raise(
     mut power_scale: size_t,
     mut power_full_len: size_t,
 ) -> bc_num {
+    unsafe {
     let mut base_vector: BC_VECTOR = 0 as BC_VECTOR;
     bc_convert_to_vector(&raw mut base_vector, base_end, base_len);
     while exponent & 1 as ::core::ffi::c_long == 0 as ::core::ffi::c_long {
@@ -110,14 +115,16 @@ unsafe fn bc_fast_raise(
         power_vector = power_vector.wrapping_div(BASE as BC_VECTOR);
     }
     return power;
+    }
 }
-unsafe fn bc_standard_raise(
+fn bc_standard_raise(
     mut base_ptr: *const ::core::ffi::c_char,
     mut base_end: *const ::core::ffi::c_char,
     mut exponent: ::core::ffi::c_long,
     mut base_len: size_t,
     mut power_scale: size_t,
 ) -> bc_num {
+    unsafe {
     while php_zend_type_core::value_is_zero(*base_ptr as ::core::ffi::c_int) {
         base_ptr = base_ptr.offset(1);
         base_len = base_len.wrapping_sub(1);
@@ -201,6 +208,7 @@ unsafe fn bc_standard_raise(
     bc_convert_vector_to_char(power_vector, pptr, pend, power_arr_size);
     _efree(buf as *mut ::core::ffi::c_void);
     return power;
+    }
 }
 pub fn bc_raise(
     mut base: bc_num,

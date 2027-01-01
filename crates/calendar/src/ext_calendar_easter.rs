@@ -176,11 +176,12 @@ pub const CAL_EASTER_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CAL_EASTER_ROMAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const CAL_EASTER_ALWAYS_GREGORIAN: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const CAL_EASTER_ALWAYS_JULIAN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe fn _cal_easter(
+fn _cal_easter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut gm: bool,
 ) {
+    unsafe {
     let mut te: tm = tm {
         tm_sec: 0,
         tm_min: 0,
@@ -281,6 +282,7 @@ unsafe fn _cal_easter(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = result;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub fn zif_easter_date(
     mut execute_data: *mut zend_execute_data,

@@ -744,11 +744,12 @@ pub fn php_event_call_or_break(
     }
 }
 #[inline(always)]
-unsafe fn _php_event_break_loop_or_throw(
+fn _php_event_break_loop_or_throw(
     mut base: *mut event_base,
     mut cleanup_cb: php_event_break_loop_cleanup,
     mut cleanup_data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if base.is_null() {
         return;
     }
@@ -761,6 +762,7 @@ unsafe fn _php_event_break_loop_or_throw(
             0 as zend_long,
             b"Failed to break the loop\0" as *const u8 as *const ::core::ffi::c_char,
         );
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

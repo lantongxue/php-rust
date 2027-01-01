@@ -1055,11 +1055,12 @@ static special_tbl: php_zend_helpers::SyncStatic<[type_tbl_s; 5]> = php_zend_hel
             format: FILE_FMT_NONE,
         },
     ]);
-unsafe fn get_type(
+fn get_type(
     mut tbl: *const type_tbl_s,
     mut l: *const ::core::ffi::c_char,
     mut t: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *const type_tbl_s = ::core::ptr::null::<type_tbl_s>();
     p = tbl;
     while php_zend_type_core::value_is_nonzero((*p).len) {
@@ -1075,6 +1076,7 @@ unsafe fn get_type(
         }
     }
     return (*p).type_0;
+    }
 }
 fn maxoff_t() -> off_t {
     if ::core::mem::size_of::<off_t>() as usize
@@ -1089,10 +1091,11 @@ fn maxoff_t() -> off_t {
     }
     return 0x7fffffff as off_t;
 }
-unsafe fn get_standard_integer_type(
+fn get_standard_integer_type(
     mut l: *const ::core::ffi::c_char,
     mut t: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut type_0: ::core::ffi::c_int = 0;
     if *l.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32 {
         return FILE_INVALID;
@@ -1165,8 +1168,10 @@ unsafe fn get_standard_integer_type(
         *t = l;
     }
     return type_0;
+    }
 }
-unsafe fn init_file_tables() {
+fn init_file_tables() {
+    unsafe {
     static done: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
     let mut p: *const type_tbl_s = ::core::ptr::null::<type_tbl_s>();
     if php_zend_type_core::value_is_nonzero(done.get()) {
@@ -1180,12 +1185,14 @@ unsafe fn init_file_tables() {
         file_formats.get()[(*p).type_0 as usize] = (*p).format;
         p = p.offset(1);
     }
+    }
 }
-unsafe fn add_mlist(
+fn add_mlist(
     mut mlp: *mut mlist,
     mut map: *mut magic_map,
     mut idx: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     (*mlp).map = NULL;
     ml = (if false {
@@ -1279,12 +1286,14 @@ unsafe fn add_mlist(
     (*ml).next = mlp;
     (*mlp).prev = ml;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn apprentice_1(
+fn apprentice_1(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,
     mut action: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut map: *mut magic_map = ::core::ptr::null_mut::<magic_map>();
     let mut i: size_t = 0;
     if magicsize != FILE_MAGICSIZE as size_t {
@@ -1348,6 +1357,7 @@ unsafe fn apprentice_1(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_ms_free(mut ms: *mut magic_set) {
@@ -1488,7 +1498,8 @@ pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut ma
     _efree(ms as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<magic_set>();
 }
-unsafe fn apprentice_unmap(mut map: *mut magic_map) {
+fn apprentice_unmap(mut map: *mut magic_map) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(map.is_null()) {
         return;
     }
@@ -1510,8 +1521,10 @@ unsafe fn apprentice_unmap(mut map: *mut magic_map) {
         }
     }
     _efree(map as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn mlist_alloc() -> *mut mlist {
+fn mlist_alloc() -> *mut mlist {
+    unsafe {
     let mut mlist: *mut mlist = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<mlist>() as size_t,
@@ -1519,8 +1532,10 @@ unsafe fn mlist_alloc() -> *mut mlist {
     (*mlist).prev = mlist;
     (*mlist).next = (*mlist).prev;
     return mlist;
+    }
 }
-unsafe fn mlist_free_all(mut ms: *mut magic_set) {
+fn mlist_free_all(mut ms: *mut magic_set) {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < MAGIC_SETS as size_t {
@@ -1528,14 +1543,18 @@ unsafe fn mlist_free_all(mut ms: *mut magic_set) {
         (*ms).mlist[i as usize] = ::core::ptr::null_mut::<mlist>();
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn mlist_free_one(mut ml: *mut mlist) {
+fn mlist_free_one(mut ml: *mut mlist) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ml).map.is_null()) {
         apprentice_unmap((*ml).map as *mut magic_map);
     }
     _efree(ml as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn mlist_free(mut mlist: *mut mlist) {
+fn mlist_free(mut mlist: *mut mlist) {
+    unsafe {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     let mut next: *mut mlist = ::core::ptr::null_mut::<mlist>();
     if php_zend_type_core::ptr_is_absent(mlist.is_null()) {
@@ -1548,6 +1567,7 @@ unsafe fn mlist_free(mut mlist: *mut mlist) {
         ml = next;
     }
     mlist_free_one(mlist);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_apprentice(
@@ -1620,7 +1640,8 @@ pub unsafe extern "C" fn file_apprentice(
         }
     };
 }
-unsafe fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
+fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut rv: size_t = 0 as size_t;
     p = str;
@@ -1659,6 +1680,7 @@ unsafe fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
         p = p.wrapping_offset(1);
     }
     return if php_zend_type_core::value_is_zero(rv) { 1 as size_t } else { rv };
+    }
 }
 fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
     match type_0 {
@@ -1708,7 +1730,8 @@ fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
         _ => return FILE_BADSIZE,
     };
 }
-unsafe fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t {
+fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t {
+    unsafe {
     let mut ts: size_t = 0;
     let mut v: size_t = 0;
     let mut val: ssize_t = (2 as ::core::ffi::c_uint).wrapping_mul(MULT) as ssize_t;
@@ -1867,6 +1890,7 @@ unsafe fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t {
         }
     }
     return val;
+    }
 }
 pub const MULT: ::core::ffi::c_uint = 10 as ::core::ffi::c_uint;
 pub fn file_magic_strength(
@@ -1910,10 +1934,11 @@ pub fn file_magic_strength(
     return val as size_t;
     }
 }
-unsafe fn apprentice_sort(
+fn apprentice_sort(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ma: *const magic_entry = a as *const magic_entry;
     let mut mb: *const magic_entry = b as *const magic_entry;
     let mut sa: size_t = file_magic_strength((*ma).mp, (*ma).cont_count as size_t);
@@ -1938,11 +1963,13 @@ unsafe fn apprentice_sort(
         };
     }
     return if sa > sb { -(1 as ::core::ffi::c_int) } else { 1 as ::core::ffi::c_int };
+    }
 }
-unsafe fn apprentice_list(
+fn apprentice_list(
     mut mlist: *mut mlist,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut magindex: uint32_t = 0;
     let mut descindex: uint32_t = 0;
     let mut mimeindex: uint32_t = 0;
@@ -2007,8 +2034,10 @@ unsafe fn apprentice_list(
         }
         ml = (*ml).next;
     }
+    }
 }
-unsafe fn set_test_type(mut mstart: *mut magic, mut m: *mut magic) {
+fn set_test_type(mut mstart: *mut magic, mut m: *mut magic) {
+    unsafe {
     match (*m).type_0 as ::core::ffi::c_int {
         FILE_BYTE
         | FILE_SHORT
@@ -2094,12 +2123,14 @@ unsafe fn set_test_type(mut mstart: *mut magic, mut m: *mut magic) {
         }
         FILE_DEFAULT | FILE_INVALID | _ => {}
     };
+    }
 }
-unsafe fn addentry(
+fn addentry(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut mset: *mut magic_entry_set,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = (if (*(*me).mp).type_0 as ::core::ffi::c_int == FILE_NAME {
         1 as ::core::ffi::c_int
     } else {
@@ -2142,14 +2173,16 @@ unsafe fn addentry(
         ::core::mem::size_of::<magic_entry>() as size_t,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn load_1(
+fn load_1(
     mut ms: *mut magic_set,
     mut action: ::core::ffi::c_int,
     mut fn_0: *const ::core::ffi::c_char,
     mut errs: *mut ::core::ffi::c_int,
     mut mset: *mut magic_entry_set,
 ) {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 8193] = [0; 8193];
     let mut line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2399,22 +2432,26 @@ unsafe fn load_1(
     }
     _efree(line as *mut ::core::ffi::c_void);
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
+    }
 }
-unsafe fn cmpstrp(
+fn cmpstrp(
     mut p1: *const ::core::ffi::c_void,
     mut p2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return strcmp(
         *(p1 as uintptr_t as *const *mut ::core::ffi::c_char),
         *(p2 as uintptr_t as *const *mut ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn set_text_binary(
+fn set_text_binary(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut nme: uint32_t,
     mut starttest: uint32_t,
 ) -> uint32_t {
+    unsafe {
     static text: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"text\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static binary: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"binary\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static mut len: size_t = {
@@ -2501,12 +2538,14 @@ unsafe fn set_text_binary(
         }
     }
     return i;
+    }
 }
-unsafe fn set_last_default(
+fn set_last_default(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut nme: uint32_t,
 ) {
+    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < nme {
@@ -2538,14 +2577,16 @@ unsafe fn set_last_default(
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn coalesce_entries(
+fn coalesce_entries(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut nme: uint32_t,
     mut ma: *mut *mut magic,
     mut nma: *mut uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut mentrycount: uint32_t = 0 as uint32_t;
     let mut slen: size_t = 0;
@@ -2655,8 +2696,10 @@ unsafe fn coalesce_entries(
     }
     *nma = mentrycount;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn magic_entry_free(mut me: *mut magic_entry, mut nme: uint32_t) {
+fn magic_entry_free(mut me: *mut magic_entry, mut nme: uint32_t) {
+    unsafe {
     let mut i: uint32_t = 0;
     if php_zend_type_core::ptr_is_absent(me.is_null()) {
         return;
@@ -2667,12 +2710,14 @@ unsafe fn magic_entry_free(mut me: *mut magic_entry, mut nme: uint32_t) {
         i = i.wrapping_add(1);
     }
     _efree(me as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn apprentice_load(
+fn apprentice_load(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,
     mut action: ::core::ffi::c_int,
 ) -> *mut magic_map {
+    unsafe {
     let mut current_block: u64;
     let mut errs: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut i: uint32_t = 0;
@@ -2915,6 +2960,7 @@ unsafe fn apprentice_load(
         return ::core::ptr::null_mut::<magic_map>();
     }
     return map;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_signextend(
@@ -3002,10 +3048,11 @@ pub unsafe extern "C" fn file_signextend(
     }
     return v;
 }
-unsafe fn string_modifier_check(
+fn string_modifier_check(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CHECK) {
         return 0 as ::core::ffi::c_int;
     }
@@ -3088,6 +3135,7 @@ unsafe fn string_modifier_check(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn get_op(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     match c as ::core::ffi::c_int {
@@ -3102,10 +3150,11 @@ fn get_op(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
         _ => return -(1 as ::core::ffi::c_int),
     };
 }
-unsafe fn get_cond(
+fn get_cond(
     mut l: *const ::core::ffi::c_char,
     mut t: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     static cond_tbl: php_zend_helpers::SyncCell<[cond_tbl_s; 4]> = php_zend_helpers::SyncCell::new(unsafe {
         [
             cond_tbl_s {
@@ -3152,12 +3201,14 @@ unsafe fn get_cond(
         }
     }
     return (*p).cond;
+    }
 }
-unsafe fn check_cond(
+fn check_cond(
     mut ms: *mut magic_set,
     mut cond: ::core::ffi::c_int,
     mut cont_level: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut last_cond: ::core::ffi::c_int = 0;
     last_cond = (*(*ms).c.li.offset(cont_level as isize)).last_cond;
     match cond {
@@ -3207,12 +3258,14 @@ unsafe fn check_cond(
     }
     (*(*ms).c.li.offset(cont_level as isize)).last_cond = last_cond;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn parse_indirect_modifier(
+fn parse_indirect_modifier(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut lp: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut l: *const ::core::ffi::c_char = *lp;
     loop {
         l = l.offset(1);
@@ -3244,13 +3297,15 @@ unsafe fn parse_indirect_modifier(
     }
     *lp = l;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn parse_op_modifier(
+fn parse_op_modifier(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut lp: *mut *const ::core::ffi::c_char,
     mut op: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut l: *const ::core::ffi::c_char = *lp;
     let mut t: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut val: uint64_t = 0;
@@ -3261,12 +3316,14 @@ unsafe fn parse_op_modifier(
     (*m)._u._mask = file_signextend(ms, m, val);
     eatsize(&raw mut l);
     *lp = l;
+    }
 }
-unsafe fn parse_string_modifier(
+fn parse_string_modifier(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut lp: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut l: *const ::core::ffi::c_char = *lp;
     let mut t: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3443,8 +3500,9 @@ unsafe fn parse_string_modifier(
     }
     *lp = l;
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn parse(
+fn parse(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut file: *const ::core::ffi::c_char,
@@ -3452,6 +3510,7 @@ unsafe fn parse(
     mut lineno: size_t,
     mut action: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     static last_cont_level: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0 as uint32_t);
     let mut i: size_t = 0;
     let mut m: *mut magic = ::core::ptr::null_mut::<magic>();
@@ -4070,13 +4129,15 @@ unsafe fn parse(
     }
     (*m).mimetype[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn parse_strength(
+fn parse_strength(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut l: *const ::core::ffi::c_char = line;
     let mut el: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -4187,11 +4248,13 @@ unsafe fn parse_strength(
     (*m).factor_op = FILE_FACTOR_OP_NONE as uint8_t;
     (*m).factor = 0 as uint8_t;
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn goodchar(
+fn goodchar(
     mut x: ::core::ffi::c_uchar,
     mut extra: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return (x as ::core::ffi::c_int & !(0x7f as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
         && *(*__ctype_b_loc()).offset(x as ::core::ffi::c_int as isize)
@@ -4199,8 +4262,9 @@ unsafe fn goodchar(
             & _ISalnum as ::core::ffi::c_int as ::core::ffi::c_ushort
                 as ::core::ffi::c_int != 0
         || !strchr(extra, x as ::core::ffi::c_int).is_null()) as ::core::ffi::c_int;
+    }
 }
-unsafe fn parse_extra(
+fn parse_extra(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
@@ -4211,6 +4275,7 @@ unsafe fn parse_extra(
     mut extra: *const ::core::ffi::c_char,
     mut nt: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     let mut l: *const ::core::ffi::c_char = line;
     let mut m: *mut magic = (*me)
@@ -4315,13 +4380,15 @@ unsafe fn parse_extra(
         line,
     );
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn parse_apple(
+fn parse_apple(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return parse_extra(
         ms,
         me,
@@ -4333,13 +4400,15 @@ unsafe fn parse_apple(
         b"!+-./?\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn parse_ext(
+fn parse_ext(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return parse_extra(
         ms,
         me,
@@ -4351,13 +4420,15 @@ unsafe fn parse_ext(
         b",!+-/@?_$&~\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn parse_mime(
+fn parse_mime(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return parse_extra(
         ms,
         me,
@@ -4369,12 +4440,14 @@ unsafe fn parse_mime(
         b"+-/.$?:{};=\0" as *const u8 as *const ::core::ffi::c_char,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn check_format_type(
+fn check_format_type(
     mut ptr: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
     mut estr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut quad: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut h: ::core::ffi::c_int = 0;
@@ -4645,11 +4718,13 @@ unsafe fn check_format_type(
             return -(1 as ::core::ffi::c_int);
         }
     };
+    }
 }
-unsafe fn check_format(
+fn check_format(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4712,13 +4787,15 @@ unsafe fn check_format(
         ptr = ptr.offset(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn getvalue(
+fn getvalue(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut p: *mut *const ::core::ffi::c_char,
     mut action: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ep: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4908,13 +4985,15 @@ unsafe fn getvalue(
             return 0 as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn getstr(
+fn getstr(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut s: *const ::core::ffi::c_char,
     mut warn: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut current_block: u64;
     let mut origs: *const ::core::ffi::c_char = s;
     let mut p: *mut ::core::ffi::c_char = &raw mut (*m).value.s
@@ -5171,8 +5250,10 @@ unsafe fn getstr(
             + l as ::core::ffi::c_uchar as ::core::ffi::c_int) as uint8_t;
     }
     return s;
+    }
 }
-unsafe fn hextoint(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+fn hextoint(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+    unsafe {
     if !(c as ::core::ffi::c_uchar as ::core::ffi::c_int & !(0x7f as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int)
     {
@@ -5193,6 +5274,7 @@ unsafe fn hextoint(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
         return c + 10 as ::core::ffi::c_int - 'A' as i32;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub fn file_showstr(
     mut fp: *mut FILE,
@@ -5259,7 +5341,8 @@ pub fn file_showstr(
     };
     }
 }
-unsafe fn eatsize(mut p: *mut *const ::core::ffi::c_char) {
+fn eatsize(mut p: *mut *const ::core::ffi::c_char) {
+    unsafe {
     let mut l: *const ::core::ffi::c_char = *p;
     if (if *(*__ctype_b_loc())
         .offset(*l as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
@@ -5364,11 +5447,13 @@ unsafe fn eatsize(mut p: *mut *const ::core::ffi::c_char) {
         _ => {}
     }
     *p = l;
+    }
 }
-unsafe fn apprentice_map(
+fn apprentice_map(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,
 ) -> *mut magic_map {
+    unsafe {
     let mut current_block: u64;
     let mut ptr: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
     let mut version: uint32_t = 0;
@@ -5857,12 +5942,14 @@ unsafe fn apprentice_map(
         _efree(dbname as *mut ::core::ffi::c_void);
     }
     return ::core::ptr::null_mut::<magic_map>();
+    }
 }
-unsafe fn apprentice_compile(
+fn apprentice_compile(
     mut ms: *mut magic_set,
     mut map: *mut magic_map,
     mut fn_0: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut len_0: size_t = 0;
@@ -5979,13 +6066,15 @@ unsafe fn apprentice_compile(
     }
     _efree(dbname as *mut ::core::ffi::c_void);
     return rv;
+    }
 }
 static ext: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b".mgc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn mkdbname(
+fn mkdbname(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,
     mut strip: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut q: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -6046,13 +6135,16 @@ unsafe fn mkdbname(
         (*ms).flags &= MAGIC_MIME_TYPE;
     }
     return buf;
+    }
 }
-unsafe fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
+fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
+    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < nmagic {
         bs1(magic.offset(i as isize) as *mut magic);
         i = i.wrapping_add(1);
+    }
     }
 }
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole2 as swap2;
@@ -6105,7 +6197,8 @@ pub fn file_varint2uintmax_t(
     return x;
     }
 }
-unsafe fn bs1(mut m: *mut magic) {
+fn bs1(mut m: *mut magic) {
+    unsafe {
     (*m).cont_level = swap2((*m).cont_level);
     (*m).offset = swap4((*m).offset as uint32_t) as int32_t;
     (*m).in_offset = swap4((*m).in_offset as uint32_t) as int32_t;
@@ -6127,6 +6220,7 @@ unsafe fn bs1(mut m: *mut magic) {
         (*m).value.q = swap8((*m).value.q);
         (*m)._u._mask = swap8((*m)._u._mask);
     };
+    }
 }
 pub fn file_pstring_length_size(
     mut ms: *mut magic_set,
@@ -6448,7 +6542,8 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
+    unsafe {
     bang.set([
         C2RustUnnamed_19 {
             name: b"mime\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6492,6 +6587,7 @@ unsafe fn run_static_initializers() {
             fun: None,
         },
     ]);
+    }
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -3664,9 +3664,10 @@ static class_BcMath_Number_methods: php_zend_helpers::SyncStatic<[zend_function_
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_BcMath_Number(
+fn register_class_BcMath_Number(
     mut class_entry_Stringable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3869,6 +3870,7 @@ unsafe fn register_class_BcMath_Number(
     );
     zend_string_release(property_scale_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub static bcmath_globals: php_zend_helpers::SyncCell<zend_bcmath_globals> = php_zend_helpers::SyncCell::new(_zend_bcmath_globals {
     _zero_: ::core::ptr::null::<bc_struct>() as *mut bc_struct,
@@ -3995,14 +3997,16 @@ pub fn zm_globals_ctor_bcmath(
     bc_init_numbers();
     }
 }
-unsafe fn zm_globals_dtor_bcmath(
+fn zm_globals_dtor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
 ) {
+    unsafe {
     bc_force_free_number(&raw mut (*bcmath_globals_0)._zero_);
     bc_force_free_number(&raw mut (*bcmath_globals_0)._one_);
     bc_force_free_number(&raw mut (*bcmath_globals_0)._two_);
     (*bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*bcmath_globals_0).arena_offset = 0 as size_t;
+    }
 }
 pub fn zm_startup_bcmath(
     mut type_0: ::core::ffi::c_int,
@@ -4030,14 +4034,17 @@ pub fn zm_startup_bcmath(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_bcmath(
+fn zm_shutdown_bcmath(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-unsafe fn zm_info_bcmath(mut zend_module: *mut zend_module_entry) {
+fn zm_info_bcmath(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -4046,12 +4053,14 @@ unsafe fn zm_info_bcmath(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_check_scale(
+fn bcmath_check_scale(
     mut scale: zend_long,
     mut arg_num: uint32_t,
 ) -> zend_result {
+    unsafe {
     if !crate::bcmath_core::scale_valid(scale) {
         zend_argument_value_error(
             arg_num,
@@ -4061,11 +4070,13 @@ unsafe fn bcmath_check_scale(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn bcmath_check_precision(
+fn bcmath_check_precision(
     mut precision: zend_long,
     mut arg_num: uint32_t,
 ) -> zend_result {
+    unsafe {
     if !crate::bcmath_core::precision_valid(precision) {
         zend_argument_value_error(
             arg_num,
@@ -4076,15 +4087,19 @@ unsafe fn bcmath_check_precision(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_long2num(mut num: *mut bc_num, mut lval: zend_long) {
+fn php_long2num(mut num: *mut bc_num, mut lval: zend_long) {
+    unsafe {
     *num = bc_long2num(lval);
+    }
 }
-unsafe fn php_str2num_ex(
+fn php_str2num_ex(
     mut num: *mut bc_num,
     mut str: *const zend_string,
     mut full_scale: *mut size_t,
 ) -> zend_result {
+    unsafe {
     if !bc_str2num(
         num,
         &raw const (*str).val as *const ::core::ffi::c_char,
@@ -4097,14 +4112,18 @@ unsafe fn php_str2num_ex(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_str2num(
+fn php_str2num(
     mut num: *mut bc_num,
     mut str: *const zend_string,
 ) -> zend_result {
+    unsafe {
     return php_str2num_ex(num, str, ::core::ptr::null_mut::<size_t>());
+    }
 }
-unsafe fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
+fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
+    unsafe {
     match crate::bcmath_core::pow_error(status as ::core::ffi::c_uint) {
         Some(crate::bcmath_core::PowError::DivideByZero) => {
             zend_throw_exception_ex(
@@ -4131,6 +4150,7 @@ unsafe fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
             unreachable!();
         }
     };
+    }
 }
 pub fn zif_bcadd(
     mut execute_data: *mut zend_execute_data,
@@ -6168,11 +6188,12 @@ pub fn zif_bccomp(
     (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
     }
 }
-unsafe fn bcfloor_or_bcceil(
+fn bcfloor_or_bcceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_floor: bool,
 ) {
+    unsafe {
     let mut numstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut result: bc_num = ::core::ptr::null_mut::<bc_struct>();
@@ -6264,6 +6285,7 @@ unsafe fn bcfloor_or_bcceil(
     _bc_free_num_ex(&raw mut result, false);
     (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
+    }
 }
 pub fn zif_bcfloor(
     mut execute_data: *mut zend_execute_data,
@@ -6626,23 +6648,28 @@ fn get_bcmath_number_from_obj(
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut bcmath_number_obj_t;
 }
 #[inline(always)]
-unsafe fn get_bcmath_number_from_zval(
+fn get_bcmath_number_from_zval(
     mut zv: *const zval,
 ) -> *mut bcmath_number_obj_t {
+    unsafe {
     return get_bcmath_number_from_obj((*zv).value.obj);
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_value_to_str(
+fn bcmath_number_value_to_str(
     mut intern: *mut bcmath_number_obj_t,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*intern).value.is_null()) {
         (*intern).value = bc_num2str_ex((*intern).num, (*intern).scale);
     }
     return (*intern).value;
+    }
 }
-unsafe fn bcmath_number_create(
+fn bcmath_number_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut bcmath_number_obj_t = zend_object_alloc(
         ::core::mem::size_of::<bcmath_number_obj_t>() as size_t,
         ce,
@@ -6651,8 +6678,10 @@ unsafe fn bcmath_number_create(
     object_properties_init(&raw mut (*intern).std, ce);
     (*intern).scale = 1 as size_t;
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn bcmath_number_free(mut obj: *mut zend_object) {
+fn bcmath_number_free(mut obj: *mut zend_object) {
+    unsafe {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*intern).num.is_null()) {
         _bc_free_num_ex(&raw mut (*intern).num, false);
@@ -6663,8 +6692,10 @@ unsafe fn bcmath_number_free(mut obj: *mut zend_object) {
         (*intern).value = ::core::ptr::null_mut::<zend_string>();
     }
     zend_object_std_dtor(&raw mut (*intern).std);
+    }
 }
-unsafe fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend_object {
+fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend_object {
+    unsafe {
     let mut original: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     let mut clone: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(
         bcmath_number_create(bcmath_number_ce.get()),
@@ -6676,11 +6707,13 @@ unsafe fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend_object {
     }
     (*clone).scale = (*original).scale;
     return &raw mut (*clone).std;
+    }
 }
-unsafe fn bcmath_number_get_properties_for(
+fn bcmath_number_get_properties_for(
     mut obj: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
+    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6713,13 +6746,15 @@ unsafe fn bcmath_number_get_properties_for(
         &raw mut zv,
     );
     return props;
+    }
 }
-unsafe fn bcmath_number_write_property(
+fn bcmath_number_write_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     if zend_string_equals(
         name,
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
@@ -6739,12 +6774,14 @@ unsafe fn bcmath_number_write_property(
     }
     return zend_std_write_property(obj, name, value as *mut zval, cache_slot)
         as *mut zval;
+    }
 }
-unsafe fn bcmath_number_unset_property(
+fn bcmath_number_unset_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if zend_string_equals(
         name,
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
@@ -6766,14 +6803,16 @@ unsafe fn bcmath_number_unset_property(
         return;
     }
     zend_std_unset_property(obj, name, cache_slot);
+    }
 }
-unsafe fn bcmath_number_read_property(
+fn bcmath_number_read_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     if zend_string_equals(
         name,
@@ -6803,6 +6842,7 @@ unsafe fn bcmath_number_read_property(
     }
     return zend_std_read_property(obj, name, type_0, cache_slot, rv as *mut zval)
         as *mut zval;
+    }
 }
 fn bcmath_number_get_property_ptr_ptr(
     mut object: *mut zend_object,
@@ -6812,12 +6852,13 @@ fn bcmath_number_get_property_ptr_ptr(
 ) -> *mut zval {
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe fn bcmath_number_has_property(
+fn bcmath_number_has_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if check_empty == ZEND_PROPERTY_NOT_EMPTY {
         let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
         if zend_string_equals(
@@ -6845,12 +6886,14 @@ unsafe fn bcmath_number_has_property(
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as ::core::ffi::c_int != 0) as ::core::ffi::c_int;
+    }
 }
-unsafe fn bcmath_number_cast_object(
+fn bcmath_number_cast_object(
     mut obj: *mut zend_object,
     mut ret: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == _IS_BOOL {
         let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
         (*ret).u1.type_info = (if !bc_is_zero((*intern).num) {
@@ -6861,8 +6904,10 @@ unsafe fn bcmath_number_cast_object(
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, ret as *mut zval, type_0);
+    }
 }
-unsafe fn bcmath_number_register_class() {
+fn bcmath_number_register_class() {
+    unsafe {
     bcmath_number_ce.set(register_class_BcMath_Number(zend_ce_stringable.get()));
     (*bcmath_number_ce.get()).c2rust_unnamed_0.create_object = Some(
         bcmath_number_create
@@ -6917,9 +6962,10 @@ unsafe fn bcmath_number_register_class() {
         bcmath_number_cast_object
            ,
     );
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_add_internal(
+fn bcmath_number_add_internal(
     mut n1: bc_num,
     mut n2: bc_num,
     mut ret: *mut bc_num,
@@ -6928,6 +6974,7 @@ unsafe fn bcmath_number_add_internal(
     mut scale: *mut size_t,
     mut auto_scale: bool,
 ) {
+    unsafe {
     if auto_scale {
         *scale = if n1_full_scale > n2_full_scale {
             n1_full_scale
@@ -6941,9 +6988,10 @@ unsafe fn bcmath_number_add_internal(
         (**ret).n_sign = PLUS;
     }
     bc_rm_trailing_zeros(*ret);
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_sub_internal(
+fn bcmath_number_sub_internal(
     mut n1: bc_num,
     mut n2: bc_num,
     mut ret: *mut bc_num,
@@ -6952,6 +7000,7 @@ unsafe fn bcmath_number_sub_internal(
     mut scale: *mut size_t,
     mut auto_scale: bool,
 ) {
+    unsafe {
     if auto_scale {
         *scale = if n1_full_scale > n2_full_scale {
             n1_full_scale
@@ -6965,9 +7014,10 @@ unsafe fn bcmath_number_sub_internal(
         (**ret).n_sign = PLUS;
     }
     bc_rm_trailing_zeros(*ret);
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_mul_internal(
+fn bcmath_number_mul_internal(
     mut n1: bc_num,
     mut n2: bc_num,
     mut ret: *mut bc_num,
@@ -6976,6 +7026,7 @@ unsafe fn bcmath_number_mul_internal(
     mut scale: *mut size_t,
     mut auto_scale: bool,
 ) -> zend_result {
+    unsafe {
     if auto_scale {
         *scale = n1_full_scale.wrapping_add(n2_full_scale);
         if (*scale > 2147483647 as ::core::ffi::c_int as size_t) as ::core::ffi::c_int
@@ -6995,9 +7046,10 @@ unsafe fn bcmath_number_mul_internal(
     }
     bc_rm_trailing_zeros(*ret);
     return SUCCESS;
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_div_internal(
+fn bcmath_number_div_internal(
     mut n1: bc_num,
     mut n2: bc_num,
     mut ret: *mut bc_num,
@@ -7005,6 +7057,7 @@ unsafe fn bcmath_number_div_internal(
     mut scale: *mut size_t,
     mut auto_scale: bool,
 ) -> zend_result {
+    unsafe {
     if auto_scale {
         *scale = n1_full_scale.wrapping_add(BC_MATH_NUMBER_EXPAND_SCALE as size_t);
         if (*scale > 2147483647 as ::core::ffi::c_int as size_t) as ::core::ffi::c_int
@@ -7038,9 +7091,10 @@ unsafe fn bcmath_number_div_internal(
             );
     }
     return SUCCESS;
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_mod_internal(
+fn bcmath_number_mod_internal(
     mut n1: bc_num,
     mut n2: bc_num,
     mut ret: *mut bc_num,
@@ -7049,6 +7103,7 @@ unsafe fn bcmath_number_mod_internal(
     mut scale: *mut size_t,
     mut auto_scale: bool,
 ) -> zend_result {
+    unsafe {
     if auto_scale {
         *scale = if n1_full_scale > n2_full_scale {
             n1_full_scale
@@ -7066,8 +7121,9 @@ unsafe fn bcmath_number_mod_internal(
     }
     bc_rm_trailing_zeros(*ret);
     return SUCCESS;
+    }
 }
-unsafe fn bcmath_number_pow_internal(
+fn bcmath_number_pow_internal(
     mut n1: bc_num,
     mut n2: bc_num,
     mut ret: *mut bc_num,
@@ -7076,6 +7132,7 @@ unsafe fn bcmath_number_pow_internal(
     mut auto_scale: bool,
     mut is_op: bool,
 ) -> zend_result {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*n2).n_scale)) {
         if is_op {
             zend_value_error(
@@ -7165,25 +7222,29 @@ unsafe fn bcmath_number_pow_internal(
             );
     }
     return SUCCESS;
+    }
 }
 #[inline(always)]
-unsafe fn bcmath_number_new_obj(
+fn bcmath_number_new_obj(
     mut ret: bc_num,
     mut scale: size_t,
 ) -> *mut bcmath_number_obj_t {
+    unsafe {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(
         bcmath_number_create(bcmath_number_ce.get()),
     );
     (*intern).num = ret;
     (*intern).scale = scale;
     return intern;
+    }
 }
-unsafe fn bcmath_number_parse_num(
+fn bcmath_number_parse_num(
     mut zv: *const zval,
     mut obj: *mut *mut zend_object,
     mut str: *mut *mut zend_string,
     mut lval: *mut zend_long,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
         && instanceof_function((*(*zv).value.obj).ce, bcmath_number_ce.get())
             as ::core::ffi::c_int != 0
@@ -7215,14 +7276,16 @@ unsafe fn bcmath_number_parse_num(
             }
         }
     };
+    }
 }
-unsafe fn bc_num_from_obj_or_str_or_long(
+fn bc_num_from_obj_or_str_or_long(
     mut num: *mut bc_num,
     mut full_scale: *mut size_t,
     mut obj: *const zend_object,
     mut str: *const zend_string,
     mut lval: zend_long,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present(obj.is_null()) {
         let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
         *num = (*intern).num;
@@ -7239,13 +7302,15 @@ unsafe fn bc_num_from_obj_or_str_or_long(
         }
         return SUCCESS;
     };
+    }
 }
-unsafe fn bcmath_number_do_operation(
+fn bcmath_number_do_operation(
     mut opcode: uint8_t,
     mut ret_val: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut ret: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut scale: size_t = 0;
     let mut intern: *mut bcmath_number_obj_t = ::core::ptr::null_mut::<
@@ -7430,11 +7495,13 @@ unsafe fn bcmath_number_do_operation(
         _bc_free_num_ex(&raw mut n2, false);
     }
     return FAILURE;
+    }
 }
-unsafe fn bcmath_number_compare(
+fn bcmath_number_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n1_full_scale: size_t = 0;
     let mut n2_full_scale: size_t = 0;
     let mut obj1: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -7500,9 +7567,10 @@ unsafe fn bcmath_number_compare(
         _bc_free_num_ex(&raw mut n2, false);
     }
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn bc_num_from_obj_or_str_or_long_with_err(
+fn bc_num_from_obj_or_str_or_long_with_err(
     mut num: *mut bc_num,
     mut scale: *mut size_t,
     mut obj: *const zend_object,
@@ -7510,6 +7578,7 @@ unsafe fn bc_num_from_obj_or_str_or_long_with_err(
     mut lval: zend_long,
     mut arg_num: uint32_t,
 ) -> zend_result {
+    unsafe {
     let mut full_scale: size_t = 0 as size_t;
     if (bc_num_from_obj_or_str_or_long(num, &raw mut full_scale, obj, str, lval)
         as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -7535,6 +7604,7 @@ unsafe fn bc_num_from_obj_or_str_or_long_with_err(
         *scale = full_scale;
     }
     return SUCCESS;
+    }
 }
 pub fn zim_BcMath_Number___construct(
     mut execute_data: *mut zend_execute_data,
@@ -7641,11 +7711,12 @@ pub fn zim_BcMath_Number___construct(
     (*intern).scale = scale;
     }
 }
-unsafe fn bcmath_number_calc_method(
+fn bcmath_number_calc_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut opcode: uint8_t,
 ) {
+    unsafe {
     let mut ret: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut scale: size_t = 0;
     let mut intern: *mut bcmath_number_obj_t = ::core::ptr::null_mut::<
@@ -7901,6 +7972,7 @@ unsafe fn bcmath_number_calc_method(
     }
     if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
         _bc_free_num_ex(&raw mut num, false);
+    }
     }
 }
 pub fn zim_BcMath_Number_add(
@@ -8755,11 +8827,12 @@ pub fn zim_BcMath_Number_compare(
     }
     }
 }
-unsafe fn bcmath_number_floor_or_ceil(
+fn bcmath_number_floor_or_ceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_floor: bool,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8777,6 +8850,7 @@ unsafe fn bcmath_number_floor_or_ceil(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*new_intern).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 pub fn zim_BcMath_Number_floor(
     mut execute_data: *mut zend_execute_data,

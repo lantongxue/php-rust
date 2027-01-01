@@ -365,11 +365,12 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::php_event_buffer_fetch_object;
 
-unsafe fn _get_pos(
+fn _get_pos(
     mut out_ptr: *mut evbuffer_ptr,
     pos: zend_long,
     mut buf: *mut evbuffer,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if !crate::event_core::nonnegative_valid(pos) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -386,6 +387,7 @@ unsafe fn _get_pos(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn zim_EventBuffer___construct(
     mut execute_data: *mut zend_execute_data,

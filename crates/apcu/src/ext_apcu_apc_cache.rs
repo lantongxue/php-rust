@@ -511,7 +511,8 @@ static primes: [::core::ffi::c_int; 47] = [
     10485667 as ::core::ffi::c_int,
     0 as ::core::ffi::c_int,
 ];
-unsafe fn make_prime(mut n: ::core::ffi::c_int) -> ::core::ffi::c_int {
+fn make_prime(mut n: ::core::ffi::c_int) -> ::core::ffi::c_int {
+    unsafe {
     let mut k: *mut ::core::ffi::c_int = &raw const primes as *const ::core::ffi::c_int
         as *mut ::core::ffi::c_int;
     while *k != 0 {
@@ -521,28 +522,34 @@ unsafe fn make_prime(mut n: ::core::ffi::c_int) -> ::core::ffi::c_int {
         k = k.offset(1);
     }
     return *k.offset(-(1 as ::core::ffi::c_int as isize));
+    }
 }
 #[inline]
-unsafe fn free_entry(
+fn free_entry(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
 ) {
+    unsafe {
     apc_sma_free((*cache).sma, entry as *mut ::core::ffi::c_void);
+    }
 }
 #[inline]
-unsafe fn apc_cache_hash_slot(
+fn apc_cache_hash_slot(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
     mut slot: *mut size_t,
 ) {
+    unsafe {
     *slot = zend_string_hash_val(key as *mut zend_string)
         .wrapping_rem((*cache).nslots as zend_ulong) as size_t;
+    }
 }
 #[inline]
-unsafe fn apc_entry_key_equals(
+fn apc_entry_key_equals(
     mut entry: *const apc_cache_entry_t,
     mut key: *mut zend_string,
 ) -> zend_bool {
+    unsafe {
     return (*entry).key.h == (*key).h && (*entry).key.len == (*key).len
         && memcmp(
             &raw const (*entry).key.val as *const ::core::ffi::c_char
@@ -551,6 +558,7 @@ unsafe fn apc_entry_key_equals(
                 as *const ::core::ffi::c_void,
             (*key).len,
         ) == 0 as ::core::ffi::c_int;
+    }
 }
 fn apc_cache_entry_hard_expired(
     entry: &mut apc_cache_entry_t,
@@ -570,19 +578,22 @@ fn apc_cache_entry_soft_expired(
         t,
     );
 }
-unsafe fn apc_cache_entry_expired(
+fn apc_cache_entry_expired(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
+    unsafe {
     return php_zend_type_core::value_is_nonzero(apc_cache_entry_hard_expired(&mut *(entry), t) as ::core::ffi::c_int)
         || php_zend_type_core::value_is_nonzero(apc_cache_entry_soft_expired(&mut *(cache), &mut *(entry), t) as ::core::ffi::c_int);
+    }
 }
-unsafe fn apc_cache_wlocked_move_entry(
+fn apc_cache_wlocked_move_entry(
     mut cache: *mut apc_cache_t,
     mut old: *mut apc_cache_entry_t,
     mut new: *mut apc_cache_entry_t,
 ) -> zend_bool {
+    unsafe {
     if php_zend_type_core::value_is_positive((*old).ref_count) {
         return false;
     }
@@ -595,12 +606,14 @@ unsafe fn apc_cache_wlocked_move_entry(
             .prev = (new as uintptr_t).wrapping_sub((*cache).header as uintptr_t);
     }
     return true;
+    }
 }
-unsafe fn apc_cache_wlocked_link_entry(
+fn apc_cache_wlocked_link_entry(
     mut cache: *mut apc_cache_t,
     mut entry_offset: *mut uintptr_t,
     mut entry: *mut apc_cache_entry_t,
 ) {
+    unsafe {
     (*entry).next = *entry_offset;
     (*entry).prev = (entry_offset as uintptr_t)
         .wrapping_sub((*cache).header as uintptr_t);
@@ -610,11 +623,13 @@ unsafe fn apc_cache_wlocked_link_entry(
             as *mut apc_cache_entry_t))
             .prev = *entry_offset;
     }
+    }
 }
-unsafe fn apc_cache_wlocked_unlink_entry(
+fn apc_cache_wlocked_unlink_entry(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
 ) {
+    unsafe {
     (*(((*cache).header as uintptr_t).wrapping_add((*entry).prev)
         as *mut apc_cache_entry_t))
         .next = (*entry).next;
@@ -623,11 +638,13 @@ unsafe fn apc_cache_wlocked_unlink_entry(
             as *mut apc_cache_entry_t))
             .prev = (*entry).prev;
     }
+    }
 }
-unsafe fn apc_cache_wlocked_remove_entry(
+fn apc_cache_wlocked_remove_entry(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
 ) {
+    unsafe {
     apc_cache_wlocked_unlink_entry(cache, entry);
     if (*(*cache).header).mem_size != 0 {
         (*(*cache).header).mem_size -= (*entry).mem_size;
@@ -641,8 +658,10 @@ unsafe fn apc_cache_wlocked_remove_entry(
         (*entry).dtime = time(::core::ptr::null_mut::<time_t>());
         apc_cache_wlocked_link_entry(cache, &raw mut (*(*cache).header).gc, entry);
     };
+    }
 }
-unsafe fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
+fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
+    unsafe {
     if (*(*cache).header).gc == 0 {
         return;
     }
@@ -663,6 +682,7 @@ unsafe fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
             apc_cache_wlocked_unlink_entry(cache, entry);
             free_entry(cache, entry);
         }
+    }
     }
 }
 pub fn php_apc_serializer(
@@ -875,11 +895,12 @@ pub fn apc_cache_create(
     }
 }
 #[inline]
-unsafe fn apc_cache_wlocked_insert(
+fn apc_cache_wlocked_insert(
     mut cache: *mut apc_cache_t,
     mut new_entry: *mut apc_cache_entry_t,
     mut exclusive: zend_bool,
 ) -> zend_bool {
+    unsafe {
     let mut key: *mut zend_string = &raw mut (*new_entry).key;
     let mut t: time_t = (*new_entry).ctime;
     let mut s: size_t = 0;
@@ -909,12 +930,14 @@ unsafe fn apc_cache_wlocked_insert(
     (*(*cache).header).nentries += 1;
     (*(*cache).header).ninserts += 1;
     return true;
+    }
 }
-unsafe fn apc_cache_set_entry_values(
+fn apc_cache_set_entry_values(
     mut entry: *mut apc_cache_entry_t,
     ttl: zend_long,
     t: time_t,
 ) {
+    unsafe {
     (*entry).ttl = ttl;
     (*entry).next = 0 as uintptr_t;
     (*entry).prev = 0 as uintptr_t;
@@ -923,15 +946,17 @@ unsafe fn apc_cache_set_entry_values(
     (*entry).mtime = t;
     (*entry).atime = t;
     (*entry).dtime = 0 as time_t;
+    }
 }
 #[inline]
-unsafe fn apc_cache_wlocked_store_internal(
+fn apc_cache_wlocked_store_internal(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
     mut val: *const zval,
     ttl: zend_long,
     exclusive: zend_bool,
 ) -> zend_bool {
+    unsafe {
     let mut t: time_t = apc_time();
     if apc_cache_defense(cache, key, t) {
         return false;
@@ -952,13 +977,15 @@ unsafe fn apc_cache_wlocked_store_internal(
     }
     apc_cache_entry_release(cache, entry);
     return true;
+    }
 }
 #[inline]
-unsafe fn apc_cache_rlocked_find_nostat(
+fn apc_cache_rlocked_find_nostat(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
     mut t: time_t,
 ) -> *mut apc_cache_entry_t {
+    unsafe {
     let mut s: size_t = 0;
     apc_cache_hash_slot(cache, key, &raw mut s);
     let mut entry_offset: uintptr_t = *(*cache).slots.offset(s as isize);
@@ -975,13 +1002,15 @@ unsafe fn apc_cache_rlocked_find_nostat(
         }
     }
     return ::core::ptr::null_mut::<apc_cache_entry_t>();
+    }
 }
 #[inline]
-unsafe fn apc_cache_rlocked_find(
+fn apc_cache_rlocked_find(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
     mut t: time_t,
 ) -> *mut apc_cache_entry_t {
+    unsafe {
     let mut s: size_t = 0;
     apc_cache_hash_slot(cache, key, &raw mut s);
     let mut entry_offset: uintptr_t = *(*cache).slots.offset(s as isize);
@@ -1008,13 +1037,15 @@ unsafe fn apc_cache_rlocked_find(
     let fresh11 = 1 as ::core::ffi::c_int as zend_long;
     ::core::sync::atomic::AtomicI64::from_ptr(fresh10).fetch_add(fresh11, ::core::sync::atomic::Ordering::SeqCst) + fresh11;
     return ::core::ptr::null_mut::<apc_cache_entry_t>();
+    }
 }
 #[inline]
-unsafe fn apc_cache_rlocked_find_incref(
+fn apc_cache_rlocked_find_incref(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
     mut t: time_t,
 ) -> *mut apc_cache_entry_t {
+    unsafe {
     let mut entry: *mut apc_cache_entry_t = apc_cache_rlocked_find(cache, key, t);
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null_mut::<apc_cache_entry_t>();
@@ -1023,6 +1054,7 @@ unsafe fn apc_cache_rlocked_find_incref(
     let fresh5 = 1 as ::core::ffi::c_int as zend_long;
     ::core::sync::atomic::AtomicI64::from_ptr(fresh4).fetch_add(fresh5, ::core::sync::atomic::Ordering::SeqCst) + fresh5;
     return entry;
+    }
 }
 pub fn apc_cache_store(
     mut cache: *mut apc_cache_t,
@@ -1087,7 +1119,8 @@ pub fn apc_cache_store(
     return ret;
     }
 }
-unsafe fn data_unserialize(mut filename: *const ::core::ffi::c_char) -> zval {
+fn data_unserialize(mut filename: *const ::core::ffi::c_char) -> zval {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1158,11 +1191,13 @@ unsafe fn data_unserialize(mut filename: *const ::core::ffi::c_char) -> zval {
     free(contents as *mut ::core::ffi::c_void);
     fclose(fp);
     return retval;
+    }
 }
-unsafe fn apc_load_data(
+fn apc_load_data(
     mut cache: *mut apc_cache_t,
     mut data_file: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut key: [::core::ffi::c_char; 4096] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -5303,6 +5338,7 @@ unsafe fn apc_load_data(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn apc_cache_preload(
     mut cache: *mut apc_cache_t,
@@ -9483,7 +9519,8 @@ pub fn apc_cache_detach(mut cache: *mut apc_cache_t) {
     free(cache as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn apc_cache_wlocked_real_expunge(mut cache: *mut apc_cache_t) {
+fn apc_cache_wlocked_real_expunge(mut cache: *mut apc_cache_t) {
+    unsafe {
     let mut i: size_t = 0;
     (*(*cache).header).nexpunges += 1;
     i = 0 as size_t;
@@ -9509,6 +9546,7 @@ unsafe fn apc_cache_wlocked_real_expunge(mut cache: *mut apc_cache_t) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<apc_cache_slam_key_t>() as size_t,
     );
+    }
 }
 pub fn apc_cache_clear(mut cache: *mut apc_cache_t) {
     unsafe {
@@ -9755,11 +9793,12 @@ pub fn apc_cache_entry_fetch_zval(
     }
 }
 #[inline]
-unsafe fn array_add_long(
+fn array_add_long(
     mut array: *mut zval,
     mut key: *mut zend_string,
     mut lval: zend_long,
 ) {
+    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9773,13 +9812,15 @@ unsafe fn array_add_long(
         key as *mut zend_string,
         &raw mut zv,
     );
+    }
 }
 #[inline]
-unsafe fn array_add_double(
+fn array_add_double(
     mut array: *mut zval,
     mut key: *mut zend_string,
     mut dval: ::core::ffi::c_double,
 ) {
+    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9793,11 +9834,13 @@ unsafe fn array_add_double(
         key as *mut zend_string,
         &raw mut zv,
     );
+    }
 }
-unsafe fn apc_cache_link_info(
+fn apc_cache_link_info(
     mut cache: *mut apc_cache_t,
     mut p: *mut apc_cache_entry_t,
 ) -> zval {
+    unsafe {
     let mut link: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9850,6 +9893,7 @@ unsafe fn apc_cache_link_info(
     array_add_long(&raw mut link, apc_str_ref_count.get(), (*p).ref_count);
     array_add_long(&raw mut link, apc_str_mem_size.get(), (*p).mem_size);
     return link;
+    }
 }
 pub fn apc_cache_info(
     mut info: *mut zval,
@@ -10256,14 +10300,17 @@ pub fn apc_cache_entry(
     }
 }
 #[inline]
-unsafe fn apc_cache_wlock(mut cache: *mut apc_cache_t) -> zend_bool {
+fn apc_cache_wlock(mut cache: *mut apc_cache_t) -> zend_bool {
+    unsafe {
     if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         return apc_lock_wlock(&raw mut (*(*cache).header).lock);
     }
     return true;
+    }
 }
 #[inline]
-unsafe fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
+fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         apc_lock_wunlock(&raw mut (*(*cache).header).lock);
         let fresh2 = (*zend_signal_globals.as_ptr()).depth;
@@ -10272,16 +10319,20 @@ unsafe fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
             zend_signal_handler_unblock();
         }
     }
+    }
 }
 #[inline]
-pub(crate) unsafe fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
+pub(crate) fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
+    unsafe {
     if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         return apc_lock_rlock(&raw mut (*(*cache).header).lock);
     }
     return true;
+    }
 }
 #[inline]
-unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
+fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
         let fresh3 = (*zend_signal_globals.as_ptr()).depth;
@@ -10289,6 +10340,7 @@ unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
         if fresh3 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
+    }
     }
 }
 use php_zend_helpers::smart_str_free_ex;

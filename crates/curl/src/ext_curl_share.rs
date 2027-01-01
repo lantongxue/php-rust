@@ -461,11 +461,12 @@ pub fn zif_curl_share_close(
     }
     }
 }
-unsafe fn _php_curl_share_setopt(
+fn _php_curl_share_setopt(
     mut sh: *mut php_curlsh,
     mut option: zend_long,
     mut zvalue: *const zval,
 ) -> bool {
+    unsafe {
     let mut error: CURLSHcode = CURLSHE_OK;
     match crate::curl_core::valid_share_option(option) {
         true => {
@@ -487,6 +488,7 @@ unsafe fn _php_curl_share_setopt(
     (*sh).err.no = error as ::core::ffi::c_int;
     return error as ::core::ffi::c_uint
         == CURLSHE_OK as ::core::ffi::c_int as ::core::ffi::c_uint;
+    }
 }
 pub fn zif_curl_share_setopt(
     mut execute_data: *mut zend_execute_data,
@@ -1142,9 +1144,10 @@ pub fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
     curl_share_cleanup(handle);
     }
 }
-unsafe fn curl_share_create_object(
+fn curl_share_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_curlsh = zend_object_alloc(
         ::core::mem::size_of::<php_curlsh>() as size_t,
         class_type,
@@ -1152,16 +1155,19 @@ unsafe fn curl_share_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn curl_share_get_constructor(
+fn curl_share_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct CurlShareHandle, use curl_share_init() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
 pub fn curl_share_free_obj(mut object: *mut zend_object) {
     unsafe {
@@ -1253,15 +1259,17 @@ static curl_share_persistent_handlers: php_zend_helpers::SyncCell<zend_object_ha
     compare: None,
     get_properties_for: None,
 });
-unsafe fn curl_share_persistent_get_constructor(
+fn curl_share_persistent_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct CurlSharePersistentHandle, use curl_share_init_persistent() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
 pub fn curl_share_persistent_register_handlers() {
     unsafe {

@@ -100,14 +100,18 @@ pub fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {
     }
 }
 #[inline]
-unsafe fn apc_lock_rlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
+fn apc_lock_rlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     return pthread_rwlock_rdlock(lock as *mut pthread_rwlock_t)
         == 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn apc_lock_wlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
+fn apc_lock_wlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     return pthread_rwlock_wrlock(lock as *mut pthread_rwlock_t)
         == 0 as ::core::ffi::c_int;
+    }
 }
 pub fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
     unsafe {

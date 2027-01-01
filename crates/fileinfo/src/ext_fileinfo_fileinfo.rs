@@ -561,10 +561,12 @@ fn php_finfo_fetch_object(
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut finfo_object;
 }
-unsafe fn finfo_objects_free(mut object: *mut zend_object) {
+fn finfo_objects_free(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut finfo_object = php_finfo_fetch_object(&mut *(object));
     magic_close((*intern).magic as magic_t);
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
 pub fn finfo_objects_new(
     mut class_type: *mut zend_class_entry,
@@ -841,11 +843,12 @@ pub fn zif_finfo_set_flags(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_fileinfo_from_path(
+fn php_fileinfo_from_path(
     mut magic: *mut magic_set,
     mut path: *const zend_string,
     mut context: *mut php_stream_context,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut dummy: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -908,6 +911,7 @@ unsafe fn php_fileinfo_from_path(
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret_val;
+    }
 }
 pub fn zif_finfo_file(
     mut execute_data: *mut zend_execute_data,
@@ -2611,7 +2615,8 @@ static class_finfo_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 5
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"FILEINFO_NONE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -2758,8 +2763,10 @@ unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-unsafe fn register_class_finfo() -> *mut zend_class_entry {
+fn register_class_finfo() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2918,6 +2925,7 @@ unsafe fn register_class_finfo() -> *mut zend_class_entry {
         ZEND_ACC_NOT_SERIALIZABLE as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_FILEINFO_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

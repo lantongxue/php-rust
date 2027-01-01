@@ -127,20 +127,24 @@ pub unsafe extern "C" fn file_is_tar(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe fn is_tar(
+fn is_tar(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     crate::fileinfo_core::is_tar(::core::slice::from_raw_parts(buf, nbytes))
+    }
 }
-unsafe fn from_oct(
+fn from_oct(
     mut where_0: *const ::core::ffi::c_char,
     mut digs: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     crate::fileinfo_core::from_oct(::core::slice::from_raw_parts(
         where_0 as *const u8,
         digs,
     ))
+    }
 }
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const MAGIC_MIME_ENCODING: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;

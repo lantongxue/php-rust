@@ -523,10 +523,11 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
         &raw mut (*m).desc as *mut ::core::ffi::c_char,
     );
 }
-unsafe fn file_vmagwarn(
+fn file_vmagwarn(
     mut f: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut expanded_format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -543,6 +544,7 @@ unsafe fn file_vmagwarn(
             expanded_format,
         );
         free(expanded_format as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub unsafe extern "C" fn file_magwarn1(

@@ -413,28 +413,32 @@ pub const BZ_FLUSH_OK: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const BZ_FINISH_OK: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const BZ_STREAM_END: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const BZ_DATA_ERROR: ::core::ffi::c_int = -(4 as ::core::ffi::c_int);
-unsafe fn php_bz2_alloc(
+fn php_bz2_alloc(
     mut opaque: *mut ::core::ffi::c_void,
     mut items: ::core::ffi::c_int,
     mut size: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if (*(opaque as *mut php_bz2_filter_data)).persistent != 0 {
         _safe_malloc(items as size_t, size as size_t, 0 as size_t)
     } else {
         _safe_emalloc(items as size_t, size as size_t, 0 as size_t)
     };
+    }
 }
-unsafe fn php_bz2_free(
+fn php_bz2_free(
     mut opaque: *mut ::core::ffi::c_void,
     mut address: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if (*(opaque as *mut php_bz2_filter_data)).persistent != 0 {
         free(address);
     } else {
         _efree(address);
     };
+    }
 }
-unsafe fn php_bz2_decompress_filter(
+fn php_bz2_decompress_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -442,6 +446,7 @@ unsafe fn php_bz2_decompress_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut data: *mut php_bz2_filter_data = ::core::ptr::null_mut::<
         php_bz2_filter_data,
     >();
@@ -584,8 +589,10 @@ unsafe fn php_bz2_decompress_filter(
         *bytes_consumed = consumed;
     }
     return exit_status;
+    }
 }
-unsafe fn php_bz2_decompress_dtor(mut thisfilter: *mut php_stream_filter) {
+fn php_bz2_decompress_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_bz2_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_bz2_filter_data;
@@ -610,6 +617,7 @@ unsafe fn php_bz2_decompress_dtor(mut thisfilter: *mut php_stream_filter) {
             _efree(data as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
 static php_bz2_decompress_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -623,7 +631,7 @@ static php_bz2_decompress_ops: php_zend_helpers::SyncStatic<php_stream_filter_op
         label: b"bzip2.decompress\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_bz2_compress_filter(
+fn php_bz2_compress_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -631,6 +639,7 @@ unsafe fn php_bz2_compress_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut data: *mut php_bz2_filter_data = ::core::ptr::null_mut::<
         php_bz2_filter_data,
     >();
@@ -744,8 +753,10 @@ unsafe fn php_bz2_compress_filter(
         *bytes_consumed = consumed;
     }
     return exit_status;
+    }
 }
-unsafe fn php_bz2_compress_dtor(mut thisfilter: *mut php_stream_filter) {
+fn php_bz2_compress_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_bz2_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_bz2_filter_data;
@@ -766,6 +777,7 @@ unsafe fn php_bz2_compress_dtor(mut thisfilter: *mut php_stream_filter) {
             _efree(data as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
 static php_bz2_compress_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -779,11 +791,12 @@ static php_bz2_compress_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops>
         label: b"bzip2.compress\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_bz2_filter_create(
+fn php_bz2_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut fops: *const php_stream_filter_ops = ::core::ptr::null::<
         php_stream_filter_ops,
     >();
@@ -1116,6 +1129,7 @@ unsafe fn php_bz2_filter_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
+    }
 }
 pub static php_bz2_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {

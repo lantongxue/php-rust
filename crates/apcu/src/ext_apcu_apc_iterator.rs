@@ -532,7 +532,8 @@ use php_zend_helpers::zend_string_release;
 
 use crate::ext_apcu_apc_cache::apc_cache_rlock as apc_cache_rlock;
 #[inline]
-unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
+fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
         let fresh0 = (*zend_signal_globals.as_ptr()).depth;
@@ -540,6 +541,7 @@ unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
         if fresh0 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
+    }
     }
 }
 pub const APC_DEFAULT_CHUNK_SIZE: ::core::ffi::c_int = 100 as ::core::ffi::c_int;
@@ -600,10 +602,11 @@ pub static apc_iterator_object_handlers: php_zend_helpers::SyncCell<zend_object_
     get_properties_for: None,
 });
 
-unsafe fn apc_iterator_item_ctor(
+fn apc_iterator_item_ctor(
     mut iterator: *mut apc_iterator_t,
     mut entry: *mut apc_cache_entry_t,
 ) -> *mut apc_iterator_item_t {
+    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -711,13 +714,17 @@ unsafe fn apc_iterator_item_ctor(
         zend_hash_add_new(ht, apc_str_ttl.get() as *mut zend_string, &raw mut zv);
     }
     return item;
+    }
 }
-unsafe fn apc_iterator_item_dtor(mut item: *mut apc_iterator_item_t) {
+fn apc_iterator_item_dtor(mut item: *mut apc_iterator_item_t) {
+    unsafe {
     zend_string_release((*item).key as *mut zend_string);
     zval_ptr_dtor(&raw mut (*item).value);
     _efree(item as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn apc_iterator_free(mut object: *mut zend_object) {
+fn apc_iterator_free(mut object: *mut zend_object) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = (object as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
     if php_zend_type_core::value_is_zero((*iterator).initialized as ::core::ffi::c_int) {
@@ -741,6 +748,7 @@ unsafe fn apc_iterator_free(mut object: *mut zend_object) {
     }
     (*iterator).initialized = 0 as ::core::ffi::c_short;
     zend_object_std_dtor(object);
+    }
 }
 pub fn apc_iterator_create(
     mut ce: *mut zend_class_entry,
@@ -898,10 +906,11 @@ pub fn apc_iterator_create(
     return &raw mut (*iterator).obj;
     }
 }
-unsafe fn apc_iterator_search_match(
+fn apc_iterator_search_match(
     mut iterator: *mut apc_iterator_t,
     mut entry: *mut apc_cache_entry_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rval: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present((*iterator).regex.is_null()) {
         rval = (php_pcre2_match(
@@ -919,6 +928,7 @@ unsafe fn apc_iterator_search_match(
             as ::core::ffi::c_int;
     }
     return rval;
+    }
 }
 fn apc_iterator_check_expiry(
     cache: &mut apc_cache_t,
@@ -932,9 +942,10 @@ fn apc_iterator_check_expiry(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe fn apc_iterator_fetch_active(
+fn apc_iterator_fetch_active(
     mut iterator: *mut apc_iterator_t,
 ) -> size_t {
+    unsafe {
     let mut cache: *mut apc_cache_t = apc_user_cache.get() as *mut apc_cache_t;
     let mut count: size_t = 0 as size_t;
     let mut i: ::core::ffi::c_int = 0;
@@ -1038,10 +1049,12 @@ unsafe fn apc_iterator_fetch_active(
         );
     }
     return count;
+    }
 }
-unsafe fn apc_iterator_fetch_deleted(
+fn apc_iterator_fetch_deleted(
     mut iterator: *mut apc_iterator_t,
 ) -> size_t {
+    unsafe {
     let mut cache: *mut apc_cache_t = apc_user_cache.get() as *mut apc_cache_t;
     let mut count: size_t = 0 as size_t;
     let mut i: ::core::ffi::c_int = 0;
@@ -1137,8 +1150,10 @@ unsafe fn apc_iterator_fetch_deleted(
         );
     }
     return count;
+    }
 }
-unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
+fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
+    unsafe {
     let mut cache: *mut apc_cache_t = apc_user_cache.get() as *mut apc_cache_t;
     let mut t: time_t = apc_time();
     if !apc_cache_rlock(cache) {
@@ -1188,6 +1203,7 @@ unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
                 as *const u8 as *const ::core::ffi::c_char,
             333 as uint32_t,
         );
+    }
     }
 }
 pub fn apc_iterator_obj_init(

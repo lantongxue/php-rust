@@ -48,10 +48,11 @@ pub type out = php_zend_layout::Out;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_csv.c,v 1.15 2024/05/18 15:16:13 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const CSV_LINES: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-unsafe fn eatquote(
+fn eatquote(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_uchar {
+    unsafe {
     let mut quote: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while uc < ue {
         let fresh1 = uc;
@@ -69,11 +70,13 @@ unsafe fn eatquote(
         }
     }
     return ue;
+    }
 }
-unsafe fn csv_parse(
+fn csv_parse(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut nf: size_t = 0 as size_t;
     let mut tf: size_t = 0 as size_t;
     let mut nl: size_t = 0 as size_t;
@@ -106,6 +109,7 @@ unsafe fn csv_parse(
         }
     }
     return (tf > 1 as size_t && nl >= 2 as size_t) as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_is_csv(

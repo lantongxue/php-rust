@@ -1803,12 +1803,13 @@ pub static curl_globals: php_zend_helpers::SyncCell<zend_curl_globals> = php_zen
         pDestructor: None,
     },
 });
-unsafe fn php_curl_option_str(
+fn php_curl_option_str(
     mut ch: *mut php_curl,
     mut option: zend_long,
     mut str: *const ::core::ffi::c_char,
     len: size_t,
 ) -> zend_result {
+    unsafe {
     if zend_char_has_nul_byte(str, len) {
         zend_value_error(
             b"%s(): cURL option must not contain any null bytes\0" as *const u8
@@ -1826,11 +1827,13 @@ unsafe fn php_curl_option_str(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-unsafe fn php_curl_option_url(
+fn php_curl_option_url(
     mut ch: *mut php_curl,
     mut url: *const zend_string,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
         && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
@@ -1847,6 +1850,7 @@ unsafe fn php_curl_option_url(
         &raw const (*url).val as *const ::core::ffi::c_char,
         (*url).len,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_curl_verify_handlers(
@@ -2412,9 +2416,10 @@ pub fn zm_startup_curl(
     return SUCCESS;
     }
 }
-unsafe fn curl_create_object(
+fn curl_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_curl = zend_object_alloc(
         ::core::mem::size_of::<php_curl>() as size_t,
         class_type,
@@ -2422,18 +2427,22 @@ unsafe fn curl_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn curl_get_constructor(
+fn curl_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct CurlHandle, use curl_init() instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn curl_clone_obj(mut object: *mut zend_object) -> *mut zend_object {
+fn curl_clone_obj(mut object: *mut zend_object) -> *mut zend_object {
+    unsafe {
     let mut ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
     let mut cp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -2471,12 +2480,14 @@ unsafe fn curl_clone_obj(mut object: *mut zend_object) -> *mut zend_object {
         }
     }
     return &raw mut (*clone_ch).std;
+    }
 }
-unsafe fn curl_get_gc(
+fn curl_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut curl: *mut php_curl = curl_from_obj(object);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*curl).postfields);
@@ -2532,6 +2543,7 @@ unsafe fn curl_get_gc(
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*curl).private_data);
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
+    }
 }
 pub fn curl_cast_object(
     mut obj: *mut zend_object,
@@ -2558,13 +2570,14 @@ pub fn zm_shutdown_curl(
     return SUCCESS;
     }
 }
-unsafe fn php_curl_call_callback(
+fn php_curl_call_callback(
     mut ch: *mut php_curl,
     mut fcc: *mut zend_fcall_info_cache,
     mut retval: *mut zval,
     mut argc: uint32_t,
     mut argv: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zend_object = (*fcc).object;
     let mut closure: *mut zend_object = (*fcc).closure;
     if php_zend_type_core::ptr_is_present(object.is_null()) {
@@ -2583,13 +2596,15 @@ unsafe fn php_curl_call_callback(
         zend_object_release(closure);
     }
     (*ch).in_callback = was_in_callback;
+    }
 }
-unsafe fn curl_write(
+fn curl_write(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nmemb: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut ch: *mut php_curl = ctx as *mut php_curl;
     let mut write_handler: *mut php_curl_write = (*ch).handlers.write;
     let mut length: size_t = size.wrapping_mul(nmemb);
@@ -2666,12 +2681,14 @@ unsafe fn curl_write(
         _ => {}
     }
     return length;
+    }
 }
-unsafe fn curl_fnmatch(
+fn curl_fnmatch(
     mut ctx: *mut ::core::ffi::c_void,
     mut pattern: *const ::core::ffi::c_char,
     mut string: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = ctx as *mut php_curl;
     let mut rval: ::core::ffi::c_int = CURL_FNMATCHFUNC_FAIL;
     let mut argv: [zval; 3] = [_zval_struct {
@@ -2736,14 +2753,16 @@ unsafe fn curl_fnmatch(
             as *mut zval,
     );
     return rval;
+    }
 }
-unsafe fn curl_progress(
+fn curl_progress(
     mut clientp: *mut ::core::ffi::c_void,
     mut dltotal: ::core::ffi::c_double,
     mut dlnow: ::core::ffi::c_double,
     mut ultotal: ::core::ffi::c_double,
     mut ulnow: ::core::ffi::c_double,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = clientp as *mut php_curl;
     let mut rval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent((*ch).handlers.progress.function_handler.is_null()) {
@@ -2798,14 +2817,16 @@ unsafe fn curl_progress(
             as *mut zval,
     );
     return rval;
+    }
 }
-unsafe fn curl_xferinfo(
+fn curl_xferinfo(
     mut clientp: *mut ::core::ffi::c_void,
     mut dltotal: curl_off_t,
     mut dlnow: curl_off_t,
     mut ultotal: curl_off_t,
     mut ulnow: curl_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = clientp as *mut php_curl;
     let mut rval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent((*ch).handlers.xferinfo.function_handler.is_null()) {
@@ -2860,14 +2881,16 @@ unsafe fn curl_xferinfo(
             as *mut zval,
     );
     return rval;
+    }
 }
-unsafe fn curl_prereqfunction(
+fn curl_prereqfunction(
     mut clientp: *mut ::core::ffi::c_void,
     mut conn_primary_ip: *mut ::core::ffi::c_char,
     mut conn_local_ip: *mut ::core::ffi::c_char,
     mut conn_primary_port: ::core::ffi::c_int,
     mut conn_local_port: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = clientp as *mut php_curl;
     let mut rval: ::core::ffi::c_int = CURL_PREREQFUNC_OK;
     if php_zend_type_core::ptr_is_absent((*ch).handlers.prereq.function_handler.is_null()) {
@@ -2958,13 +2981,15 @@ unsafe fn curl_prereqfunction(
             as *mut zval,
     );
     return rval;
+    }
 }
-unsafe fn curl_ssh_hostkeyfunction(
+fn curl_ssh_hostkeyfunction(
     mut clientp: *mut ::core::ffi::c_void,
     mut keytype: ::core::ffi::c_int,
     mut key: *const ::core::ffi::c_char,
     mut keylen: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = clientp as *mut php_curl;
     let mut rval: ::core::ffi::c_int = CURLKHMATCH_MISMATCH as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent((*ch).handlers.sshhostkey.function_handler.is_null()) {
@@ -3042,13 +3067,15 @@ unsafe fn curl_ssh_hostkeyfunction(
             as *mut zval,
     );
     return rval;
+    }
 }
-unsafe fn curl_read(
+fn curl_read(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nmemb: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut ch: *mut php_curl = ctx as *mut php_curl;
     let mut read_handler: *mut php_curl_read = (*ch).handlers.read;
     let mut length: size_t = 0 as size_t;
@@ -3133,13 +3160,15 @@ unsafe fn curl_read(
         _ => {}
     }
     return length;
+    }
 }
-unsafe fn curl_write_header(
+fn curl_write_header(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nmemb: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut ch: *mut php_curl = ctx as *mut php_curl;
     let mut write_handler: *mut php_curl_write = (*ch).handlers.write_header;
     let mut length: size_t = size.wrapping_mul(nmemb);
@@ -3209,14 +3238,16 @@ unsafe fn curl_write_header(
         _ => return -(1 as ::core::ffi::c_int) as size_t,
     }
     return length;
+    }
 }
-unsafe fn curl_debug(
+fn curl_debug(
     mut handle: *mut ::core::ffi::c_void,
     mut type_0: curl_infotype,
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut clientp: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = clientp as *mut php_curl;
     if type_0 as ::core::ffi::c_uint
         == CURLINFO_HEADER_OUT as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3272,17 +3303,24 @@ unsafe fn curl_debug(
             as *mut zval,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn curl_free_post(mut post: *mut *mut ::core::ffi::c_void) {
+fn curl_free_post(mut post: *mut *mut ::core::ffi::c_void) {
+    unsafe {
     curl_mime_free(*post as *mut curl_mime);
+    }
 }
-unsafe fn curl_free_cb_arg(mut cb_arg_p: *mut *mut ::core::ffi::c_void) {
+fn curl_free_cb_arg(mut cb_arg_p: *mut *mut ::core::ffi::c_void) {
+    unsafe {
     let mut cb_arg: *mut mime_data_cb_arg = *cb_arg_p as *mut mime_data_cb_arg;
     zend_string_release((*cb_arg).filename as *mut zend_string);
     _efree(cb_arg as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn curl_free_slist(mut el: *mut zval) {
+fn curl_free_slist(mut el: *mut zval) {
+    unsafe {
     curl_slist_free_all((*el).value.ptr as *mut curl_slist);
+    }
 }
 pub fn zif_curl_version(
     mut execute_data: *mut zend_execute_data,
@@ -3799,10 +3837,11 @@ pub fn init_curl_handle(mut ch: *mut php_curl) {
     (*ch).postfields.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-unsafe fn create_certinfo(
+fn create_certinfo(
     mut ci: *mut curl_certinfo,
     mut listcode: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present(ci.is_null()) {
         let mut certhash: zval = _zval_struct {
@@ -3867,8 +3906,10 @@ unsafe fn create_certinfo(
             i += 1;
         }
     }
+    }
 }
-unsafe fn _php_curl_set_default_options(mut ch: *mut php_curl) {
+fn _php_curl_set_default_options(mut ch: *mut php_curl) {
+    unsafe {
     let mut cainfo: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3930,6 +3971,7 @@ unsafe fn _php_curl_set_default_options(mut ch: *mut php_curl) {
             != '\0' as i32
     {
         curl_easy_setopt((*ch).cp, CURLOPT_CAINFO, cainfo);
+    }
     }
 }
 pub fn zif_curl_init(
@@ -4039,16 +4081,18 @@ pub fn zif_curl_init(
     }
     }
 }
-unsafe fn php_curl_copy_fcc_with_option(
+fn php_curl_copy_fcc_with_option(
     mut ch: *mut php_curl,
     mut option: CURLoption,
     mut target_fcc: *mut zend_fcall_info_cache,
     mut source_fcc: *mut zend_fcall_info_cache,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*source_fcc).function_handler.is_null()) {
         zend_fcc_dup(target_fcc, source_fcc);
     }
     curl_easy_setopt((*ch).cp, option, ch as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
@@ -4175,12 +4219,13 @@ pub fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
     };
     }
 }
-unsafe fn read_cb(
+fn read_cb(
     mut buffer: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nitems: size_t,
     mut arg: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut cb_arg: *mut mime_data_cb_arg = arg as *mut mime_data_cb_arg;
     let mut numread: ssize_t = 0;
     if php_zend_type_core::ptr_is_absent((*cb_arg).stream.is_null()) {
@@ -4202,12 +4247,14 @@ unsafe fn read_cb(
         return CURL_READFUNC_ABORT as size_t;
     }
     return numread as size_t;
+    }
 }
-unsafe fn seek_cb(
+fn seek_cb(
     mut arg: *mut ::core::ffi::c_void,
     mut offset: curl_off_t,
     mut origin: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut cb_arg: *mut mime_data_cb_arg = arg as *mut mime_data_cb_arg;
     let mut res: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent((*cb_arg).stream.is_null()) {
@@ -4219,20 +4266,24 @@ unsafe fn seek_cb(
     } else {
         CURL_SEEKFUNC_CANTSEEK
     };
+    }
 }
-unsafe fn free_cb(mut arg: *mut ::core::ffi::c_void) {
+fn free_cb(mut arg: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut cb_arg: *mut mime_data_cb_arg = arg as *mut mime_data_cb_arg;
     if php_zend_type_core::ptr_is_present((*cb_arg).stream.is_null()) {
         _php_stream_free((*cb_arg).stream, PHP_STREAM_FREE_CLOSE);
         (*cb_arg).stream = ::core::ptr::null_mut::<php_stream>();
     }
+    }
 }
 #[inline]
-unsafe fn add_simple_field(
+fn add_simple_field(
     mut mime: *mut curl_mime,
     mut string_key: *mut zend_string,
     mut current: *mut zval,
 ) -> CURLcode {
+    unsafe {
     let mut error: CURLcode = CURLE_OK;
     let mut part: *mut curl_mimepart = ::core::ptr::null_mut::<curl_mimepart>();
     let mut form_error: CURLcode = CURLE_OK;
@@ -4264,12 +4315,14 @@ unsafe fn add_simple_field(
     }
     zend_tmp_string_release(tmp_postval);
     return error;
+    }
 }
 #[inline]
-unsafe fn build_mime_structure_from_hash(
+fn build_mime_structure_from_hash(
     mut ch: *mut php_curl,
     mut zpostfields: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut postfields: *mut HashTable = (*zpostfields).value.arr as *mut HashTable;
     let mut error: CURLcode = CURLE_OK;
@@ -4893,6 +4946,7 @@ unsafe fn build_mime_structure_from_hash(
     }
     curl_mime_free(mime);
     return FAILURE;
+    }
 }
 pub fn zif_curl_copy_handle(
     mut execute_data: *mut zend_execute_data,
@@ -4999,12 +5053,13 @@ pub fn zif_curl_copy_handle(
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
 }
-unsafe fn php_curl_set_callable_handler(
+fn php_curl_set_callable_handler(
     handler_fcc: *mut zend_fcall_info_cache,
     mut callable: *mut zval,
     mut is_array_config: bool,
     mut option_name: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*handler_fcc).function_handler.is_null()) {
         zend_fcc_dtor(handler_fcc);
     }
@@ -5038,13 +5093,15 @@ unsafe fn php_curl_set_callable_handler(
     }
     zend_fcc_addref(handler_fcc);
     return true_0 != 0;
+    }
 }
-unsafe fn _php_curl_setopt(
+fn _php_curl_setopt(
     mut ch: *mut php_curl,
     mut option: zend_long,
     mut zvalue: *mut zval,
     mut is_array_config: bool,
 ) -> zend_result {
+    unsafe {
     let mut error: CURLcode = CURLE_OK;
     let mut lval: zend_long = 0;
     let mut current_block_327: u64;
@@ -5899,6 +5956,7 @@ unsafe fn _php_curl_setopt(
     } else {
         return SUCCESS
     };
+    }
 }
 pub fn zif_curl_setopt(
     mut execute_data: *mut zend_execute_data,
@@ -7639,7 +7697,8 @@ pub fn zif_curl_close(
     }
     }
 }
-unsafe fn curl_free_obj(mut object: *mut zend_object) {
+fn curl_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut ch: *mut php_curl = curl_from_obj(object);
     if php_zend_type_core::ptr_is_absent((*ch).cp.is_null()) {
         zend_object_std_dtor(&raw mut (*ch).std);
@@ -7702,6 +7761,7 @@ unsafe fn curl_free_obj(mut object: *mut zend_object) {
         zend_object_release(&raw mut (*(*ch).share).std);
     }
     zend_object_std_dtor(&raw mut (*ch).std);
+    }
 }
 pub fn zif_curl_strerror(
     mut execute_data: *mut zend_execute_data,
@@ -7797,7 +7857,8 @@ pub fn zif_curl_strerror(
     };
     }
 }
-unsafe fn _php_curl_reset_handlers(mut ch: *mut php_curl) {
+fn _php_curl_reset_handlers(mut ch: *mut php_curl) {
+    unsafe {
     if !(zval_get_type(&raw mut (*(*ch).handlers.write).stream) as ::core::ffi::c_int
         == IS_UNDEF)
     {
@@ -7846,6 +7907,7 @@ unsafe fn _php_curl_reset_handlers(mut ch: *mut php_curl) {
     }
     if php_zend_type_core::ptr_is_present((*ch).handlers.sshhostkey.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*ch).handlers.sshhostkey);
+    }
     }
 }
 pub fn zif_curl_reset(
@@ -11869,7 +11931,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 36]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_curl_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_curl_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"CURLOPT_AUTOREFERER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
@@ -17490,8 +17553,10 @@ unsafe fn register_curl_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-unsafe fn register_class_CurlHandle() -> *mut zend_class_entry {
+fn register_class_CurlHandle() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -17650,8 +17715,10 @@ unsafe fn register_class_CurlHandle() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_CurlMultiHandle() -> *mut zend_class_entry {
+fn register_class_CurlMultiHandle() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -17810,8 +17877,10 @@ unsafe fn register_class_CurlMultiHandle() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_CurlShareHandle() -> *mut zend_class_entry {
+fn register_class_CurlShareHandle() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -17970,8 +18039,10 @@ unsafe fn register_class_CurlShareHandle() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_CurlSharePersistentHandle() -> *mut zend_class_entry {
+fn register_class_CurlSharePersistentHandle() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -18156,6 +18227,7 @@ unsafe fn register_class_CurlSharePersistentHandle() -> *mut zend_class_entry {
     );
     zend_string_release(property_options_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

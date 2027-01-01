@@ -399,7 +399,8 @@ pub fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     }
 }
-unsafe fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
+fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
+    unsafe {
     let mut months: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -501,6 +502,7 @@ unsafe fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
         b"calsymbol\0" as *const u8 as *const ::core::ffi::c_char,
         (*calendar).symbol,
     );
+    }
 }
 pub fn zif_cal_info(
     mut execute_data: *mut zend_execute_data,
@@ -3311,7 +3313,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 19]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"CAL_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -3480,6 +3483,7 @@ unsafe fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

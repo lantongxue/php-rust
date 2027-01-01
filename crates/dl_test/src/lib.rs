@@ -865,10 +865,11 @@ pub fn zm_startup_dl_test(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_dl_test(
+fn zm_shutdown_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if !getenv(
             b"PHP_DL_TEST_USE_OLD_REGISTER_INI_ENTRIES\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -888,6 +889,7 @@ unsafe fn zm_shutdown_dl_test(
         );
     }
     return SUCCESS;
+    }
 }
 pub fn zm_activate_dl_test(
     mut type_0: ::core::ffi::c_int,
@@ -930,14 +932,16 @@ pub fn zm_info_dl_test(mut zend_module: *mut zend_module_entry) {
     display_ini_entries(zend_module);
     }
 }
-unsafe fn zm_globals_ctor_dl_test(
+fn zm_globals_ctor_dl_test(
     mut dl_test_globals_0: *mut zend_dl_test_globals,
 ) {
+    unsafe {
     memset(
         dl_test_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_dl_test_globals>() as size_t,
     );
+    }
 }
 pub static dl_test_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
@@ -1380,7 +1384,8 @@ static class_DlTestSuperClass_methods: php_zend_helpers::SyncStatic<[zend_functi
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_dl_test_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_dl_test_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"DL_TEST_CONST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -1389,8 +1394,10 @@ unsafe fn register_dl_test_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_DlTest() -> *mut zend_class_entry {
+fn register_class_DlTest() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1549,8 +1556,10 @@ unsafe fn register_class_DlTest() -> *mut zend_class_entry {
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DlTestSuperClass() -> *mut zend_class_entry {
+fn register_class_DlTestSuperClass() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1759,10 +1768,12 @@ unsafe fn register_class_DlTestSuperClass() -> *mut zend_class_entry {
     );
     zend_string_release(property_temporary_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DlTestSubClass(
+fn register_class_DlTestSubClass(
     mut class_entry_DlTestSuperClass: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1920,8 +1931,10 @@ unsafe fn register_class_DlTestSubClass(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DlTestAliasedClass() -> *mut zend_class_entry {
+fn register_class_DlTestAliasedClass() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2079,6 +2092,7 @@ unsafe fn register_class_DlTestAliasedClass() -> *mut zend_class_entry {
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

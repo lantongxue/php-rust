@@ -234,12 +234,13 @@ pub struct cdb {
     pub dlen: uint32,
 }
 
-unsafe fn cdb_match(
+fn cdb_match(
     mut c: *mut cdb,
     mut key: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
     mut pos: uint32,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     let mut n: ::core::ffi::c_uint = 0;
     while len > 0 as ::core::ffi::c_uint {
@@ -265,6 +266,7 @@ unsafe fn cdb_match(
         len = len.wrapping_sub(n);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn cdb_hash(
     mut buf: *mut ::core::ffi::c_char,

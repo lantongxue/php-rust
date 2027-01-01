@@ -355,10 +355,11 @@ pub const X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT: ::core::ffi::c_int = 18
     as ::core::ffi::c_int;
 pub const X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN: ::core::ffi::c_int = 19
     as ::core::ffi::c_int;
-unsafe fn verify_callback(
+fn verify_callback(
     mut ok: ::core::ffi::c_int,
     mut ctx: *mut X509_STORE_CTX,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ssl: *mut SSL = ::core::ptr::null_mut::<SSL>();
     let mut err: ::core::ffi::c_int = 0;
     let mut ectx: *mut php_event_ssl_context_t = ::core::ptr::null_mut::<
@@ -378,13 +379,15 @@ unsafe fn verify_callback(
         ok = 1 as ::core::ffi::c_int;
     }
     return ok;
+    }
 }
-unsafe extern "C" fn passwd_callback(
+extern "C" fn passwd_callback(
     mut buf: *mut ::core::ffi::c_char,
     mut num: ::core::ffi::c_int,
     mut verify: ::core::ffi::c_int,
     mut data: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ht: *mut HashTable = data as *mut HashTable;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     val = zend_hash_index_find(
@@ -403,13 +406,15 @@ unsafe extern "C" fn passwd_callback(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn set_ca(
+fn set_ca(
     mut ctx: *mut SSL_CTX,
     mut cafile: *const ::core::ffi::c_char,
     mut capath: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if SSL_CTX_load_verify_locations(ctx, cafile, capath) == 0 {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -423,12 +428,14 @@ unsafe fn set_ca(
     if !cafile.is_null() {
         SSL_CTX_set_client_CA_list(ctx, SSL_load_client_CA_file(cafile));
     }
+    }
 }
 #[inline(always)]
-unsafe fn set_ciphers(
+fn set_ciphers(
     mut ctx: *mut SSL_CTX,
     mut cipher_list: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if SSL_CTX_set_cipher_list(ctx, cipher_list) != 1 as ::core::ffi::c_int {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -437,6 +444,7 @@ unsafe fn set_ciphers(
                 as *const ::core::ffi::c_char,
             cipher_list,
         );
+    }
     }
 }
 pub fn _php_event_ssl_ctx_set_private_key(
@@ -521,7 +529,8 @@ pub fn _php_event_ssl_ctx_set_local_cert(
     }
 }
 #[inline]
-unsafe fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t) {
+fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t) {
+    unsafe {
     let mut ctx: *mut SSL_CTX = (*ectx).ctx;
     let mut ht: *mut HashTable = (*ectx).ht;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -789,9 +798,11 @@ unsafe fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t) {
         (*ectx).allow_self_signed = 0 as ::core::ffi::c_int != 0;
         set_ca(ctx, cafile, capath);
     }
+    }
 }
 #[inline(always)]
-unsafe fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
+fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
+    unsafe {
     let mut method: *mut SSL_METHOD = ::core::ptr::null_mut::<SSL_METHOD>();
     match in_method {
         1 => {
@@ -887,6 +898,7 @@ unsafe fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
         _ => return ::core::ptr::null_mut::<SSL_METHOD>(),
     }
     return method;
+    }
 }
 pub fn zim_EventSslContext___construct(
     mut execute_data: *mut zend_execute_data,

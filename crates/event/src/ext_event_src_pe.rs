@@ -258,7 +258,8 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 #[inline(always)]
-unsafe fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
+fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
+    unsafe {
     let mut __z: *mut zval = pz;
     let mut __zv: *mut zval = value;
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -295,9 +296,11 @@ unsafe fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
             zval_ptr_dtor(__zv as *mut zval);
         }
     };
+    }
 }
 #[inline(always)]
-unsafe fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
+fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
+    unsafe {
     if zval_get_type(pz) as ::core::ffi::c_int == IS_UNDEF {
         (*retval).u1.type_info = IS_NULL as uint32_t;
     } else {
@@ -311,22 +314,26 @@ unsafe fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
             zend_gc_addref(&mut (*_gc).gc);
         }
     };
+    }
 }
 #[inline(always)]
-unsafe fn get_ssl_option(
+fn get_ssl_option(
     mut ht: *const HashTable,
     mut idx: zend_ulong,
 ) -> *mut zval {
+    unsafe {
     return if !ht.is_null() {
         zend_hash_index_find(ht, idx) as *mut zval
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn event_pending_prop_read(
+fn event_pending_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
     if (*e).event.is_null() {
         return ::core::ptr::null_mut::<zval>();
@@ -349,10 +356,12 @@ unsafe fn event_pending_prop_read(
         IS_FALSE
     }) as uint32_t;
     return retval;
+    }
 }
-unsafe fn event_data_prop_get_ptr_ptr(
+fn event_data_prop_get_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
     return if (!e.is_null() && !(*e).event.is_null()) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -361,33 +370,39 @@ unsafe fn event_data_prop_get_ptr_ptr(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
-unsafe fn event_data_prop_read(
+fn event_data_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
     if (*e).event.is_null() {
         return ::core::ptr::null_mut::<zval>();
     }
     _prop_read_zval(&raw mut (*e).data, retval);
     return retval;
+    }
 }
-unsafe fn event_data_prop_write(
+fn event_data_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
     if (*e).event.is_null() {
         return FAILURE as ::core::ffi::c_int;
     }
     _prop_write_zval(&raw mut (*e).data, value);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn event_buffer_length_prop_read(
+fn event_buffer_length_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut b: *mut php_event_buffer_t = obj as *mut php_event_buffer_t;
     if b.is_null() {
         return ::core::ptr::null_mut::<zval>();
@@ -400,11 +415,13 @@ unsafe fn event_buffer_length_prop_read(
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return retval;
+    }
 }
-unsafe fn event_buffer_contiguous_space_prop_read(
+fn event_buffer_contiguous_space_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut b: *mut php_event_buffer_t = obj as *mut php_event_buffer_t;
     if (*b).buf.is_null() {
         return ::core::ptr::null_mut::<zval>();
@@ -413,11 +430,13 @@ unsafe fn event_buffer_contiguous_space_prop_read(
     (*__z).value.lval = evbuffer_get_contiguous_space((*b).buf) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return retval;
+    }
 }
-unsafe fn event_listener_fd_prop_read(
+fn event_listener_fd_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut l: *mut php_event_listener_t = obj as *mut php_event_listener_t;
     let mut fd: ::core::ffi::c_int = 0;
     if (*l).listener.is_null() {
@@ -433,11 +452,13 @@ unsafe fn event_listener_fd_prop_read(
         }
     }
     return retval;
+    }
 }
-unsafe fn event_bevent_priority_prop_write(
+fn event_bevent_priority_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     return if (bev.is_null() || (*bev).bevent.is_null()) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -450,18 +471,22 @@ unsafe fn event_bevent_priority_prop_write(
     } else {
         SUCCESS as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn event_bevent_priority_prop_read(
+fn event_bevent_priority_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return retval;
+    }
 }
-unsafe fn event_bevent_fd_prop_read(
+fn event_bevent_fd_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     let mut b: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     if (*b).bevent.is_null() {
@@ -476,11 +501,13 @@ unsafe fn event_bevent_fd_prop_read(
         (*__z).u1.type_info = IS_LONG as uint32_t;
     }
     return retval;
+    }
 }
-unsafe fn event_bevent_input_prop_read(
+fn event_bevent_input_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     if (*bev).bevent.is_null() {
         return ::core::ptr::null_mut::<zval>();
@@ -510,11 +537,13 @@ unsafe fn event_bevent_input_prop_read(
         zend_gc_addref(&mut (*_gc).gc);
     }
     return retval;
+    }
 }
-unsafe fn event_bevent_output_prop_read(
+fn event_bevent_output_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     if (*bev).bevent.is_null() {
         return ::core::ptr::null_mut::<zval>();
@@ -544,10 +573,12 @@ unsafe fn event_bevent_output_prop_read(
         zend_gc_addref(&mut (*_gc).gc);
     }
     return retval;
+    }
 }
-unsafe fn event_bevent_input_prop_ptr_ptr(
+fn event_bevent_input_prop_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     if !bev.is_null()
         && !(zval_get_type(&raw mut (*bev).input) as ::core::ffi::c_int == IS_UNDEF)
@@ -555,10 +586,12 @@ unsafe fn event_bevent_input_prop_ptr_ptr(
         return &raw mut (*bev).input;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn event_bevent_output_prop_ptr_ptr(
+fn event_bevent_output_prop_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     if !bev.is_null()
         && !(zval_get_type(&raw mut (*bev).output) as ::core::ffi::c_int == IS_UNDEF)
@@ -566,11 +599,13 @@ unsafe fn event_bevent_output_prop_ptr_ptr(
         return &raw mut (*bev).output;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn event_bevent_allow_ssl_dirty_shutdown_prop_write(
+fn event_bevent_allow_ssl_dirty_shutdown_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     if !(!bev.is_null() && !(*bev).bevent.is_null()) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -583,11 +618,13 @@ unsafe fn event_bevent_allow_ssl_dirty_shutdown_prop_write(
         ((*value).u1.type_info == IS_TRUE as uint32_t) as ::core::ffi::c_int,
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn event_bevent_allow_ssl_dirty_shutdown_prop_read(
+fn event_bevent_allow_ssl_dirty_shutdown_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
     (*retval).u1.type_info = (if if !(*bev).bevent.is_null() {
         (bufferevent_openssl_get_allow_dirty_shutdown((*bev).bevent) != 0)
@@ -601,11 +638,13 @@ unsafe fn event_bevent_allow_ssl_dirty_shutdown_prop_read(
         IS_FALSE
     }) as uint32_t;
     return retval;
+    }
 }
-unsafe fn event_ssl_context_local_cert_prop_write(
+fn event_ssl_context_local_cert_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = obj as *mut php_event_ssl_context_t;
     let mut val: *mut zval = get_ssl_option(
         (*ectx).ht,
@@ -631,11 +670,13 @@ unsafe fn event_ssl_context_local_cert_prop_write(
     } else {
         SUCCESS as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn event_ssl_context_local_cert_prop_read(
+fn event_ssl_context_local_cert_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = obj as *mut php_event_ssl_context_t;
     let mut val: *mut zval = get_ssl_option(
         (*ectx).ht,
@@ -654,11 +695,13 @@ unsafe fn event_ssl_context_local_cert_prop_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return retval;
+    }
 }
-unsafe fn event_ssl_context_local_pk_prop_write(
+fn event_ssl_context_local_pk_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = obj as *mut php_event_ssl_context_t;
     return if _php_event_ssl_ctx_set_private_key(
         (*ectx).ctx,
@@ -669,11 +712,13 @@ unsafe fn event_ssl_context_local_pk_prop_write(
     } else {
         SUCCESS as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn event_ssl_context_local_pk_prop_read(
+fn event_ssl_context_local_pk_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = obj as *mut php_event_ssl_context_t;
     let mut val: *mut zval = get_ssl_option(
         (*ectx).ht,
@@ -692,6 +737,7 @@ unsafe fn event_ssl_context_local_pk_prop_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return retval;
+    }
 }
 pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {

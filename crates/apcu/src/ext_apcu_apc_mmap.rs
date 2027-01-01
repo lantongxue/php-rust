@@ -9,10 +9,11 @@ pub type __off_t = ::core::ffi::c_long;
 pub type int64_t = __int64_t;
 pub type zend_long = int64_t;
 pub const MAP_NOSYNC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn apc_mmap_hugepage_flags(
+fn apc_mmap_hugepage_flags(
     mut size: size_t,
     mut hugepage_size: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_zero(hugepage_size) {
         return 0 as ::core::ffi::c_int;
     }
@@ -39,6 +40,7 @@ unsafe fn apc_mmap_hugepage_flags(
     return (MAP_HUGETLB as ::core::ffi::c_uint
         | (log2_page_size as ::core::ffi::c_uint) << MAP_HUGE_SHIFT)
         as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mmap(

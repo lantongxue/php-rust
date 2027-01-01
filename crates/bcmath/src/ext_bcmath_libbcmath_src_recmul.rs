@@ -16,10 +16,11 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-unsafe fn bc_mul_carry_calc(
+fn bc_mul_carry_calc(
     mut prod_vector: *mut BC_VECTOR,
     mut prod_arr_size: size_t,
 ) {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     while i < prod_arr_size.wrapping_sub(1 as size_t) {
         let ref mut fresh2 = *prod_vector.wrapping_offset(i.wrapping_add(1 as size_t) as isize);
@@ -31,15 +32,17 @@ unsafe fn bc_mul_carry_calc(
         *fresh3 = (*fresh3).wrapping_rem(BC_VECTOR_BOUNDARY_NUM);
         i = i.wrapping_add(1);
     }
+    }
 }
 #[inline]
-unsafe fn bc_fast_mul(
+fn bc_fast_mul(
     mut n1: bc_num,
     mut n1len: size_t,
     mut n2: bc_num,
     mut n2len: size_t,
     mut prod: *mut bc_num,
 ) {
+    unsafe {
     let mut n1end: *const ::core::ffi::c_char = (*n1)
         .n_value
         .offset(n1len as isize)
@@ -63,9 +66,10 @@ unsafe fn bc_fast_mul(
         *fresh4 = prod_vector.wrapping_rem(BASE as BC_VECTOR) as ::core::ffi::c_char;
         prod_vector = prod_vector.wrapping_div(BASE as BC_VECTOR);
     }
+    }
 }
 #[inline]
-unsafe fn bc_standard_vector_mul(
+fn bc_standard_vector_mul(
     mut n1_vector: *const BC_VECTOR,
     mut n1_arr_size: size_t,
     mut n2_vector: *const BC_VECTOR,
@@ -73,6 +77,7 @@ unsafe fn bc_standard_vector_mul(
     mut prod_vector: *mut BC_VECTOR,
     mut prod_arr_size: size_t,
 ) {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     while i < prod_arr_size {
         *prod_vector.offset(i as isize) = 0 as BC_VECTOR;
@@ -105,14 +110,16 @@ unsafe fn bc_standard_vector_mul(
         i_0 = i_0.wrapping_add(1);
     }
     bc_mul_carry_calc(prod_vector, prod_arr_size);
+    }
 }
-unsafe fn bc_standard_mul(
+fn bc_standard_mul(
     mut n1: bc_num,
     mut n1len: size_t,
     mut n2: bc_num,
     mut n2len: size_t,
     mut prod: *mut bc_num,
 ) {
+    unsafe {
     let mut n1end: *const ::core::ffi::c_char = (*n1)
         .n_value
         .offset(n1len as isize)
@@ -168,6 +175,7 @@ unsafe fn bc_standard_mul(
     bc_convert_vector_to_char(prod_vector, pptr, pend, prod_arr_size);
     if allocation_arr_size > BC_STACK_VECTOR_SIZE as size_t {
         _efree(n1_vector as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn bc_multiply(

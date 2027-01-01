@@ -303,7 +303,8 @@ use php_zend_helpers::php_event_bind_base_obj;
 use php_zend_helpers::php_event_unbind_base_obj;
 
 #[inline(always)]
-unsafe fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
+fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     convert_to_long(pzfd as *mut zval);
     fd = (*pzfd).value.lval as ::core::ffi::c_int;
@@ -311,23 +312,29 @@ unsafe fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return fd;
+    }
 }
-unsafe fn php_event_get_event_base(mut e: *mut event) -> *mut event_base {
+fn php_event_get_event_base(mut e: *mut event) -> *mut event_base {
+    unsafe {
     return event_get_base(e);
+    }
 }
 #[inline(always)]
-unsafe fn event_break_cleanup(mut data: *mut ::core::ffi::c_void) {
+fn event_break_cleanup(mut data: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut e: *mut php_event_t = data as *mut php_event_t;
     if (*e).event.is_null() {
         return;
     }
     event_del((*e).event);
+    }
 }
 #[inline(always)]
-unsafe fn call_function(
+fn call_function(
     mut fci: *mut zend_fcall_info,
     mut e: *mut php_event_t,
 ) {
+    unsafe {
     let mut base: *mut event_base = php_event_get_event_base((*e).event);
     php_event_call_or_break(
         base,
@@ -338,12 +345,14 @@ unsafe fn call_function(
         ),
         e as *mut ::core::ffi::c_void,
     );
+    }
 }
-unsafe fn timer_cb(
+fn timer_cb(
     mut fd: ::core::ffi::c_int,
     mut what: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut e: *mut php_event_t = arg as *mut php_event_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -419,12 +428,14 @@ unsafe fn timer_cb(
         (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-unsafe fn event_cb(
+fn event_cb(
     mut fd: ::core::ffi::c_int,
     mut what: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut e: *mut php_event_t = arg as *mut php_event_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -530,12 +541,14 @@ unsafe fn event_cb(
         (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-unsafe fn signal_cb(
+fn signal_cb(
     mut signum: ::core::ffi::c_int,
     mut what: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut e: *mut php_event_t = arg as *mut php_event_t;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -619,6 +632,7 @@ unsafe fn signal_cb(
         (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
 pub fn zim_Event___construct(
     mut execute_data: *mut zend_execute_data,

@@ -126,10 +126,11 @@ pub const MINBLOCKSIZE: size_t = ((1 as size_t)
     );
 pub const BEST_FIT_LIMIT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 #[inline]
-unsafe fn link_free_block_at_start(
+fn link_free_block_at_start(
     mut smaheader: *mut sma_header_t,
     mut cur: *mut block_t,
 ) {
+    unsafe {
     let mut dst: *mut block_t = (smaheader as *mut ::core::ffi::c_char)
         .offset(
             ((::core::mem::size_of::<sma_header_t>() as usize)
@@ -147,24 +148,28 @@ unsafe fn link_free_block_at_start(
     (*((smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
         as *mut block_t))
         .fprev = (*dst).fnext;
+    }
 }
 #[inline]
-unsafe fn unlink_free_block(
+fn unlink_free_block(
     mut smaheader: *mut sma_header_t,
     mut cur: *mut block_t,
 ) {
+    unsafe {
     (*((smaheader as *mut ::core::ffi::c_char).wrapping_offset((*cur).fprev as isize)
         as *mut block_t))
         .fnext = (*cur).fnext;
     (*((smaheader as *mut ::core::ffi::c_char).wrapping_offset((*cur).fnext as isize)
         as *mut block_t))
         .fprev = (*cur).fprev;
+    }
 }
 #[inline]
-unsafe fn find_block(
+fn find_block(
     mut smaheader: *mut sma_header_t,
     mut realsize: size_t,
 ) -> *mut block_t {
+    unsafe {
     let mut cur: *mut block_t = (smaheader as *mut ::core::ffi::c_char)
         .offset(
             ((::core::mem::size_of::<sma_header_t>() as usize)
@@ -198,11 +203,13 @@ unsafe fn find_block(
         }
     }
     return found;
+    }
 }
-unsafe fn sma_allocate(
+fn sma_allocate(
     mut smaheader: *mut sma_header_t,
     mut size: size_t,
 ) -> size_t {
+    unsafe {
     let mut cur: *mut block_t = ::core::ptr::null_mut::<block_t>();
     let mut realsize: size_t = 0;
     realsize = size
@@ -250,11 +257,13 @@ unsafe fn sma_allocate(
                 .wrapping_add(ZEND_MM_ALIGNMENT)
                 .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK,
         );
+    }
 }
-unsafe fn sma_deallocate(
+fn sma_deallocate(
     mut smaheader: *mut sma_header_t,
     mut offset: size_t,
 ) -> size_t {
+    unsafe {
     let mut cur: *mut block_t = ::core::ptr::null_mut::<block_t>();
     let mut prv: *mut block_t = ::core::ptr::null_mut::<block_t>();
     let mut nxt: *mut block_t = ::core::ptr::null_mut::<block_t>();
@@ -325,6 +334,7 @@ unsafe fn sma_deallocate(
         .prev_size = (*cur).size;
     link_free_block_at_start(smaheader, cur);
     return size;
+    }
 }
 pub fn apc_sma_init(
     mut sma: *mut apc_sma_t,

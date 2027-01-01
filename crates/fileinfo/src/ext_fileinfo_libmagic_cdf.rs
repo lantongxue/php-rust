@@ -192,11 +192,12 @@ static rcsid: [::core::ffi::c_char; 60] = { const __S: &[u8; 60] = b"@(#)$File: 
 pub const EFTYPE: ::core::ffi::c_int = EINVAL;
 pub const SIZE_T_MAX: size_t = !(0 as ::core::ffi::c_ulonglong) as size_t;
 static cdf_bo: php_zend_helpers::SyncCell<C2RustUnnamed_1> = php_zend_helpers::SyncCell::new(C2RustUnnamed_1 { s: [0; 4] });
-unsafe fn cdf_malloc(
+fn cdf_malloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _femalloc(n)
     } else if false {
@@ -268,25 +269,29 @@ unsafe fn cdf_malloc(
     } else {
         _emalloc(n)
     };
+    }
 }
-unsafe fn cdf_realloc(
+fn cdf_realloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
     mut p: *mut ::core::ffi::c_void,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _safe_ferealloc(p, 1 as size_t, n, 0 as size_t)
     } else {
         _safe_erealloc(p, 1 as size_t, n, 0 as size_t)
     };
+    }
 }
-unsafe fn cdf_calloc(
+fn cdf_calloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
     mut n: size_t,
     mut u: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut data: *mut ::core::ffi::c_void = if true {
         _safe_femalloc(n, u, 0 as size_t)
     } else {
@@ -297,8 +302,10 @@ unsafe fn cdf_calloc(
     }
     memset(data, 0 as ::core::ffi::c_int, n.wrapping_mul(u));
     return data;
+    }
 }
-pub(crate) unsafe fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
+pub(crate) fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
+    unsafe {
     let mut rv: uint16_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -309,8 +316,10 @@ pub(crate) unsafe fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
     *d.offset(1 as ::core::ffi::c_int as isize) = *s
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
+    }
 }
-pub(crate) unsafe fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
+pub(crate) fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
+    unsafe {
     let mut rv: uint32_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -325,8 +334,10 @@ pub(crate) unsafe fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
     *d.offset(3 as ::core::ffi::c_int as isize) = *s
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
+    }
 }
-pub(crate) unsafe fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
+pub(crate) fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
+    unsafe {
     let mut rv: uint64_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -349,8 +360,10 @@ pub(crate) unsafe fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
     *d.offset(7 as ::core::ffi::c_int as isize) = *s
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
+    }
 }
-unsafe fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
+fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
+    unsafe {
     let mut rv: uint32_t = 0;
     memcpy(
         &raw mut rv as *mut ::core::ffi::c_void,
@@ -365,6 +378,7 @@ unsafe fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
     } else {
         rv
     };
+    }
 }
 pub fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
     unsafe {
@@ -929,13 +943,14 @@ fn cdf_check_stream(
 ) -> size_t {
     return (*sst).sst_ss;
 }
-unsafe fn cdf_check_stream_offset(
+fn cdf_check_stream_offset(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
     mut p: *const ::core::ffi::c_void,
     mut tail: size_t,
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut b: *const ::core::ffi::c_char = (*sst).sst_tab as uintptr_t
         as *const ::core::ffi::c_char;
     let mut e: *const ::core::ffi::c_char = (p as uintptr_t
@@ -951,13 +966,15 @@ unsafe fn cdf_check_stream_offset(
     }
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn cdf_read(
+fn cdf_read(
     mut info: *const cdf_info_t,
     mut off: zend_off_t,
     mut buf: *mut ::core::ffi::c_void,
     mut len: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut siz: size_t = (off as size_t).wrapping_add(len);
     if !((off as size_t).wrapping_add(len) as zend_off_t != siz as zend_off_t) {
         if php_zend_type_core::ptr_is_present((*info).i_buf.is_null()) && (*info).i_len >= siz {
@@ -983,6 +1000,7 @@ unsafe fn cdf_read(
     }
     *__errno_location() = EINVAL;
     return -(1 as ::core::ffi::c_int) as ssize_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdf_read_header(
@@ -1706,11 +1724,12 @@ pub unsafe extern "C" fn cdf_read_short_stream(
     cdf_zero_stream(scn);
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn cdf_namecmp(
+fn cdf_namecmp(
     mut d: *const ::core::ffi::c_char,
     mut s: *const uint16_t,
     mut l: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     loop {
         let fresh1 = l;
         l = l.wrapping_sub(1);
@@ -1735,6 +1754,7 @@ unsafe fn cdf_namecmp(
         s = s.offset(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdf_read_doc_summary_info(
@@ -1854,13 +1874,14 @@ fn cdf_offset(
 ) -> *const ::core::ffi::c_void {
     return (p as *const uint8_t).wrapping_offset(l as isize) as *const ::core::ffi::c_void;
 }
-unsafe fn cdf_get_property_info_pos(
+fn cdf_get_property_info_pos(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
     mut p: *const uint8_t,
     mut e: *const uint8_t,
     mut i: size_t,
 ) -> *const uint8_t {
+    unsafe {
     let mut tail: size_t = (i << 1 as ::core::ffi::c_int).wrapping_add(1 as size_t);
     let mut ofs: size_t = 0;
     if p >= e {
@@ -1891,12 +1912,14 @@ unsafe fn cdf_get_property_info_pos(
         return ::core::ptr::null::<uint8_t>();
     }
     return cdf_offset(p as *const ::core::ffi::c_void, ofs) as *const uint8_t;
+    }
 }
-unsafe fn cdf_grow_info(
+fn cdf_grow_info(
     mut info: *mut *mut cdf_property_info_t,
     mut maxcount: *mut size_t,
     mut incr: size_t,
 ) -> *mut cdf_property_info_t {
+    unsafe {
     let mut inp: *mut cdf_property_info_t = ::core::ptr::null_mut::<
         cdf_property_info_t,
     >();
@@ -1920,13 +1943,15 @@ unsafe fn cdf_grow_info(
     *maxcount = 0 as size_t;
     *info = ::core::ptr::null_mut::<cdf_property_info_t>();
     return ::core::ptr::null_mut::<cdf_property_info_t>();
+    }
 }
-unsafe fn cdf_copy_info(
+fn cdf_copy_info(
     mut inp: *mut cdf_property_info_t,
     mut p: *const ::core::ffi::c_void,
     mut e: *const ::core::ffi::c_void,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_any_set((*inp).pi_type, CDF_VECTOR as uint32_t) {
         return 0 as ::core::ffi::c_int;
     }
@@ -1972,6 +1997,7 @@ unsafe fn cdf_copy_info(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn cdf_read_property_info(
     mut sst: *const cdf_stream_t,

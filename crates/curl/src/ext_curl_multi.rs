@@ -906,19 +906,22 @@ pub fn _php_curl_multi_cleanup_list(
     zval_ptr_dtor(z_ch as *mut zval);
     }
 }
-unsafe fn curl_compare_objects(
+fn curl_compare_objects(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return (zval_get_type(z1) as ::core::ffi::c_int
         == zval_get_type(z2) as ::core::ffi::c_int
         && zval_get_type(z1) as ::core::ffi::c_int == IS_OBJECT
         && (*z1).value.obj == (*z2).value.obj) as ::core::ffi::c_int;
+    }
 }
-unsafe fn _php_curl_multi_find_easy_handle(
+fn _php_curl_multi_find_easy_handle(
     mut mh: *mut php_curlm,
     mut easy: *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut tmp_ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
     let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
     let mut pz_ch_temp: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -933,6 +936,7 @@ unsafe fn _php_curl_multi_find_easy_handle(
             as *mut zval;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
 pub fn zif_curl_multi_remove_handle(
     mut execute_data: *mut zend_execute_data,
@@ -2091,13 +2095,14 @@ pub fn zif_curl_multi_strerror(
     };
     }
 }
-unsafe fn _php_server_push_callback(
+fn _php_server_push_callback(
     mut parent_ch: *mut ::core::ffi::c_void,
     mut easy: *mut ::core::ffi::c_void,
     mut num_headers: size_t,
     mut push_headers: *mut curl_pushheaders,
     mut userp: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
     let mut parent: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
     let mut mh: *mut php_curlm = userp as *mut php_curlm;
@@ -2169,13 +2174,15 @@ unsafe fn _php_server_push_callback(
         }
     }
     return rval;
+    }
 }
-unsafe fn _php_curl_multi_setopt(
+fn _php_curl_multi_setopt(
     mut mh: *mut php_curlm,
     mut option: zend_long,
     mut zvalue: *mut zval,
     mut return_value: *mut zval,
 ) -> bool {
+    unsafe {
     let mut error: CURLMcode = CURLM_OK;
     match crate::curl_core::multi_option_kind(option) {
         crate::curl_core::MultiOption::Long => {
@@ -2242,6 +2249,7 @@ unsafe fn _php_curl_multi_setopt(
     }
     (*mh).err.no = error as ::core::ffi::c_int;
     return error as ::core::ffi::c_int == CURLM_OK as ::core::ffi::c_int;
+    }
 }
 pub fn zif_curl_multi_setopt(
     mut execute_data: *mut zend_execute_data,
@@ -2403,9 +2411,10 @@ pub fn zif_curl_multi_setopt(
     }) as uint32_t;
     }
 }
-unsafe fn curl_multi_create_object(
+fn curl_multi_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_curlm = zend_object_alloc(
         ::core::mem::size_of::<php_curlm>() as size_t,
         class_type,
@@ -2413,18 +2422,22 @@ unsafe fn curl_multi_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn curl_multi_get_constructor(
+fn curl_multi_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct CurlMultiHandle, use curl_multi_init() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn curl_multi_free_obj(mut object: *mut zend_object) {
+fn curl_multi_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut mh: *mut php_curlm = curl_multi_from_obj(&mut *(object));
     let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
     let mut ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
@@ -2448,12 +2461,14 @@ unsafe fn curl_multi_free_obj(mut object: *mut zend_object) {
         zend_fcc_dtor(&raw mut (*mh).handlers.server_push);
     }
     zend_object_std_dtor(&raw mut (*mh).std);
+    }
 }
-unsafe fn curl_multi_get_gc(
+fn curl_multi_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut curl_multi: *mut php_curlm = curl_multi_from_obj(&mut *(object));
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     if php_zend_type_core::ptr_is_present((*curl_multi).handlers.server_push.function_handler.is_null()) {
@@ -2474,6 +2489,7 @@ unsafe fn curl_multi_get_gc(
     }
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
+    }
 }
 static curl_multi_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,

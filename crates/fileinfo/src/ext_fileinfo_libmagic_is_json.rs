@@ -77,20 +77,23 @@ fn json_isxdigit(mut uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-unsafe fn json_skip_space(
+fn json_skip_space(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_uchar {
+    unsafe {
     while uc < ue && json_isspace(*uc) != 0 {
         uc = uc.wrapping_offset(1);
     }
     return uc;
+    }
 }
-unsafe fn json_parse_string(
+fn json_parse_string(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut lvl: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = *ucp;
     let mut i: size_t = 0;
     's_15: while uc < ue {
@@ -140,13 +143,15 @@ unsafe fn json_parse_string(
     }
     *ucp = uc;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn json_parse_array(
+fn json_parse_array(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut st: *mut size_t,
     mut lvl: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = *ucp;
     while uc < ue {
         uc = json_skip_space(uc, ue);
@@ -178,13 +183,15 @@ unsafe fn json_parse_array(
     }
     *ucp = uc;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn json_parse_object(
+fn json_parse_object(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut st: *mut size_t,
     mut lvl: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = *ucp;
     while uc < ue {
         uc = json_skip_space(uc, ue);
@@ -235,12 +242,14 @@ unsafe fn json_parse_object(
     }
     *ucp = uc;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn json_parse_number(
+fn json_parse_number(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut lvl: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = *ucp;
     let mut got: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if uc == ue {
@@ -294,14 +303,16 @@ unsafe fn json_parse_number(
     php_zend_type_core::value_is_zero(got);
     *ucp = uc;
     return got;
+    }
 }
-unsafe fn json_parse_const(
+fn json_parse_const(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut lvl: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = *ucp;
     len = len.wrapping_sub(1);
     *ucp = (*ucp).offset(len.wrapping_sub(1 as size_t) as isize);
@@ -322,13 +333,15 @@ unsafe fn json_parse_const(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn json_parse(
+fn json_parse(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut st: *mut size_t,
     mut lvl: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
     >();
@@ -439,6 +452,7 @@ unsafe fn json_parse(
         }
     }
     return rv;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_is_json(

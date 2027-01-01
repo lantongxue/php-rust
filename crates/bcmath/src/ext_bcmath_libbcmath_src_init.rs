@@ -53,11 +53,12 @@ use php_zend_helpers::zend_safe_address;
 use php_zend_helpers::zend_safe_address_guarded;
 
 pub const BC_ARENA_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
-unsafe fn _bc_new_num_nonzeroed_ex_internal(
+fn _bc_new_num_nonzeroed_ex_internal(
     mut length: size_t,
     mut scale: size_t,
     mut persistent: bool,
 ) -> bc_num {
+    unsafe {
     let mut required_size: size_t = zend_safe_address_guarded(
         1 as size_t,
         (::core::mem::size_of::<bc_struct>() as size_t)
@@ -157,6 +158,7 @@ unsafe fn _bc_new_num_nonzeroed_ex_internal(
     (*temp).n_value = (temp as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<bc_struct>() as usize as isize);
     return temp;
+    }
 }
 pub fn _bc_new_num_ex(
     mut length: size_t,

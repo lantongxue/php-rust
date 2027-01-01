@@ -61,11 +61,12 @@ pub const S_ISGID: ::core::ffi::c_int = __S_ISGID;
 pub const S_ISVTX: ::core::ffi::c_int = __S_ISVTX;
 #[used]
 static rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: fsmagic.c,v 1.85 2022/12/26 17:31:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn handle_mime(
+fn handle_mime(
     mut ms: *mut magic_set,
     mut mime: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_any_set(mime, MAGIC_MIME_TYPE) {
         if file_printf(ms, b"inode/%s\0" as *const u8 as *const ::core::ffi::c_char, str)
             == -(1 as ::core::ffi::c_int)
@@ -88,6 +89,7 @@ unsafe fn handle_mime(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_fsmagic(
