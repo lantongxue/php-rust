@@ -15627,8 +15627,7 @@ pub unsafe fn zm_globals_ctor_zlib(mut zlib_globals_0: *mut zend_zlib_globals) {
     (*zlib_globals_0).ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
     (*zlib_globals_0).handler_registered = false;
 }
-#[no_mangle]
-pub static mut php_zlib_module_entry: zend_module_entry = unsafe {
+pub static php_zlib_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -15678,7 +15677,7 @@ pub static mut php_zlib_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
