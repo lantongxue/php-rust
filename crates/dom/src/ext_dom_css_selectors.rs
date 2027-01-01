@@ -560,10 +560,11 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-unsafe fn dom_quirks_opt(
+fn dom_quirks_opt(
     mut options: lxb_selectors_opt_t,
     mut intern: *const dom_object,
 ) -> lxb_selectors_opt_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*intern).document.is_null())
         && (*(*intern).document).quirks_mode() as ::core::ffi::c_int != 0
     {
@@ -577,6 +578,7 @@ unsafe fn dom_quirks_opt(
         );
     }
     return options;
+    }
 }
 pub fn dom_query_selector_find_single_callback(
     mut node: *const xmlNode,
@@ -622,13 +624,14 @@ pub fn dom_query_selector_find_matches_callback(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
-unsafe fn dom_parse_selector(
+fn dom_parse_selector(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_selectors_t,
     mut selectors_str: *const zend_string,
     mut options: lxb_selectors_opt_t,
     mut intern: *const dom_object,
 ) -> *mut lxb_css_selector_list_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     memset(
         parser as *mut ::core::ffi::c_void,
@@ -690,10 +693,12 @@ unsafe fn dom_parse_selector(
         }
     }
     return list;
+    }
 }
-unsafe fn dom_check_css_execution_status(
+fn dom_check_css_execution_status(
     mut status: lxb_status_t,
 ) -> lxb_status_t {
+    unsafe {
     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
         && status != LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t)
     {
@@ -705,17 +710,20 @@ unsafe fn dom_check_css_execution_status(
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn dom_selector_cleanup(
+fn dom_selector_cleanup(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     lxb_css_selector_list_destroy_memory(list);
     lxb_selectors_destroy(selectors);
     lxb_css_parser_destroy(parser, false_0 != 0);
+    }
 }
-unsafe fn dom_query_selector_common(
+fn dom_query_selector_common(
     mut root: *const xmlNode,
     mut intern: *const dom_object,
     mut selectors_str: *const zend_string,
@@ -723,6 +731,7 @@ unsafe fn dom_query_selector_common(
     mut ctx: *mut ::core::ffi::c_void,
     mut options: lxb_selectors_opt_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut parser: lxb_css_parser_t = lxb_css_parser {
         tkz: ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_t>(),
@@ -792,13 +801,15 @@ unsafe fn dom_query_selector_common(
     }
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return status;
+    }
 }
-unsafe fn dom_query_matches(
+fn dom_query_matches(
     mut root: *const xmlNode,
     mut intern: *const dom_object,
     mut selectors_str: *const zend_string,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut parser: lxb_css_parser_t = lxb_css_parser {
         tkz: ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_t>(),
@@ -877,12 +888,14 @@ unsafe fn dom_query_matches(
     }
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return status;
+    }
 }
-unsafe fn dom_query_closest(
+fn dom_query_closest(
     mut root: *const xmlNode,
     mut intern: *const dom_object,
     mut selectors_str: *const zend_string,
 ) -> *const xmlNode {
+    unsafe {
     let mut ret: *const xmlNode = ::core::ptr::null::<xmlNode>();
     let mut parser: lxb_css_parser_t = lxb_css_parser {
         tkz: ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_t>(),
@@ -976,6 +989,7 @@ unsafe fn dom_query_closest(
     }
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return ret;
+    }
 }
 pub fn dom_parent_node_query_selector(
     mut thisp: xmlNodePtr,

@@ -428,9 +428,10 @@ pub(crate) fn lxb_html_tree_node_is(
         && (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t;
 }
 #[inline]
-pub(crate) unsafe fn lxb_html_tree_current_node(
+pub(crate) fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     if (*(*tree).open_elements).length == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_dom_node_t>();
     }
@@ -438,12 +439,15 @@ pub(crate) unsafe fn lxb_html_tree_current_node(
         .list
         .offset((*(*tree).open_elements).length.wrapping_sub(1 as size_t) as isize)
         as *mut lxb_dom_node_t;
+    }
 }
 #[inline]
-pub(crate) unsafe fn lxb_html_tree_open_elements_pop(
+pub(crate) fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_text(

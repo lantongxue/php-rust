@@ -845,10 +845,11 @@ pub fn lxb_html_tree_insertion_mode_initial(
     return true_0 != 0;
     }
 }
-unsafe fn lxb_html_tree_insertion_mode_initial_doctype(
+fn lxb_html_tree_insertion_mode_initial_doctype(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut doc_type: *mut lxb_dom_document_type_t = ::core::ptr::null_mut::<
         lxb_dom_document_type_t,
     >();
@@ -878,13 +879,15 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype(
     );
     lxb_dom_document_attach_doctype(&raw mut (*(*tree).document).dom_document, doc_type);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
+fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
     mut tree: *mut lxb_html_tree_t,
     mut doc_type: *mut lxb_dom_document_type_t,
     mut token: *mut lxb_html_token_t,
     mut is_html: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     if !(*(*tree).document).iframe_srcdoc.is_null() {
         return;
@@ -961,10 +964,12 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
         }
     }
     (*document).compat_mode = LXB_DOM_DOCUMENT_CMODE_QUIRKS;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
+fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
+    unsafe {
     let mut size: size_t = 0;
     let mut i: size_t = 0;
     let mut str: *mut lxb_html_tree_insertion_mode_initial_str_t = ::core::ptr::null_mut::<
@@ -1012,10 +1017,12 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
+fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
+    unsafe {
     let mut size: size_t = 0;
     let mut str: *mut lxb_html_tree_insertion_mode_initial_str_t = ::core::ptr::null_mut::<
         lxb_html_tree_insertion_mode_initial_str_t,
@@ -1041,10 +1048,12 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
+fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
+    unsafe {
     let mut size: size_t = 0;
     let mut str: *mut lxb_html_tree_insertion_mode_initial_str_t = ::core::ptr::null_mut::<
         lxb_html_tree_insertion_mode_initial_str_t,
@@ -1071,10 +1080,12 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
+fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
+    unsafe {
     let mut quirks: bool = false;
     let mut size: size_t = 0;
     let mut str: *mut lxb_html_tree_insertion_mode_initial_str_t = ::core::ptr::null_mut::<
@@ -1108,4 +1119,5 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }

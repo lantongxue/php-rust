@@ -421,10 +421,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_html_tree_open_elements_pop(
+fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_in_head_noscript(
@@ -437,10 +439,11 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_head_noscript(
     }
     return lxb_html_tree_insertion_mode_in_head_noscript_open(tree, token);
 }
-unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_open(
+fn lxb_html_tree_insertion_mode_in_head_noscript_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut current_block_18: u64;
     match (*token).tag_id {
         5 => {
@@ -507,11 +510,13 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_open(
         }
     }
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
+fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if (*token).tag_id == LXB_TAG_BR as ::core::ffi::c_int as lxb_tag_id_t {
         return lxb_html_tree_insertion_mode_in_head_noscript_anything_else(tree, token);
     }
@@ -525,12 +530,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
     }
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_anything_else(
+fn lxb_html_tree_insertion_mode_in_head_noscript_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
     lxb_html_tree_open_elements_pop(tree);
     (*tree).mode = Some(
@@ -538,4 +545,5 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_anything_else(
            ,
     );
     return false_0 != 0;
+    }
 }

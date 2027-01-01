@@ -840,11 +840,12 @@ pub fn dom_element_tag_name_read(
     return SUCCESS;
     }
 }
-unsafe fn dom_element_reflected_attribute_read(
+fn dom_element_reflected_attribute_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
     mut name: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -872,12 +873,14 @@ unsafe fn dom_element_reflected_attribute_read(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     xmlFree.expect("non-null function pointer")(content as *mut ::core::ffi::c_void);
     return SUCCESS;
+    }
 }
-unsafe fn dom_element_reflected_attribute_write(
+fn dom_element_reflected_attribute_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
+    unsafe {
     let mut nodep: *mut xmlNode = dom_object_get_node(obj) as *mut xmlNode;
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -891,6 +894,7 @@ unsafe fn dom_element_reflected_attribute_write(
         &raw mut (*(*newval).value.str_0).val as *mut ::core::ffi::c_char
             as *const xmlChar,
     );
+    }
 }
 pub fn dom_element_class_name_read(
     mut obj: *mut dom_object,
@@ -999,12 +1003,13 @@ pub fn dom_element_schema_type_info_read(
     return SUCCESS;
     }
 }
-unsafe fn dom_get_attribute_or_nsdecl(
+fn dom_get_attribute_or_nsdecl(
     mut intern: *mut dom_object,
     mut elem: xmlNodePtr,
     mut name: *const xmlChar,
     mut name_len: size_t,
 ) -> xmlNodePtr {
+    unsafe {
     if !php_dom_follow_spec_intern(intern) {
         let mut len: ::core::ffi::c_int = 0;
         let mut nqname: *const xmlChar = xmlSplitQName3(name, &raw mut len);
@@ -1056,6 +1061,7 @@ unsafe fn dom_get_attribute_or_nsdecl(
     } else {
         return php_dom_get_attribute_node(elem, name, name_len) as xmlNodePtr
     };
+    }
 }
 pub fn zim_DOMElement_getAttribute(
     mut execute_data: *mut zend_execute_data,
@@ -1292,11 +1298,12 @@ pub fn zim_DOMElement_getAttributeNames(
     }
     }
 }
-unsafe fn dom_create_attribute(
+fn dom_create_attribute(
     mut nodep: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
 ) -> xmlNodePtr {
+    unsafe {
     if xmlStrEqual(
         name as *mut xmlChar,
         b"xmlns\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
@@ -1308,11 +1315,13 @@ unsafe fn dom_create_attribute(
         return xmlSetProp(nodep, name as *mut xmlChar, value as *mut xmlChar)
             as xmlNodePtr
     };
+    }
 }
-unsafe fn dom_check_register_attribute_id(
+fn dom_check_register_attribute_id(
     mut attr: xmlAttrPtr,
     mut document: *mut php_libxml_ref_obj,
 ) {
+    unsafe {
     dom_mark_ids_modified(document);
     if (*attr).atype as ::core::ffi::c_uint
         != XML_ATTRIBUTE_ID as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1325,6 +1334,7 @@ unsafe fn dom_check_register_attribute_id(
         ) != 0
     {
         (*attr).atype = XML_ATTRIBUTE_ID;
+    }
     }
 }
 pub fn zim_DOMElement_setAttribute(
@@ -1542,10 +1552,11 @@ pub fn zim_DOMElement_setAttribute(
     };
     }
 }
-unsafe fn dom_deep_ns_redef(
+fn dom_deep_ns_redef(
     mut node: xmlNodePtr,
     mut ns_to_redefine: xmlNsPtr,
 ) {
+    unsafe {
     let mut worklist_capacity: size_t = 128 as size_t;
     let mut worklist: *mut dom_deep_ns_redef_item = (if false {
         if (::core::mem::size_of::<dom_deep_ns_redef_item>() as usize)
@@ -1761,12 +1772,14 @@ unsafe fn dom_deep_ns_redef(
         }
     }
     _efree(worklist as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn dom_remove_attribute(
+fn dom_remove_attribute(
     mut thisp: xmlNodePtr,
     mut attrp: xmlNodePtr,
     mut document: *mut php_libxml_ref_obj,
 ) -> bool {
+    unsafe {
     let mut current_block_21: u64;
     match (*attrp).type_0 as ::core::ffi::c_uint {
         2 => {
@@ -1815,6 +1828,7 @@ unsafe fn dom_remove_attribute(
     }
     php_libxml_invalidate_node_list_cache(document);
     return true_0 != 0;
+    }
 }
 pub fn zim_DOMElement_removeAttribute(
     mut execute_data: *mut zend_execute_data,
@@ -2012,12 +2026,13 @@ pub fn zim_DOMElement_getAttributeNode(
     };
     }
 }
-unsafe fn dom_element_set_attribute_node_common(
+fn dom_element_set_attribute_node_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut use_ns: bool,
     mut modern: bool,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut node: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
@@ -2119,6 +2134,7 @@ unsafe fn dom_element_set_attribute_node_common(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
 pub fn zim_DOMElement_setAttributeNode(
     mut execute_data: *mut zend_execute_data,
@@ -2133,11 +2149,12 @@ pub fn zim_DOMElement_setAttributeNode(
     );
     }
 }
-unsafe fn dom_element_remove_attribute_node(
+fn dom_element_remove_attribute_node(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut node_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut node: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut attrp: *mut xmlAttr = ::core::ptr::null_mut::<xmlAttr>();
@@ -2250,6 +2267,7 @@ unsafe fn dom_element_remove_attribute_node(
     php_libxml_invalidate_node_list_cache((*intern).document);
     xmlUnlinkNode(attrp as xmlNodePtr);
     php_dom_create_object(attrp as xmlNodePtr, return_value, intern);
+    }
 }
 pub fn zim_DOMElement_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
@@ -2271,11 +2289,12 @@ pub fn zim_Dom_Element_removeAttributeNode(
     );
     }
 }
-unsafe fn dom_element_get_elements_by_tag_name(
+fn dom_element_get_elements_by_tag_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut iter_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut namednode: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2313,6 +2332,7 @@ unsafe fn dom_element_get_elements_by_tag_name(
         ::core::ptr::null_mut::<zend_string>(),
         &raw const php_dom_obj_map_by_tag_name,
     );
+    }
 }
 pub fn zim_DOMElement_getElementsByTagName(
     mut execute_data: *mut zend_execute_data,
@@ -2553,7 +2573,7 @@ pub fn zim_Dom_Element_getElementsByClassName(
     };
     }
 }
-unsafe fn dom_get_attribute_ns(
+fn dom_get_attribute_ns(
     mut intern: *mut dom_object,
     mut elemp: xmlNodePtr,
     mut uri: *const ::core::ffi::c_char,
@@ -2561,6 +2581,7 @@ unsafe fn dom_get_attribute_ns(
     mut name: *const ::core::ffi::c_char,
     mut should_free_result: *mut bool,
 ) -> *const xmlChar {
+    unsafe {
     let mut follow_spec: bool = php_dom_follow_spec_intern(intern);
     if php_zend_type_core::value_is_nonzero(follow_spec as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(uri_len) {
         uri = ::core::ptr::null::<::core::ffi::c_char>();
@@ -2589,6 +2610,7 @@ unsafe fn dom_get_attribute_ns(
     } else {
         return ::core::ptr::null::<xmlChar>()
     };
+    }
 }
 pub fn zim_DOMElement_getAttributeNS(
     mut execute_data: *mut zend_execute_data,
@@ -2666,7 +2688,7 @@ pub fn zim_DOMElement_getAttributeNS(
     };
     }
 }
-unsafe fn dom_set_attribute_ns_legacy(
+fn dom_set_attribute_ns_legacy(
     mut intern: *mut dom_object,
     mut elemp: xmlNodePtr,
     mut uri: *mut ::core::ffi::c_char,
@@ -2675,6 +2697,7 @@ unsafe fn dom_set_attribute_ns_legacy(
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
@@ -2829,14 +2852,16 @@ unsafe fn dom_set_attribute_ns_legacy(
     if errorcode != 0 as ::core::ffi::c_int {
         php_dom_throw_error(errorcode as dom_exception_code, stricterror);
     }
+    }
 }
-unsafe fn dom_set_attribute_ns_modern(
+fn dom_set_attribute_ns_modern(
     mut intern: *mut dom_object,
     mut elemp: xmlNodePtr,
     mut uri: *mut zend_string,
     mut name: *const zend_string,
     mut value: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut localname: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut prefix: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut errorcode: ::core::ffi::c_int = dom_validate_and_extract(
@@ -2869,6 +2894,7 @@ unsafe fn dom_set_attribute_ns_modern(
     }
     xmlFree.expect("non-null function pointer")(localname as *mut ::core::ffi::c_void);
     xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zim_DOMElement_setAttributeNS(
     mut execute_data: *mut zend_execute_data,
@@ -2925,10 +2951,11 @@ pub fn zim_DOMElement_setAttributeNS(
     };
     }
 }
-unsafe fn dom_remove_eliminated_ns_single_element(
+fn dom_remove_eliminated_ns_single_element(
     mut node: xmlNodePtr,
     mut eliminatedNs: xmlNsPtr,
 ) {
+    unsafe {
     if (*node).ns == eliminatedNs {
         (*node).ns = ::core::ptr::null_mut::<xmlNs>();
     }
@@ -2939,11 +2966,13 @@ unsafe fn dom_remove_eliminated_ns_single_element(
         }
         attr = (*attr).next as xmlAttrPtr;
     }
+    }
 }
-unsafe fn dom_remove_eliminated_ns(
+fn dom_remove_eliminated_ns(
     mut node: xmlNodePtr,
     mut eliminatedNs: xmlNsPtr,
 ) {
+    unsafe {
     dom_remove_eliminated_ns_single_element(node, eliminatedNs);
     let mut base: xmlNodePtr = node;
     node = (*node).children as xmlNodePtr;
@@ -2958,8 +2987,10 @@ unsafe fn dom_remove_eliminated_ns(
             base as *const xmlNode,
         );
     }
+    }
 }
-unsafe fn dom_eliminate_ns(mut nodep: xmlNodePtr, mut nsptr: xmlNsPtr) {
+fn dom_eliminate_ns(mut nodep: xmlNodePtr, mut nsptr: xmlNsPtr) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*nsptr).href.is_null()) {
         xmlFree
             .expect(
@@ -2993,6 +3024,7 @@ unsafe fn dom_eliminate_ns(mut nodep: xmlNodePtr, mut nsptr: xmlNsPtr) {
     (*nsptr).next = ::core::ptr::null_mut::<_xmlNs>();
     php_libxml_set_old_ns((*nodep).doc as xmlDocPtr, nsptr);
     dom_remove_eliminated_ns(nodep, nsptr);
+    }
 }
 pub fn zim_DOMElement_removeAttributeNS(
     mut execute_data: *mut zend_execute_data,
@@ -3165,11 +3197,12 @@ pub fn zim_Dom_Element_setAttributeNodeNS(
     );
     }
 }
-unsafe fn dom_element_get_elements_by_tag_name_ns(
+fn dom_element_get_elements_by_tag_name_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut iter_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut namednode: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut uri: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3219,6 +3252,7 @@ unsafe fn dom_element_get_elements_by_tag_name_ns(
         uri,
         &raw const php_dom_obj_map_by_tag_name,
     );
+    }
 }
 pub fn zim_DOMElement_getElementsByTagNameNS(
     mut execute_data: *mut zend_execute_data,
@@ -3354,11 +3388,12 @@ pub fn zim_DOMElement_hasAttributeNS(
     };
     }
 }
-unsafe fn php_set_attribute_id(
+fn php_set_attribute_id(
     mut attrp: xmlAttrPtr,
     mut is_id: bool,
     mut document: *mut php_libxml_ref_obj,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(is_id as ::core::ffi::c_int)
         && (*attrp).atype as ::core::ffi::c_uint
             != XML_ATTRIBUTE_ID as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3372,6 +3407,7 @@ unsafe fn php_set_attribute_id(
         (*attrp).atype = 0 as xmlAttributeType;
     }
     dom_mark_ids_modified(document);
+    }
 }
 pub fn zim_DOMElement_setIdAttribute(
     mut execute_data: *mut zend_execute_data,
@@ -3419,11 +3455,12 @@ pub fn zim_DOMElement_setIdAttribute(
     };
     }
 }
-unsafe fn dom_element_set_id_attribute_ns(
+fn dom_element_set_id_attribute_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut modern: bool,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut elemp: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut attrp: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -3480,6 +3517,7 @@ unsafe fn dom_element_set_id_attribute_ns(
     } else {
         php_set_attribute_id(attrp, is_id, (*intern).document);
     };
+    }
 }
 pub fn zim_DOMElement_setIdAttributeNS(
     mut execute_data: *mut zend_execute_data,
@@ -3497,11 +3535,12 @@ pub fn zim_Dom_Element_setIdAttributeNS(
     dom_element_set_id_attribute_ns(execute_data, return_value, true_0 != 0);
     }
 }
-unsafe fn dom_element_set_id_attribute_node(
+fn dom_element_set_id_attribute_node(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut attr_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut node: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
@@ -3545,6 +3584,7 @@ unsafe fn dom_element_set_id_attribute_node(
     } else {
         php_set_attribute_id(attrp, is_id, (*intern).document);
     };
+    }
 }
 pub fn zim_DOMElement_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
@@ -4044,13 +4084,14 @@ pub const INSERT_ADJACENT_RES_ADOPT_FAILED: *mut ::core::ffi::c_void = -(1
 pub const INSERT_ADJACENT_RES_SYNTAX_FAILED: *mut ::core::ffi::c_void = INSERT_ADJACENT_RES_ADOPT_FAILED;
 pub const INSERT_ADJACENT_RES_PRE_INSERT_FAILED: *mut ::core::ffi::c_void = -(2
     as ::core::ffi::c_int) as *mut ::core::ffi::c_void;
-unsafe fn dom_insert_adjacent_adopt(
+fn dom_insert_adjacent_adopt(
     mut otherp: xmlNodePtr,
     mut this_intern: *mut dom_object,
     mut thisp: xmlNodePtr,
     mut parent: xmlNodePtr,
     mut insertion_point: xmlNodePtr,
 ) -> bool {
+    unsafe {
     if (*otherp).doc == (*thisp).doc {
         php_libxml_invalidate_node_list_cache_from_doc((*otherp).doc as xmlDocPtr);
         return true_0 != 0;
@@ -4064,13 +4105,15 @@ unsafe fn dom_insert_adjacent_adopt(
         return false_0 != 0;
     }
     return php_dom_adopt_node(otherp, this_intern, (*thisp).doc as xmlDocPtr);
+    }
 }
-unsafe fn dom_insert_adjacent(
+fn dom_insert_adjacent(
     mut where_0: *const zend_string,
     mut thisp: xmlNodePtr,
     mut this_intern: *mut dom_object,
     mut otherp: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     if (*where_0).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
             .wrapping_sub(1 as usize)
@@ -4194,13 +4237,15 @@ unsafe fn dom_insert_adjacent(
         return INSERT_ADJACENT_RES_SYNTAX_FAILED as xmlNodePtr;
     }
     return otherp;
+    }
 }
-unsafe fn dom_element_insert_adjacent_element(
+fn dom_element_insert_adjacent_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut where_0: *const zend_string,
     mut element_zval: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut thisp: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut otherp: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -4243,6 +4288,7 @@ unsafe fn dom_element_insert_adjacent_element(
     } else {
         return
     };
+    }
 }
 pub fn zim_DOMElement_insertAdjacentElement(
     mut execute_data: *mut zend_execute_data,
@@ -4408,12 +4454,13 @@ pub fn zim_Dom_Element_insertAdjacentElement(
     );
     }
 }
-unsafe fn dom_element_insert_adjacent_text(
+fn dom_element_insert_adjacent_text(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut where_0: *const zend_string,
     mut data: *const zend_string,
 ) {
+    unsafe {
     let mut this_intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut thisp: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -4450,6 +4497,7 @@ unsafe fn dom_element_insert_adjacent_text(
     );
     if php_zend_type_core::ptr_is_absent(result.is_null()) || result == INSERT_ADJACENT_RES_ADOPT_FAILED as xmlNodePtr {
         xmlFreeNode(otherp);
+    }
     }
 }
 pub fn zim_DOMElement_insertAdjacentText(
@@ -4966,11 +5014,12 @@ pub fn zim_DOMElement_toggleAttribute(
     }) as uint32_t;
     }
 }
-unsafe fn php_dom_dispatch_query_selector(
+fn php_dom_dispatch_query_selector(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut all: bool,
 ) {
+    unsafe {
     let mut selectors_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5059,6 +5108,7 @@ unsafe fn php_dom_dispatch_query_selector(
     } else {
         dom_parent_node_query_selector(thisp, intern, return_value, selectors_str);
     };
+    }
 }
 pub fn zim_Dom_Element_querySelector(
     mut execute_data: *mut zend_execute_data,
@@ -5308,12 +5358,13 @@ pub fn dom_modern_element_substituted_node_value_write(
     return SUCCESS;
     }
 }
-unsafe fn dom_element_get_in_scope_namespace_info(
+fn dom_element_get_in_scope_namespace_info(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut result: *mut HashTable,
     mut nodep: xmlNodePtr,
     mut intern: *mut dom_object,
 ) {
+    unsafe {
     let mut prefix_to_ns_table: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -5484,6 +5535,7 @@ unsafe fn dom_element_get_in_scope_namespace_info(
         _idx = _idx.wrapping_sub(1);
     }
     zend_hash_destroy(&raw mut prefix_to_ns_table);
+    }
 }
 pub fn zim_Dom_Element_getInScopeNamespaces(
     mut execute_data: *mut zend_execute_data,
@@ -5851,12 +5903,14 @@ pub fn zim_Dom_Element_rename(
 pub const DOM_XHTML_NS_URI: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-pub(crate) unsafe fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
+pub(crate) fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
+    unsafe {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_attr_class_entry.get()
     } else {
         dom_attr_class_entry.get()
     };
+    }
 }
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 

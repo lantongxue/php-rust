@@ -414,12 +414,13 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_hash_str_add_ptr;
 
 #[inline(always)]
-unsafe fn zend_hash_str_add_new_ptr(
+fn zend_hash_str_add_new_ptr(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut pData: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -430,6 +431,7 @@ unsafe fn zend_hash_str_add_new_ptr(
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add_new(ht, str, len, &raw mut tmp);
     if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
+    }
 }
 use php_zend_helpers::zend_hash_str_update_ptr;
 
@@ -446,10 +448,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-unsafe fn dom_xml_str_equals_treat_nulls_as_empty(
+fn dom_xml_str_equals_treat_nulls_as_empty(
     mut s1: *const xmlChar,
     mut s2: *const xmlChar,
 ) -> bool {
+    unsafe {
     if s1 == s2 {
         return true_0 != 0;
     }
@@ -461,12 +464,14 @@ unsafe fn dom_xml_str_equals_treat_nulls_as_empty(
     }
     return strcmp(s1 as *const ::core::ffi::c_char, s2 as *const ::core::ffi::c_char)
         == 0 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_str_equals_treat_nulls_as_nulls(
+fn dom_xml_str_equals_treat_nulls_as_nulls(
     mut s1: *const xmlChar,
     mut s2: *const xmlChar,
 ) -> bool {
+    unsafe {
     if s1 == s2 {
         return true_0 != 0;
     }
@@ -475,9 +480,11 @@ unsafe fn dom_xml_str_equals_treat_nulls_as_nulls(
     }
     return strcmp(s1 as *const ::core::ffi::c_char, s2 as *const ::core::ffi::c_char)
         == 0 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_ns_prefix_map_ctor(mut map: *mut dom_xml_ns_prefix_map) {
+fn dom_xml_ns_prefix_map_ctor(mut map: *mut dom_xml_ns_prefix_map) {
+    unsafe {
     (*map).ht = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
@@ -549,8 +556,10 @@ unsafe fn dom_xml_ns_prefix_map_ctor(mut map: *mut dom_xml_ns_prefix_map) {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
     _zend_hash_init((*map).ht, 8 as uint32_t, None, false);
+    }
 }
-unsafe fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
+fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
+    unsafe {
     let mut list: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut __ht: *const HashTable = (*map).ht;
     let mut _p: *mut Bucket = (*__ht)
@@ -605,71 +614,85 @@ unsafe fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
     zend_hash_destroy((*map).ht);
     _efree((*map).ht as *mut ::core::ffi::c_void);
     (*map).ht = ::core::ptr::null_mut::<HashTable>();
-}
-#[inline(always)]
-unsafe fn dom_xml_ns_prefix_map_dtor(mut map: *mut dom_xml_ns_prefix_map) {
-    if zend_gc_delref(&mut (*(*map).ht).gc) == 0 as uint32_t {
-        dom_xml_ns_prefix_map_destroy(map);
     }
 }
 #[inline(always)]
-unsafe fn dom_xml_ns_prefix_map_copy(
+fn dom_xml_ns_prefix_map_dtor(mut map: *mut dom_xml_ns_prefix_map) {
+    unsafe {
+    if zend_gc_delref(&mut (*(*map).ht).gc) == 0 as uint32_t {
+        dom_xml_ns_prefix_map_destroy(map);
+    }
+    }
+}
+#[inline(always)]
+fn dom_xml_ns_prefix_map_copy(
     mut dst: *mut dom_xml_ns_prefix_map,
     mut src: *const dom_xml_ns_prefix_map,
 ) {
+    unsafe {
     (*dst).ht = (*src).ht;
     zend_gc_addref(&mut (*(*dst).ht).gc);
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_local_prefix_map_ctor(
+fn dom_xml_local_prefix_map_ctor(
     mut map: *mut dom_xml_local_prefix_map,
 ) {
+    unsafe {
     _zend_hash_init(
         &raw mut (*map).ht,
         8 as uint32_t,
         None,
         false,
     );
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_local_prefix_map_dtor(
+fn dom_xml_local_prefix_map_dtor(
     mut map: *mut dom_xml_local_prefix_map,
 ) {
+    unsafe {
     zend_hash_destroy(&raw mut (*map).ht);
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_local_prefix_map_add(
+fn dom_xml_local_prefix_map_add(
     mut map: *mut dom_xml_local_prefix_map,
     mut prefix: *const xmlChar,
     mut prefix_len: size_t,
     mut ns: *const xmlChar,
 ) {
+    unsafe {
     zend_hash_str_add_ptr(
         &raw mut (*map).ht,
         prefix as *const ::core::ffi::c_char,
         prefix_len,
         ns as *mut ::core::ffi::c_void,
     );
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_local_prefix_map_find(
+fn dom_xml_local_prefix_map_find(
     mut map: *const dom_xml_local_prefix_map,
     mut prefix: *const xmlChar,
     mut prefix_len: size_t,
 ) -> *const xmlChar {
+    unsafe {
     return zend_hash_str_find_ptr(
         &raw const (*map).ht,
         prefix as *const ::core::ffi::c_char,
         prefix_len,
     ) as *const xmlChar;
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_local_prefix_map_conflicts(
+fn dom_xml_local_prefix_map_conflicts(
     mut map: *const dom_xml_local_prefix_map,
     mut prefix: *const xmlChar,
     mut prefix_len: size_t,
     mut ns: *const xmlChar,
 ) -> bool {
+    unsafe {
     let mut result: *const xmlChar = dom_xml_local_prefix_map_find(
         map,
         prefix,
@@ -679,22 +702,26 @@ unsafe fn dom_xml_local_prefix_map_conflicts(
         return false_0 != 0;
     }
     return !dom_xml_str_equals_treat_nulls_as_empty(result, ns);
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_local_prefix_map_contains(
+fn dom_xml_local_prefix_map_contains(
     mut map: *const dom_xml_local_prefix_map,
     mut prefix: *const xmlChar,
     mut prefix_len: size_t,
 ) -> bool {
+    unsafe {
     return !dom_xml_local_prefix_map_find(map, prefix, prefix_len).is_null();
+    }
 }
-unsafe fn dom_xml_ns_prefix_map_add(
+fn dom_xml_ns_prefix_map_add(
     mut map: *mut dom_xml_ns_prefix_map,
     mut prefix: *const xmlChar,
     mut prefix_owned: bool,
     mut ns: *const xmlChar,
     mut ns_length: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
@@ -853,21 +880,25 @@ unsafe fn dom_xml_ns_prefix_map_add(
         tmp.u1.type_info = IS_INDIRECT as uint32_t;
     }
     zend_hash_next_index_insert_new(list_0, &raw mut tmp);
+    }
 }
 #[inline(always)]
-unsafe fn dom_get_candidates_list(
+fn dom_get_candidates_list(
     mut map: *mut dom_xml_ns_prefix_map,
     mut ns: *const xmlChar,
     mut ns_length: size_t,
 ) -> *mut HashTable {
+    unsafe {
     return zend_hash_str_find_ptr((*map).ht, ns as *const ::core::ffi::c_char, ns_length)
         as *mut HashTable;
+    }
 }
 #[inline(always)]
-unsafe fn dom_prefix_in_candidate_list(
+fn dom_prefix_in_candidate_list(
     mut list: *const HashTable,
     mut prefix: *const xmlChar,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return false_0 != 0;
     }
@@ -894,21 +925,25 @@ unsafe fn dom_prefix_in_candidate_list(
         _idx = _idx.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
 #[inline(always)]
-unsafe fn dom_prefix_found_in_ns_prefix_map(
+fn dom_prefix_found_in_ns_prefix_map(
     mut map: *mut dom_xml_ns_prefix_map,
     mut prefix: *const xmlChar,
     mut ns: *const xmlChar,
     mut ns_length: size_t,
 ) -> bool {
+    unsafe {
     let mut list: *mut HashTable = dom_get_candidates_list(map, ns, ns_length);
     return dom_prefix_in_candidate_list(list, prefix);
+    }
 }
 #[inline(always)]
-unsafe fn dom_get_attribute_value(
+fn dom_get_attribute_value(
     mut attr: *const xmlAttr,
 ) -> *const xmlChar {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*attr).children.is_null()) {
         return b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
@@ -917,12 +952,14 @@ unsafe fn dom_get_attribute_value(
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar
     };
+    }
 }
-unsafe fn dom_recording_the_namespace_information(
+fn dom_recording_the_namespace_information(
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,
     mut local_prefixes_map: *mut dom_xml_local_prefix_map,
     mut element: xmlNodePtr,
 ) -> *const xmlChar {
+    unsafe {
     let mut default_namespace_attr_value: *const xmlChar = ::core::ptr::null::<
         xmlChar,
     >();
@@ -987,14 +1024,16 @@ unsafe fn dom_recording_the_namespace_information(
         attr = (*attr).next as xmlAttrPtr;
     }
     return default_namespace_attr_value;
+    }
 }
-unsafe fn dom_retrieve_a_preferred_prefix_string(
+fn dom_retrieve_a_preferred_prefix_string(
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,
     mut local_prefixes_map: *mut dom_xml_local_prefix_map,
     mut preferred_prefix: *const xmlChar,
     mut ns: *const xmlChar,
     mut ns_length: size_t,
 ) -> *const xmlChar {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
@@ -1036,14 +1075,16 @@ unsafe fn dom_retrieve_a_preferred_prefix_string(
         }
     }
     return last_non_conflicting_in_list;
+    }
 }
-unsafe fn dom_xml_generate_a_prefix(
+fn dom_xml_generate_a_prefix(
     mut map: *mut dom_xml_ns_prefix_map,
     mut local_prefixes_map: *mut dom_xml_local_prefix_map,
     mut new_namespace: *const xmlChar,
     mut new_namespace_length: size_t,
     mut prefix_index: *mut ::core::ffi::c_uint,
 ) -> *mut xmlChar {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 32] = [0; 32];
     buffer[0 as ::core::ffi::c_int as usize] = 'n' as i32 as ::core::ffi::c_char;
     buffer[1 as ::core::ffi::c_int as usize] = 's' as i32 as ::core::ffi::c_char;
@@ -1154,11 +1195,13 @@ unsafe fn dom_xml_generate_a_prefix(
         new_namespace,
     );
     return generated_prefix;
+    }
 }
-unsafe fn dom_xml_output_qname(
+fn dom_xml_output_qname(
     mut out: xmlOutputBufferPtr,
     mut qname: *const dom_qname_pair,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*qname).prefix.is_null()) {
         if (xmlOutputBufferWriteString(
             out,
@@ -1178,12 +1221,14 @@ unsafe fn dom_xml_output_qname(
         }
     }
     return xmlOutputBufferWriteString(out, (*qname).name as *const ::core::ffi::c_char);
+    }
 }
-unsafe fn dom_xml_common_text_serialization(
+fn dom_xml_common_text_serialization(
     mut out: xmlOutputBufferPtr,
     mut content: *const ::core::ffi::c_char,
     mut attribute_mode: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(content.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
@@ -1298,10 +1343,12 @@ unsafe fn dom_xml_common_text_serialization(
         content.offset_from(last_output) as ::core::ffi::c_long as ::core::ffi::c_int,
         last_output,
     );
+    }
 }
-unsafe fn dom_xml_check_char_production(
+fn dom_xml_check_char_production(
     mut content: *const xmlChar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ptr: *const xmlChar = content;
     while *ptr as ::core::ffi::c_int != '\0' as i32 {
         let mut len: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
@@ -1327,13 +1374,15 @@ unsafe fn dom_xml_check_char_production(
         ptr = ptr.offset(len as isize);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_serialize_text_node(
+fn dom_xml_serialize_text_node(
     mut out: xmlOutputBufferPtr,
     mut text: xmlNodePtr,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(require_well_formed as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*text).content.is_null()) {
         if (dom_xml_check_char_production((*text).content) < 0 as ::core::ffi::c_int)
         {
@@ -1345,21 +1394,25 @@ unsafe fn dom_xml_serialize_text_node(
         (*text).content as *const ::core::ffi::c_char,
         false_0 != 0,
     );
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_attribute_namespace(
+fn dom_xml_attribute_namespace(
     mut attr: *const xmlAttr,
 ) -> *const xmlChar {
+    unsafe {
     return if php_zend_type_core::ptr_is_absent((*attr).ns.is_null()) {
         ::core::ptr::null::<xmlChar>()
     } else {
         (*(*attr).ns).href
     };
+    }
 }
-unsafe fn dom_xml_serialize_attribute_node_value(
+fn dom_xml_serialize_attribute_node_value(
     mut out: xmlOutputBufferPtr,
     mut attr: xmlAttrPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (xmlOutputBufferWriteString(out, (*attr).name as *const ::core::ffi::c_char)
         < 0 as ::core::ffi::c_int)
     {
@@ -1426,12 +1479,14 @@ unsafe fn dom_xml_serialize_attribute_node_value(
         strlen(b"\"\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b"\"\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 #[inline(always)]
-unsafe fn dom_xml_check_xmlns_attribute_requirements(
+fn dom_xml_check_xmlns_attribute_requirements(
     mut attr: *const xmlAttr,
     mut candidate_prefix: *const xmlChar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut attr_value: *const xmlChar = dom_get_attribute_value(attr);
     if strcmp(attr_value as *const ::core::ffi::c_char, DOM_XMLNS_NS_URI.as_ptr())
         == 0 as ::core::ffi::c_int
@@ -1442,11 +1497,13 @@ unsafe fn dom_xml_check_xmlns_attribute_requirements(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn dom_xml_serialize_attribute_node(
+fn dom_xml_serialize_attribute_node(
     mut out: xmlOutputBufferPtr,
     mut attr: xmlNodePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) && !(*(*attr).ns).prefix.is_null() {
         if (xmlOutputBufferWriteString(
             out,
@@ -1466,12 +1523,14 @@ unsafe fn dom_xml_serialize_attribute_node(
         }
     }
     return dom_xml_serialize_attribute_node_value(out, attr as xmlAttrPtr);
+    }
 }
-unsafe fn dom_xml_serialize_comment_node(
+fn dom_xml_serialize_comment_node(
     mut out: xmlOutputBufferPtr,
     mut comment: xmlNodePtr,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if require_well_formed {
         let mut ptr: *const xmlChar = (*comment).content;
         if php_zend_type_core::ptr_is_present(ptr.is_null()) {
@@ -1520,12 +1579,14 @@ unsafe fn dom_xml_serialize_comment_node(
             as ::core::ffi::c_int,
         b"-->\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn dom_xml_serialize_processing_instruction(
+fn dom_xml_serialize_processing_instruction(
     mut out: xmlOutputBufferPtr,
     mut pi: xmlNodePtr,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if require_well_formed {
         if !strchr((*pi).name as *const ::core::ffi::c_char, ':' as i32).is_null()
             || strcasecmp(
@@ -1583,11 +1644,13 @@ unsafe fn dom_xml_serialize_processing_instruction(
         strlen(b"?>\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b"?>\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn dom_xml_serialize_cdata_section_node(
+fn dom_xml_serialize_cdata_section_node(
     mut out: xmlOutputBufferPtr,
     mut cdata: xmlNodePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (xmlOutputBufferWrite(
         out,
         strlen(b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char)
@@ -1612,10 +1675,12 @@ unsafe fn dom_xml_serialize_cdata_section_node(
             as ::core::ffi::c_int,
         b"]]>\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn dom_xml_create_localname_set_key(
+fn dom_xml_create_localname_set_key(
     mut attr: *const xmlAttr,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*attr).ns.is_null()) || (*(*attr).ns).href.is_null() {
         return zend_string_init(
             (*attr).name as *const ::core::ffi::c_char,
@@ -1631,8 +1696,9 @@ unsafe fn dom_xml_create_localname_set_key(
         (*attr).name as *const ::core::ffi::c_char,
         strlen((*attr).name as *const ::core::ffi::c_char),
     ) as *mut zend_string;
+    }
 }
-unsafe fn dom_xml_serialize_attributes(
+fn dom_xml_serialize_attributes(
     mut out: xmlOutputBufferPtr,
     mut element: xmlNodePtr,
     mut map: *mut dom_xml_ns_prefix_map,
@@ -1641,6 +1707,7 @@ unsafe fn dom_xml_serialize_attributes(
     mut ignore_namespace_definition_attribute: bool,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut localname_set: HashTable = _zend_array {
         gc: _zend_refcounted_h {
@@ -1954,8 +2021,10 @@ unsafe fn dom_xml_serialize_attributes(
             return 0 as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn dom_xml_should_format_element(mut element: xmlNodePtr) -> bool {
+fn dom_xml_should_format_element(mut element: xmlNodePtr) -> bool {
+    unsafe {
     let mut child: xmlNodePtr = (*element).children as xmlNodePtr;
     loop {
         if (*child).type_0 as ::core::ffi::c_uint
@@ -1973,11 +2042,13 @@ unsafe fn dom_xml_should_format_element(mut element: xmlNodePtr) -> bool {
         }
     }
     return true_0 != 0;
+    }
 }
-unsafe fn dom_xml_output_indents(
+fn dom_xml_output_indents(
     mut out: xmlOutputBufferPtr,
     mut indent: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (xmlOutputBufferWrite(
         out,
         strlen(b"\n\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
@@ -2000,8 +2071,9 @@ unsafe fn dom_xml_output_indents(
         i += 1;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn dom_xml_serialize_element_node(
+fn dom_xml_serialize_element_node(
     mut ctx: *mut dom_xml_serialize_ctx,
     mut namespace: *const xmlChar,
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,
@@ -2010,6 +2082,7 @@ unsafe fn dom_xml_serialize_element_node(
     mut indent: ::core::ffi::c_int,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     if require_well_formed {
         if xmlValidateNCName((*element).name, 0 as ::core::ffi::c_int)
@@ -2655,8 +2728,9 @@ unsafe fn dom_xml_serialize_element_node(
     dom_xml_ns_prefix_map_dtor(&raw mut map);
     dom_xml_local_prefix_map_dtor(&raw mut local_prefixes_map);
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn dom_xml_serializing_a_document_fragment_node(
+fn dom_xml_serializing_a_document_fragment_node(
     mut ctx: *mut dom_xml_serialize_ctx,
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,
     mut node: xmlNodePtr,
@@ -2665,6 +2739,7 @@ unsafe fn dom_xml_serializing_a_document_fragment_node(
     mut indent: ::core::ffi::c_int,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(child.is_null()) {
         if (dom_xml_serialization_algorithm(
@@ -2682,8 +2757,9 @@ unsafe fn dom_xml_serializing_a_document_fragment_node(
         child = (*child).next as xmlNodePtr;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn dom_xml_serializing_a_document_node(
+fn dom_xml_serializing_a_document_node(
     mut ctx: *mut dom_xml_serialize_ctx,
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,
     mut node: xmlNodePtr,
@@ -2692,6 +2768,7 @@ unsafe fn dom_xml_serializing_a_document_node(
     mut indent: ::core::ffi::c_int,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (xmlOutputBufferFlush((*ctx).out) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -2726,9 +2803,10 @@ unsafe fn dom_xml_serializing_a_document_node(
         child = (*child).next as xmlNodePtr;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use crate::ext_dom_node::php_dom_node_is_equal_node_check_stack_limit as dom_xml_serialize_check_stack_limit;
-unsafe fn dom_xml_serialization_algorithm(
+fn dom_xml_serialization_algorithm(
     mut ctx: *mut dom_xml_serialize_ctx,
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,
     mut node: xmlNodePtr,
@@ -2737,6 +2815,7 @@ unsafe fn dom_xml_serialization_algorithm(
     mut indent: ::core::ffi::c_int,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if dom_xml_serialize_check_stack_limit()
     {
         zend_throw_error(
@@ -2817,6 +2896,7 @@ unsafe fn dom_xml_serialization_algorithm(
             return 0 as ::core::ffi::c_int;
         }
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn dom_xml_serialize(

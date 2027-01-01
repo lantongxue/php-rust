@@ -461,20 +461,23 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_html_tree_create_node(
+fn lxb_html_tree_create_node(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     return lxb_html_interface_create((*tree).document, tag_id, ns)
         as *mut lxb_dom_node_t;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insert_node(
+fn lxb_html_tree_insert_node(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
 ) {
+    unsafe {
     if ipos as ::core::ffi::c_uint
         == LXB_HTML_TREE_INSERTION_POSITION_BEFORE as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -483,13 +486,16 @@ unsafe fn lxb_html_tree_insert_node(
         return;
     }
     lxb_dom_node_insert_child_wo_events(to, node);
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_open_elements_push(
+fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
+    unsafe {
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    }
 }
 pub fn lxb_html_tree_insertion_mode_before_html(
     mut tree: *mut lxb_html_tree_t,
@@ -503,10 +509,11 @@ pub fn lxb_html_tree_insertion_mode_before_html(
     return lxb_html_tree_insertion_mode_before_html_open(tree, token);
     }
 }
-unsafe fn lxb_html_tree_insertion_mode_before_html_open(
+fn lxb_html_tree_insertion_mode_before_html_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut current_block_24: u64;
     match (*token).tag_id {
         5 => {
@@ -578,11 +585,13 @@ unsafe fn lxb_html_tree_insertion_mode_before_html_open(
         _ => return lxb_html_tree_insertion_mode_before_html_anything_else(tree),
     }
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_before_html_closed(
+fn lxb_html_tree_insertion_mode_before_html_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     match (*token).tag_id {
         97 | 31 | 101 | 32 => {
             return lxb_html_tree_insertion_mode_before_html_anything_else(tree);
@@ -592,11 +601,13 @@ unsafe fn lxb_html_tree_insertion_mode_before_html_closed(
         }
     }
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_before_html_anything_else(
+fn lxb_html_tree_insertion_mode_before_html_anything_else(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
+    unsafe {
     let mut node_html: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     node_html = lxb_html_tree_create_node(
         tree,
@@ -617,12 +628,14 @@ unsafe fn lxb_html_tree_insertion_mode_before_html_anything_else(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_before_html_html(
+fn lxb_html_tree_insertion_mode_before_html_html(
     mut tree: *mut lxb_html_tree_t,
     mut node_html: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_open_elements_push(tree, node_html);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -638,4 +651,5 @@ unsafe fn lxb_html_tree_insertion_mode_before_html_html(
         node_html as *mut lxb_dom_element_t,
     );
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }

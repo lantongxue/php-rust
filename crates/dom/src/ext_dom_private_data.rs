@@ -299,19 +299,23 @@ use php_zend_helpers::zend_hash_index_find_ptr;
 pub const LIBXML_NS_TAG_HOOK: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_dom_helpers::php_dom_next_in_tree_order;
 
-unsafe extern "C" fn php_dom_libxml_private_data_destroy(
+extern "C" fn php_dom_libxml_private_data_destroy(
     mut header: *mut php_libxml_private_data_header,
 ) {
+    unsafe {
     php_dom_private_data_destroy(header as *mut php_dom_private_data);
+    }
 }
-unsafe extern "C" fn php_dom_libxml_private_data_ns_hook(
+extern "C" fn php_dom_libxml_private_data_ns_hook(
     mut header: *mut php_libxml_private_data_header,
     mut node: xmlNodePtr,
 ) {
+    unsafe {
     php_dom_remove_templated_content(
         header as *mut php_dom_private_data,
         node as *const xmlNode,
     );
+    }
 }
 pub fn php_dom_libxml_private_data_header(
     mut private_data: *mut php_dom_private_data,
@@ -603,12 +607,14 @@ pub fn php_dom_remove_templated_content_in_subtree(
     }
     }
 }
-unsafe fn php_dom_free_templated_content(
+fn php_dom_free_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut base: xmlNodePtr,
 ) {
+    unsafe {
     php_dom_remove_templated_content_in_subtree(private_data, base);
     xmlFreeNode(base);
+    }
 }
 pub fn php_dom_add_templated_content(
     mut private_data: *mut php_dom_private_data,

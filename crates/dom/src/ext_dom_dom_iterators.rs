@@ -349,26 +349,30 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-unsafe fn itemHashScanner(
+fn itemHashScanner(
     mut payload: *mut ::core::ffi::c_void,
     mut data: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
 ) {
+    unsafe {
     let mut priv_0: *mut nodeIterator = data as *mut nodeIterator;
     if (*priv_0).cur < (*priv_0).index {
         (*priv_0).cur += 1;
     } else if php_zend_type_core::ptr_is_absent((*priv_0).node.is_null()) {
         (*priv_0).node = payload as *mut xmlNode;
     }
+    }
 }
-unsafe fn php_dom_iterator_get_nnmap(
+fn php_dom_iterator_get_nnmap(
     mut iterator: *const php_dom_iterator,
 ) -> *mut dom_nnodemap_object {
+    unsafe {
     let mut object: *const zval = &raw const (*iterator).intern.data;
     let mut nnmap: *mut dom_object = php_dom_obj_from_obj(
         (*object).value.obj as *mut zend_object,
     );
     return (*nnmap).ptr as *mut dom_nnodemap_object;
+    }
 }
 pub fn create_notation(
     mut name: *const xmlChar,
@@ -422,20 +426,24 @@ pub fn php_dom_libxml_hash_iter(
     };
     }
 }
-unsafe fn php_dom_iterator_dtor(mut iter: *mut zend_object_iterator) {
+fn php_dom_iterator_dtor(mut iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
     zval_ptr_dtor(&raw mut (*iterator).curobj);
+    }
 }
-unsafe fn php_dom_iterator_valid(
+fn php_dom_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
+    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     if !(zval_get_type(&raw mut (*iterator).curobj) as ::core::ffi::c_int == IS_NULL) {
         return SUCCESS
     } else {
         return FAILURE
     };
+    }
 }
 pub fn php_dom_iterator_current_data(
     mut iter: *mut zend_object_iterator,
@@ -450,10 +458,11 @@ pub fn php_dom_iterator_current_data(
     };
     }
 }
-unsafe fn php_dom_iterator_current_key(
+fn php_dom_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     let mut objmap: *mut dom_nnodemap_object = php_dom_iterator_get_nnmap(iterator);
     if (*(*objmap).handler).nameless {
@@ -496,8 +505,10 @@ unsafe fn php_dom_iterator_current_key(
             (*key).u1.type_info = IS_NULL as uint32_t;
         }
     };
+    }
 }
-unsafe fn php_dom_iterator_move_forward(mut iter: *mut zend_object_iterator) {
+fn php_dom_iterator_move_forward(mut iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     if zval_get_type(&raw mut (*iterator).curobj) as ::core::ffi::c_int == IS_NULL {
         return;
@@ -547,6 +558,7 @@ unsafe fn php_dom_iterator_move_forward(mut iter: *mut zend_object_iterator) {
         }
     }
     zval_ptr_dtor(&raw mut garbage);
+    }
 }
 static php_dom_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {

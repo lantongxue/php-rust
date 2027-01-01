@@ -434,9 +434,10 @@ fn lxb_html_tree_node_is(
         && (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t;
 }
 #[inline]
-unsafe fn lxb_html_tree_current_node(
+fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     if (*(*tree).open_elements).length == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_dom_node_t>();
     }
@@ -444,12 +445,14 @@ unsafe fn lxb_html_tree_current_node(
         .list
         .offset((*(*tree).open_elements).length.wrapping_sub(1 as size_t) as isize)
         as *mut lxb_dom_node_t;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_caption_caption_closed(
+fn lxb_html_tree_insertion_mode_in_caption_caption_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     node = lxb_html_tree_element_in_scope(
         tree,
@@ -485,12 +488,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_caption_closed(
            ,
     );
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_caption_ct_open_closed(
+fn lxb_html_tree_insertion_mode_in_caption_ct_open_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     node = lxb_html_tree_element_in_scope(
         tree,
@@ -526,28 +531,35 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_ct_open_closed(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_caption_bcht_closed(
+fn lxb_html_tree_insertion_mode_in_caption_bcht_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNCLTO);
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_caption_anything_else(
+fn lxb_html_tree_insertion_mode_in_caption_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     return lxb_html_tree_insertion_mode_in_body(tree, token);
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_caption_anything_else_closed(
+fn lxb_html_tree_insertion_mode_in_caption_anything_else_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     return lxb_html_tree_insertion_mode_in_caption_anything_else(tree, token);
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_in_caption(

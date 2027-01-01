@@ -899,20 +899,23 @@ pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lexbor_hash_entry_str(
+fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
         return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
     }
     return (*entry).u.long_str;
+    }
 }
 
 #[inline]
-unsafe fn lxb_dom_attr_value(
+fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
         if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = 0 as size_t;
@@ -923,18 +926,21 @@ unsafe fn lxb_dom_attr_value(
         *len = (*(*attr).value).length;
     }
     return (*(*attr).value).data;
+    }
 }
 
 #[inline]
-unsafe fn lexbor_array_obj_get(
+fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if idx >= (*array).length {
         return NULL;
     }
     return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
+    }
 }
 
 #[inline]
@@ -949,10 +955,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[inline]
-unsafe fn lxb_dom_document_type_name(
+fn lxb_dom_document_type_name(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
     >();
@@ -974,26 +981,31 @@ unsafe fn lxb_dom_document_type_name(
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_type_public_id(
+fn lxb_dom_document_type_public_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).public_id.length;
     }
     return (*doc_type).public_id.data;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_type_system_id(
+fn lxb_dom_document_type_system_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).system_id.length;
     }
     return (*doc_type).system_id.data;
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1018,7 +1030,7 @@ pub const LXML_INTERNED_STRINGS_SIZE: usize = (::core::mem::size_of::<
     *mut ::core::ffi::c_void,
 >() as usize)
     .wrapping_mul(2 as usize);
-unsafe fn lexbor_libxml2_bridge_work_list_item_push(
+fn lexbor_libxml2_bridge_work_list_item_push(
     mut array: *mut lexbor_array_obj_t,
     mut node: *mut lxb_dom_node_t,
     mut current_active_namespace: uintptr_t,
@@ -1026,6 +1038,7 @@ unsafe fn lexbor_libxml2_bridge_work_list_item_push(
     mut lxml_ns: xmlNsPtr,
     mut in_template: bool,
 ) -> bool {
+    unsafe {
     let mut item: *mut work_list_item = lexbor_array_obj_push_wo_cls(array)
         as *mut work_list_item;
     if php_zend_type_core::ptr_is_absent(item.is_null()) {
@@ -1037,6 +1050,7 @@ unsafe fn lexbor_libxml2_bridge_work_list_item_push(
     (*item).lxml_ns = lxml_ns;
     (*item).in_template = in_template;
     return true_0 != 0;
+    }
 }
 fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
     if line > USHRT_MAX as size_t {
@@ -1044,9 +1058,10 @@ fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
     }
     return line as ::core::ffi::c_ushort;
 }
-unsafe fn get_libxml_namespace_href(
+fn get_libxml_namespace_href(
     mut lexbor_namespace: uintptr_t,
 ) -> lxml_ns {
+    unsafe {
     if lexbor_namespace == LXB_NS_SVG as ::core::ffi::c_int as uintptr_t {
         return lxml_ns {
             token: *php_dom_ns_is_svg_magic_token,
@@ -1072,14 +1087,16 @@ unsafe fn get_libxml_namespace_href(
                 .wrapping_sub(1 as size_t),
         }
     };
+    }
 }
 #[inline(always)]
-unsafe fn lexbor_libxml2_bridge_new_text_node_fast(
+fn lexbor_libxml2_bridge_new_text_node_fast(
     mut lxml_doc: xmlDocPtr,
     mut data: *const lxb_char_t,
     mut data_length: size_t,
     mut compact_text_nodes: bool,
 ) -> xmlNodePtr {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(compact_text_nodes as ::core::ffi::c_int)
         && data_length < LXML_INTERNED_STRINGS_SIZE
     {
@@ -1114,8 +1131,9 @@ unsafe fn lexbor_libxml2_bridge_new_text_node_fast(
             data_length as ::core::ffi::c_int,
         )
     };
+    }
 }
-unsafe fn lexbor_libxml2_bridge_convert(
+fn lexbor_libxml2_bridge_convert(
     mut start_node: *mut lxb_dom_node_t,
     mut lxml_doc: xmlDocPtr,
     mut root: xmlNodePtr,
@@ -1124,6 +1142,7 @@ unsafe fn lexbor_libxml2_bridge_convert(
     mut in_template_contents: bool,
     mut private_data: *mut php_dom_private_data,
 ) -> lexbor_libxml2_bridge_status {
+    unsafe {
     let mut retval: lexbor_libxml2_bridge_status = LEXBOR_LIBXML2_BRIDGE_STATUS_OK;
     let mut ns_mapper: *mut php_dom_libxml_ns_mapper = php_dom_ns_mapper_from_private(
         private_data,
@@ -1535,6 +1554,7 @@ unsafe fn lexbor_libxml2_bridge_convert(
     }
     lexbor_array_obj_destroy(&raw mut work_list, false_0 != 0);
     return retval;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_libxml2_bridge_parse_context_init(

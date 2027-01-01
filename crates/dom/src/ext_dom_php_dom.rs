@@ -955,16 +955,18 @@ pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MODULE_DEP_REQUIRED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MODULE_DEP_CONFLICTS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn zend_register_class_alias(
+fn zend_register_class_alias(
     mut name: *const ::core::ffi::c_char,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     return zend_register_class_alias_ex(
         name,
         strlen(name),
         ce,
         true,
     );
+    }
 }
 use php_zend_helpers::zend_string_addref;
 
@@ -2434,10 +2436,11 @@ pub fn dom_get_doc_props_read_only(
     };
     }
 }
-unsafe fn dom_copy_document_ref(
+fn dom_copy_document_ref(
     mut source_doc: *mut php_libxml_ref_obj,
     mut dest_doc: *mut php_libxml_ref_obj,
 ) {
+    unsafe {
     let mut dest: dom_doc_propsptr = ::core::ptr::null_mut::<libxml_doc_props>();
     if php_zend_type_core::ptr_is_present(source_doc.is_null()) && php_zend_type_core::ptr_is_present(dest_doc.is_null()) {
         let mut source: *const libxml_doc_props = dom_get_doc_props_read_only(
@@ -2533,6 +2536,7 @@ unsafe fn dom_copy_document_ref(
         }
         (*dest_doc).set_class_type((*source_doc).class_type() as php_libxml_class_type);
         (*dest_doc).handlers = (*source_doc).handlers;
+    }
     }
 }
 pub fn dom_set_doc_classmap(
@@ -2688,12 +2692,13 @@ pub fn php_dom_object_get_data(
     };
     }
 }
-unsafe fn dom_register_prop_handler(
+fn dom_register_prop_handler(
     mut prop_handler: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut hnd: *const dom_prop_handler,
 ) {
+    unsafe {
     let mut str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(name, name_len, true_0 != 0)
         as *mut zend_string;
@@ -2703,26 +2708,30 @@ unsafe fn dom_register_prop_handler(
         hnd as *mut ::core::ffi::c_void,
     );
     zend_string_release_ex(str as *mut zend_string, true_0 != 0);
+    }
 }
-unsafe fn dom_overwrite_prop_handler(
+fn dom_overwrite_prop_handler(
     mut prop_handler: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut hnd: *const dom_prop_handler,
 ) {
+    unsafe {
     zend_hash_str_update_ptr(
         prop_handler,
         name,
         name_len,
         hnd as *mut ::core::ffi::c_void,
     );
+    }
 }
-unsafe fn dom_get_property_ptr_ptr(
+fn dom_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
     if php_zend_type_core::ptr_is_absent((*obj).prop_handler.is_null())
         || !zend_hash_exists((*obj).prop_handler, name as *mut zend_string)
@@ -2739,13 +2748,15 @@ unsafe fn dom_get_property_ptr_ptr(
         *fresh7 = *fresh6;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
 #[inline(always)]
-unsafe fn dom_get_prop_handler(
+fn dom_get_prop_handler(
     mut obj: *const dom_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *const dom_prop_handler {
+    unsafe {
     let mut hnd: *const dom_prop_handler = ::core::ptr::null::<dom_prop_handler>();
     if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         if php_zend_type_core::ptr_is_present(cache_slot.is_null())
@@ -2771,6 +2782,7 @@ unsafe fn dom_get_prop_handler(
         }
     }
     return hnd;
+    }
 }
 pub fn dom_read_property(
     mut object: *mut zend_object,
@@ -2868,12 +2880,13 @@ pub fn dom_write_property(
         as *mut zval;
     }
 }
-unsafe fn dom_property_exists(
+fn dom_property_exists(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
     let mut retval: bool = false_0 != 0;
     let mut hnd: *const dom_prop_handler = dom_get_prop_handler(obj, name, cache_slot);
@@ -2899,12 +2912,14 @@ unsafe fn dom_property_exists(
         retval = zend_std_has_property(object, name, check_empty, cache_slot) != 0;
     }
     return retval as ::core::ffi::c_int;
+    }
 }
-unsafe fn dom_unset_property(
+fn dom_unset_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
     if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null())
         && zend_hash_exists((*obj).prop_handler, member as *mut zend_string)
@@ -2919,11 +2934,13 @@ unsafe fn dom_unset_property(
         return;
     }
     zend_std_unset_property(object, member, cache_slot);
+    }
 }
-unsafe fn dom_get_debug_info_helper(
+fn dom_get_debug_info_helper(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
     let mut debug_info: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut prop_handlers: *mut HashTable = (*obj).prop_handler;
@@ -2996,12 +3013,15 @@ unsafe fn dom_get_debug_info_helper(
     zend_string_release_ex(object_str as *mut zend_string, false_0 != 0);
     (*dom_globals.as_ptr()).suppress_warnings = false_0 != 0;
     return debug_info;
+    }
 }
-unsafe fn dom_get_debug_info(
+fn dom_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     return dom_get_debug_info_helper(object, is_temp);
+    }
 }
 pub fn php_dom_export_node(
     mut object: *mut zval,
@@ -3019,11 +3039,12 @@ pub fn php_dom_export_node(
     return nodep as *mut ::core::ffi::c_void;
     }
 }
-unsafe fn dom_import_simplexml_common(
+fn dom_import_simplexml_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut new_class: php_libxml_class_type,
 ) {
+    unsafe {
     let mut node: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut nodeobj: *mut php_libxml_node_object = ::core::ptr::null_mut::<
@@ -3090,6 +3111,7 @@ unsafe fn dom_import_simplexml_common(
         );
         return;
     };
+    }
 }
 pub fn zif_dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
@@ -3117,12 +3139,13 @@ pub fn php_dom_update_document_after_clone(
     dom_copy_document_ref((*original).document, (*clone).document);
     }
 }
-unsafe fn dom_update_refcount_after_clone(
+fn dom_update_refcount_after_clone(
     mut original: *mut dom_object,
     mut original_node: xmlNodePtr,
     mut clone: *mut dom_object,
     mut cloned_node: xmlNodePtr,
 ) {
+    unsafe {
     if (*cloned_node).doc == (*original_node).doc {
         (*clone).document = (*original).document;
     }
@@ -3138,10 +3161,12 @@ unsafe fn dom_update_refcount_after_clone(
     if (*original).document != (*clone).document {
         php_dom_update_document_after_clone(original, original_node, clone, cloned_node);
     }
+    }
 }
-unsafe fn dom_objects_store_clone_obj(
+fn dom_objects_store_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut dom_object = php_dom_obj_from_obj(zobject);
     let mut clone: *mut dom_object = dom_objects_set_class(
         (*intern).std.ce as *mut zend_class_entry,
@@ -3195,10 +3220,12 @@ unsafe fn dom_objects_store_clone_obj(
     }
     zend_objects_clone_members(&raw mut (*clone).std, &raw mut (*intern).std);
     return &raw mut (*clone).std;
+    }
 }
-unsafe fn dom_modern_element_clone_obj(
+fn dom_modern_element_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut clone: *mut zend_object = dom_objects_store_clone_obj(zobject);
     let mut intern: *mut dom_object = php_dom_obj_from_obj(clone);
     let mut class_list: *mut zval = dom_element_class_list_zval(intern);
@@ -3212,10 +3239,12 @@ unsafe fn dom_modern_element_clone_obj(
         (*children).u1.type_info = IS_UNDEF as uint32_t;
     }
     return clone;
+    }
 }
-unsafe fn dom_clone_obj_unset_children_property(
+fn dom_clone_obj_unset_children_property(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut clone: *mut zend_object = dom_objects_store_clone_obj(zobject);
     let mut intern: *mut dom_object = php_dom_obj_from_obj(clone);
     let mut children: *mut zval = dom_parent_node_children(intern);
@@ -3224,10 +3253,12 @@ unsafe fn dom_clone_obj_unset_children_property(
         (*children).u1.type_info = IS_UNDEF as uint32_t;
     }
     return clone;
+    }
 }
-unsafe fn dom_object_namespace_node_clone_obj(
+fn dom_object_namespace_node_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut dom_object_namespace_node = php_dom_namespace_node_obj_from_obj(
         zobject,
     );
@@ -3262,10 +3293,12 @@ unsafe fn dom_object_namespace_node_clone_obj(
     }
     zend_objects_clone_members(clone, &raw mut (*intern).dom.std);
     return clone;
+    }
 }
-unsafe fn dom_token_list_new(
+fn dom_token_list_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut dom_token_list_object = zend_object_alloc(
         ::core::mem::size_of::<dom_token_list_object>() as size_t,
         class_type,
@@ -3274,6 +3307,7 @@ unsafe fn dom_token_list_new(
     zend_object_std_init(&raw mut (*intern).dom.std, class_type);
     object_properties_init(&raw mut (*intern).dom.std, class_type);
     return &raw mut (*intern).dom.std;
+    }
 }
 static dom_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
@@ -7696,10 +7730,11 @@ pub fn dom_objects_free_storage(mut object: *mut zend_object) {
     }
     }
 }
-unsafe fn dom_objects_set_class_ex(
+fn dom_objects_set_class_ex(
     mut class_type: *mut zend_class_entry,
     mut intern: *mut dom_object,
 ) {
+    unsafe {
     let mut base_class: *mut zend_class_entry = class_type;
     while ((*base_class).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
         || (*(*base_class).info.internal.module).module_number
@@ -7714,16 +7749,19 @@ unsafe fn dom_objects_set_class_ex(
     ) as *mut HashTable;
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
+    }
 }
-unsafe fn dom_objects_set_class(
+fn dom_objects_set_class(
     mut class_type: *mut zend_class_entry,
 ) -> *mut dom_object {
+    unsafe {
     let mut intern: *mut dom_object = zend_object_alloc(
         ::core::mem::size_of::<dom_object>() as size_t,
         class_type,
     ) as *mut dom_object;
     dom_objects_set_class_ex(class_type, intern);
     return intern;
+    }
 }
 pub fn dom_objects_new(
     mut class_type: *mut zend_class_entry,
@@ -7733,19 +7771,22 @@ pub fn dom_objects_new(
     return &raw mut (*intern).std;
     }
 }
-unsafe fn dom_objects_namespace_node_new(
+fn dom_objects_namespace_node_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut dom_object_namespace_node = zend_object_alloc(
         ::core::mem::size_of::<dom_object_namespace_node>() as size_t,
         class_type,
     ) as *mut dom_object_namespace_node;
     dom_objects_set_class_ex(class_type, &raw mut (*intern).dom);
     return &raw mut (*intern).dom.std;
+    }
 }
-unsafe fn dom_object_namespace_node_free_storage(
+fn dom_object_namespace_node_free_storage(
     mut object: *mut zend_object,
 ) {
+    unsafe {
     let mut intern: *mut dom_object_namespace_node = php_dom_namespace_node_obj_from_obj(
         object,
     );
@@ -7753,6 +7794,7 @@ unsafe fn dom_object_namespace_node_free_storage(
         zend_object_release(&raw mut (*(*intern).parent_intern).std);
     }
     dom_objects_free_storage(object);
+    }
 }
 pub fn dom_xpath_objects_new(
     mut class_type: *mut zend_class_entry,
@@ -7770,10 +7812,12 @@ pub fn dom_xpath_objects_new(
     return &raw mut (*intern).dom.std;
     }
 }
-unsafe fn dom_zend_string_release_from_char_pointer(mut ptr: *mut xmlChar) {
+fn dom_zend_string_release_from_char_pointer(mut ptr: *mut xmlChar) {
+    unsafe {
     zend_string_release(
         ptr.offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
     );
+    }
 }
 pub fn dom_nnodemap_objects_free_storage(
     mut object: *mut zend_object,
@@ -7830,10 +7874,11 @@ pub fn dom_nnodemap_objects_new(
     }
 }
 #[inline(always)]
-unsafe fn dom_get_element_ce(
+fn dom_get_element_ce(
     mut node: *const xmlNode,
     mut modern: bool,
 ) -> *mut zend_class_entry {
+    unsafe {
     if modern {
         if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
             return dom_html_element_class_entry.get()
@@ -7843,6 +7888,7 @@ unsafe fn dom_get_element_ce(
     } else {
         return dom_element_class_entry.get()
     };
+    }
 }
 pub fn php_dom_create_nullable_object(
     mut obj: xmlNodePtr,
@@ -8080,12 +8126,13 @@ pub fn dom_match_qualified_name_according_to_spec(
     };
     }
 }
-unsafe fn dom_match_qualified_name_for_tag_name_equality(
+fn dom_match_qualified_name_for_tag_name_equality(
     mut local: *const xmlChar,
     mut local_lower: *const xmlChar,
     mut nodep: *const xmlNode,
     mut match_qname: bool,
 ) -> bool {
+    unsafe {
     if !match_qname {
         return xmlStrEqual((*nodep).name, local) != 0;
     }
@@ -8100,6 +8147,7 @@ unsafe fn dom_match_qualified_name_for_tag_name_equality(
         local
     };
     return dom_match_qualified_name_according_to_spec(local_to_use, nodep);
+    }
 }
 pub fn dom_get_elements_by_tag_name_ns_raw(
     mut basep: xmlNodePtr,
@@ -8166,17 +8214,22 @@ pub fn dom_get_elements_by_tag_name_ns_raw(
     }
 }
 #[inline]
-unsafe fn is_empty_node(mut nodep: xmlNodePtr) -> bool {
+fn is_empty_node(mut nodep: xmlNodePtr) -> bool {
+    unsafe {
     return php_zend_type_core::ptr_is_absent((*nodep).content.is_null())
         || *(*nodep).content as ::core::ffi::c_int == '\0' as i32;
+    }
 }
 #[inline]
-unsafe fn free_node(mut node: xmlNodePtr) {
+fn free_node(mut node: xmlNodePtr) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*node)._private.is_null()) {
         xmlFreeNode(node);
     }
+    }
 }
-unsafe fn dom_merge_adjacent_exclusive_text_nodes(mut node: xmlNodePtr) {
+fn dom_merge_adjacent_exclusive_text_nodes(mut node: xmlNodePtr) {
+    unsafe {
     let mut nextp: xmlNodePtr = (*node).next as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(nextp.is_null())
         && (*nextp).type_0 as ::core::ffi::c_uint
@@ -8191,9 +8244,11 @@ unsafe fn dom_merge_adjacent_exclusive_text_nodes(mut node: xmlNodePtr) {
         free_node(nextp);
         nextp = newnextp;
     }
+    }
 }
 #[inline(always)]
-unsafe fn dom_normalize_check_stack_limit() -> bool {
+fn dom_normalize_check_stack_limit() -> bool {
+    unsafe {
     if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8207,6 +8262,7 @@ unsafe fn dom_normalize_check_stack_limit() -> bool {
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 pub fn php_dom_normalize_legacy(mut nodep: xmlNodePtr) {
     unsafe {
@@ -8271,11 +8327,12 @@ pub fn php_dom_normalize_modern(mut this: xmlNodePtr) {
     }
     }
 }
-unsafe fn dom_reconcile_ns_internal(
+fn dom_reconcile_ns_internal(
     mut doc: xmlDocPtr,
     mut nodep: xmlNodePtr,
     mut search_parent: xmlNodePtr,
 ) {
+    unsafe {
     let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
     let mut nsdftptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
     let mut curns: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
@@ -8304,6 +8361,7 @@ unsafe fn dom_reconcile_ns_internal(
             curns = nsdftptr;
         }
     }
+    }
 }
 pub fn dom_reconcile_ns(mut doc: xmlDocPtr, mut nodep: xmlNodePtr) {
     unsafe {
@@ -8315,12 +8373,13 @@ pub fn dom_reconcile_ns(mut doc: xmlDocPtr, mut nodep: xmlNodePtr) {
     }
     }
 }
-unsafe fn dom_reconcile_ns_list_internal(
+fn dom_reconcile_ns_list_internal(
     mut doc: xmlDocPtr,
     mut nodep: xmlNodePtr,
     mut last: xmlNodePtr,
     mut search_parent: xmlNodePtr,
 ) {
+    unsafe {
     loop {
         if (*nodep).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -8340,6 +8399,7 @@ unsafe fn dom_reconcile_ns_list_internal(
         }
         nodep = (*nodep).next as xmlNodePtr;
     };
+    }
 }
 pub fn dom_reconcile_ns_list(
     mut doc: xmlDocPtr,
@@ -8604,11 +8664,12 @@ pub fn dom_get_nsdecl(
     return ret as xmlNsPtr;
     }
 }
-unsafe fn php_dom_create_fake_namespace_decl_node_ptr(
+fn php_dom_create_fake_namespace_decl_node_ptr(
     mut nodep: xmlNodePtr,
     mut original: xmlNsPtr,
     mut fallback_doc: xmlDocPtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut attrp: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut doc: xmlDocPtr = if php_zend_type_core::ptr_is_present(nodep.is_null()) {
         (*nodep).doc as xmlDocPtr
@@ -8640,6 +8701,7 @@ unsafe fn php_dom_create_fake_namespace_decl_node_ptr(
     (*attrp).parent = nodep as *mut _xmlNode;
     (*attrp).ns = curns as *mut xmlNs;
     return attrp;
+    }
 }
 pub fn php_dom_create_fake_namespace_decl(
     mut nodep: xmlNodePtr,
@@ -8662,10 +8724,11 @@ pub fn php_dom_create_fake_namespace_decl(
     return attrp;
     }
 }
-unsafe fn dom_nodemap_or_nodelist_process_offset_as_named(
+fn dom_nodemap_or_nodelist_process_offset_as_named(
     mut offset: *mut zval,
     mut lval: *mut zend_long,
 ) -> bool {
+    unsafe {
     if zval_get_type(offset) as ::core::ffi::c_int == IS_STRING {
         let mut dval: ::core::ffi::c_double = 0.;
         let mut is_numeric_string_type: zend_uchar = 0;
@@ -8685,13 +8748,15 @@ unsafe fn dom_nodemap_or_nodelist_process_offset_as_named(
         *lval = zval_get_long(offset);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn dom_nodelist_read_dimension(
+fn dom_nodelist_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -8716,12 +8781,14 @@ unsafe fn dom_nodelist_read_dimension(
         rv,
     );
     return rv;
+    }
 }
-unsafe fn dom_nodelist_has_dimension(
+fn dom_nodelist_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         member = &raw mut (*(*member).value.ref_0).val as *mut zval;
@@ -8736,6 +8803,7 @@ unsafe fn dom_nodelist_has_dimension(
     return (php_zend_type_core::value_is_nonnegative(offset)
         && offset < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
+    }
 }
 pub fn dom_remove_all_children(mut nodep: xmlNodePtr) {
     unsafe {
@@ -8850,12 +8918,13 @@ pub fn php_dom_get_content_into_zval(
     };
     }
 }
-unsafe fn dom_nodemap_read_dimension(
+fn dom_nodemap_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -8895,12 +8964,14 @@ unsafe fn dom_nodemap_read_dimension(
         .get_item
         .expect("non-null function pointer")(map as *mut dom_nnodemap_object, lval, rv);
     return rv;
+    }
 }
-unsafe fn dom_nodemap_has_dimension(
+fn dom_nodemap_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         member = &raw mut (*(*member).value.ref_0).val as *mut zval;
@@ -8925,13 +8996,15 @@ unsafe fn dom_nodemap_has_dimension(
     return (php_zend_type_core::value_is_nonnegative(offset)
         && offset < php_dom_get_namednodemap_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
+    }
 }
-unsafe fn dom_modern_nodemap_read_dimension(
+fn dom_modern_nodemap_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -8987,12 +9060,14 @@ unsafe fn dom_modern_nodemap_read_dimension(
         return ::core::ptr::null_mut::<zval>();
     }
     return rv;
+    }
 }
-unsafe fn dom_modern_nodemap_has_dimension(
+fn dom_modern_nodemap_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     ({
         let mut __x: ::core::ffi::c_int = check_empty as ::core::ffi::c_int;
     });
@@ -9035,12 +9110,14 @@ unsafe fn dom_modern_nodemap_has_dimension(
         zend_illegal_container_offset((*(*object).ce).name, member, BP_VAR_IS);
         return 0 as ::core::ffi::c_int;
     };
+    }
 }
-unsafe fn dom_clone_container_helper(
+fn dom_clone_container_helper(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut src_node: xmlNodePtr,
     mut dst_doc: xmlDocPtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut clone: xmlNodePtr = xmlDocCopyNode(
         src_node,
         dst_doc,
@@ -9095,13 +9172,15 @@ unsafe fn dom_clone_container_helper(
         }
     }
     return clone;
+    }
 }
-unsafe fn dom_clone_helper(
+fn dom_clone_helper(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut src_node: xmlNodePtr,
     mut dst_doc: xmlDocPtr,
     mut recursive: bool,
 ) -> xmlNodePtr {
+    unsafe {
     let mut outer_clone: xmlNodePtr = dom_clone_container_helper(
         ns_mapper,
         src_node,
@@ -9192,6 +9271,7 @@ unsafe fn dom_clone_helper(
         }
     }
     return outer_clone;
+    }
 }
 pub fn dom_clone_node(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
@@ -36027,7 +36107,8 @@ static class_Dom_XPath_methods: php_zend_helpers::SyncStatic<[zend_function_entr
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"XML_ELEMENT_NODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
@@ -36566,10 +36647,12 @@ unsafe fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-unsafe fn register_class_DOMDocumentType(
+fn register_class_DOMDocumentType(
     mut class_entry_DOMNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -36888,10 +36971,12 @@ unsafe fn register_class_DOMDocumentType(
     );
     zend_string_release(property_internalSubset_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMCdataSection(
+fn register_class_DOMCdataSection(
     mut class_entry_DOMText: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -37050,10 +37135,12 @@ unsafe fn register_class_DOMCdataSection(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMComment(
+fn register_class_DOMComment(
     mut class_entry_DOMCharacterData: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -37212,8 +37299,10 @@ unsafe fn register_class_DOMComment(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMParentNode() -> *mut zend_class_entry {
+fn register_class_DOMParentNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -37368,8 +37457,10 @@ unsafe fn register_class_DOMParentNode() -> *mut zend_class_entry {
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMChildNode() -> *mut zend_class_entry {
+fn register_class_DOMChildNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -37524,8 +37615,10 @@ unsafe fn register_class_DOMChildNode() -> *mut zend_class_entry {
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
+fn register_class_DOMNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -38397,8 +38490,10 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     );
     zend_string_release(property_textContent_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMNameSpaceNode() -> *mut zend_class_entry {
+fn register_class_DOMNameSpaceNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -38834,8 +38929,10 @@ unsafe fn register_class_DOMNameSpaceNode() -> *mut zend_class_entry {
     );
     zend_string_release(property_parentElement_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMImplementation() -> *mut zend_class_entry {
+fn register_class_DOMImplementation() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -38994,11 +39091,13 @@ unsafe fn register_class_DOMImplementation() -> *mut zend_class_entry {
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMDocumentFragment(
+fn register_class_DOMDocumentFragment(
     mut class_entry_DOMNode: *mut zend_class_entry,
     mut class_entry_DOMParentNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -39256,11 +39355,13 @@ unsafe fn register_class_DOMDocumentFragment(
     );
     zend_string_release(property_childElementCount_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMNodeList(
+fn register_class_DOMNodeList(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -39449,11 +39550,13 @@ unsafe fn register_class_DOMNodeList(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMCharacterData(
+fn register_class_DOMCharacterData(
     mut class_entry_DOMNode: *mut zend_class_entry,
     mut class_entry_DOMChildNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -39737,10 +39840,12 @@ unsafe fn register_class_DOMCharacterData(
     );
     zend_string_release(property_nextElementSibling_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMAttr(
+fn register_class_DOMAttr(
     mut class_entry_DOMNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -40027,12 +40132,14 @@ unsafe fn register_class_DOMAttr(
     );
     zend_string_release(property_schemaTypeInfo_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMElement(
+fn register_class_DOMElement(
     mut class_entry_DOMNode: *mut zend_class_entry,
     mut class_entry_DOMParentNode: *mut zend_class_entry,
     mut class_entry_DOMChildNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -40467,11 +40574,13 @@ unsafe fn register_class_DOMElement(
     );
     zend_string_release(property_nextElementSibling_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMDocument(
+fn register_class_DOMDocument(
     mut class_entry_DOMNode: *mut zend_class_entry,
     mut class_entry_DOMParentNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -41242,10 +41351,12 @@ unsafe fn register_class_DOMDocument(
     );
     zend_string_release(property_childElementCount_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMException(
+fn register_class_DOMException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -41427,10 +41538,12 @@ unsafe fn register_class_DOMException(
         },
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMText(
+fn register_class_DOMText(
     mut class_entry_DOMCharacterData: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -41613,11 +41726,13 @@ unsafe fn register_class_DOMText(
     );
     zend_string_release(property_wholeText_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMNamedNodeMap(
+fn register_class_DOMNamedNodeMap(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -41806,10 +41921,12 @@ unsafe fn register_class_DOMNamedNodeMap(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMEntity(
+fn register_class_DOMEntity(
     mut class_entry_DOMNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -42117,10 +42234,12 @@ unsafe fn register_class_DOMEntity(
     );
     zend_string_release(property_version_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMEntityReference(
+fn register_class_DOMEntityReference(
     mut class_entry_DOMNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -42279,10 +42398,12 @@ unsafe fn register_class_DOMEntityReference(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMNotation(
+fn register_class_DOMNotation(
     mut class_entry_DOMNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -42488,10 +42609,12 @@ unsafe fn register_class_DOMNotation(
     );
     zend_string_release(property_systemId_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMProcessingInstruction(
+fn register_class_DOMProcessingInstruction(
     mut class_entry_DOMNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -42698,8 +42821,10 @@ unsafe fn register_class_DOMProcessingInstruction(
     );
     zend_string_release(property_data_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DOMXPath() -> *mut zend_class_entry {
+fn register_class_DOMXPath() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -42918,8 +43043,10 @@ unsafe fn register_class_DOMXPath() -> *mut zend_class_entry {
     );
     zend_string_release(property_registerNodeNamespaces_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_ParentNode() -> *mut zend_class_entry {
+fn register_class_Dom_ParentNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -43074,8 +43201,10 @@ unsafe fn register_class_Dom_ParentNode() -> *mut zend_class_entry {
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_ChildNode() -> *mut zend_class_entry {
+fn register_class_Dom_ChildNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -43230,8 +43359,10 @@ unsafe fn register_class_Dom_ChildNode() -> *mut zend_class_entry {
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Implementation() -> *mut zend_class_entry {
+fn register_class_Dom_Implementation() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -43390,8 +43521,10 @@ unsafe fn register_class_Dom_Implementation() -> *mut zend_class_entry {
         (ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE) as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
+fn register_class_Dom_Node() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -44154,11 +44287,13 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     );
     zend_string_release(property_textContent_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_NodeList(
+fn register_class_Dom_NodeList(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -44347,11 +44482,13 @@ unsafe fn register_class_Dom_NodeList(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_NamedNodeMap(
+fn register_class_Dom_NamedNodeMap(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -44540,11 +44677,13 @@ unsafe fn register_class_Dom_NamedNodeMap(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_DtdNamedNodeMap(
+fn register_class_Dom_DtdNamedNodeMap(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -44733,11 +44872,13 @@ unsafe fn register_class_Dom_DtdNamedNodeMap(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_HTMLCollection(
+fn register_class_Dom_HTMLCollection(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -44926,8 +45067,10 @@ unsafe fn register_class_Dom_HTMLCollection(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_AdjacentPosition() -> *mut zend_class_entry {
+fn register_class_Dom_AdjacentPosition() -> *mut zend_class_entry {
+    unsafe {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Dom\\AdjacentPosition\0" as *const u8 as *const ::core::ffi::c_char,
         IS_STRING as uint8_t,
@@ -45030,12 +45173,14 @@ unsafe fn register_class_Dom_AdjacentPosition() -> *mut zend_class_entry {
         &raw mut enum_case_AfterEnd_value,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Element(
+fn register_class_Dom_Element(
     mut class_entry_Dom_Node: *mut zend_class_entry,
     mut class_entry_Dom_ParentNode: *mut zend_class_entry,
     mut class_entry_Dom_ChildNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -45690,10 +45835,12 @@ unsafe fn register_class_Dom_Element(
     );
     zend_string_release(property_substitutedNodeValue_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_HTMLElement(
+fn register_class_Dom_HTMLElement(
     mut class_entry_Dom_Element: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -45851,10 +45998,12 @@ unsafe fn register_class_Dom_HTMLElement(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Attr(
+fn register_class_Dom_Attr(
     mut class_entry_Dom_Node: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -46183,11 +46332,13 @@ unsafe fn register_class_Dom_Attr(
     );
     zend_string_release(property_specified_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_CharacterData(
+fn register_class_Dom_CharacterData(
     mut class_entry_Dom_Node: *mut zend_class_entry,
     mut class_entry_Dom_ChildNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -46471,10 +46622,12 @@ unsafe fn register_class_Dom_CharacterData(
     );
     zend_string_release(property_length_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Text(
+fn register_class_Dom_Text(
     mut class_entry_Dom_CharacterData: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -46657,10 +46810,12 @@ unsafe fn register_class_Dom_Text(
     );
     zend_string_release(property_wholeText_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_CDATASection(
+fn register_class_Dom_CDATASection(
     mut class_entry_Dom_Text: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -46818,10 +46973,12 @@ unsafe fn register_class_Dom_CDATASection(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_ProcessingInstruction(
+fn register_class_Dom_ProcessingInstruction(
     mut class_entry_Dom_CharacterData: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -47005,10 +47162,12 @@ unsafe fn register_class_Dom_ProcessingInstruction(
     );
     zend_string_release(property_target_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Comment(
+fn register_class_Dom_Comment(
     mut class_entry_Dom_CharacterData: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -47166,11 +47325,13 @@ unsafe fn register_class_Dom_Comment(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_DocumentType(
+fn register_class_Dom_DocumentType(
     mut class_entry_Dom_Node: *mut zend_class_entry,
     mut class_entry_Dom_ChildNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -47496,11 +47657,13 @@ unsafe fn register_class_Dom_DocumentType(
     );
     zend_string_release(property_internalSubset_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_DocumentFragment(
+fn register_class_Dom_DocumentFragment(
     mut class_entry_Dom_Node: *mut zend_class_entry,
     mut class_entry_Dom_ParentNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -47794,10 +47957,12 @@ unsafe fn register_class_Dom_DocumentFragment(
     );
     zend_string_release(property_childElementCount_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Entity(
+fn register_class_Dom_Entity(
     mut class_entry_Dom_Node: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -48030,10 +48195,12 @@ unsafe fn register_class_Dom_Entity(
     );
     zend_string_release(property_notationName_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_EntityReference(
+fn register_class_Dom_EntityReference(
     mut class_entry_Dom_Node: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -48191,10 +48358,12 @@ unsafe fn register_class_Dom_EntityReference(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Notation(
+fn register_class_Dom_Notation(
     mut class_entry_Dom_Node: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -48400,11 +48569,13 @@ unsafe fn register_class_Dom_Notation(
     );
     zend_string_release(property_systemId_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_Document(
+fn register_class_Dom_Document(
     mut class_entry_Dom_Node: *mut zend_class_entry,
     mut class_entry_Dom_ParentNode: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -49018,10 +49189,12 @@ unsafe fn register_class_Dom_Document(
     );
     zend_string_release(property_title_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_HTMLDocument(
+fn register_class_Dom_HTMLDocument(
     mut class_entry_Dom_Document: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -49180,10 +49353,12 @@ unsafe fn register_class_Dom_HTMLDocument(
         ZEND_ACC_FINAL as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_XMLDocument(
+fn register_class_Dom_XMLDocument(
     mut class_entry_Dom_Document: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -49440,11 +49615,13 @@ unsafe fn register_class_Dom_XMLDocument(
     );
     zend_string_release(property_formatOutput_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_TokenList(
+fn register_class_Dom_TokenList(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -49652,8 +49829,10 @@ unsafe fn register_class_Dom_TokenList(
         },
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_NamespaceInfo() -> *mut zend_class_entry {
+fn register_class_Dom_NamespaceInfo() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -49898,8 +50077,10 @@ unsafe fn register_class_Dom_NamespaceInfo() -> *mut zend_class_entry {
     );
     zend_string_release(property_element_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Dom_XPath() -> *mut zend_class_entry {
+fn register_class_Dom_XPath() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -50118,6 +50299,7 @@ unsafe fn register_class_Dom_XPath() -> *mut zend_class_entry {
     );
     zend_string_release(property_registerNodeNamespaces_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

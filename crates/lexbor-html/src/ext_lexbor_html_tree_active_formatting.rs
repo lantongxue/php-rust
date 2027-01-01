@@ -187,33 +187,39 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_html_tree_insert_html_element(
+fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
         false_0 != 0,
     );
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_active_formatting_push(
+fn lxb_html_tree_active_formatting_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
+    unsafe {
     return lexbor_array_push(
         (*tree).active_formatting,
         node as *mut ::core::ffi::c_void,
     );
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_active_formatting_remove(
+fn lxb_html_tree_active_formatting_remove(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) {
+    unsafe {
     lexbor_array_delete((*tree).active_formatting, idx, 1 as size_t);
+    }
 }
 static lxb_html_tree_active_formatting_marker_static: php_zend_helpers::SyncCell<lxb_html_element_t> = php_zend_helpers::SyncCell::new(lxb_html_element {
     element: lxb_dom_element {

@@ -516,9 +516,10 @@ pub fn lxb_html_tree_insertion_mode_in_table_text(
     return false_0 != 0;
     }
 }
-unsafe fn lxb_html_tree_insertion_mode_in_table_text_erase(
+fn lxb_html_tree_insertion_mode_in_table_text_erase(
     mut tree: *mut lxb_html_tree_t,
 ) {
+    unsafe {
     let mut text: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut pt_list: *mut lexbor_array_obj_t = (*tree).pending_table.text_list;
     let mut i: size_t = 0 as size_t;
@@ -526,5 +527,6 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_text_erase(
         text = lexbor_array_obj_get(pt_list, i) as *mut lexbor_str_t;
         lexbor_str_destroy(text, (*(*tree).document).dom_document.text, false_0 != 0);
         i = i.wrapping_add(1);
+    }
     }
 }

@@ -416,19 +416,22 @@ pub fn dom_parent_node_child_element_count(
     return SUCCESS;
     }
 }
-unsafe fn dom_cannot_create_temp_nodes() {
+fn dom_cannot_create_temp_nodes() {
+    unsafe {
     php_dom_throw_error_with_message(
         INVALID_MODIFICATION_ERR,
         b"Unable to allocate temporary nodes\0" as *const u8
             as *const ::core::ffi::c_char,
         true_0 != 0,
     );
+    }
 }
-unsafe fn dom_is_node_in_list(
+fn dom_is_node_in_list(
     mut nodes: *const zval,
     mut nodesc: uint32_t,
     mut node_to_find: *const xmlNode,
 ) -> bool {
+    unsafe {
     let mut i: uint32_t = 0 as uint32_t;
     while i < nodesc {
         if zval_get_type(nodes.offset(i as isize) as *const zval) as ::core::ffi::c_int
@@ -446,10 +449,12 @@ unsafe fn dom_is_node_in_list(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn dom_doc_from_context_node(
+fn dom_doc_from_context_node(
     mut contextNode: xmlNodePtr,
 ) -> xmlDocPtr {
+    unsafe {
     if (*contextNode).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*contextNode).type_0 as ::core::ffi::c_uint
@@ -459,11 +464,13 @@ unsafe fn dom_doc_from_context_node(
     } else {
         return (*contextNode).doc as xmlDocPtr
     };
+    }
 }
-unsafe fn dom_add_child_without_merging(
+fn dom_add_child_without_merging(
     mut parent: xmlNodePtr,
     mut child: xmlNodePtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*parent).children.is_null()) {
         (*parent).children = child as *mut _xmlNode;
     } else {
@@ -473,11 +480,13 @@ unsafe fn dom_add_child_without_merging(
     }
     (*parent).last = child as *mut _xmlNode;
     (*child).parent = parent as *mut _xmlNode;
+    }
 }
-unsafe fn dom_fragment_assign_parent_node(
+fn dom_fragment_assign_parent_node(
     mut parentNode: xmlNodePtr,
     mut fragment: xmlNodePtr,
 ) {
+    unsafe {
     let mut node: xmlNodePtr = (*fragment).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         (*node).parent = parentNode as *mut _xmlNode;
@@ -486,11 +495,13 @@ unsafe fn dom_fragment_assign_parent_node(
         }
         node = (*node).next as xmlNodePtr;
     }
+    }
 }
-unsafe fn dom_fragment_common_hierarchy_check_part(
+fn dom_fragment_common_hierarchy_check_part(
     mut node: xmlNodePtr,
     mut seen_element: *mut bool,
 ) -> bool {
+    unsafe {
     let mut iter: xmlNodePtr = (*node).children as xmlNodePtr;
     *seen_element = false_0 != 0;
     while php_zend_type_core::ptr_is_present(iter.is_null()) {
@@ -523,6 +534,7 @@ unsafe fn dom_fragment_common_hierarchy_check_part(
         iter = (*iter).next as xmlNodePtr;
     }
     return true_0 != 0;
+    }
 }
 pub fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
     mut parent: xmlNodePtr,
@@ -616,13 +628,14 @@ pub fn php_dom_pre_insert_is_parent_invalid(
             != XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint;
     }
 }
-unsafe fn dom_is_pre_insert_valid_without_step_1(
+fn dom_is_pre_insert_valid_without_step_1(
     mut document: *mut php_libxml_ref_obj,
     mut parentNode: xmlNodePtr,
     mut node: xmlNodePtr,
     mut child: xmlNodePtr,
     mut documentNode: xmlDocPtr,
 ) -> bool {
+    unsafe {
     if php_dom_pre_insert_is_parent_invalid(parentNode) {
         php_dom_throw_error(HIERARCHY_REQUEST_ERR, dom_get_strict_error(document));
         return false_0 != 0;
@@ -756,10 +769,12 @@ unsafe fn dom_is_pre_insert_valid_without_step_1(
         }
     }
     return true_0 != 0;
+    }
 }
-unsafe fn dom_free_node_after_zval_single_node_creation(
+fn dom_free_node_after_zval_single_node_creation(
     mut node: xmlNodePtr,
 ) {
+    unsafe {
     let mut next: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(child.is_null()) {
@@ -769,6 +784,7 @@ unsafe fn dom_free_node_after_zval_single_node_creation(
             xmlFreeNode(child);
         }
         child = next;
+    }
     }
 }
 pub fn dom_zvals_to_single_node(
@@ -881,11 +897,12 @@ pub fn dom_zvals_to_single_node(
     };
     }
 }
-unsafe fn dom_sanity_check_node_list_types(
+fn dom_sanity_check_node_list_types(
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
     mut node_ce: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     let mut i: uint32_t = 0 as uint32_t;
     while i < nodesc {
         let mut type_0: zend_uchar = zval_get_type(nodes.offset(i as isize) as *mut zval)
@@ -928,13 +945,15 @@ unsafe fn dom_sanity_check_node_list_types(
         i = i.wrapping_add(1);
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_dom_pre_insert_helper(
+fn php_dom_pre_insert_helper(
     mut insertion_point: xmlNodePtr,
     mut parentNode: xmlNodePtr,
     mut newchild: xmlNodePtr,
     mut last: xmlNodePtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(insertion_point.is_null()) {
         if php_zend_type_core::ptr_is_present((*parentNode).children.is_null()) {
             (*newchild).prev = (*parentNode).last;
@@ -954,8 +973,10 @@ unsafe fn php_dom_pre_insert_helper(
             (*parentNode).children = newchild as *mut _xmlNode;
         }
     };
+    }
 }
-unsafe fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
+fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*node)._private.is_null()) {
         return;
     }
@@ -971,13 +992,15 @@ unsafe fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
     } else {
         unreachable!();
     };
+    }
 }
-unsafe fn dom_insert_node_list_unchecked(
+fn dom_insert_node_list_unchecked(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
     mut insertion_point: xmlNodePtr,
 ) {
+    unsafe {
     if (*node).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1021,6 +1044,7 @@ unsafe fn dom_insert_node_list_unchecked(
             dom_reconcile_ns((*parent).doc as xmlDocPtr, node);
         }
     };
+    }
 }
 pub fn php_dom_pre_insert(
     mut document: *mut php_libxml_ref_obj,
@@ -1221,10 +1245,11 @@ pub fn dom_parent_node_before(
     );
     }
 }
-unsafe fn dom_child_removal_preconditions(
+fn dom_child_removal_preconditions(
     mut child: *const xmlNode,
     mut context: *const dom_object,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(dom_node_is_read_only(child) as ::core::ffi::c_int)
         || php_zend_type_core::ptr_is_present((*child).parent.is_null())
             && php_zend_type_core::value_is_nonzero(dom_node_is_read_only((*child).parent) as ::core::ffi::c_int)
@@ -1240,6 +1265,7 @@ unsafe fn dom_child_removal_preconditions(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub fn dom_child_node_remove(mut context: *mut dom_object) {
     unsafe {

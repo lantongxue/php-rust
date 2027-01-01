@@ -289,11 +289,12 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-unsafe fn dom_convert_number_unsigned(
+fn dom_convert_number_unsigned(
     mut intern: *mut dom_object,
     mut input: zend_long,
     mut output: *mut ::core::ffi::c_uint,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::value_is_negative(input) {
         if php_dom_follow_spec_intern(intern) {
             *output = input as ::core::ffi::c_uint;
@@ -308,6 +309,7 @@ unsafe fn dom_convert_number_unsigned(
         *output = input as ::core::ffi::c_uint;
     }
     return true_0 != 0;
+    }
 }
 pub fn dom_characterdata_data_read(
     mut obj: *mut dom_object,
@@ -444,10 +446,11 @@ pub fn zim_DOMCharacterData_substringData(
     };
     }
 }
-unsafe fn dom_character_data_append_data(
+fn dom_character_data_append_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -478,6 +481,7 @@ unsafe fn dom_character_data_append_data(
         arg as *mut xmlChar,
         arg_len as ::core::ffi::c_int,
     );
+    }
 }
 pub fn zim_DOMCharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
@@ -496,11 +500,12 @@ pub fn zim_Dom_CharacterData_appendData(
     dom_character_data_append_data(execute_data, return_value);
     }
 }
-unsafe fn dom_character_data_insert_data(
+fn dom_character_data_insert_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut return_true: bool,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut first: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut second: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
@@ -566,6 +571,7 @@ unsafe fn dom_character_data_insert_data(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
+    }
 }
 pub fn zim_DOMCharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
@@ -583,11 +589,12 @@ pub fn zim_Dom_CharacterData_insertData(
     dom_character_data_insert_data(execute_data, return_value, false_0 != 0);
     }
 }
-unsafe fn dom_character_data_delete_data(
+fn dom_character_data_delete_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut return_true: bool,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut substring: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut second: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
@@ -658,6 +665,7 @@ unsafe fn dom_character_data_delete_data(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
+    }
 }
 pub fn zim_DOMCharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
@@ -675,11 +683,12 @@ pub fn zim_Dom_CharacterData_deleteData(
     dom_character_data_delete_data(execute_data, return_value, false_0 != 0);
     }
 }
-unsafe fn dom_character_data_replace_data(
+fn dom_character_data_replace_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut return_true: bool,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut substring: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut second: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
@@ -761,6 +770,7 @@ unsafe fn dom_character_data_replace_data(
     if return_true {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
+    }
     }
 }
 pub fn zim_DOMCharacterData_replaceData(

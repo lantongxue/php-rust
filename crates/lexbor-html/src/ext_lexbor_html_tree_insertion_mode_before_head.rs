@@ -437,16 +437,18 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_html_tree_insert_html_element(
+fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
         false_0 != 0,
     );
+    }
 }
 pub fn lxb_html_tree_insertion_mode_before_head(
     mut tree: *mut lxb_html_tree_t,
@@ -460,10 +462,11 @@ pub fn lxb_html_tree_insertion_mode_before_head(
     return lxb_html_tree_insertion_mode_before_head_open(tree, token);
     }
 }
-unsafe fn lxb_html_tree_insertion_mode_before_head_open(
+fn lxb_html_tree_insertion_mode_before_head_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut current_block_20: u64;
     match (*token).tag_id {
         4 => {
@@ -518,11 +521,13 @@ unsafe fn lxb_html_tree_insertion_mode_before_head_open(
         _ => return lxb_html_tree_insertion_mode_before_head_anything_else(tree),
     }
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_html_tree_insertion_mode_before_head_closed(
+fn lxb_html_tree_insertion_mode_before_head_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     match (*token).tag_id {
         97 | 31 | 101 | 32 => {
             return lxb_html_tree_insertion_mode_before_head_anything_else(tree);
@@ -532,11 +537,13 @@ unsafe fn lxb_html_tree_insertion_mode_before_head_closed(
         }
     }
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_before_head_anything_else(
+fn lxb_html_tree_insertion_mode_before_head_anything_else(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
+    unsafe {
     let mut fake_token: lxb_html_token_t = lxb_html_token_t {
         begin: ::core::ptr::null::<lxb_char_t>(),
         end: ::core::ptr::null::<lxb_char_t>(),
@@ -564,12 +571,14 @@ unsafe fn lxb_html_tree_insertion_mode_before_head_anything_else(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_before_head_head(
+fn lxb_html_tree_insertion_mode_before_head_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
         lxb_html_element_t,
     >();
@@ -579,4 +588,5 @@ unsafe fn lxb_html_tree_insertion_mode_before_head_head(
     }
     (*(*tree).document).head = element as *mut lxb_html_head_element_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }

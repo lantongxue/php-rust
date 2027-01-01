@@ -477,29 +477,35 @@ fn lxb_html_document_body_element(document: &lxb_html_document_t) -> *mut lxb_ht
     return document.body;
 }
 #[inline]
-unsafe fn lxb_html_document_original_ref(
+fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     if (*(document as *mut lxb_dom_node_t)).owner_document
         != &raw mut (*document).dom_document
     {
         return (*(document as *mut lxb_dom_node_t)).owner_document;
     }
     return document as *mut lxb_dom_document_t;
+    }
 }
 
 #[inline]
-unsafe fn lxb_html_document_is_original(
+fn lxb_html_document_is_original(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
+    unsafe {
     return (*(document as *mut lxb_dom_node_t)).owner_document
         == &raw mut (*document).dom_document;
+    }
 }
 #[inline]
-unsafe fn lxb_html_document_mraw(
+fn lxb_html_document_mraw(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lexbor_mraw_t {
+    unsafe {
     return (*(document as *mut lxb_dom_document_t)).mraw;
+    }
 }
 
 #[inline]
@@ -536,12 +542,14 @@ fn lxb_html_parser_state(
     return (*parser).state as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_html_document_interface_create_handler(
+fn lxb_html_document_interface_create_handler(
     mut document: *mut lxb_dom_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_interface_create(document as *mut lxb_html_document_t, tag_id, ns);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_interface_create(

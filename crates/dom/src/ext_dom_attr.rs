@@ -526,9 +526,10 @@ pub fn dom_compare_value(
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 
 #[inline(always)]
-pub(crate) unsafe fn dom_mark_document_cache_as_modified_since_parsing(
+pub(crate) fn dom_mark_document_cache_as_modified_since_parsing(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
         (*doc_ptr).cache_tag.modification_nr = if dom_minimum_modification_nr_since_parsing(&mut *(doc_ptr))
             .wrapping_add(1 as size_t) > (*doc_ptr).cache_tag.modification_nr
@@ -538,10 +539,13 @@ pub(crate) unsafe fn dom_mark_document_cache_as_modified_since_parsing(
             (*doc_ptr).cache_tag.modification_nr
         };
     }
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn dom_mark_ids_modified(mut doc_ptr: *mut php_libxml_ref_obj) {
+pub(crate) fn dom_mark_ids_modified(mut doc_ptr: *mut php_libxml_ref_obj) {
+    unsafe {
     dom_mark_document_cache_as_modified_since_parsing(doc_ptr);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

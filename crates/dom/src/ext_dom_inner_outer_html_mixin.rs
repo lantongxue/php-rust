@@ -1093,36 +1093,43 @@ use php_zend_helpers::smart_str_appends;
 
 use php_dom_helpers::php_dom_get_private_data;
 
-unsafe fn dom_inner_html_write_string(
+fn dom_inner_html_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut output: *mut smart_str = application_data as *mut smart_str;
     smart_str_appends(output, buf);
     return SUCCESS;
+    }
 }
-unsafe fn dom_inner_html_write_string_len(
+fn dom_inner_html_write_string_len(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_result {
+    unsafe {
     let mut output: *mut smart_str = application_data as *mut smart_str;
     smart_str_appendl(output, buf, len);
     return SUCCESS;
+    }
 }
-pub(crate) unsafe fn dom_write_smart_str(
+pub(crate) fn dom_write_smart_str(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut str: *mut smart_str = context as *mut smart_str;
     smart_str_appendl(str, buffer, len as size_t);
     return len;
+    }
 }
-unsafe fn dom_element_html_fragment_serialize(
+fn dom_element_html_fragment_serialize(
     mut obj: *mut dom_object,
     mut node: xmlNodePtr,
 ) -> *mut zend_string {
+    unsafe {
     let mut context_document: *const xmlDoc = (*node).doc;
     if (*context_document).type_0 as ::core::ffi::c_uint
         == XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1217,6 +1224,7 @@ unsafe fn dom_element_html_fragment_serialize(
         }
         return smart_str_extract(&raw mut str);
     };
+    }
 }
 pub fn dom_element_inner_html_read(
     mut obj: *mut dom_object,
@@ -1247,11 +1255,12 @@ pub fn dom_element_inner_html_read(
     return SUCCESS;
     }
 }
-unsafe fn dom_html_fragment_lexbor_parse(
+fn dom_html_fragment_lexbor_parse(
     mut document: *mut lxb_html_document_t,
     mut element: *mut lxb_dom_element_t,
     mut input: *const zend_string,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut status: lxb_status_t = lxb_html_document_parse_fragment_chunk_begin(
         document,
         element,
@@ -1346,6 +1355,7 @@ unsafe fn dom_html_fragment_lexbor_parse(
         }
     }
     return lxb_html_document_parse_fragment_chunk_end(document);
+    }
 }
 fn dom_translate_quirks_mode(
     mut quirks_mode: php_libxml_quirks_mode,
@@ -1359,13 +1369,14 @@ fn dom_translate_quirks_mode(
         }
     };
 }
-unsafe fn dom_html_fragment_parsing_algorithm(
+fn dom_html_fragment_parsing_algorithm(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,
     mut quirks_mode: php_libxml_quirks_mode,
     mut is_template: bool,
 ) -> xmlNodePtr {
+    unsafe {
     let mut document: *mut lxb_html_document_t = lxb_html_document_create();
     (*document).dom_document.compat_mode = dom_translate_quirks_mode(quirks_mode);
     let mut element: *mut lxb_dom_element_t = lxb_dom_element_interface_create(
@@ -1434,11 +1445,13 @@ unsafe fn dom_html_fragment_parsing_algorithm(
     }
     lxb_html_document_destroy(document);
     return fragment;
+    }
 }
-unsafe fn dom_xml_parser_tag_name(
+fn dom_xml_parser_tag_name(
     mut context_node: *const xmlNode,
     mut parser: xmlParserCtxtPtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*context_node).ns.is_null()) && !(*(*context_node).ns).prefix.is_null() {
         xmlParseChunk(
             parser,
@@ -1459,13 +1472,15 @@ unsafe fn dom_xml_parser_tag_name(
         xmlStrlen((*context_node).name),
         0 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn dom_xml_fragment_parsing_algorithm_parse(
+fn dom_xml_fragment_parsing_algorithm_parse(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut context_node: *const xmlNode,
     mut input: *const zend_string,
     mut parser: xmlParserCtxtPtr,
 ) {
+    unsafe {
     xmlParseChunk(
         parser,
         b"<\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1563,12 +1578,14 @@ unsafe fn dom_xml_fragment_parsing_algorithm_parse(
         1 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn dom_xml_fragment_parsing_algorithm(
+fn dom_xml_fragment_parsing_algorithm(
     mut obj: *mut dom_object,
     mut context_node: *const xmlNode,
     mut input: *const zend_string,
 ) -> xmlNodePtr {
+    unsafe {
     let mut parser: xmlParserCtxtPtr = xmlCreatePushParserCtxt(
         ::core::ptr::null_mut::<xmlSAXHandler>(),
         NULL_0,
@@ -1648,13 +1665,15 @@ unsafe fn dom_xml_fragment_parsing_algorithm(
         return fragment;
     }
     return ::core::ptr::null_mut::<xmlNode>();
+    }
 }
-unsafe fn dom_parse_fragment_ex(
+fn dom_parse_fragment_ex(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,
     mut is_template: bool,
 ) -> xmlNodePtr {
+    unsafe {
     if (*(*context_node).doc).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1672,6 +1691,7 @@ unsafe fn dom_parse_fragment_ex(
             is_template,
         )
     };
+    }
 }
 pub fn dom_parse_fragment(
     mut obj: *mut dom_object,
@@ -1871,10 +1891,11 @@ pub fn dom_element_outer_html_write(
 pub const LXB_ENCODING_REPLACEMENT_BYTES: *mut lxb_char_t = b"\xEF\xBF\xBD\0"
     as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
 #[inline]
-unsafe fn lxb_encoding_decode_init_single(
+fn lxb_encoding_decode_init_single(
     mut decode: *mut lxb_encoding_decode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -1885,6 +1906,7 @@ unsafe fn lxb_encoding_decode_init_single(
     );
     (*decode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

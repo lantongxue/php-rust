@@ -534,10 +534,11 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
-unsafe fn zval_try_get_tmp_string(
+fn zval_try_get_tmp_string(
     mut op: *mut zval,
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
     {
         let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
@@ -547,6 +548,7 @@ unsafe fn zval_try_get_tmp_string(
         *tmp = zval_try_get_string_func(op);
         return *tmp;
     };
+    }
 }
 use php_zend_helpers::zend_object_release;
 
@@ -556,11 +558,13 @@ use php_dom_helpers::php_dom_obj_from_obj;
 
 use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
-unsafe fn xpath_callbacks_entry_dtor(mut zv: *mut zval) {
+fn xpath_callbacks_entry_dtor(mut zv: *mut zval) {
+    unsafe {
     let mut fcc: *mut zend_fcall_info_cache = (*zv).value.ptr
         as *mut zend_fcall_info_cache;
     zend_fcc_dtor(fcc);
     _efree(fcc as *mut ::core::ffi::c_void);
+    }
 }
 pub fn php_dom_xpath_callback_ns_ctor(
     mut ns: *mut php_dom_xpath_callback_ns,
@@ -813,10 +817,11 @@ pub fn php_dom_xpath_callbacks_dtor(
     php_dom_xpath_callbacks_clean_node_list(registry);
     }
 }
-unsafe fn php_dom_xpath_callback_ns_get_gc(
+fn php_dom_xpath_callback_ns_get_gc(
     mut ns: *mut php_dom_xpath_callback_ns,
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
+    unsafe {
     let mut entry: *mut zend_fcall_info_cache = ::core::ptr::null_mut::<
         zend_fcall_info_cache,
     >();
@@ -842,6 +847,7 @@ unsafe fn php_dom_xpath_callback_ns_get_gc(
             zend_get_gc_buffer_add_fcc(gc_buffer, entry);
         }
         _p = _p.offset(1);
+    }
     }
 }
 pub fn php_dom_xpath_callbacks_get_gc(
@@ -905,10 +911,11 @@ pub fn php_dom_xpath_callbacks_get_gc_for_whole_object(
     };
     }
 }
-unsafe fn php_dom_xpath_is_callback_name_valid(
+fn php_dom_xpath_is_callback_name_valid(
     mut name: *const zend_string,
     mut name_validation: php_dom_xpath_callback_name_validation,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::value_is_zero((*name).len) {
         return false_0 != 0;
     }
@@ -936,12 +943,14 @@ unsafe fn php_dom_xpath_is_callback_name_valid(
         }
     }
     return true_0 != 0;
+    }
 }
-unsafe fn php_dom_xpath_is_callback_name_valid_and_throw(
+fn php_dom_xpath_is_callback_name_valid_and_throw(
     mut name: *const zend_string,
     mut name_validation: php_dom_xpath_callback_name_validation,
     mut is_array: bool,
 ) -> bool {
+    unsafe {
     if !php_dom_xpath_is_callback_name_valid(name, name_validation) {
         if is_array {
             zend_argument_value_error(
@@ -959,6 +968,7 @@ unsafe fn php_dom_xpath_is_callback_name_valid_and_throw(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub fn php_dom_xpath_callbacks_delayed_lib_registration(
     mut registry: *const php_dom_xpath_callbacks,
@@ -1024,7 +1034,7 @@ pub fn php_dom_xpath_callbacks_delayed_lib_registration(
     }
     }
 }
-unsafe fn php_dom_xpath_callback_ns_update_method_handler(
+fn php_dom_xpath_callback_ns_update_method_handler(
     mut ns: *mut php_dom_xpath_callback_ns,
     mut ctxt: xmlXPathContextPtr,
     mut namespace: *const zend_string,
@@ -1033,6 +1043,7 @@ unsafe fn php_dom_xpath_callback_ns_update_method_handler(
     mut name_validation: php_dom_xpath_callback_name_validation,
     mut register_func: php_dom_xpath_callbacks_register_func_ctx,
 ) -> zend_result {
+    unsafe {
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut registered_value: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1489,11 +1500,13 @@ unsafe fn php_dom_xpath_callback_ns_update_method_handler(
         (*ns).mode = PHP_DOM_REG_FUNC_MODE_ALL;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_dom_xpath_callbacks_ensure_ns(
+fn php_dom_xpath_callbacks_ensure_ns(
     mut registry: *mut php_dom_xpath_callbacks,
     mut ns: *mut zend_string,
 ) -> *mut php_dom_xpath_callback_ns {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         if php_zend_type_core::ptr_is_absent((*registry).php_ns.is_null()) {
             (*registry).php_ns = (if false {
@@ -1795,6 +1808,7 @@ unsafe fn php_dom_xpath_callbacks_ensure_ns(
         }
         return namespace;
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_update_method_handler(
@@ -1983,13 +1997,14 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_update_single_method_handler(
     (*namespace).mode = PHP_DOM_REG_FUNC_MODE_SET;
     return SUCCESS;
 }
-unsafe fn php_dom_xpath_callback_fetch_args(
+fn php_dom_xpath_callback_fetch_args(
     mut ctxt: xmlXPathParserContextPtr,
     mut param_count: uint32_t,
     mut evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
     mut intern: *mut dom_object,
     mut proxy_factory: php_dom_xpath_callbacks_proxy_factory,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::value_is_zero(param_count) {
         return ::core::ptr::null_mut::<zval>();
     }
@@ -2149,12 +2164,14 @@ unsafe fn php_dom_xpath_callback_fetch_args(
         param = param.offset(-1);
     }
     return params;
+    }
 }
-unsafe fn php_dom_xpath_callback_cleanup_args(
+fn php_dom_xpath_callback_cleanup_args(
     mut xpath_callbacks: *mut php_dom_xpath_callbacks,
     mut params: *mut zval,
     mut param_count: uint32_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(params.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < param_count {
@@ -2185,8 +2202,9 @@ unsafe fn php_dom_xpath_callback_cleanup_args(
         }
         _efree(params as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn php_dom_xpath_callback_dispatch(
+fn php_dom_xpath_callback_dispatch(
     mut xpath_callbacks: *mut php_dom_xpath_callbacks,
     mut ns: *mut php_dom_xpath_callback_ns,
     mut ctxt: xmlXPathParserContextPtr,
@@ -2195,6 +2213,7 @@ unsafe fn php_dom_xpath_callback_dispatch(
     mut function_name: *const ::core::ffi::c_char,
     mut function_name_length: size_t,
 ) -> zend_result {
+    unsafe {
     let mut callback_retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2344,6 +2363,7 @@ unsafe fn php_dom_xpath_callback_dispatch(
         zval_ptr_dtor(&raw mut callback_retval);
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(

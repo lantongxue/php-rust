@@ -641,10 +641,11 @@ use php_dom_helpers::php_dom_obj_from_obj;
 use crate::ext_dom_node::dom_get_nodelist_ce as dom_get_nodelist_ce;
 pub const PHP_DOM_XPATH_QUERY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_DOM_XPATH_EVALUATE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn dom_xpath_intern_from_entry(
+fn dom_xpath_intern_from_entry(
     mut entry: *mut zval,
     mut doc: xmlDocPtr,
 ) -> *mut dom_object {
+    unsafe {
     if zval_get_type(entry) as ::core::ffi::c_int == IS_OBJECT {
         let mut obj: *mut dom_object = php_dom_obj_from_obj(
             (*entry).value.obj as *mut zend_object,
@@ -682,11 +683,13 @@ unsafe fn dom_xpath_intern_from_entry(
         }
     }
     return ::core::ptr::null_mut::<dom_object>();
+    }
 }
-unsafe fn dom_xpath_intern_for_doc(
+fn dom_xpath_intern_for_doc(
     mut xpath_obj: *mut dom_xpath_object,
     mut doc: xmlDocPtr,
 ) -> *mut dom_object {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*xpath_obj).dom.document.is_null())
         && (*(*xpath_obj).dom.document).ptr == doc as *mut ::core::ffi::c_void
     {
@@ -719,6 +722,7 @@ unsafe fn dom_xpath_intern_for_doc(
         }
     }
     return &raw mut (*xpath_obj).dom;
+    }
 }
 pub fn dom_xpath_objects_free_storage(mut object: *mut zend_object) {
     unsafe {
@@ -748,12 +752,13 @@ pub fn dom_xpath_get_gc(
     );
     }
 }
-unsafe fn dom_xpath_proxy_factory(
+fn dom_xpath_proxy_factory(
     mut node: xmlNodePtr,
     mut child: *mut zval,
     mut intern: *mut dom_object,
     mut ctxt: xmlXPathParserContextPtr,
 ) {
+    unsafe {
     ({
         let mut __x: xmlXPathParserContextPtr = ctxt as xmlXPathParserContextPtr;
     });
@@ -763,10 +768,12 @@ unsafe fn dom_xpath_proxy_factory(
         child,
         dom_xpath_intern_for_doc(xobj, (*node).doc as xmlDocPtr),
     );
+    }
 }
-unsafe fn dom_xpath_ext_fetch_intern(
+fn dom_xpath_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut dom_xpath_object {
+    unsafe {
     if !zend_is_executing() {
         (*__xmlGenericError())
             .expect(
@@ -792,12 +799,14 @@ unsafe fn dom_xpath_ext_fetch_intern(
         return ::core::ptr::null_mut::<dom_xpath_object>();
     }
     return intern;
+    }
 }
-unsafe fn dom_xpath_ext_function_php(
+fn dom_xpath_ext_function_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
     mut evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
 ) {
+    unsafe {
     let mut intern: *mut dom_xpath_object = dom_xpath_ext_fetch_intern(ctxt);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         php_dom_xpath_callbacks_clean_argument_stack(ctxt, nargs as uint32_t);
@@ -814,23 +823,29 @@ unsafe fn dom_xpath_ext_function_php(
             ),
         );
     };
+    }
 }
-unsafe fn dom_xpath_ext_function_string_php(
+fn dom_xpath_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
+    unsafe {
     dom_xpath_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING);
+    }
 }
-unsafe fn dom_xpath_ext_function_object_php(
+fn dom_xpath_ext_function_object_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
+    unsafe {
     dom_xpath_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET);
+    }
 }
-unsafe fn dom_xpath_ext_function_trampoline(
+fn dom_xpath_ext_function_trampoline(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut intern: *mut dom_xpath_object = dom_xpath_ext_fetch_intern(ctxt);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         php_dom_xpath_callbacks_clean_argument_stack(ctxt, nargs as uint32_t);
@@ -847,12 +862,14 @@ unsafe fn dom_xpath_ext_function_trampoline(
             ),
         );
     };
+    }
 }
-unsafe fn dom_xpath_construct(
+fn dom_xpath_construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut document_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut doc: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut register_node_ns: bool = true_0 != 0;
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
@@ -934,6 +951,7 @@ unsafe fn dom_xpath_construct(
         &raw mut (*intern).dom as *mut php_libxml_node_object,
         docp,
     );
+    }
 }
 pub fn zim_DOMXPath___construct(
     mut execute_data: *mut zend_execute_data,
@@ -1046,12 +1064,13 @@ pub fn zim_DOMXPath_registerNamespace(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_xpath_eval(
+fn php_xpath_eval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut modern: bool,
 ) {
+    unsafe {
     let mut mapptr: *mut dom_nnodemap_object = ::core::ptr::null_mut::<
         dom_nnodemap_object,
     >();
@@ -1363,6 +1382,7 @@ unsafe fn php_xpath_eval(
         }
     }
     xmlXPathFreeObject(xpathobjp);
+    }
 }
 pub fn zim_DOMXPath_query(
     mut execute_data: *mut zend_execute_data,
@@ -1487,11 +1507,12 @@ pub fn zim_DOMXPath_registerPhpFunctions(
     );
     }
 }
-unsafe fn dom_xpath_register_func_in_ctx(
+fn dom_xpath_register_func_in_ctx(
     mut ctxt: *mut ::core::ffi::c_void,
     mut ns: *const zend_string,
     mut name: *const zend_string,
 ) {
+    unsafe {
     xmlXPathRegisterFuncNS(
         ctxt as xmlXPathContextPtr,
         &raw const (*name).val as *const ::core::ffi::c_char as *const xmlChar,
@@ -1501,6 +1522,7 @@ unsafe fn dom_xpath_register_func_in_ctx(
                ,
         ),
     );
+    }
 }
 pub fn zim_DOMXPath_registerPhpFunctionNS(
     mut execute_data: *mut zend_execute_data,

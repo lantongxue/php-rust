@@ -1253,1201 +1253,1513 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_dom_element_interface_create_wrapper(
+fn lxb_dom_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_element_interface_create(interface as *mut lxb_dom_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_element_interface_destroy_wrapper(
+fn lxb_dom_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_element_interface_destroy(interface as *mut lxb_dom_element_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_element_interface_create_wrapper(
+fn lxb_html_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_element_interface_destroy_wrapper(
+fn lxb_html_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_element_interface_destroy(interface as *mut lxb_html_element_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_text_interface_create_wrapper(
+fn lxb_dom_text_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_text_interface_create(interface as *mut lxb_dom_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_text_interface_destroy_wrapper(
+fn lxb_dom_text_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_text_interface_destroy(interface as *mut lxb_dom_text_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_interface_create_wrapper(
+fn lxb_dom_document_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_document_interface_create(interface as *mut lxb_dom_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_interface_destroy_wrapper(
+fn lxb_dom_document_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_document_interface_destroy(interface as *mut lxb_dom_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_document_interface_create_wrapper(
+fn lxb_html_document_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_document_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_document_interface_destroy_wrapper(
+fn lxb_html_document_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_document_interface_destroy(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_comment_interface_create_wrapper(
+fn lxb_dom_comment_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_comment_interface_create(interface as *mut lxb_dom_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_comment_interface_destroy_wrapper(
+fn lxb_dom_comment_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_comment_interface_destroy(interface as *mut lxb_dom_comment_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_type_interface_create_wrapper(
+fn lxb_dom_document_type_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_document_type_interface_create(interface as *mut lxb_dom_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_type_interface_destroy_wrapper(
+fn lxb_dom_document_type_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_dom_document_type_interface_destroy(
         interface as *mut lxb_dom_document_type_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_anchor_element_interface_create_wrapper(
+fn lxb_html_anchor_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_anchor_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_anchor_element_interface_destroy_wrapper(
+fn lxb_html_anchor_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_anchor_element_interface_destroy(
         interface as *mut lxb_html_anchor_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_unknown_element_interface_create_wrapper(
+fn lxb_html_unknown_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_unknown_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_unknown_element_interface_destroy_wrapper(
+fn lxb_html_unknown_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_unknown_element_interface_destroy(
         interface as *mut lxb_html_unknown_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_area_element_interface_create_wrapper(
+fn lxb_html_area_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_area_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_area_element_interface_destroy_wrapper(
+fn lxb_html_area_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_area_element_interface_destroy(
         interface as *mut lxb_html_area_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_audio_element_interface_create_wrapper(
+fn lxb_html_audio_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_audio_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_audio_element_interface_destroy_wrapper(
+fn lxb_html_audio_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_audio_element_interface_destroy(
         interface as *mut lxb_html_audio_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_base_element_interface_create_wrapper(
+fn lxb_html_base_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_base_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_base_element_interface_destroy_wrapper(
+fn lxb_html_base_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_base_element_interface_destroy(
         interface as *mut lxb_html_base_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_quote_element_interface_create_wrapper(
+fn lxb_html_quote_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_quote_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_quote_element_interface_destroy_wrapper(
+fn lxb_html_quote_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_quote_element_interface_destroy(
         interface as *mut lxb_html_quote_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_body_element_interface_create_wrapper(
+fn lxb_html_body_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_body_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_body_element_interface_destroy_wrapper(
+fn lxb_html_body_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_body_element_interface_destroy(
         interface as *mut lxb_html_body_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_br_element_interface_create_wrapper(
+fn lxb_html_br_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_br_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_br_element_interface_destroy_wrapper(
+fn lxb_html_br_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_br_element_interface_destroy(interface as *mut lxb_html_br_element_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_button_element_interface_create_wrapper(
+fn lxb_html_button_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_button_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_button_element_interface_destroy_wrapper(
+fn lxb_html_button_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_button_element_interface_destroy(
         interface as *mut lxb_html_button_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_canvas_element_interface_create_wrapper(
+fn lxb_html_canvas_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_canvas_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_canvas_element_interface_destroy_wrapper(
+fn lxb_html_canvas_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_canvas_element_interface_destroy(
         interface as *mut lxb_html_canvas_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_caption_element_interface_create_wrapper(
+fn lxb_html_table_caption_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_caption_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_caption_element_interface_destroy_wrapper(
+fn lxb_html_table_caption_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_caption_element_interface_destroy(
         interface as *mut lxb_html_table_caption_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_col_element_interface_create_wrapper(
+fn lxb_html_table_col_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_col_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_col_element_interface_destroy_wrapper(
+fn lxb_html_table_col_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_col_element_interface_destroy(
         interface as *mut lxb_html_table_col_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_data_element_interface_create_wrapper(
+fn lxb_html_data_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_data_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_data_element_interface_destroy_wrapper(
+fn lxb_html_data_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_data_element_interface_destroy(
         interface as *mut lxb_html_data_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_data_list_element_interface_create_wrapper(
+fn lxb_html_data_list_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_data_list_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_data_list_element_interface_destroy_wrapper(
+fn lxb_html_data_list_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_data_list_element_interface_destroy(
         interface as *mut lxb_html_data_list_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_mod_element_interface_create_wrapper(
+fn lxb_html_mod_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_mod_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_mod_element_interface_destroy_wrapper(
+fn lxb_html_mod_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_mod_element_interface_destroy(
         interface as *mut lxb_html_mod_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_details_element_interface_create_wrapper(
+fn lxb_html_details_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_details_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_details_element_interface_destroy_wrapper(
+fn lxb_html_details_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_details_element_interface_destroy(
         interface as *mut lxb_html_details_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_dialog_element_interface_create_wrapper(
+fn lxb_html_dialog_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_dialog_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_dialog_element_interface_destroy_wrapper(
+fn lxb_html_dialog_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_dialog_element_interface_destroy(
         interface as *mut lxb_html_dialog_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_directory_element_interface_create_wrapper(
+fn lxb_html_directory_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_directory_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_directory_element_interface_destroy_wrapper(
+fn lxb_html_directory_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_directory_element_interface_destroy(
         interface as *mut lxb_html_directory_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_div_element_interface_create_wrapper(
+fn lxb_html_div_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_div_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_div_element_interface_destroy_wrapper(
+fn lxb_html_div_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_div_element_interface_destroy(
         interface as *mut lxb_html_div_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_d_list_element_interface_create_wrapper(
+fn lxb_html_d_list_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_d_list_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_d_list_element_interface_destroy_wrapper(
+fn lxb_html_d_list_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_d_list_element_interface_destroy(
         interface as *mut lxb_html_d_list_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_embed_element_interface_create_wrapper(
+fn lxb_html_embed_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_embed_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_embed_element_interface_destroy_wrapper(
+fn lxb_html_embed_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_embed_element_interface_destroy(
         interface as *mut lxb_html_embed_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_field_set_element_interface_create_wrapper(
+fn lxb_html_field_set_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_field_set_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_field_set_element_interface_destroy_wrapper(
+fn lxb_html_field_set_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_field_set_element_interface_destroy(
         interface as *mut lxb_html_field_set_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_font_element_interface_create_wrapper(
+fn lxb_html_font_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_font_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_font_element_interface_destroy_wrapper(
+fn lxb_html_font_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_font_element_interface_destroy(
         interface as *mut lxb_html_font_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_form_element_interface_create_wrapper(
+fn lxb_html_form_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_form_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_form_element_interface_destroy_wrapper(
+fn lxb_html_form_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_form_element_interface_destroy(
         interface as *mut lxb_html_form_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_frame_element_interface_create_wrapper(
+fn lxb_html_frame_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_frame_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_frame_element_interface_destroy_wrapper(
+fn lxb_html_frame_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_frame_element_interface_destroy(
         interface as *mut lxb_html_frame_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_frame_set_element_interface_create_wrapper(
+fn lxb_html_frame_set_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_frame_set_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_frame_set_element_interface_destroy_wrapper(
+fn lxb_html_frame_set_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_frame_set_element_interface_destroy(
         interface as *mut lxb_html_frame_set_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_heading_element_interface_create_wrapper(
+fn lxb_html_heading_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_heading_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_heading_element_interface_destroy_wrapper(
+fn lxb_html_heading_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_heading_element_interface_destroy(
         interface as *mut lxb_html_heading_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_head_element_interface_create_wrapper(
+fn lxb_html_head_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_head_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_head_element_interface_destroy_wrapper(
+fn lxb_html_head_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_head_element_interface_destroy(
         interface as *mut lxb_html_head_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_hr_element_interface_create_wrapper(
+fn lxb_html_hr_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_hr_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_hr_element_interface_destroy_wrapper(
+fn lxb_html_hr_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_hr_element_interface_destroy(interface as *mut lxb_html_hr_element_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_html_element_interface_create_wrapper(
+fn lxb_html_html_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_html_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_html_element_interface_destroy_wrapper(
+fn lxb_html_html_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_html_element_interface_destroy(
         interface as *mut lxb_html_html_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_iframe_element_interface_create_wrapper(
+fn lxb_html_iframe_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_iframe_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_iframe_element_interface_destroy_wrapper(
+fn lxb_html_iframe_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_iframe_element_interface_destroy(
         interface as *mut lxb_html_iframe_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_image_element_interface_create_wrapper(
+fn lxb_html_image_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_image_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_image_element_interface_destroy_wrapper(
+fn lxb_html_image_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_image_element_interface_destroy(
         interface as *mut lxb_html_image_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_input_element_interface_create_wrapper(
+fn lxb_html_input_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_input_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_input_element_interface_destroy_wrapper(
+fn lxb_html_input_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_input_element_interface_destroy(
         interface as *mut lxb_html_input_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_label_element_interface_create_wrapper(
+fn lxb_html_label_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_label_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_label_element_interface_destroy_wrapper(
+fn lxb_html_label_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_label_element_interface_destroy(
         interface as *mut lxb_html_label_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_legend_element_interface_create_wrapper(
+fn lxb_html_legend_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_legend_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_legend_element_interface_destroy_wrapper(
+fn lxb_html_legend_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_legend_element_interface_destroy(
         interface as *mut lxb_html_legend_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_li_element_interface_create_wrapper(
+fn lxb_html_li_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_li_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_li_element_interface_destroy_wrapper(
+fn lxb_html_li_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_li_element_interface_destroy(interface as *mut lxb_html_li_element_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_link_element_interface_create_wrapper(
+fn lxb_html_link_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_link_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_link_element_interface_destroy_wrapper(
+fn lxb_html_link_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_link_element_interface_destroy(
         interface as *mut lxb_html_link_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_pre_element_interface_create_wrapper(
+fn lxb_html_pre_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_pre_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_pre_element_interface_destroy_wrapper(
+fn lxb_html_pre_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_pre_element_interface_destroy(
         interface as *mut lxb_html_pre_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_map_element_interface_create_wrapper(
+fn lxb_html_map_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_map_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_map_element_interface_destroy_wrapper(
+fn lxb_html_map_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_map_element_interface_destroy(
         interface as *mut lxb_html_map_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_marquee_element_interface_create_wrapper(
+fn lxb_html_marquee_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_marquee_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_marquee_element_interface_destroy_wrapper(
+fn lxb_html_marquee_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_marquee_element_interface_destroy(
         interface as *mut lxb_html_marquee_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_menu_element_interface_create_wrapper(
+fn lxb_html_menu_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_menu_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_menu_element_interface_destroy_wrapper(
+fn lxb_html_menu_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_menu_element_interface_destroy(
         interface as *mut lxb_html_menu_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_meta_element_interface_create_wrapper(
+fn lxb_html_meta_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_meta_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_meta_element_interface_destroy_wrapper(
+fn lxb_html_meta_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_meta_element_interface_destroy(
         interface as *mut lxb_html_meta_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_meter_element_interface_create_wrapper(
+fn lxb_html_meter_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_meter_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_meter_element_interface_destroy_wrapper(
+fn lxb_html_meter_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_meter_element_interface_destroy(
         interface as *mut lxb_html_meter_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_object_element_interface_create_wrapper(
+fn lxb_html_object_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_object_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_object_element_interface_destroy_wrapper(
+fn lxb_html_object_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_object_element_interface_destroy(
         interface as *mut lxb_html_object_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_o_list_element_interface_create_wrapper(
+fn lxb_html_o_list_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_o_list_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_o_list_element_interface_destroy_wrapper(
+fn lxb_html_o_list_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_o_list_element_interface_destroy(
         interface as *mut lxb_html_o_list_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_opt_group_element_interface_create_wrapper(
+fn lxb_html_opt_group_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_opt_group_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_opt_group_element_interface_destroy_wrapper(
+fn lxb_html_opt_group_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_opt_group_element_interface_destroy(
         interface as *mut lxb_html_opt_group_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_option_element_interface_create_wrapper(
+fn lxb_html_option_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_option_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_option_element_interface_destroy_wrapper(
+fn lxb_html_option_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_option_element_interface_destroy(
         interface as *mut lxb_html_option_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_output_element_interface_create_wrapper(
+fn lxb_html_output_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_output_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_output_element_interface_destroy_wrapper(
+fn lxb_html_output_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_output_element_interface_destroy(
         interface as *mut lxb_html_output_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_paragraph_element_interface_create_wrapper(
+fn lxb_html_paragraph_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_paragraph_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_paragraph_element_interface_destroy_wrapper(
+fn lxb_html_paragraph_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_paragraph_element_interface_destroy(
         interface as *mut lxb_html_paragraph_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_param_element_interface_create_wrapper(
+fn lxb_html_param_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_param_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_param_element_interface_destroy_wrapper(
+fn lxb_html_param_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_param_element_interface_destroy(
         interface as *mut lxb_html_param_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_picture_element_interface_create_wrapper(
+fn lxb_html_picture_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_picture_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_picture_element_interface_destroy_wrapper(
+fn lxb_html_picture_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_picture_element_interface_destroy(
         interface as *mut lxb_html_picture_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_progress_element_interface_create_wrapper(
+fn lxb_html_progress_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_progress_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_progress_element_interface_destroy_wrapper(
+fn lxb_html_progress_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_progress_element_interface_destroy(
         interface as *mut lxb_html_progress_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_script_element_interface_create_wrapper(
+fn lxb_html_script_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_script_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_script_element_interface_destroy_wrapper(
+fn lxb_html_script_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_script_element_interface_destroy(
         interface as *mut lxb_html_script_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_search_element_interface_create_wrapper(
+fn lxb_html_search_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_search_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_search_element_interface_destroy_wrapper(
+fn lxb_html_search_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_search_element_interface_destroy(
         interface as *mut lxb_html_search_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_select_element_interface_create_wrapper(
+fn lxb_html_select_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_select_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_select_element_interface_destroy_wrapper(
+fn lxb_html_select_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_select_element_interface_destroy(
         interface as *mut lxb_html_select_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_selectedcontent_element_interface_create_wrapper(
+fn lxb_html_selectedcontent_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_selectedcontent_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_selectedcontent_element_interface_destroy_wrapper(
+fn lxb_html_selectedcontent_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_selectedcontent_element_interface_destroy(
         interface as *mut lxb_html_selectedcontent_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_slot_element_interface_create_wrapper(
+fn lxb_html_slot_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_slot_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_slot_element_interface_destroy_wrapper(
+fn lxb_html_slot_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_slot_element_interface_destroy(
         interface as *mut lxb_html_slot_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_source_element_interface_create_wrapper(
+fn lxb_html_source_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_source_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_source_element_interface_destroy_wrapper(
+fn lxb_html_source_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_source_element_interface_destroy(
         interface as *mut lxb_html_source_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_span_element_interface_create_wrapper(
+fn lxb_html_span_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_span_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_span_element_interface_destroy_wrapper(
+fn lxb_html_span_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_span_element_interface_destroy(
         interface as *mut lxb_html_span_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_style_element_interface_create_wrapper(
+fn lxb_html_style_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_style_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_style_element_interface_destroy_wrapper(
+fn lxb_html_style_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_style_element_interface_destroy(
         interface as *mut lxb_html_style_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_element_interface_create_wrapper(
+fn lxb_html_table_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_element_interface_destroy_wrapper(
+fn lxb_html_table_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_element_interface_destroy(
         interface as *mut lxb_html_table_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_section_element_interface_create_wrapper(
+fn lxb_html_table_section_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_section_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_section_element_interface_destroy_wrapper(
+fn lxb_html_table_section_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_section_element_interface_destroy(
         interface as *mut lxb_html_table_section_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_cell_element_interface_create_wrapper(
+fn lxb_html_table_cell_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_cell_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_cell_element_interface_destroy_wrapper(
+fn lxb_html_table_cell_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_cell_element_interface_destroy(
         interface as *mut lxb_html_table_cell_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_template_element_interface_create_wrapper(
+fn lxb_html_template_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_template_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_template_element_interface_destroy_wrapper(
+fn lxb_html_template_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_template_element_interface_destroy(
         interface as *mut lxb_html_template_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_text_area_element_interface_create_wrapper(
+fn lxb_html_text_area_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_text_area_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_text_area_element_interface_destroy_wrapper(
+fn lxb_html_text_area_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_text_area_element_interface_destroy(
         interface as *mut lxb_html_text_area_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_time_element_interface_create_wrapper(
+fn lxb_html_time_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_time_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_time_element_interface_destroy_wrapper(
+fn lxb_html_time_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_time_element_interface_destroy(
         interface as *mut lxb_html_time_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_title_element_interface_create_wrapper(
+fn lxb_html_title_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_title_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_title_element_interface_destroy_wrapper(
+fn lxb_html_title_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_title_element_interface_destroy(
         interface as *mut lxb_html_title_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_row_element_interface_create_wrapper(
+fn lxb_html_table_row_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_row_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_table_row_element_interface_destroy_wrapper(
+fn lxb_html_table_row_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_table_row_element_interface_destroy(
         interface as *mut lxb_html_table_row_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_track_element_interface_create_wrapper(
+fn lxb_html_track_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_track_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_track_element_interface_destroy_wrapper(
+fn lxb_html_track_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_track_element_interface_destroy(
         interface as *mut lxb_html_track_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_u_list_element_interface_create_wrapper(
+fn lxb_html_u_list_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_u_list_element_interface_create(
         interface as *mut lxb_html_document_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_u_list_element_interface_destroy_wrapper(
+fn lxb_html_u_list_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_u_list_element_interface_destroy(
         interface as *mut lxb_html_u_list_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_video_element_interface_create_wrapper(
+fn lxb_html_video_element_interface_create_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_video_element_interface_create(interface as *mut lxb_html_document_t)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_video_element_interface_destroy_wrapper(
+fn lxb_html_video_element_interface_destroy_wrapper(
     mut interface: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lxb_html_video_element_interface_destroy(
         interface as *mut lxb_html_video_element_t,
     ) as *mut ::core::ffi::c_void;
+    }
 }
 static lxb_html_interface_res_constructors: php_zend_helpers::SyncStatic<php_zend_helpers::SyncStatic<[[lxb_dom_interface_constructor_f; 8]; 198]>> = php_zend_helpers::SyncStatic(php_zend_helpers::SyncStatic(unsafe {
     [
@@ -6507,10 +6819,11 @@ pub fn lxb_html_interface_clone(
     };
     }
 }
-unsafe fn lxb_html_interface_clone_element(
+fn lxb_html_interface_clone_element(
     mut document: *mut lxb_dom_document_t,
     mut element: *const lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     let mut new: *mut lxb_dom_element_t = ::core::ptr::null_mut::<lxb_dom_element_t>();
     let mut node: *const lxb_dom_node_t = element as *mut lxb_dom_node_t;
     new = lxb_html_interface_create(
@@ -6527,6 +6840,7 @@ unsafe fn lxb_html_interface_clone_element(
         return lxb_dom_element_interface_destroy(new);
     }
     return new;
+    }
 }
 pub fn lxb_html_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,

@@ -542,9 +542,10 @@ fn lxb_html_tokenizer_keep_duplicate_set(
     };
 }
 #[inline]
-unsafe fn lxb_html_tree_current_node(
+fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     if (*(*tree).open_elements).length == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_dom_node_t>();
     }
@@ -552,15 +553,18 @@ unsafe fn lxb_html_tree_current_node(
         .list
         .offset((*(*tree).open_elements).length.wrapping_sub(1 as size_t) as isize)
         as *mut lxb_dom_node_t;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_adjusted_current_node(
+fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
         return (*tree).fragment;
     }
     return lxb_html_tree_current_node(tree);
+    }
 }
 pub const LXB_HTML_TKZ_TEMP_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int;
@@ -1048,11 +1052,12 @@ static lxb_html_tkz_validate_ctl: [lxb_char_t; 256] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     0 as ::core::ffi::c_int as lxb_char_t,
 ];
-unsafe fn lxb_html_tokenizer_validate_codepoint(
+fn lxb_html_tokenizer_validate_codepoint(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut cp: uint32_t,
     mut pos: *const lxb_char_t,
 ) {
+    unsafe {
     if cp >= 0x80 as uint32_t && cp <= 0x9f as uint32_t {
         lxb_html_tokenizer_error_add(
             (*tkz).parse_errors,
@@ -1084,11 +1089,13 @@ unsafe fn lxb_html_tokenizer_validate_codepoint(
             LXB_HTML_TOKENIZER_ERROR_NOININST,
         );
     }
+    }
 }
-unsafe fn lxb_html_tokenizer_validate_flush_utf8(
+fn lxb_html_tokenizer_validate_flush_utf8(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut pos: *const lxb_char_t,
 ) {
+    unsafe {
     let mut cp: uint32_t = 0;
     let mut len: ::core::ffi::c_uint = (*tkz).utf8_buf_len;
     let mut b: *const lxb_char_t = &raw mut (*tkz).utf8_buf as *mut lxb_char_t;
@@ -1135,12 +1142,14 @@ unsafe fn lxb_html_tokenizer_validate_flush_utf8(
         }
     }
     (*tkz).utf8_buf_len = 0 as ::core::ffi::c_uint;
+    }
 }
-unsafe fn lxb_html_tokenizer_validate_input(
+fn lxb_html_tokenizer_validate_input(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut size: size_t,
 ) {
+    unsafe {
     let mut cp: uint32_t = 0;
     let mut need: ::core::ffi::c_uint = 0;
     let mut len: ::core::ffi::c_uint = 0;
@@ -1298,6 +1307,7 @@ unsafe fn lxb_html_tokenizer_validate_input(
             }
             p = p.offset(need as isize);
         }
+    }
     }
 }
 #[no_mangle]

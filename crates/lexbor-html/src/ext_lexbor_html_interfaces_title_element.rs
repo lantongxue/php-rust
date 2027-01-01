@@ -118,18 +118,22 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_dom_document_create_struct(
+fn lxb_dom_document_create_struct(
     mut document: *mut lxb_dom_document_t,
     mut struct_size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lexbor_mraw_calloc((*document).mraw, struct_size);
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_destroy_struct(
+fn lxb_dom_document_destroy_struct(
     mut document: *mut lxb_dom_document_t,
     mut structure: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lexbor_mraw_free((*document).mraw, structure);
+    }
 }
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;

@@ -365,11 +365,12 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
 pub const LEXBOR_STR_RES_SLIP: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 #[inline]
-unsafe fn lexbor_sbst_entry_static_find(
+fn lexbor_sbst_entry_static_find(
     mut strt: *const lexbor_sbst_entry_static_t,
     mut root: *const lexbor_sbst_entry_static_t,
     key: lxb_char_t,
 ) -> *const lexbor_sbst_entry_static_t {
+    unsafe {
     while root != strt {
         if (*root).key as ::core::ffi::c_int == key as ::core::ffi::c_int {
             return root
@@ -382,6 +383,7 @@ unsafe fn lexbor_sbst_entry_static_find(
         }
     }
     return ::core::ptr::null::<lexbor_sbst_entry_static_t>();
+    }
 }
 use php_lexbor_helpers::lxb_html_token_clean;
 
@@ -392,7 +394,7 @@ pub const LEXBOR_SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
 pub const LEXBOR_SWAR_IS_LITTLE_ENDIAN: ::core::ffi::c_uchar = 1;
 #[inline]
-unsafe fn lexbor_swar_seek4(
+fn lexbor_swar_seek4(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut c1: lxb_char_t,
@@ -400,6 +402,7 @@ unsafe fn lexbor_swar_seek4(
     mut c3: lxb_char_t,
     mut c4: lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut bytes: size_t = 0;
     let mut matches: size_t = 0;
     let mut t1: size_t = 0;
@@ -442,6 +445,7 @@ unsafe fn lexbor_swar_seek4(
         }
     }
     return data;
+    }
 }
 static lxb_html_tokenizer_res_entities_sbst: php_zend_helpers::SyncStatic<[lexbor_sbst_entry_static_t; 9854]> = php_zend_helpers::SyncStatic(unsafe {
     [
@@ -79297,11 +79301,12 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_data_before(
     );
     return data;
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_data(
+extern "C" fn lxb_html_tokenizer_state_data(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).begin = data;
     data = lexbor_swar_seek4(
         data,
@@ -79436,6 +79441,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_data(
         return end;
     }
     return data;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tokenizer_state_plaintext_before(
@@ -79456,11 +79462,12 @@ pub unsafe fn lxb_html_tokenizer_state_plaintext_before(
     );
     return data;
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_plaintext(
+extern "C" fn lxb_html_tokenizer_state_plaintext(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).begin = data;
     while data != end {
         match *data as ::core::ffi::c_int {
@@ -79559,12 +79566,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_plaintext(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_tag_open(
+extern "C" fn lxb_html_tokenizer_state_tag_open(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if lexbor_str_res_alpha_character[*data as usize] != LEXBOR_STR_RES_SLIP as size_t {
         (*tkz).state = Some(
             lxb_html_tokenizer_state_tag_name
@@ -79750,12 +79759,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_open(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_end_tag_open(
+extern "C" fn lxb_html_tokenizer_state_end_tag_open(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if lexbor_str_res_alpha_character[*data as usize] != LEXBOR_STR_RES_SLIP as size_t {
         (*tkz).state = Some(
             lxb_html_tokenizer_state_tag_name
@@ -79894,12 +79905,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_end_tag_open(
     (*(*tkz).token).line = (*tkz).current_line;
     (*(*tkz).token).column = (*tkz).current_column;
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
+extern "C" fn lxb_html_tokenizer_state_tag_name(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).begin = data;
     while data != end {
         match *data as ::core::ffi::c_int {
@@ -80041,12 +80054,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
         return end;
     }
     return data;
+    }
 }
-pub unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_name(
+pub extern "C" fn lxb_html_tokenizer_state_before_attribute_name(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut attr: *mut lxb_html_token_attr_t = ::core::ptr::null_mut::<
         lxb_html_token_attr_t,
     >();
@@ -80127,12 +80142,14 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_name(
         data = data.offset(1);
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_attribute_name(
+extern "C" fn lxb_html_tokenizer_state_attribute_name(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).begin = data;
     while data != end {
         match *data as ::core::ffi::c_int {
@@ -80230,12 +80247,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_name(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_name(
+extern "C" fn lxb_html_tokenizer_state_after_attribute_name(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut attr: *mut lxb_html_token_attr_t = ::core::ptr::null_mut::<
         lxb_html_token_attr_t,
     >();
@@ -80325,12 +80344,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_name(
         data = data.offset(1);
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_value(
+extern "C" fn lxb_html_tokenizer_state_before_attribute_value(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     while data != end {
         match *data as ::core::ffi::c_int {
             9 | 10 | 12 | 13 | 32 => {}
@@ -80396,12 +80417,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_value(
         data = data.offset(1);
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_double_quoted(
+extern "C" fn lxb_html_tokenizer_state_attribute_value_double_quoted(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*(*(*tkz).token).attr_last).value_begin.is_null()
         && (*tkz).is_eof as ::core::ffi::c_int == false_0
     {
@@ -80537,12 +80560,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_double_quoted(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_single_quoted(
+extern "C" fn lxb_html_tokenizer_state_attribute_value_single_quoted(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*(*(*tkz).token).attr_last).value_begin.is_null()
         && (*tkz).is_eof as ::core::ffi::c_int == false_0
     {
@@ -80670,12 +80695,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_single_quoted(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_unquoted(
+extern "C" fn lxb_html_tokenizer_state_attribute_value_unquoted(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*(*(*tkz).token).attr_last).value_begin.is_null()
         && (*tkz).is_eof as ::core::ffi::c_int == false_0
     {
@@ -80833,12 +80860,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_unquoted(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_value_quoted(
+extern "C" fn lxb_html_tokenizer_state_after_attribute_value_quoted(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     match *data as ::core::ffi::c_int {
         9 | 10 | 12 | 13 | 32 => {
             (*tkz).state = Some(
@@ -80906,12 +80935,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_value_quoted(
            ,
     );
     return data;
+    }
 }
-pub unsafe extern "C" fn lxb_html_tokenizer_state_cr(
+pub extern "C" fn lxb_html_tokenizer_state_cr(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if lxb_html_tokenizer_temp_append(
         tkz,
         b"\n\0" as *const u8 as *const ::core::ffi::c_char as *const lxb_char_t,
@@ -80925,12 +80956,14 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_cr(
     }
     (*tkz).state = (*tkz).state_return;
     return data;
+    }
 }
-pub unsafe extern "C" fn lxb_html_tokenizer_state_self_closing_start_tag(
+pub extern "C" fn lxb_html_tokenizer_state_self_closing_start_tag(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     match *data as ::core::ffi::c_int {
         62 => {
             (*tkz).state = Some(
@@ -80986,24 +81019,28 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_self_closing_start_tag(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_bogus_comment_before(
+extern "C" fn lxb_html_tokenizer_state_bogus_comment_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*(*tkz).token).tag_id = LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t;
     (*tkz).state = Some(
         lxb_html_tokenizer_state_bogus_comment
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_bogus_comment(
+extern "C" fn lxb_html_tokenizer_state_bogus_comment(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).begin = data;
     while data != end {
         match *data as ::core::ffi::c_int {
@@ -81138,12 +81175,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_bogus_comment(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_open(
+extern "C" fn lxb_html_tokenizer_state_markup_declaration_open(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
         (*tkz).pos = (*tkz).start;
         (*(*tkz).token).begin = data;
@@ -81246,12 +81285,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_open(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_comment(
+extern "C" fn lxb_html_tokenizer_state_markup_declaration_comment(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if *data as ::core::ffi::c_int == 0x2d as ::core::ffi::c_int {
         (*tkz).state = Some(
             lxb_html_tokenizer_state_comment_before_start
@@ -81277,12 +81318,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_comment(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_doctype(
+extern "C" fn lxb_html_tokenizer_state_markup_declaration_doctype(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut pos: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     pos = lexbor_str_data_ncasecmp_first(
         (*tkz).markup,
@@ -81320,12 +81363,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_doctype(
     }
     (*tkz).markup = pos;
     return end;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_cdata(
+extern "C" fn lxb_html_tokenizer_state_markup_declaration_cdata(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut pos: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     pos = lexbor_str_data_ncasecmp_first(
         (*tkz).markup,
@@ -81378,12 +81423,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_cdata(
     }
     (*tkz).markup = pos;
     return end;
+    }
 }
-pub unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_before(
+pub extern "C" fn lxb_html_tokenizer_state_cdata_section_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
         (*tkz).pos = (*tkz).start;
         (*(*tkz).token).begin = data;
@@ -81401,12 +81448,14 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_before(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section(
+extern "C" fn lxb_html_tokenizer_state_cdata_section(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).begin = data;
     while data != end {
         match *data as ::core::ffi::c_int {
@@ -81513,12 +81562,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section(
         return end;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_bracket(
+extern "C" fn lxb_html_tokenizer_state_cdata_section_bracket(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if *data as ::core::ffi::c_int == 0x5d as ::core::ffi::c_int {
         (*tkz).state = Some(
             lxb_html_tokenizer_state_cdata_section_end
@@ -81539,12 +81590,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_bracket(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_end(
+extern "C" fn lxb_html_tokenizer_state_cdata_section_end(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if *data as ::core::ffi::c_int == 0x5d as ::core::ffi::c_int {
         if lxb_html_tokenizer_temp_append(tkz, data, 1 as size_t) != 0 {
             return end;
@@ -81597,28 +81650,34 @@ unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_end(
            ,
     );
     return data;
+    }
 }
-pub unsafe extern "C" fn lxb_html_tokenizer_state_char_ref(
+pub extern "C" fn lxb_html_tokenizer_state_char_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).is_attribute = false_0 != 0;
     return _lxb_html_tokenizer_state_char_ref(tkz, data, end);
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_attr(
+extern "C" fn lxb_html_tokenizer_state_char_ref_attr(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).is_attribute = true_0 != 0;
     return _lxb_html_tokenizer_state_char_ref(tkz, data, end);
+    }
 }
-unsafe fn _lxb_html_tokenizer_state_char_ref(
+fn _lxb_html_tokenizer_state_char_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if lexbor_str_res_alphanumeric_character[*data as usize]
         != LEXBOR_STR_RES_SLIP as size_t
     {
@@ -81654,12 +81713,14 @@ unsafe fn _lxb_html_tokenizer_state_char_ref(
         (*tkz).state = (*tkz).state_return;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
+extern "C" fn lxb_html_tokenizer_state_char_ref_named(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut current_block: u64;
     let mut size: size_t = 0;
     let mut tail_size: size_t = 0;
@@ -81805,12 +81866,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
             return data;
         }
     };
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_ambiguous_ampersand(
+extern "C" fn lxb_html_tokenizer_state_char_ref_ambiguous_ampersand(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut begin: *const lxb_char_t = data;
     while data < end {
         if lexbor_str_res_alphanumeric_character[*data as usize]
@@ -81847,12 +81910,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_ambiguous_ampersand(
         }
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_numeric(
+extern "C" fn lxb_html_tokenizer_state_char_ref_numeric(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     (*tkz).entity_number = 0 as uint32_t;
     if *data as ::core::ffi::c_int == 0x78 as ::core::ffi::c_int
         || *data as ::core::ffi::c_int == 0x58 as ::core::ffi::c_int
@@ -81871,12 +81936,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_numeric(
            ,
     );
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical_start(
+extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical_start(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if lexbor_str_res_map_hex[*data as usize] as ::core::ffi::c_int
         != LEXBOR_STR_RES_SLIP
     {
@@ -81893,12 +81960,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical_start(
         (*tkz).state = (*tkz).state_return;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_decimal_start(
+extern "C" fn lxb_html_tokenizer_state_char_ref_decimal_start(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if lexbor_str_res_map_num[*data as usize] as ::core::ffi::c_int
         != LEXBOR_STR_RES_SLIP
     {
@@ -81915,12 +81984,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_decimal_start(
         (*tkz).state = (*tkz).state_return;
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical(
+extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     while data != end {
         if lexbor_str_res_map_hex[*data as usize] as ::core::ffi::c_int
             == LEXBOR_STR_RES_SLIP
@@ -81944,12 +82015,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical(
         data = data.offset(1);
     }
     return data;
+    }
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_decimal(
+extern "C" fn lxb_html_tokenizer_state_char_ref_decimal(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     while data != end {
         if lexbor_str_res_map_num[*data as usize] as ::core::ffi::c_int
             == LEXBOR_STR_RES_SLIP
@@ -81973,12 +82046,14 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_decimal(
         data = data.offset(1);
     }
     return data;
+    }
 }
-unsafe fn lxb_html_tokenizer_state_char_ref_numeric_end(
+fn lxb_html_tokenizer_state_char_ref_numeric_end(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut start: *mut lxb_char_t = (*tkz).start.offset((*tkz).entity_start as isize)
         as *mut lxb_char_t;
     if start.offset(4 as ::core::ffi::c_int as isize) > (*tkz).end as *mut lxb_char_t {
@@ -82066,11 +82141,13 @@ unsafe fn lxb_html_tokenizer_state_char_ref_numeric_end(
         .offset(::core::mem::size_of::<[lxb_char_t; 4]>() as usize as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
     return data;
+    }
 }
-unsafe fn lxb_html_tokenizer_state_to_ascii_utf_8(
+fn lxb_html_tokenizer_state_to_ascii_utf_8(
     mut codepoint: size_t,
     mut data: *mut lxb_char_t,
 ) -> size_t {
+    unsafe {
     if codepoint <= 0x7f as size_t {
         *data.wrapping_offset(0 as ::core::ffi::c_int as isize) = codepoint as ::core::ffi::c_char
             as lxb_char_t;
@@ -82106,4 +82183,5 @@ unsafe fn lxb_html_tokenizer_state_to_ascii_utf_8(
         return 4 as size_t;
     }
     return 0 as size_t;
+    }
 }

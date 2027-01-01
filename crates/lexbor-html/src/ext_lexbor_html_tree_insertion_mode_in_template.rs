@@ -455,10 +455,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_html_tree_template_insertion_push(
+fn lxb_html_tree_template_insertion_push(
     mut tree: *mut lxb_html_tree_t,
     mut mode: lxb_html_tree_insertion_mode_f,
 ) -> lxb_status_t {
+    unsafe {
     let mut tmp_ins: *mut lxb_html_tree_template_insertion_t = ::core::ptr::null_mut::<
         lxb_html_tree_template_insertion_t,
     >();
@@ -469,11 +470,13 @@ unsafe fn lxb_html_tree_template_insertion_push(
     }
     (*tmp_ins).mode = mode;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_template_insertion_pop(
+fn lxb_html_tree_template_insertion_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_html_tree_insertion_mode_f {
+    unsafe {
     let mut tmp_ins: *mut lxb_html_tree_template_insertion_t = ::core::ptr::null_mut::<
         lxb_html_tree_template_insertion_t,
     >();
@@ -483,12 +486,14 @@ unsafe fn lxb_html_tree_template_insertion_pop(
         return None;
     }
     return (*tmp_ins).mode;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_template_ct(
+fn lxb_html_tree_insertion_mode_in_template_ct(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_template_insertion_pop(tree);
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
@@ -505,12 +510,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_ct(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_template_col(
+fn lxb_html_tree_insertion_mode_in_template_col(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_template_insertion_pop(tree);
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
@@ -527,12 +534,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_col(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_template_tr(
+fn lxb_html_tree_insertion_mode_in_template_tr(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_template_insertion_pop(tree);
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
@@ -549,12 +558,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_tr(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_template_tdth(
+fn lxb_html_tree_insertion_mode_in_template_tdth(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_template_insertion_pop(tree);
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
@@ -571,12 +582,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_tdth(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_template_end_of_file(
+fn lxb_html_tree_insertion_mode_in_template_end_of_file(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     node = lxb_html_tree_open_elements_find(
         tree,
@@ -602,12 +615,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_end_of_file(
     lxb_html_tree_template_insertion_pop(tree);
     lxb_html_tree_reset_insertion_mode_appropriately(tree);
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_template_anything_else(
+fn lxb_html_tree_insertion_mode_in_template_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     lxb_html_tree_template_insertion_pop(tree);
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
@@ -624,6 +639,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_anything_else(
            ,
     );
     return false_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_in_template(

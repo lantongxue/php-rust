@@ -478,9 +478,10 @@ use php_zend_helpers::zend_string_realloc;
 use php_zend_helpers::zend_string_release_ex;
 
 #[inline]
-unsafe fn php_is_stream_path(
+fn php_is_stream_path(
     mut filename: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     p = filename;
     while *p as ::core::ffi::c_int >= 'a' as i32
@@ -502,6 +503,7 @@ unsafe fn php_is_stream_path(
             == '/' as i32
         && *p.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32;
+    }
 }
 pub const DOM_DOCUMENT_MALFORMED: xmlDocPtr = -(1 as ::core::ffi::c_int) as xmlDocPtr;
 use php_zend_helpers::smart_str_falloc;
@@ -526,10 +528,11 @@ use php_dom_helpers::php_dom_get_private_data;
 
 use php_dom_helpers::php_dom_next_in_tree_order;
 
-unsafe fn check_options_validity(
+fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,
 ) -> bool {
+    unsafe {
     let VALID_OPTIONS: zend_long = crate::dom_core::XML_VALID_OPTIONS as zend_long;
     if !crate::dom_core::options_valid(options as i64, VALID_OPTIONS as i64) {
         zend_argument_value_error(
@@ -540,6 +543,7 @@ unsafe fn check_options_validity(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub fn dom_mark_namespaces_as_attributes_too(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
@@ -620,11 +624,12 @@ pub fn zim_Dom_XMLDocument_createEmpty(
     };
     }
 }
-unsafe fn load_from_helper(
+fn load_from_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut source: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -775,6 +780,7 @@ unsafe fn load_from_helper(
     );
     dom_set_xml_class((*intern).document);
     dom_document_convert_to_modern((*intern).document, lxml_doc);
+    }
 }
 pub fn dom_document_convert_to_modern(
     mut document: *mut php_libxml_ref_obj,
@@ -809,22 +815,25 @@ pub fn zim_Dom_XMLDocument_createFromFile(
     }
 }
 use crate::ext_dom_inner_outer_html_mixin::dom_write_smart_str as php_new_dom_write_smart_str;
-unsafe fn get_private_data_from_node(
+fn get_private_data_from_node(
     mut node: xmlNodePtr,
 ) -> *mut php_dom_private_data {
+    unsafe {
     let mut intern: *mut dom_object = php_dom_object_get_data(node);
     return if php_zend_type_core::ptr_is_present(intern.is_null()) {
         php_dom_get_private_data(intern) as *mut php_dom_private_data
     } else {
         ::core::ptr::null_mut::<php_dom_private_data>()
     };
+    }
 }
-unsafe fn php_new_dom_dump_node_to_str_ex(
+fn php_new_dom_dump_node_to_str_ex(
     mut node: xmlNodePtr,
     mut options: ::core::ffi::c_int,
     mut format: bool,
     mut encoding: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut str: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -875,39 +884,45 @@ unsafe fn php_new_dom_dump_node_to_str_ex(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return smart_str_extract(&raw mut str);
+    }
 }
-unsafe extern "C" fn php_new_dom_dump_node_to_str(
+extern "C" fn php_new_dom_dump_node_to_str(
     mut doc: xmlDocPtr,
     mut node: xmlNodePtr,
     mut format: bool,
     mut encoding: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     return php_new_dom_dump_node_to_str_ex(
         node,
         0 as ::core::ffi::c_int,
         format,
         encoding,
     );
+    }
 }
-unsafe extern "C" fn php_new_dom_dump_doc_to_str(
+extern "C" fn php_new_dom_dump_doc_to_str(
     mut doc: xmlDocPtr,
     mut options: ::core::ffi::c_int,
     mut encoding: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     return php_new_dom_dump_node_to_str_ex(
         doc as xmlNodePtr,
         options,
         php_zend_type_core::flags_any_set(options, XML_SAVE_FORMAT as ::core::ffi::c_int),
         encoding,
     );
+    }
 }
-pub unsafe extern "C" fn php_new_dom_dump_node_to_file(
+pub extern "C" fn php_new_dom_dump_node_to_file(
     mut filename: *const ::core::ffi::c_char,
     mut doc: xmlDocPtr,
     mut node: xmlNodePtr,
     mut format: bool,
     mut encoding: *const ::core::ffi::c_char,
 ) -> zend_long {
+    unsafe {
     let mut handler: xmlCharEncodingHandlerPtr = xmlFindCharEncodingHandler(encoding);
     let mut out: xmlOutputBufferPtr = xmlOutputBufferCreateFilename(
         filename,
@@ -946,13 +961,15 @@ pub unsafe extern "C" fn php_new_dom_dump_node_to_file(
     } else {
         offset as zend_long
     };
+    }
 }
-unsafe extern "C" fn php_new_dom_dump_doc_to_file(
+extern "C" fn php_new_dom_dump_doc_to_file(
     mut filename: *const ::core::ffi::c_char,
     mut doc: xmlDocPtr,
     mut format: bool,
     mut encoding: *const ::core::ffi::c_char,
 ) -> zend_long {
+    unsafe {
     return php_new_dom_dump_node_to_file(
         filename,
         doc,
@@ -960,6 +977,7 @@ unsafe extern "C" fn php_new_dom_dump_doc_to_file(
         format,
         encoding,
     );
+    }
 }
 static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_libxml_document_handlers> = php_zend_helpers::SyncStatic({
     php_libxml_document_handlers {

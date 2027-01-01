@@ -488,34 +488,42 @@ fn lxb_html_tokenizer_keep_duplicate_set(
     };
 }
 #[inline]
-unsafe fn lxb_html_document_is_original(
+fn lxb_html_document_is_original(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
+    unsafe {
     return (*(document as *mut lxb_dom_node_t)).owner_document
         == &raw mut (*document).dom_document;
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_begin(
+fn lxb_html_tree_begin(
     mut tree: *mut lxb_html_tree_t,
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
+    unsafe {
     (*tree).document = document;
     return lxb_html_tokenizer_begin((*tree).tkz_ref);
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_chunk(
+fn lxb_html_tree_chunk(
     mut tree: *mut lxb_html_tree_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_html_tokenizer_chunk((*tree).tkz_ref, html, size);
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_end(mut tree: *mut lxb_html_tree_t) -> lxb_status_t {
+fn lxb_html_tree_end(mut tree: *mut lxb_html_tree_t) -> lxb_status_t {
+    unsafe {
     if (*(*tree).document).done.is_some() {
         (*(*tree).document).done.expect("non-null function pointer")((*tree).document);
     }
     return lxb_html_tokenizer_end((*tree).tkz_ref);
+    }
 }
 #[inline]
 fn lxb_html_tree_scripting(tree: &lxb_html_tree_t) -> bool {
@@ -550,17 +558,20 @@ fn lxb_html_parser_state(
 
 
 #[inline]
-unsafe fn lxb_html_tree_open_elements_push(
+fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
+    unsafe {
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    }
 }
 #[inline]
-unsafe fn lxb_html_tree_template_insertion_push(
+fn lxb_html_tree_template_insertion_push(
     mut tree: *mut lxb_html_tree_t,
     mut mode: lxb_html_tree_insertion_mode_f,
 ) -> lxb_status_t {
+    unsafe {
     let mut tmp_ins: *mut lxb_html_tree_template_insertion_t = ::core::ptr::null_mut::<
         lxb_html_tree_template_insertion_t,
     >();
@@ -571,6 +582,7 @@ unsafe fn lxb_html_tree_template_insertion_push(
     }
     (*tmp_ins).mode = mode;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_parser_create() -> *mut lxb_html_parser_t {
@@ -830,9 +842,10 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_end(
     (*parser).state = LXB_HTML_PARSER_STATE_END;
     return (*parser).root;
 }
-unsafe fn lxb_html_parse_fragment_chunk_destroy(
+fn lxb_html_parse_fragment_chunk_destroy(
     mut parser: *mut lxb_html_parser_t,
 ) {
+    unsafe {
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     if php_zend_type_core::ptr_is_present((*parser).form.is_null()) {
         lxb_html_form_element_interface_destroy(
@@ -856,6 +869,7 @@ unsafe fn lxb_html_parse_fragment_chunk_destroy(
         }
         lxb_html_document_interface_destroy((*(*parser).tree).document);
         (*(*parser).tree).document = ::core::ptr::null_mut::<lxb_html_document_t>();
+    }
     }
 }
 #[no_mangle]

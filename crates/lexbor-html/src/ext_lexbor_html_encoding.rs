@@ -69,12 +69,14 @@ use php_lexbor_helpers::lexbor_array_obj_length;
 
 
 #[inline]
-unsafe fn lxb_html_encoding_meta_entry(
+fn lxb_html_encoding_meta_entry(
     mut em: *mut lxb_html_encoding_t,
     mut idx: size_t,
 ) -> *mut lxb_html_encoding_entry_t {
+    unsafe {
     return lexbor_array_obj_get(&raw mut (*em).result, idx)
         as *mut lxb_html_encoding_entry_t;
+    }
 }
 
 #[inline]
@@ -85,10 +87,11 @@ fn lxb_html_encoding_meta_result(
 }
 
 #[inline]
-unsafe fn lxb_html_encoding_skip_spaces(
+fn lxb_html_encoding_skip_spaces(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     while data < end {
         match *data as ::core::ffi::c_int {
             9 | 10 | 12 | 13 | 32 => {}
@@ -97,12 +100,14 @@ unsafe fn lxb_html_encoding_skip_spaces(
         data = data.wrapping_offset(1);
     }
     return end;
+    }
 }
 #[inline]
-unsafe fn lxb_html_encoding_skip_name(
+fn lxb_html_encoding_skip_name(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     while data < end {
         match *data as ::core::ffi::c_int {
             9 | 10 | 12 | 13 | 32 | 62 => return data,
@@ -111,12 +116,14 @@ unsafe fn lxb_html_encoding_skip_name(
         data = data.wrapping_offset(1);
     }
     return end;
+    }
 }
 #[inline]
-unsafe fn lxb_html_encoding_tag_end(
+fn lxb_html_encoding_tag_end(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     data = memchr(
         data as *const ::core::ffi::c_void,
         '>' as i32,
@@ -126,6 +133,7 @@ unsafe fn lxb_html_encoding_tag_end(
         return end;
     }
     return data.offset(1 as ::core::ffi::c_int as isize);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_encoding_init(
@@ -282,11 +290,12 @@ pub unsafe extern "C" fn lxb_html_encoding_determine(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe fn lxb_html_encoding_meta(
+fn lxb_html_encoding_meta(
     mut em: *mut lxb_html_encoding_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut len: size_t = 0;
     let mut cur: size_t = 0;
@@ -419,6 +428,7 @@ unsafe fn lxb_html_encoding_meta(
         }
     }
     return data;
+    }
 }
 pub fn lxb_html_encoding_content(
     mut data: *const lxb_char_t,
@@ -511,7 +521,7 @@ pub fn lxb_html_encoding_content(
     return name;
     }
 }
-unsafe fn lxb_html_get_attribute(
+fn lxb_html_get_attribute(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut name: *mut *const lxb_char_t,
@@ -519,6 +529,7 @@ unsafe fn lxb_html_get_attribute(
     mut value: *mut *const lxb_char_t,
     mut value_end: *mut *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut current_block: u64;
     let mut ch: lxb_char_t = 0;
     *name = ::core::ptr::null::<lxb_char_t>();
@@ -642,6 +653,7 @@ unsafe fn lxb_html_get_attribute(
     }
     *value = ::core::ptr::null::<lxb_char_t>();
     return data;
+    }
 }
 
 

@@ -422,10 +422,12 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_array_get;
 
 #[inline]
-pub(crate) unsafe fn lxb_html_tree_open_elements_first(
+pub(crate) fn lxb_html_tree_open_elements_first(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     return lexbor_array_get((*tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_after_body(

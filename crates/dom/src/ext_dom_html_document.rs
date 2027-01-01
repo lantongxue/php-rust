@@ -999,23 +999,27 @@ use php_dom_helpers::php_dom_get_private_data;
 use php_dom_helpers::php_dom_next_in_tree_order;
 
 #[inline]
-unsafe fn lexbor_array_obj_get(
+fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if idx >= (*array).length {
         return NULL_0;
     }
     return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lxb_html_encoding_meta_entry(
+fn lxb_html_encoding_meta_entry(
     mut em: *mut lxb_html_encoding_t,
     mut idx: size_t,
 ) -> *mut lxb_html_encoding_entry_t {
+    unsafe {
     return lexbor_array_obj_get(&raw mut (*em).result, idx)
         as *mut lxb_html_encoding_entry_t;
+    }
 }
 pub fn dom_modern_document_implementation_read(
     mut obj: *mut dom_object,
@@ -1039,9 +1043,10 @@ pub fn dom_modern_document_implementation_read(
     return SUCCESS;
     }
 }
-unsafe fn dom_decoding_encoding_ctx_init(
+fn dom_decoding_encoding_ctx_init(
     mut ctx: *mut dom_decoding_encoding_ctx,
 ) {
+    unsafe {
     (*ctx).encode_data = lxb_encoding_data(LXB_ENCODING_UTF_8);
     (*ctx).decode_data = (*ctx).encode_data;
     (*ctx).fast_path = true_0 != 0;
@@ -1071,6 +1076,7 @@ unsafe fn dom_decoding_encoding_ctx_init(
         &raw const fresh0,
         LXB_ENCODING_REPLACEMENT_BUFFER_LEN as size_t,
     );
+    }
 }
 fn dom_lexbor_tokenizer_error_code_to_string(
     mut id: lxb_html_tokenizer_error_id_t,
@@ -1411,11 +1417,12 @@ fn dom_reset_line_column_cache(cache: &mut dom_line_column_cache) {
     (*cache).last_column = 1 as size_t;
     (*cache).last_offset = 0 as size_t;
 }
-unsafe fn dom_find_line_and_column_using_cache(
+fn dom_find_line_and_column_using_cache(
     mut application_data: *const dom_lexbor_libxml2_bridge_application_data,
     mut cache: *mut dom_line_column_cache,
     mut offset: size_t,
 ) {
+    unsafe {
     offset = offset.wrapping_sub((*application_data).current_total_offset);
     if offset > (*application_data).current_input_length {
         offset = (*application_data).current_input_length;
@@ -1457,12 +1464,14 @@ unsafe fn dom_find_line_and_column_using_cache(
     (*cache).last_column = last_column;
     (*cache).last_line = last_line;
     (*cache).last_offset = last_offset;
+    }
 }
-unsafe fn dom_lexbor_libxml2_bridge_tokenizer_error_reporter(
+fn dom_lexbor_libxml2_bridge_tokenizer_error_reporter(
     mut application_data_voidptr: *mut ::core::ffi::c_void,
     mut error: *mut lxb_html_tokenizer_error_t,
     mut offset: size_t,
 ) {
+    unsafe {
     let mut application_data: *mut dom_lexbor_libxml2_bridge_application_data = application_data_voidptr
         as *mut dom_lexbor_libxml2_bridge_application_data;
     dom_find_line_and_column_using_cache(
@@ -1481,14 +1490,16 @@ unsafe fn dom_lexbor_libxml2_bridge_tokenizer_error_reporter(
         (*application_data).cache_tokenizer.last_line,
         (*application_data).cache_tokenizer.last_column,
     );
+    }
 }
-unsafe fn dom_lexbor_libxml2_bridge_tree_error_reporter(
+fn dom_lexbor_libxml2_bridge_tree_error_reporter(
     mut application_data_voidptr: *mut ::core::ffi::c_void,
     mut error: *mut lxb_html_tree_error_t,
     mut line: size_t,
     mut column: size_t,
     mut len: size_t,
 ) {
+    unsafe {
     let mut application_data: *mut dom_lexbor_libxml2_bridge_application_data = application_data_voidptr
         as *mut dom_lexbor_libxml2_bridge_application_data;
     if php_zend_type_core::value_is_one(line)
@@ -1525,11 +1536,13 @@ unsafe fn dom_lexbor_libxml2_bridge_tree_error_reporter(
             column.wrapping_add(len).wrapping_sub(1 as size_t),
         );
     };
+    }
 }
-unsafe fn dom_search_child(
+fn dom_search_child(
     mut parent: xmlNodePtr,
     mut searching_for: *const ::core::ffi::c_char,
 ) -> xmlNodePtr {
+    unsafe {
     let mut node: xmlNodePtr = (*parent).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uint
@@ -1542,11 +1555,13 @@ unsafe fn dom_search_child(
         node = (*node).next as xmlNodePtr;
     }
     return ::core::ptr::null_mut::<xmlNode>();
+    }
 }
-unsafe fn dom_place_remove_element_and_hoist_children(
+fn dom_place_remove_element_and_hoist_children(
     mut parent: xmlNodePtr,
     mut searching_for: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut node: xmlNodePtr = dom_search_child(parent, searching_for);
     if php_zend_type_core::ptr_is_present(node.is_null()) {
         xmlUnlinkNode(node);
@@ -1558,12 +1573,14 @@ unsafe fn dom_place_remove_element_and_hoist_children(
         }
         xmlFreeNode(node);
     }
+    }
 }
-unsafe fn dom_post_process_html5_loading(
+fn dom_post_process_html5_loading(
     mut lxml_doc: xmlDocPtr,
     mut options: zend_long,
     mut observations: *const lexbor_libxml2_bridge_extracted_observations,
 ) {
+    unsafe {
     if options & HTML_PARSE_NOIMPLIED as ::core::ffi::c_int as zend_long != 0 {
         let mut html_node: xmlNodePtr = dom_search_child(
             lxml_doc as xmlNodePtr,
@@ -1588,11 +1605,13 @@ unsafe fn dom_post_process_html5_loading(
             );
         }
     }
+    }
 }
-unsafe fn dom_determine_encoding(
+fn dom_determine_encoding(
     mut source: *const ::core::ffi::c_char,
     mut source_len: size_t,
 ) -> dom_character_encoding_data {
+    unsafe {
     let mut entry: *mut lxb_html_encoding_entry_t = ::core::ptr::null_mut::<
         lxb_html_encoding_entry_t,
     >();
@@ -1674,13 +1693,15 @@ unsafe fn dom_determine_encoding(
     result.encoding_data = lxb_encoding_data(LXB_ENCODING_UTF_8);
     result.bom_shift = 0 as size_t;
     return result;
+    }
 }
-unsafe fn dom_setup_parser_encoding_manually(
+fn dom_setup_parser_encoding_manually(
     mut buf_start: *const lxb_char_t,
     mut encoding_data: *const lxb_encoding_data_t,
     mut decoding_encoding_ctx: *mut dom_decoding_encoding_ctx,
     mut application_data: *mut dom_lexbor_libxml2_bridge_application_data,
 ) {
+    unsafe {
     static replacement_codepoint: lxb_codepoint_t = LXB_ENCODING_REPLACEMENT_CODEPOINT
         as ::core::ffi::c_int as lxb_codepoint_t;
     (*decoding_encoding_ctx).decode_data = encoding_data;
@@ -1711,13 +1732,15 @@ unsafe fn dom_setup_parser_encoding_manually(
             ::core::ffi::c_char,
         >();
     };
+    }
 }
-unsafe fn dom_setup_parser_encoding_implicitly(
+fn dom_setup_parser_encoding_implicitly(
     mut buf_ref: *mut *const lxb_char_t,
     mut read: *mut size_t,
     mut decoding_encoding_ctx: *mut dom_decoding_encoding_ctx,
     mut application_data: *mut dom_lexbor_libxml2_bridge_application_data,
 ) {
+    unsafe {
     let mut buf_start: *const ::core::ffi::c_char = *buf_ref
         as *const ::core::ffi::c_char;
     let mut dom_encoding_data: dom_character_encoding_data = dom_determine_encoding(
@@ -1732,8 +1755,9 @@ unsafe fn dom_setup_parser_encoding_implicitly(
         decoding_encoding_ctx,
         application_data,
     );
+    }
 }
-unsafe fn dom_process_parse_chunk(
+fn dom_process_parse_chunk(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,
     mut parser: *mut lxb_html_parser_t,
@@ -1743,6 +1767,7 @@ unsafe fn dom_process_parse_chunk(
     mut tokenizer_error_offset: *mut size_t,
     mut tree_error_offset: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut application_data: *mut dom_lexbor_libxml2_bridge_application_data = (*ctx)
         .application_data as *mut dom_lexbor_libxml2_bridge_application_data;
     (*application_data).current_input_length = input_buffer_length;
@@ -1777,12 +1802,14 @@ unsafe fn dom_process_parse_chunk(
         .wrapping_add(input_buffer_length);
     (*application_data).cache_tokenizer.last_offset = 0 as size_t;
     return true_0 != 0;
+    }
 }
 #[inline(always)]
-unsafe fn dom_seek_utf8_non_ascii(
+fn dom_seek_utf8_non_ascii(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     while (*data).offset(::core::mem::size_of::<size_t>() as usize as isize) <= end {
         let mut bytes: size_t = 0;
         memcpy(
@@ -1802,8 +1829,9 @@ unsafe fn dom_seek_utf8_non_ascii(
         *data = (*data).offset(1);
     }
     return true_0 != 0;
+    }
 }
-unsafe fn dom_decode_encode_fast_path(
+fn dom_decode_encode_fast_path(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,
     mut parser: *mut lxb_html_parser_t,
@@ -1813,6 +1841,7 @@ unsafe fn dom_decode_encode_fast_path(
     mut tokenizer_error_offset: *mut size_t,
     mut tree_error_offset: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut last_output: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut current_block: u64;
     let mut buf_ref: *const lxb_char_t = *buf_ref_ref;
@@ -1953,8 +1982,9 @@ unsafe fn dom_decode_encode_fast_path(
     }
     *buf_ref_ref = buf_ref;
     return false_0 != 0;
+    }
 }
-unsafe fn dom_decode_encode_slow_path(
+fn dom_decode_encode_slow_path(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,
     mut parser: *mut lxb_html_parser_t,
@@ -1964,6 +1994,7 @@ unsafe fn dom_decode_encode_slow_path(
     mut tokenizer_error_offset: *mut size_t,
     mut tree_error_offset: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut buf_ref: *const lxb_char_t = *buf_ref_ref;
     let mut decode_status: lexbor_status_t = LXB_STATUS_OK;
@@ -2037,8 +2068,9 @@ unsafe fn dom_decode_encode_slow_path(
             return true_0 != 0;
         }
     };
+    }
 }
-unsafe fn dom_parse_decode_encode_step(
+fn dom_parse_decode_encode_step(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,
     mut parser: *mut lxb_html_parser_t,
@@ -2048,6 +2080,7 @@ unsafe fn dom_parse_decode_encode_step(
     mut tokenizer_error_offset: *mut size_t,
     mut tree_error_offset: *mut size_t,
 ) -> bool {
+    unsafe {
     if (*decoding_encoding_ctx).fast_path {
         return dom_decode_encode_fast_path(
             ctx,
@@ -2071,8 +2104,9 @@ unsafe fn dom_parse_decode_encode_step(
             tree_error_offset,
         )
     };
+    }
 }
-unsafe fn dom_parse_decode_encode_finish(
+fn dom_parse_decode_encode_finish(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,
     mut parser: *mut lxb_html_parser_t,
@@ -2080,6 +2114,7 @@ unsafe fn dom_parse_decode_encode_finish(
     mut tokenizer_error_offset: *mut size_t,
     mut tree_error_offset: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_encoding_decode_finish(&raw mut (*decoding_encoding_ctx).decode);
     let mut decoding_buffer_size: size_t = lxb_encoding_decode_buf_used(
@@ -2116,11 +2151,13 @@ unsafe fn dom_parse_decode_encode_finish(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn check_options_validity(
+fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,
 ) -> bool {
+    unsafe {
     let VALID_OPTIONS: zend_long = crate::dom_core::HTML_VALID_OPTIONS as zend_long;
     if !crate::dom_core::options_valid(options as i64, VALID_OPTIONS as i64) {
         zend_argument_value_error(
@@ -2131,6 +2168,7 @@ unsafe fn check_options_validity(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub fn zim_Dom_HTMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
@@ -2184,13 +2222,15 @@ pub fn zim_Dom_HTMLDocument_createEmpty(
     };
     }
 }
-unsafe fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
+fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
+    unsafe {
     if options & XML_PARSE_NOERROR as ::core::ffi::c_int as zend_long != 0 {
         return false_0 != 0;
     }
     return php_zend_type_core::value_is_nonzero(php_libxml_uses_internal_errors() as ::core::ffi::c_int)
         || ((*executor_globals.as_ptr()).error_reporting
             | (*executor_globals.as_ptr()).user_error_handler_error_reporting) & E_WARNING != 0;
+    }
 }
 pub fn zim_Dom_HTMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
@@ -2897,19 +2937,22 @@ pub fn zim_Dom_HTMLDocument_createFromFile(
     }
     }
 }
-unsafe fn dom_write_output_smart_str(
+fn dom_write_output_smart_str(
     mut ctx: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut size: size_t,
 ) -> zend_result {
+    unsafe {
     smart_str_appendl(ctx as *mut smart_str, buf, size);
     return SUCCESS;
+    }
 }
-unsafe fn dom_write_output_stream(
+fn dom_write_output_stream(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_result {
+    unsafe {
     let mut stream: *mut php_stream = application_data as *mut php_stream;
     if (_php_stream_write(stream, buf, len) < 0 as ssize_t) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -2917,12 +2960,14 @@ unsafe fn dom_write_output_stream(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn dom_saveHTML_write_string_len_utf8_output(
+fn dom_saveHTML_write_string_len_utf8_output(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_result {
+    unsafe {
     let mut output: *mut dom_output_ctx = application_data as *mut dom_output_ctx;
     (*(*output).decode).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     let mut buf_ref: *const lxb_char_t = buf as *const lxb_char_t;
@@ -2989,18 +3034,22 @@ unsafe fn dom_saveHTML_write_string_len_utf8_output(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn dom_saveHTML_write_string_utf8_output(
+fn dom_saveHTML_write_string_utf8_output(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     return dom_saveHTML_write_string_len_utf8_output(application_data, buf, strlen(buf));
+    }
 }
-unsafe fn dom_saveHTML_write_string_len(
+fn dom_saveHTML_write_string_len(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_result {
+    unsafe {
     let mut output: *mut dom_output_ctx = application_data as *mut dom_output_ctx;
     let mut decode_status: lxb_status_t = 0;
     let mut encode_status: lxb_status_t = 0;
@@ -3048,19 +3097,23 @@ unsafe fn dom_saveHTML_write_string_len(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn dom_saveHTML_write_string(
+fn dom_saveHTML_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     return dom_saveHTML_write_string_len(application_data, buf, strlen(buf));
+    }
 }
-unsafe fn dom_common_save(
+fn dom_common_save(
     mut output_ctx: *mut dom_output_ctx,
     mut intern: *mut dom_object,
     mut docp: *const xmlDoc,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     let mut decoding_data: *const lxb_encoding_data_t = lxb_encoding_data(
         LXB_ENCODING_UTF_8,
     );
@@ -3223,6 +3276,7 @@ unsafe fn dom_common_save(
         }
     }
     return SUCCESS;
+    }
 }
 pub fn zim_Dom_HTMLDocument_saveHtmlFile(
     mut execute_data: *mut zend_execute_data,
@@ -3416,10 +3470,11 @@ pub fn dom_html_document_encoding_write(
     return SUCCESS;
     }
 }
-unsafe fn dom_html_document_element_read_raw(
+fn dom_html_document_element_read_raw(
     mut docp: *const xmlDoc,
     mut accept: php_zend_layout::OptRustFn1<*const xmlChar, bool>,
 ) -> xmlNodePtr {
+    unsafe {
     let mut root: *const xmlNode = xmlDocGetRootElement(docp) as *const xmlNode;
     if php_zend_type_core::ptr_is_absent(root.is_null())
         || !(php_dom_ns_is_fast(root, *php_dom_ns_is_html_magic_token)
@@ -3445,6 +3500,7 @@ unsafe fn dom_html_document_element_read_raw(
         cur = (*cur).next as xmlNodePtr;
     }
     return ::core::ptr::null_mut::<xmlNode>();
+    }
 }
 pub fn dom_html_document_element_read_helper(
     mut obj: *mut dom_object,
@@ -3465,7 +3521,8 @@ pub fn dom_html_document_element_read_helper(
     return SUCCESS;
     }
 }
-unsafe fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
+fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
+    unsafe {
     return xmlStrEqual(
         name,
         b"body\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
@@ -3474,12 +3531,15 @@ unsafe fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
             name,
             b"frameset\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
         ) != 0;
+    }
 }
-unsafe fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
+fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
+    unsafe {
     return xmlStrEqual(
         name,
         b"head\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0;
+    }
 }
 pub fn dom_html_document_body_read(
     mut obj: *mut dom_object,
@@ -3566,9 +3626,10 @@ pub fn dom_html_document_body_write(
     return FAILURE;
     }
 }
-unsafe fn dom_get_child_text_content(
+fn dom_get_child_text_content(
     mut node: *const xmlNode,
 ) -> *mut zend_string {
+    unsafe {
     let mut content: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -3589,8 +3650,10 @@ unsafe fn dom_get_child_text_content(
         text = (*text).next;
     }
     return smart_str_extract(&raw mut content);
+    }
 }
-unsafe fn dom_get_title_element(mut doc: *const xmlDoc) -> xmlNodePtr {
+fn dom_get_title_element(mut doc: *const xmlDoc) -> xmlNodePtr {
+    unsafe {
     let mut node: xmlNodePtr = (*doc).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uint
@@ -3612,8 +3675,10 @@ unsafe fn dom_get_title_element(mut doc: *const xmlDoc) -> xmlNodePtr {
         );
     }
     return node;
+    }
 }
-unsafe fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
+fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
+    unsafe {
     let mut cur: xmlNodePtr = (*svg).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(cur.is_null()) {
         if (*cur).type_0 as ::core::ffi::c_uint
@@ -3630,6 +3695,7 @@ unsafe fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
         cur = (*cur).next as xmlNodePtr;
     }
     return cur;
+    }
 }
 pub fn dom_html_document_title_read(
     mut obj: *mut dom_object,
@@ -3682,17 +3748,19 @@ pub fn dom_html_document_title_read(
     return SUCCESS;
     }
 }
-unsafe fn dom_string_replace_all(
+fn dom_string_replace_all(
     mut docp: xmlDocPtr,
     mut element: xmlNodePtr,
     mut zv: *mut zval,
 ) {
+    unsafe {
     dom_remove_all_children(element);
     let mut text: *mut xmlNode = xmlNewDocText(
         docp as *const xmlDoc,
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char as *mut xmlChar,
     ) as *mut xmlNode;
     xmlAddChild(element, text as xmlNodePtr);
+    }
 }
 pub fn dom_html_document_title_write(
     mut obj: *mut dom_object,
@@ -3799,12 +3867,13 @@ pub const LXB_ENCODING_REPLACEMENT_BYTES: *mut lxb_char_t = b"\xEF\xBF\xBD\0"
 pub const LXB_ENCODING_REPLACEMENT_BUFFER_LEN: ::core::ffi::c_int = 1
     as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_encoding_encode_init(
+fn lxb_encoding_encode_init(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
     mut buffer_out: *mut lxb_char_t,
     mut buffer_length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -3817,17 +3886,20 @@ unsafe fn lxb_encoding_encode_init(
     (*encode).buffer_length = buffer_length;
     (*encode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_encode_finish(
+fn lxb_encoding_encode_finish(
     mut encode: *mut lxb_encoding_encode_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*(*encode).encoding_data).encoding as ::core::ffi::c_uint
         == LXB_ENCODING_ISO_2022_JP as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return lxb_encoding_encode_iso_2022_jp_eof(encode);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_encode_buf_used_set(encode: &mut lxb_encoding_encode_t, mut buffer_used: size_t) {
@@ -3838,24 +3910,27 @@ fn lxb_encoding_encode_buf_used(encode: &lxb_encoding_encode_t) -> size_t {
     return encode.buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_replace_set(
+fn lxb_encoding_encode_replace_set(
     mut encode: *mut lxb_encoding_encode_t,
     mut replace: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*encode).buffer_out.is_null()) || (*encode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
     (*encode).replace_to = replace;
     (*encode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_decode_buf_add_to(
+fn lxb_encoding_decode_buf_add_to(
     mut decode: *mut lxb_encoding_decode_t,
     mut data: *const lxb_codepoint_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*decode).buffer_used.wrapping_add(length) > (*decode).buffer_length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
@@ -3867,14 +3942,16 @@ unsafe fn lxb_encoding_decode_buf_add_to(
     );
     (*decode).buffer_used = (*decode).buffer_used.wrapping_add(length);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_decode_init(
+fn lxb_encoding_decode_init(
     mut decode: *mut lxb_encoding_decode_t,
     mut encoding_data: *const lxb_encoding_data_t,
     mut buffer_out: *mut lxb_codepoint_t,
     mut buffer_length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -3887,11 +3964,13 @@ unsafe fn lxb_encoding_decode_init(
     (*decode).buffer_length = buffer_length;
     (*decode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_decode_finish(
+fn lxb_encoding_decode_finish(
     mut decode: *mut lxb_encoding_decode_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if (*decode).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         if (*(*decode).encoding_data).encoding as ::core::ffi::c_uint
@@ -3915,6 +3994,7 @@ unsafe fn lxb_encoding_decode_finish(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_decode_buf_used_set(decode: &mut lxb_encoding_decode_t, mut buffer_used: size_t) {
@@ -3925,17 +4005,19 @@ fn lxb_encoding_decode_buf_used(decode: &lxb_encoding_decode_t) -> size_t {
     return decode.buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_replace_set(
+fn lxb_encoding_decode_replace_set(
     mut decode: *mut lxb_encoding_decode_t,
     mut replace: *const lxb_codepoint_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*decode).buffer_out.is_null()) || (*decode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
     (*decode).replace_to = replace;
     (*decode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub const LEXBOR_SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);

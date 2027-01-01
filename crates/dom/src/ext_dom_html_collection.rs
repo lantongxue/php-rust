@@ -359,10 +359,11 @@ use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-unsafe fn dom_html_collection_named_item(
+fn dom_html_collection_named_item(
     mut key: *mut zend_string,
     mut zobj: *mut zend_object,
 ) -> dom_named_item {
+    unsafe {
     let mut ret: dom_named_item = dom_named_item {
         context_intern: ::core::ptr::null_mut::<dom_object>(),
         node: ::core::ptr::null_mut::<xmlNode>(),
@@ -428,12 +429,14 @@ unsafe fn dom_html_collection_named_item(
         }
     }
     return ret;
+    }
 }
-unsafe fn dom_html_collection_named_item_into_zval(
+fn dom_html_collection_named_item_into_zval(
     mut return_value: *mut zval,
     mut key: *mut zend_string,
     mut zobj: *mut zend_object,
 ) {
+    unsafe {
     let mut named_item: dom_named_item = dom_html_collection_named_item(key, zobj);
     if php_zend_type_core::ptr_is_present(named_item.node.is_null()) {
         php_dom_create_object(named_item.node, return_value, named_item.context_intern);
@@ -441,6 +444,7 @@ unsafe fn dom_html_collection_named_item_into_zval(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
 pub fn zim_Dom_HTMLCollection_namedItem(
     mut execute_data: *mut zend_execute_data,

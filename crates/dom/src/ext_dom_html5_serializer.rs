@@ -222,10 +222,11 @@ pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHe
 pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
 pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type dom_html5_serialize_context = php_zend_layout::DomHtml5SerializeContext<zend_result, php_dom_private_data>;
-unsafe fn dom_html5_serialize_doctype(
+fn dom_html5_serialize_doctype(
     mut ctx: *mut dom_html5_serialize_context,
     mut dtd: *const xmlDtd,
 ) -> zend_result {
+    unsafe {
     if ((*ctx)
         .write_string_len
         .expect(
@@ -258,11 +259,13 @@ unsafe fn dom_html5_serialize_doctype(
         b">\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b">\0" as *const u8 as *const ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn dom_html5_serialize_comment(
+fn dom_html5_serialize_comment(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if ((*ctx)
         .write_string_len
         .expect(
@@ -297,11 +300,13 @@ unsafe fn dom_html5_serialize_comment(
         b"-->\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"-->\0" as *const u8 as *const ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn dom_html5_serialize_processing_instruction(
+fn dom_html5_serialize_processing_instruction(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if ((*ctx)
         .write_string_len
         .expect(
@@ -359,11 +364,13 @@ unsafe fn dom_html5_serialize_processing_instruction(
         b">\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b">\0" as *const u8 as *const ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn dom_html5_serialize_entity_ref(
+fn dom_html5_serialize_entity_ref(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if ((*ctx)
         .write_string_len
         .expect(
@@ -396,12 +403,14 @@ unsafe fn dom_html5_serialize_entity_ref(
         b";\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b";\0" as *const u8 as *const ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn dom_html5_escape_string(
+fn dom_html5_escape_string(
     mut ctx: *mut dom_html5_serialize_context,
     mut content: *const ::core::ffi::c_char,
     mut attribute_mode: bool,
 ) -> zend_result {
+    unsafe {
     let mut last_output: *const ::core::ffi::c_char = content;
     let mut mask: *const ::core::ffi::c_char = if attribute_mode as ::core::ffi::c_int
         != 0
@@ -570,11 +579,13 @@ unsafe fn dom_html5_escape_string(
         last_output,
         content.offset_from(last_output) as ::core::ffi::c_long as size_t,
     );
+    }
 }
-unsafe fn dom_html5_serialize_text_node(
+fn dom_html5_serialize_text_node(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*node).content.is_null()) {
         return SUCCESS;
     }
@@ -646,11 +657,13 @@ unsafe fn dom_html5_serialize_text_node(
         (*node).content as *const ::core::ffi::c_char,
         false_0 != 0,
     );
+    }
 }
-unsafe fn dom_html5_serialize_element_tag_name(
+fn dom_html5_serialize_element_tag_name(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*node).ns.is_null()) && !(*(*node).ns).prefix.is_null()
         && !(php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
             as ::core::ffi::c_int != 0
@@ -690,11 +703,13 @@ unsafe fn dom_html5_serialize_element_tag_name(
         .expect(
             "non-null function pointer",
         )((*ctx).application_data, (*node).name as *const ::core::ffi::c_char);
+    }
 }
-unsafe fn dom_html5_serialize_element_start(
+fn dom_html5_serialize_element_start(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if ((*ctx)
         .write_string_len
         .expect(
@@ -968,8 +983,10 @@ unsafe fn dom_html5_serialize_element_start(
         b">\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b">\0" as *const u8 as *const ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> bool {
+fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> bool {
+    unsafe {
     if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
         let mut name_length: size_t = strlen((*node).name as *const ::core::ffi::c_char);
         if dom_local_name_compare_ex(
@@ -1085,11 +1102,13 @@ unsafe fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> bool {
         }
     }
     return false_0 != 0;
+    }
 }
-unsafe fn dom_html5_serialize_element_end(
+fn dom_html5_serialize_element_end(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if !dom_html5_serializes_as_void(node) {
         if ((*ctx)
             .write_string_len
@@ -1121,12 +1140,14 @@ unsafe fn dom_html5_serialize_element_end(
         );
     }
     return SUCCESS;
+    }
 }
-unsafe fn dom_html5_serialize_node(
+fn dom_html5_serialize_node(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
     mut bound: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         match (*node).type_0 as ::core::ffi::c_uint {
             14 => {
@@ -1233,6 +1254,7 @@ unsafe fn dom_html5_serialize_node(
         }
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn dom_html5_serialize(
@@ -1298,18 +1320,20 @@ pub fn dom_html5_serialize_outer(
     }
 }
 #[inline(always)]
-pub(crate) unsafe fn dom_local_name_compare_ex(
+pub(crate) fn dom_local_name_compare_ex(
     mut node: *const xmlNode,
     mut tag: *const ::core::ffi::c_char,
     mut tag_length: size_t,
     mut name_length: size_t,
 ) -> bool {
+    unsafe {
     return name_length == tag_length
         && memcmp(
             (*node).name as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
             tag as *const ::core::ffi::c_void,
             name_length.wrapping_add(1 as size_t),
         ) == 0 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
