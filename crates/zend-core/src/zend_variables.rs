@@ -323,11 +323,14 @@ static zend_rc_dtor_func: php_zend_helpers::SyncStatic<[zend_rc_dtor_func_t; 12]
     ]
 });
 #[no_mangle]
-pub unsafe extern "C" fn rc_dtor_func(mut p: *mut zend_refcounted) {
+pub extern "C" fn rc_dtor_func(mut p: *mut zend_refcounted) {
+    unsafe {
     zend_rc_dtor_func[zval_gc_type((*p).gc.u.type_info) as usize]
         .expect("non-null function pointer")(p);
+    }
 }
-unsafe fn zend_reference_destroy(mut ref_0: *mut zend_reference) {
+fn zend_reference_destroy(mut ref_0: *mut zend_reference) {
+    unsafe {
     i_zval_ptr_dtor(&raw mut (*ref_0).val);
     if false {
         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
@@ -406,14 +409,18 @@ unsafe fn zend_reference_destroy(mut ref_0: *mut zend_reference) {
     } else {
         _efree(ref_0 as *mut ::core::ffi::c_void);
     };
+    }
 }
 fn zend_empty_destroy(mut ref_0: *mut zend_reference) {}
 #[no_mangle]
-pub unsafe extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
+pub extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
+    unsafe {
     i_zval_ptr_dtor(zval_ptr as *mut zval);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
+pub extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
+    unsafe {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t {
@@ -422,6 +429,7 @@ pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
         } else {
             gc_check_possible_root(ref_0);
         }
+    }
     }
 }
 pub fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
@@ -444,7 +452,8 @@ pub fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
+pub extern "C" fn zval_add_ref(mut p: *mut zval) {
+    unsafe {
     // pure-Rust line: decision in forbid zend-type-core.
     match crate::zend_type_core::add_ref_decision(
         crate::zend_type_core::TypeFlags::new((*p).u1.v.type_flags).is_nonzero(),
@@ -469,6 +478,7 @@ pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
         crate::zend_type_core::AddRefDecision::AddRef => {
             zval_addref_p(p as *mut zval);
         }
+    }
     }
 }
 pub fn zval_copy_ctor_func(mut zvalue: *mut zval) {

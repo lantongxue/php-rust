@@ -4304,7 +4304,7 @@ fn _zend_ssa_rename_op(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ssa_rename_op(
+pub extern "C" fn zend_ssa_rename_op(
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
     mut k: uint32_t,
@@ -4313,6 +4313,7 @@ pub unsafe extern "C" fn zend_ssa_rename_op(
     mut ssa_ops: *mut zend_ssa_op,
     mut var: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _zend_ssa_rename_op(
         op_array,
         opline,
@@ -4322,6 +4323,7 @@ pub unsafe extern "C" fn zend_ssa_rename_op(
         ssa_ops,
         var,
     );
+    }
 }
 fn zend_ssa_rename_in_block(
     mut op_array: *const zend_op_array,
@@ -5122,13 +5124,14 @@ fn zend_ssa_rename(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_build_ssa(
+pub extern "C" fn zend_build_ssa(
     mut arena: *mut *mut zend_arena,
     mut script: *const zend_script,
     mut op_array: *const zend_op_array,
     mut build_flags: uint32_t,
     mut ssa: *mut zend_ssa,
 ) -> zend_result {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut blocks: *mut zend_basic_block = (*ssa).cfg.blocks;
     let mut ssa_blocks: *mut zend_ssa_block = ::core::ptr::null_mut::<zend_ssa_block>();
@@ -5887,13 +5890,15 @@ pub unsafe extern "C" fn zend_build_ssa(
         _efree(dfg.tmp as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
+pub extern "C" fn zend_ssa_compute_use_def_chains(
     mut arena: *mut *mut zend_arena,
     mut op_array: *const zend_op_array,
     mut ssa: *mut zend_ssa,
 ) {
+    unsafe {
     let mut ssa_vars: *mut zend_ssa_var = ::core::ptr::null_mut::<zend_ssa_var>();
     let mut i: ::core::ffi::c_int = 0;
     if crate::zend_type_core::ptr_is_absent((*ssa).vars.is_null()) {
@@ -6069,6 +6074,7 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
             );
         }
         i += 1;
+    }
     }
 }
 pub fn zend_ssa_unlink_use_chain(

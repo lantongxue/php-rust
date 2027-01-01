@@ -747,9 +747,10 @@ fn zend_objects_check_stack_limit() -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn rebuild_object_properties_internal(
+pub extern "C" fn rebuild_object_properties_internal(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*zobj).properties.is_null()) {
         let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
         let mut ce: *mut zend_class_entry = (*zobj).ce as *mut zend_class_entry;
@@ -790,6 +791,7 @@ pub unsafe extern "C" fn rebuild_object_properties_internal(
         }
     }
     return (*zobj).properties;
+    }
 }
 pub fn zend_std_build_object_properties_array(
     mut zobj: *mut zend_object,
@@ -1417,11 +1419,12 @@ fn zend_wrong_offset(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_property_info(
+pub extern "C" fn zend_get_property_info(
     mut ce: *const zend_class_entry,
     mut member: *mut zend_string,
     mut silent: ::core::ffi::c_int,
 ) -> *mut _zend_property_info {
+    unsafe {
     let mut current_block: u64;
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -1522,6 +1525,7 @@ pub unsafe extern "C" fn zend_get_property_info(
         }
     }
     return ::core::ptr::null_mut::<_zend_property_info>();
+    }
 }
 pub fn zend_check_property_access(
     mut zobj: *const zend_object,
@@ -1589,9 +1593,10 @@ pub fn zend_check_property_access(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_asymmetric_property_has_set_access(
+pub extern "C" fn zend_asymmetric_property_has_set_access(
     mut prop_info: *const zend_property_info,
 ) -> bool {
+    unsafe {
     let mut scope: *const zend_class_entry = get_fake_or_executed_scope();
     if (*prop_info).ce == scope as *mut zend_class_entry {
         return true_0 != 0;
@@ -1600,6 +1605,7 @@ pub unsafe extern "C" fn zend_asymmetric_property_has_set_access(
         & ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t
         != 0
         && is_protected_compatible_scope((*(*prop_info).prototype).ce, scope) != 0);
+    }
 }
 fn zend_property_guard_dtor(mut el: *mut zval) {
     unsafe {
@@ -3767,10 +3773,11 @@ fn zend_get_parent_private_method(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_check_protected(
+pub extern "C" fn zend_check_protected(
     mut ce: *const zend_class_entry,
     mut scope: *const zend_class_entry,
 ) -> bool {
+    unsafe {
     let mut fbc_scope: *const zend_class_entry = ce;
     while crate::zend_type_core::ptr_is_present(fbc_scope.is_null()) {
         if fbc_scope == scope {
@@ -3785,6 +3792,7 @@ pub unsafe extern "C" fn zend_check_protected(
         scope = (*scope).c2rust_unnamed.parent;
     }
     return false;
+    }
 }
 pub fn zend_get_call_trampoline_func(
     mut ce: *const zend_class_entry,
@@ -4622,11 +4630,12 @@ fn get_static_method_fallback(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_std_get_static_method(
+pub extern "C" fn zend_std_get_static_method(
     mut ce: *mut zend_class_entry,
     mut function_name: *mut zend_string,
     mut key: *const zval,
 ) -> *mut zend_function {
+    unsafe {
     let mut current_block: u64;
     let mut lc_function_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if crate::zend_type_core::ptr_is_present(key.is_null()) {
@@ -4712,6 +4721,7 @@ pub unsafe extern "C" fn zend_std_get_static_method(
         }
     }
     return fbc as *mut zend_function;
+    }
 }
 pub fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
     unsafe {
@@ -5553,12 +5563,13 @@ pub extern "C" fn zend_objects_not_comparable(
 ) -> ::core::ffi::c_int {
     return ZEND_UNCOMPARABLE;
 }
-pub unsafe fn zend_std_has_property(
+pub fn zend_std_has_property(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut result: bool = false;
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5837,6 +5848,7 @@ pub unsafe fn zend_std_has_property(
         _ => {}
     }
     return result as ::core::ffi::c_int;
+    }
 }
 pub fn zend_std_get_class_name(mut zobj: *const zend_object) -> *mut zend_string {
     unsafe {
@@ -5844,11 +5856,12 @@ pub fn zend_std_get_class_name(mut zobj: *const zend_object) -> *mut zend_string
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_std_cast_object_tostring(
+pub extern "C" fn zend_std_cast_object_tostring(
     mut readobj: *mut zend_object,
     mut writeobj: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     match type_0 {
         IS_STRING => {
             let mut ce: *mut zend_class_entry = (*readobj).ce as *mut zend_class_entry;
@@ -5903,6 +5916,7 @@ pub unsafe extern "C" fn zend_std_cast_object_tostring(
         }
         _ => return FAILURE,
     };
+    }
 }
 pub fn zend_std_get_closure(
     mut obj: *mut zend_object,

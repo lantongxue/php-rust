@@ -2825,7 +2825,8 @@ pub fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary_op_type {
+pub extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary_op_type {
+    unsafe {
     match opcode {
         ZEND_ADD => {
             return ::core::mem::transmute::<
@@ -3011,6 +3012,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
             unreachable!();
         }
     };
+    }
 }
 pub const ZEND_EXTENSIONS_HAVE_OP_ARRAY_CTOR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

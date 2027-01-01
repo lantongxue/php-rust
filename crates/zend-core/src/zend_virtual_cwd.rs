@@ -500,10 +500,11 @@ pub fn realpath_cache_clean() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn realpath_cache_del(
+pub extern "C" fn realpath_cache_del(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) {
+    unsafe {
     let mut key: zend_ulong = realpath_cache_key(path, path_len);
     let mut n: zend_ulong = key.wrapping_rem(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as zend_ulong)
@@ -547,6 +548,7 @@ pub unsafe extern "C" fn realpath_cache_del(
         } else {
             bucket = &raw mut (**bucket).next as *mut *mut realpath_cache_bucket;
         }
+    }
     }
 }
 #[inline]
@@ -672,8 +674,10 @@ fn realpath_cache_find(
 }
 
 #[no_mangle]
-pub unsafe fn realpath_cache_size() -> zend_long {
+pub fn realpath_cache_size() -> zend_long {
+    unsafe {
     return (*cwd_globals.as_ptr()).realpath_cache_size;
+    }
 }
 #[no_mangle]
 pub extern "C" fn realpath_cache_max_buckets() -> zend_long {
@@ -682,11 +686,13 @@ pub extern "C" fn realpath_cache_max_buckets() -> zend_long {
         as zend_long;
 }
 #[no_mangle]
-pub unsafe extern "C" fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket {
+pub extern "C" fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket {
+    unsafe {
     return &raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket;
+    }
 }
 pub const LINK_MAX: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-unsafe fn tsrm_realpath_r(
+fn tsrm_realpath_r(
     mut path: *mut ::core::ffi::c_char,
     mut start: size_t,
     mut len: size_t,
@@ -696,6 +702,7 @@ unsafe fn tsrm_realpath_r(
     mut is_dir: bool,
     mut link_is_dir: *mut ::core::ffi::c_int,
 ) -> size_t {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut i: size_t = 0;
     let mut j: size_t = 0;
@@ -1077,6 +1084,7 @@ unsafe fn tsrm_realpath_r(
             }
             return j;
         }
+    }
     }
 }
 pub fn virtual_file_ex(

@@ -3263,11 +3263,12 @@ fn zend_foreach_op_array_helper(
     }
 }
 #[no_mangle]
-pub unsafe fn zend_foreach_op_array(
+pub fn zend_foreach_op_array(
     mut script: *mut zend_script,
     mut func: zend_op_array_func_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     zend_foreach_op_array_helper(&raw mut (*script).main_op_array, func, context);
@@ -3386,6 +3387,7 @@ pub unsafe fn zend_foreach_op_array(
             }
         }
         _p_0 = _p_0.offset(1);
+    }
     }
 }
 fn step_optimize_op_array(

@@ -1381,9 +1381,10 @@ pub fn zend_lazy_object_realize(mut obj: *mut zend_object) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_get_properties(
+pub extern "C" fn zend_lazy_object_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut tmp: *mut zend_object = zend_lazy_object_init(object);
     if crate::zend_type_core::ptr_is_absent(tmp.is_null()) {
         if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
@@ -1402,6 +1403,7 @@ pub unsafe extern "C" fn zend_lazy_object_get_properties(
     }
     object = tmp;
     return zend_std_get_properties_ex(object);
+    }
 }
 pub fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -> *mut zend_object {
     unsafe {
@@ -1595,10 +1597,11 @@ pub fn zend_lazy_object_get_gc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_get_property_info_for_slot(
+pub extern "C" fn zend_lazy_object_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
+    unsafe {
     let mut table: *mut *mut zend_property_info =
         (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
     let mut prop_num: intptr_t =
@@ -1615,6 +1618,7 @@ pub unsafe extern "C" fn zend_lazy_object_get_property_info_for_slot(
     }
     obj = zend_lazy_object_get_instance(obj);
     return zend_get_property_info_for_slot(obj, slot) as *mut zend_property_info;
+    }
 }
 use php_zend_helpers::instanceof_function;
 

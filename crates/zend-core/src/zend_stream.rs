@@ -503,11 +503,12 @@ fn zend_stream_read(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_stream_fixup(
+pub extern "C" fn zend_stream_fixup(
     mut file_handle: *mut zend_file_handle,
     mut buf: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> zend_result {
+    unsafe {
     let mut file_size: size_t = 0;
     if crate::zend_type_core::ptr_is_present((*file_handle).buf.is_null()) {
         *buf = (*file_handle).buf;
@@ -710,6 +711,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
     *buf = (*file_handle).buf;
     *len = (*file_handle).len;
     return SUCCESS;
+    }
 }
 fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
     unsafe {

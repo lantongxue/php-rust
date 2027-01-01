@@ -8,13 +8,14 @@ pub type swap_func_t = php_zend_layout::SwapFuncT;
 
 
 #[no_mangle]
-pub unsafe fn zend_sort(
+pub fn zend_sort(
     base: *mut ::core::ffi::c_void,
     nmemb: size_t,
     siz: size_t,
     cmp: compare_func_t,
     swp: swap_func_t,
 ) {
+    unsafe {
     let cmp_fn = cmp.expect("non-null function pointer");
     let swp_fn = swp.expect("non-null function pointer");
     let at = |i: usize| (base as *mut ::core::ffi::c_char).offset((i * siz) as isize) as *mut ::core::ffi::c_void;
@@ -24,4 +25,5 @@ pub unsafe fn zend_sort(
         &mut |a, b| cmp_fn(at(a), at(b)),
         &mut |a, b| swp_fn(at(a), at(b)),
     );
+    }
 }

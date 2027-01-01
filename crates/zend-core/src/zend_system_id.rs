@@ -268,12 +268,13 @@ static mut context: PHP_MD5_CTX = PHP_MD5_CTX {
 };
 static finalized: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 #[no_mangle]
-pub unsafe extern "C" fn zend_add_system_entropy(
+pub extern "C" fn zend_add_system_entropy(
     mut module_name: *const ::core::ffi::c_char,
     mut hook_name: *const ::core::ffi::c_char,
     mut data: *const ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
+    unsafe {
     let mut current_block_6: u64;
     if finalized.get() == 0 as ::core::ffi::c_int {
         current_block_6 = 18088007599891946824;
@@ -309,6 +310,7 @@ pub unsafe extern "C" fn zend_add_system_entropy(
         }
     }
     return FAILURE;
+    }
 }
 pub fn zend_startup_system_id() {
     unsafe {

@@ -631,7 +631,8 @@ pub fn zend_objects_store_put(mut object: *mut zend_object) {
     }
 }
 #[no_mangle]
-pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {
+pub fn zend_objects_store_del(mut object: *mut zend_object) {
+    unsafe {
     if (crate::zend_type_core::value_is_one(zval_gc_type((*object).gc.u.type_info) as ::core::ffi::c_int))
     {
         return;
@@ -680,12 +681,14 @@ pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {
             | OBJ_BUCKET_INVALID as uintptr_t) as *mut zend_object;
         (*executor_globals.as_ptr()).objects_store.free_list_head = handle as ::core::ffi::c_int;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_property_info_for_slot_slow(
+pub extern "C" fn zend_get_property_info_for_slot_slow(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
+    unsafe {
     let mut offset: uintptr_t = (slot as uintptr_t).wrapping_sub(obj as uintptr_t);
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut __ht: *const HashTable = &raw mut (*(*obj).ce).properties_info;
@@ -712,6 +715,7 @@ pub unsafe extern "C" fn zend_get_property_info_for_slot_slow(
         _p = _p.offset(1);
     }
     return ::core::ptr::null_mut::<zend_property_info>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =

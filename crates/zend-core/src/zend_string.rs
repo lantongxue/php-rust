@@ -314,11 +314,12 @@ pub fn zend_string_safe_falloc(
 }
 #[no_mangle]
 #[inline(always)]
-pub unsafe fn zend_string_init(
+pub fn zend_string_init(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = zend_string_alloc(len, persistent);
     memcpy(
         &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -328,6 +329,7 @@ pub unsafe fn zend_string_init(
     *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     return ret;
+    }
 }
 #[inline(always)]
 pub fn zend_string_finit(
@@ -440,18 +442,23 @@ pub static zend_one_char_string: php_zend_helpers::SyncCell<[*mut zend_string; 2
 #[no_mangle]
 pub static zend_known_strings: php_zend_helpers::SyncCell<*mut *mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_string>() as *mut *mut zend_string);
 #[no_mangle]
-pub unsafe extern "C" fn zend_string_hash_func(mut str: *mut zend_string) -> zend_ulong {
+pub extern "C" fn zend_string_hash_func(mut str: *mut zend_string) -> zend_ulong {
+    unsafe {
     (*str).h = zend_hash_func(&raw mut (*str).val as *mut ::core::ffi::c_char, (*str).len);
     return (*str).h;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_hash_func(
+pub extern "C" fn zend_hash_func(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_ulong {
+    unsafe {
     return zend_inline_hash_func(str, len);
+    }
 }
-pub unsafe fn _str_dtor(mut zv: *mut zval) {
+pub fn _str_dtor(mut zv: *mut zval) {
+    unsafe {
     let mut str: *mut zend_string = (*zv).value.str_0 as *mut zend_string;
     if zval_gc_flags((*str).gc.u.type_info)
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -461,6 +468,7 @@ pub unsafe fn _str_dtor(mut zv: *mut zval) {
     } else {
         _efree(str as *mut ::core::ffi::c_void);
     };
+    }
 }
 static known_strings: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 89]> = php_zend_helpers::SyncStatic([
     b"file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1227,10 +1235,11 @@ pub fn zend_interned_strings_switch_storage(mut request: bool) {
 
 #[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_string_equal_val(
+pub extern "C" fn zend_string_equal_val(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
+    unsafe {
     // Fixup: the C original uses a hand-written x86_64 asm loop here, which
     // c2rust translated into an asm! block with invalid operand references.
     // The generic C branch (zend_string.c) is exactly this memcmp, and the
@@ -1240,6 +1249,7 @@ pub unsafe extern "C" fn zend_string_equal_val(
         &raw const (*s2).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s1).len,
     ) == 0;
+    }
 }
 pub fn zend_string_concat2(
     mut str1: *const ::core::ffi::c_char,

@@ -412,13 +412,16 @@ fn _zend_object_std_init(
     }
 }
 #[no_mangle]
-pub unsafe fn zend_object_std_init(
+pub fn zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
+    unsafe {
     _zend_object_std_init(object, ce);
+    }
 }
-pub unsafe fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
+pub fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
         if (zval_gc_flags((*(*object).properties).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
@@ -433,6 +436,7 @@ pub unsafe fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) 
                 zend_array_destroy((*object).properties);
             }
         }
+    }
     }
 }
 pub fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
@@ -452,7 +456,8 @@ pub fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval)
     }
 }
 #[no_mangle]
-pub unsafe fn zend_object_std_dtor(mut object: *mut zend_object) {
+pub fn zend_object_std_dtor(mut object: *mut zend_object) {
+    unsafe {
     let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
     if (zval_gc_flags((*object).gc.u.type_info)
@@ -566,6 +571,7 @@ pub unsafe fn zend_object_std_dtor(mut object: *mut zend_object) {
                 _efree(guards as *mut ::core::ffi::c_void);
             }
         }
+    }
     }
 }
 pub fn zend_objects_destroy_object(mut object: *mut zend_object) {
@@ -1030,10 +1036,11 @@ pub fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_objects_clone_members(
+pub extern "C" fn zend_objects_clone_members(
     mut new_object: *mut zend_object,
     mut old_object: *mut zend_object,
 ) {
+    unsafe {
     let mut has_clone_method: bool = !(*(*old_object).ce).clone.is_null();
     if (*(*old_object).ce).default_properties_count != 0 {
         let mut src: *mut zval = &raw mut (*old_object).properties_table as *mut zval;
@@ -1182,6 +1189,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 i = i.wrapping_add(1);
             }
         }
+    }
     }
 }
 pub fn zend_objects_clone_obj_with(

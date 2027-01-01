@@ -355,19 +355,22 @@ fn i_smart_str_erealloc(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn smart_str_ferealloc(
+pub extern "C" fn smart_str_ferealloc(
     mut str: *mut smart_str,
     mut len: size_t,
     mut fallible: bool,
 ) -> bool {
+    unsafe {
     return i_smart_str_erealloc(str, len, fallible);
+    }
 }
 #[inline(always)]
-unsafe fn i_smart_str_realloc(
+fn i_smart_str_realloc(
     mut str: *mut smart_str,
     mut len: size_t,
     mut fallible: bool,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         let mut a: size_t = if len <= SMART_STR_START_LEN as size_t {
             SMART_STR_START_LEN as size_t
@@ -438,15 +441,18 @@ unsafe fn i_smart_str_realloc(
         (*str).s = s;
     }
     return true_0 != 0;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn smart_str_frealloc(
+pub extern "C" fn smart_str_frealloc(
     mut str: *mut smart_str,
     mut len: size_t,
     mut fallible: bool,
 ) -> bool {
+    unsafe {
     return i_smart_str_realloc(str, len, fallible);
+    }
 }
 
 fn zend_compute_escaped_string_len(
@@ -537,10 +543,11 @@ pub const SMART_STRING_START_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_in
 pub const SMART_STRING_START_LEN: ::core::ffi::c_int =
     SMART_STRING_START_SIZE - SMART_STRING_OVERHEAD;
 #[no_mangle]
-pub unsafe extern "C" fn _smart_string_alloc_persistent(
+pub extern "C" fn _smart_string_alloc_persistent(
     mut str: *mut smart_string,
     mut len: size_t,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*str).c.is_null()) {
         (*str).len = 0 as size_t;
         if len <= SMART_STRING_START_LEN as size_t {
@@ -651,9 +658,11 @@ pub unsafe extern "C" fn _smart_string_alloc_persistent(
             )
         }) as *mut ::core::ffi::c_char;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len: size_t) {
+pub extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len: size_t) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*str).c.is_null()) {
         (*str).len = 0 as size_t;
         if len <= SMART_STRING_START_LEN as size_t {
@@ -970,6 +979,7 @@ pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len
             (*str).len,
         ) as *mut ::core::ffi::c_char;
     };
+    }
 }
 pub fn smart_str_append_escaped_truncated(
     mut str: *mut smart_str,
