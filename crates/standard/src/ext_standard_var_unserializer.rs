@@ -1,3 +1,4 @@
+use crate::ext_standard_basic_functions::basic_globals;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -141,7 +142,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -707,7 +707,7 @@ pub const VAR_UNSERIALIZE_FLAG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
     let mut d: php_unserialize_data_t = ::core::ptr::null_mut::<php_unserialize_data>();
-    if php_zend_type_core::value_is_nonzero(basic_globals.serialize_lock) || php_zend_type_core::value_is_zero(basic_globals.unserialize.level) {
+    if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).serialize_lock) || php_zend_type_core::value_is_zero((*basic_globals.as_ptr()).unserialize.level) {
         d = (if false {
             if ::core::mem::size_of::<php_unserialize_data>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -785,29 +785,29 @@ pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
         (*d).allowed_classes = ::core::ptr::null_mut::<HashTable>();
         (*d).ref_props = ::core::ptr::null_mut::<HashTable>();
         (*d).cur_depth = 0 as zend_long;
-        (*d).max_depth = basic_globals.unserialize_max_depth;
+        (*d).max_depth = (*basic_globals.as_ptr()).unserialize_max_depth;
         (*d).incomplete_classes_only = php_zend_type_core::value_is_nonzero(false_0);
         (*d).entries.used_slots = 0 as zend_long;
         (*d).entries.next = NULL_0;
-        if php_zend_type_core::value_is_zero(basic_globals.serialize_lock) {
-            basic_globals.unserialize.data = d as *mut php_unserialize_data;
-            basic_globals.unserialize.level = 1 as ::core::ffi::c_uint;
+        if php_zend_type_core::value_is_zero((*basic_globals.as_ptr()).serialize_lock) {
+            (*basic_globals.as_ptr()).unserialize.data = d as *mut _;
+            (*basic_globals.as_ptr()).unserialize.level = 1 as ::core::ffi::c_uint;
         }
     } else {
-        d = basic_globals.unserialize.data as php_unserialize_data_t;
-        basic_globals.unserialize.level = basic_globals.unserialize.level.wrapping_add(1);
+        d = (*basic_globals.as_ptr()).unserialize.data as php_unserialize_data_t;
+        (*basic_globals.as_ptr()).unserialize.level = (*basic_globals.as_ptr()).unserialize.level.wrapping_add(1);
     }
     return d;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data_t) {
-    if php_zend_type_core::value_is_nonzero(basic_globals.serialize_lock) {
+    if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).serialize_lock) {
         var_destroy(&raw mut d);
         _efree(d as *mut ::core::ffi::c_void);
     } else {
-        basic_globals.unserialize.level = basic_globals.unserialize.level.wrapping_sub(1);
-        if php_zend_type_core::value_is_zero(basic_globals.unserialize.level) {
-            basic_globals.unserialize.data = ::core::ptr::null_mut::<php_unserialize_data>();
+        (*basic_globals.as_ptr()).unserialize.level = (*basic_globals.as_ptr()).unserialize.level.wrapping_sub(1);
+        if php_zend_type_core::value_is_zero((*basic_globals.as_ptr()).unserialize.level) {
+            (*basic_globals.as_ptr()).unserialize.data = ::core::ptr::null_mut();
             var_destroy(&raw mut d);
             _efree(d as *mut ::core::ffi::c_void);
         }
@@ -1257,7 +1257,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                     ) as *mut zend_function;
                     fci_cache.object = fci.object;
                     fci_cache.called_scope = (*fci.object).ce as *mut zend_class_entry;
-                    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+                    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
                     if zend_call_function(&raw mut fci, &raw mut fci_cache) as ::core::ffi::c_int
                         == FAILURE as ::core::ffi::c_int
                         || zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF
@@ -1267,7 +1267,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                         delayed_call_failed = true;
                         (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                     }
-                    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+                    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
                     zval_ptr_dtor(&raw mut retval);
                 } else {
                     (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
@@ -1290,7 +1290,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zend_gc_addref(&mut (*_gc).gc);
                     }
-                    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+                    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
                     zend_call_known_instance_method_with_1_params(
                         (*(*(*zv).value.obj).ce).__unserialize as *mut zend_function,
                         (*zv).value.obj as *mut zend_object,
@@ -1304,7 +1304,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                         delayed_call_failed = true;
                         (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                     }
-                    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+                    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
                     zval_ptr_dtor(&raw mut param);
                 } else {
                     (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
@@ -3046,8 +3046,8 @@ unsafe fn php_var_unserialize_internal(
                                                             );
                                                             return 0 as ::core::ffi::c_int;
                                                         }
-                                                        basic_globals.serialize_lock =
-                                                            basic_globals
+                                                        (*basic_globals.as_ptr()).serialize_lock =
+                                                            basic_globals.get()
                                                                 .serialize_lock
                                                                 .wrapping_add(1);
                                                         ce = zend_lookup_class_ex(
@@ -3055,8 +3055,8 @@ unsafe fn php_var_unserialize_internal(
                                                             lc_name,
                                                             0 as uint32_t,
                                                         );
-                                                        basic_globals.serialize_lock =
-                                                            basic_globals
+                                                        (*basic_globals.as_ptr()).serialize_lock =
+                                                            basic_globals.get()
                                                                 .serialize_lock
                                                                 .wrapping_sub(1);
                                                         zend_string_release_ex(
@@ -3126,8 +3126,8 @@ unsafe fn php_var_unserialize_internal(
                                                                         IS_STRING_EX
                                                                     })
                                                                         as uint32_t;
-                                                                basic_globals.serialize_lock =
-                                                                    basic_globals
+                                                                (*basic_globals.as_ptr()).serialize_lock =
+                                                                    basic_globals.get()
                                                                         .serialize_lock
                                                                         .wrapping_add(1);
                                                                 _call_user_function_impl(
@@ -3141,8 +3141,8 @@ unsafe fn php_var_unserialize_internal(
                                                                     >(
                                                                     ),
                                                                 );
-                                                                basic_globals.serialize_lock =
-                                                                    basic_globals
+                                                                (*basic_globals.as_ptr()).serialize_lock =
+                                                                    basic_globals.get()
                                                                         .serialize_lock
                                                                         .wrapping_sub(1);
                                                                 zval_ptr_dtor(&raw mut retval);
@@ -3161,8 +3161,8 @@ unsafe fn php_var_unserialize_internal(
                                                                     );
                                                                     return 0 as ::core::ffi::c_int;
                                                                 }
-                                                                basic_globals.serialize_lock =
-                                                                    basic_globals
+                                                                (*basic_globals.as_ptr()).serialize_lock =
+                                                                    basic_globals.get()
                                                                         .serialize_lock
                                                                         .wrapping_add(1);
                                                                 ce = zend_lookup_class(class_name);
@@ -3180,8 +3180,8 @@ unsafe fn php_var_unserialize_internal(
                                                                         != 0;
                                                                     ce = php_ce_incomplete_class.get();
                                                                 }
-                                                                basic_globals.serialize_lock =
-                                                                    basic_globals
+                                                                (*basic_globals.as_ptr()).serialize_lock =
+                                                                    basic_globals.get()
                                                                         .serialize_lock
                                                                         .wrapping_sub(1);
                                                                 zval_ptr_dtor(&raw mut user_func);
@@ -3473,11 +3473,11 @@ unsafe fn php_var_unserialize_internal(
                                             return 1 as ::core::ffi::c_int;
                                         }
                                     } else {
-                                        basic_globals.serialize_lock =
-                                            basic_globals.serialize_lock.wrapping_add(1);
+                                        (*basic_globals.as_ptr()).serialize_lock =
+                                            (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
                                         ce_0 = zend_lookup_class(enum_name);
-                                        basic_globals.serialize_lock =
-                                            basic_globals.serialize_lock.wrapping_sub(1);
+                                        (*basic_globals.as_ptr()).serialize_lock =
+                                            (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
                                         if php_zend_type_core::ptr_is_absent(ce_0.is_null()) {
                                             php_error_docref(
                                                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3542,12 +3542,12 @@ unsafe fn php_var_unserialize_internal(
                                                 if zval_get_type(value) as ::core::ffi::c_int
                                                     == IS_CONSTANT_AST
                                                 {
-                                                    basic_globals.serialize_lock = basic_globals
+                                                    (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                                                         .serialize_lock
                                                         .wrapping_add(1);
                                                     let mut result: zend_result =
                                                         zval_update_constant_ex(value, (*c).ce);
-                                                    basic_globals.serialize_lock = basic_globals
+                                                    (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                                                         .serialize_lock
                                                         .wrapping_sub(1);
                                                     if result as ::core::ffi::c_int
