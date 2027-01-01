@@ -1095,11 +1095,11 @@ pub unsafe fn php_pdo_stmt_set_column_count(
 unsafe fn pdo_get_lazy_object(mut stmt: *mut pdo_stmt_t, mut return_value: *mut zval) {
     if php_zend_type_core::ptr_is_absent((*stmt).lazy_object_ref.is_null()) {
         let mut row: *mut pdo_row_t =
-            zend_object_alloc(::core::mem::size_of::<pdo_row_t>() as size_t, pdo_row_ce)
+            zend_object_alloc(::core::mem::size_of::<pdo_row_t>() as size_t, pdo_row_ce.get())
                 as *mut pdo_row_t;
         (*row).stmt = stmt;
-        zend_object_std_init(&raw mut (*row).std, pdo_row_ce);
-        object_properties_init(&raw mut (*row).std, pdo_row_ce);
+        zend_object_std_init(&raw mut (*row).std, pdo_row_ce.get());
+        object_properties_init(&raw mut (*row).std, pdo_row_ce.get());
         (*stmt).lazy_object_ref = &raw mut (*row).std;
         zend_gc_addref(&mut (*stmt).std.gc);
         zend_gc_delref(&mut (*row).std.gc);
@@ -6233,16 +6233,16 @@ unsafe fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     return &raw mut (*row).std;
 }
 pub unsafe fn pdo_stmt_init() {
-    pdo_dbstmt_ce = register_class_PDOStatement(zend_ce_aggregate);
-    (*pdo_dbstmt_ce).get_iterator = Some(
+    pdo_dbstmt_ce.set(register_class_PDOStatement(zend_ce_aggregate));
+    (*pdo_dbstmt_ce.get()).get_iterator = Some(
         pdo_stmt_iter_get
            ,
     )
        ;
-    (*pdo_dbstmt_ce).c2rust_unnamed_0.create_object =
+    (*pdo_dbstmt_ce.get()).c2rust_unnamed_0.create_object =
         Some(pdo_dbstmt_new)
            ;
-    (*pdo_dbstmt_ce).default_object_handlers = &raw mut pdo_dbstmt_object_handlers;
+    (*pdo_dbstmt_ce.get()).default_object_handlers = &raw mut pdo_dbstmt_object_handlers;
     memcpy(
         &raw mut pdo_dbstmt_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -6272,11 +6272,11 @@ pub unsafe fn pdo_stmt_init() {
         dbstmt_get_gc
            ,
     );
-    pdo_row_ce = register_class_PDORow();
-    (*pdo_row_ce).c2rust_unnamed_0.create_object =
+    pdo_row_ce.set(register_class_PDORow());
+    (*pdo_row_ce.get()).c2rust_unnamed_0.create_object =
         Some(pdo_row_new)
            ;
-    (*pdo_row_ce).default_object_handlers = &raw mut pdo_row_object_handlers;
+    (*pdo_row_ce.get()).default_object_handlers = &raw mut pdo_row_object_handlers;
     memcpy(
         &raw mut pdo_row_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

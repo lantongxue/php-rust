@@ -938,8 +938,8 @@ use php_zend_helpers::zval_try_get_string;
 
 use php_zend_helpers::try_convert_to_string;
 
-static mut QosClass_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static QosClass_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 pub static mut pcntl_globals: zend_pcntl_globals = _zend_pcntl_globals {
     php_signal_table: _zend_array {
         gc: _zend_refcounted_h {
@@ -1069,7 +1069,7 @@ pub unsafe fn zm_startup_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    QosClass_ce = register_class_Pcntl_QosClass();
+    QosClass_ce.set(register_class_Pcntl_QosClass());
     register_pcntl_symbols(module_number);
     // Round 526: C runs MINIT once per process; the harness
     // re-runs it per request to re-register the class/constants.

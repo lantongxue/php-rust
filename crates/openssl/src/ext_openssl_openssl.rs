@@ -1679,9 +1679,9 @@ pub static mut openssl_globals: zend_openssl_globals = _zend_openssl_globals {
         propq: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     },
 };
-pub static mut php_openssl_certificate_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static php_openssl_certificate_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut php_openssl_certificate_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1712,7 +1712,7 @@ static mut php_openssl_certificate_object_handlers: zend_object_handlers = _zend
 };
 pub unsafe fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*val).value.obj).ce == php_openssl_certificate_ce;
+        && (*(*val).value.obj).ce == php_openssl_certificate_ce.get();
 }
 unsafe fn php_openssl_certificate_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1742,9 +1742,9 @@ unsafe fn php_openssl_certificate_free_obj(mut object: *mut zend_object) {
     X509_free((*x509_object).x509);
     zend_object_std_dtor(&raw mut (*x509_object).std);
 }
-static mut php_openssl_request_ce: *mut zend_class_entry = ::core::ptr::null::<
+static php_openssl_request_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut php_openssl_request_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1802,9 +1802,9 @@ unsafe fn php_openssl_request_free_obj(mut object: *mut zend_object) {
     X509_REQ_free((*x509_request).csr);
     zend_object_std_dtor(&raw mut (*x509_request).std);
 }
-static mut php_openssl_pkey_ce: *mut zend_class_entry = ::core::ptr::null::<
+static php_openssl_pkey_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut php_openssl_pkey_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1835,14 +1835,14 @@ static mut php_openssl_pkey_object_handlers: zend_object_handlers = _zend_object
 };
 pub unsafe fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*val).value.obj).ce == php_openssl_pkey_ce;
+        && (*(*val).value.obj).ce == php_openssl_pkey_ce.get();
 }
 pub unsafe fn php_openssl_pkey_object_init(
     mut zv: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut is_private: bool,
 ) {
-    object_init_ex(zv, php_openssl_pkey_ce);
+    object_init_ex(zv, php_openssl_pkey_ce.get());
     let mut obj: *mut php_openssl_pkey_object = php_openssl_pkey_from_obj(
         (*zv).value.obj as *mut zend_object,
     );
@@ -2256,12 +2256,12 @@ pub unsafe fn zm_startup_openssl(
             type_0,
         );
     }
-    php_openssl_certificate_ce = register_class_OpenSSLCertificate();
-    (*php_openssl_certificate_ce).c2rust_unnamed_0.create_object = Some(
+    php_openssl_certificate_ce.set(register_class_OpenSSLCertificate());
+    (*php_openssl_certificate_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_openssl_certificate_create_object
            ,
     );
-    (*php_openssl_certificate_ce).default_object_handlers = &raw mut php_openssl_certificate_object_handlers;
+    (*php_openssl_certificate_ce.get()).default_object_handlers = &raw mut php_openssl_certificate_object_handlers;
     memcpy(
         &raw mut php_openssl_certificate_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2281,12 +2281,12 @@ pub unsafe fn zm_startup_openssl(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    php_openssl_request_ce = register_class_OpenSSLCertificateSigningRequest();
-    (*php_openssl_request_ce).c2rust_unnamed_0.create_object = Some(
+    php_openssl_request_ce.set(register_class_OpenSSLCertificateSigningRequest());
+    (*php_openssl_request_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_openssl_request_create_object
            ,
     );
-    (*php_openssl_request_ce).default_object_handlers = &raw mut php_openssl_request_object_handlers;
+    (*php_openssl_request_ce.get()).default_object_handlers = &raw mut php_openssl_request_object_handlers;
     memcpy(
         &raw mut php_openssl_request_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2306,12 +2306,12 @@ pub unsafe fn zm_startup_openssl(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    php_openssl_pkey_ce = register_class_OpenSSLAsymmetricKey();
-    (*php_openssl_pkey_ce).c2rust_unnamed_0.create_object = Some(
+    php_openssl_pkey_ce.set(register_class_OpenSSLAsymmetricKey());
+    (*php_openssl_pkey_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_openssl_pkey_create_object
            ,
     );
-    (*php_openssl_pkey_ce).default_object_handlers = &raw mut php_openssl_pkey_object_handlers;
+    (*php_openssl_pkey_ce.get()).default_object_handlers = &raw mut php_openssl_pkey_object_handlers;
     memcpy(
         &raw mut php_openssl_pkey_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2570,14 +2570,14 @@ pub unsafe fn zif_openssl_x509_export_to_file(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -2744,7 +2744,7 @@ pub unsafe fn zif_openssl_spki_new(
         (*execute_data).This.u2.num_args,
         b"Os|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zpkey,
-        php_openssl_pkey_ce,
+        php_openssl_pkey_ce.get(),
         &raw mut challenge,
         &raw mut challenge_len,
         &raw mut algo,
@@ -3372,14 +3372,14 @@ pub unsafe fn zif_openssl_x509_export(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -3596,14 +3596,14 @@ pub unsafe fn zif_openssl_x509_fingerprint(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -3784,14 +3784,14 @@ pub unsafe fn zif_openssl_x509_check_private_key(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -3923,14 +3923,14 @@ pub unsafe fn zif_openssl_x509_verify(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -4095,14 +4095,14 @@ pub unsafe fn zif_openssl_x509_parse(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -4584,14 +4584,14 @@ pub unsafe fn zif_openssl_x509_checkpurpose(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -4838,14 +4838,14 @@ pub unsafe fn zif_openssl_x509_read(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -4899,7 +4899,7 @@ pub unsafe fn zif_openssl_x509_read(
     } else {
         obj_x509 = cert;
     }
-    object_init_ex(return_value, php_openssl_certificate_ce);
+    object_init_ex(return_value, php_openssl_certificate_ce.get());
     x509_cert_obj = php_openssl_certificate_from_obj(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -4956,12 +4956,12 @@ pub unsafe fn zif_openssl_x509_free(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut x509,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5062,14 +5062,14 @@ pub unsafe fn zif_openssl_pkcs12_export_to_file(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -5429,14 +5429,14 @@ pub unsafe fn zif_openssl_pkcs12_export(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut cert_obj,
-                    php_openssl_certificate_ce,
+                    php_openssl_certificate_ce.get(),
                     &raw mut cert_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -6021,14 +6021,14 @@ pub unsafe fn zif_openssl_csr_export_to_file(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut csr_obj,
-                    php_openssl_request_ce,
+                    php_openssl_request_ce.get(),
                     &raw mut csr_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_request_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_request_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -6232,14 +6232,14 @@ pub unsafe fn zif_openssl_csr_export(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut csr_obj,
-                    php_openssl_request_ce,
+                    php_openssl_request_ce.get(),
                     &raw mut csr_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_request_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_request_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -6479,14 +6479,14 @@ pub unsafe fn zif_openssl_csr_sign(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut csr_obj,
-                    php_openssl_request_ce,
+                    php_openssl_request_ce.get(),
                     &raw mut csr_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_request_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_request_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -6521,14 +6521,14 @@ pub unsafe fn zif_openssl_csr_sign(
                             if !zend_parse_arg_obj_or_str(
                                 _arg,
                                 &raw mut cert_obj,
-                                php_openssl_certificate_ce,
+                                php_openssl_certificate_ce.get(),
                                 &raw mut cert_str,
                                 true,
                                 _i,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                                    _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                                if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                                    _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -6981,7 +6981,7 @@ pub unsafe fn zif_openssl_csr_sign(
                                                                     as *const ::core::ffi::c_char,
                                                             );
                                                         } else {
-                                                            object_init_ex(return_value, php_openssl_certificate_ce);
+                                                            object_init_ex(return_value, php_openssl_certificate_ce.get());
                                                             cert_object = php_openssl_certificate_from_obj(
                                                                 (*return_value).value.obj as *mut zend_object,
                                                             );
@@ -7133,7 +7133,7 @@ pub unsafe fn zif_openssl_csr_new(
                     } else {
                         (*return_value).u1.type_info = IS_TRUE as uint32_t;
                         if X509_REQ_sign(csr, req.priv_key, req.digest) != 0 {
-                            object_init_ex(return_value, php_openssl_request_ce);
+                            object_init_ex(return_value, php_openssl_request_ce.get());
                             x509_request_obj = php_openssl_request_from_obj(
                                 (*return_value).value.obj as *mut zend_object,
                             );
@@ -7260,14 +7260,14 @@ pub unsafe fn zif_openssl_csr_get_subject(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut csr_obj,
-                    php_openssl_request_ce,
+                    php_openssl_request_ce.get(),
                     &raw mut csr_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_request_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_request_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -7410,14 +7410,14 @@ pub unsafe fn zif_openssl_csr_get_public_key(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut csr_obj,
-                    php_openssl_request_ce,
+                    php_openssl_request_ce.get(),
                     &raw mut csr_str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
-                        _error = &raw mut (*(*php_openssl_request_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_openssl_request_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_openssl_request_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -8015,7 +8015,7 @@ pub unsafe fn zif_openssl_pkey_free(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut key,
-        php_openssl_pkey_ce,
+        php_openssl_pkey_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -8078,7 +8078,7 @@ pub unsafe fn zif_openssl_pkey_get_details(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut key,
-        php_openssl_pkey_ce,
+        php_openssl_pkey_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -8146,7 +8146,7 @@ pub unsafe fn zif_openssl_dh_compute_key(
         &raw mut pub_str,
         &raw mut pub_len,
         &raw mut key,
-        php_openssl_pkey_ce,
+        php_openssl_pkey_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -9219,14 +9219,14 @@ pub unsafe fn zif_openssl_pkcs7_sign(
                                         if !zend_parse_arg_obj_or_str(
                                             _arg,
                                             &raw mut cert_obj,
-                                            php_openssl_certificate_ce,
+                                            php_openssl_certificate_ce.get(),
                                             &raw mut cert_str,
                                             false,
                                             _i,
                                         )
                                         {
-                                            if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                                                _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                                            if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                                                _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if false {
                                                     ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -11140,14 +11140,14 @@ pub unsafe fn zif_openssl_cms_sign(
                                         if !zend_parse_arg_obj_or_str(
                                             _arg,
                                             &raw mut cert_obj,
-                                            php_openssl_certificate_ce,
+                                            php_openssl_certificate_ce.get(),
                                             &raw mut cert_str,
                                             false,
                                             _i,
                                         )
                                         {
-                                            if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
-                                                _error = &raw mut (*(*php_openssl_certificate_ce).name).val
+                                            if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.get().is_null()) {
+                                                _error = &raw mut (*(*php_openssl_certificate_ce.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if false {
                                                     ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL

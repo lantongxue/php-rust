@@ -495,12 +495,12 @@ pub unsafe fn zim_Random_Randomizer___construct(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut param_engine,
-                    random_ce_Random_Engine,
+                    random_ce_Random_Engine.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(random_ce_Random_Engine.is_null()) {
-                        _error = &raw mut (*(*random_ce_Random_Engine).name).val
+                    if php_zend_type_core::ptr_is_present(random_ce_Random_Engine.get().is_null()) {
+                        _error = &raw mut (*(*random_ce_Random_Engine.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -536,10 +536,10 @@ pub unsafe fn zim_Random_Randomizer___construct(
             zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
-        object_init_ex(&raw mut engine, random_ce_Random_Engine_Secure);
+        object_init_ex(&raw mut engine, random_ce_Random_Engine_Secure.get());
     }
     zend_update_property(
-        random_ce_Random_Randomizer,
+        random_ce_Random_Randomizer.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         b"engine\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"engine\0" as *const u8 as *const ::core::ffi::c_char),
@@ -708,16 +708,16 @@ pub unsafe fn zim_Random_Randomizer_getFloat(
                                         if !zend_parse_arg_obj(
                                             _arg,
                                             &raw mut bounds,
-                                            random_ce_Random_IntervalBoundary,
+                                            random_ce_Random_IntervalBoundary.get(),
                                             false,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            if php_zend_type_core::ptr_is_present(random_ce_Random_IntervalBoundary.is_null()) {
+                                            if php_zend_type_core::ptr_is_present(random_ce_Random_IntervalBoundary.get().is_null()) {
                                                 _error =
-                                                    &raw mut (*(*random_ce_Random_IntervalBoundary)
+                                                    &raw mut (*(*random_ce_Random_IntervalBoundary.get())
                                                         .name)
                                                         .val
                                                         as *mut ::core::ffi::c_char;
@@ -1813,7 +1813,7 @@ pub unsafe fn zim_Random_Randomizer___unserialize(
         ::core::ptr::null_mut::<zval>(),
     );
     if zval_get_type(zengine) as ::core::ffi::c_int != IS_OBJECT
-        || !instanceof_function((*(*zengine).value.obj).ce, random_ce_Random_Engine)
+        || !instanceof_function((*(*zengine).value.obj).ce, random_ce_Random_Engine.get())
     {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),

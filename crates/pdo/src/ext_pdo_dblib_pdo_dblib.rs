@@ -448,8 +448,8 @@ pub static mut dblib_globals: zend_dblib_globals = _zend_dblib_globals {
     },
     sqlstate: [0; 6],
 };
-static mut PdoDblib_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static PdoDblib_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static pdo_dblib_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -716,8 +716,8 @@ pub unsafe fn zm_startup_pdo_dblib(
     if FAIL == dbinit() {
         return FAILURE;
     }
-    PdoDblib_ce = register_class_Pdo_Dblib(pdo_dbh_ce);
-    (*PdoDblib_ce).c2rust_unnamed_0.create_object = Some(
+    PdoDblib_ce.set(register_class_Pdo_Dblib(pdo_dbh_ce.get()));
+    (*PdoDblib_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     if FAILURE as ::core::ffi::c_int
@@ -747,7 +747,7 @@ pub unsafe fn zm_startup_pdo_dblib(
             ),
         ),
     );
-    return php_pdo_register_driver_specific_ce(&raw const pdo_dblib_driver, PdoDblib_ce);
+    return php_pdo_register_driver_specific_ce(&raw const pdo_dblib_driver, PdoDblib_ce.get());
 }
 pub unsafe fn zm_shutdown_pdo_dblib(
     mut type_0: ::core::ffi::c_int,

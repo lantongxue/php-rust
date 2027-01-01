@@ -467,14 +467,10 @@ use php_zend_helpers::zend_hash_str_add_ptr;
 use php_zend_helpers::zend_hash_str_find_ptr;
 #[no_mangle]
 
-pub static mut pdo_dbh_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut pdo_dbstmt_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut pdo_row_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut pdo_exception_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static pdo_dbh_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static pdo_dbstmt_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static pdo_row_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static pdo_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut pdo_driver_hash: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -529,11 +525,11 @@ pub unsafe fn php_pdo_list_entry() -> ::core::ffi::c_int {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
-    return pdo_dbh_ce;
+    return pdo_dbh_ce.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
-    return pdo_exception_ce;
+    return pdo_exception_ce.get();
 }
 pub unsafe fn zif_pdo_drivers(
     mut execute_data: *mut zend_execute_data,
@@ -1001,7 +997,7 @@ pub unsafe fn zm_startup_pdo(
         b"PDO persistent database\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
-    pdo_exception_ce = register_class_PDOException(spl_ce_RuntimeException);
+    pdo_exception_ce.set(register_class_PDOException(spl_ce_RuntimeException));
     pdo_dbh_init(module_number);
     pdo_stmt_init();
     return SUCCESS;

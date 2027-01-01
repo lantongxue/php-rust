@@ -791,8 +791,7 @@ unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
         .inner;
 }
 
-static mut pdosqlite_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static pdosqlite_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static pdo_sqlite_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1576,8 +1575,8 @@ pub unsafe fn zm_startup_pdo_sqlite(
         b"use Pdo\\Sqlite::ATTR_EXTENDED_RESULT_CODES instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    pdosqlite_ce = register_class_Pdo_Sqlite(pdo_dbh_ce);
-    (*pdosqlite_ce).c2rust_unnamed_0.create_object =
+    pdosqlite_ce.set(register_class_Pdo_Sqlite(pdo_dbh_ce.get()));
+    (*pdosqlite_ce.get()).c2rust_unnamed_0.create_object =
         Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
     if php_pdo_register_driver(&raw const pdo_sqlite_driver) as ::core::ffi::c_int
@@ -1585,7 +1584,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
     {
         return FAILURE;
     }
-    return php_pdo_register_driver_specific_ce(&raw const pdo_sqlite_driver, pdosqlite_ce);
+    return php_pdo_register_driver_specific_ce(&raw const pdo_sqlite_driver, pdosqlite_ce.get());
 }
 pub unsafe fn zm_shutdown_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,

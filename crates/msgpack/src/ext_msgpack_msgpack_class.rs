@@ -1400,8 +1400,8 @@ fn msgpack_unpacker_fetch_object(
         .wrapping_offset(-(41104 as ::core::ffi::c_ulong as isize))
         as *mut php_msgpack_unpacker_t;
 }
-static mut msgpack_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static msgpack_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 pub static mut msgpack_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1669,9 +1669,9 @@ static mut msgpack_base_methods: [zend_function_entry; 6] = [_zend_function_entr
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 6];
-static mut msgpack_unpacker_ce: *mut zend_class_entry = ::core::ptr::null::<
+static msgpack_unpacker_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub static mut msgpack_unpacker_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2288,7 +2288,7 @@ unsafe fn zim_msgpack_unpacker(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    object_init_ex(return_value, msgpack_unpacker_ce);
+    object_init_ex(return_value, msgpack_unpacker_ce.get());
     _call_user_function_impl(
         return_value,
         &raw mut func_name,
@@ -2793,8 +2793,8 @@ pub unsafe fn msgpack_init_class() {
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw mut msgpack_base_methods
         as *mut zend_function_entry;
-    msgpack_ce = zend_register_internal_class(&raw mut ce);
-    (*msgpack_ce).c2rust_unnamed_0.create_object = Some(
+    msgpack_ce.set(zend_register_internal_class(&raw mut ce));
+    (*msgpack_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_msgpack_base_new
            ,
     );
@@ -2808,21 +2808,21 @@ pub unsafe fn msgpack_init_class() {
         php_msgpack_base_free,
     );
     zend_declare_class_constant_long(
-        msgpack_ce,
+        msgpack_ce.get(),
         b"OPT_PHPONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         MSGPACK_CLASS_OPT_PHPONLY as zend_long,
     );
     zend_declare_class_constant_long(
-        msgpack_ce,
+        msgpack_ce.get(),
         b"OPT_ASSOC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         MSGPACK_CLASS_OPT_ASSOC as zend_long,
     );
     zend_declare_class_constant_long(
-        msgpack_ce,
+        msgpack_ce.get(),
         b"OPT_FORCE_F32\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2844,8 +2844,8 @@ pub unsafe fn msgpack_init_class() {
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw mut msgpack_unpacker_methods
         as *mut zend_function_entry;
-    msgpack_unpacker_ce = zend_register_internal_class(&raw mut ce);
-    (*msgpack_unpacker_ce).c2rust_unnamed_0.create_object = Some(
+    msgpack_unpacker_ce.set(zend_register_internal_class(&raw mut ce));
+    (*msgpack_unpacker_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_msgpack_unpacker_new
            ,
     );

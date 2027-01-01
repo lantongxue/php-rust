@@ -1136,11 +1136,11 @@ unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
 }
 
 pub const PHP_REDIS_VERSION: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"6.3.0RC1\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub static mut redis_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-pub static mut redis_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static redis_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+pub static redis_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub static mut le_redis_pconnect: ::core::ffi::c_int = 0;
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 37]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -1939,7 +1939,7 @@ unsafe fn redis_sock_get_instance(
     }
     if php_zend_type_core::value_is_zero(no_throw) {
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"Redis server went away\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2006,7 +2006,7 @@ unsafe fn redis_sock_throw_exception(mut redis_sock: *mut RedisSock) {
             (*redis_sock).port,
         );
     }
-    zend_throw_exception(redis_exception_ce, errmsg, 0 as zend_long);
+    zend_throw_exception(redis_exception_ce.get(), errmsg, 0 as zend_long);
     _efree(errmsg as *mut ::core::ffi::c_void);
 }
 pub unsafe fn redis_sock_get(
@@ -2117,9 +2117,9 @@ unsafe fn redis_init_object_handlers() {
     );
     redis_object_handlers.clone_obj = None;
 }
-static mut redis_bless_scan_ce: *mut zend_class_entry = ::core::ptr::null::<
+static redis_bless_scan_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut redis_bless_scan_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2154,9 +2154,9 @@ unsafe fn redis_bless_scan_throw(
 ) {
     zend_throw_exception(
         if php_zend_type_core::value_is_nonzero((*scan).cluster as ::core::ffi::c_int) {
-            redis_cluster_exception_ce
+            redis_cluster_exception_ce.get()
         } else {
-            redis_exception_ce
+            redis_exception_ce.get()
         },
         msg,
         0 as zend_long,
@@ -2433,9 +2433,9 @@ unsafe fn redis_bless_scan_get_gc(
     return (*object).properties;
 }
 unsafe fn redis_bless_scan_register() {
-    redis_bless_scan_ce = register_class_RedisBlessScanIterator(zend_ce_iterator);
-    redis_class_deny_serialization(redis_bless_scan_ce);
-    (*redis_bless_scan_ce).c2rust_unnamed_0.create_object = Some(
+    redis_bless_scan_ce.set(register_class_RedisBlessScanIterator(zend_ce_iterator));
+    redis_class_deny_serialization(redis_bless_scan_ce.get());
+    (*redis_bless_scan_ce.get()).c2rust_unnamed_0.create_object = Some(
         redis_bless_scan_create
            ,
     );
@@ -2467,7 +2467,7 @@ pub unsafe fn redis_bless_scan_init(
 ) {
     let mut scan: *mut redisBlessScan = ::core::ptr::null_mut::<redisBlessScan>();
     let mut i: uint32_t = 0 as uint32_t;
-    object_init_ex(dst, redis_bless_scan_ce);
+    object_init_ex(dst, redis_bless_scan_ce.get());
     scan = redis_bless_scan_this(dst);
     let mut _z1: *mut zval = &raw mut (*scan).client;
     let mut _z2: *const zval = client;
@@ -2784,12 +2784,12 @@ pub unsafe fn zm_startup_redis(
     }
     // NOTE (round 525): REGISTER_INI_ENTRIES stripped here;
     // the harness registers ini_entries Once in INI_INIT.
-    redis_ce = register_class_Redis();
-    (*redis_ce).c2rust_unnamed_0.create_object = Some(
+    redis_ce.set(register_class_Redis());
+    (*redis_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_redis_object
            ,
     );
-    redis_class_deny_serialization(redis_ce);
+    redis_class_deny_serialization(redis_ce.get());
     redis_init_object_handlers();
     zm_startup_redis_array(type_0, module_number);
     zm_startup_redis_cluster(type_0, module_number);
@@ -2802,7 +2802,7 @@ pub unsafe fn zm_startup_redis(
         module_number,
     );
     }
-    redis_exception_ce = register_class_RedisException(spl_ce_RuntimeException);
+    redis_exception_ce.set(register_class_RedisException(spl_ce_RuntimeException));
     redis_bless_scan_register();
     if redis_first_minit {
         php_session_register_module(&raw mut ps_mod_redis);
@@ -3443,7 +3443,7 @@ pub unsafe fn redis_connect(
     if redis_sock_connect((*redis).sock) != SUCCESS as ::core::ffi::c_int {
         if !(*(*redis).sock).err.is_null() {
             zend_throw_exception(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 &raw mut (*(*(*redis).sock).err).val as *mut ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -3813,7 +3813,7 @@ pub unsafe fn zim_Redis_reconnect(
             == REDIS_SOCK_STATUS_DISCONNECTED as ::core::ffi::c_int
     {
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"Not connected\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3823,7 +3823,7 @@ pub unsafe fn zim_Redis_reconnect(
     if redis_sock_reconnect(redis_sock) != SUCCESS as ::core::ffi::c_int {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_exception(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 if php_zend_type_core::ptr_is_present((*redis_sock).err.is_null()) {
                     &raw mut (*(*redis_sock).err).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
@@ -3902,7 +3902,7 @@ pub unsafe fn zim_Redis_reset(
             return;
         }
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"Reset failed in multi mode!\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5326,7 +5326,7 @@ pub unsafe fn zim_Redis__unserialize(
         execute_data,
         return_value,
         redis_sock,
-        redis_exception_ce,
+        redis_exception_ce.get(),
     );
 }
 pub unsafe fn zim_Redis__compress(
@@ -5369,7 +5369,7 @@ pub unsafe fn zim_Redis__uncompress(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    redis_uncompress_handler(execute_data, return_value, redis_sock, redis_exception_ce);
+    redis_uncompress_handler(execute_data, return_value, redis_sock, redis_exception_ce.get());
 }
 pub unsafe fn zim_Redis__pack(
     mut execute_data: *mut zend_execute_data,
@@ -5411,7 +5411,7 @@ pub unsafe fn zim_Redis__digest(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    redis_digest_handler(execute_data, return_value, redis_sock, redis_exception_ce);
+    redis_digest_handler(execute_data, return_value, redis_sock, redis_exception_ce.get());
 }
 pub unsafe fn zim_Redis__unpack(
     mut execute_data: *mut zend_execute_data,
@@ -6662,7 +6662,7 @@ pub unsafe fn zim_Redis_bless(
     );
     if php_zend_type_core::ptr_is_present(redis_sock.is_null()) && !redis_sock_is_atomic(&*(redis_sock)) {
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"BLESS SCAN requires atomic mode\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,

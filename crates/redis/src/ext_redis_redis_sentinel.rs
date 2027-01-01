@@ -397,19 +397,19 @@ use php_zend_helpers::redis_class_deny_serialization;
 
 use php_zend_helpers::phpredis_zval_object;
 
-pub static mut redis_sentinel_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static redis_sentinel_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub unsafe fn zm_startup_redis_sentinel(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    redis_sentinel_ce = register_class_RedisSentinel();
-    (*redis_sentinel_ce).c2rust_unnamed_0.create_object = Some(
+    redis_sentinel_ce.set(register_class_RedisSentinel());
+    (*redis_sentinel_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_sentinel_object
            ,
     );
-    redis_class_deny_serialization(redis_sentinel_ce);
+    redis_class_deny_serialization(redis_sentinel_ce.get());
     redis_sentinel_init_object_handlers();
     return SUCCESS;
 }

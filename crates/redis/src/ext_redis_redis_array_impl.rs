@@ -520,7 +520,7 @@ unsafe fn ra_load_hosts(
             } else if !strchr(host, '/' as i32).is_null() {
                 port = -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
             }
-            object_init_ex((*ra).redis.offset(i as isize) as *mut zval, redis_ce);
+            object_init_ex((*ra).redis.offset(i as isize) as *mut zval, redis_ce.get());
             redis = (phpredis_zval_object((*ra).redis.offset(i as isize) as *mut zval)
                 as *mut ::core::ffi::c_char)
                 .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_object;

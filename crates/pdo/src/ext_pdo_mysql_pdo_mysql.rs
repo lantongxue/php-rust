@@ -1135,8 +1135,7 @@ pub(crate) unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut 
         .inner;
 }
 
-static mut pdo_mysql_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static pdo_mysql_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut pdo_mysql_globals: zend_pdo_mysql_globals = _zend_pdo_mysql_globals {
     default_socket: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };
@@ -1381,8 +1380,8 @@ pub unsafe fn zm_startup_pdo_mysql(
             as *const ::core::ffi::c_char,
     );
     mysqlnd_reverse_api_register_api(&raw const pdo_mysql_reverse_api as *const _);
-    pdo_mysql_ce = register_class_Pdo_Mysql(pdo_dbh_ce);
-    (*pdo_mysql_ce).c2rust_unnamed_0.create_object =
+    pdo_mysql_ce.set(register_class_Pdo_Mysql(pdo_dbh_ce.get()));
+    (*pdo_mysql_ce.get()).c2rust_unnamed_0.create_object =
         Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
     if php_pdo_register_driver(&raw const pdo_mysql_driver) as ::core::ffi::c_int
@@ -1390,7 +1389,7 @@ pub unsafe fn zm_startup_pdo_mysql(
     {
         return FAILURE;
     }
-    return php_pdo_register_driver_specific_ce(&raw const pdo_mysql_driver, pdo_mysql_ce);
+    return php_pdo_register_driver_specific_ce(&raw const pdo_mysql_driver, pdo_mysql_ce.get());
 }
 unsafe fn zm_shutdown_pdo_mysql(
     mut type_0: ::core::ffi::c_int,

@@ -441,9 +441,9 @@ use php_zend_helpers::zend_add_class_constant_attribute;
 
 use php_zend_helpers::pdo_declare_deprecated_class_constant_long;
 
-static mut PdoFirebird_ce: *mut zend_class_entry = ::core::ptr::null::<
+static PdoFirebird_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static pdo_firebird_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -531,14 +531,14 @@ pub unsafe fn zm_startup_pdo_firebird(
     {
         return FAILURE;
     }
-    PdoFirebird_ce = register_class_Pdo_Firebird(pdo_dbh_ce);
-    (*PdoFirebird_ce).c2rust_unnamed_0.create_object = Some(
+    PdoFirebird_ce.set(register_class_Pdo_Firebird(pdo_dbh_ce.get()));
+    (*PdoFirebird_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     zend_signal_globals.check = false;
     return php_pdo_register_driver_specific_ce(
         &raw const pdo_firebird_driver,
-        PdoFirebird_ce,
+        PdoFirebird_ce.get(),
     );
 }
 pub unsafe fn zm_shutdown_pdo_firebird(

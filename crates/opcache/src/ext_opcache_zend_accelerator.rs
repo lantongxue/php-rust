@@ -1293,8 +1293,8 @@ pub static mut zps_api_failure_reason: *const ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>();
 pub static mut file_cache_only: bool = false_0 != 0;
 static mut accelerator_orig_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
-static mut accelerator_orig_inheritance_cache_get: php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry> = None;
-static mut accelerator_orig_inheritance_cache_add: php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry> = None;
+static accelerator_orig_inheritance_cache_get: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
+static accelerator_orig_inheritance_cache_add: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 static mut accelerator_orig_zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result> = None;
 static mut accelerator_orig_zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
 static mut orig_chdir: zif_handler = None;
@@ -5817,8 +5817,8 @@ unsafe fn accel_post_startup() -> zend_result {
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
     {
-        accelerator_orig_inheritance_cache_get = zend_inheritance_cache_get;
-        accelerator_orig_inheritance_cache_add = zend_inheritance_cache_add;
+        accelerator_orig_inheritance_cache_get.set(zend_inheritance_cache_get);
+        accelerator_orig_inheritance_cache_add.set(zend_inheritance_cache_add);
         zend_inheritance_cache_get = Some(
             zend_accel_inheritance_cache_get
                ,
@@ -5862,8 +5862,8 @@ pub unsafe fn accel_shutdown() {
         free(accel_shared_globals as *mut ::core::ffi::c_void);
     }
     zend_compile_file = accelerator_orig_compile_file;
-    zend_inheritance_cache_get = accelerator_orig_inheritance_cache_get;
-    zend_inheritance_cache_add = accelerator_orig_inheritance_cache_add;
+    zend_inheritance_cache_get = accelerator_orig_inheritance_cache_get.get();
+    zend_inheritance_cache_add = accelerator_orig_inheritance_cache_add.get();
     ini_entry = zend_hash_str_find_ptr(
         executor_globals.ini_directives,
         b"include_path\0" as *const u8 as *const ::core::ffi::c_char,

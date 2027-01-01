@@ -3867,7 +3867,7 @@ unsafe fn php_openssl_capture_peer_certs(
         b"capture_peer_cert\0" as *const u8 as *const ::core::ffi::c_char,
     );
     if php_zend_type_core::ptr_is_present(val.is_null()) && php_zend_type_core::value_is_nonzero(zend_is_true(val) as ::core::ffi::c_int) {
-        object_init_ex(&raw mut zcert, php_openssl_certificate_ce);
+        object_init_ex(&raw mut zcert, php_openssl_certificate_ce.get());
         cert_object = php_openssl_certificate_from_obj(&mut *(zcert.value.obj as *mut zend_object));
         (*cert_object).x509 = peer_cert;
         php_stream_context_set_option(
@@ -3917,7 +3917,7 @@ unsafe fn php_openssl_capture_peer_certs(
                     OPENSSL_sk_value(ossl_check_const_X509_sk_type(chain), i)
                         as *mut X509,
                 );
-                object_init_ex(&raw mut zcert, php_openssl_certificate_ce);
+                object_init_ex(&raw mut zcert, php_openssl_certificate_ce.get());
                 cert_object = php_openssl_certificate_from_obj(&mut *(zcert.value.obj as *mut zend_object));
                 (*cert_object).x509 = mycert;
                 add_next_index_zval(&raw mut arr, &raw mut zcert);

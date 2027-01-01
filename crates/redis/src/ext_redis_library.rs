@@ -1163,7 +1163,7 @@ unsafe fn redis_error_throw(mut redis_sock: *const RedisSock) {
         )
     {
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             &raw mut (*(*redis_sock).err).val as *mut ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1237,7 +1237,7 @@ pub unsafe fn redis_check_eof(
     {
         if !no_throw {
             zend_throw_exception(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 b"Connection closed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1304,7 +1304,7 @@ pub unsafe fn redis_check_eof(
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     (*redis_sock).status = REDIS_SOCK_STATUS_FAILED;
     if !no_throw {
-        zend_throw_exception(redis_exception_ce, errmsg, 0 as zend_long);
+        zend_throw_exception(redis_exception_ce.get(), errmsg, 0 as zend_long);
     }
     return -(1 as ::core::ffi::c_int);
 }
@@ -2008,7 +2008,7 @@ pub unsafe fn redis_sock_read_bulk_reply(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception_ex(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             0 as zend_long,
             b"protocol error, invalid bulk length: %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2114,7 +2114,7 @@ pub unsafe fn redis_sock_read_bulk_reply(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"socket error on read socket\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2131,7 +2131,7 @@ pub unsafe fn redis_sock_read_bulk_reply(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"protocol error, bulk reply not terminated by CRLF\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2237,7 +2237,7 @@ pub unsafe extern "C" fn redis_sock_read(
     }
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     zend_throw_exception_ex(
-        redis_exception_ce,
+        redis_exception_ce.get(),
         0 as zend_long,
         b"protocol error, got '%c' as reply type byte\n\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -9620,7 +9620,7 @@ unsafe fn redis_sock_read_bulk_zstr(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception_ex(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             0 as zend_long,
             b"protocol error, invalid bulk length: %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9657,7 +9657,7 @@ unsafe fn redis_sock_read_bulk_zstr(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"socket error on read socket\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -9676,7 +9676,7 @@ unsafe fn redis_sock_read_bulk_zstr(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"protocol error, bulk reply not terminated by CRLF\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -9793,7 +9793,7 @@ unsafe fn redis_sock_read_zstr(
     }
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     zend_throw_exception_ex(
-        redis_exception_ce,
+        redis_exception_ce.get(),
         0 as zend_long,
         b"protocol error, got '%c' as reply type byte\n\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -11566,7 +11566,7 @@ pub unsafe extern "C" fn redis_sock_gets(
             1 as ::core::ffi::c_int,
             1 as ::core::ffi::c_int,
         );
-        zend_throw_exception(redis_exception_ce, buf, 0 as zend_long);
+        zend_throw_exception(redis_exception_ce.get(), buf, 0 as zend_long);
         return FAILURE as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
@@ -11574,7 +11574,7 @@ pub unsafe extern "C" fn redis_sock_gets(
 pub unsafe fn redis_reply_depth_exceeded(mut redis_sock: *mut RedisSock) {
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     zend_throw_exception(
-        redis_exception_ce,
+        redis_exception_ce.get(),
         b"protocol error, reply nesting depth exceeded\0" as *const u8
             as *const ::core::ffi::c_char,
         0 as zend_long,
@@ -11604,7 +11604,7 @@ pub unsafe fn redis_read_reply_type(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             b"socket error on read socket\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -11652,7 +11652,7 @@ pub unsafe fn redis_read_reply_type(
                 1 as ::core::ffi::c_int,
             );
             zend_throw_exception(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 b"protocol error, invalid integer or reply length\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -11673,7 +11673,7 @@ pub unsafe fn redis_read_reply_type(
                 1 as ::core::ffi::c_int,
             );
             zend_throw_exception_ex(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 0 as zend_long,
                 b"protocol error, invalid reply length\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -11740,7 +11740,7 @@ pub unsafe fn redis_read_variant_bulk(
             1 as ::core::ffi::c_int,
         );
         zend_throw_exception_ex(
-            redis_exception_ce,
+            redis_exception_ce.get(),
             0 as zend_long,
             b"protocol error, invalid bulk length: %ld\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11789,7 +11789,7 @@ unsafe fn redis_read_multibulk_depth(
             < 0 as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 0 as zend_long,
                 b"protocol error, couldn't parse MULTI-BULK response\n\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -11926,7 +11926,7 @@ unsafe fn variant_reply_generic(
         }
         _ => {
             zend_throw_exception_ex(
-                redis_exception_ce,
+                redis_exception_ce.get(),
                 0 as zend_long,
                 b"protocol error, got '%c' as reply-type byte\n\0" as *const u8
                     as *const ::core::ffi::c_char,

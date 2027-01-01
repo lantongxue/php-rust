@@ -610,24 +610,15 @@ pub static mut random_globals: zend_random_globals = _zend_random_globals {
         state: [0; 624],
     },
 };
-pub static mut random_ce_Random_Engine: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_CryptoSafeEngine: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_Engine_Mt19937: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_Engine_PcgOneseq128XslRr64: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_Engine_Xoshiro256StarStar: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_Engine_Secure: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_Randomizer: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_IntervalBoundary: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut random_ce_Random_RandomError: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static random_ce_Random_Engine: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_CryptoSafeEngine: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_Engine_Mt19937: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_Engine_PcgOneseq128XslRr64: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_Engine_Xoshiro256StarStar: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_Engine_Secure: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_Randomizer: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_IntervalBoundary: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static random_ce_Random_RandomError: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
@@ -1980,22 +1971,21 @@ unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals)
 /// idempotent). zm_startup_random keeps calling this for
 /// fidelity; the harness calls it directly per request.
 pub unsafe fn random_register_classes() {
-    random_ce_Random_Engine = register_class_Random_Engine();
-    random_ce_Random_CryptoSafeEngine =
-        register_class_Random_CryptoSafeEngine(random_ce_Random_Engine);
-    random_ce_Random_RandomError = register_class_Random_RandomError(zend_ce_error);
+    random_ce_Random_Engine.set(register_class_Random_Engine());
+    random_ce_Random_CryptoSafeEngine.set(register_class_Random_CryptoSafeEngine(random_ce_Random_Engine.get()));
+    random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error));
     random_ce_Random_BrokenRandomEngineError =
-        register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError);
+        register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError.get());
     random_ce_Random_RandomException = register_class_Random_RandomException(zend_ce_exception);
-    random_ce_Random_Engine_Mt19937 = register_class_Random_Engine_Mt19937(random_ce_Random_Engine);
-    (*random_ce_Random_Engine_Mt19937)
+    random_ce_Random_Engine_Mt19937.set(register_class_Random_Engine_Mt19937(random_ce_Random_Engine.get()));
+    (*random_ce_Random_Engine_Mt19937.get())
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_mt19937_new
            ,
     )
        ;
-    (*random_ce_Random_Engine_Mt19937).default_object_handlers =
+    (*random_ce_Random_Engine_Mt19937.get()).default_object_handlers =
         &raw mut random_engine_mt19937_object_handlers;
     memcpy(
         &raw mut random_engine_mt19937_object_handlers as *mut ::core::ffi::c_void,
@@ -2009,16 +1999,15 @@ pub unsafe fn random_register_classes() {
         php_random_engine_common_clone_object
            ,
     );
-    random_ce_Random_Engine_PcgOneseq128XslRr64 =
-        register_class_Random_Engine_PcgOneseq128XslRr64(random_ce_Random_Engine);
-    (*random_ce_Random_Engine_PcgOneseq128XslRr64)
+    random_ce_Random_Engine_PcgOneseq128XslRr64.set(register_class_Random_Engine_PcgOneseq128XslRr64(random_ce_Random_Engine.get()));
+    (*random_ce_Random_Engine_PcgOneseq128XslRr64.get())
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_pcgoneseq128xslrr64_new
            ,
     )
        ;
-    (*random_ce_Random_Engine_PcgOneseq128XslRr64).default_object_handlers =
+    (*random_ce_Random_Engine_PcgOneseq128XslRr64.get()).default_object_handlers =
         &raw mut random_engine_pcgoneseq128xslrr64_object_handlers;
     memcpy(
         &raw mut random_engine_pcgoneseq128xslrr64_object_handlers as *mut ::core::ffi::c_void,
@@ -2033,16 +2022,15 @@ pub unsafe fn random_register_classes() {
         php_random_engine_common_clone_object
            ,
     );
-    random_ce_Random_Engine_Xoshiro256StarStar =
-        register_class_Random_Engine_Xoshiro256StarStar(random_ce_Random_Engine);
-    (*random_ce_Random_Engine_Xoshiro256StarStar)
+    random_ce_Random_Engine_Xoshiro256StarStar.set(register_class_Random_Engine_Xoshiro256StarStar(random_ce_Random_Engine.get()));
+    (*random_ce_Random_Engine_Xoshiro256StarStar.get())
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_xoshiro256starstar_new
            ,
     )
        ;
-    (*random_ce_Random_Engine_Xoshiro256StarStar).default_object_handlers =
+    (*random_ce_Random_Engine_Xoshiro256StarStar.get()).default_object_handlers =
         &raw mut random_engine_xoshiro256starstar_object_handlers;
     memcpy(
         &raw mut random_engine_xoshiro256starstar_object_handlers as *mut ::core::ffi::c_void,
@@ -2057,16 +2045,15 @@ pub unsafe fn random_register_classes() {
         php_random_engine_common_clone_object
            ,
     );
-    random_ce_Random_Engine_Secure =
-        register_class_Random_Engine_Secure(random_ce_Random_CryptoSafeEngine);
-    (*random_ce_Random_Engine_Secure)
+    random_ce_Random_Engine_Secure.set(register_class_Random_Engine_Secure(random_ce_Random_CryptoSafeEngine.get()));
+    (*random_ce_Random_Engine_Secure.get())
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_secure_new
            ,
     )
        ;
-    (*random_ce_Random_Engine_Secure).default_object_handlers =
+    (*random_ce_Random_Engine_Secure.get()).default_object_handlers =
         &raw mut random_engine_secure_object_handlers;
     memcpy(
         &raw mut random_engine_secure_object_handlers as *mut ::core::ffi::c_void,
@@ -2077,15 +2064,15 @@ pub unsafe fn random_register_classes() {
     random_engine_secure_object_handlers.free_obj =
         Some(php_random_engine_common_free_object);
     random_engine_secure_object_handlers.clone_obj = None;
-    random_ce_Random_Randomizer = register_class_Random_Randomizer();
-    (*random_ce_Random_Randomizer)
+    random_ce_Random_Randomizer.set(register_class_Random_Randomizer());
+    (*random_ce_Random_Randomizer.get())
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_randomizer_new
            ,
     )
        ;
-    (*random_ce_Random_Randomizer).default_object_handlers =
+    (*random_ce_Random_Randomizer.get()).default_object_handlers =
         &raw mut random_randomizer_object_handlers;
     memcpy(
         &raw mut random_randomizer_object_handlers as *mut ::core::ffi::c_void,
@@ -2096,7 +2083,7 @@ pub unsafe fn random_register_classes() {
     random_randomizer_object_handlers.free_obj =
         Some(randomizer_free_obj);
     random_randomizer_object_handlers.clone_obj = None;
-    random_ce_Random_IntervalBoundary = register_class_Random_IntervalBoundary();
+    random_ce_Random_IntervalBoundary.set(register_class_Random_IntervalBoundary());
 }
 
 pub unsafe fn zm_startup_random(

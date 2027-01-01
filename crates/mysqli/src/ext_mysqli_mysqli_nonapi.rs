@@ -1104,7 +1104,7 @@ pub unsafe fn mysqli_common_connect(
             }),
             b"O|s!s!s!s!l!s!l\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut object,
-            mysqli_link_class_entry,
+            mysqli_link_class_entry.get(),
             &raw mut hostname,
             &raw mut hostname_len,
             &raw mut username,
@@ -1599,7 +1599,7 @@ pub unsafe fn mysqli_common_connect(
         return;
     } else {
         let mut __z: *mut zval = return_value;
-        (*__z).value.obj = mysqli_objects_new(mysqli_link_class_entry) as *mut zend_object;
+        (*__z).value.obj = mysqli_objects_new(mysqli_link_class_entry.get()) as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
         let ref mut fresh1 =
             (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
@@ -1724,7 +1724,7 @@ pub unsafe fn zif_mysqli_fetch_column(
         }),
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_result,
-        mysqli_result_class_entry,
+        mysqli_result_class_entry.get(),
         &raw mut col_no,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -1810,7 +1810,7 @@ pub unsafe fn zif_mysqli_fetch_all(
         }),
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_result,
-        mysqli_result_class_entry,
+        mysqli_result_class_entry.get(),
         &raw mut mode,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -1921,7 +1921,7 @@ pub unsafe fn zif_mysqli_get_connection_stats(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -1977,7 +1977,7 @@ pub unsafe fn zif_mysqli_error_list(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -2094,7 +2094,7 @@ pub unsafe fn zif_mysqli_stmt_error_list(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_stmt,
-        mysqli_stmt_class_entry,
+        mysqli_stmt_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -2226,7 +2226,7 @@ pub unsafe fn zif_mysqli_multi_query(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut query,
         &raw mut query_len,
     ) as ::core::ffi::c_int
@@ -2340,7 +2340,7 @@ pub unsafe fn zif_mysqli_query(
         }),
         b"Os|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut query,
         &raw mut query_len,
         &raw mut resultmode,
@@ -2551,7 +2551,7 @@ pub unsafe fn zif_mysqli_query(
     (*mysqli_resource).ptr = result as *mut ::core::ffi::c_void;
     (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     let mut __z: *mut zval = return_value;
-    (*__z).value.obj = mysqli_objects_new(mysqli_result_class_entry) as *mut zend_object;
+    (*__z).value.obj = mysqli_objects_new(mysqli_result_class_entry.get()) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     let ref mut fresh3 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
@@ -2584,7 +2584,7 @@ unsafe fn mysqlnd_zval_array_to_mysqlnd_array(
             elem = _z;
             i += 1;
             if zval_get_type(elem) as ::core::ffi::c_int != IS_OBJECT
-                || !instanceof_function((*(*elem).value.obj).ce, mysqli_link_class_entry)
+                || !instanceof_function((*(*elem).value.obj).ce, mysqli_link_class_entry.get())
             {
                 zend_argument_type_error(
                     i as uint32_t,
@@ -2669,7 +2669,7 @@ unsafe fn mysqlnd_zval_array_from_mysqlnd_array(
         {
             elem = _z;
             if !(zval_get_type(elem) as ::core::ffi::c_int != IS_OBJECT
-                || !instanceof_function((*(*elem).value.obj).ce, mysqli_link_class_entry))
+                || !instanceof_function((*(*elem).value.obj).ce, mysqli_link_class_entry.get()))
             {
                 let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
                 let mut my_res: *mut MYSQLI_RESOURCE = ::core::ptr::null_mut::<MYSQLI_RESOURCE>();
@@ -2899,7 +2899,7 @@ pub unsafe fn zif_mysqli_reap_async_query(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3017,7 +3017,7 @@ pub unsafe fn zif_mysqli_reap_async_query(
     (*mysqli_resource).ptr = result as *mut ::core::ffi::c_void;
     (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     let mut __z: *mut zval = return_value;
-    (*__z).value.obj = mysqli_objects_new(mysqli_result_class_entry) as *mut zend_object;
+    (*__z).value.obj = mysqli_objects_new(mysqli_result_class_entry.get()) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     let ref mut fresh6 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
@@ -3040,7 +3040,7 @@ pub unsafe fn zif_mysqli_stmt_get_result(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_stmt,
-        mysqli_stmt_class_entry,
+        mysqli_stmt_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3102,7 +3102,7 @@ pub unsafe fn zif_mysqli_stmt_get_result(
     (*mysqli_resource).ptr = result as *mut ::core::ffi::c_void;
     (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     let mut __z: *mut zval = return_value;
-    (*__z).value.obj = mysqli_objects_new(mysqli_result_class_entry) as *mut zend_object;
+    (*__z).value.obj = mysqli_objects_new(mysqli_result_class_entry.get()) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     let ref mut fresh7 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
@@ -3125,7 +3125,7 @@ pub unsafe fn zif_mysqli_get_warnings(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3181,7 +3181,7 @@ pub unsafe fn zif_mysqli_get_warnings(
     (*mysqli_resource).ptr = (*mysqli_resource).info;
     (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     let mut __z: *mut zval = return_value;
-    (*__z).value.obj = mysqli_objects_new(mysqli_warning_class_entry) as *mut zend_object;
+    (*__z).value.obj = mysqli_objects_new(mysqli_warning_class_entry.get()) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     let ref mut fresh8 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
@@ -3204,7 +3204,7 @@ pub unsafe fn zif_mysqli_stmt_get_warnings(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut stmt_link,
-        mysqli_stmt_class_entry,
+        mysqli_stmt_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3252,7 +3252,7 @@ pub unsafe fn zif_mysqli_stmt_get_warnings(
     (*mysqli_resource).ptr = (*mysqli_resource).info;
     (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     let mut __z: *mut zval = return_value;
-    (*__z).value.obj = mysqli_objects_new(mysqli_warning_class_entry) as *mut zend_object;
+    (*__z).value.obj = mysqli_objects_new(mysqli_warning_class_entry.get()) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     let ref mut fresh9 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
@@ -3275,7 +3275,7 @@ pub unsafe fn zif_mysqli_set_charset(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut cs_name,
         &raw mut csname_len,
     ) as ::core::ffi::c_int
@@ -3367,7 +3367,7 @@ pub unsafe fn zif_mysqli_get_charset(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3498,7 +3498,7 @@ pub unsafe fn zif_mysqli_begin_transaction(
         }),
         b"O|ls!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut flags,
         &raw mut name,
         &raw mut name_len,
@@ -3610,7 +3610,7 @@ pub unsafe fn zif_mysqli_savepoint(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut name,
         &raw mut name_len,
     ) as ::core::ffi::c_int
@@ -3706,7 +3706,7 @@ pub unsafe fn zif_mysqli_release_savepoint(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut name,
         &raw mut name_len,
     ) as ::core::ffi::c_int

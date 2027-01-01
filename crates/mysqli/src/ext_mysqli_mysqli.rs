@@ -1525,18 +1525,12 @@ static mut mysqli_warning_properties: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub static mut mysqli_link_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut mysqli_stmt_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut mysqli_result_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut mysqli_driver_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut mysqli_warning_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut mysqli_exception_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static mysqli_link_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static mysqli_stmt_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static mysqli_result_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static mysqli_driver_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static mysqli_warning_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static mysqli_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut le_pmysqli: ::core::ffi::c_int = 0;
 unsafe fn free_prop_handler(mut el: *mut zval) {
     if true {
@@ -1921,15 +1915,15 @@ pub unsafe fn mysqli_objects_new(
     ) as *mut HashTable;
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
-    if instanceof_function(class_type, mysqli_link_class_entry) {
+    if instanceof_function(class_type, mysqli_link_class_entry.get()) {
         handlers = &raw mut mysqli_object_link_handlers;
-    } else if instanceof_function(class_type, mysqli_driver_class_entry) {
+    } else if instanceof_function(class_type, mysqli_driver_class_entry.get()) {
         handlers = &raw mut mysqli_object_driver_handlers;
-    } else if instanceof_function(class_type, mysqli_stmt_class_entry) {
+    } else if instanceof_function(class_type, mysqli_stmt_class_entry.get()) {
         handlers = &raw mut mysqli_object_stmt_handlers;
-    } else if instanceof_function(class_type, mysqli_result_class_entry) {
+    } else if instanceof_function(class_type, mysqli_result_class_entry.get()) {
         handlers = &raw mut mysqli_object_result_handlers;
-    } else if instanceof_function(class_type, mysqli_warning_class_entry) {
+    } else if instanceof_function(class_type, mysqli_warning_class_entry.get()) {
         handlers = &raw mut mysqli_object_warning_handlers;
     } else {
         handlers = &raw mut mysqli_object_handlers;
@@ -1939,7 +1933,7 @@ pub unsafe fn mysqli_objects_new(
 }
 unsafe fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*zv).value.obj).ce, mysqli_link_class_entry) as ::core::ffi::c_int
+        && instanceof_function((*(*zv).value.obj).ce, mysqli_link_class_entry.get()) as ::core::ffi::c_int
             != 0
     {
         let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
@@ -2309,9 +2303,9 @@ pub unsafe fn zm_startup_mysqli(
         b"MySqli persistent connection\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
-    mysqli_exception_class_entry = register_class_mysqli_sql_exception(spl_ce_RuntimeException);
-    mysqli_driver_class_entry = register_class_mysqli_driver();
-    (*mysqli_driver_class_entry).c2rust_unnamed_0.create_object =
+    mysqli_exception_class_entry.set(register_class_mysqli_sql_exception(spl_ce_RuntimeException));
+    mysqli_driver_class_entry.set(register_class_mysqli_driver());
+    (*mysqli_driver_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)
            ;
     _zend_hash_init(
@@ -2345,11 +2339,11 @@ pub unsafe fn zm_startup_mysqli(
     }
     zend_hash_add_ptr(
         &raw mut classes,
-        (*mysqli_driver_class_entry).name as *mut zend_string,
+        (*mysqli_driver_class_entry.get()).name as *mut zend_string,
         &raw mut mysqli_driver_properties as *mut ::core::ffi::c_void,
     );
-    mysqli_link_class_entry = register_class_mysqli();
-    (*mysqli_link_class_entry).c2rust_unnamed_0.create_object =
+    mysqli_link_class_entry.set(register_class_mysqli());
+    (*mysqli_link_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)
            ;
     _zend_hash_init(
@@ -2383,11 +2377,11 @@ pub unsafe fn zm_startup_mysqli(
     }
     zend_hash_add_ptr(
         &raw mut classes,
-        (*mysqli_link_class_entry).name as *mut zend_string,
+        (*mysqli_link_class_entry.get()).name as *mut zend_string,
         &raw mut mysqli_link_properties as *mut ::core::ffi::c_void,
     );
-    mysqli_warning_class_entry = register_class_mysqli_warning();
-    (*mysqli_warning_class_entry).c2rust_unnamed_0.create_object =
+    mysqli_warning_class_entry.set(register_class_mysqli_warning());
+    (*mysqli_warning_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)
            ;
     _zend_hash_init(
@@ -2421,14 +2415,14 @@ pub unsafe fn zm_startup_mysqli(
     }
     zend_hash_add_ptr(
         &raw mut classes,
-        (*mysqli_warning_class_entry).name as *mut zend_string,
+        (*mysqli_warning_class_entry.get()).name as *mut zend_string,
         &raw mut mysqli_warning_properties as *mut ::core::ffi::c_void,
     );
-    mysqli_result_class_entry = register_class_mysqli_result(zend_ce_aggregate);
-    (*mysqli_result_class_entry).c2rust_unnamed_0.create_object =
+    mysqli_result_class_entry.set(register_class_mysqli_result(zend_ce_aggregate));
+    (*mysqli_result_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)
            ;
-    (*mysqli_result_class_entry).get_iterator = Some(
+    (*mysqli_result_class_entry.get()).get_iterator = Some(
         php_mysqli_result_get_iterator
            ,
     )
@@ -2464,11 +2458,11 @@ pub unsafe fn zm_startup_mysqli(
     }
     zend_hash_add_ptr(
         &raw mut classes,
-        (*mysqli_result_class_entry).name as *mut zend_string,
+        (*mysqli_result_class_entry.get()).name as *mut zend_string,
         &raw mut mysqli_result_properties as *mut ::core::ffi::c_void,
     );
-    mysqli_stmt_class_entry = register_class_mysqli_stmt();
-    (*mysqli_stmt_class_entry).c2rust_unnamed_0.create_object =
+    mysqli_stmt_class_entry.set(register_class_mysqli_stmt());
+    (*mysqli_stmt_class_entry.get()).c2rust_unnamed_0.create_object =
         Some(mysqli_objects_new)
            ;
     _zend_hash_init(
@@ -2502,7 +2496,7 @@ pub unsafe fn zm_startup_mysqli(
     }
     zend_hash_add_ptr(
         &raw mut classes,
-        (*mysqli_stmt_class_entry).name as *mut zend_string,
+        (*mysqli_stmt_class_entry.get()).name as *mut zend_string,
         &raw mut mysqli_stmt_properties as *mut ::core::ffi::c_void,
     );
     register_mysqli_symbols(module_number);
@@ -2670,7 +2664,7 @@ pub unsafe fn zim_mysqli_stmt___construct(
         (*execute_data).This.u2.num_args,
         b"O|s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut statement,
         &raw mut statement_len,
     ) as ::core::ffi::c_int
@@ -2782,7 +2776,7 @@ pub unsafe fn zim_mysqli_result___construct(
         (*execute_data).This.u2.num_args,
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut mysql_link,
-        mysqli_link_class_entry,
+        mysqli_link_class_entry.get(),
         &raw mut resmode,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -2969,7 +2963,7 @@ pub unsafe fn php_mysqli_fetch_into_hash(
             }),
             b"O|Ch\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut mysql_result,
-            mysqli_result_class_entry,
+            mysqli_result_class_entry.get(),
             &raw mut ce,
             &raw mut ctor_params,
         ) as ::core::ffi::c_int
@@ -3005,7 +2999,7 @@ pub unsafe fn php_mysqli_fetch_into_hash(
             }),
             b"O\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut mysql_result,
-            mysqli_result_class_entry,
+            mysqli_result_class_entry.get(),
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
@@ -3023,7 +3017,7 @@ pub unsafe fn php_mysqli_fetch_into_hash(
             }),
             b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut mysql_result,
-            mysqli_result_class_entry,
+            mysqli_result_class_entry.get(),
             &raw mut fetchtype,
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int

@@ -1563,12 +1563,12 @@ unsafe fn cluster_send_rcmd_ex(
     (*cmd).slot = slot;
     return cluster_send_rcmd(c, cmd);
 }
-pub static mut redis_cluster_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static redis_cluster_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut redis_cluster_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static redis_cluster_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub static mut RedisCluster_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1909,15 +1909,15 @@ pub unsafe fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    redis_cluster_ce = register_class_RedisCluster();
-    (*redis_cluster_ce).c2rust_unnamed_0.create_object = Some(
+    redis_cluster_ce.set(register_class_RedisCluster());
+    (*redis_cluster_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_cluster_context
            ,
     );
-    redis_class_deny_serialization(redis_cluster_ce);
-    redis_cluster_exception_ce = register_class_RedisClusterException(
+    redis_class_deny_serialization(redis_cluster_ce.get());
+    redis_cluster_exception_ce.set(register_class_RedisClusterException(
         spl_ce_RuntimeException,
-    );
+    ));
     redis_cluster_init_object_handlers();
     return SUCCESS;
 }
@@ -2133,7 +2133,7 @@ unsafe fn redis_cluster_init(
         &raw mut err,
     );
     if php_zend_type_core::ptr_is_absent(seeds.is_null()) {
-        zend_throw_exception(redis_cluster_exception_ce, err, 0 as zend_long);
+        zend_throw_exception(redis_cluster_exception_ce.get(), err, 0 as zend_long);
         return;
     }
     if php_zend_type_core::ptr_is_present(user.is_null()) && php_zend_type_core::value_is_nonzero((*user).len) {
@@ -2239,7 +2239,7 @@ unsafe fn redis_cluster_load(
     } else {
         zval_ptr_dtor_nogc(&raw mut z_seeds);
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Couldn't find seeds for cluster\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2672,7 +2672,7 @@ pub unsafe fn zim_RedisCluster___construct(
     if (*execute_data).This.u2.num_args < 2 as uint32_t || php_zend_type_core::ptr_is_absent(z_seeds.is_null()) {
         if php_zend_type_core::value_is_zero(name_len) {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"You must specify a name or pass seeds!\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -2736,7 +2736,7 @@ pub unsafe fn zim_RedisCluster_reconnect(
     }
     if zend_hash_num_elements(&*((*c).nodes)) == 0 as uint32_t {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Not connected\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3016,7 +3016,7 @@ unsafe fn get_key_val_ht(
         }
         _ => {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Internal Zend HashTable error\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -3037,7 +3037,7 @@ unsafe fn get_key_val_ht(
             _efree((*kv).key as *mut ::core::ffi::c_void);
         }
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Internal Zend HashTable error\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3075,7 +3075,7 @@ unsafe fn get_key_ht(
     z_key = zend_hash_get_current_data_ex(ht, ptr) as *mut zval;
     if php_zend_type_core::ptr_is_absent(z_key.is_null()) {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Internal Zend HashTable error\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -8939,7 +8939,7 @@ unsafe fn generic_unsub_cmd(
         == FAILURE as ::core::ffi::c_int
     {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Failed to UNSUBSCRIBE within our subscribe loop!\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -9450,7 +9450,7 @@ pub unsafe fn zim_RedisCluster__unserialize(
         execute_data,
         return_value,
         (*c).flags,
-        redis_cluster_exception_ce,
+        redis_cluster_exception_ce.get(),
     );
 }
 pub unsafe fn zim_RedisCluster__compress(
@@ -9483,7 +9483,7 @@ pub unsafe fn zim_RedisCluster__uncompress(
         execute_data,
         return_value,
         (*c).flags,
-        redis_cluster_exception_ce,
+        redis_cluster_exception_ce.get(),
     );
 }
 pub unsafe fn zim_RedisCluster__pack(
@@ -9516,7 +9516,7 @@ pub unsafe fn zim_RedisCluster__digest(
         execute_data,
         return_value,
         (*c).flags,
-        redis_cluster_exception_ce,
+        redis_cluster_exception_ce.get(),
     );
 }
 pub unsafe fn zim_RedisCluster__unpack(
@@ -9900,7 +9900,7 @@ pub unsafe fn zim_RedisCluster_watch(
         } else if cluster_dist_add_key(c, ht_dist, zstr) == FAILURE as ::core::ffi::c_int
         {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Can't issue WATCH command as the keyspace isn't fully mapped\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -10094,7 +10094,7 @@ pub unsafe fn zim_RedisCluster_exec(
             {
                 cluster_abort_exec(c);
                 zend_throw_exception(
-                    redis_cluster_exception_ce,
+                    redis_cluster_exception_ce.get(),
                     b"Error processing EXEC across the cluster\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -10364,7 +10364,7 @@ unsafe fn cluster_empty_node_cmd(
     ) < 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send command at a specific node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -10506,7 +10506,7 @@ unsafe fn cluster_flush_cmd(
     }
     if cluster_send_slot_cmd(c, slot, cmd, reply_type) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send command at a specific node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -10627,7 +10627,7 @@ unsafe fn cluster_raw_cmd(
     }
     if cluster_send_slot_cmd(c, slot, cmd, TYPE_EOF) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Couldn't send command to node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -10670,7 +10670,7 @@ unsafe fn cluster_kscan_cmd(
     let mut cursor: uint64_t = 0;
     if !cluster_is_atomic(c) {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"SCAN type commands can't be called in MULTI mode!\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -10890,7 +10890,7 @@ unsafe fn cluster_kscan_cmd(
         );
         if php_zend_type_core::ptr_is_absent(cmd.is_null()) {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Couldn't construct SCAN command\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -10905,7 +10905,7 @@ unsafe fn cluster_kscan_cmd(
             == FAILURE as ::core::ffi::c_int
         {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Couldn't send SCAN command\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -10921,7 +10921,7 @@ unsafe fn cluster_kscan_cmd(
             == FAILURE as ::core::ffi::c_int
         {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Couldn't read SCAN response\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -11218,7 +11218,7 @@ pub unsafe fn zim_RedisCluster_acl(
     if cluster_send_slot_cmd(c, (*cmd).slot, cmd, TYPE_EOF) < 0 as ::core::ffi::c_int {
         redis_cmd_free(cmd);
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unabler to send ACL command\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -11263,7 +11263,7 @@ pub unsafe fn zim_RedisCluster_scan(
     (*c).readonly = cluster_is_atomic(c) as ::core::ffi::c_short;
     if !cluster_is_atomic(c) {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"SCAN type commands can't be called in MULTI mode\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -11478,7 +11478,7 @@ pub unsafe fn zim_RedisCluster_scan(
             < 0 as ::core::ffi::c_int
         {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Couldn't send SCAN to node\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -11492,7 +11492,7 @@ pub unsafe fn zim_RedisCluster_scan(
             || zval_get_type(return_value) as ::core::ffi::c_int != IS_ARRAY
         {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Couldn't process SCAN response from node\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -11770,7 +11770,7 @@ pub unsafe fn zim_RedisCluster_info(
     }) as REDIS_REPLY_TYPE;
     if cluster_send_slot_cmd(c, slot, cmd, rtype) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send INFO command to specific node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -12034,7 +12034,7 @@ pub unsafe fn zim_RedisCluster_client(
     }
     if cluster_send_slot_cmd(c, slot, cmd, rtype) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send CLIENT command to specific node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -12152,7 +12152,7 @@ pub unsafe fn zim_RedisCluster_script(
     (*c).readonly = 0 as ::core::ffi::c_short;
     if cluster_send_slot_cmd(c, slot, cmd, TYPE_EOF) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Couldn't send command to node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -12739,7 +12739,7 @@ unsafe fn cluster_gen_wait_cmd(
     ) < 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send command at the specified node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -12921,7 +12921,7 @@ pub unsafe fn zim_RedisCluster_ping(
     }) as REDIS_REPLY_TYPE;
     if cluster_send_slot_cmd(c, slot, cmd, rtype) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send command at the specified node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -13946,7 +13946,7 @@ pub unsafe fn zim_RedisCluster_echo(
     }) as REDIS_REPLY_TYPE;
     if cluster_send_slot_cmd(c, slot, cmd, rtype) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send command at the specified node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -14180,7 +14180,7 @@ pub unsafe fn zim_RedisCluster_rawcommand(
     }) as REDIS_REPLY_TYPE;
     if cluster_send_slot_cmd(c, (*cmd).slot, cmd, rtype) < 0 as ::core::ffi::c_int {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Unable to send command to the specified node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -14283,7 +14283,7 @@ pub unsafe fn zim_RedisCluster_bless(
     }
     if !cluster_is_atomic(c) {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"BLESS SCAN requires atomic mode\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -14303,7 +14303,7 @@ pub unsafe fn zim_RedisCluster_bless(
         }
     {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Slot is not covered by any node\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,

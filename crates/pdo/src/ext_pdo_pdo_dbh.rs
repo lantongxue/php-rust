@@ -1203,7 +1203,7 @@ unsafe fn create_driver_specific_pdo_object(
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             ce = (*_z).value.ptr as *mut zend_class_entry;
-            if called_scope != pdo_dbh_ce
+            if called_scope != pdo_dbh_ce.get()
                 && php_zend_type_core::value_is_nonzero(instanceof_function(called_scope, ce) as ::core::ffi::c_int)
             {
                 ce_based_on_called_object = called_scope;
@@ -1216,7 +1216,7 @@ unsafe fn create_driver_specific_pdo_object(
         if php_zend_type_core::ptr_is_present(ce_based_on_driver_name.is_null()) {
             if !instanceof_function(ce_based_on_called_object, ce_based_on_driver_name) {
                 zend_throw_exception_ex(
-                    pdo_exception_ce,
+                    pdo_exception_ce.get(),
                     0 as zend_long,
                     b"%s::%s() cannot be used for connecting to the \"%s\" driver, either call %s::%s() or PDO::%s() instead\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -1248,7 +1248,7 @@ unsafe fn create_driver_specific_pdo_object(
             return true_0 != 0;
         } else {
             zend_throw_exception_ex(
-                pdo_exception_ce,
+                pdo_exception_ce.get(),
                 0 as zend_long,
                 b"%s::%s() cannot be used for connecting to an unknown driver, call PDO::%s() instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -1267,13 +1267,13 @@ unsafe fn create_driver_specific_pdo_object(
             return false_0 != 0;
         }
     }
-    if called_scope != pdo_dbh_ce && php_zend_type_core::ptr_is_absent(new_zval_object.is_null()) {
+    if called_scope != pdo_dbh_ce.get() && php_zend_type_core::ptr_is_absent(new_zval_object.is_null()) {
         return true_0 != 0;
     }
     if php_zend_type_core::ptr_is_present(ce_based_on_driver_name.is_null()) {
-        if called_scope != pdo_dbh_ce {
+        if called_scope != pdo_dbh_ce.get() {
             zend_throw_exception_ex(
-                pdo_exception_ce,
+                pdo_exception_ce.get(),
                 0 as zend_long,
                 b"%s::%s() cannot be used for connecting to the \"%s\" driver, either call %s::%s() or PDO::%s() instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -1854,7 +1854,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
     }
     zend_replace_error_handling(
         EH_THROW,
-        pdo_exception_ce as *mut zend_class_entry,
+        pdo_exception_ce.get() as *mut zend_class_entry,
         &raw mut zeh,
     );
     if !(php_zend_type_core::value_is_zero(call_factory)) {
@@ -1888,7 +1888,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
             zend_restore_error_handling(&raw mut zeh);
             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_exception(
-                    pdo_exception_ce,
+                    pdo_exception_ce.get(),
                     b"Constructor failed\0" as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
                 );
@@ -2217,7 +2217,7 @@ pub unsafe fn zim_PDO_prepare(
             return;
         }
         dbstmt_ce = pce;
-        if !instanceof_function(dbstmt_ce, pdo_dbstmt_ce) {
+        if !instanceof_function(dbstmt_ce, pdo_dbstmt_ce.get()) {
             zend_type_error(
                 b"PDO::ATTR_STATEMENT_CLASS class must be derived from PDOStatement\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -2690,7 +2690,7 @@ unsafe fn pdo_dbh_attribute_set(
                 );
                 return false_0 != 0;
             }
-            if !instanceof_function(pce, pdo_dbstmt_ce) {
+            if !instanceof_function(pce, pdo_dbstmt_ce.get()) {
                 zend_argument_type_error(
                     value_arg_num,
                     b"PDO::ATTR_STATEMENT_CLASS class must be derived from PDOStatement\0"
@@ -4049,7 +4049,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
             strlen((*funcs).fname),
             (*dbh).is_persistent(),
         ) as *mut zend_string;
-        func.scope = pdo_dbh_ce;
+        func.scope = pdo_dbh_ce.get();
         func.prototype = ::core::ptr::null_mut::<zend_function>();
         func.run_time_cache__ptr = (if php_zend_type_core::value_is_nonzero(rt_cache_size) {
             if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
@@ -4346,11 +4346,11 @@ static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 pub unsafe fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
-    pdo_dbh_ce = register_class_PDO();
-    (*pdo_dbh_ce).c2rust_unnamed_0.create_object =
+    pdo_dbh_ce.set(register_class_PDO());
+    (*pdo_dbh_ce.get()).c2rust_unnamed_0.create_object =
         Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
-    (*pdo_dbh_ce).default_object_handlers = &raw mut pdo_dbh_object_handlers;
+    (*pdo_dbh_ce.get()).default_object_handlers = &raw mut pdo_dbh_object_handlers;
     memcpy(
         &raw mut pdo_dbh_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -4486,7 +4486,7 @@ pub unsafe extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend
     zend_std_get_properties_ex(&raw mut (*dbh).std);
     (*dbh).inner =
         _ecalloc(1 as size_t, ::core::mem::size_of::<pdo_dbh_t>() as size_t) as *mut pdo_dbh_t;
-    (*(*dbh).inner).def_stmt_ce = pdo_dbstmt_ce;
+    (*(*dbh).inner).def_stmt_ce = pdo_dbstmt_ce.get();
     return &raw mut (*dbh).std;
 }
 pub unsafe fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {

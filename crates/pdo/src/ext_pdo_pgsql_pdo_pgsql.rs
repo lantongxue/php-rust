@@ -721,8 +721,8 @@ pub(crate) unsafe fn php_pdo_dbh_fetch_inner(
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
         .inner;
 }
-static mut PdoPgsql_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static PdoPgsql_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static pdo_pgsql_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1135,8 +1135,8 @@ pub unsafe fn zm_startup_pdo_pgsql(
             as *mut zend_string,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    PdoPgsql_ce = register_class_Pdo_Pgsql(pdo_dbh_ce);
-    (*PdoPgsql_ce).c2rust_unnamed_0.create_object = Some(
+    PdoPgsql_ce.set(register_class_Pdo_Pgsql(pdo_dbh_ce.get()));
+    (*PdoPgsql_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     if php_pdo_register_driver(&raw const pdo_pgsql_driver) as ::core::ffi::c_int
@@ -1144,7 +1144,7 @@ pub unsafe fn zm_startup_pdo_pgsql(
     {
         return FAILURE;
     }
-    return php_pdo_register_driver_specific_ce(&raw const pdo_pgsql_driver, PdoPgsql_ce);
+    return php_pdo_register_driver_specific_ce(&raw const pdo_pgsql_driver, PdoPgsql_ce.get());
 }
 pub unsafe fn zm_shutdown_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,

@@ -925,7 +925,7 @@ unsafe fn cluster_parse_reply_len(
         }
     }
     zend_throw_exception_ex(
-        redis_cluster_exception_ce,
+        redis_cluster_exception_ce.get(),
         0 as zend_long,
         b"protocol error, invalid reply length\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -3285,7 +3285,7 @@ pub unsafe extern "C" fn cluster_map_keyspace(
     }
     if php_zend_type_core::value_is_zero(mapped) {
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"Couldn't map cluster keyspace using any provided seed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3711,11 +3711,11 @@ pub unsafe extern "C" fn cluster_reconnect(
             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
                 || !instanceof_function(
                     (*executor_globals.exception).ce,
-                    redis_cluster_exception_ce,
+                    redis_cluster_exception_ce.get(),
                 )
             {
                 zend_throw_exception(
-                    redis_cluster_exception_ce,
+                    redis_cluster_exception_ce.get(),
                     if !(**socks.offset(i as isize)).err.is_null() {
                         &raw mut (*(**socks.offset(i as isize)).err).val
                             as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
@@ -4051,7 +4051,7 @@ unsafe fn cluster_update_slot(
             let mut prev_master: *const redisClusterNode = cluster_slot(&*(c), (*c).redir_slot);
             if php_zend_type_core::ptr_is_absent((*prev_master).slaves.is_null()) {
                 zend_throw_exception(
-                    redis_cluster_exception_ce,
+                    redis_cluster_exception_ce.get(),
                     b"Redis Cluster's master data is incomplete.  Cluster is in invalid state.\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -4081,7 +4081,7 @@ unsafe fn cluster_update_slot(
                         if cluster_redir_matches(c, (*slave).sock) {
                             if cluster_map_keyspace(c) == FAILURE as ::core::ffi::c_int {
                                 zend_throw_exception(
-                                    redis_cluster_exception_ce,
+                                    redis_cluster_exception_ce.get(),
                                     b"Failed to remap cluster keyspace after failover\0"
                                         as *const u8 as *const ::core::ffi::c_char,
                                     0 as zend_long,
@@ -4218,7 +4218,7 @@ pub unsafe extern "C" fn cluster_send_slot(
         || cluster_slot(&*(c), slot as ::core::ffi::c_ushort).is_null()
     {
         zend_throw_exception_ex(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             0 as zend_long,
             b"The slot %d is not covered by any node in this cluster\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4233,7 +4233,7 @@ pub unsafe extern "C" fn cluster_send_slot(
     {
         if cluster_send_multi(c, slot) == -(1 as ::core::ffi::c_int) {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Unable to enter MULTI mode on requested slot\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -4283,7 +4283,7 @@ pub unsafe extern "C" fn cluster_send_command(
         || cluster_slot(&*(c), slot as ::core::ffi::c_ushort).is_null()
     {
         zend_throw_exception_ex(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             0 as zend_long,
             b"The slot %d is not covered by any node in this cluster\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4304,7 +4304,7 @@ pub unsafe extern "C" fn cluster_send_command(
         {
             if cluster_send_multi(c, slot) == -(1 as ::core::ffi::c_int) {
                 zend_throw_exception(
-                    redis_cluster_exception_ce,
+                    redis_cluster_exception_ce.get(),
                     b"Unable to enter MULTI mode on requested slot\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -4317,7 +4317,7 @@ pub unsafe extern "C" fn cluster_send_command(
         {
             cluster_cache_clear(c);
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Can't communicate with any node in the cluster\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -4331,7 +4331,7 @@ pub unsafe extern "C" fn cluster_send_command(
         if resp == 1 as ::core::ffi::c_int {
             if (*(*c).flags).mode as ::core::ffi::c_int == MULTI {
                 zend_throw_exception(
-                    redis_cluster_exception_ce,
+                    redis_cluster_exception_ce.get(),
                     b"Can't process MULTI sequence when cluster is resharding\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -4353,7 +4353,7 @@ pub unsafe extern "C" fn cluster_send_command(
                 };
                 if php_zend_type_core::ptr_is_absent((*c).cmd_sock.is_null()) {
                     zend_throw_exception(
-                        redis_cluster_exception_ce,
+                        redis_cluster_exception_ce.get(),
                         b"Socket for slot is NULL after MOVED redirection\0" as *const u8
                             as *const ::core::ffi::c_char,
                         0 as zend_long,
@@ -4366,7 +4366,7 @@ pub unsafe extern "C" fn cluster_send_command(
                 (*c).cmd_sock = cluster_get_asking_sock(c);
                 if php_zend_type_core::ptr_is_absent((*c).cmd_sock.is_null()) {
                     zend_throw_exception(
-                        redis_cluster_exception_ce,
+                        redis_cluster_exception_ce.get(),
                         b"Socket is NULL after ASK redirection\0" as *const u8
                             as *const ::core::ffi::c_char,
                         0 as zend_long,
@@ -4388,7 +4388,7 @@ pub unsafe extern "C" fn cluster_send_command(
     if php_zend_type_core::value_is_nonzero((*c).clusterdown) {
         cluster_cache_clear(c);
         zend_throw_exception(
-            redis_cluster_exception_ce,
+            redis_cluster_exception_ce.get(),
             b"The Redis Cluster is down (CLUSTERDOWN)\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -4403,14 +4403,14 @@ pub unsafe extern "C" fn cluster_send_command(
         cluster_cache_clear(c);
         if php_zend_type_core::value_is_nonzero(timedout) {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Timed out attempting to find data in the correct node!\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
         } else {
             zend_throw_exception(
-                redis_cluster_exception_ce,
+                redis_cluster_exception_ce.get(),
                 b"Error processing response from Redis node!\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,

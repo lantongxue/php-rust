@@ -423,8 +423,8 @@ use php_zend_helpers::zend_add_class_constant_attribute;
 
 use php_zend_helpers::pdo_declare_deprecated_class_constant_long;
 
-static mut pdo_odbc_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static pdo_odbc_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static pdo_odbc_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -581,11 +581,11 @@ pub unsafe fn zm_startup_pdo_odbc(
         b"use Pdo\\Odbc::SQL_USE_ODBC instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    pdo_odbc_ce = register_class_Pdo_Odbc(pdo_dbh_ce);
-    (*pdo_odbc_ce).c2rust_unnamed_0.create_object = Some(
+    pdo_odbc_ce.set(register_class_Pdo_Odbc(pdo_dbh_ce.get()));
+    (*pdo_odbc_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
-    return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce);
+    return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce.get());
 }
 pub unsafe fn zm_shutdown_pdo_odbc(
     mut type_0: ::core::ffi::c_int,

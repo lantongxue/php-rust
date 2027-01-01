@@ -1012,12 +1012,12 @@ use php_zend_helpers::zend_add_function_attribute;
 use php_zend_helpers::zend_add_parameter_attribute;
 
 static mut le_pconn: ::core::ffi::c_int = 0;
-static mut odbc_connection_ce: *mut zend_class_entry = ::core::ptr::null::<
+static odbc_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut odbc_result_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static odbc_result_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut odbc_connection_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1740,12 +1740,12 @@ pub unsafe fn zm_startup_odbc(
     );
     odbc_module_entry.type_0 = type_0 as ::core::ffi::c_uchar;
     register_odbc_symbols(module_number);
-    odbc_connection_ce = register_class_Odbc_Connection();
-    (*odbc_connection_ce).c2rust_unnamed_0.create_object = Some(
+    odbc_connection_ce.set(register_class_Odbc_Connection());
+    (*odbc_connection_ce.get()).c2rust_unnamed_0.create_object = Some(
         odbc_connection_create_object
            ,
     );
-    (*odbc_connection_ce).default_object_handlers = &raw mut odbc_connection_object_handlers;
+    (*odbc_connection_ce.get()).default_object_handlers = &raw mut odbc_connection_object_handlers;
     memcpy(
         &raw mut odbc_connection_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1769,12 +1769,12 @@ pub unsafe fn zm_startup_odbc(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    odbc_result_ce = register_class_Odbc_Result();
-    (*odbc_result_ce).c2rust_unnamed_0.create_object = Some(
+    odbc_result_ce.set(register_class_Odbc_Result());
+    (*odbc_result_ce.get()).c2rust_unnamed_0.create_object = Some(
         odbc_result_create_object
            ,
     );
-    (*odbc_result_ce).default_object_handlers = &raw mut odbc_result_object_handlers;
+    (*odbc_result_ce.get()).default_object_handlers = &raw mut odbc_result_object_handlers;
     memcpy(
         &raw mut odbc_result_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1975,7 +1975,7 @@ pub unsafe fn php_odbc_fetch_attribs(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut flag,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -2244,7 +2244,7 @@ pub unsafe fn odbc_transact(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -2346,7 +2346,7 @@ pub unsafe fn odbc_column_lengths(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_num,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -2485,7 +2485,7 @@ pub unsafe fn zif_odbc_prepare(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut query,
         &raw mut query_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -2504,7 +2504,7 @@ pub unsafe fn zif_odbc_prepare(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     (*result).numparams = 0 as SQLSMALLINT;
     (*result).param_info = ::core::ptr::null_mut::<odbc_param_info>();
@@ -2653,7 +2653,7 @@ pub unsafe fn zif_odbc_execute(
         (*execute_data).This.u2.num_args,
         b"O|h\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_param_ht,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -2952,7 +2952,7 @@ pub unsafe fn zif_odbc_cursor(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -3218,7 +3218,7 @@ pub unsafe fn zif_odbc_data_source(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut zv_fetch_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -3319,7 +3319,7 @@ pub unsafe fn zif_odbc_exec(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut query,
         &raw mut query_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3338,7 +3338,7 @@ pub unsafe fn zif_odbc_exec(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -3443,7 +3443,7 @@ unsafe fn php_odbc_fetch_hash(
         (*execute_data).This.u2.num_args,
         b"O|l!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_row,
         &raw mut pv_row_is_null,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3875,7 +3875,7 @@ pub unsafe fn zif_odbc_fetch_into(
         (*execute_data).This.u2.num_args,
         b"Oz|l!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_res_arr,
         &raw mut pv_row,
         &raw mut pv_row_is_null,
@@ -4250,7 +4250,7 @@ pub unsafe fn zif_odbc_fetch_row(
         (*execute_data).This.u2.num_args,
         b"O|l!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_row,
         &raw mut pv_row_is_null,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -4393,12 +4393,12 @@ pub unsafe fn zif_odbc_result(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pv_res,
-                    odbc_result_ce,
+                    odbc_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(odbc_result_ce.is_null()) {
-                        _error = &raw mut (*(*odbc_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(odbc_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*odbc_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4905,7 +4905,7 @@ pub unsafe fn zif_odbc_result_all(
         (*execute_data).This.u2.num_args,
         b"O|s\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_format,
         &raw mut pv_format_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -5238,7 +5238,7 @@ pub unsafe fn zif_odbc_free_result(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -5280,7 +5280,7 @@ pub unsafe fn odbc_sqlconnect(
     let mut rc: RETCODE = 0;
     let mut ret: SQLRETURN = 0;
     let mut link: *mut odbc_link = ::core::ptr::null_mut::<odbc_link>();
-    object_init_ex(zv, odbc_connection_ce);
+    object_init_ex(zv, odbc_connection_ce.get());
     link = odbc_link_from_obj((*zv).value.obj as *mut zend_object);
     (*link).connection = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(1 as size_t, ::core::mem::size_of::<odbc_connection>() as size_t)
@@ -6121,7 +6121,7 @@ pub unsafe fn odbc_do_connect(
                 hashed_details_len,
             ) as *mut zval;
             if php_zend_type_core::ptr_is_absent(link_zval.is_null()) {
-                object_init_ex(return_value, odbc_connection_ce);
+                object_init_ex(return_value, odbc_connection_ce.get());
                 let mut link: *mut odbc_link = odbc_link_from_obj(
                     (*return_value).value.obj as *mut zend_object,
                 );
@@ -6158,7 +6158,7 @@ pub unsafe fn zif_odbc_close(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -6199,7 +6199,7 @@ pub unsafe fn zif_odbc_num_rows(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -6230,7 +6230,7 @@ pub unsafe fn zif_odbc_next_result(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -6297,7 +6297,7 @@ pub unsafe fn zif_odbc_num_fields(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -6326,7 +6326,7 @@ pub unsafe fn zif_odbc_field_name(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_num,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -6395,7 +6395,7 @@ pub unsafe fn zif_odbc_field_type(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut pv_num,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -6493,7 +6493,7 @@ pub unsafe fn zif_odbc_field_num(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_res,
-        odbc_result_ce,
+        odbc_result_ce.get(),
         &raw mut fname,
         &raw mut fname_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -6552,7 +6552,7 @@ pub unsafe fn zif_odbc_autocommit(
         (*execute_data).This.u2.num_args,
         b"O|b!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut pv_onoff,
         &raw mut pv_onoff_is_null,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -6649,7 +6649,7 @@ unsafe fn php_odbc_lasterror(
         (*execute_data).This.u2.num_args,
         b"|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_handle,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -6721,7 +6721,7 @@ pub unsafe fn zif_odbc_setoption(
     }
     match pv_which {
         1 => {
-            if !instanceof_function((*(*pv_handle).value.obj).ce, odbc_connection_ce) {
+            if !instanceof_function((*(*pv_handle).value.obj).ce, odbc_connection_ce.get()) {
                 zend_argument_type_error(
                     1 as uint32_t,
                     b"must be of type Odbc\\Connection for SQLSetConnectOption()\0"
@@ -6768,7 +6768,7 @@ pub unsafe fn zif_odbc_setoption(
             }
         }
         2 => {
-            if !instanceof_function((*(*pv_handle).value.obj).ce, odbc_result_ce) {
+            if !instanceof_function((*(*pv_handle).value.obj).ce, odbc_result_ce.get()) {
                 zend_argument_type_error(
                     1 as uint32_t,
                     b"must be of type Odbc\\Result for SQLSetStmtOption()\0" as *const u8
@@ -6842,7 +6842,7 @@ pub unsafe fn zif_odbc_tables(
         (*execute_data).This.u2.num_args,
         b"O|s!s!s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -6867,7 +6867,7 @@ pub unsafe fn zif_odbc_tables(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -6977,7 +6977,7 @@ pub unsafe fn zif_odbc_columns(
         (*execute_data).This.u2.num_args,
         b"O|s!s!s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -7002,7 +7002,7 @@ pub unsafe fn zif_odbc_columns(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7096,7 +7096,7 @@ pub unsafe fn zif_odbc_columnprivileges(
         (*execute_data).This.u2.num_args,
         b"Os!sss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -7121,7 +7121,7 @@ pub unsafe fn zif_odbc_columnprivileges(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7234,7 +7234,7 @@ pub unsafe fn zif_odbc_foreignkeys(
         (*execute_data).This.u2.num_args,
         b"Os!sssss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut pcat,
         &raw mut pcat_len,
         &raw mut pschema,
@@ -7263,7 +7263,7 @@ pub unsafe fn zif_odbc_foreignkeys(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7366,7 +7366,7 @@ pub unsafe fn zif_odbc_gettypeinfo(
         (*execute_data).This.u2.num_args,
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut pv_data_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -7385,7 +7385,7 @@ pub unsafe fn zif_odbc_gettypeinfo(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7460,7 +7460,7 @@ pub unsafe fn zif_odbc_primarykeys(
         (*execute_data).This.u2.num_args,
         b"Os!ss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -7483,7 +7483,7 @@ pub unsafe fn zif_odbc_primarykeys(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7582,7 +7582,7 @@ pub unsafe fn zif_odbc_procedurecolumns(
         (*execute_data).This.u2.num_args,
         b"O|s!s!s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -7607,7 +7607,7 @@ pub unsafe fn zif_odbc_procedurecolumns(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7708,7 +7708,7 @@ pub unsafe fn zif_odbc_procedures(
         (*execute_data).This.u2.num_args,
         b"O|s!s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -7731,7 +7731,7 @@ pub unsafe fn zif_odbc_procedures(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7832,7 +7832,7 @@ pub unsafe fn zif_odbc_specialcolumns(
         (*execute_data).This.u2.num_args,
         b"Ols!ssll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut vtype,
         &raw mut cat,
         &raw mut cat_len,
@@ -7861,7 +7861,7 @@ pub unsafe fn zif_odbc_specialcolumns(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -7963,7 +7963,7 @@ pub unsafe fn zif_odbc_statistics(
         (*execute_data).This.u2.num_args,
         b"Os!ssll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -7990,7 +7990,7 @@ pub unsafe fn zif_odbc_statistics(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,
@@ -8087,7 +8087,7 @@ pub unsafe fn zif_odbc_tableprivileges(
         (*execute_data).This.u2.num_args,
         b"Os!ss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pv_conn,
-        odbc_connection_ce,
+        odbc_connection_ce.get(),
         &raw mut cat,
         &raw mut cat_len,
         &raw mut schema,
@@ -8110,7 +8110,7 @@ pub unsafe fn zif_odbc_tableprivileges(
         );
         return;
     }
-    object_init_ex(return_value, odbc_result_ce);
+    object_init_ex(return_value, odbc_result_ce.get());
     result = odbc_result_from_obj((*return_value).value.obj as *mut zend_object);
     rc = SQLAllocHandle(
         SQL_HANDLE_STMT as SQLSMALLINT,

@@ -837,16 +837,16 @@ use php_zend_helpers::phar_path_is_magic_phar_ex;
 use crate::ext_phar_dirstream::phar_is_magic_phar as phar_is_magic_phar;
 use php_zend_helpers::phar_set_inode;
 
-static mut phar_ce_archive: *mut zend_class_entry = ::core::ptr::null::<
+static phar_ce_archive: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut phar_ce_data: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-static mut phar_ce_PharException: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static phar_ce_data: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+static phar_ce_PharException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut phar_ce_entry: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+>() as *mut zend_class_entry);
+static phar_ce_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 unsafe fn phar_file_type(
     mut mimes: *mut HashTable,
     mut file: *mut ::core::ffi::c_char,
@@ -1266,7 +1266,7 @@ unsafe fn phar_file_action(
                 if phar_open_jit(phar, info, &raw mut error).is_null() {
                     if php_zend_type_core::ptr_is_present(error.is_null()) {
                         zend_throw_exception_ex(
-                            phar_ce_PharException,
+                            phar_ce_PharException.get(),
                             0 as zend_long,
                             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                             error,
@@ -1763,7 +1763,7 @@ pub unsafe fn zim_Phar_mount(
             ) == 0
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"Can only mount internal paths within a phar archive, use a relative path instead of \"%s\"\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -1812,7 +1812,7 @@ pub unsafe fn zim_Phar_mount(
         current_block = 6129884537606858816;
     } else {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"Mounting of %s to %s failed\0" as *const u8 as *const ::core::ffi::c_char,
             path,
@@ -1852,7 +1852,7 @@ pub unsafe fn zim_Phar_mount(
                     8530471584333274978 => {}
                     _ => {
                         zend_throw_exception_ex(
-                            phar_ce_PharException,
+                            phar_ce_PharException.get(),
                             0 as zend_long,
                             b"%s is not a phar archive, cannot mount\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -1877,7 +1877,7 @@ pub unsafe fn zim_Phar_mount(
                     as ::core::ffi::c_int
             {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"Mounting of %s to %s within phar %s failed\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -1989,7 +1989,7 @@ pub unsafe fn zim_Phar_webPhar(
     {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -2494,7 +2494,7 @@ pub unsafe fn zim_Phar_webPhar(
                     zval_ptr_dtor_str(&raw mut params);
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         zend_throw_exception_ex(
-                            phar_ce_PharException,
+                            phar_ce_PharException.get(),
                             0 as zend_long,
                             b"phar error: failed to call rewrite callback\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -2509,7 +2509,7 @@ pub unsafe fn zim_Phar_webPhar(
                             == IS_UNDEF
                     {
                         zend_throw_exception_ex(
-                            phar_ce_PharException,
+                            phar_ce_PharException.get(),
                             0 as zend_long,
                             b"phar error: rewrite callback must return a string or false\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -2541,7 +2541,7 @@ pub unsafe fn zim_Phar_webPhar(
                             }
                             _ => {
                                 zend_throw_exception_ex(
-                                    phar_ce_PharException,
+                                    phar_ce_PharException.get(),
                                     0 as zend_long,
                                     b"phar error: rewrite callback must return a string or false\0"
                                         as *const u8 as *const ::core::ffi::c_char,
@@ -2765,7 +2765,7 @@ pub unsafe fn zim_Phar_webPhar(
                                     code = (*val).value.lval as ::core::ffi::c_int;
                                 } else {
                                     zend_throw_exception_ex(
-                                        phar_ce_PharException,
+                                        phar_ce_PharException.get(),
                                         0 as zend_long,
                                         b"Unknown mime type specifier used, only Phar::PHP, Phar::PHPS and a mime type string are allowed\0"
                                             as *const u8 as *const ::core::ffi::c_char,
@@ -2785,7 +2785,7 @@ pub unsafe fn zim_Phar_webPhar(
                             }
                             _ => {
                                 zend_throw_exception_ex(
-                                    phar_ce_PharException,
+                                    phar_ce_PharException.get(),
                                     0 as zend_long,
                                     b"Unknown mime type specifier used (not a string or int), only Phar::PHP, Phar::PHPS and a mime type string are allowed\0"
                                         as *const u8 as *const ::core::ffi::c_char,
@@ -2840,7 +2840,7 @@ pub unsafe fn zim_Phar_mungServer(
     }
     if zend_hash_num_elements(&*((*mungvalues).value.arr)) == 0 {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"No values passed to Phar::mungServer(), expecting an array of any of these strings: PHP_SELF, REQUEST_URI, SCRIPT_FILENAME, SCRIPT_NAME\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -2849,7 +2849,7 @@ pub unsafe fn zim_Phar_mungServer(
     }
     if zend_hash_num_elements(&*((*mungvalues).value.arr)) > 4 as uint32_t {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"Too many values passed to Phar::mungServer(), expecting an array of any of these strings: PHP_SELF, REQUEST_URI, SCRIPT_FILENAME, SCRIPT_NAME\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -2875,7 +2875,7 @@ pub unsafe fn zim_Phar_mungServer(
             data = _z;
             if zval_get_type(data) as ::core::ffi::c_int != IS_STRING {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"Non-string value passed to Phar::mungServer(), expecting an array of any of these strings: PHP_SELF, REQUEST_URI, SCRIPT_FILENAME, SCRIPT_NAME\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -2963,7 +2963,7 @@ pub unsafe fn zim_Phar_createDefaultStub(
     stub = phar_create_default_stub(index, webindex, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -3011,7 +3011,7 @@ pub unsafe fn zim_Phar_mapPhar(
     }) as uint32_t;
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -3062,7 +3062,7 @@ pub unsafe fn zim_Phar_loadPhar(
     }) as uint32_t;
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -3280,7 +3280,7 @@ pub unsafe fn zim_Phar___construct(
     phar_obj = ((*zobj).value.obj as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    is_data = instanceof_function((*(*zobj).value.obj).ce, phar_ce_data);
+    is_data = instanceof_function((*(*zobj).value.obj).ce, phar_ce_data.get());
     if is_data {
         if zend_parse_parameters(
             (*execute_data).This.u2.num_args,
@@ -3452,7 +3452,7 @@ pub unsafe fn zim_Phar___construct(
             phar_obj as *mut ::core::ffi::c_void,
         );
     }
-    (*phar_obj).spl.info_class = phar_ce_entry;
+    (*phar_obj).spl.info_class = phar_ce_entry.get();
     _efree(fname as *mut ::core::ffi::c_void);
 }
 pub unsafe fn zim_Phar_getSupportedSignatures(
@@ -3592,7 +3592,7 @@ pub unsafe fn zim_Phar_unlinkArchive(
     }
     if php_zend_type_core::value_is_zero(fname_len) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"Unknown phar archive \"\"\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3611,7 +3611,7 @@ pub unsafe fn zim_Phar_unlinkArchive(
     {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"Unknown phar archive \"%s\": %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3621,7 +3621,7 @@ pub unsafe fn zim_Phar_unlinkArchive(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"Unknown phar archive \"%s\"\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3657,7 +3657,7 @@ pub unsafe fn zim_Phar_unlinkArchive(
             ) == 0
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar archive \"%s\" cannot be unlinked from within itself\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -3672,7 +3672,7 @@ pub unsafe fn zim_Phar_unlinkArchive(
     }
     if (*phar).is_persistent() != 0 {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar archive \"%s\" is in phar.cache_list, cannot unlinkArchive()\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -3682,7 +3682,7 @@ pub unsafe fn zim_Phar_unlinkArchive(
     }
     if php_zend_type_core::value_is_nonzero((*phar).refcount) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar archive \"%s\" has open file handles or objects.  fclose() all file handles, and unset() all objects prior to calling unlinkArchive()\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4529,7 +4529,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
             zval_ptr_dtor(&raw mut regexiter);
         }
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" unable to create temporary file\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4547,7 +4547,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         }
         _php_stream_free(pass.fp, PHP_STREAM_FREE_CLOSE);
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4582,7 +4582,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         phar_flush((*phar_obj).archive, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -4654,7 +4654,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4682,7 +4682,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
     pass.fp = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_absent(pass.fp.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\": unable to create temporary file\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4709,7 +4709,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
         phar_flush((*phar_obj).archive, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -4812,7 +4812,7 @@ pub unsafe fn zim_Phar_isFileFormat(
         }
         _ => {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"Unknown file format specified\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -5331,9 +5331,9 @@ unsafe fn phar_rename_archive(
                                 } else {
                                     _efree(oldpath as *mut ::core::ffi::c_void);
                                     if (*phar).is_data() != 0 {
-                                        ce = phar_ce_data;
+                                        ce = phar_ce_data.get();
                                     } else {
-                                        ce = phar_ce_archive;
+                                        ce = phar_ce_archive.get();
                                     }
                                     ret.u1.type_info = IS_NULL as uint32_t;
                                     if SUCCESS as ::core::ffi::c_int
@@ -5433,7 +5433,7 @@ unsafe fn phar_convert_to_other(
     let mut tmp_fp: *mut php_stream = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_absent(tmp_fp.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"unable to create temporary file\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6066,7 +6066,7 @@ pub unsafe fn zim_Phar_delete(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6100,7 +6100,7 @@ pub unsafe fn zim_Phar_delete(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -6293,7 +6293,7 @@ pub unsafe fn zim_Phar_setAlias(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -6320,7 +6320,7 @@ pub unsafe fn zim_Phar_setAlias(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6378,7 +6378,7 @@ pub unsafe fn zim_Phar_setAlias(
         (*(*phar_obj).archive).alias_len = oldalias_len as uint32_t;
         (*(*phar_obj).archive).set_is_temporary_alias(old_temp as uint32_t as uint32_t);
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -6559,7 +6559,7 @@ pub unsafe fn zim_Phar_stopBuffering(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -6655,7 +6655,7 @@ pub unsafe fn zim_Phar_setStub(
                         as ::core::ffi::c_int
             {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -6681,7 +6681,7 @@ pub unsafe fn zim_Phar_setStub(
             }
             if php_zend_type_core::ptr_is_absent(stub_file_content.is_null()) {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"unable to read resource to copy stub to new phar \"%s\"\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -6698,7 +6698,7 @@ pub unsafe fn zim_Phar_setStub(
             zend_string_release_ex(stub_file_content as *mut zend_string, false_0 != 0);
             if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                     error,
@@ -6726,7 +6726,7 @@ pub unsafe fn zim_Phar_setStub(
                 == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6737,7 +6737,7 @@ pub unsafe fn zim_Phar_setStub(
         phar_flush_ex((*phar_obj).archive, stub, false_0 != 0, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -6855,7 +6855,7 @@ pub unsafe fn zim_Phar_setDefaultStub(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6869,7 +6869,7 @@ pub unsafe fn zim_Phar_setDefaultStub(
     }
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -6930,7 +6930,7 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
                         as ::core::ffi::c_int
             {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -6951,7 +6951,7 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
             phar_flush((*phar_obj).archive, &raw mut error);
             if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                     error,
@@ -7521,7 +7521,7 @@ pub unsafe fn zim_Phar_compressFiles(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7618,7 +7618,7 @@ pub unsafe fn zim_Phar_decompressFiles(
                 == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -7830,7 +7830,7 @@ pub unsafe fn zim_Phar_copy(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -7874,7 +7874,7 @@ pub unsafe fn zim_Phar_copy(
             }
             _php_stream_free(newentry.fp, PHP_STREAM_FREE_CLOSE);
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -7893,7 +7893,7 @@ pub unsafe fn zim_Phar_copy(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -7951,7 +7951,7 @@ pub unsafe fn zim_Phar_offsetExists(
         }) as uint32_t;
         return;
     } else {
-        if !instanceof_function((*phar_obj).spl.info_class, phar_ce_entry)
+        if !instanceof_function((*phar_obj).spl.info_class, phar_ce_entry.get())
         {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -8260,7 +8260,7 @@ unsafe fn phar_add_file(
                 phar_flush(*pphar, &raw mut error);
                 if php_zend_type_core::ptr_is_present(error.is_null()) {
                     zend_throw_exception_ex(
-                        phar_ce_PharException,
+                        phar_ce_PharException.get(),
                         0 as zend_long,
                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                         error,
@@ -8321,7 +8321,7 @@ unsafe fn phar_mkdir(
         phar_flush(*pphar, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -8479,7 +8479,7 @@ pub unsafe fn zim_Phar_offsetUnset(
                         as ::core::ffi::c_int
                 {
                     zend_throw_exception_ex(
-                        phar_ce_PharException,
+                        phar_ce_PharException.get(),
                         0 as zend_long,
                         b"phar \"%s\" is persistent, unable to copy on write\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -8497,7 +8497,7 @@ pub unsafe fn zim_Phar_offsetUnset(
             phar_flush((*phar_obj).archive, &raw mut error);
             if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                     error,
@@ -9014,7 +9014,7 @@ unsafe fn serialize_metadata_or_throw(
     }
     if php_zend_type_core::ptr_is_present((*tracker).str_0.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"Metadata unexpectedly changed during setMetadata()\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9080,7 +9080,7 @@ pub unsafe fn zim_Phar_setMetadata(
             == phar_copy_on_write(&raw mut (*phar_obj).archive) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9100,7 +9100,7 @@ pub unsafe fn zim_Phar_setMetadata(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -9166,7 +9166,7 @@ pub unsafe fn zim_Phar_delMetadata(
     phar_flush((*phar_obj).archive, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -10006,7 +10006,7 @@ pub unsafe fn zim_Phar_extractTo(
                 ) {
                     -1 => {
                         zend_throw_exception_ex(
-                            phar_ce_PharException,
+                            phar_ce_PharException.get(),
                             0 as zend_long,
                             b"Extraction from phar \"%s\" failed: %s\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -10018,7 +10018,7 @@ pub unsafe fn zim_Phar_extractTo(
                     }
                     0 => {
                         zend_throw_exception_ex(
-                            phar_ce_PharException,
+                            phar_ce_PharException.get(),
                             0 as zend_long,
                             b"phar error: attempted to extract non-existent file or directory \"%s\" from phar \"%s\"\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -10047,7 +10047,7 @@ pub unsafe fn zim_Phar_extractTo(
     );
     if -(1 as ::core::ffi::c_int) == ret {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"Extraction from phar \"%s\" failed: %s\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10057,7 +10057,7 @@ pub unsafe fn zim_Phar_extractTo(
         _efree(error as *mut ::core::ffi::c_void);
     } else if 0 as ::core::ffi::c_int == ret && php_zend_type_core::ptr_is_present(filename.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"phar error: attempted to extract non-existent file or directory \"%s\" from phar \"%s\"\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10559,7 +10559,7 @@ pub unsafe fn zim_PharFileInfo_chmod(
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"Cannot modify permissions for file \"%s\" in phar \"%s\", write operations are prohibited\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -10574,7 +10574,7 @@ pub unsafe fn zim_PharFileInfo_chmod(
             == phar_copy_on_write(&raw mut phar) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10605,7 +10605,7 @@ pub unsafe fn zim_PharFileInfo_chmod(
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -10814,7 +10814,7 @@ pub unsafe fn zim_PharFileInfo_setMetadata(
             == phar_copy_on_write(&raw mut phar) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10840,7 +10840,7 @@ pub unsafe fn zim_PharFileInfo_setMetadata(
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -10910,7 +10910,7 @@ pub unsafe fn zim_PharFileInfo_delMetadata(
                 == phar_copy_on_write(&raw mut phar) as ::core::ffi::c_int
             {
                 zend_throw_exception_ex(
-                    phar_ce_PharException,
+                    phar_ce_PharException.get(),
                     0 as zend_long,
                     b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -10932,7 +10932,7 @@ pub unsafe fn zim_PharFileInfo_delMetadata(
         phar_flush((*(*entry_obj).entry).phar, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -11130,7 +11130,7 @@ pub unsafe fn zim_PharFileInfo_compress(
             == phar_copy_on_write(&raw mut phar) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -11257,7 +11257,7 @@ pub unsafe fn zim_PharFileInfo_compress(
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -11363,7 +11363,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
             == phar_copy_on_write(&raw mut phar) as ::core::ffi::c_int
         {
             zend_throw_exception_ex(
-                phar_ce_PharException,
+                phar_ce_PharException.get(),
                 0 as zend_long,
                 b"phar \"%s\" is persistent, unable to copy on write\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -11422,7 +11422,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
-            phar_ce_PharException,
+            phar_ce_PharException.get(),
             0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             error,
@@ -11433,18 +11433,18 @@ pub unsafe fn zim_PharFileInfo_decompress(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 pub unsafe fn phar_object_init() {
-    phar_ce_PharException = register_class_PharException(zend_ce_exception);
-    phar_ce_archive = register_class_Phar(
+    phar_ce_PharException.set(register_class_PharException(zend_ce_exception));
+    phar_ce_archive.set(register_class_Phar(
         spl_ce_RecursiveDirectoryIterator,
         zend_ce_countable,
         zend_ce_arrayaccess,
-    );
-    phar_ce_data = register_class_PharData(
+    ));
+    phar_ce_data.set(register_class_PharData(
         spl_ce_RecursiveDirectoryIterator,
         zend_ce_countable,
         zend_ce_arrayaccess,
-    );
-    phar_ce_entry = register_class_PharFileInfo(spl_ce_SplFileInfo);
+    ));
+    phar_ce_entry.set(register_class_PharFileInfo(spl_ce_SplFileInfo));
 }
 static arginfo_class_Phar___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

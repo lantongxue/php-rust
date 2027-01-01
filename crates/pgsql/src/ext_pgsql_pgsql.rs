@@ -1368,13 +1368,13 @@ pub static mut pgsql_module_entry: zend_module_entry = unsafe {
     }
 };
 static mut le_plink: ::core::ffi::c_int = 0;
-static mut pgsql_link_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-static mut pgsql_lob_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-static mut pgsql_result_ce: *mut zend_class_entry = ::core::ptr::null::<
+static pgsql_link_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+static pgsql_lob_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+static pgsql_result_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut pgsql_lob_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2219,12 +2219,12 @@ pub unsafe fn zm_startup_pgsql(
         b"pgsql link persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
-    pgsql_link_ce = register_class_PgSql_Connection();
-    (*pgsql_link_ce).c2rust_unnamed_0.create_object = Some(
+    pgsql_link_ce.set(register_class_PgSql_Connection());
+    (*pgsql_link_ce.get()).c2rust_unnamed_0.create_object = Some(
         pgsql_link_create_object
            ,
     );
-    (*pgsql_link_ce).default_object_handlers = &raw mut pgsql_link_object_handlers;
+    (*pgsql_link_ce.get()).default_object_handlers = &raw mut pgsql_link_object_handlers;
     memcpy(
         &raw mut pgsql_link_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2243,12 +2243,12 @@ pub unsafe fn zm_startup_pgsql(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    pgsql_result_ce = register_class_PgSql_Result();
-    (*pgsql_result_ce).c2rust_unnamed_0.create_object = Some(
+    pgsql_result_ce.set(register_class_PgSql_Result());
+    (*pgsql_result_ce.get()).c2rust_unnamed_0.create_object = Some(
         pgsql_result_create_object
            ,
     );
-    (*pgsql_result_ce).default_object_handlers = &raw mut pgsql_result_object_handlers;
+    (*pgsql_result_ce.get()).default_object_handlers = &raw mut pgsql_result_object_handlers;
     memcpy(
         &raw mut pgsql_result_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2268,12 +2268,12 @@ pub unsafe fn zm_startup_pgsql(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    pgsql_lob_ce = register_class_PgSql_Lob();
-    (*pgsql_lob_ce).c2rust_unnamed_0.create_object = Some(
+    pgsql_lob_ce.set(register_class_PgSql_Lob());
+    (*pgsql_lob_ce.get()).c2rust_unnamed_0.create_object = Some(
         pgsql_lob_create_object
            ,
     );
-    (*pgsql_lob_ce).default_object_handlers = &raw mut pgsql_lob_object_handlers;
+    (*pgsql_lob_ce.get()).default_object_handlers = &raw mut pgsql_lob_object_handlers;
     memcpy(
         &raw mut pgsql_lob_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2675,7 +2675,7 @@ unsafe fn php_pgsql_do_connect(
         match current_block {
             18237837126532952187 => {}
             _ => {
-                object_init_ex(return_value, pgsql_link_ce);
+                object_init_ex(return_value, pgsql_link_ce.get());
                 link = pgsql_link_from_obj(
                     (*return_value).value.obj as *mut zend_object,
                 );
@@ -2773,7 +2773,7 @@ unsafe fn php_pgsql_do_connect(
             match current_block {
                 18237837126532952187 => {}
                 _ => {
-                    object_init_ex(return_value, pgsql_link_ce);
+                    object_init_ex(return_value, pgsql_link_ce.get());
                     link = pgsql_link_from_obj(
                         (*return_value).value.obj as *mut zend_object,
                     );
@@ -2880,12 +2880,12 @@ pub unsafe fn zif_pg_connect_poll(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2986,12 +2986,12 @@ pub unsafe fn zif_pg_close(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3131,12 +3131,12 @@ unsafe fn php_pgsql_get_link_info(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3566,7 +3566,7 @@ pub unsafe fn zif_pg_parameter_status(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut param,
         &raw mut len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3749,12 +3749,12 @@ pub unsafe fn zif_pg_ping(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3988,12 +3988,12 @@ pub unsafe fn zif_pg_query(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4133,7 +4133,7 @@ pub unsafe fn zif_pg_query(
         }
         1 | _ => {
             if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
-                object_init_ex(return_value, pgsql_result_ce);
+                object_init_ex(return_value, pgsql_result_ce.get());
                 let mut pg_result: *mut pgsql_result_handle = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
                 );
@@ -4363,12 +4363,12 @@ pub unsafe fn zif_pg_query_params(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4613,7 +4613,7 @@ pub unsafe fn zif_pg_query_params(
         }
         1 | _ => {
             if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
-                object_init_ex(return_value, pgsql_result_ce);
+                object_init_ex(return_value, pgsql_result_ce.get());
                 pg_result = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
                 );
@@ -4828,12 +4828,12 @@ pub unsafe fn zif_pg_prepare(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5020,7 +5020,7 @@ pub unsafe fn zif_pg_prepare(
         }
         1 | _ => {
             if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
-                object_init_ex(return_value, pgsql_result_ce);
+                object_init_ex(return_value, pgsql_result_ce.get());
                 pg_result = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
                 );
@@ -5236,12 +5236,12 @@ pub unsafe fn zif_pg_execute(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5484,7 +5484,7 @@ pub unsafe fn zif_pg_execute(
         }
         1 | _ => {
             if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
-                object_init_ex(return_value, pgsql_result_ce);
+                object_init_ex(return_value, pgsql_result_ce.get());
                 pg_result = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
                 );
@@ -5558,12 +5558,12 @@ unsafe fn php_pgsql_get_result_info(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5694,12 +5694,12 @@ pub unsafe fn zif_pg_last_notice(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5996,12 +5996,12 @@ pub unsafe fn zif_pg_field_table(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6269,12 +6269,12 @@ unsafe fn php_pgsql_get_field_info(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6494,12 +6494,12 @@ pub unsafe fn zif_pg_field_num(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6691,12 +6691,12 @@ pub unsafe fn zif_pg_fetch_result(
                     if !zend_parse_arg_object(
                         _arg,
                         &raw mut result,
-                        pgsql_result_ce,
+                        pgsql_result_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                            _error = &raw mut (*(*pgsql_result_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                            _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6814,12 +6814,12 @@ pub unsafe fn zif_pg_fetch_result(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut result,
-                        pgsql_result_ce,
+                        pgsql_result_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_result_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_result_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7118,12 +7118,12 @@ unsafe fn php_pgsql_fetch_hash(
                     if !zend_parse_arg_object(
                         _arg,
                         &raw mut result,
-                        pgsql_result_ce,
+                        pgsql_result_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                            _error = &raw mut (*(*pgsql_result_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                            _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7309,12 +7309,12 @@ unsafe fn php_pgsql_fetch_hash(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut result,
-                        pgsql_result_ce,
+                        pgsql_result_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_result_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_result_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7666,12 +7666,12 @@ pub unsafe fn zif_pg_fetch_all(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7828,12 +7828,12 @@ pub unsafe fn zif_pg_fetch_all_columns(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8012,12 +8012,12 @@ pub unsafe fn zif_pg_result_seek(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8173,12 +8173,12 @@ unsafe fn php_pgsql_data_info(
                     if !zend_parse_arg_object(
                         _arg,
                         &raw mut result,
-                        pgsql_result_ce,
+                        pgsql_result_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                            _error = &raw mut (*(*pgsql_result_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                            _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8296,12 +8296,12 @@ unsafe fn php_pgsql_data_info(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut result,
-                        pgsql_result_ce,
+                        pgsql_result_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_result_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_result_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8611,12 +8611,12 @@ pub unsafe fn zif_pg_free_result(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8711,12 +8711,12 @@ pub unsafe fn zif_pg_last_oid(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8889,12 +8889,12 @@ pub unsafe fn zif_pg_trace(
                                         if !zend_parse_arg_object(
                                             _arg,
                                             &raw mut pgsql_link,
-                                            pgsql_link_ce,
+                                            pgsql_link_ce.get(),
                                             true,
                                         )
                                         {
-                                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                                                _error = &raw mut (*(*pgsql_link_ce).name).val
+                                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                                                _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if true {
                                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9087,12 +9087,12 @@ pub unsafe fn zif_pg_untrace(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9274,7 +9274,7 @@ pub unsafe fn zif_pg_lo_create(
             return;
         }
     } else if zval_get_type(pgsql_link) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*pgsql_link).value.obj).ce, pgsql_link_ce)
+        && instanceof_function((*(*pgsql_link).value.obj).ce, pgsql_link_ce.get())
             as ::core::ffi::c_int != 0
     {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
@@ -9374,7 +9374,7 @@ pub unsafe fn zif_pg_lo_unlink(
         (*execute_data).This.u2.num_args,
         b"OS\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut oid_string,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
@@ -9398,7 +9398,7 @@ pub unsafe fn zif_pg_lo_unlink(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut oid_long,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
@@ -9525,7 +9525,7 @@ pub unsafe fn zif_pg_lo_open(
         (*execute_data).This.u2.num_args,
         b"OSS\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut oid_string,
         &raw mut mode,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -9550,7 +9550,7 @@ pub unsafe fn zif_pg_lo_open(
         (*execute_data).This.u2.num_args,
         b"OlS\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut oid_long,
         &raw mut mode,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -9711,7 +9711,7 @@ pub unsafe fn zif_pg_lo_open(
             return;
         }
     }
-    object_init_ex(return_value, pgsql_lob_ce);
+    object_init_ex(return_value, pgsql_lob_ce.get());
     pgsql_lofp = pgsql_lob_from_obj((*return_value).value.obj as *mut zend_object);
     (*pgsql_lofp).conn = pgsql;
     (*pgsql_lofp).lofd = pgsql_lofd;
@@ -9768,12 +9768,12 @@ pub unsafe fn zif_pg_lo_close(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_lofp,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9878,12 +9878,12 @@ pub unsafe fn zif_pg_lo_read(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_id,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10044,12 +10044,12 @@ pub unsafe fn zif_pg_lo_write(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_id,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10244,12 +10244,12 @@ pub unsafe fn zif_pg_lo_read_all(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_id,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10324,7 +10324,7 @@ pub unsafe fn zif_pg_lo_import(
         (*execute_data).This.u2.num_args,
         b"OP|z\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut file_in,
         &raw mut oid,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -10447,7 +10447,7 @@ pub unsafe fn zif_pg_lo_export(
         (*execute_data).This.u2.num_args,
         b"OlP\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut oid_long,
         &raw mut file_out,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -10474,7 +10474,7 @@ pub unsafe fn zif_pg_lo_export(
         (*execute_data).This.u2.num_args,
         b"OSP\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pgsql_link,
-        pgsql_link_ce,
+        pgsql_link_ce.get(),
         &raw mut oid_string,
         &raw mut file_out,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -10641,12 +10641,12 @@ pub unsafe fn zif_pg_lo_seek(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_id,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10838,12 +10838,12 @@ pub unsafe fn zif_pg_lo_tell(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_id,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10938,12 +10938,12 @@ pub unsafe fn zif_pg_lo_truncate(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_id,
-                    pgsql_lob_ce,
+                    pgsql_lob_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_lob_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_lob_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11174,12 +11174,12 @@ pub unsafe fn zif_pg_set_error_verbosity(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11330,12 +11330,12 @@ pub unsafe fn zif_pg_set_error_context_visibility(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11481,12 +11481,12 @@ pub unsafe fn zif_pg_result_memory_size(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11681,12 +11681,12 @@ pub unsafe fn zif_pg_set_client_encoding(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11826,12 +11826,12 @@ pub unsafe fn zif_pg_client_encoding(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11956,12 +11956,12 @@ pub unsafe fn zif_pg_end_copy(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     true,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12193,12 +12193,12 @@ pub unsafe fn zif_pg_put_line(
                     if !zend_parse_arg_object(
                         _arg_0,
                         &raw mut pgsql_link,
-                        pgsql_link_ce,
+                        pgsql_link_ce.get(),
                         false,
                     )
                     {
-                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                            _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                            _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if false {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12363,12 +12363,12 @@ pub unsafe fn zif_pg_copy_to(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12739,12 +12739,12 @@ pub unsafe fn zif_pg_copy_from(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13284,12 +13284,12 @@ pub unsafe fn zif_pg_escape_string(
                         if !zend_parse_arg_object(
                             _arg_0,
                             &raw mut pgsql_link,
-                            pgsql_link_ce,
+                            pgsql_link_ce.get(),
                             false,
                         )
                         {
-                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                                _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                                _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code_0 = if false {
                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13562,12 +13562,12 @@ pub unsafe fn zif_pg_escape_bytea(
                         if !zend_parse_arg_object(
                             _arg_0,
                             &raw mut pgsql_link,
-                            pgsql_link_ce,
+                            pgsql_link_ce.get(),
                             false,
                         )
                         {
-                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                                _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                                _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code_0 = if false {
                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13940,12 +13940,12 @@ unsafe fn php_pgsql_escape_internal(
                         if !zend_parse_arg_object(
                             _arg_0,
                             &raw mut pgsql_link,
-                            pgsql_link_ce,
+                            pgsql_link_ce.get(),
                             false,
                         )
                         {
-                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                                _error_0 = &raw mut (*(*pgsql_link_ce).name).val
+                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                                _error_0 = &raw mut (*(*pgsql_link_ce.get()).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code_0 = if false {
                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14127,12 +14127,12 @@ pub unsafe fn zif_pg_result_error(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14235,12 +14235,12 @@ pub unsafe fn zif_pg_result_error_field(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14388,12 +14388,12 @@ pub unsafe fn zif_pg_connection_status(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14487,12 +14487,12 @@ pub unsafe fn zif_pg_transaction_status(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14586,12 +14586,12 @@ pub unsafe fn zif_pg_connection_reset(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14719,12 +14719,12 @@ unsafe fn php_pgsql_do_async(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14903,12 +14903,12 @@ pub unsafe fn zif_pg_send_query(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15123,12 +15123,12 @@ pub unsafe fn zif_pg_send_query_params(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15450,12 +15450,12 @@ pub unsafe fn zif_pg_send_prepare(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15720,12 +15720,12 @@ pub unsafe fn zif_pg_send_execute(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16040,12 +16040,12 @@ pub unsafe fn zif_pg_get_result(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16087,7 +16087,7 @@ pub unsafe fn zif_pg_get_result(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, pgsql_result_ce);
+    object_init_ex(return_value, pgsql_result_ce.get());
     pg_result = pgsql_result_from_obj((*return_value).value.obj as *mut zend_object);
     (*pg_result).conn = pgsql;
     (*pg_result).result = pgsql_result;
@@ -16150,12 +16150,12 @@ pub unsafe fn zif_pg_result_status(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut result,
-                    pgsql_result_ce,
+                    pgsql_result_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_result_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_result_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16308,12 +16308,12 @@ pub unsafe fn zif_pg_get_notify(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16510,12 +16510,12 @@ pub unsafe fn zif_pg_get_pid(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16667,12 +16667,12 @@ pub unsafe fn zif_pg_socket(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16777,12 +16777,12 @@ pub unsafe fn zif_pg_consume_input(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16880,12 +16880,12 @@ pub unsafe fn zif_pg_flush(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -17274,12 +17274,12 @@ pub unsafe fn zif_pg_meta_data(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -19747,12 +19747,12 @@ pub unsafe fn zif_pg_convert(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -20473,12 +20473,12 @@ pub unsafe fn zif_pg_insert(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -20688,7 +20688,7 @@ pub unsafe fn zif_pg_insert(
             }
             1 | _ => {
                 if php_zend_type_core::ptr_is_present(pg_result.is_null()) {
-                    object_init_ex(return_value, pgsql_result_ce);
+                    object_init_ex(return_value, pgsql_result_ce.get());
                     let mut pg_res: *mut pgsql_result_handle = pgsql_result_from_obj(
                         (*return_value).value.obj as *mut zend_object,
                     );
@@ -21131,12 +21131,12 @@ pub unsafe fn zif_pg_update(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -21513,12 +21513,12 @@ pub unsafe fn zif_pg_delete(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -21965,12 +21965,12 @@ pub unsafe fn zif_pg_select(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -22271,12 +22271,12 @@ pub unsafe fn zif_pg_change_password(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -22454,12 +22454,12 @@ pub unsafe fn zif_pg_put_copy_data(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -22592,12 +22592,12 @@ pub unsafe fn zif_pg_put_copy_end(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut pgsql_link,
-                    pgsql_link_ce,
+                    pgsql_link_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
-                        _error = &raw mut (*(*pgsql_link_ce).name).val
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.get().is_null()) {
+                        _error = &raw mut (*(*pgsql_link_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL

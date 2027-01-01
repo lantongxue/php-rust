@@ -528,9 +528,9 @@ unsafe fn ra_call_failed(
             && strcasecmp(cmd, b"TYPE\0" as *const u8 as *const ::core::ffi::c_char)
                 == 0;
 }
-pub static mut redis_array_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static redis_array_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub static mut redis_array_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -698,12 +698,12 @@ pub unsafe fn zm_startup_redis_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    redis_array_ce = register_class_RedisArray();
-    (*redis_array_ce).c2rust_unnamed_0.create_object = Some(
+    redis_array_ce.set(register_class_RedisArray());
+    (*redis_array_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_redis_array_object
            ,
     );
-    redis_class_deny_serialization(redis_array_ce);
+    redis_class_deny_serialization(redis_array_ce.get());
     redis_array_init_object_handlers();
     return SUCCESS;
 }

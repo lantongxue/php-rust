@@ -223,10 +223,10 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
         _efree(message as *mut ::core::ffi::c_void);
         return;
     }
-    object_init_ex(&raw mut sql_ex, mysqli_exception_class_entry);
+    object_init_ex(&raw mut sql_ex, mysqli_exception_class_entry.get());
     if php_zend_type_core::ptr_is_present(message.is_null()) {
         zend_update_property_string(
-            mysqli_exception_class_entry,
+            mysqli_exception_class_entry.get(),
             sql_ex.value.obj as *mut zend_object,
             b"message\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -236,7 +236,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     }
     if php_zend_type_core::ptr_is_present(sqlstate.is_null()) {
         zend_update_property_string(
-            mysqli_exception_class_entry,
+            mysqli_exception_class_entry.get(),
             sql_ex.value.obj as *mut zend_object,
             b"sqlstate\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -245,7 +245,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
         );
     } else {
         zend_update_property_string(
-            mysqli_exception_class_entry,
+            mysqli_exception_class_entry.get(),
             sql_ex.value.obj as *mut zend_object,
             b"sqlstate\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -255,7 +255,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     }
     _efree(message as *mut ::core::ffi::c_void);
     zend_update_property_long(
-        mysqli_exception_class_entry,
+        mysqli_exception_class_entry.get(),
         sql_ex.value.obj as *mut zend_object,
         b"code\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -281,7 +281,7 @@ pub unsafe fn zim_mysqli_sql_exception_getSqlState(
         return;
     }
     prop = zend_read_property(
-        mysqli_exception_class_entry,
+        mysqli_exception_class_entry.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         b"sqlstate\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
