@@ -4241,7 +4241,7 @@ pub unsafe fn zim_SoapServer_setPersistence(
         {
             if value == SOAP_PERSISTENCE_SESSION as zend_long
                 && !zend_hash_str_exists(
-                    &raw mut module_registry,
+                    module_registry.as_ptr(),
                     b"session\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                         .wrapping_sub(1 as size_t),

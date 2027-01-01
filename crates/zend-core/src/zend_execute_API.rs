@@ -963,9 +963,9 @@ unsafe fn _zend_hash_append_ind(
     (*ht).nNumOfElements = (*ht).nNumOfElements.wrapping_add(1);
 }
 #[no_mangle]
-pub static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
+pub static zend_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()> = None;
+pub static zend_execute_internal: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static mut zend_autoload: php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry> = None;
 unsafe fn zend_extension_activator(mut extension: *mut zend_extension) {
@@ -3034,7 +3034,7 @@ pub unsafe extern "C" fn zend_call_function(
                 if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
                     zend_observer_fcall_begin(call);
                 }
-                zend_execute_ex.expect("non-null function pointer")(call);
+                (*zend_execute_ex.as_ptr()).expect("non-null function pointer")(call);
                 (*executor_globals.as_ptr()).jit_trace_num = orig_jit_trace_num;
             } else {
                 (*(*fci).retval).u1.type_info = IS_NULL as uint32_t;
@@ -3044,7 +3044,7 @@ pub unsafe extern "C" fn zend_call_function(
                 if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
                     zend_observer_fcall_begin(call);
                 }
-                if zend_execute_internal.is_none()
+                if (*zend_execute_internal.as_ptr()).is_none()
                 {
                     (*func)
                         .internal_function
@@ -3054,7 +3054,7 @@ pub unsafe extern "C" fn zend_call_function(
                         (*fci).retval,
                     );
                 } else {
-                    zend_execute_internal.expect("non-null function pointer")(call, (*fci).retval);
+                    (*zend_execute_internal.as_ptr()).expect("non-null function pointer")(call, (*fci).retval);
                 }
                 if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
                     zend_observer_fcall_end(call, (*fci).retval);
@@ -3714,7 +3714,7 @@ pub unsafe extern "C" fn zend_eval_stringl(
     }
     original_compiler_options = (*compiler_globals.as_ptr()).compiler_options;
     (*compiler_globals.as_ptr()).compiler_options = ZEND_COMPILE_DEFAULT_FOR_EVAL as uint32_t;
-    new_op_array = zend_compile_string.expect("non-null function pointer")(
+    new_op_array = (*zend_compile_string.as_ptr()).expect("non-null function pointer")(
         code_str,
         string_name,
         ZEND_COMPILE_POSITION_AFTER_OPEN_TAG,

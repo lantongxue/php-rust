@@ -1204,11 +1204,11 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         _zend_hash_init(
             &raw mut sorted_registry,
-            zend_hash_num_elements(&module_registry),
+            zend_hash_num_elements(&*module_registry.as_ptr()),
             None,
             true,
         );
-        zend_hash_copy(&raw mut sorted_registry, &raw mut module_registry, None);
+        zend_hash_copy(&raw mut sorted_registry, module_registry.as_ptr(), None);
         zend_hash_sort(
             &raw mut sorted_registry,
             Some(

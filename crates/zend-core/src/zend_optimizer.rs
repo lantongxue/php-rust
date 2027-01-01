@@ -832,7 +832,7 @@ pub unsafe fn zend_optimizer_eval_special_func_call(
     ) {
         let mut lc_name_0: *mut zend_string = zend_string_tolower(arg);
         let mut m: *mut zend_module_entry =
-            zend_hash_find_ptr(&raw mut module_registry, lc_name_0 as *mut zend_string)
+            zend_hash_find_ptr(module_registry.as_ptr(), lc_name_0 as *mut zend_string)
                 as *mut zend_module_entry;
         zend_string_release_ex(lc_name_0 as *mut zend_string, false);
         if crate::zend_type_core::ptr_is_absent(m.is_null()) {

@@ -1327,7 +1327,7 @@ unsafe fn xdebug_print_settings() {
         6 as size_t,
         false,
     ) as *mut zend_string;
-    module = zend_hash_find_ptr(&raw mut module_registry, name as *mut zend_string)
+    module = zend_hash_find_ptr(module_registry.as_ptr(), name as *mut zend_string)
         as *mut zend_module_entry;
     zend_string_release(name as *mut zend_string);
     if php_zend_type_core::ptr_is_absent(module.is_null()) {

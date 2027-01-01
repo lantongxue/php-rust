@@ -977,13 +977,13 @@ unsafe fn phar_split_cache_list() {
     zend_init_rsrc_list();
     (*executor_globals.as_ptr()).regular_list.nNextFreeElement = 1 as zend_long;
     phar_globals.has_bz2 = zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"bz2\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
     phar_globals.has_zlib = zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"zlib\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8054,12 +8054,12 @@ pub unsafe fn zm_startup_phar(
             &raw const php_stream_phar_wrapper as *const _,
         );
     }
-    phar_orig_compile_file.set(zend_compile_file);
-    zend_compile_file = Some(
+    phar_orig_compile_file.set(zend_compile_file.get());
+    zend_compile_file.set(Some(
         phar_compile_file
            ,
     )
-       ;
+       );
     phar_save_resolve_path = zend_resolve_path;
     zend_resolve_path = Some(
         phar_resolve_path,
@@ -8080,13 +8080,13 @@ pub unsafe fn zm_shutdown_phar(
         b"phar\0" as *const u8 as *const ::core::ffi::c_char,
     );
     phar_intercept_functions_shutdown();
-    if zend_compile_file
+    if zend_compile_file.get()
         == Some(
             phar_compile_file
                ,
         )
     {
-        zend_compile_file = phar_orig_compile_file.get();
+        zend_compile_file.set(phar_orig_compile_file.get());
     }
     if phar_globals.manifest_cached {
         zend_hash_destroy(cached_phars.as_ptr());
@@ -8101,13 +8101,13 @@ pub unsafe fn phar_request_initialize() {
         phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
         phar_globals.last_phar_name = phar_globals.last_alias;
         phar_globals.has_bz2 = zend_hash_str_exists(
-            &raw mut module_registry,
+            module_registry.as_ptr(),
             b"bz2\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
         phar_globals.has_zlib = zend_hash_str_exists(
-            &raw mut module_registry,
+            module_registry.as_ptr(),
             b"zlib\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),

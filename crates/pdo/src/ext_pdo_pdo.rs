@@ -642,7 +642,7 @@ pub unsafe fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_r
         );
     }
     if !zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
@@ -668,7 +668,7 @@ pub unsafe fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_r
 #[no_mangle]
 pub unsafe extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver_t) {
     if !zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
@@ -691,7 +691,7 @@ pub unsafe fn php_pdo_register_driver_specific_ce(
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
     if !zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {

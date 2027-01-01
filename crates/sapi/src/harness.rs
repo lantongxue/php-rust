@@ -14,7 +14,7 @@
 //! `zend_init_rsrc_list_dtors` + `php_init_stream_wrappers`,
 //! `init_executor`, `startup_scanner`, `zend_vm_init`,
 //! `zend_init_exception_op`, the `zend_startup` function-pointer wiring
-//! (`zend_compile_string`, `zend_execute_ex`), a capturing `zend_write`,
+//! (`zend_compile_string.get()`, `zend_execute_ex.get()`), a capturing `zend_write`,
 //! the real ini system (`zend_ini_startup` + core/Zend/file/opcache
 //! tables), the ext function tables (standard, Zend builtins, ctype,
 //! json, opcache, date, hash, pcre, random, spl), the ext MINITs that
@@ -33,7 +33,7 @@
 //! `-d` overrides go through [`run_script_named`]'s `ini` argument
 //! instead. `zm_startup_opcache` is NOT called (accel_startup would
 //! call zend_jit_init, an abort stub while the JIT TUs are
-//! untranslated, and hook zend_compile_file).
+//! untranslated, and hook zend_compile_file.get()).
 
 
 use php_zend_core::zend_hash::_zend_hash_init;
@@ -377,7 +377,7 @@ pub fn activate_interned_strings() {
 }
 
 // Round 16: the module registry (ReflectionExtension). C keeps a
-// process-global `module_registry` HashTable (Zend/zend_API.c), init'd
+// process-global `module_registry.get()` HashTable (Zend/zend_API.c), init'd
 // by zend_startup (Zend/zend.c:1024, 32 buckets) and filled by
 // zend_register_module_ex. The harness never registered modules, so
 // the table stayed zero-initialised and `new ReflectionExtension(..)`
@@ -939,7 +939,7 @@ unsafe fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
     tmp.value.ptr = module as *mut ::core::ffi::c_void;
     tmp.u1.type_info = dt::IS_PTR as u32;
     let ht = std::mem::transmute::<*mut api::HashTable, *mut h::HashTable>(
-        &raw mut api::module_registry,
+        api::module_registry.as_ptr(),
     );
     let name_c = CString::new(name).unwrap();
     h::zend_hash_str_add(ht, name_c.as_ptr(), name.len(), &raw mut tmp);
@@ -3024,7 +3024,7 @@ pub unsafe fn request_startup() {
         // after INI_INIT in the harness, while in C they precede
         // the phar MINIT. Registering here segfaulted on
         // -d phar.cache_list=... (zend_hash_str_exists on the
-        // zeroed module_registry). The table registers Once at
+        // zeroed module_registry.get()). The table registers Once at
         // the phar MINIT position in phase 2 instead, exactly
         // where C's REGISTER_INI_ENTRIES runs.
         // Round 35: cli_server table (sapi/cli/php_cli_server.c:469-471) —
@@ -3553,7 +3553,7 @@ pub unsafe fn request_startup() {
     MODULE_REGISTRY_INIT.call_once(|| {
         h::_zend_hash_init(
             std::mem::transmute::<*mut api::HashTable, *mut h::HashTable>(
-                &raw mut api::module_registry,
+                api::module_registry.as_ptr(),
             ),
             32,
             None,
@@ -3858,7 +3858,7 @@ pub unsafe fn request_startup() {
         (*bf::basic_functions_module.as_ptr()).module_number = STANDARD_MODULE_NUMBER;
         // Round 39: registry insertion order is observable through
         // get_loaded_extensions() (the translated zif iterates
-        // EG(module_registry) in hash order). C registers in the
+        // EG(module_registry.get()) in hash order). C registers in the
         // php_modules[] order, probed on the rebuilt oracle
         // (2026-12-03): Core, date, pcre, sqlite3, ctype, hash,
         // json, lexbor, mbstring, uri, SPL, standard, mysqlnd,
@@ -6615,7 +6615,7 @@ pub unsafe fn request_startup() {
     // 4 classes, replaces 22 standard function handlers with the
     // phar interceptors (function table is fresh per request, so
     // orig handlers are the real ones each time), hooks
-    // zend_compile_file/zend_resolve_path and registers the
+    // zend_compile_file.get()/zend_resolve_path and registers the
     // phar:// wrapper (wrappers hash re-inited per request
     // above). C runs MINIT once; here the compile/resolve hooks
     // would chain onto themselves from the second request on,
@@ -6634,7 +6634,7 @@ pub unsafe fn request_startup() {
             *mut s::zend_file_handle,
             ::core::ffi::c_int,
         ) -> *mut s::zend_op_array = s::compile_file;
-        c::zend_compile_file = Some(std::mem::transmute(compile_file_fn));
+        c::zend_compile_file.set(Some(std::mem::transmute(compile_file_fn)));
         let resolve_fn: unsafe fn(
             *mut mm::zend_string,
         ) -> *mut mm::zend_string = mm::php_resolve_path_for_zend;
@@ -7093,7 +7093,7 @@ pub unsafe fn request_startup() {
         xdebug::zend_xdebug_initialised.set(1);
         xdebug_base::xdebug_base_post_startup();
     });
-    // Round 610: xdebug_base_minit captures zend_execute_ex
+    // Round 610: xdebug_base_minit captures zend_execute_ex.get()
     // as xdebug_old_execute_ex; the harness only wires it at
     // the reset point below, after this MINIT site, so the
     // capture was NULL and xdebug_execute_ex panicked on the
@@ -7102,7 +7102,7 @@ pub unsafe fn request_startup() {
     {
         let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) =
             e::execute_ex;
-        ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
+        ea::zend_execute_ex.set(Some(std::mem::transmute(execute_ex_fn)));
     }
     set_current_module(std::mem::transmute(xdebug::xdebug_module_entry.as_ptr()));
     let result = if fast_request { xdebug::SUCCESS } else { xdebug::zm_startup_xdebug(0, xdebug_module_number()) };
@@ -7252,8 +7252,8 @@ pub unsafe fn request_startup() {
         *const c_char,
         s::zend_compile_position,
     ) -> *mut s::zend_op_array = s::compile_string;
-    c::zend_compile_string = Some(std::mem::transmute(compile_string_fn));
-    // Round 16: same for `zend_compile_file` — the include/require
+    c::zend_compile_string.set(Some(std::mem::transmute(compile_string_fn)));
+    // Round 16: same for `zend_compile_file.get()` — the include/require
     // path (zend_execute.rs calls compile_filename, which calls
     // through this pointer). Without it the first `require` panics
     // on the None expect ("non-null function pointer").
@@ -7261,7 +7261,7 @@ pub unsafe fn request_startup() {
         *mut s::zend_file_handle,
         ::core::ffi::c_int,
     ) -> *mut s::zend_op_array = s::compile_file;
-    c::zend_compile_file = Some(std::mem::transmute(compile_file_fn));
+    c::zend_compile_file.set(Some(std::mem::transmute(compile_file_fn)));
     // Round 16: wire `zend_fopen` to php_fopen_wrapper_for_zend
     // (main/main.c: php_module_startup sets it; the harness never
     // calls php_module_startup). Without it the first
@@ -7279,7 +7279,7 @@ pub unsafe fn request_startup() {
     let resolve_fn: unsafe fn(*mut mm::zend_string) -> *mut mm::zend_string =
         mm::php_resolve_path_for_zend;
     z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
-    // Round 509: the wiring above reset zend_compile_file /
+    // Round 509: the wiring above reset zend_compile_file.get() /
     // zend_resolve_path to the base implementations, undoing the
     // phar MINIT hooks installed in phase 2. Re-install them:
     // phar_orig_compile_file.get() / phar_save_resolve_path already
@@ -7291,21 +7291,21 @@ pub unsafe fn request_startup() {
             *mut phar::zend_file_handle,
             ::core::ffi::c_int,
         ) -> *mut phar::zend_op_array = phar::phar_compile_file;
-        c::zend_compile_file = Some(std::mem::transmute(phar_compile_fn));
+        c::zend_compile_file.set(Some(std::mem::transmute(phar_compile_fn)));
         let phar_resolve_fn: unsafe fn(
             *mut phar::zend_string,
         ) -> *mut phar::zend_string = phar::phar_resolve_path;
         z::zend_resolve_path = Some(std::mem::transmute(phar_resolve_fn));
     }
     let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) = e::execute_ex;
-    ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
-    // Round 610: the resets above (zend_compile_file to base +
-    // phar re-install, zend_execute_ex to execute_ex) run after
+    ea::zend_execute_ex.set(Some(std::mem::transmute(execute_ex_fn)));
+    // Round 610: the resets above (zend_compile_file.get() to base +
+    // phar re-install, zend_execute_ex.get() to execute_ex) run after
     // the xdebug MINIT site, undoing Xdebug's hooks. Re-install
     // them outermost, as in C (zend_startup_extensions runs
     // after zend_startup_modules, so xdebug_compile_file wraps
     // phar_compile_file — captured as old_compile_file.get() at
-    // base_post_startup — and zend_execute_ex is
+    // base_post_startup — and zend_execute_ex.get() is
     // xdebug_execute_ex, which the JIT check_support reads).
     if XDEBUG_HOOKS_INSTALLED.load(std::sync::atomic::Ordering::SeqCst) {
         let xdebug_compile_fn: unsafe extern "C" fn(
@@ -7313,10 +7313,10 @@ pub unsafe fn request_startup() {
             ::core::ffi::c_int,
         ) -> *mut phar::zend_op_array =
             std::mem::transmute(xdebug_base::xdebug_compile_file as *const ());
-        c::zend_compile_file = Some(std::mem::transmute(xdebug_compile_fn));
-        ea::zend_execute_ex = Some(std::mem::transmute(
+        c::zend_compile_file.set(Some(std::mem::transmute(xdebug_compile_fn)));
+        ea::zend_execute_ex.set(Some(std::mem::transmute(
             xdebug_base::xdebug_execute_ex as *const (),
-        ));
+        )));
     }
     // Round 17: `gc_collect_cycles` (Zend/zend.c:1006, in
     // zend_startup) — the harness never calls zend_startup, so the
@@ -7762,7 +7762,7 @@ pub unsafe fn request_startup() {
                 *mut accel::zend_file_handle,
                 ::core::ffi::c_int,
             ) -> *mut accel::zend_op_array = accel::persistent_compile_file;
-            c::zend_compile_file = Some(std::mem::transmute(compile_fn));
+            c::zend_compile_file.set(Some(std::mem::transmute(compile_fn)));
             let stream_open_fn: unsafe fn(
                 *mut accel::zend_file_handle,
             ) -> accel::zend_result = accel::persistent_stream_open_function;
@@ -8101,10 +8101,10 @@ pub unsafe fn run_script_named_raw(
 
 /// Round 40: like `run_script_named`, but the code is raw stdin
 /// bytes (the CLI's no-file / `--` path): the script compiles
-/// through the translated `zend_compile_file` on an in-memory
+/// through the translated `zend_compile_file.get()` on an in-memory
 /// stream (see `compile_bytes_via_file`), the path C's do_cli
 /// takes for stdin (`zend_stream_init_fp` + `php_execute_script`),
-/// instead of `zend_compile_string`. The bytes are NOT decoded
+/// instead of `zend_compile_string.get()`. The bytes are NOT decoded
 /// as UTF-8 first — the bin passes them straight through, so
 /// non-UTF-8 scripts (EUC-JP, ISO-8859-1) survive and the
 /// multibyte filter converts them, and an empty stdin compiles
@@ -8133,7 +8133,7 @@ pub unsafe fn run_script_stdin(
 /// Round 33: like `run_script_named`, but the code was read from a
 /// real file (the CLI's `-f` path): the compile filename is the
 /// file's real path (see `eval_code_unit`'s `resolve_filename`),
-/// and the file compiles through the translated `zend_compile_file`
+/// and the file compiles through the translated `zend_compile_file.get()`
 /// (round 37: `open_file_for_scanning` detects the script encoding
 /// and converts to the internal encoding before scanning).
 /// Round 38: the `-S` server also uses this entry — C's
@@ -8237,7 +8237,7 @@ pub unsafe fn run_script_file_by_name(
 /// Round 31: one `php -l` input: either a file the CLI could not
 /// open (reported in argv order with the sticky rc) or a readable
 /// source with its compile filename (C's cli_seek_file_begin
-/// hands zend_compile_file the realpath, so parse errors name the
+/// hands zend_compile_file.get() the realpath, so parse errors name the
 /// absolute path) and its display name (C's php_self — the path as
 /// given, or "Standard input code").
 pub enum LintSource<'a> {
@@ -10225,10 +10225,10 @@ fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
 }
 
 /// Round 37: compile a file-backed primary script through the translated
-/// `zend_compile_file` (Zend/zend_language_scanner.l: `open_file_for_scanning`),
+/// `zend_compile_file.get()` (Zend/zend_language_scanner.l: `open_file_for_scanning`),
 /// the path C's `php_execute_script` takes. Returns None when the file
 /// could not be opened with plain `fopen` (the caller falls back to
-/// `zend_compile_string` on the bytes the bin already read); Some(op_array)
+/// `zend_compile_string.get()` on the bytes the bin already read); Some(op_array)
 /// otherwise — including Some(NULL) on a compile error, which must NOT
 /// fall back (the parse error is already recorded in EG(exception)).
 /// The file is opened with plain `fopen`, like C's `cli_seek_file_begin`
@@ -10261,13 +10261,13 @@ unsafe fn compile_file_primary(
             std::mem::transmute(zend_string_init(cpath.as_ptr(), path.len(), false));
     }
     fh.primary_script = true;
-    // Round 517: compile through the zend_compile_file pointer,
+    // Round 517: compile through the zend_compile_file.get() pointer,
     // like C's php_execute_script — with OPcache up the primary
     // script is cached/optimized too (and phar's hook sees a
     // phar:// main script); the direct s::compile_file call
     // bypassed both hooks. The pointer is wired in
     // request_startup (base -> phar -> persistent when started).
-    let compile = c::zend_compile_file.expect("zend_compile_file wired");
+    let compile = (*c::zend_compile_file.as_ptr()).expect("zend_compile_file wired");
     let op_array = compile(std::mem::transmute(&mut fh), s::ZEND_REQUIRE);
     // The scanner module's extern declaration of this fn is private;
     // call the public definition in zend_stream.rs instead (same
@@ -10276,12 +10276,12 @@ unsafe fn compile_file_primary(
     Some(op_array)
 }
 
-/// Round 40: compile bytes through the translated `zend_compile_file`
+/// Round 40: compile bytes through the translated `zend_compile_file.get()`
 /// on an anonymous temp stream (`tmpfile`), the path C takes for stdin
 /// scripts (sapi/cli/php_cli.c: `zend_stream_init_fp(&file_handle,
 /// stdin, "Standard input code")` + `php_execute_script`) and for
-/// lint (main/main.c: `php_lint_script` → `zend_compile_file`) —
-/// NOT `zend_compile_string`. The string path is wrong for both:
+/// lint (main/main.c: `php_lint_script` → `zend_compile_file.get()`) —
+/// NOT `zend_compile_string.get()`. The string path is wrong for both:
 /// `compile_string` returns NULL for an empty source (Zend/
 /// zend_language_scanner.l:805), so empty stdin exited 255 silently
 /// and `php -l` on an empty file reported "Errors parsing"; and it
@@ -10329,7 +10329,7 @@ unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_o
     std::mem::transmute(op_array)
 }
 
-/// The `zend_compile_string` path (string sources: `-r`, stdin, eval,
+/// The `zend_compile_string.get()` path (string sources: `-r`, stdin, eval,
 /// lib tests). Kept as a helper so `eval_code_unit` can fall back to it
 /// when the file open fails.
 /// Round 88: `after_open_tag` selects the compile position. C feeds
@@ -10347,9 +10347,9 @@ unsafe fn compile_string_path(
     compile_filename: &str,
     after_open_tag: bool,
 ) -> *mut c::zend_op_array {
-    // Call through the `zend_compile_string` pointer, the real engine
+    // Call through the `zend_compile_string.get()` pointer, the real engine
     // dispatch path (set by request_startup above).
-    let compile = c::zend_compile_string.expect("zend_compile_string wired");
+    let compile = (*c::zend_compile_string.as_ptr()).expect("zend_compile_string wired");
     let fname = CString::new(compile_filename).unwrap();
     compile(
         src as *mut c::zend_string,
@@ -10428,7 +10428,7 @@ unsafe fn register_primary_included_file(filename: &str) {
 }
 
 /// Round 42: compile a file by NAME through the translated
-/// `zend_compile_file` on a filename handle (the
+/// `zend_compile_file.get()` on a filename handle (the
 /// `zend_stream_init_filename` path C's php_execute_script_ex
 /// uses for auto_prepend/auto_append files) — NOT the plain-
 /// fopen path compile_file_primary uses for the primary script.
@@ -10668,11 +10668,11 @@ unsafe fn eval_code_unit_full(
     // three times per request; only the first clear matters.
     mm::core_globals.during_request_startup = false;
     // Round 33: C's php_execute_script compiles the primary script
-    // via zend_compile_file with the file handle's opened_path —
+    // via zend_compile_file.get() with the file handle's opened_path —
     // the expanded real path (main/main.c: php_execute_script
     // fills opened_path via expand_filepath when unset; do_cli's
     // cli_seek_file_begin likewise). The harness compiled via
-    // zend_compile_string with the path as given, so parse errors
+    // zend_compile_string.get() with the path as given, so parse errors
     // named the relative path and __FILE__ was relative too
     // (probed: oracle `-f bad.php` names the absolute path,
     // `./bad.php` and `../probe-r33/bad.php` canonicalize, and
@@ -10713,9 +10713,9 @@ unsafe fn eval_code_unit_full(
     let mut src: *mut crate::zend_string::zend_string = std::ptr::null_mut();
     // Round 37: file-backed scripts (CLI `-f` via run_script_file, the
     // `-F` file in the PROCESS_STDIN arm) compile through the translated
-    // `zend_compile_file` (Zend/zend_language_scanner.l:
+    // `zend_compile_file.get()` (Zend/zend_language_scanner.l:
     // `open_file_for_scanning`), the path C's `php_execute_script`
-    // takes — NOT `zend_compile_string`. That matters for
+    // takes — NOT `zend_compile_string.get()`. That matters for
     // `zend.multibyte`: `open_file_for_scanning` runs
     // `zend_multibyte_set_filter(NULL)`, so the script encoding is
     // detected from the file (BOM / `zend.script_encoding`) and the
@@ -10729,8 +10729,8 @@ unsafe fn eval_code_unit_full(
     // lib tests) keep `compile_string` — the oracle treats them the
     // same way (`zend_prepare_string_for_scanning`).
     // Round 71: whether this unit compiled through the FILE path
-    // (zend_compile_file) or the STRING path
-    // (zend_compile_string). Only the file path runs through
+    // (zend_compile_file.get()) or the STRING path
+    // (zend_compile_string.get()). Only the file path runs through
     // zend_execute_scripts, which calls the user exception
     // handler for an uncaught exception (Zend/zend.c:2003-2004);
     // the string path runs through zend_eval_stringl_ex, which
@@ -10753,7 +10753,7 @@ unsafe fn eval_code_unit_full(
         compile_file_by_name(bytes)
     } else if let Some(bytes) = stdin_bytes {
         // Round 40: a stdin script compiles through
-        // `zend_compile_file` on the raw bytes (see
+        // `zend_compile_file.get()` on the raw bytes (see
         // `compile_bytes_via_file`) — the path C's CLI takes for
         // stdin. `code` is unused on this path (the bin passes "").
         file_compiled = true;
@@ -10789,7 +10789,7 @@ unsafe fn eval_code_unit_full(
         }
         assert!(crate::zend_type_core::ptr_is_present(op_array.is_null()), "compile_string returned NULL for {code:?}");
     }
-    // Round 19: the main script is compiled via zend_compile_string,
+    // Round 19: the main script is compiled via zend_compile_string.get(),
     // so its op_array type is ZEND_EVAL_CODE — but a file-compiled
     // primary script is ZEND_USER_FUNCTION, and
     // get_active_function_name returns "main" only for
@@ -11893,10 +11893,10 @@ unsafe fn run_script_inner(
     match cli_run_mode {
         CliRunMode::Lint { sources } => {
             // C's php_lint_script (main/main.c:2818): compile via
-            // zend_compile_file inside zend_try; on an exception,
+            // zend_compile_file.get() inside zend_try; on an exception,
             // zend_exception_error prints it and the caller prints
             // "Errors parsing %s". The harness used to compile each
-            // source via the same zend_compile_string pointer as
+            // source via the same zend_compile_string.get() pointer as
             // the Execute path — wrong in the same two ways as the
             // stdin execute path (round 40): compile_string returns
             // NULL for an empty source, so `php -l` on an empty
@@ -11904,7 +11904,7 @@ unsafe fn run_script_inner(
             // rc 255, and it forces the internal encoding, so a
             // multibyte file under a CP932 internal encoding
             // failed to parse at all. Each source now compiles
-            // through zend_compile_file on its raw bytes (see
+            // through zend_compile_file.get() on its raw bytes (see
             // compile_bytes_via_file), exactly like C. The
             // op_array is destroyed in C; the harness leaks it per
             // source like the Execute path leaks its op_array
@@ -11926,7 +11926,7 @@ unsafe fn run_script_inner(
                     }
                     LintSource::Source { code, compile_filename, display } => {
                         // Round 40: compile the raw bytes through
-                        // zend_compile_file (see above) — no
+                        // zend_compile_file.get() (see above) — no
                         // zend_string is built at all, so a file
                         // with an embedded NUL byte still lints
                         // (the round-38 fix for the old
@@ -12115,7 +12115,7 @@ unsafe fn run_script_inner(
     // and stdin scripts with the auto_prepend/auto_append files;
     // -r and lib-test eval paths (zend_eval_string) get none of
     // it — gate on the same two flags that select the
-    // zend_compile_file path (resolve_filename / stdin_bytes).
+    // zend_compile_file.get() path (resolve_filename / stdin_bytes).
     // The -S server dispatches through run_script_file too
     // (resolve_filename=true), so served scripts get the chain
     // as well (probed: PREPEND/SERVED/APPEND).

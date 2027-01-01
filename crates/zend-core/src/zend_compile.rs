@@ -1,3 +1,4 @@
+use crate::zend_execute_API::zend_execute_internal;
 use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_execute::execute_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -250,8 +251,6 @@ extern "C" {
         delayed_early_binding: *mut zval,
     ) -> *mut zend_class_entry;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    static mut zend_execute_internal:
-        php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
 
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
 }
@@ -1583,9 +1582,9 @@ unsafe fn zend_alloc_cache_slot() -> uint32_t {
     return zend_alloc_cache_slots(1 as ::core::ffi::c_uint);
 }
 #[no_mangle]
-pub static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
+pub static zend_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array> = None;
+pub static zend_compile_string: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static compiler_globals: php_zend_helpers::SyncCell<zend_compiler_globals> = php_zend_helpers::SyncCell::new(_zend_compiler_globals {
     loop_var_stack: _zend_stack {
@@ -7690,7 +7689,7 @@ pub unsafe fn zend_get_call_op(
             && crate::zend_type_core::flags_are_clear((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_IGNORE_INTERNAL_FUNCTIONS as uint32_t)
         {
             if (*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_FCALL
-                && zend_execute_internal.is_none()
+                && (*zend_execute_internal.as_ptr()).is_none()
             {
                 if (*fbc).common.fn_flags & (ZEND_ACC_DEPRECATED as uint32_t | no_discard) == 0 {
                     return ZEND_DO_ICALL as uint8_t;
@@ -7700,7 +7699,7 @@ pub unsafe fn zend_get_call_op(
             }
         } else if crate::zend_type_core::flags_are_clear((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_IGNORE_USER_FUNCTIONS as uint32_t)
         {
-            if zend_execute_ex
+            if zend_execute_ex.get()
                 == Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
             {
                 if (*fbc).common.fn_flags & (ZEND_ACC_DEPRECATED as uint32_t | no_discard) == 0 {
@@ -7710,9 +7709,9 @@ pub unsafe fn zend_get_call_op(
                 }
             }
         }
-    } else if zend_execute_ex
+    } else if zend_execute_ex.get()
         == Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
-        && zend_execute_internal.is_none()
+        && (*zend_execute_internal.as_ptr()).is_none()
         && ((*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_FCALL_BY_NAME
             || (*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_NS_FCALL_BY_NAME)
     {
@@ -9045,7 +9044,7 @@ unsafe fn find_frameless_function_info(
     mut fbc: *mut zend_function,
     mut type_0: uint32_t,
 ) -> *const zend_frameless_function_info {
-    if zend_execute_internal.is_some() {
+    if (*zend_execute_internal.as_ptr()).is_some() {
         return ::core::ptr::null::<zend_frameless_function_info>();
     }
     if type_0 != BP_VAR_R as uint32_t {

@@ -12,7 +12,7 @@
 
 // Keep the main crate's rlib on the link line: the translated
 // phpdbg TUs call engine/PHP symbols (php_module_startup,
-// zend_execute_ex, ...) that live there, resolved by the
+// zend_execute_ex.get(), ...) that live there, resolved by the
 // linker exactly like the C SAPI links against libphp.
 use php_c2rust as _;
 

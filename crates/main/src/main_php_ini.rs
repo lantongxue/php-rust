@@ -866,7 +866,7 @@ unsafe fn php_ini_parser_cb(
 unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
     // Round 519 (H6): start_now=1. Upstream passes 0 and runs the
     // DL module's MINIT/RINIT later via zend_startup_modules /
-    // php_request_startup iterating module_registry; the harness
+    // php_request_startup iterating module_registry.get(); the harness
     // starts its builtin modules manually and never iterates the
     // registry, so a DL module's MINIT (class/constant
     // registration, e.g. PHPStan turbo's PHPStanTurbo\\Runtime)

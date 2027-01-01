@@ -2144,7 +2144,7 @@ pub unsafe fn zend_std_read_property(
                 current_block = 2718583037610225226;
             } else {
                 if (crate::zend_type_core::ptr_is_present(cache_slot.is_null())
-                    && zend_execute_ex
+                    && zend_execute_ex.get()
                         == Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
                     && (*(*ce).default_object_handlers).read_property
                         == Some(

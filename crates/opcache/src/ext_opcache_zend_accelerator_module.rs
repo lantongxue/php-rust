@@ -2870,7 +2870,7 @@ unsafe fn zm_startup_zend_accelerator(
 }
 pub unsafe fn zend_accel_register_ini_entries() {
     let mut module: *mut zend_module_entry = zend_hash_str_find_ptr_lc(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         ACCELERATOR_PRODUCT_NAME.as_ptr(),
         strlen(ACCELERATOR_PRODUCT_NAME.as_ptr()),
     ) as *mut zend_module_entry;

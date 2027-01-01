@@ -1014,7 +1014,7 @@ use php_zend_helpers::gc_check_possible_root;
 use php_zend_helpers::gc_check_possible_root_no_ref;
 
 #[no_mangle]
-pub static mut module_registry: HashTable = _zend_array {
+pub static module_registry: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1037,7 +1037,7 @@ pub static mut module_registry: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 
 static mut module_request_startup_handlers: *mut *mut zend_module_entry =
     ::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry;
@@ -4576,7 +4576,7 @@ pub unsafe extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_ent
                     (*dep).name,
                     name_len,
                 );
-                req_mod = zend_hash_find_ptr(&raw mut module_registry, lcname as *mut zend_string)
+                req_mod = zend_hash_find_ptr(module_registry.as_ptr(), lcname as *mut zend_string)
                     as *mut zend_module_entry;
                 if crate::zend_type_core::ptr_is_absent(req_mod.is_null()) || crate::zend_type_core::value_is_zero((*req_mod).module_started) {
                     zend_string_efree(lcname as *mut zend_string);
@@ -4691,7 +4691,7 @@ pub unsafe fn zend_collect_module_handlers() {
     let mut dl_loaded_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut class_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut __ht: *const HashTable = &raw mut module_registry;
+    let mut __ht: *const HashTable = module_registry.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -4754,7 +4754,7 @@ pub unsafe fn zend_collect_module_handlers() {
     let ref mut fresh27 = *(*modules_dl_loaded.as_ptr()).offset(dl_loaded_count as isize);
     *fresh27 = ::core::ptr::null_mut::<zend_module_entry>();
     startup_count = 0 as ::core::ffi::c_int;
-    let mut __ht_0: *const HashTable = &raw mut module_registry;
+    let mut __ht_0: *const HashTable = module_registry.as_ptr();
     let mut _p_0: *mut Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData
@@ -4865,7 +4865,7 @@ pub unsafe fn zend_collect_module_handlers() {
 }
 pub unsafe fn zend_startup_modules() {
     zend_hash_sort_ex(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         Some(
             zend_sort_modules
                ,
@@ -4874,7 +4874,7 @@ pub unsafe fn zend_startup_modules() {
         false,
     );
     zend_hash_apply(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         Some(zend_startup_module_zval),
     );
 }
@@ -4883,7 +4883,7 @@ pub unsafe fn zend_destroy_modules() {
     class_cleanup_handlers.set(::core::ptr::null_mut::<*mut zend_class_entry>());
     free(module_request_startup_handlers as *mut ::core::ffi::c_void);
     module_request_startup_handlers = ::core::ptr::null_mut::<*mut zend_module_entry>();
-    zend_hash_graceful_reverse_destroy(&raw mut module_registry);
+    zend_hash_graceful_reverse_destroy(module_registry.as_ptr());
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_module_ex(
@@ -4908,7 +4908,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
                     (*dep).name,
                     name_len,
                 );
-                if zend_hash_exists(&raw mut module_registry, lcname as *mut zend_string)
+                if zend_hash_exists(module_registry.as_ptr(), lcname as *mut zend_string)
                     as ::core::ffi::c_int
                     != 0
                     || !zend_get_extension((*dep).name).is_null()
@@ -4940,7 +4940,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
         (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(lcname as *mut zend_string)
             as *mut zend_string;
     module_ptr = zend_hash_add_ptr(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         lcname as *mut zend_string,
         module as *mut ::core::ffi::c_void,
     ) as *mut zend_module_entry;
@@ -4966,7 +4966,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
     {
-        zend_hash_del(&raw mut module_registry, lcname as *mut zend_string);
+        zend_hash_del(module_registry.as_ptr(), lcname as *mut zend_string);
         zend_string_release(lcname as *mut zend_string);
         (*executor_globals.as_ptr()).current_module = ::core::ptr::null_mut::<_zend_module_entry>();
         zend_error(
@@ -6318,7 +6318,7 @@ pub unsafe fn zend_deactivate_modules() {
     (*executor_globals.as_ptr()).current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     if (*executor_globals.as_ptr()).full_tables_cleanup {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-        let mut __ht: *mut HashTable = &raw mut module_registry;
+        let mut __ht: *mut HashTable = module_registry.as_ptr();
         let mut _idx: uint32_t = (*__ht).nNumUsed;
         let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
         let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6418,7 +6418,7 @@ pub unsafe fn zend_deactivate_modules() {
 // in C. Called by the php/php-cgi bins at process exit, after
 // output is printed, so stderr ordering matches C.
 pub unsafe fn zend_shutdown_shared_modules() {
-    let ht: *mut HashTable = &raw mut module_registry;
+    let ht: *mut HashTable = module_registry.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*ht).c2rust_unnamed.arData.is_null()) {
         return;
     }
@@ -6453,7 +6453,7 @@ pub unsafe fn zend_shutdown_shared_modules() {
     }
 }
 pub unsafe fn zend_deactivate_temporary_modules() {
-    let ht: *mut HashTable = &raw mut module_registry;
+    let ht: *mut HashTable = module_registry.as_ptr();
     let mut idx: uint32_t = (*ht).nNumUsed;
     while crate::zend_type_core::value_is_positive(idx) {
         idx -= 1;
@@ -6488,7 +6488,7 @@ pub unsafe fn zend_post_deactivate_modules() {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        let mut __ht: *const HashTable = &raw mut module_registry;
+        let mut __ht: *const HashTable = module_registry.as_ptr();
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -6515,7 +6515,7 @@ pub unsafe fn zend_post_deactivate_modules() {
             }
             _p = _p.offset(1);
         }
-        let mut __ht_0: *mut HashTable = &raw mut module_registry;
+        let mut __ht_0: *mut HashTable = module_registry.as_ptr();
         let mut _idx: uint32_t = (*__ht_0).nNumUsed;
         let mut _p_0: *mut Bucket = (*__ht_0).c2rust_unnamed.arData.offset(_idx as isize);
         let mut _z_0: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6578,7 +6578,7 @@ pub unsafe fn zend_post_deactivate_modules() {
     };
 }
 pub unsafe fn zend_next_free_module() -> ::core::ffi::c_int {
-    return zend_hash_num_elements(&module_registry) as ::core::ffi::c_int;
+    return zend_hash_num_elements(&*module_registry.as_ptr()) as ::core::ffi::c_int;
 }
 unsafe fn do_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
@@ -8833,7 +8833,7 @@ pub unsafe fn zend_get_module_version(
         module_name,
         name_len,
     );
-    module = zend_hash_find_ptr(&raw mut module_registry, lname as *mut zend_string)
+    module = zend_hash_find_ptr(module_registry.as_ptr(), lname as *mut zend_string)
         as *mut zend_module_entry;
     zend_string_efree(lname as *mut zend_string);
     return if crate::zend_type_core::ptr_is_present(module.is_null()) {

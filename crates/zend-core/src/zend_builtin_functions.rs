@@ -5865,7 +5865,7 @@ pub unsafe fn zif_get_loaded_extensions(
         );
     } else {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-        let mut __ht: *const HashTable = &raw mut module_registry;
+        let mut __ht: *const HashTable = module_registry.as_ptr();
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -5930,210 +5930,210 @@ pub unsafe fn zif_get_defined_constants(
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         let mut i: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
         modules = _ecalloc(
-            zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t) as size_t,
+            zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t) as size_t,
             ::core::mem::size_of::<zval>() as size_t,
         ) as *mut zval;
         module_names = (if false {
-            if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 8 as usize
             {
                 _emalloc_8()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 16 as usize
             {
                 _emalloc_16()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 24 as usize
             {
                 _emalloc_24()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 32 as usize
             {
                 _emalloc_32()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 40 as usize
             {
                 _emalloc_40()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 48 as usize
             {
                 _emalloc_48()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 56 as usize
             {
                 _emalloc_56()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 64 as usize
             {
                 _emalloc_64()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 80 as usize
             {
                 _emalloc_80()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 96 as usize
             {
                 _emalloc_96()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 112 as usize
             {
                 _emalloc_112()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 128 as usize
             {
                 _emalloc_128()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 160 as usize
             {
                 _emalloc_160()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 192 as usize
             {
                 _emalloc_192()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 224 as usize
             {
                 _emalloc_224()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 256 as usize
             {
                 _emalloc_256()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 320 as usize
             {
                 _emalloc_320()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 384 as usize
             {
                 _emalloc_384()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 448 as usize
             {
                 _emalloc_448()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 512 as usize
             {
                 _emalloc_512()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 640 as usize
             {
                 _emalloc_640()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 768 as usize
             {
                 _emalloc_768()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 896 as usize
             {
                 _emalloc_896()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1024 as usize
             {
                 _emalloc_1024()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1280 as usize
             {
                 _emalloc_1280()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1536 as usize
             {
                 _emalloc_1536()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1792 as usize
             {
                 _emalloc_1792()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 2048 as usize
             {
                 _emalloc_2048()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 2560 as usize
             {
                 _emalloc_2560()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 3072 as usize
             {
                 _emalloc_3072()
-            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= ZEND_MM_MAX_LARGE_SIZE
             {
                 _emalloc_large(
-                    (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+                    (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                         as size_t)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
                 )
             } else {
                 _emalloc_huge(
-                    (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+                    (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                         as size_t)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
                 )
             }
         } else {
             _emalloc(
-                (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
+                (zend_hash_num_elements(&*module_registry.as_ptr()).wrapping_add(2 as uint32_t)
                     as size_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
             )
@@ -6141,7 +6141,7 @@ pub unsafe fn zif_get_defined_constants(
         let ref mut fresh1 = *module_names.offset(0 as ::core::ffi::c_int as isize);
         *fresh1 =
             b"internal\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-        let mut __ht: *const HashTable = &raw mut module_registry;
+        let mut __ht: *const HashTable = module_registry.as_ptr();
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -7684,7 +7684,7 @@ pub unsafe fn zif_extension_loaded(
     }
     lcname = zend_string_tolower(extension_name);
     (*return_value).u1.type_info = crate::zend_type_core::extension_loaded_type(
-        zend_hash_exists(&raw mut module_registry, lcname as *mut zend_string),
+        zend_hash_exists(module_registry.as_ptr(), lcname as *mut zend_string),
     ) as uint32_t;
     zend_string_release_ex(lcname as *mut zend_string, false);
 }
@@ -7714,12 +7714,12 @@ pub unsafe fn zif_get_extension_funcs(
     )) == crate::zend_type_core::ExtensionLookup::Named
     {
         lcname = zend_string_tolower(extension_name);
-        module = zend_hash_find_ptr(&raw mut module_registry, lcname as *mut zend_string)
+        module = zend_hash_find_ptr(module_registry.as_ptr(), lcname as *mut zend_string)
             as *mut zend_module_entry;
         zend_string_release_ex(lcname as *mut zend_string, false);
     } else {
         module = zend_hash_str_find_ptr(
-            &raw mut module_registry,
+            module_registry.as_ptr(),
             crate::zend_type_core::extension_core_literal().as_ptr()
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

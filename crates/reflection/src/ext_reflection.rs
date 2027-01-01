@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_string::zend_known_strings;
@@ -130,7 +131,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
 
-    static mut module_registry: HashTable;
 
 
     static zend_empty_array: HashTable;
@@ -3851,7 +3851,7 @@ unsafe fn reflection_extension_factory(
         name_str,
         name_len,
     );
-    module = zend_hash_find_ptr(&raw mut module_registry, lcname as *mut zend_string)
+    module = zend_hash_find_ptr(module_registry.as_ptr(), lcname as *mut zend_string)
         as *mut _zend_module_entry;
     zend_string_efree(lcname as *mut zend_string);
     if php_zend_type_core::ptr_is_absent(module.is_null()) {
@@ -17000,7 +17000,7 @@ pub unsafe fn zim_ReflectionExtension___construct(
         &raw mut (*name_zstr).val as *mut ::core::ffi::c_char,
         (*name_zstr).len,
     );
-    module = zend_hash_str_find_ptr(&raw mut module_registry, lcname, (*name_zstr).len)
+    module = zend_hash_str_find_ptr(module_registry.as_ptr(), lcname, (*name_zstr).len)
         as *mut zend_module_entry;
     if php_zend_type_core::ptr_is_absent(module.is_null()) {
         if use_heap {
@@ -20060,7 +20060,7 @@ unsafe fn reflection_constant_find_ext(
         return;
     }
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    let mut __ht: *const HashTable = &raw mut module_registry;
+    let mut __ht: *const HashTable = module_registry.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

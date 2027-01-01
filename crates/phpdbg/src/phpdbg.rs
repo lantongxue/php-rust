@@ -1399,9 +1399,9 @@ unsafe fn zm_startup_phpdbg(
         false,
     );
     phpdbg_setup_watchpoints();
-    zend_execute_ex = Some(
+    zend_execute_ex.set(Some(
         phpdbg_execute_ex,
-    );
+    ));
     register_phpdbg_symbols(module_number);
     return SUCCESS;
 }

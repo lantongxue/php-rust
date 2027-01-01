@@ -606,7 +606,7 @@ pub unsafe extern "C" fn php_load_extension(
     }
     module_entry = get_module.expect("non-null function pointer")();
     if zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         (*module_entry).name,
         strlen((*module_entry).name),
     ) {

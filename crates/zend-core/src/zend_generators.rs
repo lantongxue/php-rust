@@ -1833,10 +1833,10 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
         }
         (*(*generator).execute_data).opline = (*(*generator).execute_data).opline.offset(1);
         if !(zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) {
-            zend_execute_ex.expect("non-null function pointer")((*generator).execute_data);
+            (*zend_execute_ex.as_ptr()).expect("non-null function pointer")((*generator).execute_data);
         } else {
             zend_observer_generator_resume((*generator).execute_data);
-            zend_execute_ex.expect("non-null function pointer")((*generator).execute_data);
+            (*zend_execute_ex.as_ptr()).expect("non-null function pointer")((*generator).execute_data);
             if crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null()) {
                 zend_observer_fcall_end((*generator).execute_data, &raw mut (*generator).value);
             }

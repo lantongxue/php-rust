@@ -772,7 +772,7 @@ pub unsafe fn zend_register_ini_entries(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    let mut __ht: *const HashTable = &raw mut module_registry;
+    let mut __ht: *const HashTable = module_registry.as_ptr();
     let mut _idx: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
         ((!(*__ht).u.flags & HASH_FLAG_PACKED as uint32_t) as size_t).wrapping_mul(
@@ -822,7 +822,7 @@ pub unsafe fn zend_unregister_ini_entries_ex(
 }
 pub unsafe fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int) {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    let mut __ht: *const HashTable = &raw mut module_registry;
+    let mut __ht: *const HashTable = module_registry.as_ptr();
     let mut _idx: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
         ((!(*__ht).u.flags & HASH_FLAG_PACKED as uint32_t) as size_t).wrapping_mul(

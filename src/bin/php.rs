@@ -206,7 +206,7 @@ fn php_single_quote(s: &str) -> String {
     out
 }
 
-/// `-m` snippet (round 31): C's print_modules sorts module_registry
+/// `-m` snippet (round 31): C's print_modules sorts module_registry.get()
 /// with module_name_cmp = strcasecmp, print_extensions sorts the
 /// zend_extensions llist with strcmp (sapi/cli/php_cli.c:174). PHP's
 /// sort(SORT_STRING|SORT_FLAG_CASE) is the case-insensitive one,
@@ -781,7 +781,7 @@ fn parse_d(kv: &str) -> (String, String) {
 /// encoding (EUC-JP, ISO-8859-1) or empty, and `read_to_string`
 /// fails on non-UTF-8 input (the EUC-JP stdin script died with
 /// rc 255 before round 40) while `from_utf8_lossy` would mangle
-/// it. The harness compiles the bytes through zend_compile_file.
+/// it. The harness compiles the bytes through (*zend_compile_file.as_ptr()).
 fn read_stdin_bytes() -> Vec<u8> {
     let mut buf = Vec::new();
     let _ = std::io::stdin().read_to_end(&mut buf);
@@ -1042,7 +1042,7 @@ fn lint_sources(
                 Ok(bytes) => {
                     // Round 40: raw bytes, not a lossy String —
                     // the harness compiles them through
-                    // zend_compile_file (multibyte + NUL safe).
+                    // zend_compile_file.get() (multibyte + NUL safe).
                     sources.push(LintSource::Source {
                         code: Box::leak(bytes.into_boxed_slice()),
                         compile_filename: Box::leak(p.into_boxed_str()),
@@ -1082,7 +1082,7 @@ fn lint_sources(
                 Ok(bytes) => {
                     // Round 40: raw bytes, not a lossy String —
                     // the harness compiles them through
-                    // zend_compile_file (multibyte + NUL safe).
+                    // zend_compile_file.get() (multibyte + NUL safe).
                     sources.push(LintSource::Source {
                         code: Box::leak(bytes.into_boxed_slice()),
                         compile_filename: Box::leak(p.clone().into_boxed_str()),
@@ -1981,7 +1981,7 @@ fn main_inner() -> ExitCode {
                 }
                 None => {
                     // Round 40: stdin scripts compile through
-                    // zend_compile_file on the raw bytes (see
+                    // zend_compile_file.get() on the raw bytes (see
                     // harness::run_script_stdin), the path C's
                     // do_cli takes — not compile_string.
                     let bytes = read_stdin_bytes();

@@ -2021,7 +2021,7 @@ unsafe fn accel_copy_permanent_strings(
         }
         _p_5 = _p_5.offset(1);
     }
-    let mut __ht_6: *const HashTable = &raw mut module_registry;
+    let mut __ht_6: *const HashTable = module_registry.as_ptr();
     let mut _p_6: *mut Bucket = (*__ht_6)
         .c2rust_unnamed
         .arData
@@ -5744,12 +5744,12 @@ unsafe fn accel_post_startup() -> zend_result {
             );
         }
     }
-    accelerator_orig_compile_file.set(zend_compile_file);
-    zend_compile_file = Some(
+    accelerator_orig_compile_file.set(zend_compile_file.get());
+    zend_compile_file.set(Some(
         php_zend_helpers::transmute_const(persistent_compile_file as *const ())
            ,
     )
-       ;
+       );
     accelerator_orig_zend_stream_open_function.set(zend_stream_open_function);
     zend_stream_open_function = Some(
         persistent_stream_open_function
@@ -5856,7 +5856,7 @@ pub unsafe fn accel_shutdown() {
     } else {
         free(accel_shared_globals.get() as *mut ::core::ffi::c_void);
     }
-    zend_compile_file = accelerator_orig_compile_file.get();
+    zend_compile_file.set(accelerator_orig_compile_file.get());
     zend_inheritance_cache_get.set(accelerator_orig_inheritance_cache_get.get());
     zend_inheritance_cache_add.set(accelerator_orig_inheritance_cache_add.get());
     ini_entry = zend_hash_str_find_ptr(
@@ -8476,7 +8476,7 @@ unsafe fn accel_preload(
     {
         let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
         ret = SUCCESS;
-        op_array = zend_compile_file.expect("non-null function pointer")(
+        op_array = (*zend_compile_file.as_ptr()).expect("non-null function pointer")(
             &raw mut file_handle,
             ZEND_REQUIRE,
         );

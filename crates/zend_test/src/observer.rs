@@ -1641,11 +1641,11 @@ pub unsafe fn zend_test_observer_init(
         );
     }
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_execute_internal) {
-        zend_test_prev_execute_internal.set(zend_execute_internal);
-        zend_execute_internal = Some(
+        zend_test_prev_execute_internal.set(zend_execute_internal.get());
+        zend_execute_internal.set(Some(
             zend_test_execute_internal
                ,
-        );
+        ));
     }
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_begin)
         || php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_end)

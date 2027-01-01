@@ -392,7 +392,7 @@ pub unsafe fn zend_finalize_system_id() {
         _ => {}
     }
     let mut current_block_4: u64;
-    if zend_compile_file
+    if zend_compile_file.get()
         != Some(
             php_zend_helpers::transmute_const(compile_file as *const ())
                ,
@@ -409,7 +409,7 @@ pub unsafe fn zend_finalize_system_id() {
         _ => {}
     }
     let mut current_block_7: u64;
-    if zend_execute_ex
+    if zend_execute_ex.get()
         != Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
     {
         current_block_7 = 6873731126896040597;
@@ -423,7 +423,7 @@ pub unsafe fn zend_finalize_system_id() {
         _ => {}
     }
     let mut current_block_10: u64;
-    if zend_execute_internal.is_some() {
+    if (*zend_execute_internal.as_ptr()).is_some() {
         current_block_10 = 14523784380283086299;
     } else {
         current_block_10 = 3640593987805443782;
@@ -519,7 +519,7 @@ pub unsafe fn zend_finalize_system_id() {
         }
         _p = _p.offset(1);
     }
-    let mut __ht_0: *const HashTable = &raw mut module_registry;
+    let mut __ht_0: *const HashTable = module_registry.as_ptr();
     let mut _p_0: *mut Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData

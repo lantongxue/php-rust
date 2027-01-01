@@ -1252,7 +1252,7 @@ unsafe fn print_modules() {
         None,
         true,
     );
-    zend_hash_copy(&raw mut sorted_registry, &raw mut module_registry, None);
+    zend_hash_copy(&raw mut sorted_registry, module_registry.as_ptr(), None);
     zend_hash_sort(
         &raw mut sorted_registry,
         Some(

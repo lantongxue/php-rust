@@ -8360,10 +8360,10 @@ pub unsafe fn zm_startup_zend_test(
         }
     }
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).replace_zend_execute_ex) {
-        old_zend_execute_ex.set(zend_execute_ex);
-        zend_execute_ex = Some(
+        old_zend_execute_ex.set(zend_execute_ex.get());
+        zend_execute_ex.set(Some(
             custom_zend_execute_ex,
-        );
+        ));
     }
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).register_passes) {
         zend_optimizer_register_pass(

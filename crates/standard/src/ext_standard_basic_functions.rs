@@ -7252,7 +7252,7 @@ pub unsafe fn zif_ini_get_all(
     }
     zend_ini_sort_entries();
     if php_zend_type_core::ptr_is_present(extname.is_null()) {
-        module = zend_hash_find_ptr(&raw mut module_registry, extname as *mut zend_string)
+        module = zend_hash_find_ptr(module_registry.as_ptr(), extname as *mut zend_string)
             as *mut zend_module_entry;
         if php_zend_type_core::ptr_is_absent(module.is_null()) {
             php_error_docref(

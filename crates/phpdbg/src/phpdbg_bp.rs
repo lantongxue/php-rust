@@ -4008,7 +4008,7 @@ unsafe fn phpdbg_create_conditional_break(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_string;
-    new_break.ops = zend_compile_string
+    new_break.ops = zend_compile_string.get()
         .expect(
             "non-null function pointer",
         )(

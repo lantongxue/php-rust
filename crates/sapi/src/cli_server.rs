@@ -4081,7 +4081,7 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
         begin_script_response(&stream, &req);
         let (body, _exit_code) = unsafe {
             // Round 38: the served script is a real file on disk, so
-            // it compiles through zend_compile_file (like C's
+            // it compiles through zend_compile_file.get() (like C's
             // php_cli_server_dispatch_script: zend_stream_init_filename
             // + primary_script + php_execute_script) — NOT the
             // compile_string path run_script_named uses. That matters

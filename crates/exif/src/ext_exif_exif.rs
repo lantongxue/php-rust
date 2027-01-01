@@ -758,7 +758,7 @@ pub unsafe fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
         b"JPEG, TIFF\0" as *const u8 as *const ::core::ffi::c_char,
     );
     if zend_hash_str_exists(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"mbstring\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -11695,7 +11695,7 @@ unsafe fn register_exif_symbols(mut module_number: ::core::ffi::c_int) {
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         zend_hash_str_exists(
-            &raw mut module_registry,
+            module_registry.as_ptr(),
             b"mbstring\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),

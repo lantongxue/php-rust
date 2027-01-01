@@ -5483,7 +5483,7 @@ pub unsafe fn php_module_startup(
     zend_collect_module_handlers();
     if php_zend_type_core::ptr_is_present(sapi_module.additional_functions.is_null()) {
         module = zend_hash_str_find_ptr(
-            &raw mut module_registry,
+            module_registry.as_ptr(),
             b"standard\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -5506,7 +5506,7 @@ pub unsafe fn php_module_startup(
         ::core::ptr::null_mut::<bool>(),
     ));
     module = zend_hash_str_find_ptr(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         b"core\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_module_entry;
@@ -6153,7 +6153,7 @@ pub unsafe fn php_lint_script(mut file: *mut zend_file_handle) -> zend_result {
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        op_array = zend_compile_file.expect("non-null function pointer")(file, ZEND_INCLUDE);
+        op_array = (*zend_compile_file.as_ptr()).expect("non-null function pointer")(file, ZEND_INCLUDE);
         if php_zend_type_core::ptr_is_present(op_array.is_null()) {
             destroy_op_array(op_array);
             _efree(op_array as *mut ::core::ffi::c_void);

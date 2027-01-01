@@ -1,3 +1,7 @@
+use crate::zend_execute_API::zend_execute_internal;
+use crate::zend_execute_API::zend_execute_ex;
+use crate::zend_compile::zend_compile_string;
+use crate::zend_compile::zend_compile_file;
 use crate::zend_language_scanner::compile_file;
 use crate::zend_language_scanner::compile_string;
 use crate::zend_variables::zval_ptr_dtor;
@@ -188,8 +192,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __buflen: size_t,
     ) -> *mut ::core::ffi::c_char;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn zend_is_compiling() -> bool;
@@ -205,9 +207,6 @@ extern "C" {
     fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
     static mut language_scanner_globals: zend_php_scanner_globals;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    static mut zend_execute_internal:
-        php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
 
     fn zend_is_executing() -> bool;
@@ -2178,19 +2177,19 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_getenv.set((*utility_functions).getenv_function);
     zend_resolve_path = (*utility_functions).resolve_path_function;
     zend_interrupt_function = None;
-    zend_compile_file = Some(
+    zend_compile_file.set(Some(
         php_zend_helpers::transmute_const(compile_file as *const ())
            ,
     )
-       ;
-    zend_execute_ex = Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
-       ;
-    zend_execute_internal = None;
-    zend_compile_string = Some(
+       );
+    zend_execute_ex.set(Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
+       );
+    zend_execute_internal.set(None);
+    zend_compile_string.set(Some(
         compile_string
            ,
     )
-       ;
+       );
     zend_throw_exception_hook = None;
     gc_collect_cycles = Some(zend_gc_collect_cycles)
        ;
@@ -2231,7 +2230,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
         true,
     );
     _zend_hash_init(
-        &raw mut module_registry,
+        module_registry.as_ptr(),
         32 as uint32_t,
         Some(module_destructor_zval),
         true,
@@ -3421,7 +3420,7 @@ pub unsafe extern "C" fn zend_execute_script(
     mut file_handle: *mut zend_file_handle,
 ) -> zend_result {
     let mut op_array: *mut zend_op_array =
-        zend_compile_file.expect("non-null function pointer")(file_handle, type_0);
+        (*zend_compile_file.as_ptr()).expect("non-null function pointer")(file_handle, type_0);
     if crate::zend_type_core::execute_script_record_included(
         crate::zend_type_core::ptr_is_present((*file_handle).opened_path.is_null()),
     ) {
