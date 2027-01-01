@@ -292,7 +292,7 @@ unsafe fn php_filter_encode_html(
         smart_str_free(&raw mut str);
         zval_ptr_dtor(value as *mut zval);
         let mut __z: *mut zval = value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return false_0 != 0;
@@ -319,7 +319,7 @@ unsafe fn php_filter_encode_url(
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         zval_ptr_dtor(value as *mut zval);
         let mut __z: *mut zval = value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -741,7 +741,7 @@ pub unsafe fn php_filter_string(
             (*value).u1.type_info = IS_NULL as uint32_t;
         } else {
             let mut __z_0: *mut zval = value;
-            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }

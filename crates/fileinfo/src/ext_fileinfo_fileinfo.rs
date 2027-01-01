@@ -2689,7 +2689,7 @@ unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -2698,7 +2698,7 @@ unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -2711,7 +2711,7 @@ unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_finfo_close_0_arg1_str: *mut zend_string = zend_string_init(
         b"as finfo objects are freed automatically\0" as *const u8
@@ -2738,7 +2738,7 @@ unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_finfo() -> *mut zend_class_entry {

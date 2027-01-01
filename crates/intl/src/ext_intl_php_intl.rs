@@ -4879,15 +4879,15 @@ unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_present(func.is_null()) {
             let attr = zend_add_function_attribute(
                 func,
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize),
                 2,
             );
             (*attr).args[0].value.value.str_0 =
-                *zend_known_strings.offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize);
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize);
             (*attr).args[0].value.u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             (*attr).args[0].name =
-                *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize);
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize);
             let arg1 = &raw mut (*attr).args as *mut zend_attribute_arg;
             (*arg1.add(1)).value.value.str_0 = zend_string_init(
                 msg.as_ptr() as *const ::core::ffi::c_char,
@@ -4896,7 +4896,7 @@ unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
             );
             (*arg1.add(1)).value.u1.type_info = IS_STRING_EX as uint32_t;
             (*arg1.add(1)).name =
-                *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize);
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize);
         }
     }
 }

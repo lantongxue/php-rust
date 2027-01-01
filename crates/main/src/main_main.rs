@@ -1197,7 +1197,7 @@ unsafe fn OnSetFacility(
     }
     if zend_string_equals(
         facility as *const zend_string,
-        *zend_known_strings.offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
     ) as ::core::ffi::c_int
         != 0
         || zend_string_equals_cstr(
@@ -4044,7 +4044,7 @@ pub unsafe fn php_verror(
         if php_zend_type_core::ptr_is_present(replace_buffer.is_null()) {
             buffer = replace_buffer;
         } else {
-            buffer = zend_empty_string as *mut zend_string;
+            buffer = zend_empty_string.get() as *mut zend_string;
         }
     }
     if php_during_module_startup() {
@@ -4337,7 +4337,7 @@ unsafe fn php_error_cb(
 ) {
     let mut display: bool = false;
     let mut type_0: ::core::ffi::c_int = orig_type & E_ALL;
-    let mut backtrace: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut backtrace: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if php_zend_type_core::value_is_nonzero(core_globals.ignore_repeated_errors as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null())
     {
@@ -4384,7 +4384,7 @@ unsafe fn php_error_cb(
     if display {
         clear_last_error();
         if php_zend_type_core::ptr_is_absent(error_filename.is_null()) {
-            error_filename = *zend_known_strings
+            error_filename = *zend_known_strings.get()
                 .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }

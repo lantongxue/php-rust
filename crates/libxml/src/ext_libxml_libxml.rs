@@ -3841,7 +3841,7 @@ unsafe fn php_libxml_create_error_object(
         add_property_str(
             return_value,
             b"message\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_empty_string as *mut zend_string,
+            zend_empty_string.get() as *mut zend_string,
         );
     }
     if php_zend_type_core::ptr_is_present((*error).file.is_null()) {
@@ -3854,7 +3854,7 @@ unsafe fn php_libxml_create_error_object(
         add_property_str(
             return_value,
             b"file\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_empty_string as *mut zend_string,
+            zend_empty_string.get() as *mut zend_string,
         );
     }
     add_property_long(
@@ -5915,7 +5915,7 @@ unsafe fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -5924,7 +5924,7 @@ unsafe fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -5937,7 +5937,7 @@ unsafe fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_libxml_disable_entity_loader_0_arg1_str: *mut zend_string = zend_string_init(
         b"as external entity loading is disabled by default\0" as *const u8
@@ -5964,7 +5964,7 @@ unsafe fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
@@ -6156,7 +6156,7 @@ unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
     property_code_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_code_default_value,
         ZEND_ACC_PUBLIC,
@@ -6198,7 +6198,7 @@ unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
     property_message_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_message_default_value,
         ZEND_ACC_PUBLIC,
@@ -6216,7 +6216,7 @@ unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
     property_file_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_file_default_value,
         ZEND_ACC_PUBLIC,
@@ -6234,7 +6234,7 @@ unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
     property_line_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_line_default_value,
         ZEND_ACC_PUBLIC,

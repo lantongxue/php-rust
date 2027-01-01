@@ -1945,7 +1945,7 @@ unsafe fn date_format(
     let mut rfc_colon: bool = false;
     let mut weekYearSet: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::value_is_zero(format_len) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if localtime {
         if (*t).zone_type == TIMELIB_ZONETYPE_ABBR as ::core::ffi::c_uint {
@@ -4957,7 +4957,7 @@ pub unsafe fn date_register_classes() {
         date_period_unset_property
            ,
     );
-    date_ce_date_error.set(register_class_DateError(zend_ce_error));
+    date_ce_date_error.set(register_class_DateError(zend_ce_error.get()));
     date_ce_date_object_error.set(register_class_DateObjectError(date_ce_date_error.get()));
     date_ce_date_range_error.set(register_class_DateRangeError(date_ce_date_error.get()));
     date_ce_date_exception.set(register_class_DateException(zend_ce_exception));
@@ -13601,7 +13601,7 @@ unsafe fn date_interval_format(
     let mut have_format_spec: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut buffer: [::core::ffi::c_char; 33] = [0; 33];
     if php_zend_type_core::value_is_zero(format_len) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     i = 0 as size_t;
     while i < format_len {
@@ -13788,7 +13788,7 @@ unsafe fn date_interval_format(
     }
     smart_str_0(&raw mut string);
     if php_zend_type_core::ptr_is_absent(string.s.is_null()) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     return string.s;
 }
@@ -27982,7 +27982,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -27990,7 +27990,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -28004,7 +28004,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_strftime_0_arg1_str: *mut zend_string = zend_string_init(
         b"use IntlDateFormatter::format() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -28030,7 +28030,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_gmstrftime_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -28040,7 +28040,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28049,7 +28049,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -28063,7 +28063,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_2: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_gmstrftime_0).args
         as *mut zend_attribute_arg)
@@ -28081,7 +28081,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_date_sunrise_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -28091,7 +28091,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28101,7 +28101,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
@@ -28115,7 +28115,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh4 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh4 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_date_sunrise_0_arg1_str: *mut zend_string = zend_string_init(
         b"use date_sun_info() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -28140,7 +28140,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_date_sunset_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -28150,7 +28150,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28160,7 +28160,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_5: *mut zend_string = *zend_known_strings
+    let mut __s_5: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
@@ -28174,7 +28174,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_6: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_func_date_sunset_0).args
@@ -28193,12 +28193,12 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_DATE_RFC7231_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_DATE_RFC7231,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28207,7 +28207,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_7: *mut zend_string = *zend_known_strings
+    let mut __s_7: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
@@ -28221,7 +28221,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_DATE_RFC7231_0_arg1_str: *mut zend_string = zend_string_init(
         b"as this format ignores the associated timezone and always uses GMT\0" as *const u8
@@ -28249,12 +28249,12 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_SUNFUNCS_RET_TIMESTAMP_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_SUNFUNCS_RET_TIMESTAMP,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28264,7 +28264,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_9: *mut zend_string = *zend_known_strings
+    let mut __s_9: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
@@ -28278,7 +28278,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh10 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh10 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_SUNFUNCS_RET_TIMESTAMP_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -28307,12 +28307,12 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh11 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh11 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_SUNFUNCS_RET_STRING_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_SUNFUNCS_RET_STRING,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28322,7 +28322,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_11: *mut zend_string = *zend_known_strings
+    let mut __s_11: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
@@ -28336,7 +28336,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh12 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh12 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_12: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_SUNFUNCS_RET_STRING_0).args
@@ -28355,12 +28355,12 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh13 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh13 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_SUNFUNCS_RET_DOUBLE_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_SUNFUNCS_RET_DOUBLE,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -28370,7 +28370,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_13: *mut zend_string = *zend_known_strings
+    let mut __s_13: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
@@ -28384,7 +28384,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh14 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh14 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_14: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_SUNFUNCS_RET_DOUBLE_0).args
@@ -28403,7 +28403,7 @@ pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh15 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh15 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
@@ -29078,7 +29078,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         zend_add_class_constant_attribute(
             class_entry,
             const_RFC7231,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -29087,7 +29087,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_13: *mut zend_string = *zend_known_strings
+    let mut __s_13: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
@@ -29101,7 +29101,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh38 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh38 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_RFC7231_0_arg1_str: *mut zend_string = zend_string_init(
         b"as this format ignores the associated timezone and always uses GMT\0" as *const u8
@@ -29129,7 +29129,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh39 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh39 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -29138,7 +29138,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -29146,7 +29146,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_15: *mut zend_string = *zend_known_strings
+    let mut __s_15: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -29160,7 +29160,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh40 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh40 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -29187,7 +29187,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh41 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh41 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -29359,7 +29359,7 @@ unsafe fn register_class_DateTime(
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -29367,7 +29367,7 @@ unsafe fn register_class_DateTime(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -29381,7 +29381,7 @@ unsafe fn register_class_DateTime(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh36 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh36 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -29408,7 +29408,7 @@ unsafe fn register_class_DateTime(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh37 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh37 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -29580,7 +29580,7 @@ unsafe fn register_class_DateTimeImmutable(
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -29588,7 +29588,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -29602,7 +29602,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh25 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh25 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -29629,7 +29629,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh26 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh26 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_modify_0: *mut zend_string = zend_string_init_interned
         .expect("non-null function pointer")(
@@ -29674,7 +29674,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh27 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh27 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_add_0: *mut zend_string = zend_string_init_interned
         .expect("non-null function pointer")(
@@ -29718,7 +29718,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh28 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh28 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_sub_0: *mut zend_string = zend_string_init_interned
         .expect("non-null function pointer")(
@@ -29762,7 +29762,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh29 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh29 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_settimezone_0: *mut zend_string =
         zend_string_init_interned.expect("non-null function pointer")(
@@ -29809,7 +29809,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh30 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh30 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_settime_0: *mut zend_string = zend_string_init_interned
         .expect("non-null function pointer")(
@@ -29854,7 +29854,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh31 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh31 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_setdate_0: *mut zend_string = zend_string_init_interned
         .expect("non-null function pointer")(
@@ -29899,7 +29899,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh32 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh32 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_setisodate_0: *mut zend_string = zend_string_init_interned
         .expect("non-null function pointer")(
@@ -29946,7 +29946,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh33 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh33 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_settimestamp_0: *mut zend_string =
         zend_string_init_interned.expect("non-null function pointer")(
@@ -29994,7 +29994,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh34 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh34 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_setmicrosecond_0: *mut zend_string =
         zend_string_init_interned.expect("non-null function pointer")(
@@ -30041,7 +30041,7 @@ unsafe fn register_class_DateTimeImmutable(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh35 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh35 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -30570,7 +30570,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -30578,7 +30578,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_13).value.str_0 = __s as *mut zend_string;
@@ -30592,7 +30592,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh23 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh23 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -30619,7 +30619,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh24 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh24 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -30784,7 +30784,7 @@ unsafe fn register_class_DateInterval() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -30792,7 +30792,7 @@ unsafe fn register_class_DateInterval() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -30806,7 +30806,7 @@ unsafe fn register_class_DateInterval() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh21 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh21 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -30833,7 +30833,7 @@ unsafe fn register_class_DateInterval() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh22 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh22 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -31266,7 +31266,7 @@ unsafe fn register_class_DatePeriod(
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -31274,7 +31274,7 @@ unsafe fn register_class_DatePeriod(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -31288,7 +31288,7 @@ unsafe fn register_class_DatePeriod(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh16 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh16 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -31315,7 +31315,7 @@ unsafe fn register_class_DatePeriod(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh17 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh17 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }

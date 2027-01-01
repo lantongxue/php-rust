@@ -1723,19 +1723,19 @@ unsafe fn accel_copy_permanent_strings(
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut q: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    zend_empty_string = new_interned_string.expect("non-null function pointer")(zend_empty_string);
+    zend_empty_string.set(new_interned_string.expect("non-null function pointer")(zend_empty_string.get()));
     j = 0 as uint32_t;
     while j < 256 as uint32_t {
-        zend_one_char_string[j as usize] = new_interned_string.expect("non-null function pointer")(
-            zend_one_char_string[j as usize],
+        (*zend_one_char_string.as_ptr())[j as usize] = new_interned_string.expect("non-null function pointer")(
+            (*zend_one_char_string.as_ptr())[j as usize],
         );
         j = j.wrapping_add(1);
     }
     j = 0 as uint32_t;
     while j < ZEND_STR_LAST_KNOWN as ::core::ffi::c_int as uint32_t {
-        let ref mut fresh12 = *zend_known_strings.offset(j as isize);
+        let ref mut fresh12 = *(*zend_known_strings.as_ptr()).offset(j as isize);
         *fresh12 = new_interned_string.expect("non-null function pointer")(
-            *zend_known_strings.offset(j as isize),
+            *(*zend_known_strings.as_ptr()).offset(j as isize),
         );
         j = j.wrapping_add(1);
     }
@@ -3428,19 +3428,19 @@ unsafe fn zend_accel_get_auto_globals() -> ::core::ffi::c_int {
     let mut mask: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if zend_hash_exists(
         &raw mut (*executor_globals.as_ptr()).symbol_table,
-        *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize),
     ) {
         mask |= ZEND_AUTOGLOBAL_MASK_SERVER;
     }
     if zend_hash_exists(
         &raw mut (*executor_globals.as_ptr()).symbol_table,
-        *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize),
     ) {
         mask |= ZEND_AUTOGLOBAL_MASK_ENV;
     }
     if zend_hash_exists(
         &raw mut (*executor_globals.as_ptr()).symbol_table,
-        *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize),
     ) {
         mask |= ZEND_AUTOGLOBAL_MASK_REQUEST;
     }
@@ -3449,19 +3449,19 @@ unsafe fn zend_accel_get_auto_globals() -> ::core::ffi::c_int {
 unsafe fn zend_accel_set_auto_globals(mut mask: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(mask, ZEND_AUTOGLOBAL_MASK_SERVER) {
         zend_is_auto_global(
-            *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         );
     }
     if php_zend_type_core::flags_any_set(mask, ZEND_AUTOGLOBAL_MASK_ENV) {
         zend_is_auto_global(
-            *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         );
     }
     if php_zend_type_core::flags_any_set(mask, ZEND_AUTOGLOBAL_MASK_REQUEST) {
         zend_is_auto_global(
-            *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         );
     }

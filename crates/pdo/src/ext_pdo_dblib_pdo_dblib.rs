@@ -647,7 +647,7 @@ pub unsafe fn zm_startup_pdo_dblib(
         b"DBLIB_ATTR_CONNECTION_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_CONNECTION_TIMEOUT as ::core::ffi::c_int as ::core::ffi::c_long
             as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_CONNECTION_TIMEOUT instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -657,7 +657,7 @@ pub unsafe fn zm_startup_pdo_dblib(
         b"DBLIB_ATTR_QUERY_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_QUERY_TIMEOUT as ::core::ffi::c_int as ::core::ffi::c_long
             as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_QUERY_TIMEOUT instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -668,7 +668,7 @@ pub unsafe fn zm_startup_pdo_dblib(
             as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_STRINGIFY_UNIQUEIDENTIFIER as ::core::ffi::c_int
             as ::core::ffi::c_long as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_STRINGIFY_UNIQUEIDENTIFIER instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -677,7 +677,7 @@ pub unsafe fn zm_startup_pdo_dblib(
         php_pdo_get_dbh_ce(),
         b"DBLIB_ATTR_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_VERSION as ::core::ffi::c_int as ::core::ffi::c_long as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_VERSION instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -687,7 +687,7 @@ pub unsafe fn zm_startup_pdo_dblib(
         b"DBLIB_ATTR_TDS_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_TDS_VERSION as ::core::ffi::c_int as ::core::ffi::c_long
             as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_TDS_VERSION instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -697,7 +697,7 @@ pub unsafe fn zm_startup_pdo_dblib(
         b"DBLIB_ATTR_SKIP_EMPTY_ROWSETS\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_SKIP_EMPTY_ROWSETS as ::core::ffi::c_int as ::core::ffi::c_long
             as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_SKIP_EMPTY_ROWSETS instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -707,7 +707,7 @@ pub unsafe fn zm_startup_pdo_dblib(
         b"DBLIB_ATTR_DATETIME_CONVERT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_ATTR_DATETIME_CONVERT as ::core::ffi::c_int as ::core::ffi::c_long
             as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Dblib::ATTR_DATETIME_CONVERT instead\0" as *const u8
             as *const ::core::ffi::c_char,

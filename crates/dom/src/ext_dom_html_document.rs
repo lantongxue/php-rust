@@ -3625,12 +3625,12 @@ pub unsafe fn dom_html_document_title_read(
     let mut root: xmlNodePtr = xmlDocGetRootElement(docp as *const xmlDoc);
     if php_zend_type_core::ptr_is_absent(root.is_null()) {
         let mut __z: *mut zval = retval;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return SUCCESS;
     }
-    let mut value: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut value: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if php_dom_ns_is_fast(root as *const xmlNode, php_dom_ns_is_svg_magic_token)
         as ::core::ffi::c_int != 0
         && xmlStrEqual(
@@ -3712,7 +3712,7 @@ pub unsafe fn dom_html_document_title_write(
                 ) as *mut zend_string;
                 ns = php_dom_libxml_ns_mapper_get_ns(
                     ns_mapper as *mut php_dom_libxml_ns_mapper,
-                    zend_empty_string as *mut zend_string,
+                    zend_empty_string.get() as *mut zend_string,
                     href,
                 );
                 zend_string_release_ex(href as *mut zend_string, false_0 != 0);

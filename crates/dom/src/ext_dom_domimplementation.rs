@@ -635,7 +635,7 @@ pub unsafe fn zim_Dom_Implementation_createDocument(
     let mut dtd: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut doctype: xmlDtdPtr = ::core::ptr::null_mut::<xmlDtd>();
     let mut uri: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut qualified_name: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut qualified_name: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut doctobj: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,

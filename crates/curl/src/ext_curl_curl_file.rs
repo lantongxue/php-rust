@@ -1833,12 +1833,12 @@ unsafe fn register_class_CURLFile() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut property_name_default_value;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -1854,7 +1854,7 @@ unsafe fn register_class_CURLFile() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_0: *mut zval = &raw mut property_mime_default_value;
-    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     let mut property_mime_name: *mut zend_string = zend_string_init(
@@ -1881,7 +1881,7 @@ unsafe fn register_class_CURLFile() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_1: *mut zval = &raw mut property_postname_default_value;
-    let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     let mut property_postname_name: *mut zend_string = zend_string_init(

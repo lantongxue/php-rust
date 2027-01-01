@@ -4163,7 +4163,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4172,7 +4172,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4185,7 +4185,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_free_0_arg1_str: *mut zend_string = zend_string_init(
         b"as EnchantBroker objects are freed automatically\0" as *const u8
@@ -4212,7 +4212,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_set_dict_path_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -4221,7 +4221,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         1 as uint32_t,
@@ -4230,7 +4230,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4243,7 +4243,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_get_dict_path_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -4252,7 +4252,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         1 as uint32_t,
@@ -4261,7 +4261,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_2: *mut zend_string = *zend_known_strings
+    let mut __s_2: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4274,7 +4274,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_free_dict_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -4283,7 +4283,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4292,7 +4292,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4305,7 +4305,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh4 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh4 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_free_dict_0_arg1_str: *mut zend_string = zend_string_init(
         b"as EnchantDictionary objects are freed automatically\0" as *const u8
@@ -4332,7 +4332,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_dict_add_to_personal_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -4341,7 +4341,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4350,7 +4350,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_5: *mut zend_string = *zend_known_strings
+    let mut __s_5: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4363,7 +4363,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_dict_add_to_personal_0_arg1_str: *mut zend_string = zend_string_init(
         b"use enchant_dict_add() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4389,7 +4389,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_dict_is_in_session_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -4398,7 +4398,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4407,7 +4407,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_7: *mut zend_string = *zend_known_strings
+    let mut __s_7: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4420,7 +4420,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_dict_is_in_session_0_arg1_str: *mut zend_string = zend_string_init(
         b"use enchant_dict_is_added() instead\0" as *const u8
@@ -4447,11 +4447,11 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ENCHANT_MYSPELL_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_ENCHANT_MYSPELL,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4460,7 +4460,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_9: *mut zend_string = *zend_known_strings
+    let mut __s_9: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4473,7 +4473,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh10 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh10 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ENCHANT_MYSPELL_0_arg1_str: *mut zend_string = zend_string_init(
         b"as enchant_broker_get_dict_path() and enchant_broker_set_dict_path() are deprecated\0"
@@ -4500,11 +4500,11 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh11 = *zend_known_strings
+    *fresh11 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_const_ENCHANT_ISPELL_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_ENCHANT_ISPELL,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4513,7 +4513,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_11: *mut zend_string = *zend_known_strings
+    let mut __s_11: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
     (*__z_11).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4526,7 +4526,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh12 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh12 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_12: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_const_ENCHANT_ISPELL_0)
         .args as *mut zend_attribute_arg)
@@ -4544,7 +4544,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh13 = *zend_known_strings
+    *fresh13 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
 }
 unsafe fn register_class_EnchantBroker() -> *mut zend_class_entry {

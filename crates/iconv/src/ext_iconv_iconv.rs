@@ -3720,7 +3720,7 @@ pub unsafe fn zif_iconv_mime_encode(
         let mut pzval: *mut zval = ::core::ptr::null_mut::<zval>();
         pzval = zend_hash_find_deref(
             (*pref).value.arr,
-            *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(pzval.is_null()) {
             if zval_get_type(pzval) as ::core::ffi::c_int == IS_STRING

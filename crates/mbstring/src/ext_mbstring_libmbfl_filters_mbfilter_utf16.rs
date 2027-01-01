@@ -1739,7 +1739,7 @@ unsafe fn mb_cut_utf16be(
     if len < 2 as size_t
         || (end.offset_from(start) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if php_zend_type_core::value_is_positive(from) {
         let mut start_cp: uint32_t = (((*start as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -1788,7 +1788,7 @@ unsafe fn mb_cut_utf16le(
     if len < 2 as size_t
         || (end.offset_from(start) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if php_zend_type_core::value_is_positive(from) {
         let mut start_cp: uint32_t = (((*start.offset(1 as ::core::ffi::c_int as isize)
@@ -1831,7 +1831,7 @@ unsafe fn mb_cut_utf16(
 ) -> *mut zend_string {
     if len < 2 as size_t || (end.offset_from(str) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let mut cp: uint32_t = (((*str as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
         + *str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)

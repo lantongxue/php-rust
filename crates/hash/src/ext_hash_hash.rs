@@ -3726,7 +3726,7 @@ pub unsafe fn zim_HashContext___construct(
     mut return_value: *mut zval,
 ) {
     zend_throw_exception(
-        zend_ce_error,
+        zend_ce_error.get(),
         b"Illegal call to private/final constructor\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
@@ -7332,7 +7332,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -7344,7 +7344,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -7356,7 +7356,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -7368,7 +7368,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -7380,7 +7380,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -7392,7 +7392,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -7404,7 +7404,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );

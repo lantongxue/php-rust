@@ -791,7 +791,7 @@ pub unsafe extern "C" fn _php_stream_memory_create(
     } else {
         _emalloc(::core::mem::size_of::<php_stream_memory_data>() as size_t)
     }) as *mut php_stream_memory_data;
-    (*self_0).data = zend_empty_string as *mut zend_string;
+    (*self_0).data = zend_empty_string.get() as *mut zend_string;
     (*self_0).fpos = 0 as size_t;
     (*self_0).mode = mode;
     stream = _php_stream_alloc(

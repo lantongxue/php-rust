@@ -4761,7 +4761,7 @@ pub unsafe fn zif_opcache_jit_blacklist(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut closure,
-        zend_ce_closure,
+        zend_ce_closure.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {

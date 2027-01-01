@@ -1066,7 +1066,7 @@ unsafe fn pdo_dblib_stmt_stringify_col(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
         let mut __z_0: *mut zval = zv;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }

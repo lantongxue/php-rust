@@ -667,10 +667,10 @@ pub unsafe fn php_dom_libxml_ns_mapper_get_ns(
     mut uri: *mut zend_string,
 ) -> xmlNsPtr {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
-        uri = zend_empty_string as *mut zend_string;
+        uri = zend_empty_string.get() as *mut zend_string;
     }
     if php_zend_type_core::ptr_is_absent(prefix.is_null()) {
-        prefix = zend_empty_string as *mut zend_string;
+        prefix = zend_empty_string.get() as *mut zend_string;
     }
     if php_zend_type_core::value_is_zero((*prefix).len) && php_zend_type_core::value_is_zero((*uri).len) {
         return ::core::ptr::null_mut::<xmlNs>();
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
     if php_zend_type_core::value_is_zero(prefix_len) {
         ns = php_dom_libxml_ns_mapper_get_ns(
             mapper,
-            zend_empty_string as *mut zend_string,
+            zend_empty_string.get() as *mut zend_string,
             uri,
         );
     } else {

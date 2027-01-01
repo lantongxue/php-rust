@@ -502,7 +502,7 @@ pub unsafe fn zm_startup_pdo_firebird(
         php_pdo_get_dbh_ce(),
         b"FB_ATTR_DATE_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_FB_ATTR_DATE_FORMAT as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Firebird::ATTR_DATE_FORMAT instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -511,7 +511,7 @@ pub unsafe fn zm_startup_pdo_firebird(
         php_pdo_get_dbh_ce(),
         b"FB_ATTR_TIME_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_FB_ATTR_TIME_FORMAT as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Firebird::ATTR_TIME_FORMAT instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -520,7 +520,7 @@ pub unsafe fn zm_startup_pdo_firebird(
         php_pdo_get_dbh_ce(),
         b"FB_ATTR_TIMESTAMP_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_FB_ATTR_TIMESTAMP_FORMAT as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Firebird::ATTR_TIMESTAMP_FORMAT instead\0" as *const u8
             as *const ::core::ffi::c_char,

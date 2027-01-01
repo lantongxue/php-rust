@@ -999,7 +999,7 @@ unsafe fn sock_recvfrom(
             );
         } else {
             if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
-                *textaddr = zend_empty_string as *mut zend_string;
+                *textaddr = zend_empty_string.get() as *mut zend_string;
             }
             if php_zend_type_core::ptr_is_present(addr.is_null()) {
                 *addr = ::core::ptr::null_mut::<sockaddr>();

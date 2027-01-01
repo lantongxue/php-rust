@@ -19605,7 +19605,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -19617,7 +19617,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -19629,7 +19629,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19639,7 +19639,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -19653,7 +19653,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_mysqli_execute_0_arg1_str: *mut zend_string = zend_string_init(
         b"use mysqli_stmt_execute() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -19677,7 +19677,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_mysqli_kill_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -19687,7 +19687,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19697,7 +19697,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -19711,7 +19711,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_mysqli_kill_0_arg1_str: *mut zend_string = zend_string_init(
         b"use KILL CONNECTION/QUERY SQL statement instead\0" as *const u8
@@ -19740,7 +19740,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_mysqli_ping_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -19750,7 +19750,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19760,7 +19760,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
@@ -19774,7 +19774,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh4 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh4 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_mysqli_ping_0_arg1_str: *mut zend_string = zend_string_init(
         b"because the reconnect feature has been removed in PHP 8.2 and this function is now redundant\0"
@@ -19802,7 +19802,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
@@ -19812,7 +19812,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -19824,7 +19824,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19833,7 +19833,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_5: *mut zend_string = *zend_known_strings
+    let mut __s_5: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
@@ -19847,7 +19847,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_mysqli_refresh_0_arg1_str: *mut zend_string = zend_string_init(
         b"use FLUSH SQL statement instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -19871,12 +19871,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_STORE_RESULT_COPY_DATA_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_STORE_RESULT_COPY_DATA,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19886,7 +19886,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_7: *mut zend_string = *zend_known_strings
+    let mut __s_7: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
@@ -19900,7 +19900,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_STORE_RESULT_COPY_DATA_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -19930,12 +19930,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_NO_DATA_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_NO_DATA,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19944,7 +19944,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_9: *mut zend_string = *zend_known_strings
+    let mut __s_9: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
@@ -19958,7 +19958,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh10 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh10 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -19983,12 +19983,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh11 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh11 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_DATA_TRUNCATED_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_DATA_TRUNCATED,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -19998,7 +19998,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_11: *mut zend_string = *zend_known_strings
+    let mut __s_11: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
@@ -20012,7 +20012,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh12 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh12 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_12: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_DATA_TRUNCATED_0).args
@@ -20031,11 +20031,11 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh13 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh13 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_SERVER_QUERY_NO_GOOD_INDEX_USED_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_MYSQLI_SERVER_QUERY_NO_GOOD_INDEX_USED,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -20044,7 +20044,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_13: *mut zend_string = *zend_known_strings
+    let mut __s_13: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
@@ -20059,7 +20059,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh14 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh14 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_14: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_SERVER_QUERY_NO_GOOD_INDEX_USED_0)
         .args as *mut zend_attribute_arg)
@@ -20078,12 +20078,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh15 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh15 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_SERVER_QUERY_NO_INDEX_USED_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_SERVER_QUERY_NO_INDEX_USED,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20092,7 +20092,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_15: *mut zend_string = *zend_known_strings
+    let mut __s_15: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_15).value.str_0 = __s_15 as *mut zend_string;
@@ -20107,7 +20107,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh16 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh16 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_16: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_SERVER_QUERY_NO_INDEX_USED_0)
         .args as *mut zend_attribute_arg)
@@ -20126,12 +20126,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh17 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh17 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_SERVER_QUERY_WAS_SLOW_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_SERVER_QUERY_WAS_SLOW,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20141,7 +20141,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_17: *mut zend_string = *zend_known_strings
+    let mut __s_17: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_17).value.str_0 = __s_17 as *mut zend_string;
@@ -20155,7 +20155,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh18 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh18 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_18: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_SERVER_QUERY_WAS_SLOW_0).args
@@ -20174,12 +20174,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh19 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh19 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_SERVER_PS_OUT_PARAMS_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_SERVER_PS_OUT_PARAMS,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20189,7 +20189,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_19: *mut zend_string = *zend_known_strings
+    let mut __s_19: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_19).value.str_0 = __s_19 as *mut zend_string;
@@ -20203,7 +20203,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh20 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh20 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_20: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_SERVER_PS_OUT_PARAMS_0).args
@@ -20222,12 +20222,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh21 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh21 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_GRANT,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20237,7 +20237,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_21: *mut zend_string = *zend_known_strings
+    let mut __s_21: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_21).value.str_0 = __s_21 as *mut zend_string;
@@ -20251,7 +20251,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh22 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh22 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -20278,12 +20278,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh23 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh23 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_LOG_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_LOG,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20293,7 +20293,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_23: *mut zend_string = *zend_known_strings
+    let mut __s_23: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_23).value.str_0 = __s_23 as *mut zend_string;
@@ -20307,7 +20307,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh24 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh24 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_24: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_LOG_0).args
@@ -20326,12 +20326,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh25 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh25 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_TABLES_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_TABLES,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20341,7 +20341,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_25: *mut zend_string = *zend_known_strings
+    let mut __s_25: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_25).value.str_0 = __s_25 as *mut zend_string;
@@ -20355,7 +20355,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh26 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh26 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_26: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_TABLES_0).args
@@ -20374,12 +20374,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh27 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh27 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_HOSTS_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_HOSTS,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20389,7 +20389,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_27: *mut zend_string = *zend_known_strings
+    let mut __s_27: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_27).value.str_0 = __s_27 as *mut zend_string;
@@ -20403,7 +20403,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh28 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh28 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_28: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_HOSTS_0).args
@@ -20422,12 +20422,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh29 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh29 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_STATUS_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_STATUS,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20437,7 +20437,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_29: *mut zend_string = *zend_known_strings
+    let mut __s_29: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_29).value.str_0 = __s_29 as *mut zend_string;
@@ -20451,7 +20451,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh30 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh30 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_30: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_STATUS_0).args
@@ -20470,12 +20470,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh31 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh31 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_THREADS_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_THREADS,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20485,7 +20485,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_31: *mut zend_string = *zend_known_strings
+    let mut __s_31: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_31).value.str_0 = __s_31 as *mut zend_string;
@@ -20499,7 +20499,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh32 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh32 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_32: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_THREADS_0).args
@@ -20518,12 +20518,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh33 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh33 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_REPLICA_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_REPLICA,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20533,7 +20533,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_33: *mut zend_string = *zend_known_strings
+    let mut __s_33: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_33).value.str_0 = __s_33 as *mut zend_string;
@@ -20547,7 +20547,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh34 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh34 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_34: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_REPLICA_0).args
@@ -20566,12 +20566,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh35 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh35 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_SLAVE_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_SLAVE,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20581,7 +20581,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_35: *mut zend_string = *zend_known_strings
+    let mut __s_35: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_35).value.str_0 = __s_35 as *mut zend_string;
@@ -20595,7 +20595,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh36 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh36 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_36: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_SLAVE_0).args
@@ -20614,12 +20614,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh37 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh37 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_MASTER_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_MASTER,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20629,7 +20629,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_37: *mut zend_string = *zend_known_strings
+    let mut __s_37: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_37).value.str_0 = __s_37 as *mut zend_string;
@@ -20643,7 +20643,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh38 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh38 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_38: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_MASTER_0).args
@@ -20662,12 +20662,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh39 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh39 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_REFRESH_BACKUP_LOG_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_REFRESH_BACKUP_LOG,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20677,7 +20677,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_39: *mut zend_string = *zend_known_strings
+    let mut __s_39: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_39).value.str_0 = __s_39 as *mut zend_string;
@@ -20692,7 +20692,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh40 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh40 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_40: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_BACKUP_LOG_0).args
@@ -20712,12 +20712,12 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh41 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh41 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_IS_MARIADB_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MYSQLI_IS_MARIADB,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -20727,7 +20727,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_41: *mut zend_string = *zend_known_strings
+    let mut __s_41: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_2 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_41).value.str_0 = __s_41 as *mut zend_string;
@@ -20741,7 +20741,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh42 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh42 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MYSQLI_IS_MARIADB_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -20766,7 +20766,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh43 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh43 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_mysqli_driver() -> *mut zend_class_entry {
@@ -21601,7 +21601,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -21613,7 +21613,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -21625,7 +21625,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -21637,7 +21637,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
                 (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -21646,7 +21646,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -21660,7 +21660,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh46 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh46 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_get_client_info_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -21687,7 +21687,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh47 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh47 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_init_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -21696,7 +21696,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -21704,7 +21704,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -21718,7 +21718,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh48 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh48 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_init_0_arg1_str: *mut zend_string = zend_string_init(
         b"replace calls to parent::init() with parent::__construct()\0" as *const u8
@@ -21745,7 +21745,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh49 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh49 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_kill_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -21754,7 +21754,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -21762,7 +21762,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
@@ -21776,7 +21776,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh50 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh50 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_kill_0_arg1_str: *mut zend_string = zend_string_init(
         b"use KILL CONNECTION/QUERY SQL statement instead\0" as *const u8
@@ -21803,7 +21803,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh51 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh51 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_ping_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -21812,7 +21812,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -21820,7 +21820,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_5: *mut zend_string = *zend_known_strings
+    let mut __s_5: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
@@ -21834,7 +21834,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh52 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh52 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_ping_0_arg1_str: *mut zend_string = zend_string_init(
         b"because the reconnect feature has been removed in PHP 8.2 and this method is now redundant\0"
@@ -21861,7 +21861,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh53 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh53 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
@@ -21871,7 +21871,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -21882,7 +21882,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -21890,7 +21890,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_7: *mut zend_string = *zend_known_strings
+    let mut __s_7: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
@@ -21904,7 +21904,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh54 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh54 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_refresh_0_arg1_str: *mut zend_string = zend_string_init(
         b"use FLUSH SQL statement instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21928,7 +21928,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh55 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh55 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -22197,7 +22197,7 @@ unsafe fn register_class_mysqli_result(
     property_type_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_type_default_value,
         ZEND_ACC_PUBLIC,
@@ -22763,7 +22763,7 @@ unsafe fn register_class_mysqli_warning() -> *mut zend_class_entry {
     property_message_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_message_default_value,
         ZEND_ACC_PUBLIC,

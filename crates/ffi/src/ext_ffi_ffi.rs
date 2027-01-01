@@ -2445,7 +2445,7 @@ unsafe fn zend_ffi_cdata_to_zval(
                         let mut _c: ::core::ffi::c_char = *(ptr
                             as *mut ::core::ffi::c_char);
                         let mut __z_10: *mut zval = rv;
-                        let mut __s: *mut zend_string = zend_one_char_string[_c
+                        let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c
                             as zend_uchar as usize];
                         (*__z_10).value.str_0 = __s as *mut zend_string;
                         (*__z_10).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -3881,7 +3881,7 @@ unsafe fn zend_ffi_cdata_cast_object(
                 14 => {
                     let mut _c: ::core::ffi::c_char = *(ptr as *mut ::core::ffi::c_char);
                     let mut __z_10: *mut zval = writeobj;
-                    let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
+                    let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar
                         as usize];
                     (*__z_10).value.str_0 = __s as *mut zend_string;
                     (*__z_10).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -5724,7 +5724,7 @@ unsafe fn zend_ffi_cdata_get_closure(
     (*func).common.arg_flags[1 as ::core::ffi::c_int as usize] = 0 as uint8_t;
     (*func).common.arg_flags[2 as ::core::ffi::c_int as usize] = 0 as uint8_t;
     (*func).common.fn_flags = ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t;
-    (*func).common.function_name = *zend_known_strings
+    (*func).common.function_name = *zend_known_strings.get()
         .offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*func).common.num_args = 0 as uint32_t;
@@ -15905,7 +15905,7 @@ pub unsafe fn zm_startup_ffi(
         sapi_module.name,
         b"cli\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int;
-    zend_ffi_exception_ce.set(register_class_FFI_Exception(zend_ce_error));
+    zend_ffi_exception_ce.set(register_class_FFI_Exception(zend_ce_error.get()));
     zend_ffi_parser_exception_ce.set(register_class_FFI_ParserException(
         zend_ffi_exception_ce.get(),
     ));

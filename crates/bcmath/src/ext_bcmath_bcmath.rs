@@ -3834,7 +3834,7 @@ unsafe fn register_class_BcMath_Number(
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY | ZEND_ACC_VIRTUAL,
@@ -6665,7 +6665,7 @@ unsafe fn bcmath_number_get_properties_for(
     }
     zend_hash_update(
         props,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
         &raw mut zv,
     );
     let mut __z_0: *mut zval = &raw mut zv;
@@ -6688,7 +6688,7 @@ unsafe fn bcmath_number_write_property(
 ) -> *mut zval {
     if zend_string_equals(
         name,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as ::core::ffi::c_int != 0
         || zend_string_equals_cstr(
             name,
@@ -6713,7 +6713,7 @@ unsafe fn bcmath_number_unset_property(
 ) {
     if zend_string_equals(
         name,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as ::core::ffi::c_int != 0
         || zend_string_equals_cstr(
             name,
@@ -6743,7 +6743,7 @@ unsafe fn bcmath_number_read_property(
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     if zend_string_equals(
         name,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) {
         let mut __z: *mut zval = rv;
         let mut __s: *mut zend_string = bcmath_number_value_to_str(intern);
@@ -6788,7 +6788,7 @@ unsafe fn bcmath_number_has_property(
         let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
         if zend_string_equals(
             name,
-            *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
         ) {
             return !bc_is_zero((*intern).num) as ::core::ffi::c_int;
         }
@@ -6803,7 +6803,7 @@ unsafe fn bcmath_number_has_property(
     }
     return (zend_string_equals(
         name,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as ::core::ffi::c_int != 0
         || zend_string_equals_cstr(
             name,
@@ -8954,7 +8954,7 @@ pub unsafe fn zim_BcMath_Number___serialize(
     }
     zend_hash_update(
         props,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
         &raw mut zv,
     );
 }
@@ -9039,7 +9039,7 @@ pub unsafe fn zim_BcMath_Number___unserialize(
     }
     let mut zv: *mut zval = zend_hash_find(
         props,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if !(php_zend_type_core::ptr_is_absent(zv.is_null()) || zval_get_type(zv) as ::core::ffi::c_int != IS_STRING
         || (*(*zv).value.str_0).len == 0 as size_t)

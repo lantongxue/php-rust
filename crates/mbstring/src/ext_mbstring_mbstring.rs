@@ -878,7 +878,7 @@ unsafe fn ZVAL_FSTRINGL(
         zend_string_finit(s, l, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         let mut __z: *mut zval = z;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return php_zend_type_core::value_is_nonzero(false_0);
@@ -6238,7 +6238,7 @@ unsafe fn mb_get_substr(
         &raw mut (*input).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     let mut in_len: size_t = (*input).len;
     if php_zend_type_core::value_is_zero(len) || from >= in_len && enc != &raw const mbfl_encoding_sjis_mac {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let mut flag: ::core::ffi::c_uint = (*enc).flag
         & (MBFL_ENCTYPE_SBCS | MBFL_ENCTYPE_WCS2 | MBFL_ENCTYPE_WCS4) as ::core::ffi::c_uint;
@@ -6246,7 +6246,7 @@ unsafe fn mb_get_substr(
         from = from.wrapping_mul(flag as size_t);
         len = len.wrapping_mul(flag as size_t);
         if from >= in_len {
-            return zend_empty_string as *mut zend_string;
+            return zend_empty_string.get() as *mut zend_string;
         }
         in_0 = in_0.offset(from as isize);
         in_len = in_len.wrapping_sub(from);
@@ -7234,7 +7234,7 @@ pub unsafe fn zif_mb_strcut(
     }
     if from as size_t > string.len || php_zend_type_core::value_is_zero(len) {
         let mut __z_3: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -7669,7 +7669,7 @@ pub unsafe fn zif_mb_strimwidth(
     mut return_value: *mut zval,
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut trimmarker: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut trimmarker: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut encoding: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut from: zend_long = 0;
     let mut width: zend_long = 0;
@@ -14280,7 +14280,7 @@ unsafe fn php_mb_chr(
             return ::core::ptr::null_mut::<zend_string>();
         }
         if cp < 0x80 as zend_long {
-            ret = zend_one_char_string[cp as usize] as *mut zend_string;
+            ret = (*zend_one_char_string.as_ptr())[cp as usize] as *mut zend_string;
         } else if cp < 0x800 as zend_long {
             ret = zend_string_alloc(2 as size_t, false) as *mut zend_string;
             *(&raw mut (*ret).val as *mut ::core::ffi::c_char)
@@ -14483,7 +14483,7 @@ pub unsafe fn zif_mb_str_pad(
     let mut remaining_right_pad_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut input: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut encoding_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut pad: *mut zend_string = zend_one_char_string[' ' as i32 as usize];
+    let mut pad: *mut zend_string = (*zend_one_char_string.as_ptr())[' ' as i32 as usize];
     let mut pad_to_length: zend_long = 0;
     let mut pad_type_val: zend_long = PHP_STR_PAD_RIGHT as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -15417,7 +15417,7 @@ unsafe fn mb_mime_header_encode(
         &raw mut (*input).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     let mut in_len: size_t = (*input).len;
     if php_zend_type_core::value_is_zero(in_len) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if php_zend_type_core::value_is_negative(indent) || indent >= 74 as zend_long {
         indent = 0 as zend_long;

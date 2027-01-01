@@ -9901,12 +9901,12 @@ pub unsafe fn php_build_argv(
         zval_addref_p(&raw mut arr);
         zend_hash_update(
             &raw mut (*executor_globals.as_ptr()).symbol_table,
-            *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
             &raw mut arr,
         );
         zend_hash_update(
             &raw mut (*executor_globals.as_ptr()).symbol_table,
-            *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
             &raw mut argc,
         );
     }
@@ -9916,12 +9916,12 @@ pub unsafe fn php_build_argv(
         zval_addref_p(&raw mut arr);
         zend_hash_update(
             (*track_vars_array).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
             &raw mut arr,
         );
         zend_hash_update(
             (*track_vars_array).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
             &raw mut argc,
         );
     }
@@ -10346,13 +10346,13 @@ unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
             let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
             argc = zend_hash_find_ex_ind(
                 &raw mut (*executor_globals.as_ptr()).symbol_table,
-                *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
                 true,
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(argc.is_null()) && {
                 argv = zend_hash_find_ex_ind(
                     &raw mut (*executor_globals.as_ptr()).symbol_table,
-                    *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                     true,
                 ) as *mut zval;
                 php_zend_type_core::ptr_is_present(argv.is_null())
@@ -10362,14 +10362,14 @@ unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
                     core_globals.http_globals[3 as ::core::ffi::c_int as usize]
                         .value
                         .arr as *mut HashTable,
-                    *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                     argv as *mut zval,
                 );
                 zend_hash_update(
                     core_globals.http_globals[3 as ::core::ffi::c_int as usize]
                         .value
                         .arr as *mut HashTable,
-                    *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
                     argc as *mut zval,
                 );
             }
@@ -10577,20 +10577,20 @@ pub unsafe fn php_startup_auto_globals() {
         Some(php_auto_globals_create_cookie),
     );
     zend_register_auto_global(
-        *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         php_zend_type_core::value_is_nonzero(core_globals.auto_globals_jit as ::core::ffi::c_int)
             && (php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) || !core_globals.register_argc_argv),
         Some(php_auto_globals_create_server),
     );
     zend_register_auto_global(
-        *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
             as *mut zend_string,
         core_globals.auto_globals_jit,
         Some(php_auto_globals_create_env),
     );
     zend_register_auto_global(
-        *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize)
             as *mut zend_string,
         core_globals.auto_globals_jit,
         Some(php_auto_globals_create_request),

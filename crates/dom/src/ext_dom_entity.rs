@@ -399,7 +399,7 @@ pub unsafe fn dom_entity_notation_name_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     } else if php_zend_type_core::ptr_is_absent((*nodep).content.is_null()) {
         let mut __z: *mut zval = retval;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {

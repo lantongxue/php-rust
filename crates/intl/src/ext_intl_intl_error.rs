@@ -538,7 +538,7 @@ pub unsafe extern "C" fn intl_error_get_message(
             php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     uErrorName = u_errorName_74((*err).code);
     let mut uErrorLen: size_t = strlen(uErrorName);

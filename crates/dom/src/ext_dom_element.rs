@@ -852,7 +852,7 @@ unsafe fn dom_element_reflected_attribute_read(
     );
     if php_zend_type_core::ptr_is_absent(content.is_null()) {
         let mut __z: *mut zval = retval;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return SUCCESS;
@@ -1161,7 +1161,7 @@ pub unsafe fn zim_DOMElement_getAttribute(
             return;
         }
         let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -2598,7 +2598,7 @@ pub unsafe fn zim_DOMElement_getAttributeNS(
             return;
         }
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -3128,7 +3128,7 @@ unsafe fn dom_element_get_elements_by_tag_name_ns(
         return;
     }
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
-        uri = zend_empty_string as *mut zend_string;
+        uri = zend_empty_string.get() as *mut zend_string;
     }
     if (*uri).len > INT_MAX as size_t {
         zend_argument_value_error(

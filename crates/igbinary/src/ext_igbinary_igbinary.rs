@@ -2584,7 +2584,7 @@ pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
             b"igbinary_serialize: cannot init igsd\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     igbinary_serialize_header(&raw mut igsd);
     if igbinary_serialize_array(
@@ -2600,7 +2600,7 @@ pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
             b"igbinary_serialize: cannot serialize session variables\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        result = zend_empty_string as *mut zend_string;
+        result = zend_empty_string.get() as *mut zend_string;
     } else {
         result = zend_string_init(
             igsd.buffer as *const ::core::ffi::c_char,
@@ -5548,7 +5548,7 @@ unsafe fn igbinary_unserialize_zval_fast(
         13 => {
             (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(1);
             let mut __z_3: *mut zval = z;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_3).value.str_0 = __s as *mut zend_string;
             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return 0 as ::core::ffi::c_int;
@@ -6143,7 +6143,7 @@ unsafe fn igbinary_unserialize_array(
                     }
                 }
                 13 => {
-                    key_str = zend_empty_string as *mut zend_string;
+                    key_str = zend_empty_string.get() as *mut zend_string;
                     current_block = 14027225908442187354;
                 }
                 0 => {
@@ -6397,7 +6397,7 @@ unsafe fn igbinary_unserialize_object_properties(
                 current_block_153 = 10380409671385728102;
             }
             13 => {
-                key_str = zend_empty_string as *mut zend_string;
+                key_str = zend_empty_string.get() as *mut zend_string;
                 current_block_153 = 10380409671385728102;
             }
             0 => {
@@ -8954,7 +8954,7 @@ unsafe fn igbinary_unserialize_zval(
         }
         13 => {
             let mut __z: *mut zval = z;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }

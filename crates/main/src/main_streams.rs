@@ -2933,7 +2933,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
     };
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::value_is_zero(maxlen) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if maxlen == PHP_STREAM_COPY_ALL {
         maxlen = 0 as size_t;
@@ -3655,7 +3655,7 @@ pub unsafe extern "C" fn php_stream_locate_url_wrapper(
             }
             wrapper = zend_hash_find_ex_ptr(
                 wrapper_hash,
-                *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
                 true,
             ) as *mut php_stream_wrapper;
             if php_zend_type_core::ptr_is_present(wrapper.is_null()) {

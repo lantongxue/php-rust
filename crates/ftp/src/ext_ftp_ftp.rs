@@ -1446,7 +1446,7 @@ pub unsafe fn ftp_mlsd_parse_line(
         zstr.u1.type_info = IS_STRING_EX as uint32_t;
         zend_hash_update(
             ht,
-            *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
             &raw mut zstr,
         );
         for ((key_start, key_end), (val_start, val_end)) in &parsed.facts {

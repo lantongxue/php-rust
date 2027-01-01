@@ -8290,7 +8290,7 @@ pub unsafe fn dom_validate_and_extract(
     mut prefix: *mut *mut xmlChar,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(namespace.is_null()) {
-        namespace = zend_empty_string;
+        namespace = zend_empty_string.get();
     }
     if xmlValidateQName(
         &raw const (*qname).val as *const ::core::ffi::c_char as *mut xmlChar,
@@ -8750,7 +8750,7 @@ pub unsafe fn php_dom_get_content_into_zval(
         return;
     } else {
         let mut __z_2: *mut zval = return_value;
-        let mut __s_2: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_2: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_2).value.str_0 = __s_2 as *mut zend_string;
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -36413,7 +36413,7 @@ unsafe fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_const_DOM_PHP_ERR_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_DOM_PHP_ERR,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -36422,7 +36422,7 @@ unsafe fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -36435,7 +36435,7 @@ unsafe fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_DOM_PHP_ERR_0_arg1_str: *mut zend_string = zend_string_init(
         b"as it is no longer used\0" as *const u8 as *const ::core::ffi::c_char,
@@ -36458,7 +36458,7 @@ unsafe fn register_php_dom_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_DOMDocumentType(
@@ -36628,7 +36628,7 @@ unsafe fn register_class_DOMDocumentType(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -39800,7 +39800,7 @@ unsafe fn register_class_DOMAttr(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -39843,7 +39843,7 @@ unsafe fn register_class_DOMAttr(
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -41310,7 +41310,7 @@ unsafe fn register_class_DOMException(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_code_default_value,
         ZEND_ACC_PUBLIC,
@@ -45988,7 +45988,7 @@ unsafe fn register_class_Dom_Attr(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -46006,7 +46006,7 @@ unsafe fn register_class_Dom_Attr(
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -47235,7 +47235,7 @@ unsafe fn register_class_Dom_DocumentType(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -49535,7 +49535,7 @@ unsafe fn register_class_Dom_TokenList(
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,

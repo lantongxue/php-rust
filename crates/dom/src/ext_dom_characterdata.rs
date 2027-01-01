@@ -431,7 +431,7 @@ pub unsafe fn zim_DOMCharacterData_substringData(
             .expect("non-null function pointer")(substring as *mut ::core::ffi::c_void);
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };

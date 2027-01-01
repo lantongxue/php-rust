@@ -1662,23 +1662,23 @@ pub unsafe fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string)
     let mut ret: uint32_t = 0;
     let mut slot: *mut zval = ::core::ptr::null_mut::<zval>();
     if (*type_name).len
-        == (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
         && zend_binary_strcasecmp(
             &raw mut (*type_name).val as *mut ::core::ffi::c_char,
             (*type_name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
                 as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
         ) == 0
         || (*type_name).len
-            == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
+            == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
             && zend_binary_strcasecmp(
                 &raw mut (*type_name).val as *mut ::core::ffi::c_char,
                 (*type_name).len,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
+                (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
             ) == 0
     {
         return;
@@ -4678,7 +4678,7 @@ pub unsafe fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
                 ) as *mut zend_function;
                 (*(*ce).iterator_funcs_ptr).zf_key = zend_hash_find_ptr(
                     &raw mut (*ce).function_table,
-                    *zend_known_strings.offset(ZEND_STR_KEY as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_KEY as ::core::ffi::c_int as isize),
                 ) as *mut zend_function;
                 (*(*ce).iterator_funcs_ptr).zf_current = zend_hash_str_find_ptr(
                     &raw mut (*ce).function_table,

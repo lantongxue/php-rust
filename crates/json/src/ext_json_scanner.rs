@@ -1032,7 +1032,7 @@ pub unsafe fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int 
                                 (*s).state = yycJS as ::core::ffi::c_int;
                                 let mut __z_3: *mut zval = &raw mut (*s).value;
                                 let mut __s_0: *mut zend_string =
-                                    zend_empty_string as *mut zend_string;
+                                    zend_empty_string.get() as *mut zend_string;
                                 (*__z_3).value.str_0 = __s_0 as *mut zend_string;
                                 (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                                 return PHP_JSON_T_ESTRING as ::core::ffi::c_int;

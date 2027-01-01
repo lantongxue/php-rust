@@ -1166,7 +1166,7 @@ pub unsafe fn dom_document_version_write(
     let mut str: *mut zend_string = if zval_get_type(newval) as ::core::ffi::c_int
         == IS_NULL
     {
-        zend_empty_string as *mut zend_string
+        zend_empty_string.get() as *mut zend_string
     } else {
         (*newval).value.str_0 as *mut zend_string
     };
@@ -1422,7 +1422,7 @@ pub unsafe fn dom_document_document_uri_write(
     let mut str: *mut zend_string = if zval_get_type(newval) as ::core::ffi::c_int
         == IS_NULL
     {
-        zend_empty_string as *mut zend_string
+        zend_empty_string.get() as *mut zend_string
     } else {
         (*newval).value.str_0 as *mut zend_string
     };

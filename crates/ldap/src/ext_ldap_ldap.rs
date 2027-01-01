@@ -1943,7 +1943,7 @@ unsafe fn php_ldap_control_from_array(
     let mut rc: ::core::ffi::c_int = LDAP_SUCCESS;
     val = zend_hash_find(
         control_ht,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(val.is_null()) {
         if zval_get_type(val) as ::core::ffi::c_int != IS_ARRAY {
@@ -2634,7 +2634,7 @@ unsafe fn php_ldap_control_from_array(
                             vlvInfo.ldvlv_offset = zval_get_long(tmp_4) as ber_int_t;
                             tmp_4 = zend_hash_find(
                                 (*val).value.arr,
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
                             ) as *mut zval;
                             if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
@@ -8126,7 +8126,7 @@ pub unsafe fn zif_ldap_parse_result(
                 12758904613967585247 => {
                     zval_ptr_safe_dtor(_zv_0 as *mut zval);
                     let mut __z_0: *mut zval = _zv_0;
-                    let mut __s: *mut zend_string = zend_empty_string
+                    let mut __s: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_0).value.str_0 = __s as *mut zend_string;
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -8198,7 +8198,7 @@ pub unsafe fn zif_ldap_parse_result(
                 4804377075063615140 => {
                     zval_ptr_safe_dtor(_zv_2 as *mut zval);
                     let mut __z_2: *mut zval = _zv_2;
-                    let mut __s_1: *mut zend_string = zend_empty_string
+                    let mut __s_1: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_2).value.str_0 = __s_1 as *mut zend_string;
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -8344,7 +8344,7 @@ pub unsafe fn zif_ldap_parse_exop(
                 15597372965620363352 => {
                     zval_ptr_safe_dtor(_zv as *mut zval);
                     let mut __z: *mut zval = _zv;
-                    let mut __s: *mut zend_string = zend_empty_string
+                    let mut __s: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -8416,7 +8416,7 @@ pub unsafe fn zif_ldap_parse_exop(
                 10809827304263610514 => {
                     zval_ptr_safe_dtor(_zv_1 as *mut zval);
                     let mut __z_1: *mut zval = _zv_1;
-                    let mut __s_1: *mut zend_string = zend_empty_string
+                    let mut __s_1: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -9410,7 +9410,7 @@ pub unsafe fn zif_ldap_escape(
     }
     if php_zend_type_core::value_is_zero(valuelen) {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -9626,7 +9626,7 @@ unsafe fn php_ldap_exop(
                                 7158658067966855297 => {
                                     zval_ptr_safe_dtor(_zv_0 as *mut zval);
                                     let mut __z_0: *mut zval = _zv_0;
-                                    let mut __s_0: *mut zend_string = zend_empty_string
+                                    let mut __s_0: *mut zend_string = zend_empty_string.get()
                                         as *mut zend_string;
                                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -9703,7 +9703,7 @@ unsafe fn php_ldap_exop(
                             10109057886293123569 => {
                                 zval_ptr_safe_dtor(_zv_2 as *mut zval);
                                 let mut __z_2: *mut zval = _zv_2;
-                                let mut __s_2: *mut zend_string = zend_empty_string
+                                let mut __s_2: *mut zend_string = zend_empty_string.get()
                                     as *mut zend_string;
                                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -9949,7 +9949,7 @@ pub unsafe fn zif_ldap_exop_passwd(
                     if php_zend_type_core::value_is_zero(lnewpw.bv_len) {
                         if php_zend_type_core::value_is_zero(lgenpasswd.bv_len) {
                             let mut __z: *mut zval = return_value;
-                            let mut __s: *mut zend_string = zend_empty_string
+                            let mut __s: *mut zend_string = zend_empty_string.get()
                                 as *mut zend_string;
                             (*__z).value.str_0 = __s as *mut zend_string;
                             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -10040,7 +10040,7 @@ pub unsafe fn zif_ldap_exop_whoami(
     }
     if php_zend_type_core::ptr_is_absent(lauthzid.is_null()) {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
@@ -18548,7 +18548,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -18561,7 +18561,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -18574,7 +18574,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -18587,7 +18587,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -18600,7 +18600,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,

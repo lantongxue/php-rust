@@ -2948,7 +2948,7 @@ pub unsafe fn rfc1867_post_handler(
                                                             let mut __z_1: *mut zval =
                                                                 &raw mut zfilename;
                                                             let mut __s_0: *mut zend_string =
-                                                                zend_empty_string
+                                                                zend_empty_string.get()
                                                                     as *mut zend_string;
                                                             (*__z_1).value.str_0 =
                                                                 __s_0 as *mut zend_string;

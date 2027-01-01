@@ -3528,7 +3528,7 @@ unsafe fn php_odbc_fetch_hash(
             -2 | -3 | -4 => {
                 if (*result).binmode <= 0 as ::core::ffi::c_int {
                     let mut __z_0: *mut zval = &raw mut tmp;
-                    let mut __s: *mut zend_string = zend_empty_string
+                    let mut __s: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_0).value.str_0 = __s as *mut zend_string;
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -3588,7 +3588,7 @@ unsafe fn php_odbc_fetch_hash(
                     && php_zend_type_core::value_is_nonpositive((*result).longreadlen)
                 {
                     let mut __z_1: *mut zval = &raw mut tmp;
-                    let mut __s_0: *mut zend_string = zend_empty_string
+                    let mut __s_0: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -3953,7 +3953,7 @@ pub unsafe fn zif_odbc_fetch_into(
             -2 | -3 | -4 => {
                 if (*result).binmode <= 0 as ::core::ffi::c_int {
                     let mut __z: *mut zval = &raw mut tmp;
-                    let mut __s: *mut zend_string = zend_empty_string
+                    let mut __s: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -4013,7 +4013,7 @@ pub unsafe fn zif_odbc_fetch_into(
                     && php_zend_type_core::value_is_nonpositive((*result).longreadlen)
                 {
                     let mut __z_0: *mut zval = &raw mut tmp;
-                    let mut __s_0: *mut zend_string = zend_empty_string
+                    let mut __s_0: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -14758,7 +14758,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         1 as uint32_t,
@@ -14767,7 +14767,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -14780,7 +14780,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
@@ -14790,7 +14790,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -14803,7 +14803,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,

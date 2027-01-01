@@ -48,7 +48,7 @@ pub static ascii_whitespace: php_zend_helpers::SyncStatic<*const ::core::ffi::c_
 pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
     mut input: *mut zend_string,
 ) -> *mut zend_string {
-    if input == zend_empty_string {
+    if input == zend_empty_string.get() {
         return input;
     }
     let mut write_ptr: *mut ::core::ffi::c_char = &raw mut (*input).val

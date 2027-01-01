@@ -4202,7 +4202,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                                         (*meta).name = &raw mut (*(*meta).sname).val
                                             as *mut ::core::ffi::c_char;
                                     } else {
-                                        (*meta).sname = zend_empty_string as *mut zend_string;
+                                        (*meta).sname = zend_empty_string.get() as *mut zend_string;
                                     }
                                     if (*meta).catalog_length != 0 as ::core::ffi::c_uint {
                                         len = (*meta).catalog_length as zend_ulong;

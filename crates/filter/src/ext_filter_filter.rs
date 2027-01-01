@@ -1358,7 +1358,7 @@ unsafe fn php_sapi_filter(
         }
     } else {
         let mut __z_4: *mut zval = &raw mut new_var;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_4).value.str_0 = __s as *mut zend_string;
         (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -1557,7 +1557,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
         5 => {
             if core_globals.auto_globals_jit {
                 zend_is_auto_global(
-                    *zend_known_strings
+                    *zend_known_strings.get()
                         .offset(
                             ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize,
                         ) as *mut zend_string,
@@ -1568,7 +1568,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
         4 => {
             if core_globals.auto_globals_jit {
                 zend_is_auto_global(
-                    *zend_known_strings
+                    *zend_known_strings.get()
                         .offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
                         as *mut zend_string,
                 );
@@ -4406,7 +4406,7 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_const_FILTER_SANITIZE_STRING_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_FILTER_SANITIZE_STRING,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4415,7 +4415,7 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4428,7 +4428,7 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_FILTER_SANITIZE_STRING_0_arg1_str: *mut zend_string = zend_string_init(
         b"use htmlspecialchars() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4454,11 +4454,11 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_FILTER_SANITIZE_STRIPPED_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_FILTER_SANITIZE_STRIPPED,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -4467,7 +4467,7 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -4480,7 +4480,7 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_2: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_const_FILTER_SANITIZE_STRIPPED_0)
         .args as *mut zend_attribute_arg)
@@ -4498,7 +4498,7 @@ unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_Filter_FilterException(

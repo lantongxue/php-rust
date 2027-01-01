@@ -1609,15 +1609,15 @@ unsafe fn fpm_conf_set_pm(
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
     let mut c: *mut fpm_worker_pool_config_s = *config as *mut fpm_worker_pool_config_s;
     if (*val).len
-        == (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
             .len
         && zend_binary_strcasecmp(
             &raw mut (*val).val as *mut ::core::ffi::c_char,
             (*val).len,
-            &raw mut (**zend_known_strings
+            &raw mut (**zend_known_strings.get()
                 .offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
                 .len,
         ) == 0
     {

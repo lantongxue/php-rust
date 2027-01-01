@@ -900,7 +900,7 @@ pub unsafe fn dom_node_node_name_read(
                 (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
             } else {
                 let mut __z_3: *mut zval = retval;
-                let mut __s_3: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_3: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_3).value.str_0 = __s_3 as *mut zend_string;
                 (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -1071,7 +1071,7 @@ pub unsafe fn dom_node_node_value_write(
     let mut str: *mut zend_string = if zval_get_type(newval) as ::core::ffi::c_int
         == IS_NULL
     {
-        zend_empty_string as *mut zend_string
+        zend_empty_string.get() as *mut zend_string
     } else {
         (*newval).value.str_0 as *mut zend_string
     };
@@ -1450,7 +1450,7 @@ pub unsafe fn dom_node_prefix_read(
     }
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         let mut __z: *mut zval = retval;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
@@ -4700,7 +4700,7 @@ unsafe fn dom_canonicalization(
         >();
         tmp = zend_hash_find_deref(
             ht,
-            *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
         ) as *mut zval;
         if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             zend_argument_value_error(
@@ -4922,7 +4922,7 @@ unsafe fn dom_canonicalization(
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                 } else {
                     let mut __z_0: *mut zval = return_value;
-                    let mut __s_0: *mut zend_string = zend_empty_string
+                    let mut __s_0: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;

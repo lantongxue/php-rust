@@ -1314,7 +1314,7 @@ pub unsafe fn zim_EventBufferEvent_getDnsErrorString(
     err = bufferevent_socket_get_dns_error((*bev).bevent);
     if err == 0 as ::core::ffi::c_int {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

@@ -2181,7 +2181,7 @@ unsafe fn init_unmatched_empty_pair(mut pair: *mut zval) {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut val1;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     let mut __z_0: *mut zval = &raw mut val2;
@@ -2225,7 +2225,7 @@ unsafe fn populate_match_value(
             (*val).u1.type_info = IS_NULL as uint32_t;
         } else {
             let mut __z: *mut zval = val;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -3148,7 +3148,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                                         };
                                         let mut __z_0: *mut zval = &raw mut tmp_1;
                                         let mut __s_0: *mut zend_string =
-                                            zend_empty_string as *mut zend_string;
+                                            zend_empty_string.get() as *mut zend_string;
                                         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                                         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                                         zend_hash_next_index_insert_new(
@@ -4507,7 +4507,7 @@ unsafe fn php_pcre_replace_array(
                 let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
                 loop {
                     if replace_idx == (*replace_ht).nNumUsed {
-                        replace_entry_str = zend_empty_string as *mut zend_string;
+                        replace_entry_str = zend_empty_string.get() as *mut zend_string;
                         tmp_replace_entry_str = ::core::ptr::null_mut::<zend_string>();
                         break;
                     } else {
@@ -6807,7 +6807,7 @@ pub unsafe fn zif_preg_quote(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_1: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
