@@ -2123,7 +2123,7 @@ unsafe fn do_fetch(
             current_block = 3634396408142324656;
         }
         5 => {
-            ce = zend_standard_class_def as *mut zend_class_entry;
+            ce = zend_standard_class_def.get() as *mut zend_class_entry;
             object_init(return_value);
             current_block = 3634396408142324656;
         }
@@ -2147,7 +2147,7 @@ unsafe fn do_fetch(
                     ce = zend_lookup_class(ce_name_from_column.value.str_0 as *mut zend_string);
                 }
                 if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-                    ce = zend_standard_class_def as *mut zend_class_entry;
+                    ce = zend_standard_class_def.get() as *mut zend_class_entry;
                 }
                 zval_ptr_dtor(&raw mut ce_name_from_column);
                 current_block = 1868291631715963762;
@@ -2954,7 +2954,7 @@ pub unsafe fn zim_PDOStatement_fetchObject(
     old_ce = (*stmt).fetch.cls.ce;
     old_ctor_args = (*stmt).fetch.cls.ctor_args;
     if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-        ce = zend_standard_class_def as *mut zend_class_entry;
+        ce = zend_standard_class_def.get() as *mut zend_class_entry;
     }
     if php_zend_type_core::ptr_is_present(ctor_args.is_null()) && zend_hash_num_elements(&*(ctor_args)) != 0 && php_zend_type_core::ptr_is_absent((*ce).constructor.is_null())
     {
@@ -3306,7 +3306,7 @@ pub unsafe fn zim_PDOStatement_fetchAll(
                     return;
                 }
             } else {
-                fetch_class = zend_standard_class_def as *mut zend_class_entry;
+                fetch_class = zend_standard_class_def.get() as *mut zend_class_entry;
             }
             if php_zend_type_core::ptr_is_present(ctor_args.is_null()) && zend_hash_num_elements(&*(ctor_args)) > 0 as uint32_t {
                 if php_zend_type_core::ptr_is_absent((*fetch_class).constructor.is_null()) {

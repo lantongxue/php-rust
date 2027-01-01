@@ -974,8 +974,7 @@ pub static zend_version_info_length: php_zend_helpers::SyncCell<uint32_t> = php_
 pub const ZEND_CORE_VERSION_INFO: [::core::ffi::c_char; 58] = { const __S: &[u8; 58] = b"Zend Engine v4.5.14-dev, Copyright (c) Zend Technologies\n\0"; let mut __a = [0 as ::core::ffi::c_char; 58]; let mut __i = 0usize; while __i < 58 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PRINT_ZVAL_INDENT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut zend_standard_class_def: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_standard_class_def: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_printf: Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> size_t,

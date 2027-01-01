@@ -1,3 +1,4 @@
+use crate::zend::zend_standard_class_def;
 use crate::zend_interfaces::zend_ce_countable;
 use crate::zend_exceptions::zend_ce_division_by_zero_error;
 use crate::zend_observer::zend_observer_fcall_internal_function_extension;
@@ -213,7 +214,6 @@ extern "C" {
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
@@ -1552,7 +1552,7 @@ unsafe fn zend_cast_zval_to_object(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut __z: *mut zval = result;
     (*__z).value.obj =
-        zend_objects_new(zend_standard_class_def as *mut zend_class_entry) as *mut zend_object;
+        zend_objects_new(zend_standard_class_def.get() as *mut zend_class_entry) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     if crate::zend_type_core::cast_object_array_path(
         zval_get_type(expr) as ::core::ffi::c_int,

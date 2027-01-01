@@ -849,7 +849,7 @@ pub unsafe fn zm_startup_core(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_register_default_classes();
-    zend_standard_class_def = register_class_stdClass() as *mut zend_class_entry;
+    zend_standard_class_def.set(register_class_stdClass() as *mut zend_class_entry);
     return SUCCESS;
 }
 static zend_builtin_module: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({

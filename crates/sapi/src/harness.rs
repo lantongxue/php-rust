@@ -4350,7 +4350,7 @@ pub unsafe fn request_startup() {
     }
     // Round 9: stdClass (`register_class_stdClass`, from
     // `zm_startup_core` in zend_builtin_functions.c) — sets
-    // `zend_standard_class_def`, which `object_init`/`object_finit`
+    // `zend_standard_class_def.get()`, which `object_init`/`object_finit`
     // and object-mode `json_decode()` read. The harness never called
     // `zm_startup_core` (it would also run
     // `zend_register_default_classes`, now the real function,
@@ -4363,7 +4363,7 @@ pub unsafe fn request_startup() {
     // `_zend_class_entry`, so the pointer is transmuted — the same
     // pattern as the `ext_functions` tables below.
     if !fast_request {
-    z::zend_standard_class_def = std::mem::transmute(zbf::register_class_stdClass());
+    z::zend_standard_class_def.set(std::mem::transmute(zbf::register_class_stdClass()));
     }
     // Round 19: back to standard — the classes below are standard's
     // (see the Core note above).

@@ -2176,7 +2176,7 @@ pub unsafe fn php_var_export_ex(
                     (*(*struc).value.obj).ce as *mut zend_class_entry;
                 let mut is_enum: bool = php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t);
                 let header = crate::var_core::export_object_header(
-                    ce == zend_standard_class_def,
+                    ce == zend_standard_class_def.get(),
                     is_enum,
                 );
                 if header == crate::var_core::ExportObjectHeader::StdClass {
@@ -2374,7 +2374,7 @@ pub unsafe fn php_var_export_ex(
                     _efree(tmp_spaces_2 as *mut ::core::ffi::c_void);
                 }
                 let tail = crate::var_core::export_object_tail(
-                    ce == zend_standard_class_def,
+                    ce == zend_standard_class_def.get(),
                     is_enum,
                 );
                 if tail != crate::var_core::ExportObjectTail::None {

@@ -496,7 +496,7 @@ pub unsafe fn zend_lazy_object_decr_lazy_props(mut obj: *const zend_object) -> b
 }
 pub unsafe fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
     if (crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int)
-        && ce != zend_standard_class_def as *const zend_class_entry) as ::core::ffi::c_int
+        && ce != zend_standard_class_def.get() as *const zend_class_entry) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -505,7 +505,7 @@ pub unsafe fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
     let mut parent: *mut zend_class_entry = (*ce).c2rust_unnamed.parent as *mut zend_class_entry;
     while crate::zend_type_core::ptr_is_present(parent.is_null()) {
         if (crate::zend_type_core::value_is_one((*parent).type_0 as ::core::ffi::c_int)
-            && parent != zend_standard_class_def) as ::core::ffi::c_int
+            && parent != zend_standard_class_def.get()) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -542,7 +542,7 @@ pub unsafe fn zend_object_make_lazy(
     mut flags: zend_lazy_object_flags_t,
 ) -> *mut zend_object {
     if (crate::zend_type_core::value_is_one((*reflection_ce).type_0 as ::core::ffi::c_int)
-        && reflection_ce != zend_standard_class_def) as ::core::ffi::c_int
+        && reflection_ce != zend_standard_class_def.get()) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -558,7 +558,7 @@ pub unsafe fn zend_object_make_lazy(
         (*reflection_ce).c2rust_unnamed.parent as *mut zend_class_entry;
     while crate::zend_type_core::ptr_is_present(parent.is_null()) {
         if (crate::zend_type_core::value_is_one((*parent).type_0 as ::core::ffi::c_int)
-            && parent != zend_standard_class_def) as ::core::ffi::c_int
+            && parent != zend_standard_class_def.get()) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {

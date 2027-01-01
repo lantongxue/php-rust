@@ -2403,7 +2403,7 @@ pub unsafe fn convert_to_object(mut op: *mut zval) {
                 } else {
                     zend_gc_delref(&mut (*ht).gc);
                 }
-                obj = zend_objects_new(zend_standard_class_def as *mut zend_class_entry);
+                obj = zend_objects_new(zend_standard_class_def.get() as *mut zend_class_entry);
                 (*obj).properties = ht;
                 let mut __z: *mut zval = op;
                 (*__z).value.obj = obj as *mut zend_object;

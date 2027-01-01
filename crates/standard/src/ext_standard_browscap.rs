@@ -2610,7 +2610,7 @@ pub unsafe fn zif_get_browser(
     } else {
         object_and_properties_init(
             return_value,
-            zend_standard_class_def as *mut zend_class_entry,
+            zend_standard_class_def.get() as *mut zend_class_entry,
             agent_ht,
         );
     }

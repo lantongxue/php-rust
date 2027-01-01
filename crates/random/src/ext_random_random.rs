@@ -620,8 +620,7 @@ pub static random_ce_Random_Randomizer: php_zend_helpers::SyncCell<*mut zend_cla
 pub static random_ce_Random_IntervalBoundary: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static random_ce_Random_RandomError: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
-pub static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static random_ce_Random_BrokenRandomEngineError: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static random_ce_Random_RandomException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static random_engine_mt19937_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -799,7 +798,7 @@ pub unsafe fn php_random_range32(
         count = count.wrapping_add(1);
         if count > PHP_RANDOM_RANGE_ATTEMPTS as uint32_t {
             zend_throw_error(
-                random_ce_Random_BrokenRandomEngineError as *mut zend_class_entry,
+                random_ce_Random_BrokenRandomEngineError.get() as *mut zend_class_entry,
                 b"Failed to generate an acceptable random number in %d attempts\0" as *const u8
                     as *const ::core::ffi::c_char,
                 PHP_RANDOM_RANGE_ATTEMPTS,
@@ -860,7 +859,7 @@ pub unsafe fn php_random_range64(
         count = count.wrapping_add(1);
         if count > PHP_RANDOM_RANGE_ATTEMPTS as uint32_t {
             zend_throw_error(
-                random_ce_Random_BrokenRandomEngineError as *mut zend_class_entry,
+                random_ce_Random_BrokenRandomEngineError.get() as *mut zend_class_entry,
                 b"Failed to generate an acceptable random number in %d attempts\0" as *const u8
                     as *const ::core::ffi::c_char,
                 PHP_RANDOM_RANGE_ATTEMPTS,
@@ -1971,8 +1970,7 @@ pub unsafe fn random_register_classes() {
     random_ce_Random_Engine.set(register_class_Random_Engine());
     random_ce_Random_CryptoSafeEngine.set(register_class_Random_CryptoSafeEngine(random_ce_Random_Engine.get()));
     random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error.get()));
-    random_ce_Random_BrokenRandomEngineError =
-        register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError.get());
+    random_ce_Random_BrokenRandomEngineError.set(register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError.get()));
     random_ce_Random_RandomException.set(register_class_Random_RandomException(zend_ce_exception.get()));
     random_ce_Random_Engine_Mt19937.set(register_class_Random_Engine_Mt19937(random_ce_Random_Engine.get()));
     (*random_ce_Random_Engine_Mt19937.get())

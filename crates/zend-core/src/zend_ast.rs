@@ -7055,7 +7055,7 @@ unsafe fn zend_cast_zval_to_object(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut __z: *mut zval = result;
     (*__z).value.obj =
-        zend_objects_new(zend_standard_class_def as *mut zend_class_entry) as *mut zend_object;
+        zend_objects_new(zend_standard_class_def.get() as *mut zend_class_entry) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     if zval_get_type(expr) as ::core::ffi::c_int == IS_ARRAY {
         ht = zend_symtable_to_proptable((*expr).value.arr as *mut HashTable);

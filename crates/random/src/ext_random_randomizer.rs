@@ -1633,7 +1633,7 @@ pub unsafe fn zim_Random_Randomizer_getBytesFromString(
                     if failures > PHP_RANDOM_RANGE_ATTEMPTS {
                         zend_string_efree(retval as *mut zend_string);
                         zend_throw_error(
-                            random_ce_Random_BrokenRandomEngineError as *mut zend_class_entry,
+                            random_ce_Random_BrokenRandomEngineError.get() as *mut zend_class_entry,
                             b"Failed to generate an acceptable random number in %d attempts\0"
                                 as *const u8
                                 as *const ::core::ffi::c_char,

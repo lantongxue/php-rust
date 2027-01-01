@@ -281,7 +281,7 @@ unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
         }
     } else {
         zend_throw_error(
-            random_ce_Random_BrokenRandomEngineError as *mut zend_class_entry,
+            random_ce_Random_BrokenRandomEngineError.get() as *mut zend_class_entry,
             b"A random engine must return a non-empty string\0" as *const u8
                 as *const ::core::ffi::c_char,
         );

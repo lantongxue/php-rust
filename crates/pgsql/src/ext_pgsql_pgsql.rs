@@ -7256,7 +7256,7 @@ unsafe fn php_pgsql_fetch_hash(
             return;
         }
         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-            ce = zend_standard_class_def as *mut zend_class_entry;
+            ce = zend_standard_class_def.get() as *mut zend_class_entry;
         }
         result_type = PGSQL_ASSOC as zend_long;
     } else {

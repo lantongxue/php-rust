@@ -3837,7 +3837,7 @@ pub unsafe fn zif_odbc_fetch_object(
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_ARRAY {
         object_and_properties_init(
             return_value,
-            zend_standard_class_def as *mut zend_class_entry,
+            zend_standard_class_def.get() as *mut zend_class_entry,
             (*return_value).value.arr as *mut HashTable,
         );
     }

@@ -4801,7 +4801,7 @@ unsafe fn to_zval_object_ex(
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut sdl: sdlPtr = ::core::ptr::null_mut::<_sdl>();
     let mut sdlType: sdlTypePtr = (*type_0).sdl_type;
-    let mut ce: *mut zend_class_entry = zend_standard_class_def as *mut zend_class_entry;
+    let mut ce: *mut zend_class_entry = zend_standard_class_def.get() as *mut zend_class_entry;
     let mut redo_any: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4945,7 +4945,7 @@ unsafe fn to_zval_object_ex(
                 if soap_check_xml_ref(ret, data) {
                     return ret;
                 }
-                if ce != zend_standard_class_def
+                if ce != zend_standard_class_def.get()
                     && (*(*sdlType).encode).to_zval
                         == Some(
                             sdl_guess_convert_zval
@@ -4988,7 +4988,7 @@ unsafe fn to_zval_object_ex(
                     &raw mut rv,
                 );
                 if zval_get_type(ret) as ::core::ffi::c_int == IS_OBJECT
-                    && ce != zend_standard_class_def
+                    && ce != zend_standard_class_def.get()
                 {
                     let mut zobj: *mut zend_object = (*ret).value.obj
                         as *mut zend_object;

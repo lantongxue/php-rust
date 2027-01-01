@@ -2278,14 +2278,14 @@ unsafe fn zif_zend_string_or_stdclass(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut object,
-                    zend_standard_class_def as *mut zend_class_entry,
+                    zend_standard_class_def.get() as *mut zend_class_entry,
                     &raw mut str,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_standard_class_def.is_null()) {
-                        _error = &raw mut (*(*zend_standard_class_def).name).val
+                    if php_zend_type_core::ptr_is_present((*zend_standard_class_def.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*zend_standard_class_def.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -2768,14 +2768,14 @@ unsafe fn zif_zend_string_or_stdclass_or_null(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut object,
-                    zend_standard_class_def as *mut zend_class_entry,
+                    zend_standard_class_def.get() as *mut zend_class_entry,
                     &raw mut str,
                     true,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_standard_class_def.is_null()) {
-                        _error = &raw mut (*(*zend_standard_class_def).name).val
+                    if php_zend_type_core::ptr_is_present((*zend_standard_class_def.as_ptr()).is_null()) {
+                        _error = &raw mut (*(*zend_standard_class_def.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -7953,7 +7953,7 @@ unsafe fn zim__ZendTestClass_takesUnionType(
         }
         return;
     }
-    let mut type_matches: bool = instanceof_function((*obj).ce, zend_standard_class_def)
+    let mut type_matches: bool = instanceof_function((*obj).ce, zend_standard_class_def.get())
         as ::core::ffi::c_int != 0
         || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_iterator.get()) as ::core::ffi::c_int);
     if !type_matches {

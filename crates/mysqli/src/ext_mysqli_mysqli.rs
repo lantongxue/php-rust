@@ -2971,7 +2971,7 @@ pub unsafe fn php_mysqli_fetch_into_hash(
             return;
         }
         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-            ce = zend_standard_class_def as *mut zend_class_entry;
+            ce = zend_standard_class_def.get() as *mut zend_class_entry;
         }
         if ((*ce).ce_flags
             & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int

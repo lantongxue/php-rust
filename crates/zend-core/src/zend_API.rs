@@ -3824,12 +3824,12 @@ pub unsafe extern "C" fn object_init_with_constructor(
 pub unsafe fn object_init(mut arg: *mut zval) {
     let mut __z: *mut zval = arg;
     (*__z).value.obj =
-        zend_objects_new(zend_standard_class_def as *mut zend_class_entry) as *mut zend_object;
+        zend_objects_new(zend_standard_class_def.get() as *mut zend_class_entry) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
 pub unsafe fn object_finit(mut arg: *mut zval) -> bool {
     let mut obj: *mut zend_object =
-        zend_objects_fnew(zend_standard_class_def as *mut zend_class_entry);
+        zend_objects_fnew(zend_standard_class_def.get() as *mut zend_class_entry);
     if crate::zend_type_core::ptr_is_absent(obj.is_null()) {
         (*arg).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
