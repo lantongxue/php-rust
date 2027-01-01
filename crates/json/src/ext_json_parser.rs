@@ -362,7 +362,8 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::zval_delref_p;
 
 #[inline(always)]
-unsafe fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
+fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
+    unsafe {
     let mut ht: *mut zend_array = if false {
         if size as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_fnew_array_0() as *mut zend_array
@@ -381,17 +382,19 @@ unsafe fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     return true_0 != 0;
+    }
 }
 use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe fn zend_symtable_fupdate(
+fn zend_symtable_fupdate(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut idx: zend_ulong = 0;
     if _zend_handle_numeric_str(
         &raw mut (*key).val as *mut ::core::ffi::c_char,
@@ -402,6 +405,7 @@ unsafe fn zend_symtable_fupdate(
     } else {
         return zend_hash_fupdate(ht, key, pData);
     };
+    }
 }
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
@@ -967,12 +971,13 @@ static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 30]> = php_zend_helpers:
 ]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe fn yydestruct(
+fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut PHP_JSON_YYSTYPE,
     mut parser: *mut php_json_parser,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
@@ -1027,6 +1032,7 @@ unsafe fn yydestruct(
         }
         _ => {}
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
@@ -1636,20 +1642,23 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
     }
     return yyresult;
 }
-unsafe fn php_json_parser_array_create(
+fn php_json_parser_array_create(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if !_array_finit(array, 0 as size_t) {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_json_parser_array_append(
+fn php_json_parser_array_append(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
     mut zvalue: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (zend_hash_next_index_finsert((*array).value.arr as *mut HashTable, zvalue as *mut zval)
         == -(1 as ::core::ffi::c_int) as *mut zval) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1658,11 +1667,13 @@ unsafe fn php_json_parser_array_append(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_json_parser_object_create(
+fn php_json_parser_object_create(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut created: bool = false;
     if php_zend_type_core::flags_any_set((*parser).scanner.options, PHP_JSON_OBJECT_AS_ARRAY) {
         created = _array_finit(object, 0 as size_t);
@@ -1673,13 +1684,15 @@ unsafe fn php_json_parser_object_create(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_json_parser_object_update(
+fn php_json_parser_object_update(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
     mut key: *mut zend_string,
     mut zvalue: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if zval_get_type(object) as ::core::ffi::c_int == IS_ARRAY {
         if (zend_symtable_fupdate(
             (*object).value.arr as *mut HashTable,
@@ -1721,13 +1734,16 @@ unsafe fn php_json_parser_object_update(
     }
     zend_string_release_ex(key as *mut zend_string, false);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_json_parser_array_create_validate(
+fn php_json_parser_array_create_validate(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*array).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 fn php_json_parser_array_append_validate(
     mut parser: *mut php_json_parser,
@@ -1736,12 +1752,14 @@ fn php_json_parser_array_append_validate(
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe fn php_json_parser_object_create_validate(
+fn php_json_parser_object_create_validate(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*object).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 fn php_json_parser_object_update_validate(
     mut parser: *mut php_json_parser,
@@ -1751,10 +1769,11 @@ fn php_json_parser_object_update_validate(
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe fn php_json_yylex(
+fn php_json_yylex(
     mut value: *mut PHP_JSON_YYSTYPE,
     mut parser: *mut php_json_parser,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut token: ::core::ffi::c_int = php_json_scan(&raw mut (*parser).scanner);
     let mut validate: bool = (*parser).methods.array_create
         == Some(
@@ -1779,6 +1798,7 @@ unsafe fn php_json_yylex(
         (*value).value = (*parser).scanner.value;
     }
     return token;
+    }
 }
 fn php_json_yyerror(
     parser: &mut php_json_parser,

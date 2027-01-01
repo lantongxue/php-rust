@@ -209,7 +209,8 @@ pub type lexbor_memory_calloc_f = php_zend_layout::LexborMemoryCallocF;
 pub type lexbor_memory_free_f = php_zend_layout::LexborMemoryFreeF;
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn php_lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+fn php_lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _femalloc(size)
     } else if false {
@@ -281,31 +282,39 @@ unsafe fn php_lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     } else {
         _emalloc(size)
     };
+    }
 }
-unsafe fn php_lexbor_realloc(
+fn php_lexbor_realloc(
     mut dst: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _safe_ferealloc(dst, 1 as size_t, size, 0 as size_t)
     } else {
         _safe_erealloc(dst, 1 as size_t, size, 0 as size_t)
     };
+    }
 }
-unsafe fn php_lexbor_calloc(
+fn php_lexbor_calloc(
     mut num: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _fecalloc(num, size)
     } else {
         _ecalloc(num, size)
     };
+    }
 }
-unsafe fn php_lexbor_free(mut ptr: *mut ::core::ffi::c_void) {
+fn php_lexbor_free(mut ptr: *mut ::core::ffi::c_void) {
+    unsafe {
     _efree(ptr);
+    }
 }
-unsafe fn zm_info_lexbor(mut zend_module: *mut zend_module_entry) {
+fn zm_info_lexbor(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -318,6 +327,7 @@ unsafe fn zm_info_lexbor(mut zend_module: *mut zend_module_entry) {
         b"2.7.0\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zm_startup_lexbor(
     mut type_0: ::core::ffi::c_int,

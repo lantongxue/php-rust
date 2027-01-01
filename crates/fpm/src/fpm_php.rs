@@ -365,7 +365,7 @@ pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 static limit_extensions: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char);
-unsafe fn fpm_php_zend_ini_alter_master(
+fn fpm_php_zend_ini_alter_master(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
     mut new_value: *mut ::core::ffi::c_char,
@@ -373,6 +373,7 @@ unsafe fn fpm_php_zend_ini_alter_master(
     mut mode: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut duplicate: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     ini_entry = zend_hash_str_find_ptr(
@@ -413,6 +414,7 @@ unsafe fn fpm_php_zend_ini_alter_master(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub const FPM_PHP_INI_ALTERING_ERROR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const FPM_PHP_INI_APPLIED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -464,9 +466,10 @@ pub fn fpm_php_apply_defines_ex(
     return FPM_PHP_INI_APPLIED;
     }
 }
-unsafe fn fpm_php_apply_defines(
+fn fpm_php_apply_defines(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     let mut apply_result: ::core::ffi::c_int = 0;
     let mut extension_loaded: bool = false_0 != 0;
@@ -508,16 +511,19 @@ unsafe fn fpm_php_apply_defines(
         zend_collect_module_handlers();
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_php_set_allowed_clients(
+fn fpm_php_set_allowed_clients(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*wp).listen_address_domain as ::core::ffi::c_uint
         == FPM_AF_INET as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         fcgi_set_allowed_clients((*(*wp).config).listen_allowed_clients);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_script_filename() -> *mut ::core::ffi::c_char {

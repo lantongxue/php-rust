@@ -750,12 +750,13 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline(always)]
-unsafe fn php_stream_zend_parse_arg_into_stream(
+fn php_stream_zend_parse_arg_into_stream(
     mut arg: *mut zval,
     mut destination_stream_ptr: *mut *mut php_stream,
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -780,6 +781,7 @@ unsafe fn php_stream_zend_parse_arg_into_stream(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -798,9 +800,10 @@ fn php_hashcontext_from_object(
         .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
 #[inline]
-unsafe fn php_hash_alloc_context(
+fn php_hash_alloc_context(
     mut ops: *const php_hash_ops,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_positive((*ops).context_align) {
         let mut align: size_t = (*ops).context_align;
         let mut base: *mut ::core::ffi::c_char =
@@ -813,12 +816,14 @@ unsafe fn php_hash_alloc_context(
         return ptr as *mut ::core::ffi::c_void;
     }
     return _ecalloc(1 as size_t, (*ops).context_size);
+    }
 }
 #[inline]
-unsafe fn php_hash_free_context(
+fn php_hash_free_context(
     mut ops: *const php_hash_ops,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_positive((*ops).context_align) {
         let mut offset: ::core::ffi::c_uchar =
             *(ctx as *mut ::core::ffi::c_uchar).offset(-(1 as ::core::ffi::c_int) as isize);
@@ -829,13 +834,15 @@ unsafe fn php_hash_free_context(
         return;
     }
     _efree(ctx);
+    }
 }
 #[inline]
-unsafe fn php_hash_bin2hex(
+fn php_hash_bin2hex(
     mut out: *mut ::core::ffi::c_char,
     mut in_0: *const ::core::ffi::c_uchar,
     mut in_len: size_t,
 ) {
+    unsafe {
     static hexits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut i: size_t = 0;
     i = 0 as size_t;
@@ -845,6 +852,7 @@ unsafe fn php_hash_bin2hex(
         *out.wrapping_offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) =
             crate::hash_core::hex_lo(*in_0.wrapping_offset(i as isize)) as ::core::ffi::c_char;
         i = i.wrapping_add(1);
+    }
     }
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
@@ -953,12 +961,13 @@ fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
         }),
     );
 }
-unsafe fn parse_serialize_spec(
+fn parse_serialize_spec(
     mut specp: *mut *const ::core::ffi::c_char,
     mut pos: *mut size_t,
     mut sz: *mut size_t,
     mut max_alignment: *mut size_t,
 ) -> size_t {
+    unsafe {
     let mut count: size_t = 0;
     let mut alignment: size_t = 0;
     let mut spec: *const ::core::ffi::c_char = *specp;
@@ -1011,11 +1020,13 @@ unsafe fn parse_serialize_spec(
     }
     *specp = spec;
     return count;
+    }
 }
-unsafe fn one_from_buffer(
+fn one_from_buffer(
     mut sz: size_t,
     mut buf: *const ::core::ffi::c_uchar,
 ) -> uint64_t {
+    unsafe {
     if sz == 2 as size_t {
         let mut x: *const uint16_t = buf as *const uint16_t;
         return *x as uint64_t;
@@ -1028,12 +1039,14 @@ unsafe fn one_from_buffer(
     } else {
         return *buf as uint64_t;
     };
+    }
 }
-unsafe fn one_to_buffer(
+fn one_to_buffer(
     mut sz: size_t,
     mut buf: *mut ::core::ffi::c_uchar,
     mut val: uint64_t,
 ) {
+    unsafe {
     if sz == 2 as size_t {
         let mut x: *mut uint16_t = buf as *mut uint16_t;
         *x = val as uint16_t;
@@ -1046,6 +1059,7 @@ unsafe fn one_to_buffer(
     } else {
         *buf = val as ::core::ffi::c_uchar;
     };
+    }
 }
 pub fn php_hash_serialize_spec(
     mut hash: *const php_hashcontext_object,
@@ -1241,7 +1255,7 @@ pub unsafe fn php_hash_unserialize(
     }
     return HASH_SPEC_FAILURE;
 }
-unsafe fn php_hash_do_hash(
+fn php_hash_do_hash(
     mut return_value: *mut zval,
     mut algo: *mut zend_string,
     mut data: *mut ::core::ffi::c_char,
@@ -1250,6 +1264,7 @@ unsafe fn php_hash_do_hash(
     mut isfilename: bool,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     let mut digest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ops: *const php_hash_ops = ::core::ptr::null::<php_hash_ops>();
     let mut context: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -1355,6 +1370,7 @@ unsafe fn php_hash_do_hash(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
 pub fn zif_hash(
     mut execute_data: *mut zend_execute_data,
@@ -1749,12 +1765,13 @@ pub fn zif_hash_file(
     }
 }
 #[inline]
-unsafe fn php_hash_string_xor_char(
+fn php_hash_string_xor_char(
     mut out: *mut ::core::ffi::c_uchar,
     mut in_0: *const ::core::ffi::c_uchar,
     xor_with: ::core::ffi::c_uchar,
     length: size_t,
 ) {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < length {
@@ -1763,14 +1780,16 @@ unsafe fn php_hash_string_xor_char(
             as ::core::ffi::c_uchar;
         i = i.wrapping_add(1);
     }
+    }
 }
 #[inline]
-unsafe fn php_hash_string_xor(
+fn php_hash_string_xor(
     mut out: *mut ::core::ffi::c_uchar,
     mut in_0: *const ::core::ffi::c_uchar,
     mut xor_with: *const ::core::ffi::c_uchar,
     length: size_t,
 ) {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < length {
@@ -1779,15 +1798,17 @@ unsafe fn php_hash_string_xor(
             as ::core::ffi::c_uchar;
         i = i.wrapping_add(1);
     }
+    }
 }
 #[inline]
-unsafe fn php_hash_hmac_prep_key(
+fn php_hash_hmac_prep_key(
     mut K: *mut ::core::ffi::c_uchar,
     mut ops: *const php_hash_ops,
     mut context: *mut ::core::ffi::c_void,
     mut key: *const ::core::ffi::c_uchar,
     key_len: size_t,
 ) {
+    unsafe {
     memset(
         K as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1808,9 +1829,10 @@ unsafe fn php_hash_hmac_prep_key(
         );
     }
     php_hash_string_xor_char(K, K, 0x36 as ::core::ffi::c_uchar, (*ops).block_size);
+    }
 }
 #[inline]
-unsafe fn php_hash_hmac_round(
+fn php_hash_hmac_round(
     mut final_0: *mut ::core::ffi::c_uchar,
     mut ops: *const php_hash_ops,
     mut context: *mut ::core::ffi::c_void,
@@ -1818,6 +1840,7 @@ unsafe fn php_hash_hmac_round(
     mut data: *const ::core::ffi::c_uchar,
     data_size: zend_long,
 ) {
+    unsafe {
     (*ops).hash_init.expect("non-null function pointer")(
         context,
         ::core::ptr::null_mut::<HashTable>(),
@@ -1825,8 +1848,9 @@ unsafe fn php_hash_hmac_round(
     (*ops).hash_update.expect("non-null function pointer")(context, key, (*ops).block_size);
     (*ops).hash_update.expect("non-null function pointer")(context, data, data_size as size_t);
     (*ops).hash_final.expect("non-null function pointer")(final_0, context);
+    }
 }
-unsafe fn php_hash_do_hash_hmac(
+fn php_hash_do_hash_hmac(
     mut return_value: *mut zval,
     mut algo: *mut zend_string,
     mut data: *mut ::core::ffi::c_char,
@@ -1836,6 +1860,7 @@ unsafe fn php_hash_do_hash_hmac(
     mut raw_output: bool,
     mut isfilename: bool,
 ) {
+    unsafe {
     let mut digest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut K: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut ops: *const php_hash_ops = ::core::ptr::null::<php_hash_ops>();
@@ -2026,6 +2051,7 @@ unsafe fn php_hash_do_hash_hmac(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
 pub fn zif_hash_hmac(
     mut execute_data: *mut zend_execute_data,
@@ -3769,7 +3795,8 @@ pub fn zim_HashContext___construct(
     );
     }
 }
-unsafe fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
+fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut objval: *mut php_hashcontext_object = zend_object_alloc(
         ::core::mem::size_of::<php_hashcontext_object>() as size_t,
         ce,
@@ -3779,8 +3806,10 @@ unsafe fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_obj
     object_properties_init(zobj, ce);
     (*zobj).handlers = php_hashcontext_handlers.as_ptr();
     return zobj;
+    }
 }
-unsafe fn php_hashcontext_dtor(mut obj: *mut zend_object) {
+fn php_hashcontext_dtor(mut obj: *mut zend_object) {
+    unsafe {
     let mut hash: *mut php_hashcontext_object = php_hashcontext_from_object(obj);
     if php_zend_type_core::ptr_is_present((*hash).context.is_null()) {
         php_hash_free_context((*hash).ops, (*hash).context);
@@ -3794,12 +3823,16 @@ unsafe fn php_hashcontext_dtor(mut obj: *mut zend_object) {
         _efree((*hash).key as *mut ::core::ffi::c_void);
         (*hash).key = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
+    }
 }
-unsafe fn php_hashcontext_free(mut obj: *mut zend_object) {
+fn php_hashcontext_free(mut obj: *mut zend_object) {
+    unsafe {
     php_hashcontext_dtor(obj);
     zend_object_std_dtor(obj);
+    }
 }
-unsafe fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object {
+fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object {
+    unsafe {
     let mut oldobj: *mut php_hashcontext_object = php_hashcontext_from_object(zobj);
     let mut znew: *mut zend_object = php_hashcontext_create((*zobj).ce as *mut zend_class_entry);
     let mut newobj: *mut php_hashcontext_object = php_hashcontext_from_object(znew);
@@ -3843,6 +3876,7 @@ unsafe fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object 
         );
     }
     return znew;
+    }
 }
 pub fn zim_HashContext___serialize(
     mut execute_data: *mut zend_execute_data,
@@ -7463,7 +7497,8 @@ pub fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
     );
     }
 }
-unsafe fn register_class_HashContext() -> *mut zend_class_entry {
+fn register_class_HashContext() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -7618,6 +7653,7 @@ unsafe fn register_class_HashContext() -> *mut zend_class_entry {
         ZEND_ACC_FINAL as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
     { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

@@ -1137,7 +1137,8 @@ pub static php_imagick_class_methods: php_zend_helpers::SyncStatic<*const zend_f
 pub static php_imagickkernel_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickKernel_methods as *const zend_function_entry
 });
-unsafe fn php_imagick_object_free_storage(mut object: *mut zend_object) {
+fn php_imagick_object_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_imagick_object = php_imagick_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
@@ -1149,8 +1150,10 @@ unsafe fn php_imagick_object_free_storage(mut object: *mut zend_object) {
         (*intern).magick_wand = DestroyMagickWand((*intern).magick_wand);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_imagickdraw_object_free_storage(mut object: *mut zend_object) {
+fn php_imagickdraw_object_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_imagickdraw_object = php_imagickdraw_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
@@ -1159,10 +1162,12 @@ unsafe fn php_imagickdraw_object_free_storage(mut object: *mut zend_object) {
         (*intern).drawing_wand = DestroyDrawingWand((*intern).drawing_wand);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_imagickpixeliterator_object_free_storage(
+fn php_imagickpixeliterator_object_free_storage(
     mut object: *mut zend_object,
 ) {
+    unsafe {
     let mut intern: *mut php_imagickpixeliterator_object = php_imagickpixeliterator_fetch_object(
         object,
     );
@@ -1173,8 +1178,10 @@ unsafe fn php_imagickpixeliterator_object_free_storage(
         (*intern).pixel_iterator = DestroyPixelIterator((*intern).pixel_iterator);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_imagickpixel_object_free_storage(mut object: *mut zend_object) {
+fn php_imagickpixel_object_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_imagickpixel_object = php_imagickpixel_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
@@ -1183,10 +1190,12 @@ unsafe fn php_imagickpixel_object_free_storage(mut object: *mut zend_object) {
         (*intern).pixel_wand = DestroyPixelWand((*intern).pixel_wand);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_imagickkernel_object_free_storage(
+fn php_imagickkernel_object_free_storage(
     mut object: *mut zend_object,
 ) {
+    unsafe {
     let mut intern: *mut php_imagickkernel_object = php_imagickkernel_fetch_object(
         object,
     );
@@ -1197,12 +1206,14 @@ unsafe fn php_imagickkernel_object_free_storage(
         (*intern).kernel_info = ::core::ptr::null_mut::<KernelInfo>();
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_imagick_object_new_ex(
+fn php_imagick_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagick_object,
     mut init_wand: zend_bool,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -1231,21 +1242,25 @@ unsafe fn php_imagick_object_new_ex(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn php_imagick_object_new(
+fn php_imagick_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return php_imagick_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagick_object>(),
         true,
     );
+    }
 }
-unsafe fn php_imagickdraw_object_new_ex(
+fn php_imagickdraw_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagickdraw_object,
     mut init_wand: zend_bool,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
@@ -1273,19 +1288,23 @@ unsafe fn php_imagickdraw_object_new_ex(
     }
     (*intern).zo.handlers = imagickdraw_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn php_imagickdraw_object_new(
+fn php_imagickdraw_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return php_imagickdraw_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagickdraw_object>(),
         true,
     );
+    }
 }
-unsafe fn php_imagickpixeliterator_object_new(
+fn php_imagickpixeliterator_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
@@ -1299,11 +1318,13 @@ unsafe fn php_imagickpixeliterator_object_new(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn php_imagickpixel_object_new_ex(
+fn php_imagickpixel_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagickpixel_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1320,19 +1341,23 @@ unsafe fn php_imagickpixel_object_new_ex(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn php_imagickpixel_object_new(
+fn php_imagickpixel_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return php_imagickpixel_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagickpixel_object>(),
     );
+    }
 }
-unsafe fn php_imagickkernel_object_new_ex(
+fn php_imagickkernel_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagickkernel_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -1348,14 +1373,17 @@ unsafe fn php_imagickkernel_object_new_ex(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
+    }
 }
-unsafe fn php_imagickkernel_object_new(
+fn php_imagickkernel_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return php_imagickkernel_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<*mut php_imagickkernel_object>(),
     );
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -1496,24 +1524,27 @@ pub extern "C" fn php_imagick_init_globals(
     (*imagick_globals_0).allow_zero_dimension_images = false;
     (*imagick_globals_0).shutdown_sleep_count = 10 as zend_long;
 }
-unsafe fn php_imagick_count_elements(
+fn php_imagick_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut intern: *mut php_imagick_object = php_imagick_fetch_object(object);
     if php_zend_type_core::ptr_is_present((*intern).magick_wand.is_null()) {
         *count = MagickGetNumberImages((*intern).magick_wand) as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_imagick_read_property(
+fn php_imagick_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -1617,10 +1648,12 @@ unsafe fn php_imagick_read_property(
         retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     return retval;
+    }
 }
-unsafe fn php_imagick_clone_imagick_object(
+fn php_imagick_clone_imagick_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut wand_copy: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut new_obj: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -1649,10 +1682,12 @@ unsafe fn php_imagick_clone_imagick_object(
         }
     }
     return new_zo;
+    }
 }
-unsafe fn php_imagick_clone_imagickdraw_object(
+fn php_imagick_clone_imagickdraw_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut wand_copy: *mut DrawingWand = ::core::ptr::null_mut::<DrawingWand>();
     let mut new_obj: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
@@ -1677,10 +1712,12 @@ unsafe fn php_imagick_clone_imagickdraw_object(
         php_imagick_replace_drawingwand(new_obj, wand_copy);
     }
     return new_zo;
+    }
 }
-unsafe fn php_imagick_clone_imagickpixel_object(
+fn php_imagick_clone_imagickpixel_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut wand_copy: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut new_obj: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
@@ -1706,10 +1743,12 @@ unsafe fn php_imagick_clone_imagickpixel_object(
         (*new_obj).initialized_via_iterator = false;
     }
     return new_zo;
+    }
 }
-unsafe fn php_imagick_clone_imagickkernel_object(
+fn php_imagick_clone_imagickkernel_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut kernel_info_copy: *mut KernelInfo = ::core::ptr::null_mut::<KernelInfo>();
     let mut new_obj: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
@@ -1736,8 +1775,10 @@ unsafe fn php_imagick_clone_imagickkernel_object(
         }
     }
     return new_zo;
+    }
 }
-unsafe fn checkImagickVersion() {
+fn checkImagickVersion() {
+    unsafe {
     let mut imagickVersion: size_t = MagickLibVersion as size_t;
     let mut imageMagickLibraryVersion: size_t = 0;
     GetMagickVersion(&raw mut imageMagickLibraryVersion);
@@ -1751,6 +1792,7 @@ unsafe fn checkImagickVersion() {
         imagickVersion as ::core::ffi::c_ulong,
         imageMagickLibraryVersion as ::core::ffi::c_ulong,
     );
+    }
 }
 pub fn zm_startup_imagick(
     mut type_0: ::core::ffi::c_int,
@@ -2453,11 +2495,12 @@ pub(crate) fn php_imagickpixeliterator_fetch_object(
 use php_zend_helpers::php_imagickkernel_fetch_object;
 
 #[inline(always)]
-unsafe fn smart_string_alloc(
+fn smart_string_alloc(
     mut str: *mut smart_string,
     mut len: size_t,
     mut persistent: bool,
 ) -> size_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*str).c.is_null())
         || (len >= (*str).a.wrapping_sub((*str).len)) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
@@ -2469,6 +2512,7 @@ unsafe fn smart_string_alloc(
         }
     }
     return (*str).len.wrapping_add(len);
+    }
 }
 use php_zend_helpers::smart_string_free_ex;
 

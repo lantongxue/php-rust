@@ -807,11 +807,12 @@ pub fn zim_ImagickPixel_clear(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn s_is_pixelwand_similar(
+fn s_is_pixelwand_similar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut use_quantum: zend_bool,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fuzz: ::core::ffi::c_double = 0.;
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
@@ -872,6 +873,7 @@ unsafe fn s_is_pixelwand_similar(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zim_ImagickPixel_isPixelSimilarQuantum(
     mut execute_data: *mut zend_execute_data,

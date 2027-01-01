@@ -23,7 +23,8 @@ pub type uint32_t = __uint32_t;
 pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 #[inline]
-unsafe fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
+fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
+    unsafe {
     a = _mm_or_si128(
         _mm_slli_epi16(a, 8 as ::core::ffi::c_int),
         _mm_srli_epi16(a, 8 as ::core::ffi::c_int),
@@ -43,6 +44,7 @@ unsafe fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
             | 1 as ::core::ffi::c_int,
     );
     return a;
+    }
 }
 static Krnd: php_zend_helpers::SyncStatic<[uint32_t; 64]> = php_zend_helpers::SyncStatic([
     0x428a2f98 as ::core::ffi::c_int as uint32_t,
@@ -111,7 +113,8 @@ static Krnd: php_zend_helpers::SyncStatic<[uint32_t; 64]> = php_zend_helpers::Sy
     0xc67178f2 as ::core::ffi::c_uint,
 ]);
 #[inline]
-unsafe fn s1_128_high(mut a: __m128i) -> __m128i {
+fn s1_128_high(mut a: __m128i) -> __m128i {
+    unsafe {
     let mut b: __m128i = _mm_setzero_si128();
     let mut c: __m128i = _mm_setzero_si128();
     b = _mm_shuffle_epi32(
@@ -135,9 +138,11 @@ unsafe fn s1_128_high(mut a: __m128i) -> __m128i {
     );
     c = _mm_slli_si128(c, 8 as ::core::ffi::c_int);
     return c;
+    }
 }
 #[inline]
-unsafe fn s1_128_low(mut a: __m128i) -> __m128i {
+fn s1_128_low(mut a: __m128i) -> __m128i {
+    unsafe {
     // Hand-written (round 14): c2rust dropped this function
     // (Unimplemented builtin __builtin_ia32_psrldqi128_byteshift).
     // Faithful port of ext/hash/hash_sha_sse2.c s1_128_low; the
@@ -150,14 +155,16 @@ unsafe fn s1_128_low(mut a: __m128i) -> __m128i {
     c = _mm_shuffle_epi32(c, 0x88);
     c = _mm_srli_si128(c, 8);
     return c;
+    }
 }
 #[inline]
-unsafe fn MSG4(
+fn MSG4(
     mut X0: __m128i,
     mut X1: __m128i,
     mut X2: __m128i,
     mut X3: __m128i,
 ) -> __m128i {
+    unsafe {
     let mut X4: __m128i = _mm_setzero_si128();
     let mut Xj_minus_seven: __m128i = _mm_setzero_si128();
     let mut Xj_minus_fifteen: __m128i = _mm_setzero_si128();
@@ -201,6 +208,7 @@ unsafe fn MSG4(
     X4 = _mm_add_epi32(X4, s1_128_low(X3));
     X4 = _mm_add_epi32(X4, s1_128_high(X4));
     return X4;
+    }
 }
 pub fn SHA256_Transform_sse2(
     mut state: *mut uint32_t,

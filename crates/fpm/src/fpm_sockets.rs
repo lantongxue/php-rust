@@ -246,11 +246,12 @@ pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
 #[inline]
-unsafe fn fpm_array_init(
+fn fpm_array_init(
     mut a: *mut fpm_array_s,
     mut sz: ::core::ffi::c_uint,
     mut initial_num: ::core::ffi::c_uint,
 ) -> *mut fpm_array_s {
+    unsafe {
     let mut allocated: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -270,24 +271,28 @@ unsafe fn fpm_array_init(
     (*a).allocated = initial_num as size_t;
     (*a).used = 0 as size_t;
     return a;
+    }
 }
 #[inline]
-unsafe fn fpm_array_item(
+fn fpm_array_item(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     ret = ((*a).data as *mut ::core::ffi::c_char)
         .offset((*a).sz.wrapping_mul(n as size_t) as isize);
     return ret as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn fpm_array_item_remove(
+fn fpm_array_item_remove(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     if (n as size_t) < (*a).used.wrapping_sub(1 as size_t) {
         let mut last: *mut ::core::ffi::c_void = fpm_array_item(
@@ -300,11 +305,13 @@ unsafe fn fpm_array_item_remove(
     }
     (*a).used = (*a).used.wrapping_sub(1);
     return ret;
+    }
 }
 #[inline]
-unsafe fn fpm_array_push(
+fn fpm_array_push(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -328,14 +335,17 @@ unsafe fn fpm_array_push(
     ret = fpm_array_item(a, (*a).used as ::core::ffi::c_uint);
     (*a).used = (*a).used.wrapping_add(1);
     return ret;
+    }
 }
 #[inline]
-unsafe fn fpm_array_free(mut a: *mut fpm_array_s) {
+fn fpm_array_free(mut a: *mut fpm_array_s) {
+    unsafe {
     free((*a).data);
     (*a).data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     (*a).sz = 0 as size_t;
     (*a).allocated = 0 as size_t;
     (*a).used = (*a).allocated;
+    }
 }
 pub const FPM_SCOREBOARD_ACTION_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static sockets_list: php_zend_helpers::SyncCell<fpm_array_s> = php_zend_helpers::SyncCell::new(fpm_array_s {
@@ -345,11 +355,12 @@ static sockets_list: php_zend_helpers::SyncCell<fpm_array_s> = php_zend_helpers:
     allocated: 0,
 });
 #[inline]
-unsafe fn fpm_sockets_get_env_name(
+fn fpm_sockets_get_env_name(
     mut envname: *mut ::core::ffi::c_char,
     mut envname_length: size_t,
     mut idx: ::core::ffi::c_uint,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(idx) {
         strcpy(envname, b"FPM_SOCKETS\0" as *const u8 as *const ::core::ffi::c_char);
     } else {
@@ -360,11 +371,13 @@ unsafe fn fpm_sockets_get_env_name(
             idx,
         );
     };
+    }
 }
-unsafe fn fpm_sockets_cleanup(
+fn fpm_sockets_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut socket_set_count: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut socket_set: [::core::ffi::c_uint; 256] = [0; 256];
@@ -487,28 +500,34 @@ unsafe fn fpm_sockets_cleanup(
         free(env_value as *mut ::core::ffi::c_void);
     }
     fpm_array_free(sockets_list.as_ptr());
+    }
 }
-unsafe fn fpm_get_in_addr(mut sa: *mut sockaddr) -> *mut ::core::ffi::c_void {
+fn fpm_get_in_addr(mut sa: *mut sockaddr) -> *mut ::core::ffi::c_void {
+    unsafe {
     if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
         return &raw mut (*(sa as *mut sockaddr_in)).sin_addr as *mut ::core::ffi::c_void;
     }
     return &raw mut (*(sa as *mut sockaddr_in6)).sin6_addr as *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn fpm_get_in_port(mut sa: *mut sockaddr) -> ::core::ffi::c_int {
+fn fpm_get_in_port(mut sa: *mut sockaddr) -> ::core::ffi::c_int {
+    unsafe {
     if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
         return __bswap_16((*(sa as *mut sockaddr_in)).sin_port as __uint16_t)
             as ::core::ffi::c_int;
     }
     return __bswap_16((*(sa as *mut sockaddr_in6)).sin6_port as __uint16_t)
         as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_sockets_hash_op(
+fn fpm_sockets_hash_op(
     mut sock: ::core::ffi::c_int,
     mut sa: *mut sockaddr,
     mut key: *mut ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
     mut op: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     if php_zend_type_core::ptr_is_absent(key.is_null()) {
         match type_0 {
@@ -592,12 +611,14 @@ unsafe fn fpm_sockets_hash_op(
         _ => {}
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn fpm_sockets_new_listening_socket(
+fn fpm_sockets_new_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
     mut sa: *mut sockaddr,
     mut socklen: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut flags: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut sock: ::core::ffi::c_int = 0;
     let mut saved_umask: mode_t = 0 as mode_t;
@@ -711,12 +732,14 @@ unsafe fn fpm_sockets_new_listening_socket(
         return -(1 as ::core::ffi::c_int);
     }
     return sock;
+    }
 }
-unsafe fn fpm_sockets_get_listening_socket(
+fn fpm_sockets_get_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
     mut sa: *mut sockaddr,
     mut socklen: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sock: ::core::ffi::c_int = 0;
     sock = fpm_sockets_hash_op(
         0 as ::core::ffi::c_int,
@@ -737,6 +760,7 @@ unsafe fn fpm_sockets_get_listening_socket(
         FPM_STORE_USE_SOCKET as ::core::ffi::c_int,
     );
     return sock;
+    }
 }
 pub fn fpm_sockets_domain_from_address(
     mut address: *mut ::core::ffi::c_char,
@@ -754,11 +778,12 @@ pub fn fpm_sockets_domain_from_address(
     return FPM_AF_UNIX;
     }
 }
-unsafe fn fpm_socket_af_inet_socket_by_addr(
+fn fpm_socket_af_inet_socket_by_addr(
     mut wp: *mut fpm_worker_pool_s,
     mut addr: *const ::core::ffi::c_char,
     mut port: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut hints: addrinfo = addrinfo {
         ai_flags: 0,
         ai_family: 0,
@@ -835,10 +860,12 @@ unsafe fn fpm_socket_af_inet_socket_by_addr(
     }
     freeaddrinfo(servinfo);
     return sock;
+    }
 }
-unsafe fn fpm_socket_af_inet_listening_socket(
+fn fpm_socket_af_inet_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut dup_address: *mut ::core::ffi::c_char = strdup(
         (*(*wp).config).listen_address,
     );
@@ -916,10 +943,12 @@ unsafe fn fpm_socket_af_inet_listening_socket(
     }
     free(dup_address as *mut ::core::ffi::c_void);
     return sock;
+    }
 }
-unsafe fn fpm_socket_af_unix_listening_socket(
+fn fpm_socket_af_unix_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sa_un: sockaddr_un = sockaddr_un {
         sun_family: 0,
         sun_path: [0; 108],
@@ -958,6 +987,7 @@ unsafe fn fpm_socket_af_unix_listening_socket(
         &raw mut sa_un as *mut sockaddr,
         ::core::mem::size_of::<sockaddr_un>() as ::core::ffi::c_int,
     );
+    }
 }
 pub fn fpm_sockets_init_main() -> ::core::ffi::c_int {
     unsafe {

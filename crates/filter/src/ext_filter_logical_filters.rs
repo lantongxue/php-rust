@@ -396,11 +396,12 @@ pub const FILTER_FLAG_HOSTNAME: ::core::ffi::c_int = 0x100000 as ::core::ffi::c_
 pub const FILTER_FLAG_EMAIL_UNICODE: ::core::ffi::c_int = 0x100000 as ::core::ffi::c_int;
 pub const FORMAT_IPV4: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const FORMAT_IPV6: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-unsafe fn php_filter_parse_int(
+fn php_filter_parse_int(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
 ) -> bool {
+    unsafe {
     let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
     match crate::validate_core::parse_int(src) {
         Some(v) => {
@@ -409,12 +410,14 @@ unsafe fn php_filter_parse_int(
         }
         None => false_0 != 0,
     }
+    }
 }
-unsafe fn php_filter_parse_octal(
+fn php_filter_parse_octal(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
 ) -> bool {
+    unsafe {
     let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
     match crate::validate_core::parse_octal(src) {
         Some(v) => {
@@ -423,12 +426,14 @@ unsafe fn php_filter_parse_octal(
         }
         None => false_0 != 0,
     }
+    }
 }
-unsafe fn php_filter_parse_hex(
+fn php_filter_parse_hex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
 ) -> bool {
+    unsafe {
     let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
     match crate::validate_core::parse_hex(src) {
         Some(v) => {
@@ -436,6 +441,7 @@ unsafe fn php_filter_parse_hex(
             true_0 != 0
         }
         None => false_0 != 0,
+    }
     }
 }
 pub fn php_filter_int(
@@ -1207,10 +1213,11 @@ pub fn php_filter_validate_regexp(
     return SUCCESS;
     }
 }
-unsafe fn php_filter_validate_domain_ex(
+fn php_filter_validate_domain_ex(
     mut domain: *const zend_string,
     mut flags: zend_long,
 ) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(
         &raw const (*domain).val as *const u8,
         (*domain).len,
@@ -1225,6 +1232,7 @@ unsafe fn php_filter_validate_domain_ex(
                 != 0
         },
     )
+    }
 }
 pub fn php_filter_validate_domain(
     mut value: *mut zval,
@@ -1252,7 +1260,8 @@ pub fn php_filter_validate_domain(
     return SUCCESS;
     }
 }
-unsafe fn is_userinfo_valid(mut str: *const zend_string) -> bool {
+fn is_userinfo_valid(mut str: *const zend_string) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(
         &raw const (*str).val as *const u8,
         (*str).len,
@@ -1267,10 +1276,12 @@ unsafe fn is_userinfo_valid(mut str: *const zend_string) -> bool {
         pred(_ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort),
         pred(_ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort),
     )
+    }
 }
-unsafe fn php_filter_is_valid_ipv6_hostname(
+fn php_filter_is_valid_ipv6_hostname(
     mut s: *const zend_string,
 ) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(
         &raw const (*s).val as *const u8,
         (*s).len,
@@ -1282,6 +1293,7 @@ unsafe fn php_filter_is_valid_ipv6_hostname(
             ::core::ptr::null_mut::<::core::ffi::c_int>(),
         ),
         None => false,
+    }
     }
 }
 pub fn php_filter_validate_url(
@@ -1535,20 +1547,23 @@ pub fn php_filter_validate_email(
     return SUCCESS;
     }
 }
-unsafe fn _php_filter_validate_ipv4(
+fn _php_filter_validate_ipv4(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ip: *mut ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(str as *const u8, str_len);
     let out = ::core::slice::from_raw_parts_mut(ip, 4);
     crate::validate_core::validate_ipv4(slice, out)
+    }
 }
-unsafe fn _php_filter_validate_ipv6(
+fn _php_filter_validate_ipv6(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ip: *mut ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(str as *const u8, str_len);
     let out = if php_zend_type_core::ptr_is_absent(ip.is_null()) {
         None
@@ -1556,32 +1571,37 @@ unsafe fn _php_filter_validate_ipv6(
         Some(&mut *(ip as *mut [::core::ffi::c_int; 8]))
     };
     crate::validate_core::validate_ipv6(slice, out)
+    }
 }
-unsafe fn ipv4_get_status_flags(
+fn ipv4_get_status_flags(
     mut ip: *const ::core::ffi::c_int,
     mut global: *mut bool,
     mut reserved: *mut bool,
     mut private: *mut bool,
 ) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(ip, 4);
     let (g, r, p, ret) = crate::validate_core::ipv4_status_flags(slice);
     *global = g;
     *reserved = r;
     *private = p;
     ret
+    }
 }
-unsafe fn ipv6_get_status_flags(
+fn ipv6_get_status_flags(
     mut ip: *const ::core::ffi::c_int,
     mut global: *mut bool,
     mut reserved: *mut bool,
     mut private: *mut bool,
 ) -> bool {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(ip, 8);
     let (g, r, p, ret) = crate::validate_core::ipv6_status_flags(slice);
     *global = g;
     *reserved = r;
     *private = p;
     ret
+    }
 }
 pub fn php_filter_validate_ip(
     mut value: *mut zval,

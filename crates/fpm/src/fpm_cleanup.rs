@@ -66,27 +66,32 @@ pub fn fpm_cleanups_run(mut type_0: ::core::ffi::c_int) {
     }
 }
 #[inline]
-pub(crate) unsafe fn fpm_array_item(
+pub(crate) fn fpm_array_item(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     ret = ((*a).data as *mut ::core::ffi::c_char)
         .offset((*a).sz.wrapping_mul(n as size_t) as isize);
     return ret as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn fpm_array_item_last(
+fn fpm_array_item_last(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return fpm_array_item(a, (*a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint);
+    }
 }
 #[inline]
-pub(crate) unsafe fn fpm_array_push(
+pub(crate) fn fpm_array_push(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -110,12 +115,15 @@ pub(crate) unsafe fn fpm_array_push(
     ret = fpm_array_item(a, (*a).used as ::core::ffi::c_uint);
     (*a).used = (*a).used.wrapping_add(1);
     return ret;
+    }
 }
 #[inline]
-pub(crate) unsafe fn fpm_array_free(mut a: *mut fpm_array_s) {
+pub(crate) fn fpm_array_free(mut a: *mut fpm_array_s) {
+    unsafe {
     free((*a).data);
     (*a).data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     (*a).sz = 0 as size_t;
     (*a).allocated = 0 as size_t;
     (*a).used = (*a).allocated;
+    }
 }

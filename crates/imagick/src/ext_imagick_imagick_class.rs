@@ -12935,11 +12935,12 @@ pub fn zim_Imagick_sepiaToneImage(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn s_set_image_bias(
+fn s_set_image_bias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut use_quantum: zend_bool,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12983,6 +12984,7 @@ unsafe fn s_set_image_bias(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zim_Imagick_setImageBiasQuantum(
     mut execute_data: *mut zend_execute_data,
@@ -17045,13 +17047,14 @@ pub fn zim_Imagick_getNumberImages(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe fn s_resize_bounding_box(
+fn s_resize_bounding_box(
     mut magick_wand: *mut MagickWand,
     mut box_width: zend_long,
     mut box_height: zend_long,
     mut fill: zend_bool,
     mut legacy: zend_bool,
 ) -> zend_bool {
+    unsafe {
     let mut new_width: zend_long = 0;
     let mut new_height: zend_long = 0;
     let mut extent_x: zend_long = 0;
@@ -17097,6 +17100,7 @@ unsafe fn s_resize_bounding_box(
         return false;
     }
     return true;
+    }
 }
 pub fn zim_Imagick_thumbnailImage(
     mut execute_data: *mut zend_execute_data,
@@ -17188,16 +17192,18 @@ pub fn zim_Imagick_thumbnailImage(
     }
 }
 #[inline]
-unsafe fn im_round_helper_class(
+fn im_round_helper_class(
     mut value: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     if value >= 0.0f64 {
         return floor(value + 0.5f64)
     } else {
         return ceil(value - 0.5f64)
     };
+    }
 }
-unsafe fn s_calculate_crop(
+fn s_calculate_crop(
     mut orig_width: zend_long,
     mut orig_height: zend_long,
     mut desired_width: zend_long,
@@ -17208,6 +17214,7 @@ unsafe fn s_calculate_crop(
     mut offset_y: *mut zend_long,
     mut legacy: zend_bool,
 ) {
+    unsafe {
     let mut ratio_x: ::core::ffi::c_double = 0.;
     let mut ratio_y: ::core::ffi::c_double = 0.;
     let mut temp_new_width: ::core::ffi::c_long = 0;
@@ -17243,6 +17250,7 @@ unsafe fn s_calculate_crop(
         as ::core::ffi::c_long as zend_long;
     *offset_y = ((temp_new_height as zend_long - desired_height) / 2 as zend_long)
         as ::core::ffi::c_long as zend_long;
+    }
 }
 pub fn zim_Imagick_calculateCrop(
     mut execute_data: *mut zend_execute_data,
@@ -17324,12 +17332,13 @@ pub fn zim_Imagick_calculateCrop(
     );
     }
 }
-unsafe fn s_crop_thumbnail_image(
+fn s_crop_thumbnail_image(
     mut magick_wand: *mut MagickWand,
     mut desired_width: zend_long,
     mut desired_height: zend_long,
     mut legacy: zend_bool,
 ) -> zend_bool {
+    unsafe {
     let mut offset_x: zend_long = 0 as zend_long;
     let mut offset_y: zend_long = 0 as zend_long;
     let mut new_width: zend_long = 0;
@@ -17380,6 +17389,7 @@ unsafe fn s_crop_thumbnail_image(
         0 as ssize_t,
     );
     return true;
+    }
 }
 pub fn zim_Imagick_cropThumbnailImage(
     mut execute_data: *mut zend_execute_data,
@@ -18004,7 +18014,8 @@ pub fn zim_Imagick_getImageSize(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
+fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
+    unsafe {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -18015,6 +18026,7 @@ unsafe fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
         MagickRelinquishMemory(buffer as *mut ::core::ffi::c_void);
     }
     return ret;
+    }
 }
 pub fn zim_Imagick_getImageBlob(
     mut execute_data: *mut zend_execute_data,
@@ -18308,11 +18320,12 @@ pub fn zim_Imagick_getImageMimeType(
     }
     }
 }
-unsafe fn s_add_assoc_str(
+fn s_add_assoc_str(
     mut array: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     add_assoc_string(
         array,
         key,
@@ -18322,11 +18335,13 @@ unsafe fn s_add_assoc_str(
             b"\0" as *const u8 as *const ::core::ffi::c_char
         }) as *mut ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn s_add_named_strings(
+fn s_add_named_strings(
     mut array: *mut zval,
     mut haystack: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut found: ::core::ffi::c_uint = 0;
     let mut last_ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -18405,6 +18420,7 @@ unsafe fn s_add_named_strings(
         );
     }
     _efree(buffer as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zim_Imagick_identifyImage(
     mut execute_data: *mut zend_execute_data,
@@ -24707,10 +24723,11 @@ pub fn zim_Imagick_brightnessContrastImage(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_imagick_getKernelInfo(
+fn php_imagick_getKernelInfo(
     mut color_matrix: *const ::core::ffi::c_double,
     order: size_t,
 ) -> *mut KernelInfo {
+    unsafe {
     let mut kernel_info: *mut KernelInfo = ::core::ptr::null_mut::<KernelInfo>();
     kernel_info = AcquireKernelInfo(::core::ptr::null::<::core::ffi::c_char>());
     if php_zend_type_core::ptr_is_absent(kernel_info.is_null()) {
@@ -24730,6 +24747,7 @@ unsafe fn php_imagick_getKernelInfo(
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_double>() as size_t),
     );
     return kernel_info;
+    }
 }
 pub fn zim_Imagick_colorMatrixImage(
     mut execute_data: *mut zend_execute_data,

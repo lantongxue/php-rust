@@ -613,22 +613,28 @@ pub const PHP_INI_STAGE_HTACCESS: ::core::ffi::c_int = ZEND_INI_STAGE_HTACCESS;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const SAPI_HEADER_SENT_SUCCESSFULLY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_ini_builder_init(mut b: *mut php_ini_builder) {
+fn php_ini_builder_init(mut b: *mut php_ini_builder) {
+    unsafe {
     (*b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*b).length = 0 as size_t;
+    }
 }
 #[inline]
-unsafe fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
+fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
+    unsafe {
     free((*b).value as *mut ::core::ffi::c_void);
+    }
 }
 #[inline]
-unsafe fn php_ini_builder_finish(
+fn php_ini_builder_finish(
     mut b: *mut php_ini_builder,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*b).value.is_null()) {
         *(*b).value.offset((*b).length as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
     return (*b).value;
+    }
 }
 pub const ZEND_INI_SCANNER_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1167,12 +1173,14 @@ static mut OPTIONS: [opt_struct; 18] = [
         opt_name: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     },
 ];
-unsafe fn user_config_cache_entry_dtor(mut el: *mut zval) {
+fn user_config_cache_entry_dtor(mut el: *mut zval) {
+    unsafe {
     let mut entry: *mut user_config_cache_entry = (*el).value.ptr
         as *mut user_config_cache_entry;
     zend_hash_destroy((*entry).user_config);
     free((*entry).user_config as *mut ::core::ffi::c_void);
     free(entry as *mut ::core::ffi::c_void);
+    }
 }
 static php_cgi_globals: php_zend_helpers::SyncCell<php_cgi_globals_struct> = php_zend_helpers::SyncCell::new(_php_cgi_globals_struct {
     rfc2616_headers: false,
@@ -1209,16 +1217,19 @@ static php_cgi_globals: php_zend_helpers::SyncCell<php_cgi_globals_struct> = php
     error_header: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     fpm_config: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 });
-unsafe fn module_name_cmp(
+fn module_name_cmp(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return strcasecmp(
         (*((*f).val.value.ptr as *mut zend_module_entry)).name,
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,
     );
+    }
 }
-unsafe fn print_modules() {
+fn print_modules() {
+    unsafe {
     let mut sorted_registry: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -1288,21 +1299,27 @@ unsafe fn print_modules() {
         _p = _p.offset(1);
     }
     zend_hash_destroy(&raw mut sorted_registry);
+    }
 }
-unsafe fn print_extension_info(mut ext: *mut zend_extension) {
+fn print_extension_info(mut ext: *mut zend_extension) {
+    unsafe {
     php_printf(b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, (*ext).name);
+    }
 }
-unsafe fn extension_name_cmp(
+fn extension_name_cmp(
     mut f: *mut *const zend_llist_element,
     mut s: *mut *const zend_llist_element,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fe: *mut zend_extension = &raw const (**f).data as *const ::core::ffi::c_char
         as *mut zend_extension;
     let mut se: *mut zend_extension = &raw const (**s).data as *const ::core::ffi::c_char
         as *mut zend_extension;
     return strcmp((*fe).name, (*se).name);
+    }
 }
-unsafe fn print_extensions() {
+fn print_extensions() {
+    unsafe {
     let mut sorted_exts: zend_llist = _zend_llist {
         head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
         tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
@@ -1330,12 +1347,14 @@ unsafe fn print_extensions() {
         >(Some(print_extension_info)),
     );
     zend_llist_destroy(&raw mut sorted_exts);
+    }
 }
 #[inline]
-unsafe fn sapi_cgibin_single_write(
+fn sapi_cgibin_single_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: uint32_t,
 ) -> size_t {
+    unsafe {
     let mut ret: ssize_t = 0;
     if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
         let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
@@ -1352,11 +1371,13 @@ unsafe fn sapi_cgibin_single_write(
         return 0 as size_t;
     }
     return ret as size_t;
+    }
 }
-unsafe fn sapi_cgibin_ub_write(
+fn sapi_cgibin_ub_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
+    unsafe {
     let mut ptr: *const ::core::ffi::c_char = str;
     let mut remaining: uint32_t = str_length as uint32_t;
     let mut ret: size_t = 0;
@@ -1370,8 +1391,10 @@ unsafe fn sapi_cgibin_ub_write(
         remaining = (remaining as size_t).wrapping_sub(ret) as uint32_t as uint32_t;
     }
     return str_length;
+    }
 }
-unsafe fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
+fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
         let mut request: *mut fcgi_request = server_context as *mut fcgi_request;
         if php_zend_type_core::value_is_zero(parent) && php_zend_type_core::ptr_is_present(request.is_null()) {
@@ -1385,11 +1408,13 @@ unsafe fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
     if fflush(stdout) == EOF {
         php_handle_aborted_connection();
     }
+    }
 }
 pub const SAPI_CGI_MAX_HEADER_LENGTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
-unsafe fn sapi_cgi_send_headers(
+fn sapi_cgi_send_headers(
     mut sapi_headers: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
     let mut h: *mut sapi_header_struct = ::core::ptr::null_mut::<sapi_header_struct>();
     let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
@@ -1574,6 +1599,7 @@ unsafe fn sapi_cgi_send_headers(
         2 as size_t,
     );
     return SAPI_HEADER_SENT_SUCCESSFULLY;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_log(
@@ -1591,10 +1617,11 @@ pub unsafe extern "C" fn fcgi_log(
         args_0.as_va_list(),
     );
 }
-unsafe fn sapi_cgi_read_post(
+fn sapi_cgi_read_post(
     mut buffer: *mut ::core::ffi::c_char,
     mut count_bytes: size_t,
 ) -> size_t {
+    unsafe {
     let mut read_bytes: uint32_t = 0 as uint32_t;
     let mut tmp_read_bytes: ::core::ffi::c_int = 0;
     let mut remaining: size_t = ((*sapi_globals.as_ptr()).request_info.content_length
@@ -1677,19 +1704,23 @@ unsafe fn sapi_cgi_read_post(
         read_bytes = read_bytes.wrapping_add(tmp_read_bytes as uint32_t);
     }
     return read_bytes as size_t;
+    }
 }
-unsafe fn sapi_cgibin_getenv(
+fn sapi_cgibin_getenv(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
         let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
             as *mut fcgi_request;
         return fcgi_getenv(request, name, name_len as ::core::ffi::c_int);
     }
     return getenv(name);
+    }
 }
-unsafe fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
+fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
     return fcgi_quick_getenv(
@@ -1724,14 +1755,16 @@ unsafe fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
                 .wrapping_sub(1 as usize)
         }) as ::core::ffi::c_uint,
     );
+    }
 }
-unsafe fn cgi_php_load_env_var(
+fn cgi_php_load_env_var(
     mut var: *const ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_uint,
     mut val: *mut ::core::ffi::c_char,
     mut val_len: ::core::ffi::c_uint,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut array_ptr: *mut zval = arg as *mut zval;
     let mut filter_arg: ::core::ffi::c_int = if (*array_ptr).value.arr
         == (*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr
@@ -1749,18 +1782,22 @@ unsafe fn cgi_php_load_env_var(
     {
         php_register_variable_safe(var, val, new_val_len, array_ptr);
     }
+    }
 }
-unsafe fn cgi_php_load_env_var_unfilterd(
+fn cgi_php_load_env_var_unfilterd(
     mut var: *const ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_uint,
     mut val: *mut ::core::ffi::c_char,
     mut val_len: ::core::ffi::c_uint,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut array_ptr: *mut zval = arg as *mut zval;
     php_register_variable_safe(var, val, val_len as size_t, array_ptr);
+    }
 }
-unsafe fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
+fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
+    unsafe {
     php_php_import_environment_variables.get().expect("non-null function pointer")(array_ptr);
     let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
@@ -1772,8 +1809,10 @@ unsafe fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
         ),
         array_ptr,
     );
+    }
 }
-unsafe fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
+fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
+    unsafe {
     let mut request: *mut fcgi_request = ::core::ptr::null_mut::<fcgi_request>();
     if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
             .offset(4 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
@@ -1808,8 +1847,10 @@ unsafe fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
         ),
         array_ptr,
     );
+    }
 }
-unsafe fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
+fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
+    unsafe {
     let mut php_self_len: size_t = 0;
     let mut php_self: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1966,12 +2007,14 @@ unsafe fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
             );
         }
     };
+    }
 }
-unsafe fn sapi_cgi_log_fastcgi(
+fn sapi_cgi_log_fastcgi(
     mut level: ::core::ffi::c_int,
     mut message: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) {
+    unsafe {
     let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
     if php_zend_type_core::value_is_nonzero((*php_cgi_globals.as_ptr()).fcgi_logging as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(request.is_null())
@@ -1993,11 +2036,13 @@ unsafe fn sapi_cgi_log_fastcgi(
             php_handle_aborted_connection();
         }
     }
+    }
 }
-unsafe fn sapi_cgi_log_message(
+fn sapi_cgi_log_message(
     mut message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
 ) {
+    unsafe {
     zlog_msg_ex(
         b"sapi_cgi_log_message\0" as *const u8 as *const ::core::ffi::c_char,
         631 as ::core::ffi::c_int,
@@ -2005,13 +2050,15 @@ unsafe fn sapi_cgi_log_message(
         b"PHP message: \0" as *const u8 as *const ::core::ffi::c_char,
         message,
     );
+    }
 }
-unsafe fn php_cgi_ini_activate_user_config(
+fn php_cgi_ini_activate_user_config(
     mut path: *mut ::core::ffi::c_char,
     mut path_len: ::core::ffi::c_int,
     mut doc_root: *const ::core::ffi::c_char,
     mut doc_root_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2311,8 +2358,10 @@ unsafe fn php_cgi_ini_activate_user_config(
         PHP_INI_PERDIR,
         PHP_INI_STAGE_HTACCESS,
     );
+    }
 }
-unsafe fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
+fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
+    unsafe {
     let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
     let mut path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2527,11 +2576,13 @@ unsafe fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
         _efree(path as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 fn sapi_cgi_activate() -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
+fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
+    unsafe {
     if (*sapi_globals.as_ptr()).sapi_started {
         if php_zend_type_core::value_is_zero(parent)
             && fcgi_finish_request(
@@ -2543,14 +2594,17 @@ unsafe fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_cgi_startup(
+fn php_cgi_startup(
     mut sapi_module_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
+    unsafe {
     php_c2rust_main::main_main::php_register_internal_extensions_func
         .set(Some(php_sapi::internal_extensions::php_register_internal_extensions));
     return php_module_startup(sapi_module_0, cgi_module_entry.as_ptr())
         as ::core::ffi::c_int;
+    }
 }
 static cgi_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
     _sapi_module_struct {
@@ -2631,7 +2685,8 @@ static cgi_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zen
         pre_request_init: None,
     }
 });
-unsafe fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
+fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut prog: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2648,10 +2703,12 @@ unsafe fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
         prog,
         PHP_PREFIX.as_ptr(),
     );
+    }
 }
-unsafe fn is_valid_path(
+fn is_valid_path(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_absent(path.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -2688,8 +2745,10 @@ unsafe fn is_valid_path(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn init_request_info() {
+fn init_request_info() {
+    unsafe {
     let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
     let mut env_script_filename: *mut ::core::ffi::c_char = fcgi_quick_getenv(
@@ -4982,12 +5041,14 @@ unsafe fn init_request_info() {
         );
         _efree(tmp_0 as *mut ::core::ffi::c_void);
     }
+    }
 }
 pub const APACHE_PROXY_FCGI_PREFIX: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"proxy:fcgi://\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const APACHE_PROXY_BALANCER_PREFIX: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"proxy:balancer://\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn fpm_init_request(
+fn fpm_init_request(
     mut listen_fd: ::core::ffi::c_int,
 ) -> *mut fcgi_request {
+    unsafe {
     let mut req: *mut fcgi_request = fcgi_init_request(
         listen_fd,
         Some(fpm_request_accepting),
@@ -4995,14 +5056,16 @@ unsafe fn fpm_init_request(
         Some(fpm_request_finished),
     );
     return req;
+    }
 }
-unsafe fn fastcgi_ini_parser(
+fn fastcgi_ini_parser(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
     mut callback_type: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut mode: *mut ::core::ffi::c_int = arg as *mut ::core::ffi::c_int;
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -5065,6 +5128,7 @@ unsafe fn fastcgi_ini_parser(
                 as *const ::core::ffi::c_char,
             key,
         );
+    }
     }
 }
 static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_zend_helpers::SyncStatic([
@@ -5240,9 +5304,10 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
             modifiable: 0 as uint8_t,
         },
     ]);
-unsafe fn php_cgi_globals_ctor(
+fn php_cgi_globals_ctor(
     mut php_cgi_globals_0: *mut php_cgi_globals_struct,
 ) {
+    unsafe {
     (*php_cgi_globals_0).rfc2616_headers = false;
     (*php_cgi_globals_0).nph = false;
     (*php_cgi_globals_0).fix_pathinfo = true;
@@ -5258,11 +5323,13 @@ unsafe fn php_cgi_globals_ctor(
     );
     (*php_cgi_globals_0).error_header = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*php_cgi_globals_0).fpm_config = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn zm_startup_cgi(
+fn zm_startup_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_cgi_globals_ctor(php_cgi_globals.as_ptr());
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
@@ -5270,16 +5337,20 @@ unsafe fn zm_startup_cgi(
         type_0,
     );
     return SUCCESS;
+    }
 }
-unsafe fn zm_shutdown_cgi(
+fn zm_shutdown_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(&raw mut (*php_cgi_globals.as_ptr()).user_config_cache);
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-unsafe fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
+fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -5288,6 +5359,7 @@ unsafe fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub fn zif_fastcgi_finish_request(
     mut execute_data: *mut zend_execute_data,
@@ -5418,10 +5490,11 @@ static cgi_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zen
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn main_0(
+fn main_0(
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: fpm_init_return_status = FPM_INIT_ERROR;
     let mut current_block: u64;
     let mut exit_status: ::core::ffi::c_int = FPM_EXIT_OK;
@@ -5985,6 +6058,7 @@ unsafe fn main_0(
         sapi_shutdown();
     }
     return exit_status;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

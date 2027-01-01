@@ -40,7 +40,8 @@ fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     return n;
 }
 #[inline]
-unsafe fn lexbor_diyfp_2d(mut v: lexbor_diyfp_t) -> ::core::ffi::c_double {
+fn lexbor_diyfp_2d(mut v: lexbor_diyfp_t) -> ::core::ffi::c_double {
+    unsafe {
     let mut exp: ::core::ffi::c_int = 0;
     let mut significand: uint64_t = 0;
     let mut biased_exp: uint64_t = 0;
@@ -73,6 +74,7 @@ unsafe fn lexbor_diyfp_2d(mut v: lexbor_diyfp_t) -> ::core::ffi::c_double {
     u.u64_0 = significand & LEXBOR_DBL_SIGNIFICAND_MASK
         | biased_exp << LEXBOR_DBL_SIGNIFICAND_SIZE;
     return u.d;
+    }
 }
 #[inline]
 fn lexbor_diyfp_shift_left(
@@ -146,11 +148,12 @@ pub const LEXBOR_DENOM_LOG: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const LEXBOR_DENOM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << LEXBOR_DENOM_LOG;
 #[inline]
-unsafe fn lexbor_strtod_read_uint64(
+fn lexbor_strtod_read_uint64(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut ndigits: *mut size_t,
 ) -> uint64_t {
+    unsafe {
     let mut d: lxb_char_t = 0;
     let mut value: uint64_t = 0;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -171,12 +174,14 @@ unsafe fn lexbor_strtod_read_uint64(
     }
     *ndigits = p.offset_from(start) as ::core::ffi::c_long as size_t;
     return value;
+    }
 }
-unsafe fn lexbor_strtod_diyfp_read(
+fn lexbor_strtod_diyfp_read(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut remaining: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
+    unsafe {
     let mut read: size_t = 0;
     let mut significand: uint64_t = 0;
     significand = lexbor_strtod_read_uint64(start, length, &raw mut read);
@@ -190,6 +195,7 @@ unsafe fn lexbor_strtod_diyfp_read(
         significand: significand,
         exp: 0 as ::core::ffi::c_int,
     };
+    }
 }
 #[inline]
 fn lexbor_strtod_adjust_pow10(
@@ -272,11 +278,12 @@ fn lexbor_strtod_diyfp_sgnd_size(
     }
     return order - LEXBOR_DBL_EXPONENT_DENORMAL;
 }
-unsafe fn lexbor_strtod_diyfp_strtod(
+fn lexbor_strtod_diyfp_strtod(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut exp: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut magnitude: ::core::ffi::c_int = 0;
     let mut prec_digits: ::core::ffi::c_int = 0;
     let mut remaining: ::core::ffi::c_int = 0;
@@ -358,6 +365,7 @@ unsafe fn lexbor_strtod_diyfp_strtod(
         rounded.significand = rounded.significand.wrapping_add(1);
     }
     return lexbor_diyfp_2d(rounded);
+    }
 }
 pub fn lexbor_strtod_internal(
     mut start: *const lxb_char_t,

@@ -100,25 +100,30 @@ static children_bury_timer: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_h
     index: 0,
     which: 0,
 });
-unsafe fn fpm_event_cleanup(
+fn fpm_event_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     fpm_event_queue_destroy(fpm_event_queue_timer.as_ptr());
     fpm_event_queue_destroy(fpm_event_queue_fd.as_ptr());
+    }
 }
-unsafe fn fpm_postponed_children_bury(
+fn fpm_postponed_children_bury(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     fpm_children_bury();
+    }
 }
-unsafe fn fpm_got_signal(
+fn fpm_got_signal(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut c: ::core::ffi::c_char = 0;
     let mut res: ::core::ffi::c_int = 0;
     let mut ret: ::core::ffi::c_int = 0;
@@ -291,11 +296,13 @@ unsafe fn fpm_got_signal(
             break;
         }
     };
+    }
 }
-unsafe fn fpm_event_queue_isset(
+fn fpm_event_queue_isset(
     mut queue: *mut fpm_event_queue_s,
     mut ev: *mut fpm_event_s,
 ) -> *mut fpm_event_s {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) {
         return ::core::ptr::null_mut::<fpm_event_s>();
     }
@@ -306,11 +313,13 @@ unsafe fn fpm_event_queue_isset(
         queue = (*queue).next;
     }
     return ::core::ptr::null_mut::<fpm_event_s>();
+    }
 }
-unsafe fn fpm_event_queue_add(
+fn fpm_event_queue_add(
     mut queue: *mut *mut fpm_event_queue_s,
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut elt: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
     if php_zend_type_core::ptr_is_absent(queue.is_null()) || php_zend_type_core::ptr_is_absent(ev.is_null()) {
         return -(1 as ::core::ffi::c_int);
@@ -342,11 +351,13 @@ unsafe fn fpm_event_queue_add(
         (*module).add.expect("non-null function pointer")(ev);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_event_queue_del(
+fn fpm_event_queue_del(
     mut queue: *mut *mut fpm_event_queue_s,
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut q: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
     if php_zend_type_core::ptr_is_absent(queue.is_null()) || php_zend_type_core::ptr_is_absent(ev.is_null()) {
         return -(1 as ::core::ffi::c_int);
@@ -375,8 +386,10 @@ unsafe fn fpm_event_queue_del(
         q = (*q).next;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn fpm_event_queue_destroy(mut queue: *mut *mut fpm_event_queue_s) {
+fn fpm_event_queue_destroy(mut queue: *mut *mut fpm_event_queue_s) {
+    unsafe {
     let mut q: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
     let mut tmp: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
     if php_zend_type_core::ptr_is_absent(queue.is_null()) {
@@ -392,6 +405,7 @@ unsafe fn fpm_event_queue_destroy(mut queue: *mut *mut fpm_event_queue_s) {
         free(tmp as *mut ::core::ffi::c_void);
     }
     *queue = ::core::ptr::null_mut::<fpm_event_queue_s>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_event_pre_init(

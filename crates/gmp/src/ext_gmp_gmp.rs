@@ -585,7 +585,8 @@ pub const GMP_LIMB_BITS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const GMP_NAIL_BITS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GMP_NUMB_BITS: ::core::ffi::c_int = GMP_LIMB_BITS - GMP_NAIL_BITS;
 #[inline]
-unsafe fn __gmpz_abs(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
+fn __gmpz_abs(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
+    unsafe {
     if __gmp_w != __gmp_u as mpz_ptr {
         __gmpz_set(__gmp_w, __gmp_u);
     }
@@ -594,9 +595,11 @@ unsafe fn __gmpz_abs(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
     } else {
         -(*__gmp_w)._mp_size
     };
+    }
 }
 #[inline]
-unsafe fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ulong {
+fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ulong {
+    unsafe {
     let mut __gmp_p: mp_ptr = (*__gmp_z)._mp_d as mp_ptr;
     let mut __gmp_n: mp_size_t = (*__gmp_z)._mp_size as mp_size_t;
     let mut __gmp_l: mp_limb_t = *__gmp_p.offset(0 as ::core::ffi::c_int as isize);
@@ -605,18 +608,22 @@ unsafe fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ulong {
     } else {
         0 as ::core::ffi::c_ulong
     };
+    }
 }
 #[inline]
-unsafe fn __gmpz_neg(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
+fn __gmpz_neg(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
+    unsafe {
     if __gmp_w != __gmp_u as mpz_ptr {
         __gmpz_set(__gmp_w, __gmp_u);
     }
     (*__gmp_w)._mp_size = -(*__gmp_w)._mp_size;
+    }
 }
 #[inline]
-unsafe fn __gmpz_perfect_square_p(
+fn __gmpz_perfect_square_p(
     mut __gmp_a: mpz_srcptr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __gmp_asize: mp_size_t = 0;
     let mut __gmp_result: ::core::ffi::c_int = 0;
     __gmp_asize = (*__gmp_a)._mp_size as mp_size_t;
@@ -629,9 +636,11 @@ unsafe fn __gmpz_perfect_square_p(
         );
     }
     return __gmp_result;
+    }
 }
 #[inline]
-unsafe fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
+fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
+    unsafe {
     let mut __gmp_usize: mp_size_t = 0;
     let mut __gmp_result: mp_bitcnt_t = 0;
     __gmp_usize = (*__gmp_u)._mp_size as mp_size_t;
@@ -645,6 +654,7 @@ unsafe fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
         __gmp_result = __gmpn_popcount((*__gmp_u)._mp_d as mp_srcptr, __gmp_usize);
     }
     return __gmp_result;
+    }
 }
 pub const GMP_ROUND_ZERO: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GMP_ROUND_PLUSINF: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -762,12 +772,13 @@ static gmp_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = p
 });
 
 pub const GMP_MAX_BASE: ::core::ffi::c_int = 62 as ::core::ffi::c_int;
-unsafe fn gmp_zend_parse_arg_into_mpz_ex(
+fn gmp_zend_parse_arg_into_mpz_ex(
     mut arg: *mut zval,
     mut destination_mpz_ptr: *mut mpz_ptr,
     mut arg_num: uint32_t,
     mut is_operator: bool,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
     {
         if ((*(*arg).value.obj).ce == gmp_ce.get()) as ::core::ffi::c_int
@@ -816,29 +827,35 @@ unsafe fn gmp_zend_parse_arg_into_mpz_ex(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
-unsafe fn gmp_zend_parse_arg_into_mpz(
+fn gmp_zend_parse_arg_into_mpz(
     mut arg: *mut zval,
     mut destination_mpz_ptr: *mut mpz_ptr,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     return gmp_zend_parse_arg_into_mpz_ex(
         arg,
         destination_mpz_ptr,
         arg_num,
         false_0 != 0,
     );
+    }
 }
-unsafe fn gmp_free_object_storage(mut obj: *mut zend_object) {
+fn gmp_free_object_storage(mut obj: *mut zend_object) {
+    unsafe {
     let mut intern: *mut gmp_object = php_gmp_object_from_zend_object(obj);
     __gmpz_clear(&raw mut (*intern).num as mpz_ptr);
     zend_object_std_dtor(&raw mut (*intern).std);
+    }
 }
 #[inline]
-unsafe fn gmp_create_object_ex(
+fn gmp_create_object_ex(
     mut ce: *mut zend_class_entry,
     mut gmpnum_target: *mut mpz_ptr,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut gmp_object = zend_object_alloc(
         ::core::mem::size_of::<gmp_object>() as size_t,
         ce,
@@ -848,24 +865,30 @@ unsafe fn gmp_create_object_ex(
     __gmpz_init(&raw mut (*intern).num as mpz_ptr);
     *gmpnum_target = &raw mut (*intern).num as *mut __mpz_struct as mpz_ptr;
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn gmp_create_object(
+fn gmp_create_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut gmpnum_dummy: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     return gmp_create_object_ex(ce, &raw mut gmpnum_dummy);
+    }
 }
 #[inline]
-unsafe fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
+fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
+    unsafe {
     let mut __z: *mut zval = target;
     (*__z).value.obj = gmp_create_object_ex(gmp_ce.get(), gmpnum_target) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-unsafe fn gmp_cast_object(
+fn gmp_cast_object(
     mut readobj: *mut zend_object,
     mut writeobj: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut gmpnum: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     match type_0 {
         IS_STRING => {
@@ -928,11 +951,13 @@ unsafe fn gmp_cast_object(
         }
         _ => return FAILURE,
     };
+    }
 }
-unsafe fn gmp_get_debug_info(
+fn gmp_get_debug_info(
     mut obj: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut props: *mut HashTable = zend_std_get_properties(obj);
     let mut gmpnum: mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
@@ -954,8 +979,10 @@ unsafe fn gmp_get_debug_info(
         &raw mut zv,
     );
     return ht;
+    }
 }
-unsafe fn gmp_clone_obj(mut obj: *mut zend_object) -> *mut zend_object {
+fn gmp_clone_obj(mut obj: *mut zend_object) -> *mut zend_object {
+    unsafe {
     let mut old_object: *mut gmp_object = php_gmp_object_from_zend_object(obj);
     let mut new_object: *mut gmp_object = php_gmp_object_from_zend_object(
         gmp_create_object((*obj).ce as *mut zend_class_entry),
@@ -966,13 +993,15 @@ unsafe fn gmp_clone_obj(mut obj: *mut zend_object) -> *mut zend_object {
         &raw mut (*old_object).num as *mut __mpz_struct as mpz_srcptr,
     );
     return &raw mut (*new_object).std;
+    }
 }
-unsafe fn binop_operator_helper(
+fn binop_operator_helper(
     mut gmp_op: gmp_binary_op_t,
     mut return_value: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut gmp_op1: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmp_op2: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmp_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -1046,14 +1075,16 @@ unsafe fn binop_operator_helper(
             "non-null function pointer",
         )(gmp_result, gmp_op1 as mpz_srcptr, gmp_op2 as mpz_srcptr);
     return SUCCESS;
+    }
 }
-unsafe fn shift_operator_helper(
+fn shift_operator_helper(
     mut op: gmp_binary_ui_op_t,
     mut return_value: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
     mut opcode: uint8_t,
 ) -> zend_result {
+    unsafe {
     let mut op_sigil: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1190,13 +1221,15 @@ unsafe fn shift_operator_helper(
         zend_zval_type_name(op2),
     );
     return FAILURE;
+    }
 }
-unsafe fn gmp_do_operation_ex(
+fn gmp_do_operation_ex(
     mut opcode: uint8_t,
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut gmp_result: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     match opcode as ::core::ffi::c_int {
         ZEND_ADD => {
@@ -1335,13 +1368,15 @@ unsafe fn gmp_do_operation_ex(
         }
         _ => return FAILURE,
     };
+    }
 }
-unsafe fn gmp_do_operation(
+fn gmp_do_operation(
     mut opcode: uint8_t,
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut op1_copy: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1363,11 +1398,13 @@ unsafe fn gmp_do_operation(
         zval_ptr_dtor(op1 as *mut zval);
     }
     return retval;
+    }
 }
-unsafe fn gmp_compare(
+fn gmp_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut gmp_op1: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut gmp_op2: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut status: bool = false_0 != 0;
@@ -1414,13 +1451,15 @@ unsafe fn gmp_compare(
     } else {
         1 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn gmp_serialize(
+fn gmp_serialize(
     mut object: *mut zval,
     mut buffer: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
     mut data: *mut zend_serialize_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut gmpnum: mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
        )((*object).value.obj as *mut zend_object))
         .num as mpz_ptr;
@@ -1453,14 +1492,16 @@ unsafe fn gmp_serialize(
     *buf_len = (*buf.s).len;
     zend_string_release_ex(buf.s as *mut zend_string, false);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn gmp_unserialize(
+fn gmp_unserialize(
     mut object: *mut zval,
     mut ce: *mut zend_class_entry,
     mut buf: *const ::core::ffi::c_uchar,
     mut buf_len: size_t,
     mut data: *mut zend_unserialize_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut gmpnum: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     let mut p: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     let mut max: *const ::core::ffi::c_uchar = ::core::ptr::null::<
@@ -1519,6 +1560,7 @@ unsafe fn gmp_unserialize(
     }
     php_var_unserialize_destroy(unserialize_data);
     return retval as ::core::ffi::c_int;
+    }
 }
 pub fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
     unsafe {
@@ -1537,7 +1579,8 @@ pub fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
     );
     }
 }
-unsafe fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
+fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
+    unsafe {
     __gmpz_clear(
         &raw mut *(&raw mut (*gmp_globals_0).zpp_arg as *mut mpz_t)
             .offset(0 as ::core::ffi::c_int as isize) as mpz_ptr,
@@ -1550,6 +1593,7 @@ unsafe fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
         &raw mut *(&raw mut (*gmp_globals_0).zpp_arg as *mut mpz_t)
             .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr,
     );
+    }
 }
 pub fn zm_startup_gmp(
     mut type_0: ::core::ffi::c_int,
@@ -1631,12 +1675,13 @@ pub fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     }
 }
-unsafe fn convert_zstr_to_gmp(
+fn convert_zstr_to_gmp(
     mut gmp_number: *mut __mpz_struct,
     mut val: *const zend_string,
     mut base: zend_long,
     mut arg_pos: uint32_t,
 ) -> zend_result {
+    unsafe {
     let (detected_base, skip) = crate::gmp_core::detect_base(
         ::core::slice::from_raw_parts(&raw const (*val).val as *const u8, (*val).len),
         base,
@@ -1664,12 +1709,14 @@ unsafe fn convert_zstr_to_gmp(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn gmp_strval(
+fn gmp_strval(
     mut result: *mut zval,
     mut gmpnum: *mut __mpz_struct,
     mut base: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut num_len: size_t = 0;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     num_len = __gmpz_sizeinbase(gmpnum as mpz_srcptr, abs(base));
@@ -1696,11 +1743,13 @@ unsafe fn gmp_strval(
     let mut __s: *mut zend_string = str;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-unsafe fn gmp_verify_base(
+fn gmp_verify_base(
     mut base: zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if !crate::gmp_core::base_valid(base) {
         zend_argument_value_error(
             arg_num,
@@ -1711,13 +1760,15 @@ unsafe fn gmp_verify_base(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn gmp_initialize_number(
+fn gmp_initialize_number(
     mut gmp_number: mpz_ptr,
     mut arg_str: *const zend_string,
     mut arg_l: zend_long,
     mut base: zend_long,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present(arg_str.is_null()) {
         return convert_zstr_to_gmp(
             gmp_number as *mut __mpz_struct,
@@ -1728,6 +1779,7 @@ unsafe fn gmp_initialize_number(
     }
     __gmpz_set_si(gmp_number, arg_l as ::core::ffi::c_long);
     return SUCCESS;
+    }
 }
 pub fn zif_gmp_init(
     mut execute_data: *mut zend_execute_data,
@@ -1854,12 +1906,13 @@ pub fn zif_gmp_init(
     }
     }
 }
-unsafe fn gmp_import_export_validate(
+fn gmp_import_export_validate(
     mut size: zend_long,
     mut options: zend_long,
     mut order: *mut ::core::ffi::c_int,
     mut endian: *mut ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if !crate::gmp_core::word_size_valid(size) {
         zend_argument_value_error(
             2 as uint32_t,
@@ -1895,6 +1948,7 @@ unsafe fn gmp_import_export_validate(
         }
     }
     return true_0 != 0;
+    }
 }
 pub fn zif_gmp_import(
     mut execute_data: *mut zend_execute_data,
@@ -6414,7 +6468,8 @@ pub fn zif_gmp_sign(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe fn gmp_init_random() {
+fn gmp_init_random() {
+    unsafe {
     if !(*gmp_globals.as_ptr()).rand_initialized {
         __gmp_randinit_mt(&raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr);
         let mut seed: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
@@ -6427,6 +6482,7 @@ unsafe fn gmp_init_random() {
         }
         __gmp_randseed_ui(&raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr, seed);
         (*gmp_globals.as_ptr()).rand_initialized = true;
+    }
     }
 }
 pub fn zif_gmp_random_seed(
@@ -7607,11 +7663,13 @@ pub fn zim_GMP___unserialize(
 }
 pub const PHP_GMP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe fn php_gmp_object_from_zend_object(
+fn php_gmp_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut gmp_object {
+    unsafe {
     return (zobj as *mut ::core::ffi::c_char)
         .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut gmp_object;
+    }
 }
 use php_zend_helpers::php_random_bytes_silent;
 
@@ -11648,7 +11706,8 @@ static class_GMP_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 4]>
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"GMP_ROUND_ZERO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -11721,8 +11780,10 @@ unsafe fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_GMP() -> *mut zend_class_entry {
+fn register_class_GMP() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -11881,6 +11942,7 @@ unsafe fn register_class_GMP() -> *mut zend_class_entry {
         ZEND_ACC_FINAL as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 fn run_static_initializers() {

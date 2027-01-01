@@ -165,10 +165,11 @@ static saved_argc: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_hel
 static saved_argv: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char);
-unsafe fn fpm_pctl_cleanup(
+fn fpm_pctl_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if which != FPM_CLEANUP_PARENT_EXEC as ::core::ffi::c_int {
         i = 0 as ::core::ffi::c_int;
@@ -177,6 +178,7 @@ unsafe fn fpm_pctl_cleanup(
             i += 1;
         }
         free(saved_argv.get() as *mut ::core::ffi::c_void);
+    }
     }
 }
 static pctl_event: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_helpers::SyncCell::new(fpm_event_s {
@@ -189,19 +191,22 @@ static pctl_event: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_helpers::S
     index: 0,
     which: 0,
 });
-unsafe fn fpm_pctl_action(
+fn fpm_pctl_action(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     fpm_pctl(
         FPM_PCTL_STATE_UNSPECIFIED as ::core::ffi::c_int,
         FPM_PCTL_ACTION_TIMEOUT as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn fpm_pctl_timeout_set(
+fn fpm_pctl_timeout_set(
     mut sec: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     fpm_event_set(
         pctl_event.as_ptr(),
         -(1 as ::core::ffi::c_int),
@@ -217,8 +222,10 @@ unsafe fn fpm_pctl_timeout_set(
         (sec * 1000 as ::core::ffi::c_int) as ::core::ffi::c_ulong,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_pctl_exit() {
+fn fpm_pctl_exit() {
+    unsafe {
     zlog_ex(
         b"fpm_pctl_exit\0" as *const u8 as *const ::core::ffi::c_char,
         69 as ::core::ffi::c_int,
@@ -228,8 +235,10 @@ unsafe fn fpm_pctl_exit() {
     fpm_conf_unlink_pid();
     fpm_cleanups_run(FPM_CLEANUP_PARENT_EXIT_MAIN as ::core::ffi::c_int);
     exit(FPM_EXIT_OK);
+    }
 }
-unsafe fn fpm_pctl_exec() {
+fn fpm_pctl_exec() {
+    unsafe {
     zlog_ex(
         b"fpm_pctl_exec\0" as *const u8 as *const ::core::ffi::c_char,
         80 as ::core::ffi::c_int,
@@ -428,8 +437,10 @@ unsafe fn fpm_pctl_exec() {
         b"failed to reload: execvp() failed\0" as *const u8 as *const ::core::ffi::c_char,
     );
     exit(FPM_EXIT_SOFTWARE);
+    }
 }
-unsafe fn fpm_pctl_action_last() {
+fn fpm_pctl_action_last() {
+    unsafe {
     match fpm_state.get() {
         2 => {
             fpm_pctl_exec();
@@ -439,6 +450,7 @@ unsafe fn fpm_pctl_action_last() {
         }
         _ => {}
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_kill(
@@ -509,7 +521,8 @@ pub fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
     }
     }
 }
-unsafe fn fpm_pctl_action_next() {
+fn fpm_pctl_action_next() {
+    unsafe {
     let mut sig: ::core::ffi::c_int = 0;
     let mut timeout: ::core::ffi::c_int = 0;
     if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).running_children) {
@@ -533,6 +546,7 @@ unsafe fn fpm_pctl_action_next() {
     fpm_pctl_kill_all(sig);
     fpm_signal_sent.set(sig);
     fpm_pctl_timeout_set(timeout);
+    }
 }
 pub fn fpm_pctl(
     mut new_state: ::core::ffi::c_int,
@@ -677,7 +691,8 @@ pub fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
+fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
@@ -703,16 +718,20 @@ unsafe fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
         }
         wp = (*wp).next;
     }
+    }
 }
-unsafe fn fpm_pctl_kill_idle_child(mut child: *mut fpm_child_s) {
+fn fpm_pctl_kill_idle_child(mut child: *mut fpm_child_s) {
+    unsafe {
     if (*child).idle_kill {
         fpm_pctl_kill((*child).pid, FPM_PCTL_KILL as ::core::ffi::c_int);
     } else {
         (*child).idle_kill = true_0 != 0;
         fpm_pctl_kill((*child).pid, FPM_PCTL_QUIT as ::core::ffi::c_int);
     };
+    }
 }
-unsafe fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
+fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
@@ -934,6 +953,7 @@ unsafe fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
             }
         }
         wp = (*wp).next;
+    }
     }
 }
 pub fn fpm_pctl_heartbeat(

@@ -1085,7 +1085,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn zval_copy_ctor(mut zvalue: *mut zval) {
+fn zval_copy_ctor(mut zvalue: *mut zval) {
+    unsafe {
     if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {
         let mut __arr: *mut zend_array = zend_array_dup((*zvalue).value.arr)
             as *mut zend_array;
@@ -1095,6 +1096,7 @@ unsafe fn zval_copy_ctor(mut zvalue: *mut zval) {
     } else if php_zend_type_core::TypeFlags::new((*zvalue).u1.v.type_flags).is_nonzero()
     {
         zval_addref_p(zvalue);
+    }
     }
 }
 use php_zend_helpers::instanceof_function;
@@ -1464,10 +1466,11 @@ pub fn php_imagick_file_access_check(
     return IMAGICK_RW_OK;
     }
 }
-unsafe fn s_rw_fail_to_exception(
+fn s_rw_fail_to_exception(
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     match rc as ::core::ffi::c_uint {
         1 => {
             zend_throw_exception_ex(
@@ -1529,6 +1532,7 @@ unsafe fn s_rw_fail_to_exception(
             );
         }
     };
+    }
 }
 pub fn php_imagick_rw_fail_to_exception(
     mut magick_wand: *mut MagickWand,
@@ -1824,12 +1828,13 @@ pub fn php_imagick_throw_exception(
     zend_throw_exception(ce, description, code as zend_long);
     }
 }
-unsafe fn s_convert_exception(
+fn s_convert_exception(
     mut description: *mut ::core::ffi::c_char,
     mut default_message: *const ::core::ffi::c_char,
     mut severity: ::core::ffi::c_long,
     mut code: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(description.is_null()) || strlen(description) == 0 as size_t {
         if php_zend_type_core::ptr_is_present(description.is_null()) {
             description = MagickRelinquishMemory(description as *mut ::core::ffi::c_void)
@@ -1848,6 +1853,7 @@ unsafe fn s_convert_exception(
         severity as zend_long,
     );
     MagickRelinquishMemory(description as *mut ::core::ffi::c_void);
+    }
 }
 pub fn php_imagick_convert_imagick_exception(
     mut magick_wand: *mut MagickWand,

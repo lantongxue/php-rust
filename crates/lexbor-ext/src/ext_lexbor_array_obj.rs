@@ -46,9 +46,10 @@ fn lexbor_array_obj_struct_size(array: &lexbor_array_obj_t) -> size_t {
     return array.struct_size;
 }
 #[inline]
-unsafe fn lexbor_array_obj_last(
+fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_zero((*array).length) {
         return NULL;
     }
@@ -58,6 +59,7 @@ unsafe fn lexbor_array_obj_last(
             (*array).length.wrapping_sub(1 as size_t).wrapping_mul((*array).struct_size)
                 as isize,
         ) as *mut ::core::ffi::c_void;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t {

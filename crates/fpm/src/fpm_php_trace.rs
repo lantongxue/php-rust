@@ -355,10 +355,11 @@ pub const ZEND_CALL_TOP: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const ZEND_CALL_NESTED_CODE: ::core::ffi::c_int = ZEND_CALL_CODE | ZEND_CALL_NESTED;
 pub const ZEND_CALL_TOP_CODE: ::core::ffi::c_int = ZEND_CALL_CODE | ZEND_CALL_TOP;
 pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn fpm_php_trace_dump(
+fn fpm_php_trace_dump(
     mut child: *mut fpm_child_s,
     mut slowlog: *mut FILE,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut callers_limit: ::core::ffi::c_int = (*(*(*child).wp).config)
         .request_slowlog_trace_depth;
     let mut pid: pid_t = (*child).pid;
@@ -627,6 +628,7 @@ unsafe fn fpm_php_trace_dump(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_php_trace(mut child: *mut fpm_child_s) {
     unsafe {

@@ -113,9 +113,10 @@ static epollfd: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helper
 pub fn fpm_event_epoll_module() -> *mut fpm_event_module_s {
     return epoll_module.as_ptr();
 }
-unsafe fn fpm_event_epoll_init(
+fn fpm_event_epoll_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if max < 1 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
@@ -150,8 +151,10 @@ unsafe fn fpm_event_epoll_init(
     );
     nepollfds.set(max);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
+fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*epollfds.as_ptr()).is_null()) {
         free(epollfds.get() as *mut ::core::ffi::c_void);
         epollfds.set(::core::ptr::null_mut::<epoll_event>());
@@ -162,11 +165,13 @@ unsafe fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
     }
     nepollfds.set(0 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_event_epoll_wait(
+fn fpm_event_epoll_wait(
     mut queue: *mut fpm_event_queue_s,
     mut timeout: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
     memset(
@@ -199,10 +204,12 @@ unsafe fn fpm_event_epoll_wait(
         i += 1;
     }
     return ret;
+    }
 }
-unsafe fn fpm_event_epoll_add(
+fn fpm_event_epoll_add(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut e: epoll_event = epoll_event {
         events: 0,
         data: epoll_data {
@@ -229,10 +236,12 @@ unsafe fn fpm_event_epoll_add(
     }
     (*ev).index = (*ev).fd;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_event_epoll_remove(
+fn fpm_event_epoll_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut e: epoll_event = epoll_event {
         events: 0,
         data: epoll_data {
@@ -260,4 +269,5 @@ unsafe fn fpm_event_epoll_remove(
     }
     (*ev).index = -(1 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
+    }
 }

@@ -974,9 +974,10 @@ static ini_fpm_pool_options: php_zend_helpers::SyncStatic<[ini_value_parser_s; 3
         offset: 0 as intptr_t,
     },
 ]);
-unsafe fn fpm_conf_is_dir(
+fn fpm_conf_is_dir(
     mut path: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sb: stat = stat {
         st_dev: 0,
         st_ino: 0,
@@ -999,10 +1000,12 @@ unsafe fn fpm_conf_is_dir(
     }
     return (sb.st_mode & S_IFMT as __mode_t == S_IFDIR as __mode_t)
         as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_conf_expand_pool_name(
+fn fpm_conf_expand_pool_name(
     mut value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut token: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1045,12 +1048,14 @@ unsafe fn fpm_conf_expand_pool_name(
         _efree(buf as *mut ::core::ffi::c_void);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_conf_set_boolean(
+fn fpm_conf_set_boolean(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
     let parsed: Option<bool> = crate::fpm_core::parse_boolean(::core::slice::from_raw_parts(
         &raw const (*val).val as *const u8,
@@ -1069,12 +1074,14 @@ unsafe fn fpm_conf_set_boolean(
         0 as ::core::ffi::c_int
     };
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_string(
+fn fpm_conf_set_string(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut config_val: *mut *mut ::core::ffi::c_char = (*config
         as *mut ::core::ffi::c_char)
         .offset(offset as isize) as *mut *mut ::core::ffi::c_char;
@@ -1097,12 +1104,14 @@ unsafe fn fpm_conf_set_string(
             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_integer(
+fn fpm_conf_set_integer(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut ::core::ffi::c_char = &raw mut (*(*value).value.str_0).val
         as *mut ::core::ffi::c_char;
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1122,12 +1131,14 @@ unsafe fn fpm_conf_set_integer(
     *((*config as *mut ::core::ffi::c_char).offset(offset as isize)
         as *mut ::core::ffi::c_int) = atoi(val);
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_time(
+fn fpm_conf_set_time(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut ::core::ffi::c_char = &raw mut (*(*value).value.str_0).val
         as *mut ::core::ffi::c_char;
     let mut len: ::core::ffi::c_int = strlen(val) as ::core::ffi::c_int;
@@ -1184,12 +1195,14 @@ unsafe fn fpm_conf_set_time(
     *((*config as *mut ::core::ffi::c_char).offset(offset as isize)
         as *mut ::core::ffi::c_int) = seconds;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_log_level(
+fn fpm_conf_set_log_level(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
     let mut log_level: ::core::ffi::c_int = 0;
     if (*val).len
@@ -1269,12 +1282,14 @@ unsafe fn fpm_conf_set_log_level(
     *((*config as *mut ::core::ffi::c_char).offset(offset as isize)
         as *mut ::core::ffi::c_int) = log_level;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_syslog_facility(
+fn fpm_conf_set_syslog_facility(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
     let mut conf: *mut ::core::ffi::c_int = (*config as *mut ::core::ffi::c_char)
         .offset(offset as isize) as *mut ::core::ffi::c_int;
@@ -1560,12 +1575,14 @@ unsafe fn fpm_conf_set_syslog_facility(
     }
     return b"invalid value\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
+    }
 }
-unsafe fn fpm_conf_set_rlimit_core(
+fn fpm_conf_set_rlimit_core(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
     let mut ptr: *mut ::core::ffi::c_int = (*config as *mut ::core::ffi::c_char)
         .offset(offset as isize) as *mut ::core::ffi::c_int;
@@ -1599,12 +1616,14 @@ unsafe fn fpm_conf_set_rlimit_core(
         *ptr = int_value;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_pm(
+fn fpm_conf_set_pm(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
     let mut c: *mut fpm_worker_pool_config_s = *config as *mut fpm_worker_pool_config_s;
     if (*val).len
@@ -1650,13 +1669,15 @@ unsafe fn fpm_conf_set_pm(
             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_conf_set_array(
+fn fpm_conf_set_array(
     mut key: *mut zval,
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut convert_to_bool: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     let mut parent: *mut *mut *mut key_value_s = config as *mut *mut *mut key_value_s;
     let mut b: ::core::ffi::c_int = 0;
@@ -1720,8 +1741,10 @@ unsafe fn fpm_conf_set_array(
     (*kv).next = **parent;
     **parent = kv;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
+fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_pool_alloc();
     if php_zend_type_core::ptr_is_absent(wp.is_null()) {
@@ -1760,6 +1783,7 @@ unsafe fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
     }
     current_wp.set(wp);
     return (*wp).config as *mut ::core::ffi::c_void;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_worker_pool_config_free(
@@ -1818,10 +1842,11 @@ pub unsafe extern "C" fn fpm_worker_pool_config_free(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn fpm_conf_apply_kv_array_to_kv_array(
+fn fpm_conf_apply_kv_array_to_kv_array(
     mut src: *mut key_value_s,
     mut dest: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     kv = src;
     while php_zend_type_core::ptr_is_present(kv.is_null()) {
@@ -1861,10 +1886,12 @@ unsafe fn fpm_conf_apply_kv_array_to_kv_array(
         );
         kv = (*kv).next;
     }
+    }
 }
-unsafe fn fpm_worker_pool_shared_status_alloc(
+fn fpm_worker_pool_shared_status_alloc(
     mut shared_wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut config: *mut fpm_worker_pool_config_s = ::core::ptr::null_mut::<
         fpm_worker_pool_config_s,
     >();
@@ -1989,13 +2016,15 @@ unsafe fn fpm_worker_pool_shared_status_alloc(
     (*config).pm_max_children = 2 as ::core::ffi::c_int;
     (*current_wp.get()).shared = shared_wp;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_evaluate_full_path(
+fn fpm_evaluate_full_path(
     mut path: *mut *mut ::core::ffi::c_char,
     mut wp: *mut fpm_worker_pool_s,
     mut default_prefix: *mut ::core::ffi::c_char,
     mut expand: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut prefix: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2080,8 +2109,10 @@ unsafe fn fpm_evaluate_full_path(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
+fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut wp2: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     if php_zend_type_core::ptr_is_absent((*fpm_worker_all_pools.as_ptr()).is_null()) {
@@ -2926,6 +2957,7 @@ unsafe fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
         wp = (*wp).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
     unsafe {
@@ -2995,9 +3027,10 @@ pub fn fpm_conf_write_pid() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn fpm_conf_post_process(
+fn fpm_conf_post_process(
     mut force_daemon: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).pid_file.is_null()) {
         fpm_evaluate_full_path(
@@ -3109,11 +3142,13 @@ unsafe fn fpm_conf_post_process(
         wp = (*wp).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_conf_cleanup(
+fn fpm_conf_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     free((*fpm_global_config.as_ptr()).pid_file as *mut ::core::ffi::c_void);
     free((*fpm_global_config.as_ptr()).error_log as *mut ::core::ffi::c_void);
     free((*fpm_global_config.as_ptr()).events_mechanism as *mut ::core::ffi::c_void);
@@ -3123,11 +3158,13 @@ unsafe fn fpm_conf_cleanup(
     free((*fpm_global_config.as_ptr()).syslog_ident as *mut ::core::ffi::c_void);
     (*fpm_global_config.as_ptr()).syslog_ident = ::core::ptr::null_mut::<::core::ffi::c_char>();
     free((*fpm_globals.as_ptr()).config as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn fpm_conf_ini_parser_include(
+fn fpm_conf_ini_parser_include(
     mut inc: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut error: *mut ::core::ffi::c_int = arg as *mut ::core::ffi::c_int;
     let mut g: php_glob_t = php_glob_t {
         gl_pathc: 0,
@@ -3212,11 +3249,13 @@ unsafe fn fpm_conf_ini_parser_include(
         i = i.wrapping_add(1);
     }
     php_globfree(&raw mut g);
+    }
 }
-unsafe fn fpm_conf_ini_parser_section(
+fn fpm_conf_ini_parser_section(
     mut section: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut config: *mut fpm_worker_pool_config_s = ::core::ptr::null_mut::<
         fpm_worker_pool_config_s,
@@ -3284,12 +3323,14 @@ unsafe fn fpm_conf_ini_parser_section(
         *error = 1 as ::core::ffi::c_int;
         return;
     }
+    }
 }
-unsafe fn fpm_conf_ini_parser_entry(
+fn fpm_conf_ini_parser_entry(
     mut name: *mut zval,
     mut value: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut parser: *const ini_value_parser_s = ::core::ptr::null::<
         ini_value_parser_s,
     >();
@@ -3399,13 +3440,15 @@ unsafe fn fpm_conf_ini_parser_entry(
         &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
     );
     *error = 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_conf_ini_parser_array(
+fn fpm_conf_ini_parser_array(
     mut name: *mut zval,
     mut key: *mut zval,
     mut value: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut error: *mut ::core::ffi::c_int = arg as *mut ::core::ffi::c_int;
     let mut err: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3582,14 +3625,16 @@ unsafe fn fpm_conf_ini_parser_array(
         *error = 1 as ::core::ffi::c_int;
         return;
     }
+    }
 }
-unsafe fn fpm_conf_ini_parser(
+fn fpm_conf_ini_parser(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
     mut callback_type: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut error: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<
         ::core::ffi::c_int,
     >();
@@ -3628,10 +3673,12 @@ unsafe fn fpm_conf_ini_parser(
             *error = 1 as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn fpm_conf_load_ini_file(
+fn fpm_conf_load_ini_file(
     mut filename: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut error: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3776,8 +3823,10 @@ unsafe fn fpm_conf_load_ini_file(
     ini_recursion.set(ini_recursion.get() - (1));
     close(fd);
     return ret;
+    }
 }
-unsafe fn fpm_conf_dump() {
+fn fpm_conf_dump() {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4389,6 +4438,7 @@ unsafe fn fpm_conf_dump() {
             );
         }
         wp = (*wp).next;
+    }
     }
 }
 #[no_mangle]

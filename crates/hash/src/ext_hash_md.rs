@@ -405,11 +405,12 @@ pub fn PHP_MD2Final(
     { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
     }
 }
-unsafe fn php_md2_unserialize(
+fn php_md2_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
+    unsafe {
     let mut ctx: *mut PHP_MD2_CTX = (*hash).context as *mut PHP_MD2_CTX;
     let mut r: hash_spec_result = HASH_SPEC_FAILURE;
     if magic == PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long
@@ -426,6 +427,7 @@ unsafe fn php_md2_unserialize(
     } else {
         CONTEXT_VALIDATION_FAILURE as ::core::ffi::c_int
     }) as hash_spec_result;
+    }
 }
 pub const PHP_MD5_SPEC: [::core::ffi::c_char; 14] =
     { const __S: &[u8; 14] = b"llllllb64l16.\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

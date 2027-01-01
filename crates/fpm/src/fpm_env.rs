@@ -113,9 +113,10 @@ pub unsafe extern "C" fn fpm_env_init_child(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn fpm_env_conf_wp(
+fn fpm_env_conf_wp(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     kv = (*(*wp).config).env;
     while php_zend_type_core::ptr_is_present(kv.is_null()) {
@@ -141,11 +142,13 @@ unsafe fn fpm_env_conf_wp(
         kv = (*kv).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_env_cleanup(
+fn fpm_env_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut allocated_environ: *mut *mut ::core::ffi::c_char = environ;
     if php_zend_type_core::ptr_is_present(allocated_environ.is_null()) {
         environ = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
@@ -155,6 +158,7 @@ unsafe fn fpm_env_cleanup(
             i = i.wrapping_add(1);
         }
         free(allocated_environ as *mut ::core::ffi::c_void);
+    }
     }
 }
 #[no_mangle]

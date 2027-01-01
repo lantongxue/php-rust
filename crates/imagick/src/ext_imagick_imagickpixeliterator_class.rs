@@ -904,11 +904,12 @@ pub fn zim_ImagickPixelIterator_setIteratorRow(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn s_pixelwands_to_zval(
+fn s_pixelwands_to_zval(
     mut wand_array: *mut *mut PixelWand,
     mut num_wands: ::core::ffi::c_ulong,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -938,6 +939,7 @@ unsafe fn s_pixelwands_to_zval(
         php_imagick_replace_pixelwand(internp, *wand_array.offset(i as isize));
         add_next_index_zval(return_value, &raw mut obj);
         i = i.wrapping_add(1);
+    }
     }
 }
 pub fn zim_ImagickPixelIterator_getPreviousIteratorRow(

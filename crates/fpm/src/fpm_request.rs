@@ -94,11 +94,12 @@ pub const ZLOG_DEBUG: C2RustUnnamed_2 = 1;
 pub const FPM_SCOREBOARD_ACTION_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FPM_SCOREBOARD_ACTION_INC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe fn str_purify_filename(
+fn str_purify_filename(
     mut dst: *mut ::core::ffi::c_char,
     mut src: *mut ::core::ffi::c_char,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut d: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -119,6 +120,7 @@ unsafe fn str_purify_filename(
     }
     *d = '\0' as i32 as ::core::ffi::c_char;
     return d;
+    }
 }
 static requests_stages: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 7]> = php_zend_helpers::SyncStatic([
     b"Creating\0" as *const u8 as *const ::core::ffi::c_char,

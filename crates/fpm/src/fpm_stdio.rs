@@ -121,13 +121,15 @@ pub fn fpm_stdio_init_main() -> ::core::ffi::c_int {
     }
 }
 #[inline]
-unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
+fn fpm_use_error_log() -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).daemonize)
         || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).force_stderr)
     {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_error_log()
@@ -246,11 +248,12 @@ pub fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
     ) as ::core::ffi::c_int;
     }
 }
-unsafe fn fpm_stdio_child_said(
+fn fpm_stdio_child_said(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut fd: ::core::ffi::c_int = (*ev).fd;
     let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
@@ -470,6 +473,7 @@ unsafe fn fpm_stdio_child_said(
             close((*child).fd_stderr);
             (*child).fd_stderr = -(1 as ::core::ffi::c_int);
         }
+    }
     }
 }
 #[no_mangle]

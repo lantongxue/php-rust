@@ -206,19 +206,22 @@ pub type PHP_SHA3_512_CTX = PHP_SHA3_CTX;
 pub const PHP_HASH_SERIALIZE_MAGIC_KECCAK: ::core::ffi::c_int = 100 as ::core::ffi::c_int;
 pub const PHP_KECCAK_SPEC: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b"b200IiIIB\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn php_keccak_serialize(
+fn php_keccak_serialize(
     mut hash: *const php_hashcontext_object,
     mut magic: *mut zend_long,
     mut zv: *mut zval,
 ) -> hash_spec_result {
+    unsafe {
     *magic = PHP_HASH_SERIALIZE_MAGIC_KECCAK as zend_long;
     return php_hash_serialize_spec(hash, zv, PHP_KECCAK_SPEC.as_ptr());
+    }
 }
-unsafe fn php_keccak_unserialize(
+fn php_keccak_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
+    unsafe {
     let mut ctx: *mut Keccak_HashInstance = (*hash).context as *mut Keccak_HashInstance;
     let mut r: hash_spec_result = HASH_SPEC_FAILURE;
     if magic == PHP_HASH_SERIALIZE_MAGIC_KECCAK as zend_long
@@ -235,6 +238,7 @@ unsafe fn php_keccak_unserialize(
     } else {
         CONTEXT_VALIDATION_FAILURE as ::core::ffi::c_int
     }) as hash_spec_result;
+    }
 }
 pub fn PHP_SHA3224Final(
     mut digest: *mut ::core::ffi::c_uchar,

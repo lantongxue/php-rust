@@ -422,11 +422,12 @@ static PADDING: [::core::ffi::c_uchar; 128] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe fn SHAEncode32(
+fn SHAEncode32(
     mut output: *mut ::core::ffi::c_uchar,
     mut input: *mut uint32_t,
     mut len: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut j: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
@@ -444,6 +445,7 @@ unsafe fn SHAEncode32(
             (*input.wrapping_offset(i as isize) & 0xff as uint32_t) as ::core::ffi::c_uchar;
         i = i.wrapping_add(1);
         j = j.wrapping_add(4 as ::core::ffi::c_uint);
+    }
     }
 }
 #[no_mangle]
@@ -610,10 +612,11 @@ pub unsafe fn PHP_SHA256InitArgs(
     (*context).state[7 as ::core::ffi::c_int as usize] = 0x5be0cd19 as uint32_t;
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-unsafe fn SHA256Transform(
+fn SHA256Transform(
     mut state: *mut uint32_t,
     mut block: *const ::core::ffi::c_uchar,
 ) {
+    unsafe {
     if zend_cpu_supports(ZEND_CPU_FEATURE_SSSE3) != 0
         && zend_cpu_supports(ZEND_CPU_FEATURE_SHA) != 0
     {
@@ -632,6 +635,7 @@ unsafe fn SHA256Transform(
         &raw mut tmp32 as *mut uint32_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<[uint32_t; 72]>() as size_t,
     );
+    }
 }
 #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
 fn SHA256Transform(state: *mut uint32_t, block: *const ::core::ffi::c_uchar) {
@@ -880,11 +884,12 @@ pub unsafe fn PHP_SHA256Final(
         ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
     );
 }
-unsafe fn SHAEncode64(
+fn SHAEncode64(
     mut output: *mut ::core::ffi::c_uchar,
     mut input: *mut uint64_t,
     mut len: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut j: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
@@ -915,6 +920,7 @@ unsafe fn SHAEncode64(
         i = i.wrapping_add(1);
         j = j.wrapping_add(8 as ::core::ffi::c_uint);
     }
+    }
 }
 pub fn PHP_SHA384InitArgs(
     mut context: *mut PHP_SHA384_CTX,
@@ -925,12 +931,14 @@ pub fn PHP_SHA384InitArgs(
     (*context).state = php_hash_algorithms::sha512::SHA384_IV;
     }
 }
-unsafe fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uchar) {
+fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uchar) {
+    unsafe {
     let mut words = [0u64; 80];
     let state = &mut *state.cast::<[u64; 8]>();
     let block = &*block.cast::<[u8; 128]>();
     php_hash_algorithms::sha512::compress(state, block, &mut words);
     explicit_bzero(words.as_mut_ptr().cast(), ::core::mem::size_of_val(&words));
+    }
 }
 pub fn PHP_SHA384Update(
     mut context: *mut PHP_SHA384_CTX,

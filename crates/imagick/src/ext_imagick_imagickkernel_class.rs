@@ -340,10 +340,11 @@ pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
 pub const MagickEpsilon: ::core::ffi::c_double = 1.0e-12f64;
 use php_zend_helpers::php_imagickkernel_fetch_object;
 
-unsafe fn php_imagickkernelvalues_to_zval(
+fn php_imagickkernelvalues_to_zval(
     mut zv: *mut zval,
     mut kernel_info: *mut KernelInfo,
 ) {
+    unsafe {
     let mut count: ::core::ffi::c_int = 0;
     let mut value: ::core::ffi::c_double = 0.;
     let mut x: ::core::ffi::c_uint = 0;
@@ -383,6 +384,7 @@ unsafe fn php_imagickkernelvalues_to_zval(
         }
         add_next_index_zval(zv, p_row);
         y = y.wrapping_add(1);
+    }
     }
 }
 pub fn php_imagickkernel_get_debug_info(
@@ -499,7 +501,8 @@ pub fn php_imagickkernel_get_debug_info(
     return debug_info;
     }
 }
-unsafe fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
+fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
+    unsafe {
     let mut i: size_t = 0;
     (*kernel).maximum = 0.0f64;
     (*kernel).minimum = (*kernel).maximum;
@@ -525,14 +528,16 @@ unsafe fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn imagick_createKernel(
+fn imagick_createKernel(
     mut values: *mut ::core::ffi::c_double,
     mut width: size_t,
     mut height: size_t,
     mut origin_x: size_t,
     mut origin_y: size_t,
 ) -> *mut KernelInfo {
+    unsafe {
     let mut kernel_info: *mut KernelInfo = ::core::ptr::null_mut::<KernelInfo>();
     kernel_info = AcquireKernelInfo(::core::ptr::null::<::core::ffi::c_char>());
     if php_zend_type_core::ptr_is_absent(kernel_info.is_null()) {
@@ -548,11 +553,13 @@ unsafe fn imagick_createKernel(
     (*kernel_info).values = values;
     im_CalcKernelMetaData(kernel_info);
     return kernel_info;
+    }
 }
-unsafe fn createKernelZval(
+fn createKernelZval(
     mut pzval: *mut zval,
     mut kernel_info: *mut KernelInfo,
 ) {
+    unsafe {
     let mut intern_return: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -561,6 +568,7 @@ unsafe fn createKernelZval(
         (*pzval).value.obj as *mut zend_object,
     );
     (*intern_return).kernel_info = kernel_info;
+    }
 }
 
 pub const MATRIX_ERROR_EMPTY: [::core::ffi::c_char; 39] = { const __S: &[u8; 39] = b"Cannot create kernel, matrix is empty.\0"; let mut __a = [0 as ::core::ffi::c_char; 39]; let mut __i = 0usize; while __i < 39 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

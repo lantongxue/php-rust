@@ -1270,7 +1270,7 @@ use php_zend_helpers::zend_parse_arg_array;
 use php_zend_helpers::zend_parse_arg_object;
 
 #[inline(always)]
-unsafe fn zend_parse_arg_obj_or_long(
+fn zend_parse_arg_obj_or_long(
     mut arg: *mut zval,
     mut dest_obj: *mut *mut zend_object,
     mut ce: *mut zend_class_entry,
@@ -1279,6 +1279,7 @@ unsafe fn zend_parse_arg_obj_or_long(
     mut allow_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if allow_null {
         *is_null = false;
     }
@@ -1301,6 +1302,7 @@ unsafe fn zend_parse_arg_obj_or_long(
         return zend_parse_arg_long_slow(arg, dest_long, arg_num);
     }
     return true;
+    }
 }
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
@@ -1401,15 +1403,17 @@ static php_gd_image_object_handlers: php_zend_helpers::SyncCell<zend_object_hand
     compare: None,
     get_properties_for: None,
 });
-unsafe fn php_gd_image_object_get_constructor(
+fn php_gd_image_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"You cannot initialize a GdImage object except through helper functions\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
 #[inline(always)]
 fn php_gd_exgdimage_from_zobj_p(
@@ -1439,7 +1443,8 @@ pub fn php_gd_image_object_create(
     return &raw mut (*intern).std;
     }
 }
-unsafe fn php_gd_image_object_free(mut intern: *mut zend_object) {
+fn php_gd_image_object_free(mut intern: *mut zend_object) {
+    unsafe {
     let mut img_obj_ptr: *mut php_gd_image_object = php_gd_exgdimage_from_zobj_p(intern);
     if php_zend_type_core::ptr_is_present((*img_obj_ptr).image.is_null()) {
         gdImageDestroy((*img_obj_ptr).image);
@@ -1447,18 +1452,21 @@ unsafe fn php_gd_image_object_free(mut intern: *mut zend_object) {
     zval_ptr_dtor(&raw mut (*img_obj_ptr).brush);
     zval_ptr_dtor(&raw mut (*img_obj_ptr).tile);
     zend_object_std_dtor(intern);
+    }
 }
-unsafe fn php_gd_image_object_get_gc(
+fn php_gd_image_object_get_gc(
     mut intern: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut img_obj_ptr: *mut php_gd_image_object = php_gd_exgdimage_from_zobj_p(intern);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*img_obj_ptr).brush);
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*img_obj_ptr).tile);
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(intern);
+    }
 }
 pub fn php_gd_assign_libgdimageptr_as_extgdimage(
     mut val: *mut zval,
@@ -1473,7 +1481,8 @@ pub fn php_gd_assign_libgdimageptr_as_extgdimage(
     *fresh2 = image;
     }
 }
-unsafe fn php_gd_object_minit_helper() {
+fn php_gd_object_minit_helper() {
+    unsafe {
     gd_image_ce.set(register_class_GdImage());
     (*gd_image_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_gd_image_object_create
@@ -1503,6 +1512,7 @@ unsafe fn php_gd_object_minit_helper() {
     );
     (*php_gd_image_object_handlers.as_ptr()).offset = 40 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
+    }
 }
 static gd_font_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
@@ -1546,9 +1556,10 @@ fn php_gd_font_object_to_zend_object(
     return (obj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
         .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
-unsafe fn php_gd_font_object_create(
+fn php_gd_font_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut php_gd_font_object = zend_object_alloc(
         ::core::mem::size_of::<php_gd_font_object>() as size_t,
         ce,
@@ -1559,8 +1570,10 @@ unsafe fn php_gd_font_object_create(
     object_properties_init(zobj, ce);
     (*zobj).handlers = php_gd_font_object_handlers.as_ptr();
     return zobj;
+    }
 }
-unsafe fn php_gd_font_object_free(mut zobj: *mut zend_object) {
+fn php_gd_font_object_free(mut zobj: *mut zend_object) {
+    unsafe {
     let mut obj: *mut php_gd_font_object = php_gd_font_object_from_zend_object(zobj);
     if php_zend_type_core::ptr_is_present((*obj).font.is_null()) {
         if !(*(*obj).font).data.is_null() {
@@ -1570,18 +1583,22 @@ unsafe fn php_gd_font_object_free(mut zobj: *mut zend_object) {
         (*obj).font = ::core::ptr::null_mut::<gdFont>();
     }
     zend_object_std_dtor(zobj);
+    }
 }
-unsafe fn php_gd_font_object_get_constructor(
+fn php_gd_font_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"You cannot initialize a GdFont object except through helper functions\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn php_gd_font_minit_helper() {
+fn php_gd_font_minit_helper() {
+    unsafe {
     gd_font_ce.set(register_class_GdFont());
     (*gd_font_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_gd_font_object_create
@@ -1601,6 +1618,7 @@ unsafe fn php_gd_font_minit_helper() {
            ,
     );
     (*php_gd_font_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    }
 }
 pub static gd_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -1674,11 +1692,12 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe extern "C" fn php_gd_error_method(
+pub extern "C" fn php_gd_error_method(
     mut type_0: ::core::ffi::c_int,
     mut format: *const ::core::ffi::c_char,
     mut args: ::core::ffi::VaList,
 ) {
+    unsafe {
     match type_0 {
         GD_DEBUG | GD_INFO | GD_NOTICE => {
             type_0 = E_NOTICE;
@@ -1697,6 +1716,7 @@ pub unsafe extern "C" fn php_gd_error_method(
         format,
         args, // round 504: args is already core VaList (php_verror decl/definition ABI); c2rust as_va_list does not exist on it
     );
+    }
 }
 pub fn zm_startup_gd(
     mut type_0: ::core::ffi::c_int,
@@ -6511,7 +6531,8 @@ pub fn zif_imagetypes(
     }
 }
 
-unsafe fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
+fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
+    unsafe {
     let sniffed = crate::gd_core::signature_image_type(::core::slice::from_raw_parts(
         &raw const (*data).val as *const u8,
         (*data).len,
@@ -6537,12 +6558,14 @@ unsafe fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
         return PHP_GDIMG_TYPE_WBM;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn _php_image_create_from_string(
+fn _php_image_create_from_string(
     mut data: *mut zend_string,
     mut tn: *const ::core::ffi::c_char,
     mut ioctx_func_p: php_zend_layout::OptRustFn1<gdIOCtxPtr, gdImagePtr>,
 ) -> gdImagePtr {
+    unsafe {
     let mut im: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut io_ctx: *mut gdIOCtx = ::core::ptr::null_mut::<gdIOCtx>();
     io_ctx = gdNewDynamicCtxEx(
@@ -6568,6 +6591,7 @@ unsafe fn _php_image_create_from_string(
     }
     (*io_ctx).gd_free.expect("non-null function pointer")(io_ctx as gdIOCtxPtr);
     return im;
+    }
 }
 pub fn zif_imagecreatefromstring(
     mut execute_data: *mut zend_execute_data,
@@ -6758,7 +6782,7 @@ pub fn zif_imagecreatefromstring(
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im);
     }
 }
-unsafe fn _php_image_create_from(
+fn _php_image_create_from(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut image_type: ::core::ffi::c_int,
@@ -6766,6 +6790,7 @@ unsafe fn _php_image_create_from(
     mut func_p: php_zend_layout::OptRustFn1<*mut FILE, gdImagePtr>,
     mut ioctx_func_p: php_zend_layout::OptRustFn1<gdIOCtxPtr, gdImagePtr>,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -7011,6 +7036,7 @@ unsafe fn _php_image_create_from(
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub fn zif_imagecreatefromgif(
     mut execute_data: *mut zend_execute_data,
@@ -7192,12 +7218,13 @@ pub fn zif_imagecreatefromtga(
     );
     }
 }
-unsafe fn _php_image_output(
+fn _php_image_output(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut image_type: ::core::ffi::c_int,
     mut tn: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut imgind: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -7361,6 +7388,7 @@ unsafe fn _php_image_output(
         zend_string_release_ex(path as *mut zend_string, false);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_imagexbm(
     mut execute_data: *mut zend_execute_data,
@@ -13311,11 +13339,12 @@ pub fn zif_imageinterlace(
     }) as uint32_t;
     }
 }
-unsafe fn php_imagepolygon(
+fn php_imagepolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut filled: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut IM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut POINTS: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut NPOINTS: zend_long = 0;
@@ -13599,6 +13628,7 @@ unsafe fn php_imagepolygon(
     }
     _efree(points as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_imagepolygon(
     mut execute_data: *mut zend_execute_data,
@@ -13624,10 +13654,11 @@ pub fn zif_imagefilledpolygon(
     php_imagepolygon(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
 }
-unsafe fn php_find_gd_font(
+fn php_find_gd_font(
     mut font_obj: *mut zend_object,
     mut font_int: zend_long,
 ) -> gdFontPtr {
+    unsafe {
     if php_zend_type_core::ptr_is_present(font_obj.is_null()) {
         return (*php_gd_font_object_from_zend_object(font_obj)).font;
     }
@@ -13640,12 +13671,14 @@ unsafe fn php_find_gd_font(
         _ => {}
     }
     return if font_int < 1 as zend_long { gdFontTiny } else { gdFontGiant };
+    }
 }
-unsafe fn php_imagefontsize(
+fn php_imagefontsize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut arg: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut font_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut font_int: zend_long = 0 as zend_long;
     let mut font: gdFontPtr = ::core::ptr::null_mut::<gdFont>();
@@ -13725,6 +13758,7 @@ unsafe fn php_imagefontsize(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (if php_zend_type_core::value_is_nonzero(arg) { (*font).h } else { (*font).w }) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub fn zif_imagefontwidth(
     mut execute_data: *mut zend_execute_data,
@@ -13742,7 +13776,7 @@ pub fn zif_imagefontheight(
     php_imagefontsize(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
 }
-unsafe fn php_gdimagecharup(
+fn php_gdimagecharup(
     mut im: gdImagePtr,
     mut f: gdFontPtr,
     mut x: ::core::ffi::c_int,
@@ -13750,6 +13784,7 @@ unsafe fn php_gdimagecharup(
     mut c: ::core::ffi::c_int,
     mut color: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut cx: ::core::ffi::c_int = 0;
     let mut cy: ::core::ffi::c_int = 0;
     let mut px: ::core::ffi::c_int = 0;
@@ -13775,12 +13810,14 @@ unsafe fn php_gdimagecharup(
         cx += 1;
         py -= 1;
     }
+    }
 }
-unsafe fn php_imagechar(
+fn php_imagechar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut IM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut X: zend_long = 0;
     let mut Y: zend_long = 0;
@@ -14122,6 +14159,7 @@ unsafe fn php_imagechar(
         _efree(str as *mut ::core::ffi::c_void);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_imagechar(
     mut execute_data: *mut zend_execute_data,
@@ -16340,11 +16378,12 @@ pub fn zif_imagefttext(
     php_imagettftext_common(execute_data, return_value, TTFTEXT_DRAW);
     }
 }
-unsafe fn php_imagettftext_common(
+fn php_imagettftext_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut IM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut EXT: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
@@ -16534,11 +16573,13 @@ unsafe fn php_imagettftext_common(
         add_index_long(return_value, i as zend_ulong, brect[i as usize] as zend_long);
         i += 1;
     }
+    }
 }
-unsafe fn php_image_filter_negate(
+fn php_image_filter_negate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -16556,11 +16597,13 @@ unsafe fn php_image_filter_negate(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_grayscale(
+fn php_image_filter_grayscale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -16580,11 +16623,13 @@ unsafe fn php_image_filter_grayscale(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_brightness(
+fn php_image_filter_brightness(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut brightness: zend_long = 0;
@@ -16746,11 +16791,13 @@ unsafe fn php_image_filter_brightness(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_contrast(
+fn php_image_filter_contrast(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut contrast: zend_long = 0;
@@ -16912,11 +16959,13 @@ unsafe fn php_image_filter_contrast(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_colorize(
+fn php_image_filter_colorize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut r: zend_long = 0;
@@ -17190,11 +17239,13 @@ unsafe fn php_image_filter_colorize(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_edgedetect(
+fn php_image_filter_edgedetect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -17214,11 +17265,13 @@ unsafe fn php_image_filter_edgedetect(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_emboss(
+fn php_image_filter_emboss(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -17236,11 +17289,13 @@ unsafe fn php_image_filter_emboss(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_gaussian_blur(
+fn php_image_filter_gaussian_blur(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -17260,11 +17315,13 @@ unsafe fn php_image_filter_gaussian_blur(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_selective_blur(
+fn php_image_filter_selective_blur(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -17284,11 +17341,13 @@ unsafe fn php_image_filter_selective_blur(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_mean_removal(
+fn php_image_filter_mean_removal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     if zend_parse_parameters(
@@ -17308,11 +17367,13 @@ unsafe fn php_image_filter_mean_removal(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_smooth(
+fn php_image_filter_smooth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut SIM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: zend_long = 0;
     let mut im_src: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
@@ -17474,11 +17535,13 @@ unsafe fn php_image_filter_smooth(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_pixelate(
+fn php_image_filter_pixelate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut IM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut tmp: zend_long = 0;
@@ -17678,11 +17741,13 @@ unsafe fn php_image_filter_pixelate(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_image_filter_scatter(
+fn php_image_filter_scatter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut IM: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hash_colors: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut im: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
@@ -18002,6 +18067,7 @@ unsafe fn php_image_filter_scatter(
         }) as uint32_t;
         return;
     };
+    }
 }
 pub fn zif_imagefilter(
     mut execute_data: *mut zend_execute_data,
@@ -20584,25 +20650,32 @@ pub fn zif_imageresolution(
     (*__z_4).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
 }
-unsafe fn _php_image_output_putc(
+fn _php_image_output_putc(
     mut ctx: *mut gdIOCtx,
     mut c: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut ch: ::core::ffi::c_uchar = c as ::core::ffi::c_uchar;
     php_write(&raw mut ch as *mut ::core::ffi::c_void, 1 as size_t);
+    }
 }
-unsafe fn _php_image_output_putbuf(
+fn _php_image_output_putbuf(
     mut ctx: *mut gdIOCtx,
     mut buf: *const ::core::ffi::c_void,
     mut l: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut written: size_t = php_write(buf as *mut ::core::ffi::c_void, l as size_t);
     return written as ::core::ffi::c_int;
+    }
 }
-unsafe fn _php_image_output_ctxfree(mut ctx: *mut gdIOCtx) {
+fn _php_image_output_ctxfree(mut ctx: *mut gdIOCtx) {
+    unsafe {
     _efree(ctx as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn _php_image_stream_flush(mut stream_ctx: *mut php_gd_stream_ctx) {
+fn _php_image_stream_flush(mut stream_ctx: *mut php_gd_stream_ctx) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*stream_ctx).buf_len) {
         _php_stream_write(
             (*stream_ctx).ctx.data as *mut php_stream,
@@ -20612,11 +20685,13 @@ unsafe fn _php_image_stream_flush(mut stream_ctx: *mut php_gd_stream_ctx) {
         );
         (*stream_ctx).buf_len = 0 as size_t;
     }
+    }
 }
-unsafe fn _php_image_stream_putc(
+fn _php_image_stream_putc(
     mut ctx: *mut gdIOCtx,
     mut c: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut stream_ctx: *mut php_gd_stream_ctx = ctx as *mut php_gd_stream_ctx;
     if (*stream_ctx).buf_len
         == ::core::mem::size_of::<[::core::ffi::c_uchar; 8192]>() as usize
@@ -20626,12 +20701,14 @@ unsafe fn _php_image_stream_putc(
     let fresh4 = (*stream_ctx).buf_len;
     (*stream_ctx).buf_len = (*stream_ctx).buf_len.wrapping_add(1);
     (*stream_ctx).buf[fresh4 as usize] = c as ::core::ffi::c_uchar;
+    }
 }
-unsafe fn _php_image_stream_putbuf(
+fn _php_image_stream_putbuf(
     mut ctx: *mut gdIOCtx,
     mut buf: *const ::core::ffi::c_void,
     mut l: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = (*ctx).data as *mut php_stream;
     _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
     return _php_stream_write(
@@ -20639,26 +20716,32 @@ unsafe fn _php_image_stream_putbuf(
         buf as *mut ::core::ffi::c_void as *const ::core::ffi::c_char,
         l as size_t,
     ) as ::core::ffi::c_int;
+    }
 }
-unsafe fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
+fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
         (*ctx).data = NULL_0;
     }
     _efree(ctx as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn _php_image_stream_ctxfreeandclose(mut ctx: *mut gdIOCtx) {
+fn _php_image_stream_ctxfreeandclose(mut ctx: *mut gdIOCtx) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
         _php_stream_free((*ctx).data as *mut php_stream, PHP_STREAM_FREE_CLOSE);
         (*ctx).data = NULL_0;
     }
     _efree(ctx as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn create_stream_context(
+fn create_stream_context(
     mut stream: *mut php_stream,
     mut close_stream: ::core::ffi::c_int,
 ) -> *mut gdIOCtx {
+    unsafe {
     let mut stream_ctx: *mut php_gd_stream_ctx = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_gd_stream_ctx>() as size_t,
@@ -20684,11 +20767,13 @@ unsafe fn create_stream_context(
     }
     (*ctx).data = stream as *mut ::core::ffi::c_void;
     return ctx;
+    }
 }
-unsafe fn create_output_context(
+fn create_output_context(
     mut to_zval: *mut zval,
     mut arg_num: uint32_t,
 ) -> *mut gdIOCtx {
+    unsafe {
     let mut ctx: *mut gdIOCtx = ::core::ptr::null_mut::<gdIOCtx>();
     if php_zend_type_core::ptr_is_present(to_zval.is_null()) {
         let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -20750,6 +20835,7 @@ unsafe fn create_output_context(
         );
     }
     return ctx;
+    }
 }
 pub const gdAlphaMax: ::core::ffi::c_int = 127 as ::core::ffi::c_int;
 pub const gdRedMax: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
@@ -35303,7 +35389,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 105
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_gd_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_gd_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"IMG_AVIF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -36076,8 +36163,10 @@ unsafe fn register_gd_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-unsafe fn register_class_GdImage() -> *mut zend_class_entry {
+fn register_class_GdImage() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -36236,8 +36325,10 @@ unsafe fn register_class_GdImage() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_GdFont() -> *mut zend_class_entry {
+fn register_class_GdFont() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -36396,6 +36487,7 @@ unsafe fn register_class_GdFont() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_long;

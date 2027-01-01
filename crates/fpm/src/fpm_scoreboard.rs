@@ -279,10 +279,11 @@ pub const FPM_SCOREBOARD_LOCK_NOHANG: ::core::ffi::c_int = 1 as ::core::ffi::c_i
 pub const FPM_SCOREBOARD_SPINLOCK_MAX_RETRIES: ::core::ffi::c_int = 50000
     as ::core::ffi::c_int;
 #[inline]
-unsafe fn fpm_spinlock(
+fn fpm_spinlock(
     mut lock: *mut atomic_t,
     mut try_once: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(try_once) {
         return if // Stable equivalent of the nightly atomic_cxchg intrinsic
                 // (C __sync_bool_compare_and_swap, fpm_atomic.h).
@@ -314,12 +315,14 @@ unsafe fn fpm_spinlock(
         sched_yield();
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn fpm_spinlock_with_max_retries(
+fn fpm_spinlock_with_max_retries(
     mut lock: *mut atomic_t,
     mut max_retries: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retries: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     loop {
         if // Stable equivalent of the nightly atomic_cxchg intrinsic
@@ -341,6 +344,7 @@ unsafe fn fpm_spinlock_with_max_retries(
             return 0 as ::core::ffi::c_int;
         }
     };
+    }
 }
 static fpm_scoreboard: php_zend_helpers::SyncCell<*mut fpm_scoreboard_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     fpm_scoreboard_s,
@@ -416,9 +420,10 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe fn fpm_scoreboard_readers_decrement(
+fn fpm_scoreboard_readers_decrement(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
+    unsafe {
     fpm_spinlock(&raw mut (*scoreboard).c2rust_unnamed.lock, 1 as ::core::ffi::c_int);
     if (*scoreboard).reader_count > 0 as ::core::ffi::c_uint {
         (*scoreboard).reader_count = (*scoreboard)
@@ -429,10 +434,12 @@ unsafe fn fpm_scoreboard_readers_decrement(
         &mut (*scoreboard).c2rust_unnamed.lock as *mut atomic_t,
         0 as ::core::ffi::c_ulong as atomic_t,
     );
+    }
 }
-unsafe fn fpm_scoreboard_get_for_update(
+fn fpm_scoreboard_get_for_update(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) -> *mut fpm_scoreboard_s {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard.get();
     }
@@ -447,6 +454,7 @@ unsafe fn fpm_scoreboard_get_for_update(
         );
     }
     return scoreboard;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_update_begin(

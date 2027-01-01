@@ -375,9 +375,10 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const STREAM_LOCATE_WRAPPERS_ONLY: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
-unsafe fn php_imagick_is_virtual_format(
+fn php_imagick_is_virtual_format(
     mut format: *const ::core::ffi::c_char,
 ) -> zend_bool {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut elements: ::core::ffi::c_int = 0;
     let mut virtual_fmt: [*const ::core::ffi::c_char; 29] = [
@@ -422,10 +423,12 @@ unsafe fn php_imagick_is_virtual_format(
         i += 1;
     }
     return false;
+    }
 }
-unsafe fn php_imagick_is_url(
+fn php_imagick_is_url(
     mut filename: *const ::core::ffi::c_char,
 ) -> zend_bool {
+    unsafe {
     let mut path_for_open: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -439,6 +442,7 @@ unsafe fn php_imagick_is_url(
         return true;
     }
     return false;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_file_init(
@@ -536,11 +540,12 @@ pub unsafe extern "C" fn php_imagick_file_deinit(mut file: *mut php_imagick_file
         (*file).absolute_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe fn php_imagick_read_image_using_imagemagick(
+fn php_imagick_read_image_using_imagemagick(
     mut intern: *mut php_imagick_object,
     mut file: *mut php_imagick_file_t,
     mut type_0: ImagickOperationType,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if type_0 as ::core::ffi::c_uint
         == ImagickReadImage as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -591,12 +596,14 @@ unsafe fn php_imagick_read_image_using_imagemagick(
     MagickSetImageFilename((*intern).magick_wand, (*file).absolute_path);
     MagickSetLastIterator((*intern).magick_wand);
     return IMAGICK_RW_OK as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_imagick_read_image_using_php_streams(
+fn php_imagick_read_image_using_php_streams(
     mut intern: *mut php_imagick_object,
     mut file: *mut php_imagick_file_t,
     mut type_0: ImagickOperationType,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut status: MagickBooleanType = MagickFalse;
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
@@ -665,6 +672,7 @@ unsafe fn php_imagick_read_image_using_php_streams(
     }
     MagickSetLastIterator((*intern).magick_wand);
     return IMAGICK_RW_OK as ::core::ffi::c_int;
+    }
 }
 pub fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,

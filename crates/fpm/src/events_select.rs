@@ -60,9 +60,10 @@ static fds: php_zend_helpers::SyncCell<fd_set> = php_zend_helpers::SyncCell::new
 pub fn fpm_event_select_module() -> *mut fpm_event_module_s {
     return select_module.as_ptr();
 }
-unsafe fn fpm_event_select_init(
+fn fpm_event_select_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __i: ::core::ffi::c_uint = 0;
     let mut __arr: *mut fd_set = fds.as_ptr();
     __i = 0 as ::core::ffi::c_uint;
@@ -74,11 +75,13 @@ unsafe fn fpm_event_select_init(
         __i = __i.wrapping_add(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_event_select_wait(
+fn fpm_event_select_wait(
     mut queue: *mut fpm_event_queue_s,
     mut timeout: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut q: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
     let mut current_fds: fd_set = fd_set { fds_bits: [0; 16] };
@@ -125,10 +128,12 @@ unsafe fn fpm_event_select_wait(
         }
     }
     return ret;
+    }
 }
-unsafe fn fpm_event_select_add(
+fn fpm_event_select_add(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*ev).fd >= FD_SETSIZE {
         zlog_ex(
             b"fpm_event_select_add\0" as *const u8 as *const ::core::ffi::c_char,
@@ -149,10 +154,12 @@ unsafe fn fpm_event_select_add(
         (*ev).index = (*ev).fd;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fpm_event_select_remove(
+fn fpm_event_select_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
         & ((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask
         != 0 as __fd_mask
@@ -162,4 +169,5 @@ unsafe fn fpm_event_select_remove(
         (*ev).index = -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }

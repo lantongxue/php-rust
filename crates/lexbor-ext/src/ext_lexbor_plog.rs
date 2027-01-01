@@ -38,21 +38,26 @@ use php_lexbor_helpers::lexbor_array_obj_length;
 use crate::ext_lexbor_array_obj::lexbor_array_obj_clean;
 
 #[inline]
-unsafe fn lexbor_plog_create() -> *mut lexbor_plog_t {
+fn lexbor_plog_create() -> *mut lexbor_plog_t {
+    unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)
         as *mut lexbor_plog_t;
+    }
 }
 #[inline]
-unsafe fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
+fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
+    unsafe {
     lexbor_array_obj_clean(&raw mut (*plog).list);
+    }
 }
 #[inline]
-unsafe fn lexbor_plog_push(
+fn lexbor_plog_push(
     mut plog: *mut lexbor_plog_t,
     mut data: *const lxb_char_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut id: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut entry: *mut lexbor_plog_entry_t = ::core::ptr::null_mut::<
         lexbor_plog_entry_t,
     >();
@@ -67,10 +72,13 @@ unsafe fn lexbor_plog_push(
     (*entry).context = ctx;
     (*entry).id = id;
     return entry as *mut ::core::ffi::c_void;
+    }
 }
 #[inline]
-unsafe fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
+fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
+    unsafe {
     return lexbor_array_obj_length(&raw mut (*plog).list);
+    }
 }
 pub fn lexbor_plog_init(
     mut plog: *mut lexbor_plog_t,

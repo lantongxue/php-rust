@@ -404,12 +404,13 @@ pub unsafe extern "C" fn fpm_status_init_child(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn fpm_status_escape(
+fn fpm_status_escape(
     mut str: *const ::core::ffi::c_char,
     mut encode_html: bool,
     mut encode_json: bool,
     mut tmp: *mut *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut escaped: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -441,6 +442,7 @@ unsafe fn fpm_status_escape(
         return escaped;
     }
     return str as *mut ::core::ffi::c_char;
+    }
 }
 pub fn fpm_status_export_to_zval(
     mut status: *mut zval,

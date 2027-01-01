@@ -71,9 +71,10 @@ fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     };
 }
 #[inline]
-unsafe fn lexbor_mraw_data_size(
+fn lexbor_mraw_data_size(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     return *((data as *mut uint8_t)
         .wrapping_offset(
             -((if (::core::mem::size_of::<size_t>() as usize)
@@ -91,6 +92,7 @@ unsafe fn lexbor_mraw_data_size(
                 ::core::mem::size_of::<size_t>() as usize
             }) as isize),
         ) as *mut size_t);
+    }
 }
 
 
@@ -170,10 +172,11 @@ pub fn lexbor_mraw_destroy(
     }
 }
 #[inline]
-unsafe fn lexbor_mraw_mem_alloc(
+fn lexbor_mraw_mem_alloc(
     mut mraw: *mut lexbor_mraw_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut data: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
     let mut mem: *mut lexbor_mem_t = (*mraw).mem;
     if php_zend_type_core::value_is_zero(length) {
@@ -267,6 +270,7 @@ unsafe fn lexbor_mraw_mem_alloc(
     data = (*(*mem).chunk).data.offset((*(*mem).chunk).length as isize) as *mut uint8_t;
     (*(*mem).chunk).length = (*(*mem).chunk).length.wrapping_add(length);
     return data as *mut ::core::ffi::c_void;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_alloc(
@@ -348,7 +352,7 @@ pub unsafe extern "C" fn lexbor_mraw_calloc(
     return data;
 }
 #[inline]
-unsafe fn lexbor_mraw_realloc_tail(
+fn lexbor_mraw_realloc_tail(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,
     mut begin: *mut ::core::ffi::c_void,
@@ -357,6 +361,7 @@ unsafe fn lexbor_mraw_realloc_tail(
     mut new_size: size_t,
     mut is_valid: *mut bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut length: size_t = 0;
     let mut tmp: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
     let mut chunk: *mut lexbor_mem_chunk_t = (*(*mraw).mem).chunk;
@@ -485,6 +490,7 @@ unsafe fn lexbor_mraw_realloc_tail(
     );
     (*chunk).length = (*chunk).size;
     return NULL;
+    }
 }
 pub fn lexbor_mraw_realloc(
     mut mraw: *mut lexbor_mraw_t,

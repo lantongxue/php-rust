@@ -20,7 +20,8 @@ pub type uint32_t = __uint32_t;
 pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 #[target_feature(enable = "ssse3")]
-unsafe fn be32dec_128(mut src: *const uint8_t) -> __m128i {
+fn be32dec_128(mut src: *const uint8_t) -> __m128i {
+    unsafe {
     let SHUF: __m128i = _mm_set_epi8(
         12 as ::core::ffi::c_char,
         13 as ::core::ffi::c_char,
@@ -42,6 +43,7 @@ unsafe fn be32dec_128(mut src: *const uint8_t) -> __m128i {
     let mut x: __m128i = _mm_setzero_si128();
     x = _mm_loadu_si128(src as *const __m128i_u);
     return _mm_shuffle_epi8(x, SHUF);
+    }
 }
 
 // Hand-written (round 14): c2rust dropped SHA256_Transform_shani

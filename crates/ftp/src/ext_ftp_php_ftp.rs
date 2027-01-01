@@ -757,12 +757,13 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline(always)]
-unsafe fn php_stream_zend_parse_arg_into_stream(
+fn php_stream_zend_parse_arg_into_stream(
     mut arg: *mut zval,
     mut destination_stream_ptr: *mut *mut php_stream,
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
     {
         let mut res: *mut zend_resource = (*arg).value.res;
@@ -788,6 +789,7 @@ unsafe fn php_stream_zend_parse_arg_into_stream(
         return false_0 != 0
     }
     return true_0 != 0;
+    }
 }
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -877,9 +879,10 @@ fn ftp_object_from_zend_object(
     return (zobj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut php_ftp_object)
         .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
-unsafe fn ftp_object_create(
+fn ftp_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut php_ftp_object = zend_object_alloc(
         ::core::mem::size_of::<php_ftp_object>() as size_t,
         ce,
@@ -890,23 +893,28 @@ unsafe fn ftp_object_create(
     object_properties_init(zobj, ce);
     (*zobj).handlers = ftp_object_handlers.as_ptr();
     return zobj;
+    }
 }
-unsafe fn ftp_object_get_constructor(
+fn ftp_object_get_constructor(
     mut zobj: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct FTP\\Connection, use ftp_connect() or ftp_ssl_connect() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn ftp_object_destroy(mut zobj: *mut zend_object) {
+fn ftp_object_destroy(mut zobj: *mut zend_object) {
+    unsafe {
     let mut obj: *mut php_ftp_object = ftp_object_from_zend_object(zobj);
     if php_zend_type_core::ptr_is_present((*obj).ftp.is_null()) {
         ftp_close((*obj).ftp);
     }
     zend_object_std_dtor(zobj);
+    }
 }
 pub fn zm_startup_ftp(
     mut type_0: ::core::ffi::c_int,
@@ -9466,7 +9474,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 37]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_ftp_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_ftp_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"FTP_ASCII\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -9568,8 +9577,10 @@ unsafe fn register_ftp_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_string,
         0 as uint32_t,
     );
+    }
 }
-unsafe fn register_class_FTP_Connection() -> *mut zend_class_entry {
+fn register_class_FTP_Connection() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -9728,6 +9739,7 @@ unsafe fn register_class_FTP_Connection() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

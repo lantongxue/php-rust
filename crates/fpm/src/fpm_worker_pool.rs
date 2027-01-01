@@ -96,10 +96,11 @@ pub unsafe extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
     fpm_unix_free_socket_permissions(wp);
     free(wp as *mut ::core::ffi::c_void);
 }
-unsafe fn fpm_worker_pool_cleanup(
+fn fpm_worker_pool_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut wp_next: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<
         fpm_worker_pool_s,
@@ -118,6 +119,7 @@ unsafe fn fpm_worker_pool_cleanup(
         wp = wp_next;
     }
     fpm_worker_all_pools.set(::core::ptr::null_mut::<fpm_worker_pool_s>());
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {

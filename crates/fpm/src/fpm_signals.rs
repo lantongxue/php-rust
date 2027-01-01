@@ -82,10 +82,11 @@ pub const F_GETFL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const F_SETFL: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe fn fd_set_blocked(
+pub(crate) fn fd_set_blocked(
     mut fd: ::core::ffi::c_int,
     mut blocked: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut flags: ::core::ffi::c_int = fcntl(fd, F_GETFL);
     if flags < 0 as ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
@@ -96,6 +97,7 @@ pub(crate) unsafe fn fd_set_blocked(
         flags |= O_NONBLOCK;
     }
     return fcntl(fd, F_SETFL, flags);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
@@ -180,7 +182,8 @@ pub static fpm_signal_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c
     ::core::ptr::null::<::core::ffi::c_char>(),
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-unsafe fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
+fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
+    unsafe {
     let mut saved_errno: ::core::ffi::c_int = *__errno_location();
     close((*fpm_globals.as_ptr()).listening_socket);
     if 0 as ::core::ffi::c_int
@@ -195,8 +198,10 @@ unsafe fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
     }
     fpm_php_soft_quit();
     *__errno_location() = saved_errno;
+    }
 }
-unsafe fn sig_handler(mut signo: ::core::ffi::c_int) {
+fn sig_handler(mut signo: ::core::ffi::c_int) {
+    unsafe {
     static sig_chars: [::core::ffi::c_char; 66] = [
         0,
         0,
@@ -280,6 +285,7 @@ unsafe fn sig_handler(mut signo: ::core::ffi::c_int) {
         ) as ssize_t;
     });
     *__errno_location() = saved_errno;
+    }
 }
 pub fn fpm_signals_init_main() -> ::core::ffi::c_int {
     unsafe {

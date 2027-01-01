@@ -233,11 +233,12 @@ pub fn PHP_GOSTFinal(
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
-unsafe fn php_gost_unserialize(
+fn php_gost_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
+    unsafe {
     let mut ctx: *mut PHP_GOST_CTX = (*hash).context as *mut PHP_GOST_CTX;
     let mut r: hash_spec_result = HASH_SPEC_FAILURE;
     if magic == PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long
@@ -254,6 +255,7 @@ unsafe fn php_gost_unserialize(
     } else {
         CONTEXT_VALIDATION_FAILURE as ::core::ffi::c_int
     }) as hash_spec_result;
+    }
 }
 #[no_mangle]
 pub static php_hash_gost_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({

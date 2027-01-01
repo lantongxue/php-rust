@@ -421,12 +421,14 @@ pub static json_globals: php_zend_helpers::SyncCell<zend_json_globals> = php_zen
     encode_max_depth: 0,
     error_code: PHP_JSON_ERROR_NONE,
 });
-unsafe fn php_json_implement_json_serializable(
+fn php_json_implement_json_serializable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*class_type).ce_flags |= ZEND_ACC_USE_GUARDS as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn zm_startup_json(
     mut type_0: ::core::ffi::c_int,
@@ -453,12 +455,14 @@ pub fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
     (*json_globals_0).encode_max_depth = PHP_JSON_PARSER_DEFAULT_DEPTH;
     }
 }
-unsafe fn zm_activate_json(
+fn zm_activate_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
     return SUCCESS;
+    }
 }
 pub static json_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
@@ -499,7 +503,8 @@ pub static json_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn zm_info_json(mut zend_module: *mut zend_module_entry) {
+fn zm_info_json(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -507,6 +512,7 @@ unsafe fn zm_info_json(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn php_json_encode_string(
     mut s: *const ::core::ffi::c_char,
@@ -1363,12 +1369,14 @@ pub const PHP_JSON_THROW_ON_ERROR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
 pub const PHP_JSON_PARSER_DEFAULT_DEPTH: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_json_encode_init(mut encoder: *mut php_json_encoder) {
+fn php_json_encode_init(mut encoder: *mut php_json_encoder) {
+    unsafe {
     memset(
         encoder as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_json_encoder>() as size_t,
     );
+    }
 }
 static arginfo_json_encode: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
@@ -2185,7 +2193,8 @@ static class_JsonSerializable_methods: php_zend_helpers::SyncStatic<[zend_functi
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_json_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_json_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"JSON_HEX_TAG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -2389,8 +2398,10 @@ unsafe fn register_json_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_JsonSerializable() -> *mut zend_class_entry {
+fn register_class_JsonSerializable() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2541,10 +2552,12 @@ unsafe fn register_class_JsonSerializable() -> *mut zend_class_entry {
         as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_JsonException(
+fn register_class_JsonException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2694,6 +2707,7 @@ unsafe fn register_class_JsonException(
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -422,11 +422,12 @@ pub fn PHP_XXH32Copy(
     return SUCCESS;
     }
 }
-unsafe fn php_hash_xxh32_unserialize(
+fn php_hash_xxh32_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
+    unsafe {
     let mut ctx: *mut PHP_XXH32_CTX = (*hash).context as *mut PHP_XXH32_CTX;
     let mut r: hash_spec_result = HASH_SPEC_FAILURE;
     if magic == PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long
@@ -443,6 +444,7 @@ unsafe fn php_hash_xxh32_unserialize(
     } else {
         CONTEXT_VALIDATION_FAILURE as ::core::ffi::c_int
     }) as hash_spec_result;
+    }
 }
 #[no_mangle]
 pub static php_hash_xxh64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -610,13 +612,14 @@ pub static php_hash_xxh3_64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-unsafe fn _PHP_XXH3_Init(
+fn _PHP_XXH3_Init(
     mut ctx: *mut PHP_XXH3_64_CTX,
     mut args: *mut HashTable,
     mut func_init_seed: xxh3_reset_with_seed_func_t,
     mut func_init_secret: xxh3_reset_with_secret_func_t,
     mut algo_name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     memset(
         &raw mut (*ctx).s as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -713,6 +716,7 @@ unsafe fn _PHP_XXH3_Init(
         }
     }
     func_init_seed.expect("non-null function pointer")(&raw mut (*ctx).s, 0 as XXH64_hash_t);
+    }
 }
 pub fn PHP_XXH3_64_Init(mut ctx: *mut PHP_XXH3_64_CTX, mut args: *mut HashTable) {
     unsafe {
@@ -762,11 +766,12 @@ pub fn PHP_XXH3_64_Copy(
     return SUCCESS;
     }
 }
-unsafe fn php_hash_xxh64_unserialize(
+fn php_hash_xxh64_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
+    unsafe {
     let mut ctx: *mut PHP_XXH64_CTX = (*hash).context as *mut PHP_XXH64_CTX;
     let mut r: hash_spec_result = HASH_SPEC_FAILURE;
     if magic == PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long
@@ -783,6 +788,7 @@ unsafe fn php_hash_xxh64_unserialize(
     } else {
         CONTEXT_VALIDATION_FAILURE as ::core::ffi::c_int
     }) as hash_spec_result;
+    }
 }
 #[no_mangle]
 pub static php_hash_xxh3_128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -888,14 +894,17 @@ pub fn PHP_XXH3_128_Copy(
 pub const XXH3_SECRET_SIZE_MIN: ::core::ffi::c_int = 136 as ::core::ffi::c_int;
 pub const XXH3_INTERNALBUFFER_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 
-unsafe fn XXH_memcpy(
+fn XXH_memcpy(
     mut dest: *mut ::core::ffi::c_void,
     mut src: *const ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return memcpy(dest, src, size);
+    }
 }
-unsafe fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
+fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
+    unsafe {
     let mut val: xxh_u32 = 0;
     XXH_memcpy(
         &raw mut val as *mut ::core::ffi::c_void,
@@ -903,6 +912,7 @@ unsafe fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
         ::core::mem::size_of::<xxh_u32>() as size_t,
     );
     return val;
+    }
 }
 pub const XXH_CPU_LITTLE_ENDIAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
@@ -912,19 +922,22 @@ fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
         | x >> 24 as ::core::ffi::c_int & 0xff as xxh_u32;
 }
 #[inline(always)]
-unsafe fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
+fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
+    unsafe {
     return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read32(ptr)
     } else {
         XXH_swap32(XXH_read32(ptr))
     };
+    }
 }
 pub const XXH_PRIME32_1: ::core::ffi::c_uint = 0x9e3779b1 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_2: ::core::ffi::c_uint = 0x85ebca77 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint;
 
 
-unsafe fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
+fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
+    unsafe {
     let mut val: xxh_u64 = 0;
     XXH_memcpy(
         &raw mut val as *mut ::core::ffi::c_void,
@@ -932,6 +945,7 @@ unsafe fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
         ::core::mem::size_of::<xxh_u64>() as size_t,
     );
     return val;
+    }
 }
 fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
     return ((x << 56 as ::core::ffi::c_int) as ::core::ffi::c_ulonglong
@@ -952,12 +966,14 @@ fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
             & 0xff as ::core::ffi::c_ulonglong) as xxh_u64;
 }
 #[inline(always)]
-unsafe fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
+fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
+    unsafe {
     return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read64(ptr)
     } else {
         XXH_swap64(XXH_read64(ptr))
     };
+    }
 }
 pub const XXH_PRIME64_1: ::core::ffi::c_ulonglong = 0x9e3779b185ebca87 as ::core::ffi::c_ulonglong;
 pub const XXH_PRIME64_2: ::core::ffi::c_ulonglong = 0xc2b2ae3d27d4eb4f as ::core::ffi::c_ulonglong;
@@ -1181,12 +1197,13 @@ fn XXH_xorshift64(value: u64, shift: u32) -> u64 {
     value ^ (value >> shift)
 }
 #[inline(always)]
-unsafe fn XXH3_len_1to3_64b(
+fn XXH3_len_1to3_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     let c1: xxh_u8 = *input.offset(0 as ::core::ffi::c_int as isize);
     let c2: xxh_u8 = *input.offset((len >> 1 as ::core::ffi::c_int) as isize);
     let c3: xxh_u8 = *input.offset(len.wrapping_sub(1 as size_t) as isize);
@@ -1201,14 +1218,16 @@ unsafe fn XXH3_len_1to3_64b(
         .wrapping_add(seed as xxh_u64);
     let keyed: xxh_u64 = combined as xxh_u64 ^ bitflip;
     return php_hash_algorithms::xxh64::avalanche64(keyed) as XXH64_hash_t;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_4to8_64b(
+fn XXH3_len_4to8_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     seed ^= ((XXH_swap32(seed as xxh_u32) as xxh_u64) << 32 as ::core::ffi::c_int) as XXH64_hash_t;
     let input1: xxh_u32 = XXH_readLE32(input as *const ::core::ffi::c_void) as xxh_u32;
     let input2: xxh_u32 = XXH_readLE32(
@@ -1227,14 +1246,16 @@ unsafe fn XXH3_len_4to8_64b(
         (input2 as xxh_u64).wrapping_add((input1 as xxh_u64) << 32 as ::core::ffi::c_int);
     let keyed: xxh_u64 = input64 ^ bitflip;
     return XXH3_rrmxmx(keyed, len as xxh_u64);
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_9to16_64b(
+fn XXH3_len_9to16_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     let bitflip1: xxh_u64 = (XXH_readLE64(
         secret.offset(24 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
     ) as xxh_u64
@@ -1261,14 +1282,16 @@ unsafe fn XXH3_len_9to16_64b(
         .wrapping_add(input_hi)
         .wrapping_add(XXH3_mul128_fold64(input_lo, input_hi) as xxh_u64);
     return XXH3_avalanche(acc);
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_0to16_64b(
+fn XXH3_len_0to16_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     if (len > 8 as size_t) {
         return XXH3_len_9to16_64b(input, len, secret, seed);
     }
@@ -1286,13 +1309,15 @@ unsafe fn XXH3_len_0to16_64b(
                 secret.offset(64 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
             )),
     ) as XXH64_hash_t;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_mix16B(
+fn XXH3_mix16B(
     mut input: *const xxh_u8,
     mut secret: *const xxh_u8,
     mut seed64: xxh_u64,
 ) -> xxh_u64 {
+    unsafe {
     let input_lo: xxh_u64 = XXH_readLE64(input as *const ::core::ffi::c_void) as xxh_u64;
     let input_hi: xxh_u64 =
         XXH_readLE64(input.offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void)
@@ -1305,15 +1330,17 @@ unsafe fn XXH3_mix16B(
             )
             .wrapping_sub(seed64),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_17to128_64b(
+fn XXH3_len_17to128_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut secretSize: size_t,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     let mut acc: xxh_u64 = (len as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_1) as xxh_u64;
     if len > 32 as size_t {
         if len > 64 as size_t {
@@ -1370,16 +1397,18 @@ unsafe fn XXH3_len_17to128_64b(
         seed as xxh_u64,
     ));
     return XXH3_avalanche(acc);
+    }
 }
 pub const XXH3_MIDSIZE_MAX: ::core::ffi::c_int = 240 as ::core::ffi::c_int;
 #[inline(never)]
-unsafe fn XXH3_len_129to240_64b(
+fn XXH3_len_129to240_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut secretSize: size_t,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     let mut acc: xxh_u64 = (len as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_1) as xxh_u64;
     let nbRounds: ::core::ffi::c_int = len as ::core::ffi::c_int / 16 as ::core::ffi::c_int;
     let mut i: ::core::ffi::c_int = 0;
@@ -1414,13 +1443,15 @@ unsafe fn XXH3_len_129to240_64b(
         seed as xxh_u64,
     ));
     return XXH3_avalanche(acc);
+    }
 }
 pub const XXH3_MIDSIZE_STARTOFFSET: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const XXH3_MIDSIZE_LASTOFFSET: ::core::ffi::c_int = 17 as ::core::ffi::c_int;
 pub const XXH_STRIPE_LEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const XXH_SECRET_CONSUME_RATE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
+fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
+    unsafe {
     if php_zend_type_core::value_is_zero(XXH_CPU_LITTLE_ENDIAN) {
         v64 = XXH_swap64(v64);
     }
@@ -1429,12 +1460,14 @@ unsafe fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
         &raw mut v64 as *const ::core::ffi::c_void,
         ::core::mem::size_of::<xxh_u64>() as size_t,
     );
+    }
 }
-unsafe fn XXH3_accumulate_512_sse2(
+fn XXH3_accumulate_512_sse2(
     acc: *mut ::core::ffi::c_void,
     input: *const ::core::ffi::c_void,
     secret: *const ::core::ffi::c_void,
 ) {
+    unsafe {
     // Safe scalar kernel in hash-algorithms; the SSE2 version
     // dereferenced __m128i pointers into the 8-aligned
     // accumulator and segfaulted on long inputs.
@@ -1445,23 +1478,27 @@ unsafe fn XXH3_accumulate_512_sse2(
     let secret_slice: &[u8; 64] =
         &*::core::ptr::slice_from_raw_parts(secret as *const u8, 64).cast::<[u8; 64]>();
     php_hash_algorithms::xxh3::accumulate_512(acc_slice, input_slice, secret_slice);
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_scrambleAcc_sse2(
+fn XXH3_scrambleAcc_sse2(
     acc: *mut ::core::ffi::c_void,
     secret: *const ::core::ffi::c_void,
 ) {
+    unsafe {
     let acc_slice: &mut [u64; 8] = &mut *::core::ptr::slice_from_raw_parts_mut(acc as *mut u64, 8)
         .cast::<[u64; 8]>();
     let secret_slice: &[u8; 64] =
         &*::core::ptr::slice_from_raw_parts(secret as *const u8, 64).cast::<[u8; 64]>();
     php_hash_algorithms::xxh3::scramble_acc(acc_slice, secret_slice);
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_initCustomSecret_sse2(
+fn XXH3_initCustomSecret_sse2(
     mut customSecret: *mut ::core::ffi::c_void,
     mut seed64: xxh_u64,
 ) {
+    unsafe {
     Some(XXH_writeLE64);
     let nbRounds: ::core::ffi::c_int = (XXH_SECRET_DEFAULT_SIZE as usize)
         .wrapping_div(::core::mem::size_of::<__m128i>() as usize)
@@ -1493,15 +1530,17 @@ unsafe fn XXH3_initCustomSecret_sse2(
         );
         i += 1;
     }
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_accumulate(
+fn XXH3_accumulate(
     mut acc: *mut xxh_u64,
     mut input: *const xxh_u8,
     mut secret: *const xxh_u8,
     mut nbStripes: size_t,
     mut f_acc512: XXH3_f_accumulate_512,
 ) {
+    unsafe {
     let mut n: size_t = 0;
     n = 0 as size_t;
     while n < nbStripes {
@@ -1514,9 +1553,10 @@ unsafe fn XXH3_accumulate(
         );
         n = n.wrapping_add(1);
     }
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_hashLong_internal_loop(
+fn XXH3_hashLong_internal_loop(
     mut acc: *mut xxh_u64,
     mut input: *const xxh_u8,
     mut len: size_t,
@@ -1525,6 +1565,7 @@ unsafe fn XXH3_hashLong_internal_loop(
     mut f_acc512: XXH3_f_accumulate_512,
     mut f_scramble: XXH3_f_scrambleAcc,
 ) {
+    unsafe {
     let nbStripesPerBlock: size_t = secretSize
         .wrapping_sub(XXH_STRIPE_LEN as size_t)
         .wrapping_div(XXH_SECRET_CONSUME_RATE as size_t);
@@ -1570,10 +1611,12 @@ unsafe fn XXH3_hashLong_internal_loop(
             .offset(-(XXH_STRIPE_LEN as isize))
             .offset(-(XXH_SECRET_LASTACC_START as isize)) as *const ::core::ffi::c_void,
     );
+    }
 }
 pub const XXH_SECRET_LASTACC_START: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn XXH3_mix2Accs(mut acc: *const xxh_u64, mut secret: *const xxh_u8) -> xxh_u64 {
+fn XXH3_mix2Accs(mut acc: *const xxh_u64, mut secret: *const xxh_u8) -> xxh_u64 {
+    unsafe {
     return XXH3_mul128_fold64(
         *acc.offset(0 as ::core::ffi::c_int as isize)
             ^ XXH_readLE64(secret as *const ::core::ffi::c_void),
@@ -1582,12 +1625,14 @@ unsafe fn XXH3_mix2Accs(mut acc: *const xxh_u64, mut secret: *const xxh_u8) -> x
                 secret.offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
             ),
     );
+    }
 }
-unsafe fn XXH3_mergeAccs(
+fn XXH3_mergeAccs(
     mut acc: *const xxh_u64,
     mut secret: *const xxh_u8,
     mut start: xxh_u64,
 ) -> XXH64_hash_t {
+    unsafe {
     let mut result64: xxh_u64 = start;
     let mut i: size_t = 0 as size_t;
     i = 0 as size_t;
@@ -1599,9 +1644,10 @@ unsafe fn XXH3_mergeAccs(
         i = i.wrapping_add(1);
     }
     return XXH3_avalanche(result64);
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_hashLong_64b_internal(
+fn XXH3_hashLong_64b_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const ::core::ffi::c_void,
@@ -1609,6 +1655,7 @@ unsafe fn XXH3_hashLong_64b_internal(
     mut f_acc512: XXH3_f_accumulate_512,
     mut f_scramble: XXH3_f_scrambleAcc,
 ) -> XXH64_hash_t {
+    unsafe {
     let mut acc: [xxh_u64; 8] = [
         XXH_PRIME32_3 as xxh_u64,
         XXH_PRIME64_1 as xxh_u64,
@@ -1633,16 +1680,18 @@ unsafe fn XXH3_hashLong_64b_internal(
         (secret as *const xxh_u8).offset(XXH_SECRET_MERGEACCS_START as isize),
         (len as xxh_u64 as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_1) as xxh_u64,
     );
+    }
 }
 pub const XXH_SECRET_MERGEACCS_START: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn XXH3_hashLong_64b_withSecret(
+fn XXH3_hashLong_64b_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
     mut secret: *const xxh_u8,
     mut secretLen: size_t,
 ) -> XXH64_hash_t {
+    unsafe {
     return XXH3_hashLong_64b_internal(
         input,
         len,
@@ -1657,9 +1706,10 @@ unsafe fn XXH3_hashLong_64b_withSecret(
                ,
         ),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_hashLong_64b_withSeed_internal(
+fn XXH3_hashLong_64b_withSeed_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
@@ -1667,6 +1717,7 @@ unsafe fn XXH3_hashLong_64b_withSeed_internal(
     mut f_scramble: XXH3_f_scrambleAcc,
     mut f_initSec: XXH3_f_initCustomSecret,
 ) -> XXH64_hash_t {
+    unsafe {
     if php_zend_type_core::value_is_zero(seed) {
         return XXH3_hashLong_64b_internal(
             input,
@@ -1690,15 +1741,17 @@ unsafe fn XXH3_hashLong_64b_withSeed_internal(
         f_acc512,
         f_scramble,
     );
+    }
 }
 #[inline(never)]
-unsafe fn XXH3_hashLong_64b_withSeed(
+fn XXH3_hashLong_64b_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
     mut secret: *const xxh_u8,
     mut secretLen: size_t,
 ) -> XXH64_hash_t {
+    unsafe {
     return XXH3_hashLong_64b_withSeed_internal(
         input,
         len,
@@ -1716,9 +1769,10 @@ unsafe fn XXH3_hashLong_64b_withSeed(
                ,
         ),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_64bits_internal(
+fn XXH3_64bits_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -1726,6 +1780,7 @@ unsafe fn XXH3_64bits_internal(
     mut secretLen: size_t,
     mut f_hashLong: XXH3_hashLong64_f,
 ) -> XXH64_hash_t {
+    unsafe {
     if len <= 16 as size_t {
         return XXH3_len_0to16_64b(input as *const xxh_u8, len, secret as *const xxh_u8, seed64);
     }
@@ -1754,14 +1809,16 @@ unsafe fn XXH3_64bits_internal(
         secret as *const xxh_u8,
         secretLen,
     );
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_withSecret(
+fn XXH_INLINE_XXH3_64bits_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH64_hash_t {
+    unsafe {
     return XXH3_64bits_internal(
         input,
         len,
@@ -1773,13 +1830,15 @@ unsafe fn XXH_INLINE_XXH3_64bits_withSecret(
                ,
         ),
     );
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_withSeed(
+fn XXH_INLINE_XXH3_64bits_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
+    unsafe {
     return XXH3_64bits_internal(
         input,
         len,
@@ -1791,13 +1850,15 @@ unsafe fn XXH_INLINE_XXH3_64bits_withSeed(
                ,
         ),
     );
+    }
 }
-unsafe fn XXH3_reset_internal(
+fn XXH3_reset_internal(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) {
+    unsafe {
     let initStart: size_t = 512 as size_t;
     let initLength: size_t = (536 as size_t).wrapping_sub(initStart);
     memset(
@@ -1821,11 +1882,13 @@ unsafe fn XXH3_reset_internal(
     (*statePtr).nbStripesPerBlock = (*statePtr)
         .secretLimit
         .wrapping_div(XXH_SECRET_CONSUME_RATE as size_t);
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_reset(
+fn XXH_INLINE_XXH3_64bits_reset(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
@@ -1836,13 +1899,15 @@ unsafe fn XXH_INLINE_XXH3_64bits_reset(
         XXH_SECRET_DEFAULT_SIZE as size_t,
     );
     return XXH_NAMESPACEXXH_OK;
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_reset_withSecret(
+fn XXH_INLINE_XXH3_64bits_reset_withSecret(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
@@ -1854,12 +1919,14 @@ unsafe fn XXH_INLINE_XXH3_64bits_reset_withSecret(
         return XXH_NAMESPACEXXH_ERROR;
     }
     return XXH_NAMESPACEXXH_OK;
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_reset_withSeed(
+fn XXH_INLINE_XXH3_64bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
@@ -1880,9 +1947,10 @@ unsafe fn XXH_INLINE_XXH3_64bits_reset_withSeed(
         XXH_SECRET_DEFAULT_SIZE as size_t,
     );
     return XXH_NAMESPACEXXH_OK;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_consumeStripes(
+fn XXH3_consumeStripes(
     mut acc: *mut xxh_u64,
     mut nbStripesSoFarPtr: *mut size_t,
     mut nbStripesPerBlock: size_t,
@@ -1893,6 +1961,7 @@ unsafe fn XXH3_consumeStripes(
     mut f_acc512: XXH3_f_accumulate_512,
     mut f_scramble: XXH3_f_scrambleAcc,
 ) {
+    unsafe {
     if nbStripesPerBlock.wrapping_sub(*nbStripesSoFarPtr) <= nbStripes {
         let nbStripesToEndofBlock: size_t = nbStripesPerBlock.wrapping_sub(*nbStripesSoFarPtr);
         let nbStripesAfterBlock: size_t = nbStripes.wrapping_sub(nbStripesToEndofBlock);
@@ -1931,15 +2000,17 @@ unsafe fn XXH3_consumeStripes(
         );
         *nbStripesSoFarPtr = (*nbStripesSoFarPtr).wrapping_add(nbStripes);
     };
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_update(
+fn XXH3_update(
     state: *mut XXH_NAMESPACEXXH3_state_t,
     mut input: *const xxh_u8,
     mut len: size_t,
     mut f_acc512: XXH3_f_accumulate_512,
     mut f_scramble: XXH3_f_scrambleAcc,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(input.is_null()) {
         return XXH_NAMESPACEXXH_OK;
     }
@@ -2082,15 +2153,17 @@ unsafe fn XXH3_update(
     );
     (*state).bufferedSize = bEnd.offset_from(input) as ::core::ffi::c_long as XXH32_hash_t;
     return XXH_NAMESPACEXXH_OK;
+    }
 }
 pub const XXH3_INTERNALBUFFER_STRIPES: ::core::ffi::c_int =
     XXH3_INTERNALBUFFER_SIZE / XXH_STRIPE_LEN;
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_update(
+fn XXH_INLINE_XXH3_64bits_update(
     mut state: *mut XXH_NAMESPACEXXH3_state_t,
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     return XXH3_update(
         state,
         input as *const xxh_u8,
@@ -2104,13 +2177,15 @@ unsafe fn XXH_INLINE_XXH3_64bits_update(
                ,
         ),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_digest_long(
+fn XXH3_digest_long(
     mut acc: *mut XXH64_hash_t,
     mut state: *const XXH_NAMESPACEXXH3_state_t,
     mut secret: *const ::core::ffi::c_uchar,
 ) {
+    unsafe {
     XXH_memcpy(
         acc as *mut ::core::ffi::c_void,
         &raw const (*state).acc as *const XXH64_hash_t as *const ::core::ffi::c_void,
@@ -2175,11 +2250,13 @@ unsafe fn XXH3_digest_long(
                 as *const ::core::ffi::c_void,
         );
     };
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_64bits_digest(
+fn XXH_INLINE_XXH3_64bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,
 ) -> XXH64_hash_t {
+    unsafe {
     let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
         &raw const (*state).customSecret as *const ::core::ffi::c_uchar
     } else {
@@ -2207,14 +2284,16 @@ unsafe fn XXH_INLINE_XXH3_64bits_digest(
         secret as *const ::core::ffi::c_void,
         (*state).secretLimit.wrapping_add(XXH_STRIPE_LEN as size_t),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_1to3_128b(
+fn XXH3_len_1to3_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     let c1: xxh_u8 = *input.offset(0 as ::core::ffi::c_int as isize);
     let c2: xxh_u8 = *input.offset((len >> 1 as ::core::ffi::c_int) as isize);
     let c3: xxh_u8 = *input.offset(len.wrapping_sub(1 as size_t) as isize);
@@ -2244,14 +2323,16 @@ unsafe fn XXH3_len_1to3_128b(
     h128.low64 = php_hash_algorithms::xxh64::avalanche64(keyed_lo) as XXH64_hash_t;
     h128.high64 = php_hash_algorithms::xxh64::avalanche64(keyed_hi) as XXH64_hash_t;
     return h128;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_4to8_128b(
+fn XXH3_len_4to8_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     seed ^= ((XXH_swap32(seed as xxh_u32) as xxh_u64) << 32 as ::core::ffi::c_int) as XXH64_hash_t;
     let input_lo: xxh_u32 = XXH_readLE32(input as *const ::core::ffi::c_void) as xxh_u32;
     let input_hi: xxh_u32 = XXH_readLE32(
@@ -2285,14 +2366,16 @@ unsafe fn XXH3_len_4to8_128b(
     m128.low64 = XXH_xorshift64(m128.low64 as xxh_u64, 28) as XXH64_hash_t;
     m128.high64 = XXH3_avalanche(m128.high64 as xxh_u64);
     return m128;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_9to16_128b(
+fn XXH3_len_9to16_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     let bitflipl: xxh_u64 = (XXH_readLE64(
         secret.offset(32 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
     ) as xxh_u64
@@ -2347,14 +2430,16 @@ unsafe fn XXH3_len_9to16_128b(
     h128.low64 = XXH3_avalanche(h128.low64 as xxh_u64);
     h128.high64 = XXH3_avalanche(h128.high64 as xxh_u64);
     return h128;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_0to16_128b(
+fn XXH3_len_0to16_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     if len > 8 as size_t {
         return XXH3_len_9to16_128b(input, len, secret, seed);
     }
@@ -2383,15 +2468,17 @@ unsafe fn XXH3_len_0to16_128b(
     h128.low64 = php_hash_algorithms::xxh64::avalanche64(seed as xxh_u64 ^ bitflipl) as XXH64_hash_t;
     h128.high64 = php_hash_algorithms::xxh64::avalanche64(seed as xxh_u64 ^ bitfliph) as XXH64_hash_t;
     return h128;
+    }
 }
 #[inline(always)]
-unsafe fn XXH128_mix32B(
+fn XXH128_mix32B(
     mut acc: XXH_NAMESPACEXXH128_hash_t,
     mut input_1: *const xxh_u8,
     mut input_2: *const xxh_u8,
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     acc.low64 = acc.low64.wrapping_add(XXH3_mix16B(
         input_1,
         secret.offset(0 as ::core::ffi::c_int as isize),
@@ -2409,15 +2496,17 @@ unsafe fn XXH128_mix32B(
         input_1.offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
     )) as XXH64_hash_t;
     return acc;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_len_17to128_128b(
+fn XXH3_len_17to128_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut secretSize: size_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     let mut acc: XXH_NAMESPACEXXH128_hash_t = XXH_NAMESPACEXXH128_hash_t {
         low64: 0,
         high64: 0,
@@ -2482,15 +2571,17 @@ unsafe fn XXH3_len_17to128_128b(
     h128.high64 = (0 as ::core::ffi::c_int as XXH64_hash_t)
         .wrapping_sub(XXH3_avalanche(h128.high64 as xxh_u64));
     return h128;
+    }
 }
 #[inline(never)]
-unsafe fn XXH3_len_129to240_128b(
+fn XXH3_len_129to240_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
     mut secretSize: size_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     let mut acc: XXH_NAMESPACEXXH128_hash_t = XXH_NAMESPACEXXH128_hash_t {
         low64: 0,
         high64: 0,
@@ -2560,9 +2651,10 @@ unsafe fn XXH3_len_129to240_128b(
     h128.high64 = (0 as ::core::ffi::c_int as XXH64_hash_t)
         .wrapping_sub(XXH3_avalanche(h128.high64 as xxh_u64));
     return h128;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_hashLong_128b_internal(
+fn XXH3_hashLong_128b_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2570,6 +2662,7 @@ unsafe fn XXH3_hashLong_128b_internal(
     mut f_acc512: XXH3_f_accumulate_512,
     mut f_scramble: XXH3_f_scrambleAcc,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     let mut acc: [xxh_u64; 8] = [
         XXH_PRIME32_3 as xxh_u64,
         XXH_PRIME64_1 as xxh_u64,
@@ -2607,15 +2700,17 @@ unsafe fn XXH3_hashLong_128b_internal(
         !(len as xxh_u64 as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_2) as xxh_u64,
     );
     return h128;
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_hashLong_128b_withSecret(
+fn XXH3_hashLong_128b_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretLen: size_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     return XXH3_hashLong_128b_internal(
         input,
         len,
@@ -2630,9 +2725,10 @@ unsafe fn XXH3_hashLong_128b_withSecret(
                ,
         ),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_hashLong_128b_withSeed_internal(
+fn XXH3_hashLong_128b_withSeed_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -2640,6 +2736,7 @@ unsafe fn XXH3_hashLong_128b_withSeed_internal(
     mut f_scramble: XXH3_f_scrambleAcc,
     mut f_initSec: XXH3_f_initCustomSecret,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     if php_zend_type_core::value_is_zero(seed64) {
         return XXH3_hashLong_128b_internal(
             input,
@@ -2663,15 +2760,17 @@ unsafe fn XXH3_hashLong_128b_withSeed_internal(
         f_acc512,
         f_scramble,
     );
+    }
 }
 #[inline(never)]
-unsafe fn XXH3_hashLong_128b_withSeed(
+fn XXH3_hashLong_128b_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretLen: size_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     return XXH3_hashLong_128b_withSeed_internal(
         input,
         len,
@@ -2689,9 +2788,10 @@ unsafe fn XXH3_hashLong_128b_withSeed(
                ,
         ),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH3_128bits_internal(
+fn XXH3_128bits_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -2699,6 +2799,7 @@ unsafe fn XXH3_128bits_internal(
     mut secretLen: size_t,
     mut f_hl128: XXH3_hashLong128_f,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     if len <= 16 as size_t {
         return XXH3_len_0to16_128b(input as *const xxh_u8, len, secret as *const xxh_u8, seed64);
     }
@@ -2721,14 +2822,16 @@ unsafe fn XXH3_128bits_internal(
         );
     }
     return f_hl128.expect("non-null function pointer")(input, len, seed64, secret, secretLen);
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_128bits_withSecret(
+fn XXH_INLINE_XXH3_128bits_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     return XXH3_128bits_internal(
         input,
         len,
@@ -2740,13 +2843,15 @@ unsafe fn XXH_INLINE_XXH3_128bits_withSecret(
                ,
         ),
     );
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_128bits_withSeed(
+fn XXH_INLINE_XXH3_128bits_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     return XXH3_128bits_internal(
         input,
         len,
@@ -2758,27 +2863,33 @@ unsafe fn XXH_INLINE_XXH3_128bits_withSeed(
                ,
         ),
     );
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_128bits_reset_withSecret(
+fn XXH_INLINE_XXH3_128bits_reset_withSecret(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     return XXH_INLINE_XXH3_64bits_reset_withSecret(statePtr, secret, secretSize);
+    }
 }
 #[inline]
-unsafe fn XXH_INLINE_XXH3_128bits_reset_withSeed(
+fn XXH_INLINE_XXH3_128bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
+    unsafe {
     return XXH_INLINE_XXH3_64bits_reset_withSeed(statePtr, seed);
+    }
 }
 use self::XXH_INLINE_XXH3_64bits_update as XXH_INLINE_XXH3_128bits_update;
 #[inline]
-unsafe fn XXH_INLINE_XXH3_128bits_digest(
+fn XXH_INLINE_XXH3_128bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
+    unsafe {
     let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
         &raw const (*state).customSecret as *const ::core::ffi::c_uchar
     } else {
@@ -2820,12 +2931,14 @@ unsafe fn XXH_INLINE_XXH3_128bits_digest(
         secret as *const ::core::ffi::c_void,
         (*state).secretLimit.wrapping_add(XXH_STRIPE_LEN as size_t),
     );
+    }
 }
 #[inline(always)]
-unsafe fn XXH_INLINE_XXH128_canonicalFromHash(
+fn XXH_INLINE_XXH128_canonicalFromHash(
     mut dst: *mut XXH_NAMESPACEXXH128_canonical_t,
     mut hash: XXH_NAMESPACEXXH128_hash_t,
 ) {
+    unsafe {
     hash.high64 = XXH_swap64(hash.high64 as xxh_u64) as XXH64_hash_t;
     hash.low64 = XXH_swap64(hash.low64 as xxh_u64) as XXH64_hash_t;
     XXH_memcpy(
@@ -2840,6 +2953,7 @@ unsafe fn XXH_INLINE_XXH128_canonicalFromHash(
         &raw mut hash.low64 as *const ::core::ffi::c_void,
         ::core::mem::size_of::<XXH64_hash_t>() as size_t,
     );
+    }
 }
 pub const PHP_XXH32_SPEC: [::core::ffi::c_char; 13] =
     { const __S: &[u8; 13] = b"llllllllllll\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

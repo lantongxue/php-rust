@@ -114,16 +114,19 @@ pub const FPM_EXIT_OK: ::core::ffi::c_int = EX_OK;
 pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
 pub static fpm_pagesize: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 #[inline]
-unsafe fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
+fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
+    unsafe {
     return strlen(name)
         == strspn(name, b"0123456789\0" as *const u8 as *const ::core::ffi::c_char)
             as size_t;
+    }
 }
-unsafe fn fpm_unix_parse_uid(
+fn fpm_unix_parse_uid(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut uid: *mut uid_t,
 ) -> bool {
+    unsafe {
     let mut sentinel: uintmax_t = -(1 as ::core::ffi::c_int) as uid_t as uintmax_t;
     let mut max: uintmax_t = if -(1 as ::core::ffi::c_int) as uid_t
         > 0 as ::core::ffi::c_int as uid_t
@@ -156,12 +159,14 @@ unsafe fn fpm_unix_parse_uid(
     }
     *uid = value as uid_t;
     return true_0 != 0;
+    }
 }
-unsafe fn fpm_unix_parse_gid(
+fn fpm_unix_parse_gid(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut gid: *mut gid_t,
 ) -> bool {
+    unsafe {
     let mut sentinel: uintmax_t = -(1 as ::core::ffi::c_int) as gid_t as uintmax_t;
     let mut max: uintmax_t = if -(1 as ::core::ffi::c_int) as gid_t
         > 0 as ::core::ffi::c_int as gid_t
@@ -194,12 +199,14 @@ unsafe fn fpm_unix_parse_gid(
     }
     *gid = value as gid_t;
     return true_0 != 0;
+    }
 }
-unsafe fn fpm_unix_get_passwd(
+fn fpm_unix_get_passwd(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> *mut passwd {
+    unsafe {
     let mut pwd: *mut passwd = getpwnam(name);
     if php_zend_type_core::ptr_is_absent(pwd.is_null()) {
         zlog_ex(
@@ -214,13 +221,15 @@ unsafe fn fpm_unix_get_passwd(
         return ::core::ptr::null_mut::<passwd>();
     }
     return pwd;
+    }
 }
 #[inline]
-unsafe fn fpm_unix_check_listen_address(
+fn fpm_unix_check_listen_address(
     mut wp: *mut fpm_worker_pool_s,
     mut address: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if (*wp).listen_address_domain as ::core::ffi::c_uint
         != FPM_AF_UNIX as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -248,13 +257,15 @@ unsafe fn fpm_unix_check_listen_address(
         socket_length,
     );
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn fpm_unix_check_passwd(
+fn fpm_unix_check_passwd(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(name.is_null()) || *name == 0 {
         return true_0 != 0;
     }
@@ -263,12 +274,14 @@ unsafe fn fpm_unix_check_passwd(
         return fpm_unix_parse_uid(wp, name, &raw mut uid);
     }
     return !fpm_unix_get_passwd(wp, name, flags).is_null();
+    }
 }
-unsafe fn fpm_unix_get_group(
+fn fpm_unix_get_group(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> *mut group {
+    unsafe {
     let mut group: *mut group = getgrnam(name);
     if php_zend_type_core::ptr_is_absent(group.is_null()) {
         zlog_ex(
@@ -283,13 +296,15 @@ unsafe fn fpm_unix_get_group(
         return ::core::ptr::null_mut::<group>();
     }
     return group;
+    }
 }
 #[inline]
-unsafe fn fpm_unix_check_group(
+fn fpm_unix_check_group(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(name.is_null()) || *name == 0 {
         return true_0 != 0;
     }
@@ -298,6 +313,7 @@ unsafe fn fpm_unix_check_group(
         return fpm_unix_parse_gid(wp, name, &raw mut gid);
     }
     return !fpm_unix_get_group(wp, name, flags).is_null();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_unix_test_config(mut wp: *mut fpm_worker_pool_s) -> bool {

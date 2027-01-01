@@ -39,9 +39,10 @@ fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     return n;
 }
 #[inline]
-unsafe fn lexbor_diyfp_from_d2(
+fn lexbor_diyfp_from_d2(
     mut d: ::core::ffi::c_double,
 ) -> lexbor_diyfp_t {
+    unsafe {
     let mut biased_exp: ::core::ffi::c_int = 0;
     let mut significand: uint64_t = 0;
     let mut r: lexbor_diyfp_t = lexbor_diyfp_t {
@@ -61,6 +62,7 @@ unsafe fn lexbor_diyfp_from_d2(
         r.exp = LEXBOR_DBL_EXPONENT_MIN + 1 as ::core::ffi::c_int;
     }
     return r;
+    }
 }
 #[inline]
 fn lexbor_diyfp_shift_left(
@@ -127,7 +129,7 @@ fn lexbor_diyfp_normalize(mut v: lexbor_diyfp_t) -> lexbor_diyfp_t {
     );
 }
 #[inline]
-unsafe fn lexbor_grisu2_round(
+fn lexbor_grisu2_round(
     mut start: *mut lxb_char_t,
     mut len: size_t,
     mut delta: uint64_t,
@@ -135,6 +137,7 @@ unsafe fn lexbor_grisu2_round(
     mut ten_kappa: uint64_t,
     mut wp_w: uint64_t,
 ) {
+    unsafe {
     while rest < wp_w && delta.wrapping_sub(rest) >= ten_kappa
         && (rest.wrapping_add(ten_kappa) < wp_w
             || wp_w.wrapping_sub(rest) > rest.wrapping_add(ten_kappa).wrapping_sub(wp_w))
@@ -142,6 +145,7 @@ unsafe fn lexbor_grisu2_round(
         let ref mut fresh1 = *start.offset(len.wrapping_sub(1 as size_t) as isize);
         *fresh1 = (*fresh1).wrapping_sub(1);
         rest = rest.wrapping_add(ten_kappa);
+    }
     }
 }
 #[inline]
@@ -176,7 +180,7 @@ fn lexbor_dec_count(mut n: uint32_t) -> ::core::ffi::c_int {
     return 10 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe fn lexbor_grisu2_gen(
+fn lexbor_grisu2_gen(
     mut W: lexbor_diyfp_t,
     mut Mp: lexbor_diyfp_t,
     mut delta: uint64_t,
@@ -184,6 +188,7 @@ unsafe fn lexbor_grisu2_gen(
     mut end: *mut lxb_char_t,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> size_t {
+    unsafe {
     let mut kappa: ::core::ffi::c_int = 0;
     let mut c: lxb_char_t = 0;
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -320,6 +325,7 @@ unsafe fn lexbor_grisu2_gen(
         break;
     }
     return p.offset_from(begin) as ::core::ffi::c_long as size_t;
+    }
 }
 #[inline]
 fn lexbor_diyfp_normalize_boundary(
@@ -337,11 +343,12 @@ fn lexbor_diyfp_normalize_boundary(
     );
 }
 #[inline]
-unsafe fn lexbor_diyfp_normalize_boundaries(
+fn lexbor_diyfp_normalize_boundaries(
     mut v: lexbor_diyfp_t,
     mut minus: *mut lexbor_diyfp_t,
     mut plus: *mut lexbor_diyfp_t,
 ) {
+    unsafe {
     let mut pl: lexbor_diyfp_t = lexbor_diyfp_t {
         significand: 0,
         exp: 0,
@@ -372,14 +379,16 @@ unsafe fn lexbor_diyfp_normalize_boundaries(
     mi.exp = pl.exp;
     *plus = pl;
     *minus = mi;
+    }
 }
 #[inline]
-unsafe fn lexbor_grisu2(
+fn lexbor_grisu2(
     mut value: ::core::ffi::c_double,
     mut begin: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> size_t {
+    unsafe {
     let mut v: lexbor_diyfp_t = lexbor_diyfp_t {
         significand: 0,
         exp: 0,
@@ -424,13 +433,15 @@ unsafe fn lexbor_grisu2(
         end,
         dec_exp,
     );
+    }
 }
 #[inline]
-unsafe fn lexbor_write_exponent(
+fn lexbor_write_exponent(
     mut exp: ::core::ffi::c_int,
     mut begin: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut len: size_t = 0;
     let mut u32: uint32_t = 0;
@@ -476,14 +487,16 @@ unsafe fn lexbor_write_exponent(
         .offset_from(p) as ::core::ffi::c_long as size_t;
     memcpy(begin as *mut ::core::ffi::c_void, p as *const ::core::ffi::c_void, len);
     return len.wrapping_add(1 as size_t);
+    }
 }
 #[inline]
-unsafe fn lexbor_prettify(
+fn lexbor_prettify(
     mut begin: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
     mut len: size_t,
     mut dec_exp: ::core::ffi::c_int,
 ) -> size_t {
+    unsafe {
     let mut kk: ::core::ffi::c_int = 0;
     let mut offset: ::core::ffi::c_int = 0;
     let mut length: ::core::ffi::c_int = 0;
@@ -587,6 +600,7 @@ unsafe fn lexbor_prettify(
         end,
     );
     return size.wrapping_add(length as size_t).wrapping_add(2 as size_t);
+    }
 }
 pub fn lexbor_dtoa(
     mut value: ::core::ffi::c_double,

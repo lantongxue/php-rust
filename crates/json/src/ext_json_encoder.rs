@@ -346,12 +346,13 @@ use php_zend_helpers::smart_str_falloc;
 use php_zend_helpers::smart_str_alloc;
 
 #[inline(always)]
-unsafe fn smart_str_fextend_ex(
+fn smart_str_fextend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
     if (if false {
         fallible as ::core::ffi::c_int
@@ -366,21 +367,26 @@ unsafe fn smart_str_fextend_ex(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize);
     (*(*dest).s).len = new_len;
     return ret;
+    }
 }
 #[inline(always)]
-unsafe fn smart_str_extend_ex(
+fn smart_str_extend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return smart_str_fextend_ex(dest, len, persistent, false_0 != 0);
+    }
 }
 #[inline(always)]
-unsafe fn smart_str_extend(
+fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return smart_str_extend_ex(dest, length, false_0 != 0);
+    }
 }
 use php_zend_helpers::smart_str_appendc_ex;
 
@@ -426,25 +432,30 @@ pub const PHP_JSON_INVALID_UTF8_SUBSTITUTE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
 static digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-unsafe fn php_json_check_stack_limit() -> bool {
+fn php_json_check_stack_limit() -> bool {
+    unsafe {
     return zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit);
+    }
 }
 #[inline]
-unsafe fn php_json_pretty_print_char(
+fn php_json_pretty_print_char(
     mut buf: *mut smart_str,
     mut options: ::core::ffi::c_int,
     mut c: ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set(options, PHP_JSON_PRETTY_PRINT) {
         smart_str_appendc(buf, c);
     }
+    }
 }
 #[inline]
-unsafe fn php_json_pretty_print_indent(
+fn php_json_pretty_print_indent(
     mut buf: *mut smart_str,
     mut options: ::core::ffi::c_int,
     mut encoder: *const php_json_encoder,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set(options, PHP_JSON_PRETTY_PRINT) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*encoder).depth {
@@ -456,17 +467,19 @@ unsafe fn php_json_pretty_print_indent(
             i += 1;
         }
     }
+    }
 }
 #[inline]
 fn php_json_is_valid_double(mut d: ::core::ffi::c_double) -> bool {
     return crate::json_core::is_valid_double(d);
 }
 #[inline]
-unsafe fn php_json_encode_double(
+fn php_json_encode_double(
     mut buf: *mut smart_str,
     mut d: ::core::ffi::c_double,
     mut options: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut len: size_t = 0;
     let mut num: [::core::ffi::c_char; 1077] = [0; 1077];
     zend_gcvt(
@@ -490,13 +503,15 @@ unsafe fn php_json_encode_double(
         num[len as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
     smart_str_appendl(buf, &raw mut num as *mut ::core::ffi::c_char, len);
+    }
 }
-unsafe fn php_json_encode_array(
+fn php_json_encode_array(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
+    unsafe {
     let mut encode_as_object: bool = php_zend_type_core::flags_any_set(options, PHP_JSON_FORCE_OBJECT);
     let mut need_comma: bool = false_0 != 0;
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -942,6 +957,7 @@ unsafe fn php_json_encode_array(
         zend_array_release(prop_ht as *mut zend_array);
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_json_escape_string(
@@ -1268,12 +1284,13 @@ pub unsafe extern "C" fn php_json_escape_string(
     smart_str_appendc(buf, '"' as i32 as ::core::ffi::c_char);
     return SUCCESS;
 }
-unsafe fn php_json_encode_serializable_object(
+fn php_json_encode_serializable_object(
     mut buf: *mut smart_str,
     mut obj: *mut zend_object,
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
+    unsafe {
     let mut ce: *mut zend_class_entry = (*obj).ce as *mut zend_class_entry;
     let mut guard: *mut uint32_t = zend_get_recursion_guard(obj);
     let mut retval: zval = _zval_struct {
@@ -1329,13 +1346,15 @@ unsafe fn php_json_encode_serializable_object(
     }
     zval_ptr_dtor(&raw mut retval);
     return return_code;
+    }
 }
-unsafe fn php_json_encode_serializable_enum(
+fn php_json_encode_serializable_enum(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
+    unsafe {
     let mut ce: *const zend_class_entry = (*(*val).value.obj).ce;
     if (*ce).enum_backing_type == IS_UNDEF as uint32_t {
         (*encoder).error_code = PHP_JSON_ERROR_NON_BACKED_ENUM;
@@ -1344,6 +1363,7 @@ unsafe fn php_json_encode_serializable_enum(
     }
     let mut value_zv: *mut zval = zend_enum_fetch_case_value((*val).value.obj as *mut zend_object);
     return php_json_encode_zval(buf, value_zv, options, encoder);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_json_encode_zval(
