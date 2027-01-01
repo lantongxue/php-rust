@@ -84,13 +84,14 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_SETHOST_USERINFO_SET: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
 pub const URI_ERROR_SETHOST_PORT_SET: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
-pub unsafe fn uriInternalSetHostMmA(
+pub fn uriInternalSetHostMmA(
     mut uri: *mut UriUriA,
     mut hostType: UriHostType,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
@@ -278,14 +279,16 @@ pub unsafe fn uriInternalSetHostMmA(
         3 | _ => {}
     }
     return URI_SUCCESS;
+    }
 }
-pub unsafe fn uriInternalSetHostMmW(
+pub fn uriInternalSetHostMmW(
     mut uri: *mut UriUriW,
     mut hostType: UriHostType,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
             != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
@@ -472,6 +475,7 @@ pub unsafe fn uriInternalSetHostMmW(
         3 | _ => {}
     }
     return URI_SUCCESS;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

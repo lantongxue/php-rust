@@ -68,11 +68,12 @@ pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-pub unsafe fn uriPreventLeakageA(
+pub fn uriPreventLeakageA(
     mut uri: *mut UriUriA,
     mut revertMask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     if revertMask & URI_NORMALIZE_SCHEME as ::core::ffi::c_int as ::core::ffi::c_uint
         != 0
     {
@@ -199,6 +200,7 @@ pub unsafe fn uriPreventLeakageA(
         }
         (*uri).fragment.first = ::core::ptr::null::<::core::ffi::c_char>();
         (*uri).fragment.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+    }
     }
 }
 #[inline]
@@ -612,11 +614,12 @@ unsafe fn uriMakeOwnerEngineA(
 
 
 
-pub unsafe fn uriNormalizeSyntaxExMmA(
+pub fn uriNormalizeSyntaxExMmA(
     mut uri: *mut UriUriA,
     mut mask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
@@ -628,6 +631,7 @@ pub unsafe fn uriNormalizeSyntaxExMmA(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
         memory,
     );
+    }
 }
 
 unsafe fn uriPastLeadingZerosA(
@@ -1007,10 +1011,11 @@ unsafe fn uriNormalizeSyntaxEngineA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriMakeOwnerMmA(
+pub fn uriMakeOwnerMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
@@ -1030,13 +1035,15 @@ pub unsafe fn uriMakeOwnerMmA(
     }
     (*uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
+    }
 }
 
-pub unsafe fn uriPreventLeakageW(
+pub fn uriPreventLeakageW(
     mut uri: *mut UriUriW,
     mut revertMask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     if revertMask & URI_NORMALIZE_SCHEME as ::core::ffi::c_int as ::core::ffi::c_uint
         != 0
     {
@@ -1156,6 +1163,7 @@ pub unsafe fn uriPreventLeakageW(
         }
         (*uri).fragment.first = ::core::ptr::null::<wchar_t>();
         (*uri).fragment.afterLast = ::core::ptr::null::<wchar_t>();
+    }
     }
 }
 
@@ -1324,10 +1332,11 @@ unsafe fn uriMakeOwnerEngineW(
 
 
 
-pub unsafe fn uriMakeOwnerMmW(
+pub fn uriMakeOwnerMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
@@ -1347,6 +1356,7 @@ pub unsafe fn uriMakeOwnerMmW(
     }
     (*uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

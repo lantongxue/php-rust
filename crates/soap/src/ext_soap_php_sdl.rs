@@ -14214,11 +14214,12 @@ unsafe fn delete_psdl(mut zv: *mut zval) {
     delete_psdl_int((*zv).value.ptr as *mut sdl_cache_bucket);
     free((*zv).value.ptr);
 }
-pub unsafe fn get_sdl(
+pub fn get_sdl(
     mut this_ptr: *mut zval,
     mut uri: *mut ::core::ffi::c_char,
     mut cache_wsdl: zend_long,
 ) -> sdlPtr {
+    unsafe {
     let mut current_block: u64;
     let mut fn_0: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut sdl: sdlPtr = ::core::ptr::null_mut::<_sdl>();
@@ -15107,8 +15108,10 @@ pub unsafe fn get_sdl(
         }
     }
     return sdl;
+    }
 }
-pub unsafe fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
+pub fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut tmp: sdlPtr = handle as sdlPtr;
     zend_hash_destroy(&raw mut (*tmp).functions);
     if php_zend_type_core::ptr_is_present((*tmp).source.is_null()) {
@@ -15142,10 +15145,13 @@ pub unsafe fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
         _efree((*tmp).requests as *mut ::core::ffi::c_void);
     }
     _efree(tmp as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_sdl(mut handle: *mut sdl) {
+pub fn delete_sdl(mut handle: *mut sdl) {
+    unsafe {
     if !(*handle).is_persistent {
         delete_sdl_impl(handle as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn delete_binding_ex(mut zv: *mut zval, mut persistent: bool) {

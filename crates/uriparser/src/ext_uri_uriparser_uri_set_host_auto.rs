@@ -56,12 +56,13 @@ pub const URI_ERROR_SYNTAX: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-pub unsafe fn uriSetHostAutoMmA(
+pub fn uriSetHostAutoMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
@@ -106,6 +107,7 @@ pub unsafe fn uriSetHostAutoMmA(
         hostType = URI_HOST_TYPE_REGNAME;
     }
     return uriInternalSetHostMmA(uri, hostType, first, afterLast, memory);
+    }
 }
 
 

@@ -42,10 +42,11 @@ pub type UriUriStructW = php_zend_layout::Uriuristructw<UriTextRangeW, UriHostDa
 pub type UriUriW = UriUriStructW;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn uriIsWellFormedHostRegNameA(
+pub fn uriIsWellFormedHostRegNameA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
@@ -84,20 +85,24 @@ pub unsafe fn uriIsWellFormedHostRegNameA(
         first = first.offset(1);
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriSetHostRegNameMmA(
+pub fn uriSetHostRegNameMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
+    }
 }
 
-pub unsafe fn uriIsWellFormedHostRegNameW(
+pub fn uriIsWellFormedHostRegNameW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
@@ -132,14 +137,17 @@ pub unsafe fn uriIsWellFormedHostRegNameW(
         first = first.offset(1);
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriSetHostRegNameMmW(
+pub fn uriSetHostRegNameMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

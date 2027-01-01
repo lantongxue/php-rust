@@ -383,7 +383,8 @@ pub fn zm_activate_skeleton(
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe fn zm_info_skeleton(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_skeleton(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -391,6 +392,7 @@ pub unsafe fn zm_info_skeleton(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub static skeleton_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {

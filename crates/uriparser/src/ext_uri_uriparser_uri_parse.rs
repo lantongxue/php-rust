@@ -1961,13 +1961,14 @@ unsafe fn uriParseUriExMmA(
 
 
 
-pub unsafe fn uriParseSingleUriExMmA(
+pub fn uriParseSingleUriExMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut errorPos: *mut *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut state: UriParserStateA = UriParserStateStructA {
         uri: ::core::ptr::null_mut::<UriUriA>(),
         errorCode: 0,
@@ -1992,12 +1993,14 @@ pub unsafe fn uriParseSingleUriExMmA(
         uriFreeUriMembersMmA(uri, memory);
     }
     return res;
+    }
 }
 
-pub unsafe fn uriFreeUriMembersMmA(
+pub fn uriFreeUriMembersMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -2143,6 +2146,7 @@ pub unsafe fn uriFreeUriMembersMmA(
         }
     }
     return URI_SUCCESS;
+    }
 }
 
 
@@ -3995,13 +3999,14 @@ unsafe fn uriParseUriExMmW(
 
 
 
-pub unsafe fn uriParseSingleUriExMmW(
+pub fn uriParseSingleUriExMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut errorPos: *mut *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut state: UriParserStateW = UriParserStateStructW {
         uri: ::core::ptr::null_mut::<UriUriW>(),
         errorCode: 0,
@@ -4026,12 +4031,14 @@ pub unsafe fn uriParseSingleUriExMmW(
         uriFreeUriMembersMmW(uri, memory);
     }
     return res;
+    }
 }
 
-pub unsafe fn uriFreeUriMembersMmW(
+pub fn uriFreeUriMembersMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -4169,6 +4176,7 @@ pub unsafe fn uriFreeUriMembersMmW(
         }
     }
     return URI_SUCCESS;
+    }
 }
 
 

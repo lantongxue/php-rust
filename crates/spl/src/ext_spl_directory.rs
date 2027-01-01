@@ -6235,10 +6235,11 @@ pub fn zim_SplFileObject___toString(
     };
     }
 }
-pub unsafe fn zm_startup_spl_directory(
+pub fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_SplFileInfo.set(register_class_SplFileInfo(zend_ce_stringable.get()));
     (*spl_ce_SplFileInfo.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
@@ -6327,6 +6328,7 @@ pub unsafe fn zm_startup_spl_directory(
     )
        ;
     return SUCCESS;
+    }
 }
 pub const SPL_FILE_DIR_CURRENT_AS_FILEINFO: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SPL_FILE_DIR_CURRENT_AS_SELF: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;

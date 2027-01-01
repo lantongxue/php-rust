@@ -1090,8 +1090,10 @@ pub const SNMP_ORIGINAL_NAMES_AS_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c
     << 8 as ::core::ffi::c_int;
 pub const SNMP_USE_SUFFIX_AS_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 9 as ::core::ffi::c_int;
-pub unsafe fn zm_globals_ctor_snmp(mut snmp_globals_0: *mut zend_snmp_globals) {
+pub fn zm_globals_ctor_snmp(mut snmp_globals_0: *mut zend_snmp_globals) {
+    unsafe {
     (*snmp_globals_0).valueretrieval = SNMP_VALUE_LIBRARY;
+    }
 }
 unsafe fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
     if php_zend_type_core::ptr_is_present((*session).is_null()) {
@@ -6131,13 +6133,14 @@ pub fn zim_SNMP_getError(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_snmp_add_property(
+pub fn php_snmp_add_property(
     mut h: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut read_func: php_snmp_read_t,
     mut write_func: php_snmp_write_t,
 ) {
+    unsafe {
     let mut p: php_snmp_prop_handler = _ptp_snmp_prop_handler {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         name_length: 0,
@@ -6160,14 +6163,16 @@ pub unsafe fn php_snmp_add_property(
         ::core::mem::size_of::<php_snmp_prop_handler>() as size_t,
     );
     zend_string_release_ex(str as *mut zend_string, true);
+    }
 }
-pub unsafe fn php_snmp_read_property(
+pub fn php_snmp_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut obj: *mut php_snmp_object = ::core::ptr::null_mut::<php_snmp_object>();
     let mut hnd: *mut php_snmp_prop_handler = ::core::ptr::null_mut::<
@@ -6194,13 +6199,15 @@ pub unsafe fn php_snmp_read_property(
         ) as *mut zval;
     }
     return retval;
+    }
 }
-pub unsafe fn php_snmp_write_property(
+pub fn php_snmp_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut obj: *mut php_snmp_object = php_snmp_fetch_object(object);
     let mut hnd: *mut php_snmp_prop_handler = zend_hash_find_ptr(
         php_snmp_properties.as_ptr(),
@@ -6256,6 +6263,7 @@ pub unsafe fn php_snmp_write_property(
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot)
         as *mut zval;
+    }
 }
 unsafe fn php_snmp_has_property(
     mut object: *mut zend_object,
@@ -6796,10 +6804,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             write_func: None,
         },
     ]);
-pub unsafe fn zm_startup_snmp(
+pub fn zm_startup_snmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut logh: *mut netsnmp_log_handler = ::core::ptr::null_mut::<
         netsnmp_log_handler,
     >();
@@ -6875,16 +6884,20 @@ pub unsafe fn zm_startup_snmp(
     php_snmp_exception_ce.set(register_class_SNMPException(spl_ce_RuntimeException.get()));
     register_snmp_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_snmp(
+pub fn zm_shutdown_snmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     snmp_shutdown(b"snmpapp\0" as *const u8 as *const ::core::ffi::c_char);
     zend_hash_destroy(php_snmp_properties.as_ptr());
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -6897,6 +6910,7 @@ pub unsafe fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
         netsnmp_get_version(),
     );
     php_info_print_table_end();
+    }
 }
 static snmp_module_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

@@ -18,13 +18,14 @@ pub type UriBreakConversion = UriBreakConversionEnum;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 
-pub unsafe fn uriEscapeExA(
+pub fn uriEscapeExA(
     mut inFirst: *const ::core::ffi::c_char,
     mut inAfterLast: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_char,
     mut spaceToPlus: UriBool,
     mut normalizeBreaks: UriBool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut read: *const ::core::ffi::c_char = inFirst;
     let mut write: *mut ::core::ffi::c_char = out;
     let mut prevWasCr: UriBool = URI_FALSE;
@@ -150,13 +151,15 @@ pub unsafe fn uriEscapeExA(
         }
         read = read.offset(1);
     };
+    }
 }
 
-pub unsafe fn uriUnescapeInPlaceExA(
+pub fn uriUnescapeInPlaceExA(
     mut inout: *mut ::core::ffi::c_char,
     mut plusToSpace: UriBool,
     mut breakConversion: UriBreakConversion,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut read: *mut ::core::ffi::c_char = inout;
     let mut write: *mut ::core::ffi::c_char = inout;
     let mut prevWasCr: UriBool = URI_FALSE;
@@ -308,15 +311,17 @@ pub unsafe fn uriUnescapeInPlaceExA(
             }
         }
     };
+    }
 }
 
-pub unsafe fn uriEscapeExW(
+pub fn uriEscapeExW(
     mut inFirst: *const wchar_t,
     mut inAfterLast: *const wchar_t,
     mut out: *mut wchar_t,
     mut spaceToPlus: UriBool,
     mut normalizeBreaks: UriBool,
 ) -> *mut wchar_t {
+    unsafe {
     let mut read: *const wchar_t = inFirst;
     let mut write: *mut wchar_t = out;
     let mut prevWasCr: UriBool = URI_FALSE;
@@ -438,13 +443,15 @@ pub unsafe fn uriEscapeExW(
         }
         read = read.offset(1);
     };
+    }
 }
 
-pub unsafe fn uriUnescapeInPlaceExW(
+pub fn uriUnescapeInPlaceExW(
     mut inout: *mut wchar_t,
     mut plusToSpace: UriBool,
     mut breakConversion: UriBreakConversion,
 ) -> *const wchar_t {
+    unsafe {
     let mut read: *mut wchar_t = inout;
     let mut write: *mut wchar_t = inout;
     let mut prevWasCr: UriBool = URI_FALSE;
@@ -592,6 +599,7 @@ pub unsafe fn uriUnescapeInPlaceExW(
             }
         }
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

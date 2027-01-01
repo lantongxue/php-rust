@@ -6617,11 +6617,12 @@ pub fn zim_AppendIterator_getArrayIterator(
     (*_z1).u1.type_info = _t;
     }
 }
-pub unsafe fn spl_iterator_apply(
+pub fn spl_iterator_apply(
     mut obj: *mut zval,
     mut apply_func: spl_iterator_apply_func_t,
     mut puser: *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut iter: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
     let mut ce: *mut zend_class_entry = (*(*obj).value.obj).ce as *mut zend_class_entry;
@@ -6682,6 +6683,7 @@ pub unsafe fn spl_iterator_apply(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 unsafe fn spl_iterator_to_array_apply(
     mut iter: *mut zend_object_iterator,
@@ -7089,10 +7091,11 @@ pub fn zif_iterator_apply(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn zm_startup_spl_iterators(
+pub fn zm_startup_spl_iterators(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_RecursiveIterator.set(register_class_RecursiveIterator(zend_ce_iterator.get()));
     spl_ce_OuterIterator.set(register_class_OuterIterator(zend_ce_iterator.get()));
     spl_ce_RecursiveIteratorIterator.set(register_class_RecursiveIteratorIterator(spl_ce_OuterIterator.get()));
@@ -7230,6 +7233,7 @@ pub unsafe fn zm_startup_spl_iterators(
     )
        ;
     return SUCCESS;
+    }
 }
 static arginfo_class_EmptyIterator_current: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),

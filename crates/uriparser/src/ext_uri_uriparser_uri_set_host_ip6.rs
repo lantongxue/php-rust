@@ -60,12 +60,13 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_MAX_IP6_LEN: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int + 7 as ::core::ffi::c_int * 1 as ::core::ffi::c_int;
-pub unsafe fn uriParseIpSixAddressMmA(
+pub fn uriParseIpSixAddressMmA(
     mut output: *mut UriIp6,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -164,31 +165,35 @@ pub unsafe fn uriParseIpSixAddressMmA(
         uriFreeUriMembersMmA(&raw mut uri, memory);
     }
     return res;
+    }
 }
 
-pub unsafe fn uriIsWellFormedHostIp6MmA(
+pub fn uriIsWellFormedHostIp6MmA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return uriParseIpSixAddressMmA(
         ::core::ptr::null_mut::<UriIp6>(),
         first,
         afterLast,
         memory,
     );
+    }
 }
 
 
 
 pub const URI_MAX_IP6_LEN_0: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int + 7 as ::core::ffi::c_int * 1 as ::core::ffi::c_int;
-pub unsafe fn uriParseIpSixAddressMmW(
+pub fn uriParseIpSixAddressMmW(
     mut output: *mut UriIp6,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -290,19 +295,22 @@ pub unsafe fn uriParseIpSixAddressMmW(
         uriFreeUriMembersMmW(&raw mut uri, memory);
     }
     return res;
+    }
 }
 
-pub unsafe fn uriIsWellFormedHostIp6MmW(
+pub fn uriIsWellFormedHostIp6MmW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return uriParseIpSixAddressMmW(
         ::core::ptr::null_mut::<UriIp6>(),
         first,
         afterLast,
         memory,
     );
+    }
 }
 
 

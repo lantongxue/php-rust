@@ -474,7 +474,7 @@ unsafe fn master_to_zval_with_doc_cleanup(
         );
     }
 }
-pub unsafe fn parse_packet_soap(
+pub fn parse_packet_soap(
     mut this_ptr: *mut zval,
     mut buffer: *mut ::core::ffi::c_char,
     mut buffer_size: ::core::ffi::c_int,
@@ -483,6 +483,7 @@ pub unsafe fn parse_packet_soap(
     mut return_value: *mut zval,
     mut soap_headers: *mut zval,
 ) -> bool {
+    unsafe {
     let mut envelope_ns: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1348,6 +1349,7 @@ pub unsafe fn parse_packet_soap(
     }
     xmlFreeDoc(response);
     return true_0 != 0;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

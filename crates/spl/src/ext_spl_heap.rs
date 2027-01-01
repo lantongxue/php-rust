@@ -3296,10 +3296,11 @@ unsafe fn spl_pqueue_get_iterator(
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*iterator).it;
 }
-pub unsafe fn zm_startup_spl_heap(
+pub fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator.get(), zend_ce_countable.get()));
     (*spl_ce_SplHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
@@ -3379,6 +3380,7 @@ pub unsafe fn zm_startup_spl_heap(
     (*spl_handler_SplPriorityQueue.as_ptr()).free_obj =
         Some(spl_heap_object_free_storage);
     return SUCCESS;
+    }
 }
 pub const SPL_PQUEUE_EXTR_MASK: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
 pub const SPL_PQUEUE_EXTR_BOTH: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;

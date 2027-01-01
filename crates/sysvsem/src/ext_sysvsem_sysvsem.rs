@@ -1049,10 +1049,11 @@ unsafe fn sysvsem_free_obj(mut object: *mut zend_object) {
     semop((*sem_ptr).semid, &raw mut sop as *mut sembuf, opcount as size_t);
     zend_object_std_dtor(&raw mut (*sem_ptr).std);
 }
-pub unsafe fn zm_startup_sysvsem(
+pub fn zm_startup_sysvsem(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     sysvsem_ce.set(register_class_SysvSemaphore());
     (*sysvsem_ce.get()).c2rust_unnamed_0.create_object = Some(
         sysvsem_create_object
@@ -1078,8 +1079,10 @@ pub unsafe fn zm_startup_sysvsem(
            ,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1087,6 +1090,7 @@ pub unsafe fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_sem_get(
     mut execute_data: *mut zend_execute_data,

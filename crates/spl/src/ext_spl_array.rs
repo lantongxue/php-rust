@@ -1758,10 +1758,11 @@ pub fn zim_ArrayObject_offsetSet(
     );
     }
 }
-pub unsafe fn spl_array_iterator_append(
+pub fn spl_array_iterator_append(
     mut object: *mut zval,
     mut append_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
     if spl_array_is_object(intern) {
@@ -1778,6 +1779,7 @@ pub unsafe fn spl_array_iterator_append(
         ::core::ptr::null_mut::<zval>(),
         append_value,
     );
+    }
 }
 pub fn zim_ArrayObject_append(
     mut execute_data: *mut zend_execute_data,
@@ -3938,10 +3940,11 @@ pub fn zim_ArrayIterator_current(
     (*_z1).u1.type_info = _t;
     }
 }
-pub unsafe fn spl_array_iterator_key(
+pub fn spl_array_iterator_key(
     mut object: *mut zval,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
@@ -3950,6 +3953,7 @@ pub unsafe fn spl_array_iterator_key(
         return_value as *mut zval,
         spl_array_get_pos_ptr(aht, intern),
     );
+    }
 }
 pub fn zim_ArrayIterator_key(
     mut execute_data: *mut zend_execute_data,
@@ -4154,10 +4158,11 @@ pub fn zim_RecursiveArrayIterator_getChildren(
     );
     }
 }
-pub unsafe fn zm_startup_spl_array(
+pub fn zm_startup_spl_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_ArrayObject.set(register_class_ArrayObject(
         zend_ce_aggregate.get(),
         zend_ce_arrayaccess.get(),
@@ -4258,6 +4263,7 @@ pub unsafe fn zm_startup_spl_array(
     )
        ;
     return SUCCESS;
+    }
 }
 static arginfo_class_ArrayObject___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

@@ -1117,10 +1117,11 @@ unsafe fn sodium_separate_string(mut zv: *mut zval) {
         zend_string_forget_hash_val((*zv).value.str_0 as *mut zend_string);
     };
 }
-pub unsafe fn zm_startup_sodium(
+pub fn zm_startup_sodium(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if sodium_init() < 0 as ::core::ffi::c_int {
         zend_error_noreturn(
             E_ERROR,
@@ -1139,15 +1140,19 @@ pub unsafe fn zm_startup_sodium(
     }
     register_libsodium_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_sodium(
+pub fn zm_shutdown_sodium(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     randombytes_close();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_sodium(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_sodium(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1165,6 +1170,7 @@ pub unsafe fn zm_info_sodium(mut zend_module: *mut zend_module_entry) {
         sodium_version_string(),
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_sodium_memzero(
     mut execute_data: *mut zend_execute_data,

@@ -1184,19 +1184,22 @@ pub unsafe extern "C" fn sockets_strerror(
         b"\0" as *const u8 as *const ::core::ffi::c_char
     }) as *mut ::core::ffi::c_char;
 }
-pub unsafe fn zm_globals_ctor_sockets(
+pub fn zm_globals_ctor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {
+    unsafe {
     (*sockets_globals_0).last_error = 0 as ::core::ffi::c_int;
     (*sockets_globals_0).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 fn zm_globals_dtor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {}
-pub unsafe fn zm_startup_sockets(
+pub fn zm_startup_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     socket_ce.set(register_class_Socket());
     (*socket_ce.get()).c2rust_unnamed_0.create_object = Some(
         socket_create_object
@@ -1253,6 +1256,7 @@ pub unsafe fn zm_startup_sockets(
     register_sockets_symbols(module_number);
     php_socket_sendrecvmsg_init(type_0, module_number);
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_sockets(
     mut type_0: ::core::ffi::c_int,
@@ -1270,16 +1274,18 @@ unsafe fn zm_info_sockets(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zm_deactivate_sockets(
+pub fn zm_deactivate_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*sockets_globals.as_ptr()).strerror_buf.is_null()) {
         _efree((*sockets_globals.as_ptr()).strerror_buf as *mut ::core::ffi::c_void);
         (*sockets_globals.as_ptr()).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     (*sockets_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     return SUCCESS;
+    }
 }
 unsafe fn php_sock_array_to_fd_set(
     mut arg_num: uint32_t,
@@ -9647,10 +9653,11 @@ pub fn zif_socket_clear_error(
     };
     }
 }
-pub unsafe fn socket_import_file_descriptor(
+pub fn socket_import_file_descriptor(
     mut socket_0: PHP_SOCKET,
     mut retsock: *mut php_socket,
 ) -> bool {
+    unsafe {
     let mut type_0: ::core::ffi::c_int = 0;
     let mut type_len: socklen_t = ::core::mem::size_of::<::core::ffi::c_int>()
         as socklen_t;
@@ -9719,6 +9726,7 @@ pub unsafe fn socket_import_file_descriptor(
         (*retsock).blocking = (php_zend_type_core::flags_are_clear(t, O_NONBLOCK)) as ::core::ffi::c_int;
     }
     return true;
+    }
 }
 pub fn zif_socket_import_stream(
     mut execute_data: *mut zend_execute_data,

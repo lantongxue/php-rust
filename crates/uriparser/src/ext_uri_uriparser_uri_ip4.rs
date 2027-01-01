@@ -20,11 +20,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe fn uriParseIpFourAddressA(
+pub fn uriParseIpFourAddressA(
     mut octetOutput: *mut ::core::ffi::c_uchar,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut after: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -86,6 +87,7 @@ pub unsafe fn uriParseIpFourAddressA(
         octetOutput.offset(3 as ::core::ffi::c_int as isize),
     );
     return URI_SUCCESS;
+    }
 }
 #[inline]
 unsafe fn uriParseDecOctetA(
@@ -240,11 +242,12 @@ unsafe fn uriParseDecOctetFourA(
         _ => return first,
     };
 }
-pub unsafe fn uriParseIpFourAddressW(
+pub fn uriParseIpFourAddressW(
     mut octetOutput: *mut ::core::ffi::c_uchar,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut after: *const wchar_t = ::core::ptr::null::<wchar_t>();
     let mut parser: UriIp4Parser = UriIp4ParserStruct {
         stackCount: 0,
@@ -298,6 +301,7 @@ pub unsafe fn uriParseIpFourAddressW(
         octetOutput.offset(3 as ::core::ffi::c_int as isize),
     );
     return URI_SUCCESS;
+    }
 }
 #[inline]
 unsafe fn uriParseDecOctetW(

@@ -5706,10 +5706,11 @@ unsafe fn php_sqlite3_fetch_one(
         i += 1;
     }
 }
-pub unsafe fn zm_startup_sqlite3(
+pub fn zm_startup_sqlite3(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -5778,15 +5779,19 @@ pub unsafe fn zm_startup_sqlite3(
     (*php_sqlite3_result_entry.get()).default_object_handlers = sqlite3_result_object_handlers.as_ptr();
     register_sqlite3_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_sqlite3(
+pub fn zm_shutdown_sqlite3(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_sqlite3(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_sqlite3(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -5800,13 +5805,16 @@ pub unsafe fn zm_info_sqlite3(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-pub unsafe fn zm_globals_ctor_sqlite3(mut sqlite3_globals_0: *mut zend_sqlite3_globals) {
+pub fn zm_globals_ctor_sqlite3(mut sqlite3_globals_0: *mut zend_sqlite3_globals) {
+    unsafe {
     memset(
         sqlite3_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_sqlite3_globals>() as size_t,
     );
+    }
 }
 pub static sqlite3_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {

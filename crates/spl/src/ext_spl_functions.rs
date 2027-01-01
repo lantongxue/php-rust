@@ -195,12 +195,13 @@ use php_zend_helpers::zend_gc_delref;
 pub const ZEND_FETCH_CLASS_TRAIT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 use php_zend_helpers::zend_string_release_ex;
 
-pub unsafe fn spl_add_class_name(
+pub fn spl_add_class_name(
     mut list: *mut zval,
     mut pce: *mut zend_class_entry,
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(allow)
         || allow > 0 as ::core::ffi::c_int && (*pce).ce_flags & ce_flags as uint32_t != 0
         || allow < 0 as ::core::ffi::c_int && (*pce).ce_flags & ce_flags as uint32_t == 0
@@ -229,13 +230,15 @@ pub unsafe fn spl_add_class_name(
             );
         }
     }
+    }
 }
-pub unsafe fn spl_add_interfaces(
+pub fn spl_add_interfaces(
     mut list: *mut zval,
     mut pce: *mut zend_class_entry,
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*pce).num_interfaces) {
         let mut num_interfaces: uint32_t = 0 as uint32_t;
         while num_interfaces < (*pce).num_interfaces {
@@ -251,13 +254,15 @@ pub unsafe fn spl_add_interfaces(
             num_interfaces = num_interfaces.wrapping_add(1);
         }
     }
+    }
 }
-pub unsafe fn spl_add_traits(
+pub fn spl_add_traits(
     mut list: *mut zval,
     mut pce: *mut zend_class_entry,
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut trait_0: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut num_traits: uint32_t = 0 as uint32_t;
     while num_traits < (*pce).num_traits {
@@ -269,14 +274,16 @@ pub unsafe fn spl_add_traits(
         spl_add_class_name(list, trait_0, allow, ce_flags);
         num_traits = num_traits.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn spl_add_classes(
+pub fn spl_add_classes(
     mut pce: *mut zend_class_entry,
     mut list: *mut zval,
     mut sub: bool,
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
+    unsafe {
     spl_add_class_name(list, pce, allow, ce_flags);
     if sub {
         spl_add_interfaces(list, pce, allow, ce_flags);
@@ -285,14 +292,16 @@ pub unsafe fn spl_add_classes(
             spl_add_classes(pce, list, sub, allow, ce_flags);
         }
     }
+    }
 }
-pub unsafe fn spl_set_private_debug_info_property(
+pub fn spl_set_private_debug_info_property(
     mut ce: *const zend_class_entry,
     mut property: *const ::core::ffi::c_char,
     mut property_len: size_t,
     mut debug_info: *mut HashTable,
     mut value: *mut zval,
 ) {
+    unsafe {
     let mut mangled_named: *mut zend_string = zend_mangle_property_name(
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         (*(*ce).name).len,
@@ -306,6 +315,7 @@ pub unsafe fn spl_set_private_debug_info_property(
         value as *mut zval,
     );
     zend_string_release_ex(mangled_named as *mut zend_string, false_0 != 0);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

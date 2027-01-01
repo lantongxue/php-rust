@@ -3728,10 +3728,11 @@ pub fn zim_MultipleIterator_key(
     spl_multiple_iterator_get_all(intern, SPL_MULTIPLE_ITERATOR_GET_ALL_KEY, return_value);
     }
 }
-pub unsafe fn zm_startup_spl_observer(
+pub fn zm_startup_spl_observer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_SplObserver.set(register_class_SplObserver());
     spl_ce_SplSubject.set(register_class_SplSubject());
     spl_ce_SplObjectStorage.set(register_class_SplObjectStorage(
@@ -3796,6 +3797,7 @@ pub unsafe fn zm_startup_spl_observer(
        ;
     (*spl_ce_MultipleIterator.get()).default_object_handlers = spl_handler_MultipleIterator.as_ptr();
     return SUCCESS;
+    }
 }
 static arginfo_class_SplObserver_update: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

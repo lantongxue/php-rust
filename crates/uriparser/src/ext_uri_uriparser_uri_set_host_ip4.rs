@@ -45,10 +45,11 @@ pub type UriUriW = UriUriStructW;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn uriIsWellFormedHostIp4A(
+pub fn uriIsWellFormedHostIp4A(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
@@ -63,13 +64,15 @@ pub unsafe fn uriIsWellFormedHostIp4A(
     } else {
         URI_FALSE
     };
+    }
 }
 
 
-pub unsafe fn uriIsWellFormedHostIp4W(
+pub fn uriIsWellFormedHostIp4W(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
@@ -84,6 +87,7 @@ pub unsafe fn uriIsWellFormedHostIp4W(
     } else {
         URI_FALSE
     };
+    }
 }
 
 

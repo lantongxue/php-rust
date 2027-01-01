@@ -923,12 +923,13 @@ pub fn zif_socket_cmsg_space(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn php_do_setsockopt_ipv6_rfc3542(
+pub fn php_do_setsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
     mut arg4: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut err: err_s = err_s {
         has_error: 0 as ::core::ffi::c_int,
         msg: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -992,13 +993,15 @@ pub unsafe fn php_do_setsockopt_ipv6_rfc3542(
         }
         _ => return 1 as ::core::ffi::c_int,
     };
+    }
 }
-pub unsafe fn php_do_getsockopt_ipv6_rfc3542(
+pub fn php_do_getsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
     mut result: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut err: err_s = err_s {
         has_error: 0 as ::core::ffi::c_int,
         msg: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1076,16 +1079,19 @@ pub unsafe fn php_do_getsockopt_ipv6_rfc3542(
     } else {
         FAILURE as ::core::ffi::c_int
     };
+    }
 }
 pub fn php_socket_sendrecvmsg_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {}
-pub unsafe fn php_socket_sendrecvmsg_shutdown(
+pub fn php_socket_sendrecvmsg_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     destroy_ancillary_registry();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

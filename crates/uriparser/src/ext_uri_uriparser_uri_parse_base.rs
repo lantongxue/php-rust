@@ -1,8 +1,9 @@
-pub unsafe fn uriWriteQuadToDoubleByte(
+pub fn uriWriteQuadToDoubleByte(
     mut hexDigits: *const ::core::ffi::c_uchar,
     mut digitCount: ::core::ffi::c_int,
     mut output: *mut ::core::ffi::c_uchar,
 ) {
+    unsafe {
     match digitCount {
         1 => {
             *output.offset(0 as ::core::ffi::c_int as isize) = 0 as ::core::ffi::c_uchar;
@@ -40,11 +41,13 @@ pub unsafe fn uriWriteQuadToDoubleByte(
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn uriGetOctetValue(
+pub fn uriGetOctetValue(
     mut digits: *const ::core::ffi::c_uchar,
     mut digitCount: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uchar {
+    unsafe {
     match digitCount {
         1 => return *digits.offset(0 as ::core::ffi::c_int as isize),
         2 => {
@@ -63,4 +66,5 @@ pub unsafe fn uriGetOctetValue(
                 as ::core::ffi::c_uchar;
         }
     };
+    }
 }

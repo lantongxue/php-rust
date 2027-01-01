@@ -281,13 +281,14 @@ unsafe fn uriAddBaseUriImplA(
 }
 
 
-pub unsafe fn uriAddBaseUriExMmA(
+pub fn uriAddBaseUriExMmA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
     mut absBase: *const UriUriA,
     mut options: UriResolutionOptions,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut res: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = defaultMemoryManager.as_ptr();
@@ -299,6 +300,7 @@ pub unsafe fn uriAddBaseUriExMmA(
         uriFreeUriMembersMmA(absDest, memory);
     }
     return res;
+    }
 }
 
 

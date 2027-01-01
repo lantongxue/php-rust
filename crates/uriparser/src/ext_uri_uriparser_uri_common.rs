@@ -46,7 +46,8 @@ pub static uriSafeToPointToA: php_zend_helpers::SyncStatic<*const ::core::ffi::c
 pub static uriConstPwdA: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b".\0" as *const u8
     as *const ::core::ffi::c_char);
 
-pub unsafe fn uriResetUriA(mut uri: *mut UriUriA) {
+pub fn uriResetUriA(mut uri: *mut UriUriA) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return;
     }
@@ -55,11 +56,13 @@ pub unsafe fn uriResetUriA(mut uri: *mut UriUriA) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<UriUriA>() as size_t,
     );
+    }
 }
-pub unsafe fn uriFreeUriPathA(
+pub fn uriFreeUriPathA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
         let mut segWalk: *mut UriPathSegmentA = (*uri).pathHead;
         while php_zend_type_core::ptr_is_present(segWalk.is_null()) {
@@ -94,11 +97,13 @@ pub unsafe fn uriFreeUriPathA(
         (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
     }
     return URI_SUCCESS;
+    }
 }
-pub unsafe fn uriRangeEqualsA(
+pub fn uriRangeEqualsA(
     mut a: *const UriTextRangeA,
     mut b: *const UriTextRangeA,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(a.is_null()) || php_zend_type_core::ptr_is_absent(b.is_null()) {
         return a == b;
     }
@@ -113,12 +118,14 @@ pub unsafe fn uriRangeEqualsA(
         return false_0 != 0;
     }
     return strncmp((*a).first, (*b).first, lenA) == 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn uriCopyRangeA(
+pub fn uriCopyRangeA(
     mut destRange: *mut UriTextRangeA,
     mut sourceRange: *const UriTextRangeA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let lenInChars: size_t = (*sourceRange).afterLast.offset_from((*sourceRange).first)
         as ::core::ffi::c_long as size_t;
     if lenInChars
@@ -145,12 +152,14 @@ pub unsafe fn uriCopyRangeA(
     (*destRange).first = dup;
     (*destRange).afterLast = dup.offset(lenInChars as isize);
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriCopyRangeAsNeededA(
+pub fn uriCopyRangeAsNeededA(
     mut destRange: *mut UriTextRangeA,
     mut sourceRange: *const UriTextRangeA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*sourceRange).first.is_null()) {
         (*destRange).first = ::core::ptr::null::<::core::ffi::c_char>();
         (*destRange).afterLast = ::core::ptr::null::<::core::ffi::c_char>();
@@ -161,13 +170,15 @@ pub unsafe fn uriCopyRangeAsNeededA(
         return uriCopyRangeA(destRange, sourceRange, memory)
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriRemoveDotSegmentsExA(
+pub fn uriRemoveDotSegmentsExA(
     mut uri: *mut UriUriA,
     mut relative: UriBool,
     mut pathOwned: UriBool,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut walker: *mut UriPathSegmentA = ::core::ptr::null_mut::<UriPathSegmentA>();
     if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null()) {
         return URI_TRUE;
@@ -569,16 +580,19 @@ pub unsafe fn uriRemoveDotSegmentsExA(
         }
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriRemoveDotSegmentsAbsoluteA(
+pub fn uriRemoveDotSegmentsAbsoluteA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let ABSOLUTE: UriBool = URI_FALSE;
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_TRUE;
     }
     return uriRemoveDotSegmentsExA(uri, ABSOLUTE, (*uri).owner, memory);
+    }
 }
 pub fn uriHexdigToIntA(
     mut hexdig: ::core::ffi::c_char,
@@ -591,16 +605,19 @@ pub fn uriHexToLetterExA(
 ) -> ::core::ffi::c_char {
     return crate::uriparser_core::hex_to_letter(value, uppercase == URI_TRUE);
 }
-pub unsafe fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
+pub fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
+    unsafe {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
         && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
             || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn uriCopyPathA(
+pub fn uriCopyPathA(
     mut dest: *mut UriUriA,
     mut source: *const UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*source).pathHead.is_null()) {
         (*dest).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
         (*dest).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
@@ -641,12 +658,14 @@ pub unsafe fn uriCopyPathA(
     }
     (*dest).absolutePath = (*source).absolutePath;
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriCopyAuthorityA(
+pub fn uriCopyAuthorityA(
     mut dest: *mut UriUriA,
     mut source: *const UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*dest).userInfo = (*source).userInfo;
     (*dest).hostText = (*source).hostText;
     if php_zend_type_core::ptr_is_present((*source).hostData.ip4.is_null()) {
@@ -688,11 +707,13 @@ pub unsafe fn uriCopyAuthorityA(
     }
     (*dest).portText = (*source).portText;
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriFixAmbiguityA(
+pub fn uriFixAmbiguityA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut segment: *mut UriPathSegmentA = ::core::ptr::null_mut::<UriPathSegmentA>();
     if php_zend_type_core::value_is_nonzero((*uri).absolutePath) && php_zend_type_core::ptr_is_present((*uri).pathHead.is_null())
         && (*(*uri).pathHead).text.afterLast == (*(*uri).pathHead).text.first
@@ -720,6 +741,7 @@ pub unsafe fn uriFixAmbiguityA(
     (*segment).text.afterLast = uriConstPwdA.offset(1 as ::core::ffi::c_int as isize);
     (*uri).pathHead = segment;
     return URI_TRUE;
+    }
 }
 unsafe fn uriPrependNewDotSegmentA(
     mut uri: *mut UriUriA,
@@ -763,10 +785,11 @@ unsafe fn uriPrependNewDotSegmentA(
     (*uri).pathHead = segment;
     return URI_TRUE;
 }
-pub unsafe fn uriFixPathNoSchemeA(
+pub fn uriFixPathNoSchemeA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if (*uri).absolutePath == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
         || php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) || uriHasHostA(uri) != 0
     {
@@ -788,11 +811,13 @@ pub unsafe fn uriFixPathNoSchemeA(
         return URI_TRUE;
     }
     return uriPrependNewDotSegmentA(uri, memory);
+    }
 }
-pub unsafe fn uriEnsureThatPathIsNotMistakenForHostA(
+pub fn uriEnsureThatPathIsNotMistakenForHostA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if uriHasHostA(uri) == URI_TRUE || (*uri).absolutePath == URI_FALSE
         || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null()) || (*uri).pathHead == (*uri).pathTail
         || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
@@ -800,11 +825,13 @@ pub unsafe fn uriEnsureThatPathIsNotMistakenForHostA(
         return URI_TRUE;
     }
     return uriPrependNewDotSegmentA(uri, memory);
+    }
 }
-pub unsafe fn uriFixEmptyTrailSegmentA(
+pub fn uriFixEmptyTrailSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*uri).absolutePath) && uriHasHostA(uri) == 0 && php_zend_type_core::ptr_is_present((*uri).pathHead.is_null())
         && (*(*uri).pathHead).next.is_null()
         && (*(*uri).pathHead).text.first == (*(*uri).pathHead).text.afterLast
@@ -819,6 +846,7 @@ pub unsafe fn uriFixEmptyTrailSegmentA(
         );
         (*uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
         (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
+    }
     }
 }
 #[no_mangle]
@@ -843,10 +871,11 @@ pub unsafe fn uriResetUriW(mut uri: *mut UriUriW) {
         ::core::mem::size_of::<UriUriW>() as size_t,
     );
 }
-pub unsafe fn uriFreeUriPathW(
+pub fn uriFreeUriPathW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
         let mut segWalk: *mut UriPathSegmentW = (*uri).pathHead;
         while php_zend_type_core::ptr_is_present(segWalk.is_null()) {
@@ -880,11 +909,13 @@ pub unsafe fn uriFreeUriPathW(
         (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
     }
     return URI_SUCCESS;
+    }
 }
-pub unsafe fn uriRangeEqualsW(
+pub fn uriRangeEqualsW(
     mut a: *const UriTextRangeW,
     mut b: *const UriTextRangeW,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(a.is_null()) || php_zend_type_core::ptr_is_absent(b.is_null()) {
         return a == b;
     }
@@ -899,12 +930,14 @@ pub unsafe fn uriRangeEqualsW(
         return false_0 != 0;
     }
     return wcsncmp((*a).first, (*b).first, lenA) == 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn uriCopyRangeW(
+pub fn uriCopyRangeW(
     mut destRange: *mut UriTextRangeW,
     mut sourceRange: *const UriTextRangeW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let lenInChars: size_t = (*sourceRange).afterLast.offset_from((*sourceRange).first)
         as ::core::ffi::c_long as size_t;
     if lenInChars
@@ -930,12 +963,14 @@ pub unsafe fn uriCopyRangeW(
     (*destRange).first = dup;
     (*destRange).afterLast = dup.offset(lenInChars as isize);
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriCopyRangeAsNeededW(
+pub fn uriCopyRangeAsNeededW(
     mut destRange: *mut UriTextRangeW,
     mut sourceRange: *const UriTextRangeW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*sourceRange).first.is_null()) {
         (*destRange).first = ::core::ptr::null::<wchar_t>();
         (*destRange).afterLast = ::core::ptr::null::<wchar_t>();
@@ -946,13 +981,15 @@ pub unsafe fn uriCopyRangeAsNeededW(
         return uriCopyRangeW(destRange, sourceRange, memory)
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriRemoveDotSegmentsExW(
+pub fn uriRemoveDotSegmentsExW(
     mut uri: *mut UriUriW,
     mut relative: UriBool,
     mut pathOwned: UriBool,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut walker: *mut UriPathSegmentW = ::core::ptr::null_mut::<UriPathSegmentW>();
     if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null()) {
         return URI_TRUE;
@@ -1350,16 +1387,19 @@ pub unsafe fn uriRemoveDotSegmentsExW(
         }
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriRemoveDotSegmentsAbsoluteW(
+pub fn uriRemoveDotSegmentsAbsoluteW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let ABSOLUTE: UriBool = URI_FALSE;
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_TRUE;
     }
     return uriRemoveDotSegmentsExW(uri, ABSOLUTE, (*uri).owner, memory);
+    }
 }
 pub fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
     match hexdig {
@@ -1378,10 +1418,11 @@ pub fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
         _ => return 0 as ::core::ffi::c_uchar,
     };
 }
-pub unsafe fn uriHexToLetterExW(
+pub fn uriHexToLetterExW(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
 ) -> wchar_t {
+    unsafe {
     match value {
         0 => return '0' as i32,
         1 => return '1' as i32,
@@ -1400,17 +1441,21 @@ pub unsafe fn uriHexToLetterExW(
         14 => return if uppercase == URI_TRUE { 'E' as i32 } else { 'e' as i32 },
         _ => return if uppercase == URI_TRUE { 'F' as i32 } else { 'f' as i32 },
     };
+    }
 }
-pub unsafe fn uriHasHostW(mut uri: *const UriUriW) -> UriBool {
+pub fn uriHasHostW(mut uri: *const UriUriW) -> UriBool {
+    unsafe {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
         && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
             || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn uriCopyPathW(
+pub fn uriCopyPathW(
     mut dest: *mut UriUriW,
     mut source: *const UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*source).pathHead.is_null()) {
         (*dest).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
         (*dest).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
@@ -1451,12 +1496,14 @@ pub unsafe fn uriCopyPathW(
     }
     (*dest).absolutePath = (*source).absolutePath;
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriCopyAuthorityW(
+pub fn uriCopyAuthorityW(
     mut dest: *mut UriUriW,
     mut source: *const UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*dest).userInfo = (*source).userInfo;
     (*dest).hostText = (*source).hostText;
     if php_zend_type_core::ptr_is_present((*source).hostData.ip4.is_null()) {
@@ -1498,11 +1545,13 @@ pub unsafe fn uriCopyAuthorityW(
     }
     (*dest).portText = (*source).portText;
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriFixAmbiguityW(
+pub fn uriFixAmbiguityW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut segment: *mut UriPathSegmentW = ::core::ptr::null_mut::<UriPathSegmentW>();
     if php_zend_type_core::value_is_nonzero((*uri).absolutePath) && php_zend_type_core::ptr_is_present((*uri).pathHead.is_null())
         && (*(*uri).pathHead).text.afterLast == (*(*uri).pathHead).text.first
@@ -1530,6 +1579,7 @@ pub unsafe fn uriFixAmbiguityW(
     (*segment).text.afterLast = uriConstPwdW.offset(1 as ::core::ffi::c_int as isize);
     (*uri).pathHead = segment;
     return URI_TRUE;
+    }
 }
 unsafe fn uriPrependNewDotSegmentW(
     mut uri: *mut UriUriW,
@@ -1573,10 +1623,11 @@ unsafe fn uriPrependNewDotSegmentW(
     (*uri).pathHead = segment;
     return URI_TRUE;
 }
-pub unsafe fn uriFixPathNoSchemeW(
+pub fn uriFixPathNoSchemeW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if (*uri).absolutePath == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
         || php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) || uriHasHostW(uri) != 0
     {
@@ -1596,11 +1647,13 @@ pub unsafe fn uriFixPathNoSchemeW(
         return URI_TRUE;
     }
     return uriPrependNewDotSegmentW(uri, memory);
+    }
 }
-pub unsafe fn uriEnsureThatPathIsNotMistakenForHostW(
+pub fn uriEnsureThatPathIsNotMistakenForHostW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if uriHasHostW(uri) == URI_TRUE || (*uri).absolutePath == URI_FALSE
         || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null()) || (*uri).pathHead == (*uri).pathTail
         || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
@@ -1608,11 +1661,13 @@ pub unsafe fn uriEnsureThatPathIsNotMistakenForHostW(
         return URI_TRUE;
     }
     return uriPrependNewDotSegmentW(uri, memory);
+    }
 }
-pub unsafe fn uriFixEmptyTrailSegmentW(
+pub fn uriFixEmptyTrailSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*uri).absolutePath) && uriHasHostW(uri) == 0 && php_zend_type_core::ptr_is_present((*uri).pathHead.is_null())
         && (*(*uri).pathHead).next.is_null()
         && (*(*uri).pathHead).text.first == (*(*uri).pathHead).text.afterLast
@@ -1627,6 +1682,7 @@ pub unsafe fn uriFixEmptyTrailSegmentW(
         );
         (*uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
         (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

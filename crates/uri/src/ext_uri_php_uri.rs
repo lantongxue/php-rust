@@ -877,12 +877,13 @@ pub unsafe extern "C" fn php_uri_get_parser(
     return zend_hash_find_ptr(uri_parsers.as_ptr(), uri_parser_name as *mut zend_string)
         as *const php_uri_parser;
 }
-pub unsafe fn php_uri_parse(
+pub fn php_uri_parse(
     mut uri_parser: *const php_uri_parser,
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut silent: bool,
 ) -> *mut php_uri_internal {
+    unsafe {
     let mut uri: *mut ::core::ffi::c_void = (*uri_parser).parse.expect("non-null function pointer")(
         uri_str,
         uri_str_len,
@@ -965,102 +966,121 @@ pub unsafe fn php_uri_parse(
     (*internal_uri).parser = uri_parser;
     (*internal_uri).uri = uri;
     return internal_uri;
+    }
 }
-pub unsafe fn php_uri_get_scheme(
+pub fn php_uri_get_scheme(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .scheme
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_username(
+pub fn php_uri_get_username(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .username
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_password(
+pub fn php_uri_get_password(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .password
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_host(
+pub fn php_uri_get_host(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .host
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_port(
+pub fn php_uri_get_port(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .port
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_path(
+pub fn php_uri_get_path(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .path
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_query(
+pub fn php_uri_get_query(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .query
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_get_fragment(
+pub fn php_uri_get_fragment(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
     mut zv: *mut zval,
 ) -> zend_result {
+    unsafe {
     return (*(*internal_uri).parser)
         .property_handler
         .fragment
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
+    }
 }
-pub unsafe fn php_uri_free(mut internal_uri: *mut php_uri_internal) {
+pub fn php_uri_free(mut internal_uri: *mut php_uri_internal) {
+    unsafe {
     (*(*internal_uri).parser)
         .destroy
         .expect("non-null function pointer")((*internal_uri).uri);
     (*internal_uri).uri = NULL_0;
     (*internal_uri).parser = ::core::ptr::null::<php_uri_parser>();
     _efree(internal_uri as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_uri_parse_to_struct(
@@ -1210,7 +1230,7 @@ unsafe fn pass_errors_by_ref_and_free(
     }
     return SUCCESS;
 }
-pub unsafe fn php_uri_instantiate_uri(
+pub fn php_uri_instantiate_uri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut uri_str: *const zend_string,
@@ -1219,6 +1239,7 @@ pub unsafe fn php_uri_instantiate_uri(
     mut should_update_this_object: bool,
     mut errors_zv: *mut zval,
 ) {
+    unsafe {
     let mut uri_object: *mut php_uri_object = ::core::ptr::null_mut::<php_uri_object>();
     if should_update_this_object {
         uri_object = php_uri_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -1290,6 +1311,7 @@ pub unsafe fn php_uri_instantiate_uri(
         return;
     }
     (*uri_object).uri = uri;
+    }
 }
 unsafe fn create_rfc3986_uri(
     mut execute_data: *mut zend_execute_data,
@@ -3601,10 +3623,11 @@ pub fn zim_Uri_WhatWg_Url___debugInfo(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
 }
-pub unsafe fn php_uri_object_create(
+pub fn php_uri_object_create(
     mut class_type: *mut zend_class_entry,
     mut parser: *const php_uri_parser,
 ) -> *mut php_uri_object {
+    unsafe {
     let mut uri_object: *mut php_uri_object = zend_object_alloc(
         ::core::mem::size_of::<php_uri_object>() as size_t,
         class_type,
@@ -3614,6 +3637,7 @@ pub unsafe fn php_uri_object_create(
     (*uri_object).parser = parser;
     (*uri_object).uri = NULL_0;
     return uri_object;
+    }
 }
 unsafe fn php_uri_object_create_rfc3986(
     mut ce: *mut zend_class_entry,
@@ -3629,16 +3653,19 @@ unsafe fn php_uri_object_create_whatwg(
        )(ce, &raw const php_uri_parser_whatwg as *const _))
     .std;
 }
-pub unsafe fn php_uri_object_handler_free(mut object: *mut zend_object) {
+pub fn php_uri_object_handler_free(mut object: *mut zend_object) {
+    unsafe {
     let mut uri_object: *mut php_uri_object = php_uri_object_from_obj(object);
     (*(*uri_object).parser)
         .destroy
         .expect("non-null function pointer")((*uri_object).uri);
     zend_object_std_dtor(&raw mut (*uri_object).std);
+    }
 }
-pub unsafe fn php_uri_object_handler_clone(
+pub fn php_uri_object_handler_clone(
     mut object: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut uri_object: *mut php_uri_object = php_uri_object_from_obj(object);
     let mut new_uri_object: *mut php_uri_object =
         php_uri_object_from_obj((*(*object).ce)
@@ -3658,10 +3685,12 @@ pub unsafe fn php_uri_object_handler_clone(
     (*new_uri_object).uri = uri;
     zend_objects_clone_members(&raw mut (*new_uri_object).std, &raw mut (*uri_object).std);
     return &raw mut (*new_uri_object).std;
+    }
 }
-pub unsafe fn php_uri_parser_register(
+pub fn php_uri_parser_register(
     mut uri_parser: *const php_uri_parser,
 ) -> zend_result {
+    unsafe {
     let mut key: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         (*uri_parser).name,
         strlen((*uri_parser).name),
@@ -3680,11 +3709,13 @@ pub unsafe fn php_uri_parser_register(
     }) as zend_result;
     zend_string_release_ex(key as *mut zend_string, true_0 != 0);
     return result;
+    }
 }
-pub unsafe fn zm_startup_uri(
+pub fn zm_startup_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_uri_ce_rfc3986_uri.set(register_class_Uri_Rfc3986_Uri());
     (*php_uri_ce_rfc3986_uri.get()).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_rfc3986
@@ -3750,6 +3781,7 @@ pub unsafe fn zm_startup_uri(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 unsafe fn zm_info_uri(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
@@ -3772,24 +3804,28 @@ unsafe fn zm_shutdown_uri(
     zend_hash_destroy(uri_parsers.as_ptr());
     return SUCCESS;
 }
-pub unsafe fn zm_activate_uri(
+pub fn zm_activate_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if zm_activate_uri_parser_whatwg(type_0, module_number) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_post_zend_deactivate_uri() -> zend_result {
+pub fn zm_post_zend_deactivate_uri() -> zend_result {
+    unsafe {
     if zm_post_zend_deactivate_uri_parser_whatwg() as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub static uri_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {

@@ -53,10 +53,11 @@ pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_SETPORT_HOST_NOT_SET: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-pub unsafe fn uriIsWellFormedPortA(
+pub fn uriIsWellFormedPortA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
@@ -68,13 +69,15 @@ pub unsafe fn uriIsWellFormedPortA(
         first = first.offset(1);
     }
     return URI_TRUE;
+    }
 }
-pub unsafe fn uriSetPortTextMmA(
+pub fn uriSetPortTextMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
@@ -125,6 +128,7 @@ pub unsafe fn uriSetPortTextMmA(
         return URI_ERROR_MALLOC;
     }
     return URI_SUCCESS;
+    }
 }
 
 

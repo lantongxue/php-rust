@@ -395,10 +395,11 @@ pub static sysvshm_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
     }
 });
 pub static php_sysvshm: php_zend_helpers::SyncCell<sysvshm_module> = php_zend_helpers::SyncCell::new(sysvshm_module { init_mem: 0 });
-pub unsafe fn zm_startup_sysvshm(
+pub fn zm_startup_sysvshm(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     sysvshm_ce.set(register_class_SysvSharedMemory());
     (*sysvshm_ce.get()).c2rust_unnamed_0.create_object = Some(
         sysvshm_create_object
@@ -431,8 +432,10 @@ pub unsafe fn zm_startup_sysvshm(
         (*php_sysvshm.as_ptr()).init_mem = 10000 as zend_long;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_sysvshm(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_sysvshm(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -440,6 +443,7 @@ pub unsafe fn zm_info_sysvshm(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_shm_attach(
     mut execute_data: *mut zend_execute_data,

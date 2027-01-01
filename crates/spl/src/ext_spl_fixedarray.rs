@@ -3596,10 +3596,11 @@ unsafe fn spl_fixedarray_get_iterator(
     (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs as *const _;
     return &raw mut (*iterator).intern;
 }
-pub unsafe fn zm_startup_spl_fixedarray(
+pub fn zm_startup_spl_fixedarray(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_SplFixedArray.set(register_class_SplFixedArray(
         zend_ce_aggregate.get(),
         zend_ce_arrayaccess.get(),
@@ -3655,6 +3656,7 @@ pub unsafe fn zm_startup_spl_fixedarray(
     (*spl_handler_SplFixedArray.as_ptr()).free_obj =
         Some(spl_fixedarray_object_free_storage);
     return SUCCESS;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -59,11 +59,12 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-pub unsafe fn uriIsWellFormedHostIpFutureMmA(
+pub fn uriIsWellFormedHostIpFutureMmA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -183,15 +184,17 @@ pub unsafe fn uriIsWellFormedHostIpFutureMmA(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, candidate as *mut ::core::ffi::c_void);
     return res;
+    }
 }
 
 
 
-pub unsafe fn uriIsWellFormedHostIpFutureMmW(
+pub fn uriIsWellFormedHostIpFutureMmW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -309,6 +312,7 @@ pub unsafe fn uriIsWellFormedHostIpFutureMmW(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, candidate as *mut ::core::ffi::c_void);
     return res;
+    }
 }
 
 

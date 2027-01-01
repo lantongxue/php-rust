@@ -1472,16 +1472,19 @@ pub fn zim_PhpToken___toString(
     };
     }
 }
-pub unsafe fn zm_startup_tokenizer(
+pub fn zm_startup_tokenizer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     register_tokenizer_data_symbols(module_number);
     register_tokenizer_symbols(module_number);
     php_token_ce.set(register_class_PhpToken(zend_ce_stringable.get()));
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1489,6 +1492,7 @@ pub unsafe fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 unsafe fn make_str(
     mut text: *mut ::core::ffi::c_uchar,

@@ -513,10 +513,11 @@ static sodium_algo_argon2id: php_zend_helpers::SyncStatic<php_password_algo> = p
         valid: None,
     }
 });
-pub unsafe fn zm_startup_sodium_password_hash(
+pub fn zm_startup_sodium_password_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut argon2i: *mut zend_string = zend_string_init(
         b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"argon2i\0" as *const u8 as *const ::core::ffi::c_char),
@@ -545,6 +546,7 @@ pub unsafe fn zm_startup_sodium_password_hash(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 unsafe fn register_sodium_pwhash_symbols(
     mut module_number: ::core::ffi::c_int,

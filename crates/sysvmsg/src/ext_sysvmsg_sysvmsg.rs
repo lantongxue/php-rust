@@ -496,10 +496,11 @@ unsafe fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
     let mut sysvmsg_queue: *mut sysvmsg_queue_t = sysvmsg_queue_from_obj(object);
     zend_object_std_dtor(&raw mut (*sysvmsg_queue).std);
 }
-pub unsafe fn zm_startup_sysvmsg(
+pub fn zm_startup_sysvmsg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     sysvmsg_queue_ce.set(register_class_SysvMessageQueue());
     (*sysvmsg_queue_ce.get()).c2rust_unnamed_0.create_object = Some(
         sysvmsg_queue_create_object
@@ -527,8 +528,10 @@ pub unsafe fn zm_startup_sysvmsg(
     );
     register_sysvmsg_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -536,6 +539,7 @@ pub unsafe fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_msg_set_queue(
     mut execute_data: *mut zend_execute_data,

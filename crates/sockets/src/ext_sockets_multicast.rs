@@ -286,10 +286,11 @@ pub const IP_MULTICAST_LOOP: ::core::ffi::c_int = 34;
 pub const IPV6_MULTICAST_IF: ::core::ffi::c_int = 17;
 pub const IPV6_MULTICAST_HOPS: ::core::ffi::c_int = 18;
 pub const IPV6_MULTICAST_LOOP: ::core::ffi::c_int = 19;
-pub unsafe fn php_string_to_if_index(
+pub fn php_string_to_if_index(
     mut val: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut ind: ::core::ffi::c_uint = 0;
     ind = if_nametoindex(val);
     if ind == 0 as ::core::ffi::c_uint {
@@ -305,6 +306,7 @@ pub unsafe fn php_string_to_if_index(
         *out = ind;
         return SUCCESS;
     };
+    }
 }
 unsafe fn php_get_if_index_from_zval(
     mut val: *mut zval,
@@ -638,12 +640,13 @@ unsafe fn php_do_mcast_opt(
     }
     return SUCCESS;
 }
-pub unsafe fn php_do_setsockopt_ip_mcast(
+pub fn php_do_setsockopt_ip_mcast(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
     mut arg4: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut if_index: ::core::ffi::c_uint = 0;
     let mut if_addr: in_addr = in_addr { s_addr: 0 };
@@ -736,13 +739,15 @@ pub unsafe fn php_do_setsockopt_ip_mcast(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_do_setsockopt_ipv6_mcast(
+pub fn php_do_setsockopt_ipv6_mcast(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
     mut arg4: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut if_index: ::core::ffi::c_uint = 0;
     let mut opt_ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -829,14 +834,16 @@ pub unsafe fn php_do_setsockopt_ipv6_mcast(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_mcast_join(
+pub fn php_mcast_join(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
     mut group_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_mcast_join_leave(
         sock,
         level,
@@ -845,14 +852,16 @@ pub unsafe fn php_mcast_join(
         if_index,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn php_mcast_leave(
+pub fn php_mcast_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
     mut group_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_mcast_join_leave(
         sock,
         level,
@@ -861,8 +870,9 @@ pub unsafe fn php_mcast_leave(
         if_index,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn php_mcast_join_source(
+pub fn php_mcast_join_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -871,6 +881,7 @@ pub unsafe fn php_mcast_join_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -881,8 +892,9 @@ pub unsafe fn php_mcast_join_source(
         if_index,
         JOIN_SOURCE,
     );
+    }
 }
-pub unsafe fn php_mcast_leave_source(
+pub fn php_mcast_leave_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -891,6 +903,7 @@ pub unsafe fn php_mcast_leave_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -901,8 +914,9 @@ pub unsafe fn php_mcast_leave_source(
         if_index,
         LEAVE_SOURCE,
     );
+    }
 }
-pub unsafe fn php_mcast_block_source(
+pub fn php_mcast_block_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -911,6 +925,7 @@ pub unsafe fn php_mcast_block_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -921,8 +936,9 @@ pub unsafe fn php_mcast_block_source(
         if_index,
         BLOCK_SOURCE,
     );
+    }
 }
-pub unsafe fn php_mcast_unblock_source(
+pub fn php_mcast_unblock_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -931,6 +947,7 @@ pub unsafe fn php_mcast_unblock_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -941,6 +958,7 @@ pub unsafe fn php_mcast_unblock_source(
         if_index,
         UNBLOCK_SOURCE,
     );
+    }
 }
 unsafe fn _php_mcast_join_leave(
     mut sock: *mut php_socket,
@@ -1026,11 +1044,12 @@ fn _php_source_op_to_rfc3678_op(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn php_if_index_to_addr4(
+pub fn php_if_index_to_addr4(
     mut if_index: ::core::ffi::c_uint,
     mut php_sock: *mut php_socket,
     mut out_addr: *mut in_addr,
 ) -> zend_result {
+    unsafe {
     let mut if_req: ifreq = ifreq {
         ifr_ifrn: C2RustUnnamed_16 {
             ifrn_name: [0; 16],
@@ -1086,12 +1105,14 @@ pub unsafe fn php_if_index_to_addr4(
         ::core::mem::size_of::<in_addr>() as size_t,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn php_add4_to_if_index(
+pub fn php_add4_to_if_index(
     mut addr: *mut in_addr,
     mut php_sock: *mut php_socket,
     mut if_index: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut if_conf: ifconf = ifconf {
         ifc_len: 0 as ::core::ffi::c_int,
@@ -1252,6 +1273,7 @@ pub unsafe fn php_add4_to_if_index(
         _efree(buf as *mut ::core::ffi::c_void);
     }
     return FAILURE;
+    }
 }
 pub const PHP_MCAST_JOIN_GROUP: ::core::ffi::c_int = MCAST_JOIN_GROUP;
 pub const PHP_MCAST_LEAVE_GROUP: ::core::ffi::c_int = MCAST_LEAVE_GROUP;

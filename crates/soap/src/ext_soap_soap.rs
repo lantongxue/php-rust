@@ -1568,7 +1568,7 @@ pub static soap_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn OnUpdateCacheMode(
+pub fn OnUpdateCacheMode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1576,11 +1576,13 @@ pub unsafe fn OnUpdateCacheMode(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize);
     *p = atoi(&raw mut (*new_value).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_char;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn OnUpdateCacheDir(
     mut entry: *mut zend_ini_entry,
@@ -1952,7 +1954,8 @@ unsafe fn php_soap_prepare_globals() {
         SOAP_1_2_ENC_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe fn php_soap_init_globals(mut soap_globals_0: *mut zend_soap_globals) {
+pub fn php_soap_init_globals(mut soap_globals_0: *mut zend_soap_globals) {
+    unsafe {
     (*soap_globals_0).typemap = ::core::ptr::null_mut::<HashTable>();
     (*soap_globals_0).use_soap_error_handler = false;
     (*soap_globals_0).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1964,11 +1967,13 @@ pub unsafe fn php_soap_init_globals(mut soap_globals_0: *mut zend_soap_globals) 
     (*soap_globals_0).mem_cache = ::core::ptr::null_mut::<HashTable>();
     (*soap_globals_0).ref_map = ::core::ptr::null_mut::<HashTable>();
     (*soap_globals_0).decode_depth = 0 as ::core::ffi::c_uint;
+    }
 }
-pub unsafe fn zm_shutdown_soap(
+pub fn zm_shutdown_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     loop {
         if !(*(defaultEncoding.as_ptr() as *mut encode).offset(i as isize))
@@ -2006,11 +2011,13 @@ pub unsafe fn zm_shutdown_soap(
     zend_string_release_ex(soap_lang_en.get() as *mut zend_string, true_0 != 0);
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_soap(
+pub fn zm_activate_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*soap_globals.as_ptr()).typemap = ::core::ptr::null_mut::<HashTable>();
     (*soap_globals.as_ptr()).use_soap_error_handler = false;
     (*soap_globals.as_ptr()).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2024,11 +2031,13 @@ pub unsafe fn zm_activate_soap(
     (*soap_globals.as_ptr()).features = 0 as ::core::ffi::c_int;
     (*soap_globals.as_ptr()).ref_map = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_soap(
+pub fn zm_startup_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -2185,8 +2194,10 @@ pub unsafe fn zm_startup_soap(
     ) as *mut zend_string);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_soap(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_soap(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -2200,6 +2211,7 @@ pub unsafe fn zm_info_soap(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub fn zim_SoapParam___construct(
     mut execute_data: *mut zend_execute_data,
@@ -6574,12 +6586,13 @@ unsafe fn soap_real_error_handler(
         }
     };
 }
-pub unsafe fn soap_error_handler(
+pub fn soap_error_handler(
     mut error_num: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
+    unsafe {
     if !(*soap_globals.as_ptr()).use_soap_error_handler as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -6590,6 +6603,7 @@ pub unsafe fn soap_error_handler(
     } else {
         soap_real_error_handler(error_num, error_filename, error_lineno, message);
     };
+    }
 }
 pub fn zif_use_soap_error_handler(
     mut execute_data: *mut zend_execute_data,
@@ -9001,7 +9015,7 @@ unsafe fn add_soap_fault_ex_en(
         soap_lang_en.get(),
     );
 }
-pub unsafe fn add_soap_fault(
+pub fn add_soap_fault(
     mut obj: *mut zval,
     mut fault_code: *mut ::core::ffi::c_char,
     mut fault_string: *mut ::core::ffi::c_char,
@@ -9009,6 +9023,7 @@ pub unsafe fn add_soap_fault(
     mut fault_detail: *mut zval,
     mut lang: *mut zend_string,
 ) {
+    unsafe {
     let mut fault: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9023,6 +9038,7 @@ pub unsafe fn add_soap_fault(
         fault_detail,
         lang,
     );
+    }
 }
 unsafe fn add_soap_fault_en(
     mut obj: *mut zval,

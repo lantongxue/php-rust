@@ -37,10 +37,11 @@ pub const URI_ERROR_OUTPUT_TOO_LARGE: ::core::ffi::c_int = 4 as ::core::ffi::c_i
 pub const URI_ERROR_TOSTRING_TOO_LONG: ::core::ffi::c_int = URI_ERROR_OUTPUT_TOO_LARGE;
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const SIZE_MAX: usize = usize::MAX;
-pub unsafe fn uriToStringCharsRequiredA(
+pub fn uriToStringCharsRequiredA(
     mut uri: *const UriUriA,
     mut charsRequired: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let MAX_CHARS: ::core::ffi::c_int = (-(1 as ::core::ffi::c_int)
         as ::core::ffi::c_uint >> 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
     return uriToStringEngineA(
@@ -50,13 +51,15 @@ pub unsafe fn uriToStringCharsRequiredA(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
         charsRequired,
     );
+    }
 }
-pub unsafe fn uriToStringA(
+pub fn uriToStringA(
     mut dest: *mut ::core::ffi::c_char,
     mut uri: *const UriUriA,
     mut maxChars: ::core::ffi::c_int,
     mut charsWritten: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return uriToStringEngineA(
         dest,
         uri,
@@ -64,6 +67,7 @@ pub unsafe fn uriToStringA(
         charsWritten,
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
+    }
 }
 #[inline]
 unsafe fn uriToStringEngineA(

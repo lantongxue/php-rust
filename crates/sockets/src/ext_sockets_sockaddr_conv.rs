@@ -315,11 +315,12 @@ pub unsafe extern "C" fn php_set_inet6_addr(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn php_set_inet_addr(
+pub fn php_set_inet_addr(
     mut sin: *mut sockaddr_in,
     mut string: *mut zend_string,
     mut php_sock: *mut php_socket,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp: in_addr = in_addr { s_addr: 0 };
     let mut host_entry: *mut hostent = ::core::ptr::null_mut::<hostent>();
     if inet_pton(
@@ -371,13 +372,15 @@ pub unsafe fn php_set_inet_addr(
         );
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_set_inet46_addr(
+pub fn php_set_inet46_addr(
     mut ss: *mut php_sockaddr_storage,
     mut ss_len: *mut socklen_t,
     mut string: *mut zend_string,
     mut php_sock: *mut php_socket,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*php_sock).type_0 == AF_INET {
         let mut t: sockaddr_in = sockaddr_in {
             sin_family: 0 as sa_family_t,
@@ -424,6 +427,7 @@ pub unsafe fn php_set_inet46_addr(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

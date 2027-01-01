@@ -101,11 +101,12 @@ unsafe fn uriPreventLeakageAfterCopyA(
         (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     }
 }
-pub unsafe fn uriCopyUriMmA(
+pub fn uriCopyUriMmA(
     mut destUri: *mut UriUriA,
     mut sourceUri: *const UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(sourceUri.is_null()) || php_zend_type_core::ptr_is_absent(destUri.is_null()) {
@@ -281,6 +282,7 @@ pub unsafe fn uriCopyUriMmA(
     (*destUri).owner = URI_TRUE as UriBool;
     (*destUri).reserved = NULL;
     return URI_SUCCESS;
+    }
 }
 
 

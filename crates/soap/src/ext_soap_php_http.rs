@@ -530,10 +530,11 @@ pub(crate) fn soap_url_object_fetch(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
-pub unsafe fn proxy_authentication(
+pub fn proxy_authentication(
     mut this_ptr: *mut zval,
     mut soap_headers: *mut smart_str,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut login: *mut zval = (&raw mut (*(*this_ptr).value.obj).properties_table
         as *mut zval)
         .offset(16 as ::core::ffi::c_int as isize) as *mut zval;
@@ -574,11 +575,13 @@ pub unsafe fn proxy_authentication(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn basic_authentication(
+pub fn basic_authentication(
     mut this_ptr: *mut zval,
     mut soap_headers: *mut smart_str,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut login: *mut zval = (&raw mut (*(*this_ptr).value.obj).properties_table
         as *mut zval)
         .offset(10 as ::core::ffi::c_int as isize) as *mut zval;
@@ -624,6 +627,7 @@ pub unsafe fn basic_authentication(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn http_context_add_header(
     mut s: *const ::core::ffi::c_char,
@@ -771,13 +775,14 @@ unsafe fn http_context_add_header(
         };
     }
 }
-pub unsafe fn http_context_headers(
+pub fn http_context_headers(
     mut context: *mut php_stream_context,
     mut has_authorization: bool,
     mut has_proxy_authorization: bool,
     mut has_cookies: bool,
     mut soap_headers: *mut smart_str,
 ) {
+    unsafe {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_present(context.is_null())
         && {
@@ -835,6 +840,7 @@ pub unsafe fn http_context_headers(
                 _count = _count.wrapping_sub(1);
             }
         }
+    }
     }
 }
 unsafe fn http_connect(
@@ -1113,7 +1119,7 @@ unsafe fn in_domain(
         )
     };
 }
-pub unsafe fn make_http_soap_request(
+pub fn make_http_soap_request(
     mut this_ptr: *mut zval,
     mut buf: *mut zend_string,
     mut location: *mut zend_string,
@@ -1122,6 +1128,7 @@ pub unsafe fn make_http_soap_request(
     mut uri_parser_class: *mut zend_string,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut client_trace: bool = false;
     let mut digest_0: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut login_0: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3846,6 +3853,7 @@ pub unsafe fn make_http_soap_request(
         _efree(http_msg as *mut ::core::ffi::c_void);
     }
     return TRUE;
+    }
 }
 unsafe fn get_http_header_value_nodup(
     mut headers: *mut ::core::ffi::c_char,

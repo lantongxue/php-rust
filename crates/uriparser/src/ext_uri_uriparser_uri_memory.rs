@@ -61,9 +61,10 @@ unsafe fn uriDefaultFree(
 ) {
     free(ptr);
 }
-pub unsafe fn uriMemoryManagerIsComplete(
+pub fn uriMemoryManagerIsComplete(
     mut memory: *const UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     return if php_zend_type_core::ptr_is_present(memory.is_null()) && (*memory).malloc.is_some()
         && (*memory).calloc.is_some() && (*memory).realloc.is_some()
         && (*memory).reallocarray.is_some() && (*memory).free.is_some()
@@ -72,6 +73,7 @@ pub unsafe fn uriMemoryManagerIsComplete(
     } else {
         URI_FALSE
     };
+    }
 }
 
 

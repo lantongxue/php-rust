@@ -2601,10 +2601,11 @@ unsafe fn spl_dllist_get_iterator(
     }
     return &raw mut (*iterator).intern;
 }
-pub unsafe fn zm_startup_spl_dllist(
+pub fn zm_startup_spl_dllist(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_ce_SplDoublyLinkedList.set(register_class_SplDoublyLinkedList(
         zend_ce_iterator.get(),
         zend_ce_countable.get(),
@@ -2661,6 +2662,7 @@ pub unsafe fn zm_startup_spl_dllist(
     )
        ;
     return SUCCESS;
+    }
 }
 pub const SPL_DLLIST_IT_DELETE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const SPL_DLLIST_IT_LIFO: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

@@ -2843,10 +2843,11 @@ unsafe fn php_tidy_parse_string(
     tidy_doc_update_properties(obj);
     return SUCCESS;
 }
-pub unsafe fn zm_startup_tidy(
+pub fn zm_startup_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -2923,28 +2924,33 @@ pub unsafe fn zm_startup_tidy(
         ),
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_tidy(
+pub fn zm_activate_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_tidy_clean_output_start(
         b"ob_tidyhandler\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_tidy(
+pub fn zm_deactivate_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*tidy_globals.as_ptr()).clean_output = zend_ini_long(
         b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int,
     ) != 0;
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_tidy(
     mut type_0: ::core::ffi::c_int,

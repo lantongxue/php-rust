@@ -503,12 +503,13 @@ unsafe fn get_known_string_by_property_name(
         }
     };
 }
-pub unsafe fn php_uri_property_read_helper(
+pub fn php_uri_property_read_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
     mut component_read_mode: php_uri_component_read_mode,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -544,6 +545,7 @@ pub unsafe fn php_uri_property_read_helper(
             .val as *mut ::core::ffi::c_char,
         );
         return;
+    }
     }
 }
 unsafe fn php_uri_property_write_helper(
@@ -595,11 +597,12 @@ unsafe fn php_uri_property_write_helper(
         return;
     }
 }
-pub unsafe fn php_uri_property_write_str_helper(
+pub fn php_uri_property_write_str_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
 ) {
+    unsafe {
     let mut value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -673,12 +676,14 @@ pub unsafe fn php_uri_property_write_str_helper(
             IS_STRING_EX
         }) as uint32_t;
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
+    }
 }
-pub unsafe fn php_uri_property_write_str_or_null_helper(
+pub fn php_uri_property_write_str_or_null_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
 ) {
+    unsafe {
     let mut value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -756,12 +761,14 @@ pub unsafe fn php_uri_property_write_str_or_null_helper(
             }) as uint32_t;
     }
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
+    }
 }
-pub unsafe fn php_uri_property_write_long_or_null_helper(
+pub fn php_uri_property_write_long_or_null_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
 ) {
+    unsafe {
     let mut value: zend_long = 0;
     let mut value_is_null: bool = false;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -840,6 +847,7 @@ pub unsafe fn php_uri_property_write_long_or_null_helper(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     }
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

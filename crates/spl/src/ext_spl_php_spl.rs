@@ -1601,10 +1601,11 @@ unsafe fn autoload_func_info_equals(
         && (*alfi1).ce == (*alfi2).ce
         && (*alfi1).closure == (*alfi2).closure;
 }
-pub unsafe fn spl_perform_autoload(
+pub fn spl_perform_autoload(
     mut class_name: *mut zend_string,
     mut lc_name: *mut zend_string,
 ) -> *mut zend_class_entry {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*spl_autoload_functions.as_ptr()).is_null()) {
         return ::core::ptr::null_mut::<zend_class_entry>();
     }
@@ -1769,6 +1770,7 @@ pub unsafe fn spl_perform_autoload(
         zend_hash_move_forward_ex(spl_autoload_functions.get(), &raw mut pos);
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
+    }
 }
 pub fn zif_spl_autoload_call(
     mut execute_data: *mut zend_execute_data,
@@ -2699,12 +2701,14 @@ pub fn zif_spl_object_id(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut zend_string {
+pub fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut zend_string {
+    unsafe {
     return zend_strpprintf(
         32 as size_t,
         b"%016zx0000000000000000\0" as *const u8 as *const ::core::ffi::c_char,
         (*obj).handle as intptr_t,
     );
+    }
 }
 unsafe fn spl_build_class_list_string(
     mut entry: *mut zval,
@@ -2721,7 +2725,8 @@ unsafe fn spl_build_class_list_string(
     _efree(*list as *mut ::core::ffi::c_void);
     *list = res;
 }
-pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut list: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3589,11 +3594,13 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     );
     _efree(strg as *mut ::core::ffi::c_void);
     php_info_print_table_end();
+    }
 }
-pub unsafe fn zm_startup_spl(
+pub fn zm_startup_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_autoload.set(Some(
         spl_perform_autoload
            ,
@@ -3608,19 +3615,23 @@ pub unsafe fn zm_startup_spl(
     zm_startup_spl_fixedarray(type_0, module_number);
     zm_startup_spl_observer(type_0, module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_spl(
+pub fn zm_activate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     spl_autoload_extensions.set(::core::ptr::null_mut::<zend_string>());
     spl_autoload_functions.set(::core::ptr::null_mut::<HashTable>());
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_spl(
+pub fn zm_deactivate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*spl_autoload_extensions.as_ptr()).is_null()) {
         zend_string_release_ex(
             spl_autoload_extensions.get() as *mut zend_string,
@@ -3708,6 +3719,7 @@ pub unsafe fn zm_deactivate_spl(
         spl_autoload_functions.set(::core::ptr::null_mut::<HashTable>());
     }
     return SUCCESS;
+    }
 }
 static spl_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

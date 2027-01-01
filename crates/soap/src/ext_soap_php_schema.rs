@@ -884,9 +884,10 @@ unsafe fn schema_load_file(
         load_schema(ctx, schema);
     }
 }
-pub unsafe fn schema_location_construct_uri(
+pub fn schema_location_construct_uri(
     mut attribute: *const xmlAttr,
 ) -> *mut xmlChar {
+    unsafe {
     let mut uri: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut base: *mut xmlChar = xmlNodeGetBase((*attribute).doc, (*attribute).parent);
     if php_zend_type_core::ptr_is_absent(base.is_null()) {
@@ -896,6 +897,7 @@ pub unsafe fn schema_location_construct_uri(
         xmlFree.expect("non-null function pointer")(base as *mut ::core::ffi::c_void);
     }
     return uri;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn load_schema(
@@ -5110,10 +5112,11 @@ unsafe fn schema_extension_complexContent(
     }
     return TRUE;
 }
-pub unsafe fn schema_min_max(
+pub fn schema_min_max(
     mut node: xmlNodePtr,
     mut model: sdlContentModelPtr,
 ) {
+    unsafe {
     let mut attr: xmlAttrPtr = get_attribute_ex(
         (*node).properties as xmlAttrPtr,
         b"minOccurs\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5147,6 +5150,7 @@ pub unsafe fn schema_min_max(
     } else {
         (*model).max_occurs = 1 as ::core::ffi::c_int;
     };
+    }
 }
 unsafe fn schema_all(
     mut sdl: sdlPtr,
@@ -11085,7 +11089,8 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
     }
     zend_hash_destroy(&raw mut (*ctx).fixupInProgress);
 }
-pub unsafe fn delete_model(mut zv: *mut zval) {
+pub fn delete_model(mut zv: *mut zval) {
+    unsafe {
     let mut tmp: sdlContentModelPtr = (*zv).value.ptr as sdlContentModelPtr;
     match (*tmp).kind as ::core::ffi::c_uint {
         1 | 2 | 3 => {
@@ -11098,6 +11103,7 @@ pub unsafe fn delete_model(mut zv: *mut zval) {
         0 | 5 | _ => {}
     }
     _efree(tmp as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
     match (*tmp).kind as ::core::ffi::c_uint {
@@ -11112,10 +11118,13 @@ unsafe fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
     }
     free(tmp as *mut ::core::ffi::c_void);
 }
-pub unsafe fn delete_model_persistent(mut zv: *mut zval) {
+pub fn delete_model_persistent(mut zv: *mut zval) {
+    unsafe {
     delete_model_persistent_int((*zv).value.ptr as sdlContentModelPtr);
+    }
 }
-pub unsafe fn delete_type(mut zv: *mut zval) {
+pub fn delete_type(mut zv: *mut zval) {
+    unsafe {
     let mut type_0: sdlTypePtr = (*zv).value.ptr as sdlTypePtr;
     if php_zend_type_core::ptr_is_present((*type_0).name.is_null()) {
         _efree((*type_0).name as *mut ::core::ffi::c_void);
@@ -11166,8 +11175,10 @@ pub unsafe fn delete_type(mut zv: *mut zval) {
         _efree((*type_0).restrictions as *mut ::core::ffi::c_void);
     }
     _efree(type_0 as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_type_persistent(mut zv: *mut zval) {
+pub fn delete_type_persistent(mut zv: *mut zval) {
+    unsafe {
     let mut type_0: sdlTypePtr = (*zv).value.ptr as sdlTypePtr;
     if php_zend_type_core::ptr_is_present((*type_0).name.is_null()) {
         free((*type_0).name as *mut ::core::ffi::c_void);
@@ -11211,8 +11222,10 @@ pub unsafe fn delete_type_persistent(mut zv: *mut zval) {
         free((*type_0).restrictions as *mut ::core::ffi::c_void);
     }
     free(type_0 as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_extra_attribute(mut zv: *mut zval) {
+pub fn delete_extra_attribute(mut zv: *mut zval) {
+    unsafe {
     let mut attr: sdlExtraAttributePtr = (*zv).value.ptr as sdlExtraAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
         _efree((*attr).ns as *mut ::core::ffi::c_void);
@@ -11221,8 +11234,10 @@ pub unsafe fn delete_extra_attribute(mut zv: *mut zval) {
         _efree((*attr).val as *mut ::core::ffi::c_void);
     }
     _efree(attr as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_extra_attribute_persistent(mut zv: *mut zval) {
+pub fn delete_extra_attribute_persistent(mut zv: *mut zval) {
+    unsafe {
     let mut attr: sdlExtraAttributePtr = (*zv).value.ptr as sdlExtraAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
         free((*attr).ns as *mut ::core::ffi::c_void);
@@ -11231,8 +11246,10 @@ pub unsafe fn delete_extra_attribute_persistent(mut zv: *mut zval) {
         free((*attr).val as *mut ::core::ffi::c_void);
     }
     free(attr as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_attribute(mut zv: *mut zval) {
+pub fn delete_attribute(mut zv: *mut zval) {
+    unsafe {
     let mut attr: sdlAttributePtr = (*zv).value.ptr as sdlAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).def.is_null()) {
         _efree((*attr).def as *mut ::core::ffi::c_void);
@@ -11254,8 +11271,10 @@ pub unsafe fn delete_attribute(mut zv: *mut zval) {
         _efree((*attr).extraAttributes as *mut ::core::ffi::c_void);
     }
     _efree(attr as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_attribute_persistent(mut zv: *mut zval) {
+pub fn delete_attribute_persistent(mut zv: *mut zval) {
+    unsafe {
     let mut attr: sdlAttributePtr = (*zv).value.ptr as sdlAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).def.is_null()) {
         free((*attr).def as *mut ::core::ffi::c_void);
@@ -11277,44 +11296,57 @@ pub unsafe fn delete_attribute_persistent(mut zv: *mut zval) {
         free((*attr).extraAttributes as *mut ::core::ffi::c_void);
     }
     free(attr as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn delete_restriction_var_int(mut ptr: sdlRestrictionIntPtr) {
+pub fn delete_restriction_var_int(mut ptr: sdlRestrictionIntPtr) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         _efree(ptr as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn delete_restriction_var_int_persistent(
+pub fn delete_restriction_var_int_persistent(
     mut ptr: sdlRestrictionIntPtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         free(ptr as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn delete_restriction_var_char_int(
+pub fn delete_restriction_var_char_int(
     mut ptr: sdlRestrictionCharPtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         if php_zend_type_core::ptr_is_present((*ptr).value.is_null()) {
             _efree((*ptr).value as *mut ::core::ffi::c_void);
         }
         _efree(ptr as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn delete_restriction_var_char(mut zv: *mut zval) {
+pub fn delete_restriction_var_char(mut zv: *mut zval) {
+    unsafe {
     delete_restriction_var_char_int((*zv).value.ptr as sdlRestrictionCharPtr);
+    }
 }
-pub unsafe fn delete_restriction_var_char_persistent_int(
+pub fn delete_restriction_var_char_persistent_int(
     mut ptr: sdlRestrictionCharPtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         if php_zend_type_core::ptr_is_present((*ptr).value.is_null()) {
             free((*ptr).value as *mut ::core::ffi::c_void);
         }
         free(ptr as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn delete_restriction_var_char_persistent(mut zv: *mut zval) {
+pub fn delete_restriction_var_char_persistent(mut zv: *mut zval) {
+    unsafe {
     delete_restriction_var_char_persistent_int((*zv).value.ptr as sdlRestrictionCharPtr);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
