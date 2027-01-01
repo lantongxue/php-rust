@@ -2936,7 +2936,7 @@ fn dom_write_output_smart_str(
     mut buf: *const ::core::ffi::c_char,
     mut size: size_t,
 ) -> zend_result {
-    unsafe {
+    {
     smart_str_appendl(ctx as *mut smart_str, buf, size);
     return SUCCESS;
     }

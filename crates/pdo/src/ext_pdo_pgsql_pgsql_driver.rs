@@ -1105,7 +1105,7 @@ pub extern "C" fn _pdo_pgsql_error(
     }
 }
 fn pdo_pgsql_gc_active() -> bool {
-    unsafe {
+    {
     let mut status: zend_gc_status = _zend_gc_status {
         active: false,
         gc_protected: false,
@@ -2054,7 +2054,7 @@ fn pgsql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     return ret;
     }
 fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = pdo_pgsql_transaction_cmd(
         b"ROLLBACK\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,

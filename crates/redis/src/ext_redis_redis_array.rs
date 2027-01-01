@@ -4511,7 +4511,7 @@ pub fn zim_RedisArray_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     ra_generic_del(
         execute_data,
         return_value,
@@ -4525,7 +4525,7 @@ pub fn zim_RedisArray_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     ra_generic_del(
         execute_data,
         return_value,
@@ -4939,7 +4939,7 @@ pub fn zim_RedisArray_hscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     ra_generic_scan_cmd(
         execute_data,
         return_value,
@@ -4953,7 +4953,7 @@ pub fn zim_RedisArray_sscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     ra_generic_scan_cmd(
         execute_data,
         return_value,
@@ -4967,7 +4967,7 @@ pub fn zim_RedisArray_zscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     ra_generic_scan_cmd(
         execute_data,
         return_value,

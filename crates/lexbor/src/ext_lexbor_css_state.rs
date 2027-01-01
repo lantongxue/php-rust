@@ -967,7 +967,7 @@ fn lxb_css_state_list_rules_end(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut list: *mut lxb_css_rule_list_t = ctx as *mut lxb_css_rule_list_t;
     lxb_css_syntax_set_return(parser, list as *mut ::core::ffi::c_void);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1312,7 +1312,7 @@ fn lxb_css_state_declarations_end(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut list: *mut lxb_css_rule_declaration_list_t = ctx
         as *mut lxb_css_rule_declaration_list_t;
     lxb_css_syntax_set_return(parser, list as *mut ::core::ffi::c_void);

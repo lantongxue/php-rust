@@ -490,7 +490,7 @@ fn call_function(
     mut fcc: *mut zend_fcall_info_cache,
     mut bev: *mut php_event_bevent_t,
 ) {
-    unsafe {
+    {
     let mut base: *mut event_base = get_base(bev);
     if base.is_null() {
         return;

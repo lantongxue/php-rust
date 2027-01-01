@@ -1100,7 +1100,7 @@ pub fn zm_startup_bz2(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_register_url_stream_wrapper(
         b"compress.bzip2\0" as *const u8 as *const ::core::ffi::c_char,
         &raw const php_stream_bzip2_wrapper as *const _,
@@ -1116,7 +1116,7 @@ fn zm_shutdown_bz2(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_unregister_url_stream_wrapper(
         b"compress.bzip2\0" as *const u8 as *const ::core::ffi::c_char,
     );

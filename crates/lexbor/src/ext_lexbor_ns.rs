@@ -683,7 +683,7 @@ pub fn lxb_ns_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut ns_id: lxb_ns_id_t,
 ) -> *const lxb_ns_data_t {
-    unsafe {
+    {
     if ns_id >= LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_id_t {
         if ns_id == LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_id_t {
             return ::core::ptr::null::<lxb_ns_data_t>();
@@ -753,7 +753,7 @@ pub fn lxb_ns_prefix_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut prefix_id: lxb_ns_prefix_id_t,
 ) -> *const lxb_ns_prefix_data_t {
-    unsafe {
+    {
     if prefix_id >= LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_prefix_id_t {
         if prefix_id == LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_prefix_id_t {
             return ::core::ptr::null::<lxb_ns_prefix_data_t>();

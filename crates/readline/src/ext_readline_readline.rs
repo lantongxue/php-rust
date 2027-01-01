@@ -2514,7 +2514,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 14]
         },
     ]);
 fn register_readline_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_string_constant(
         b"READLINE_LIB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)

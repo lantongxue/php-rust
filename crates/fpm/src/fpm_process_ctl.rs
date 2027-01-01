@@ -204,7 +204,7 @@ fn fpm_pctl_action(
 fn fpm_pctl_timeout_set(
     mut sec: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     fpm_event_set(
         pctl_event.as_ptr(),
         -(1 as ::core::ffi::c_int),

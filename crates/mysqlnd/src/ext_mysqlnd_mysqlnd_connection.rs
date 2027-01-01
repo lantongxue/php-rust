@@ -2556,7 +2556,7 @@ pub fn mysqlnd_old_escape_string(
     mut escapestr: *const ::core::ffi::c_char,
     mut escapestr_len: size_t,
 ) -> zend_ulong {
-    unsafe {
+    {
     DBG_ENTER(b"mysqlnd_old_escape_string\0" as *const u8 as *const ::core::ffi::c_char);
     return mysqlnd_cset_escape_slashes(
         mysqlnd_find_charset_name(b"latin1\0" as *const u8 as *const ::core::ffi::c_char),

@@ -530,7 +530,7 @@ pub fn php_libxml_svg_image_identify(
 pub fn php_libxml_svg_image_get_info(
     mut stream: *mut php_stream,
 ) -> *mut php_gfxinfo {
-    unsafe {
+    {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut status: zend_result = php_libxml_svg_image_handle(stream, &raw mut result);
     return result;

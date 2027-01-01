@@ -654,7 +654,7 @@ pub extern "C" fn lxb_unicode_normalize_cp(
     mut ctx: *mut ::core::ffi::c_void,
     mut is_last: bool,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut cu: lxb_unicode_callback_u = lxb_unicode_callback_u {
         cp_cb: cb,
     };

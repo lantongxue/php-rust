@@ -2999,7 +2999,7 @@ pub fn zim_ArrayObject_asort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     spl_array_method(
         execute_data,
         return_value,
@@ -3013,7 +3013,7 @@ pub fn zim_ArrayObject_ksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     spl_array_method(
         execute_data,
         return_value,
@@ -3027,7 +3027,7 @@ pub fn zim_ArrayObject_uasort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     spl_array_method(
         execute_data,
         return_value,
@@ -3041,7 +3041,7 @@ pub fn zim_ArrayObject_uksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     spl_array_method(
         execute_data,
         return_value,
@@ -3055,7 +3055,7 @@ pub fn zim_ArrayObject_natsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     spl_array_method(
         execute_data,
         return_value,
@@ -3069,7 +3069,7 @@ pub fn zim_ArrayObject_natcasesort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     spl_array_method(
         execute_data,
         return_value,
@@ -3547,7 +3547,7 @@ fn spl_array_next_ex(
     }
 }
 fn spl_array_next(mut intern: *mut spl_array_object) -> zend_result {
-    unsafe {
+    {
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
     return spl_array_next_ex(intern, aht);
     }

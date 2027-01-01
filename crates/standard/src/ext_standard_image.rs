@@ -1972,7 +1972,7 @@ fn php_get_xbm(
     }
 }
 fn php_handle_xbm(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    unsafe {
+    {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     php_get_xbm(stream, &raw mut result);
     return result;

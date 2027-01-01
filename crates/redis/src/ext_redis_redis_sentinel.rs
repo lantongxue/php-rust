@@ -523,7 +523,7 @@ pub fn zim_RedisSentinel_ckquorum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -545,7 +545,7 @@ pub fn zim_RedisSentinel_failover(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -567,7 +567,7 @@ pub fn zim_RedisSentinel_flushconfig(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -589,7 +589,7 @@ pub fn zim_RedisSentinel_getMasterAddrByName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -611,7 +611,7 @@ pub fn zim_RedisSentinel_master(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -633,7 +633,7 @@ pub fn zim_RedisSentinel_masters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -655,7 +655,7 @@ pub fn zim_RedisSentinel_myid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -677,7 +677,7 @@ pub fn zim_RedisSentinel_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -699,7 +699,7 @@ pub fn zim_RedisSentinel_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -721,7 +721,7 @@ pub fn zim_RedisSentinel_sentinels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -743,7 +743,7 @@ pub fn zim_RedisSentinel_slaves(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,

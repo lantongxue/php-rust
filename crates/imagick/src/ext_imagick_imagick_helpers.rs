@@ -1539,7 +1539,7 @@ pub fn php_imagick_rw_fail_to_exception(
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     if rc as ::core::ffi::c_uint
         == IMAGICK_RW_UNDERLYING_LIBRARY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1557,7 +1557,7 @@ pub fn php_imagick_imagickdraw_rw_fail_to_exception(
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     if rc as ::core::ffi::c_uint
         == IMAGICK_RW_UNDERLYING_LIBRARY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2167,7 +2167,7 @@ pub fn php_imagick_ensure_not_empty(
 pub fn php_imagickpixel_ensure_not_null(
     mut pixel_wand: *mut PixelWand,
 ) -> zend_bool {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(pixel_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXEL_CLASS,

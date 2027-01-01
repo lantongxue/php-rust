@@ -4392,7 +4392,7 @@ fn parse_apple(
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return parse_extra(
         ms,
         me,
@@ -4412,7 +4412,7 @@ fn parse_ext(
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return parse_extra(
         ms,
         me,
@@ -4432,7 +4432,7 @@ fn parse_mime(
     mut line: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return parse_extra(
         ms,
         me,

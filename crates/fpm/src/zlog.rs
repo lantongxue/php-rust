@@ -81,7 +81,7 @@ pub fn zlog_set_external_logger(
 pub fn zlog_get_level_name(
     mut log_level: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
+    {
     if log_level < 0 as ::core::ffi::c_int {
         log_level = zlog_level.get();
     } else if log_level < ZLOG_DEBUG as ::core::ffi::c_int

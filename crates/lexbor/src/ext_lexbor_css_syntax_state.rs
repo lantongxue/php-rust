@@ -2037,7 +2037,7 @@ pub fn lxb_css_syntax_state_ident_like_not_url_start(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
+    {
     let mut begin: *const lxb_char_t = data;
     if lxb_css_syntax_state_start_ident_utf_8_80(&raw mut data, end) {
         return lxb_css_syntax_state_ident_like_not_url(tkz, token, begin, end);

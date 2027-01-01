@@ -156,7 +156,7 @@ pub extern "C" fn lxb_dom_comment_interface_clone(
 pub extern "C" fn lxb_dom_comment_interface_destroy(
     mut comment: *mut lxb_dom_comment_t,
 ) -> *mut lxb_dom_comment_t {
-    unsafe {
+    {
     lxb_dom_character_data_interface_destroy(comment as *mut lxb_dom_character_data_t);
     return ::core::ptr::null_mut::<lxb_dom_comment_t>();
     }

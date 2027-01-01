@@ -9069,7 +9069,7 @@ pub fn add_soap_fault(
     mut fault_detail: *mut zval,
     mut lang: *mut zend_string,
 ) {
-    unsafe {
+    {
     let mut fault: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

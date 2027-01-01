@@ -919,7 +919,7 @@ pub fn zm_startup_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_assert_init_globals(assert_globals.as_ptr());
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,

@@ -1789,7 +1789,7 @@ fn cgi_php_load_env_var_unfilterd(
     mut val_len: ::core::ffi::c_uint,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut array_ptr: *mut zval = arg as *mut zval;
     php_register_variable_safe(var, val, val_len as size_t, array_ptr);
     }
@@ -5325,7 +5325,7 @@ fn zm_startup_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_cgi_globals_ctor(php_cgi_globals.as_ptr());
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,

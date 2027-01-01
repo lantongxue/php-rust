@@ -1498,7 +1498,7 @@ fn msgpack_apc_unserializer(
     mut buf_len: size_t,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if buf_len > 0 as size_t
         && php_msgpack_unserialize(value, buf as *mut ::core::ffi::c_char, buf_len)
             == SUCCESS as ::core::ffi::c_int

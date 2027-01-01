@@ -1408,7 +1408,7 @@ pub extern "C" fn ftp_nlist(
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> *mut *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return ftp_genlist(
         ftp,
         b"NLST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1426,7 +1426,7 @@ pub extern "C" fn ftp_list(
     path_len: size_t,
     mut recursive: ::core::ffi::c_int,
 ) -> *mut *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return ftp_genlist(
         ftp,
         if recursive != 0 {
@@ -1452,7 +1452,7 @@ pub extern "C" fn ftp_mlsd(
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> *mut *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return ftp_genlist(
         ftp,
         b"MLSD\0" as *const u8 as *const ::core::ffi::c_char,

@@ -590,7 +590,7 @@ fn redis_string_concat2(
     mut str2: *const ::core::ffi::c_char,
     mut len2: size_t,
 ) -> *mut zend_string {
-    unsafe {
+    {
     redis_concat_length(len1, len2);
     return zend_string_concat2(str1, len1, str2, len2) as *mut zend_string;
     }
@@ -3299,7 +3299,7 @@ fn redis_sock_write_cmd(
 }
 #[inline(always)]
 fn cluster_caching_enabled() -> zend_bool {
-    unsafe {
+    {
     return zend_ini_long(
         b"redis.clusters.cache_slots\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)

@@ -541,7 +541,7 @@ fn php_unicode_totitle_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
+    {
     let mut new_code: ::core::ffi::c_uint = mph_lookup(code, &raw const _uccase_title_g as *const ::core::ffi::c_short, _uccase_title_g_size, &raw const _uccase_title_table as *const ::core::ffi::c_uint, _uccase_title_table_size);
     if new_code != CODE_NOT_FOUND {
         return new_code;

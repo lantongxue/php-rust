@@ -619,7 +619,7 @@ fn php_password_bcrypt_get_cost(
     }
 }
 fn php_password_bcrypt_valid(mut hash: *const zend_string) -> bool {
-    unsafe {
+    {
     let mut cost: zend_long = 0;
     return php_password_bcrypt_get_cost(hash, &raw mut cost);
     }
@@ -1247,7 +1247,7 @@ fn php_password_algo_find_zval(
     mut arg_long: zend_long,
     mut arg_is_null: bool,
 ) -> *const php_password_algo {
-    unsafe {
+    {
     if arg_is_null {
         return php_password_algo_default();
     }

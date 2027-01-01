@@ -1499,7 +1499,7 @@ fn redis_cmd_free(mut cmd: *mut RedisCmd) {
 pub const REDIS_CLUSTER_SLOTS: ::core::ffi::c_int = 16384 as ::core::ffi::c_int;
 #[inline(always)]
 fn cluster_caching_enabled() -> zend_bool {
-    unsafe {
+    {
     return zend_ini_long(
         b"redis.clusters.cache_slots\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
@@ -3793,7 +3793,7 @@ pub fn zim_RedisCluster_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_generic_delete(
         execute_data,
         return_value,
@@ -3862,7 +3862,7 @@ pub fn zim_RedisCluster_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_generic_delete(
         execute_data,
         return_value,
@@ -11687,7 +11687,7 @@ pub fn zim_RedisCluster_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -11706,7 +11706,7 @@ pub fn zim_RedisCluster_bgsave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -11759,7 +11759,7 @@ pub fn zim_RedisCluster_dbsize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -11778,7 +11778,7 @@ pub fn zim_RedisCluster_bgrewriteaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -11797,7 +11797,7 @@ pub fn zim_RedisCluster_lastsave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -12225,7 +12225,7 @@ pub fn zim_RedisCluster_cluster(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_raw_cmd(
         execute_data,
         return_value,
@@ -12239,7 +12239,7 @@ pub fn zim_RedisCluster_config(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_raw_cmd(
         execute_data,
         return_value,
@@ -12253,7 +12253,7 @@ pub fn zim_RedisCluster_pubsub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_raw_cmd(
         execute_data,
         return_value,
@@ -12346,7 +12346,7 @@ pub fn zim_RedisCluster_slowlog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_raw_cmd(
         execute_data,
         return_value,
@@ -12638,7 +12638,7 @@ pub fn zim_RedisCluster_role(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -12657,7 +12657,7 @@ pub fn zim_RedisCluster_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -12676,7 +12676,7 @@ pub fn zim_RedisCluster_randomkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_empty_node_cmd(
         execute_data,
         return_value,
@@ -12950,7 +12950,7 @@ pub fn zim_RedisCluster_wait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_gen_wait_cmd(
         execute_data,
         return_value,
@@ -12966,7 +12966,7 @@ pub fn zim_RedisCluster_waitaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     cluster_gen_wait_cmd(
         execute_data,
         return_value,

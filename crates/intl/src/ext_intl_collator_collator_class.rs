@@ -198,7 +198,7 @@ pub static ARGINFO_COLLATOR_GET_SORT_KEY: php_zend_helpers::SyncStatic<[zend_int
 ]);
 
 fn register_class_collator() -> *mut zend_class_entry {
-    unsafe {
+    {
     let class_entry = register_internal_class(
         b"Collator\0",
         &raw const CLASS_COLLATOR_METHODS as *const zend_function_entry,

@@ -5466,7 +5466,7 @@ fn php_iconv_stream_filter_factory_create(
     }
 }
 fn php_iconv_stream_filter_register_factory() -> php_iconv_err_t {
-    unsafe {
+    {
     static filter_factory: php_stream_filter_factory = {
         _php_stream_filter_factory {
             create_filter: Some(

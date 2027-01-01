@@ -2190,7 +2190,7 @@ fn mb_utf8_docomo_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
+    {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2404,7 +2404,7 @@ fn mb_utf8_kddi_a_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
+    {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2701,7 +2701,7 @@ fn mb_utf8_kddi_b_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
+    {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2745,7 +2745,7 @@ fn mb_utf8_sb_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
+    {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,

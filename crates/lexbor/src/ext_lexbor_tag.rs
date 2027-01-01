@@ -5094,7 +5094,7 @@ pub extern "C" fn lxb_tag_append_lower(
 pub fn lxb_tag_data_by_id(
     mut tag_id: lxb_tag_id_t,
 ) -> *const lxb_tag_data_t {
-    unsafe {
+    {
     if tag_id >= LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
         if tag_id == LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
             return ::core::ptr::null::<lxb_tag_data_t>();

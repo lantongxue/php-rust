@@ -449,7 +449,7 @@ use php_zend_helpers::zend_accel_hash_load_data;
 fn zend_accel_hash_direct_data(
     mut entry: *const zend_accel_hash_entry,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let data: uintptr_t = zend_accel_hash_load_data(entry);
     return if php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT) {
         ::core::ptr::null_mut::<::core::ffi::c_void>()

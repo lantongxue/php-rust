@@ -154,7 +154,7 @@ pub extern "C" fn lxb_dom_text_interface_clone(
 pub extern "C" fn lxb_dom_text_interface_destroy(
     mut text: *mut lxb_dom_text_t,
 ) -> *mut lxb_dom_text_t {
-    unsafe {
+    {
     lxb_dom_character_data_interface_destroy(text as *mut lxb_dom_character_data_t);
     return ::core::ptr::null_mut::<lxb_dom_text_t>();
     }

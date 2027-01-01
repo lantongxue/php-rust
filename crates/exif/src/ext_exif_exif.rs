@@ -5212,7 +5212,7 @@ fn exif_get_tagname_debug(
     mut tag_num: ::core::ffi::c_int,
     mut tag_table: tag_table_type,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     let mut desc: *mut ::core::ffi::c_char = zend_hash_index_find_ptr(
         exif_get_tag_ht(tag_table as *const tag_info_type),
         tag_num as zend_ulong,

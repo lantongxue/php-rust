@@ -812,7 +812,7 @@ use crate::ext_dom_inner_outer_html_mixin::dom_write_smart_str as php_new_dom_wr
 fn get_private_data_from_node(
     mut node: xmlNodePtr,
 ) -> *mut php_dom_private_data {
-    unsafe {
+    {
     let mut intern: *mut dom_object = php_dom_object_get_data(node);
     return if php_zend_type_core::ptr_is_present(intern.is_null()) {
         php_dom_get_private_data(intern) as *mut php_dom_private_data

@@ -902,7 +902,7 @@ fn XXH_memcpy(
     }
 }
 fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
-    unsafe {
+    {
     let mut val: xxh_u32 = 0;
     XXH_memcpy(
         &raw mut val as *mut ::core::ffi::c_void,
@@ -933,7 +933,7 @@ pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint
 
 
 fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
-    unsafe {
+    {
     let mut val: xxh_u64 = 0;
     XXH_memcpy(
         &raw mut val as *mut ::core::ffi::c_void,
@@ -1443,7 +1443,7 @@ pub const XXH_STRIPE_LEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const XXH_SECRET_CONSUME_RATE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
 fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
-    unsafe {
+    {
     if php_zend_type_core::value_is_zero(XXH_CPU_LITTLE_ENDIAN) {
         v64 = XXH_swap64(v64);
     }
@@ -1876,7 +1876,7 @@ fn XXH3_reset_internal(
 fn XXH_INLINE_XXH3_64bits_reset(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }

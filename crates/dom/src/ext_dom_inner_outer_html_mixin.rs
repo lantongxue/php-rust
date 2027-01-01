@@ -1097,7 +1097,7 @@ fn dom_inner_html_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
+    {
     let mut output: *mut smart_str = application_data as *mut smart_str;
     smart_str_appends(output, buf);
     return SUCCESS;

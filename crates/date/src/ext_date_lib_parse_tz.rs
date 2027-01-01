@@ -2582,7 +2582,7 @@ pub fn timelib_timezone_id_is_valid(
     mut timezone: *const ::core::ffi::c_char,
     mut tzdb: *const timelib_tzdb,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut tzf: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     return seek_to_tz_position(&raw mut tzf, timezone, tzdb);
     }

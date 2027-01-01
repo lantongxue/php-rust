@@ -188,7 +188,7 @@ pub(crate) fn php_random_int_throw(
     return php_random_int(min, max, result, true_0 != 0);
     }
 fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
-    unsafe {
+    {
     let mut r: zend_ulong = 0 as zend_ulong;
     php_random_bytes_throw(
         &raw mut r as *mut ::core::ffi::c_void,
@@ -205,7 +205,7 @@ fn range(
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
-    unsafe {
+    {
     let mut result: zend_long = 0 as zend_long;
     php_random_int_throw(min, max, &raw mut result);
     return result;

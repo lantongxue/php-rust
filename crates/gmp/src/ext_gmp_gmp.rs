@@ -868,7 +868,7 @@ fn gmp_create_object_ex(
 fn gmp_create_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut gmpnum_dummy: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
     return gmp_create_object_ex(ce, &raw mut gmpnum_dummy);
     }

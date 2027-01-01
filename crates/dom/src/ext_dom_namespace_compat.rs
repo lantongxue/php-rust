@@ -775,7 +775,7 @@ pub extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
     mut prefix: *const ::core::ffi::c_char,
     mut uri: *const ::core::ffi::c_char,
 ) -> xmlNsPtr {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(prefix.is_null()) {
         prefix = b"\0" as *const u8 as *const ::core::ffi::c_char;
     }

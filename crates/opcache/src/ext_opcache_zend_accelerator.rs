@@ -775,7 +775,7 @@ fn zend_accel_hash_indirect_target(
 pub(crate) fn zend_accel_hash_entry_data(
     mut entry: *const zend_accel_hash_entry,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     loop {
         let data: uintptr_t = zend_accel_hash_load_data(entry);
         if php_zend_type_core::flags_are_clear(data, ZEND_ACCEL_HASH_INDIRECT) {

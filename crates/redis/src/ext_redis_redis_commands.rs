@@ -9056,7 +9056,7 @@ pub extern "C" fn redis_info_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return gen_vararg_cmd(
         execute_data,
         return_value,
@@ -15848,7 +15848,7 @@ pub extern "C" fn redis_pfadd_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return redis_gen_pf_cmd(
         execute_data,
         return_value,
@@ -15866,7 +15866,7 @@ pub extern "C" fn redis_pfmerge_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return redis_gen_pf_cmd(
         execute_data,
         return_value,
@@ -18278,7 +18278,7 @@ pub extern "C" fn redis_sunioncard_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return gen_suniondiffcard_cmd(
         execute_data,
         return_value,
@@ -18296,7 +18296,7 @@ pub extern "C" fn redis_sdiffcard_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return gen_suniondiffcard_cmd(
         execute_data,
         return_value,
@@ -31380,7 +31380,7 @@ pub extern "C" fn redis_expiremember_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return generic_expiremember_cmd(
         execute_data,
         return_value,
@@ -31398,7 +31398,7 @@ pub extern "C" fn redis_expirememberat_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
+    {
     return generic_expiremember_cmd(
         execute_data,
         return_value,

@@ -8435,7 +8435,7 @@ pub fn zim_Redis_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8457,7 +8457,7 @@ pub fn zim_Redis_bgSave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8479,7 +8479,7 @@ pub fn zim_Redis_bgrewriteaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8501,7 +8501,7 @@ pub fn zim_Redis_blPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8523,7 +8523,7 @@ pub fn zim_Redis_blmove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8545,7 +8545,7 @@ pub fn zim_Redis_blmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8567,7 +8567,7 @@ pub fn zim_Redis_blmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8589,7 +8589,7 @@ pub fn zim_Redis_brPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8611,7 +8611,7 @@ pub fn zim_Redis_bzPopMax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8633,7 +8633,7 @@ pub fn zim_Redis_bzPopMin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8655,7 +8655,7 @@ pub fn zim_Redis_bzmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8677,7 +8677,7 @@ pub fn zim_Redis_dbSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8699,7 +8699,7 @@ pub fn zim_Redis_debug(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8721,7 +8721,7 @@ pub fn zim_Redis_decrBy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8743,7 +8743,7 @@ pub fn zim_Redis_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8765,7 +8765,7 @@ pub fn zim_Redis_delifeq(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8787,7 +8787,7 @@ pub fn zim_Redis_digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8809,7 +8809,7 @@ pub fn zim_Redis_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8831,7 +8831,7 @@ pub fn zim_Redis_echo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8853,7 +8853,7 @@ pub fn zim_Redis_eval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8875,7 +8875,7 @@ pub fn zim_Redis_eval_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8897,7 +8897,7 @@ pub fn zim_Redis_evalsha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8919,7 +8919,7 @@ pub fn zim_Redis_evalsha_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8941,7 +8941,7 @@ pub fn zim_Redis_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8963,7 +8963,7 @@ pub fn zim_Redis_expire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -8985,7 +8985,7 @@ pub fn zim_Redis_expireAt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9007,7 +9007,7 @@ pub fn zim_Redis_expiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9029,7 +9029,7 @@ pub fn zim_Redis_fcall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9051,7 +9051,7 @@ pub fn zim_Redis_fcall_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9073,7 +9073,7 @@ pub fn zim_Redis_flushAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9095,7 +9095,7 @@ pub fn zim_Redis_flushDB(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9117,7 +9117,7 @@ pub fn zim_Redis_geohash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9139,7 +9139,7 @@ pub fn zim_Redis_geopos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9161,7 +9161,7 @@ pub fn zim_Redis_georadius(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9183,7 +9183,7 @@ pub fn zim_Redis_georadius_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9205,7 +9205,7 @@ pub fn zim_Redis_georadiusbymember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9227,7 +9227,7 @@ pub fn zim_Redis_georadiusbymember_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9249,7 +9249,7 @@ pub fn zim_Redis_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9271,7 +9271,7 @@ pub fn zim_Redis_getBit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9293,7 +9293,7 @@ pub fn zim_Redis_getDel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9315,7 +9315,7 @@ pub fn zim_Redis_getRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9337,7 +9337,7 @@ pub fn zim_Redis_getWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9359,7 +9359,7 @@ pub fn zim_Redis_getset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9381,7 +9381,7 @@ pub fn zim_Redis_hExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9403,7 +9403,7 @@ pub fn zim_Redis_hGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9425,7 +9425,7 @@ pub fn zim_Redis_hGetAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9447,7 +9447,7 @@ pub fn zim_Redis_hGetWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9469,7 +9469,7 @@ pub fn zim_Redis_hKeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9491,7 +9491,7 @@ pub fn zim_Redis_hLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9513,7 +9513,7 @@ pub fn zim_Redis_hVals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9535,7 +9535,7 @@ pub fn zim_Redis_hexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9557,7 +9557,7 @@ pub fn zim_Redis_hexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9579,7 +9579,7 @@ pub fn zim_Redis_hexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9601,7 +9601,7 @@ pub fn zim_Redis_hpersist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9623,7 +9623,7 @@ pub fn zim_Redis_hpexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9645,7 +9645,7 @@ pub fn zim_Redis_hpexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9667,7 +9667,7 @@ pub fn zim_Redis_hpexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9689,7 +9689,7 @@ pub fn zim_Redis_hpttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9711,7 +9711,7 @@ pub fn zim_Redis_httl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9733,7 +9733,7 @@ pub fn zim_Redis_incrBy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9755,7 +9755,7 @@ pub fn zim_Redis_incrByFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9777,7 +9777,7 @@ pub fn zim_Redis_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9799,7 +9799,7 @@ pub fn zim_Redis_lLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9821,7 +9821,7 @@ pub fn zim_Redis_lMove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9843,7 +9843,7 @@ pub fn zim_Redis_lmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9865,7 +9865,7 @@ pub fn zim_Redis_lPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9887,7 +9887,7 @@ pub fn zim_Redis_lPush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9909,7 +9909,7 @@ pub fn zim_Redis_lPushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9931,7 +9931,7 @@ pub fn zim_Redis_lSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9953,7 +9953,7 @@ pub fn zim_Redis_lastSave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9975,7 +9975,7 @@ pub fn zim_Redis_lindex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -9997,7 +9997,7 @@ pub fn zim_Redis_lmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10019,7 +10019,7 @@ pub fn zim_Redis_lrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10041,7 +10041,7 @@ pub fn zim_Redis_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10063,7 +10063,7 @@ pub fn zim_Redis_move(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10085,7 +10085,7 @@ pub fn zim_Redis_mset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10107,7 +10107,7 @@ pub fn zim_Redis_msetnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10129,7 +10129,7 @@ pub fn zim_Redis_persist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10151,7 +10151,7 @@ pub fn zim_Redis_pexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10173,7 +10173,7 @@ pub fn zim_Redis_pexpireAt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10195,7 +10195,7 @@ pub fn zim_Redis_pexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10217,7 +10217,7 @@ pub fn zim_Redis_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10239,7 +10239,7 @@ pub fn zim_Redis_psetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10261,7 +10261,7 @@ pub fn zim_Redis_psubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10283,7 +10283,7 @@ pub fn zim_Redis_pttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10305,7 +10305,7 @@ pub fn zim_Redis_publish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10327,7 +10327,7 @@ pub fn zim_Redis_punsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10349,7 +10349,7 @@ pub fn zim_Redis_rPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10371,7 +10371,7 @@ pub fn zim_Redis_rPush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10393,7 +10393,7 @@ pub fn zim_Redis_rPushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10415,7 +10415,7 @@ pub fn zim_Redis_randomKey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10437,7 +10437,7 @@ pub fn zim_Redis_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10459,7 +10459,7 @@ pub fn zim_Redis_renameNx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10481,7 +10481,7 @@ pub fn zim_Redis_replicaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10503,7 +10503,7 @@ pub fn zim_Redis_role(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10525,7 +10525,7 @@ pub fn zim_Redis_rpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10547,7 +10547,7 @@ pub fn zim_Redis_sAdd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10569,7 +10569,7 @@ pub fn zim_Redis_sAddArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10591,7 +10591,7 @@ pub fn zim_Redis_sDiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10613,7 +10613,7 @@ pub fn zim_Redis_sDiffStore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10635,7 +10635,7 @@ pub fn zim_Redis_sInter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10657,7 +10657,7 @@ pub fn zim_Redis_sInterStore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10679,7 +10679,7 @@ pub fn zim_Redis_sMembers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10701,7 +10701,7 @@ pub fn zim_Redis_sMisMember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10723,7 +10723,7 @@ pub fn zim_Redis_sRandMember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10745,7 +10745,7 @@ pub fn zim_Redis_sUnion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10767,7 +10767,7 @@ pub fn zim_Redis_sUnionStore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10789,7 +10789,7 @@ pub fn zim_Redis_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10811,7 +10811,7 @@ pub fn zim_Redis_scard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10833,7 +10833,7 @@ pub fn zim_Redis_setRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10855,7 +10855,7 @@ pub fn zim_Redis_setex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10877,7 +10877,7 @@ pub fn zim_Redis_setnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10899,7 +10899,7 @@ pub fn zim_Redis_sintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10921,7 +10921,7 @@ pub fn zim_Redis_sismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10943,7 +10943,7 @@ pub fn zim_Redis_slaveof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10965,7 +10965,7 @@ pub fn zim_Redis_sort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -10987,7 +10987,7 @@ pub fn zim_Redis_sort_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11009,7 +11009,7 @@ pub fn zim_Redis_srem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11031,7 +11031,7 @@ pub fn zim_Redis_ssubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11053,7 +11053,7 @@ pub fn zim_Redis_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11075,7 +11075,7 @@ pub fn zim_Redis_subscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11097,7 +11097,7 @@ pub fn zim_Redis_sunsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11119,7 +11119,7 @@ pub fn zim_Redis_swapdb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11141,7 +11141,7 @@ pub fn zim_Redis_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11163,7 +11163,7 @@ pub fn zim_Redis_touch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11185,7 +11185,7 @@ pub fn zim_Redis_ttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11207,7 +11207,7 @@ pub fn zim_Redis_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11229,7 +11229,7 @@ pub fn zim_Redis_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11251,7 +11251,7 @@ pub fn zim_Redis_unsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11295,7 +11295,7 @@ pub fn zim_Redis_vcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11317,7 +11317,7 @@ pub fn zim_Redis_vdim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11339,7 +11339,7 @@ pub fn zim_Redis_vinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11361,7 +11361,7 @@ pub fn zim_Redis_vismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11383,7 +11383,7 @@ pub fn zim_Redis_vrandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11405,7 +11405,7 @@ pub fn zim_Redis_vrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11427,7 +11427,7 @@ pub fn zim_Redis_vrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11449,7 +11449,7 @@ pub fn zim_Redis_wait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11493,7 +11493,7 @@ pub fn zim_Redis_xdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11515,7 +11515,7 @@ pub fn zim_Redis_xlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11537,7 +11537,7 @@ pub fn zim_Redis_xrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11559,7 +11559,7 @@ pub fn zim_Redis_xrevrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11581,7 +11581,7 @@ pub fn zim_Redis_zCard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11603,7 +11603,7 @@ pub fn zim_Redis_zCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11625,7 +11625,7 @@ pub fn zim_Redis_zLexCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11647,7 +11647,7 @@ pub fn zim_Redis_zMscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11669,7 +11669,7 @@ pub fn zim_Redis_zRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11691,7 +11691,7 @@ pub fn zim_Redis_zRangeByLex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11713,7 +11713,7 @@ pub fn zim_Redis_zRangeByScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11735,7 +11735,7 @@ pub fn zim_Redis_zRank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11757,7 +11757,7 @@ pub fn zim_Redis_zRem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11779,7 +11779,7 @@ pub fn zim_Redis_zRemRangeByLex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11801,7 +11801,7 @@ pub fn zim_Redis_zRemRangeByRank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11823,7 +11823,7 @@ pub fn zim_Redis_zRemRangeByScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11845,7 +11845,7 @@ pub fn zim_Redis_zRevRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11867,7 +11867,7 @@ pub fn zim_Redis_zRevRangeByLex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11889,7 +11889,7 @@ pub fn zim_Redis_zRevRangeByScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11911,7 +11911,7 @@ pub fn zim_Redis_zRevRank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11933,7 +11933,7 @@ pub fn zim_Redis_zScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11955,7 +11955,7 @@ pub fn zim_Redis_zinter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11977,7 +11977,7 @@ pub fn zim_Redis_zintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -11999,7 +11999,7 @@ pub fn zim_Redis_zinterstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -12021,7 +12021,7 @@ pub fn zim_Redis_zmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -12043,7 +12043,7 @@ pub fn zim_Redis_zrangestore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -12065,7 +12065,7 @@ pub fn zim_Redis_zunion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -12087,7 +12087,7 @@ pub fn zim_Redis_zunionstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     redis_process_kw_cmd(
         execute_data,
         return_value,

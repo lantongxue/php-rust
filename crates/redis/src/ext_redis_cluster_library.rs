@@ -1243,7 +1243,7 @@ fn cluster_validate_reply_type(
     mut redis_sock: *mut RedisSock,
     mut type_0: REDIS_REPLY_TYPE,
 ) -> zend_bool {
-    unsafe {
+    {
     if redis_check_eof(
         redis_sock,
         true,
@@ -1288,7 +1288,7 @@ fn cluster_send_direct(
 fn cluster_send_asking(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return cluster_send_direct(
         redis_sock,
         b"*1\r\n$6\r\nASKING\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1377,7 +1377,7 @@ pub fn cluster_send_discard(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if cluster_send_direct(
         cluster_slot_master_sock(c, slot as ::core::ffi::c_ushort),
         b"*1\r\n$7\r\nDISCARD\r\n\0" as *const u8 as *const ::core::ffi::c_char,

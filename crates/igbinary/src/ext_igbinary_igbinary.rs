@@ -2752,7 +2752,7 @@ fn igbinary_apc_serializer(
     mut value: *const zval,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if igbinary_serialize(buf as *mut *mut uint8_t, buf_len, value as *mut zval)
         == 0 as ::core::ffi::c_int
     {

@@ -43,7 +43,7 @@ pub fn init_mm_for_tests() -> std::sync::MutexGuard<'static, ()> {
     static MM_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let guard = MM_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     static ONCE: ::std::sync::Once = ::std::sync::Once::new();
-    ONCE.call_once(|| unsafe {
+    ONCE.call_once(|| {
         zend_alloc::start_memory_manager();
         zend_string::zend_interned_strings_init();
     });

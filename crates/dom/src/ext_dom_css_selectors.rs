@@ -1092,7 +1092,7 @@ pub fn dom_element_closest(
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
-    unsafe {
+    {
     let mut result: *const xmlNode = dom_query_closest(
         thisp as *const xmlNode,
         intern,

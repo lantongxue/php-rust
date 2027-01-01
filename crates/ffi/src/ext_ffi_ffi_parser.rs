@@ -9984,7 +9984,7 @@ fn get_skip_sym() -> ::core::ffi::c_int {
     }
 }
 fn skip_EOL(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym != YY_EOL {
         yy_error_sym(
             b"<EOL> expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9996,7 +9996,7 @@ fn skip_EOL(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
 }
 fn skip_WS(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym != YY_WS {
         yy_error_sym(
             b"<WS> expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10010,7 +10010,7 @@ fn skip_WS(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
 fn skip_ONE_LINE_COMMENT(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym != YY_ONE_LINE_COMMENT {
         yy_error_sym(
             b"<ONE_LINE_COMMENT> expected, got\0" as *const u8
@@ -10023,7 +10023,7 @@ fn skip_ONE_LINE_COMMENT(
     }
 }
 fn skip_COMMENT(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym != YY_COMMENT {
         yy_error_sym(
             b"<COMMENT> expected, got\0" as *const u8 as *const ::core::ffi::c_char,

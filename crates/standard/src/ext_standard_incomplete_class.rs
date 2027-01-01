@@ -348,7 +348,7 @@ fn incomplete_class_write_property(
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
+    {
     throw_incomplete_class_error(
         object,
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,

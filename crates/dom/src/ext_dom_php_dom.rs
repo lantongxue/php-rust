@@ -7734,7 +7734,7 @@ fn dom_objects_set_class_ex(
 fn dom_objects_set_class(
     mut class_type: *mut zend_class_entry,
 ) -> *mut dom_object {
-    unsafe {
+    {
     let mut intern: *mut dom_object = zend_object_alloc(
         ::core::mem::size_of::<dom_object>() as size_t,
         class_type,

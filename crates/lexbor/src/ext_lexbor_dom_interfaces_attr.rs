@@ -1415,7 +1415,7 @@ pub extern "C" fn lxb_dom_attr_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut attr_id: lxb_dom_attr_id_t,
 ) -> *const lxb_dom_attr_data_t {
-    unsafe {
+    {
     if attr_id >= LXB_DOM_ATTR__LAST_ENTRY as ::core::ffi::c_int as lxb_dom_attr_id_t {
         if attr_id == LXB_DOM_ATTR__LAST_ENTRY as ::core::ffi::c_int as lxb_dom_attr_id_t
         {

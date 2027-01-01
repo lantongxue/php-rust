@@ -777,7 +777,7 @@ fn redis_string_concat2(
     mut str2: *const ::core::ffi::c_char,
     mut len2: size_t,
 ) -> *mut zend_string {
-    unsafe {
+    {
     redis_concat_length(len1, len2);
     return zend_string_concat2(str1, len1, str2, len2) as *mut zend_string;
     }
@@ -1082,7 +1082,7 @@ pub fn redis_sock_free_context(mut redis_sock: *mut RedisSock) {
 pub fn redis_sock_auth_cmd(
     mut redis_sock: *const RedisSock,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut cmd: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -8198,7 +8198,7 @@ fn redis_stream_fd_for_select(
     }
 }
 fn redis_detect_dirty_config() -> ::core::ffi::c_int {
-    unsafe {
+    {
     let val: ::core::ffi::c_int = zend_ini_long(
         b"redis.pconnect.pool_detect_dirty\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
