@@ -513,10 +513,8 @@ pub fn php_open_temporary_fd(
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_open_temporary_fd_ex(dir, pfx, opened_path_p, PHP_TMP_FILE_DEFAULT as uint32_t);
     }
-}
 pub fn php_open_temporary_file(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,

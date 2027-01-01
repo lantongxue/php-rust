@@ -3485,26 +3485,22 @@ pub fn dom_html_document_body_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     return dom_html_document_element_read_helper(
         obj,
         retval,
         Some(dom_accept_body_name),
     );
     }
-}
 pub fn dom_html_document_head_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     return dom_html_document_element_read_helper(
         obj,
         retval,
         Some(dom_accept_head_name),
     );
     }
-}
 pub fn dom_html_document_body_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,

@@ -225,11 +225,9 @@ pub fn lxb_html_token_attr_delete(
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,
 ) {
-    unsafe {
     lxb_html_token_attr_remove(token, attr);
     lxb_html_token_attr_destroy(attr, dobj);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_make_text(
     mut token: *mut lxb_html_token_t,

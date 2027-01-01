@@ -1258,11 +1258,9 @@ pub fn zm_shutdown_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();
@@ -1872,7 +1870,6 @@ pub fn igbinary_serialize(
     mut ret_len: *mut size_t,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return igbinary_serialize_ex(
         ret,
         ret_len,
@@ -1880,7 +1877,6 @@ pub fn igbinary_serialize(
         ::core::ptr::null_mut::<igbinary_memory_manager>(),
     );
     }
-}
 pub fn igbinary_serialize_ex(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,

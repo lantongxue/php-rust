@@ -3307,14 +3307,12 @@ pub fn zm_shutdown_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     zend_multibyte_restore_functions();
     zm_shutdown_mb_regex(type_0, module_number);
     php_internal_encoding_changed.set(None);
     return SUCCESS;
     }
-}
 pub fn zm_activate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

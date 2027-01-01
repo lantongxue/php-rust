@@ -1068,10 +1068,8 @@ pub fn php_dom_node_append(
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
 ) {
-    unsafe {
     php_dom_pre_insert(document, node, parent, ::core::ptr::null_mut::<xmlNode>());
     }
-}
 pub fn dom_parent_node_append(
     mut context: *mut dom_object,
     mut nodes: *mut zval,

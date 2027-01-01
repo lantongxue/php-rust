@@ -2152,10 +2152,8 @@ pub fn php_openssl_get_stream_from_ssl_handle(
     }
 }
 pub fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
-    unsafe {
     return ssl_stream_data_index.get();
     }
-}
 unsafe fn OnUpdateLibCtx(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

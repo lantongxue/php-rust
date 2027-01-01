@@ -130,7 +130,6 @@ unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 pub fn fpm_stdio_init_final() -> ::core::ffi::c_int {
-    unsafe {
     if 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_error_log()
         || 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_dev_null_for_syslog()
     {
@@ -139,7 +138,6 @@ pub fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     zlog_set_launched();
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
     unsafe {
     zlog_ex(

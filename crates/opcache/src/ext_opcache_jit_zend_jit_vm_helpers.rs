@@ -622,19 +622,15 @@ pub fn zend_jit_copy_extra_args_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> VmRegs {
-    unsafe {
     zend_jit_copy_extra_args_helper_ex_impl(execute_data, opline, true)
     }
-}
 
 pub fn zend_jit_copy_extra_args_helper_no_skip_recv_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> VmRegs {
-    unsafe {
     zend_jit_copy_extra_args_helper_ex_impl(execute_data, opline, false)
     }
-}
 
 #[no_mangle]
 #[unsafe(naked)]
@@ -1056,19 +1052,15 @@ pub fn zend_jit_get_constant_impl(
     key: *const zval,
     flags: u32,
 ) -> *mut zend_constant {
-    unsafe {
     zend_quick_get_constant_impl(execute_data, key, flags, 0)
     }
-}
 
 pub fn zend_jit_check_constant_impl(
     execute_data: *mut zend_execute_data,
     key: *const zval,
 ) -> *mut zend_constant {
-    unsafe {
     zend_quick_get_constant_impl(execute_data, key, 0, 1)
     }
-}
 
 /// Upstream ABI: zend_constant* (const zval *key,
 /// uint32_t flags); execute_data in r14.

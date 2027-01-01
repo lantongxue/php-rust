@@ -2727,10 +2727,8 @@ pub fn zif_mysqli_stmt_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     mysqli_stmt_fetch_mysqlnd(execute_data, return_value);
     }
-}
 unsafe fn php_add_field_properties(
     mut value: *mut zval,
     mut field: *const MYSQLND_FIELD,
@@ -3127,7 +3125,6 @@ pub fn zif_mysqli_fetch_row(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_mysqli_fetch_into_hash(
         execute_data,
         return_value,
@@ -3135,7 +3132,6 @@ pub fn zif_mysqli_fetch_row(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mysqli_field_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4812,10 +4808,8 @@ pub fn zif_mysqli_real_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     mysqli_common_connect(execute_data, return_value, true_0 != 0, false_0 != 0);
     }
-}
 pub fn zif_mysqli_real_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

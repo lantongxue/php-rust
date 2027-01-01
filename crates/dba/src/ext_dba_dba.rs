@@ -1610,11 +1610,9 @@ pub fn zm_shutdown_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
     unsafe {
     let mut handlers: smart_str = smart_str {

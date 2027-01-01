@@ -28,10 +28,8 @@ pub static TimeZone_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = 
 pub static IntlIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 pub fn timezone_ce() -> *mut zend_class_entry {
-    unsafe {
     TimeZone_ce_ptr.get()
     }
-}
 
 static TIMEZONE_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,

@@ -96,7 +96,5 @@ pub fn fpm_shm_free(
     }
 }
 pub fn fpm_shm_get_size_allocated() -> size_t {
-    unsafe {
     return fpm_shm_size.get();
     }
-}

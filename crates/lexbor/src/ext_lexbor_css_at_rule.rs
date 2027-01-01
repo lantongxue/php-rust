@@ -1010,10 +1010,8 @@ pub fn lxb_css_at_rule_media_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
     }
-}
 pub fn lxb_css_at_rule_media_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1036,10 +1034,8 @@ pub fn lxb_css_at_rule_namespace_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
     }
-}
 pub fn lxb_css_at_rule_namespace_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1062,10 +1058,8 @@ pub fn lxb_css_at_rule_font_face_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
     }
-}
 pub fn lxb_css_at_rule_font_face_serialize(
     mut font_face: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,

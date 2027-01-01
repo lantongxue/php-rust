@@ -2580,10 +2580,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlCopyFromArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlCopyFromArray_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlCopyFromFile_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2871,10 +2869,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlCopyFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlCopyFromFile_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlCopyToFile_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3136,10 +3132,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlCopyToFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlCopyToFile_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlCopyToArray_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3346,10 +3340,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlCopyToArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlCopyToArray_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlLOBCreate_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3428,10 +3420,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlLOBCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlLOBCreate_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlLOBOpen_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3536,10 +3526,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlLOBOpen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlLOBOpen_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlLOBUnlink_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3622,10 +3610,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlLOBUnlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlLOBUnlink_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlGetNotify_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3802,10 +3788,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlGetNotify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlGetNotify_internal(execute_data, return_value);
     }
-}
 pub fn pgsqlGetPid_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3839,10 +3823,8 @@ pub fn zim_PDO_PGSql_Ext_pgsqlGetPid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     pgsqlGetPid_internal(execute_data, return_value);
     }
-}
 
 fn pdo_pgsql_get_driver_methods(
     mut dbh: *mut pdo_dbh_t,

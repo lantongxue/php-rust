@@ -623,11 +623,9 @@ pub fn fpm_pctl(
     }
 }
 pub fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
-    unsafe {
     return (fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int)
         as ::core::ffi::c_int;
     }
-}
 pub fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     unsafe {
     if fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {

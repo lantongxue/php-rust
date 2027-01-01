@@ -1834,11 +1834,9 @@ pub fn zm_shutdown_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
     unsafe {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
@@ -2481,18 +2479,14 @@ pub fn zif_odbc_binmode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_odbc_fetch_attribs(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_longreadlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_odbc_fetch_attribs(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_prepare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5308,18 +5302,14 @@ pub fn zif_odbc_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     odbc_do_connect(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_pconnect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     odbc_do_connect(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn odbc_sqlconnect(
     mut zv: *mut zval,
     mut db: *mut ::core::ffi::c_char,
@@ -6538,18 +6528,14 @@ pub fn zif_odbc_field_len(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     odbc_column_lengths(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_field_scale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     odbc_column_lengths(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_field_num(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6704,18 +6690,14 @@ pub fn zif_odbc_commit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     odbc_transact(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_rollback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     odbc_transact(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 unsafe fn php_odbc_lasterror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

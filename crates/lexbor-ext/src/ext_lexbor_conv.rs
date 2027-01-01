@@ -13,19 +13,15 @@ pub fn lexbor_conv_float_to_data(
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
-    unsafe {
     return lexbor_dtoa(num, buf, len);
     }
-}
 pub fn lexbor_conv_long_to_data(
     mut num: ::core::ffi::c_long,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
-    unsafe {
     return lexbor_conv_int64_to_data(num as int64_t, buf, len);
     }
-}
 pub fn lexbor_conv_int64_to_data(
     mut num: int64_t,
     mut buf: *mut lxb_char_t,

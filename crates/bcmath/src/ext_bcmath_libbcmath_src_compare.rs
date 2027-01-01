@@ -165,8 +165,6 @@ pub fn bc_compare(
     mut n2: bc_num,
     mut scale: size_t,
 ) -> bcmath_compare_result {
-    unsafe {
     return _bc_do_compare(n1, n2, scale, true_0 != 0);
     }
-}
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

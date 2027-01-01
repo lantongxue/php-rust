@@ -6027,7 +6027,6 @@ pub fn phar_flush(
     mut phar: *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return phar_flush_ex(
         phar,
         ::core::ptr::null_mut::<zend_string>(),
@@ -6035,7 +6034,6 @@ pub fn phar_flush(
         error,
     );
     }
-}
 pub fn phar_flush_ex(
     mut phar: *mut phar_archive_data,
     mut user_stub: *mut zend_string,

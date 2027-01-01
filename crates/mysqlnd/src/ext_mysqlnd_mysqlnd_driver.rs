@@ -1016,7 +1016,6 @@ static mysqlnd_plugin_core: php_zend_helpers::SyncCell<st_mysqlnd_plugin_core> =
     }
 });
 pub fn mysqlnd_library_end() {
-    unsafe {
     if mysqlnd_library_initted.get() as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();
         mysqlnd_stats_end(mysqlnd_global_stats.get(), true);
@@ -1025,7 +1024,6 @@ pub fn mysqlnd_library_end() {
         mysqlnd_reverse_api_end();
     }
     }
-}
 pub fn mysqlnd_library_init() {
     unsafe {
     if mysqlnd_library_initted.get() as ::core::ffi::c_int == FALSE {

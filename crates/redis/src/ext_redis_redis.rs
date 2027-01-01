@@ -6536,34 +6536,26 @@ pub fn zim_Redis_scan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     generic_scan_cmd(execute_data, return_value, TYPE_SCAN);
     }
-}
 pub fn zim_Redis_hscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     generic_scan_cmd(execute_data, return_value, TYPE_HSCAN);
     }
-}
 pub fn zim_Redis_sscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     generic_scan_cmd(execute_data, return_value, TYPE_SSCAN);
     }
-}
 pub fn zim_Redis_zscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     generic_scan_cmd(execute_data, return_value, TYPE_ZSCAN);
     }
-}
 pub unsafe extern "C" fn redis_sort_asc_numeric_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

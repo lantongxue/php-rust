@@ -554,12 +554,9 @@ unsafe fn fpm_php_cleanup(
     }
 }
 pub fn fpm_php_soft_quit() {
-    unsafe {
     fcgi_terminate();
     }
-}
 pub fn fpm_php_init_main() -> ::core::ffi::c_int {
-    unsafe {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(
             FPM_CLEANUP_PARENT as ::core::ffi::c_int,
@@ -574,7 +571,6 @@ pub fn fpm_php_init_main() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_init_child(
     mut wp: *mut fpm_worker_pool_s,

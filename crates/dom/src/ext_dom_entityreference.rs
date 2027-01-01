@@ -335,7 +335,6 @@ pub fn dom_entity_reference_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -347,12 +346,10 @@ pub fn dom_entity_reference_child_read(
     php_dom_create_nullable_object(entity as xmlNodePtr, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_entity_reference_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -361,12 +358,10 @@ pub fn dom_entity_reference_text_content_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_text_content_read(obj, retval);
     }
-}
 pub fn dom_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -375,12 +370,10 @@ pub fn dom_entity_reference_child_nodes_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_child_nodes_read(obj, retval);
     }
-}
 pub fn dom_modern_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -389,7 +382,6 @@ pub fn dom_modern_entity_reference_child_nodes_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_modern_node_child_nodes_read(obj, retval);
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

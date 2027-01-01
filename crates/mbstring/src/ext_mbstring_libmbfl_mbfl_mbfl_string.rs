@@ -123,9 +123,7 @@ pub fn mbfl_string_init_set(
     }
 }
 pub fn mbfl_string_init(mut string: *mut mbfl_string) {
-    unsafe {
     mbfl_string_init_set(string, &raw const mbfl_encoding_pass);
     }
-}
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

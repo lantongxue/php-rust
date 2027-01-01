@@ -3166,7 +3166,6 @@ pub fn php_rfc1867_set_multibyte_callbacks(
     mut getword_conf: php_rfc1867_getword_conf_t,
     mut basename: php_rfc1867_basename_t,
 ) {
-    unsafe {
     php_rfc1867_encoding_translation.set(encoding_translation);
     php_rfc1867_get_detect_order.set(get_detect_order);
     php_rfc1867_set_input_encoding.set(set_input_encoding);
@@ -3174,7 +3173,6 @@ pub fn php_rfc1867_set_multibyte_callbacks(
     php_rfc1867_getword_conf.set(getword_conf);
     php_rfc1867_basename.set(basename);
     }
-}
 use php_zend_helpers::smart_string_alloc;
 
 use crate::main_php_syslog::smart_string_free_ex as smart_string_free_ex;

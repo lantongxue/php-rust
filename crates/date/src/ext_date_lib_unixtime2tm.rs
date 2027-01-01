@@ -118,7 +118,6 @@ pub fn timelib_unixtime2date(
     mut m: *mut timelib_sll,
     mut d: *mut timelib_sll,
 ) {
-    unsafe {
     let mut epoch_days: timelib_sll = 0;
     let mut t: timelib_sll = 0;
     epoch_days = ts / SECS_PER_DAY as timelib_sll;
@@ -130,7 +129,6 @@ pub fn timelib_unixtime2date(
     }) as timelib_sll;
     timelib_date_from_epoch_days(epoch_days, y, m, d);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts: timelib_sll) {
     let mut remainder: timelib_sll = 0;

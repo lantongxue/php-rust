@@ -686,10 +686,8 @@ pub fn php_check_specific_open_basedir(
 pub fn php_check_open_basedir(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return php_check_open_basedir_ex(path, 1 as ::core::ffi::c_int);
     }
-}
 pub fn php_check_open_basedir_ex(
     mut path: *const ::core::ffi::c_char,
     mut warn: ::core::ffi::c_int,

@@ -806,15 +806,11 @@ unsafe fn fcgi_setup_signals() {
 }
 
 pub fn fcgi_in_shutdown() -> ::core::ffi::c_int {
-    unsafe {
     return in_shutdown.get();
     }
-}
 pub fn fcgi_terminate() {
-    unsafe {
     in_shutdown.set(1 as ::core::ffi::c_int);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_request_set_keep(
     mut req: *mut fcgi_request,
@@ -885,10 +881,8 @@ pub fn fcgi_init() -> ::core::ffi::c_int {
     }
 }
 pub fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::value_is_zero(is_initialized.get()) { return fcgi_init() } else { return is_fastcgi.get() };
     }
-}
 pub fn fcgi_shutdown() {
     unsafe {
     if php_zend_type_core::value_is_nonzero(is_initialized.get()) {

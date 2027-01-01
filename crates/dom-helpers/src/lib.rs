@@ -142,14 +142,12 @@ pub fn php_dom_next_in_tree_order(
 }
 
 pub fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
-    unsafe {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_node_class_entry.get()
     } else {
         dom_node_class_entry.get()
     };
     }
-}
 
 pub fn php_dom_get_private_data(
     mut intern: *mut dom_object,

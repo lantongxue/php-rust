@@ -1613,18 +1613,14 @@ pub fn zif_mysqli_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     mysqli_common_connect(execute_data, return_value, false_0 != 0, false_0 != 0);
     }
-}
 pub fn zim_mysqli___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     mysqli_common_connect(execute_data, return_value, false_0 != 0, true_0 != 0);
     }
-}
 pub fn zim_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1697,7 +1693,6 @@ pub fn zif_mysqli_fetch_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_mysqli_fetch_into_hash(
         execute_data,
         return_value,
@@ -1705,12 +1700,10 @@ pub fn zif_mysqli_fetch_array(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mysqli_fetch_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_mysqli_fetch_into_hash(
         execute_data,
         return_value,
@@ -1718,7 +1711,6 @@ pub fn zif_mysqli_fetch_assoc(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mysqli_fetch_column(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2230,7 +2222,6 @@ pub fn zif_mysqli_fetch_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_mysqli_fetch_into_hash(
         execute_data,
         return_value,
@@ -2238,7 +2229,6 @@ pub fn zif_mysqli_fetch_object(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mysqli_multi_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

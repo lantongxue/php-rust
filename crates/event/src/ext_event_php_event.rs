@@ -1400,18 +1400,14 @@ pub static event_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
 pub fn php_event_get_exception_base(
     mut root: ::core::ffi::c_int,
 ) -> *mut zend_class_entry {
-    unsafe {
     if root == 0 {
         return spl_ce_RuntimeException.get();
     }
     return zend_ce_exception.get();
     }
-}
 pub fn php_event_get_exception() -> *mut zend_class_entry {
-    unsafe {
     return php_event_exception_ce.get();
     }
-}
 unsafe fn free_prop_handler(mut el: *mut zval) {
     if 1 as ::core::ffi::c_int != 0 {
         free((*el).value.ptr);

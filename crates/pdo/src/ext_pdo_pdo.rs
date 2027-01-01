@@ -521,10 +521,8 @@ pub static pdo_driver_specific_ce_hash: php_zend_helpers::SyncCell<HashTable> = 
 });
 static le_ppdo: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub fn php_pdo_list_entry() -> ::core::ffi::c_int {
-    unsafe {
     return le_ppdo.get();
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
     return pdo_dbh_ce.get();

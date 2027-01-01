@@ -2874,7 +2874,6 @@ pub fn phar_get_entry_info(
     mut error: *mut *mut ::core::ffi::c_char,
     mut security: ::core::ffi::c_int,
 ) -> *mut phar_entry_info {
-    unsafe {
     return phar_get_entry_info_dir(
         phar,
         path,
@@ -2884,7 +2883,6 @@ pub fn phar_get_entry_info(
         security,
     );
     }
-}
 pub fn phar_get_entry_info_dir(
     mut phar: *mut phar_archive_data,
     mut path: *mut ::core::ffi::c_char,

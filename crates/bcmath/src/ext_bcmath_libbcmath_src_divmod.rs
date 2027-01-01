@@ -61,10 +61,8 @@ pub fn bc_modulo(
     mut result: *mut bc_num,
     mut scale: size_t,
 ) -> bool {
-    unsafe {
     return bc_divmod(num1, num2, ::core::ptr::null_mut::<bc_num>(), result, scale);
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

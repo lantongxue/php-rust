@@ -1562,10 +1562,8 @@ pub fn php_mysqli_dtor(mut res: *mut zend_resource) {
     }
 }
 pub fn php_le_pmysqli() -> ::core::ffi::c_int {
-    unsafe {
     return le_pmysqli.get();
     }
-}
 pub fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*stmt).stmt.is_null()) {

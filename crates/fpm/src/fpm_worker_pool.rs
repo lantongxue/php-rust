@@ -137,7 +137,6 @@ pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
     return ret;
 }
 pub fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
-    unsafe {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
@@ -152,7 +151,6 @@ pub fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

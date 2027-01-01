@@ -135,11 +135,9 @@ pub fn sapi_deactivate_destroy() {
 }
 
 pub fn sapi_deactivate() {
-    unsafe {
     sapi_deactivate_module();
     sapi_deactivate_destroy();
     }
-}
 
 // main/SAPI.c:565-572 (sapi_initialize_empty_request).
 pub fn sapi_initialize_empty_request() {

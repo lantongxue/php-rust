@@ -76,10 +76,8 @@ pub static syslog_priorities: [::core::ffi::c_int; 6] = [
 pub fn zlog_set_external_logger(
     mut logger: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>,
 ) {
-    unsafe {
     external_logger.set(logger);
     }
-}
 pub fn zlog_get_level_name(
     mut log_level: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -95,10 +93,8 @@ pub fn zlog_get_level_name(
     }
 }
 pub fn zlog_set_launched() {
-    unsafe {
     launched.set(1 as ::core::ffi::c_int);
     }
-}
 pub fn zlog_print_time(
     mut tv: *mut timeval,
     mut timebuf: *mut ::core::ffi::c_char,
@@ -151,17 +147,14 @@ pub fn zlog_set_fd(
     mut new_fd: ::core::ffi::c_int,
     mut is_stderr: zlog_bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut old_fd: ::core::ffi::c_int = zlog_fd.get();
     zlog_fd.set(new_fd);
     zlog_fd_is_stderr.set(php_zend_type_core::value_is_nonzero(is_stderr));
     return old_fd;
     }
-}
 pub fn zlog_set_level(
     mut new_value: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut old_value: ::core::ffi::c_int = zlog_level.get();
     if new_value < ZLOG_DEBUG as ::core::ffi::c_int
         || new_value > ZLOG_ALERT as ::core::ffi::c_int
@@ -171,25 +164,20 @@ pub fn zlog_set_level(
     zlog_level.set(new_value);
     return old_value;
     }
-}
 pub fn zlog_set_limit(
     mut new_value: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut old_value: ::core::ffi::c_int = zlog_limit.get();
     zlog_limit.set(new_value);
     return old_value;
     }
-}
 pub fn zlog_set_buffering(
     mut buffering: zlog_bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut old_value: ::core::ffi::c_int = zlog_buffering.get() as ::core::ffi::c_int;
     zlog_buffering.set(buffering);
     return old_value;
     }
-}
 #[inline]
 unsafe fn zlog_truncate_buf(
     mut buf: *mut ::core::ffi::c_char,
@@ -1441,12 +1429,10 @@ pub fn zlog_stream_destroy(mut stream: *mut zlog_stream) {
     }
 }
 pub fn zlog_stream_close(mut stream: *mut zlog_stream) -> zlog_bool {
-    unsafe {
     let mut finished: zlog_bool = zlog_stream_finish(stream);
     zlog_stream_destroy(stream);
     return finished;
     }
-}
 pub fn zlog_stream_is_over_limit(
     mut stream: *mut zlog_stream,
 ) -> zlog_bool {

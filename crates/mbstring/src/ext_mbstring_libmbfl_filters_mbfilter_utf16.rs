@@ -279,7 +279,6 @@ unsafe fn mb_wchar_to_utf16le(
     (*wchar_to_utf16le_ptr.as_ptr()).expect("non-null function pointer")(in_0, len, buf, end);
 }
 pub fn init_convert_utf16() {
-    unsafe {
     #[cfg(target_arch = "x86_64")]
     if std::arch::is_x86_feature_detected!("avx2") {
         utf16be_to_wchar_ptr.set(Some(
@@ -319,7 +318,6 @@ pub fn init_convert_utf16() {
         ));
     };
     }
-}
 static mbfl_encoding_utf16_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"utf16\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),

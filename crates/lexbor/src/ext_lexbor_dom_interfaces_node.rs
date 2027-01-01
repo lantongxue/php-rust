@@ -1159,14 +1159,12 @@ pub fn lxb_dom_node_append_child(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_exception_code_t {
-    unsafe {
     return lxb_dom_node_pre_insert(
         parent,
         node,
         ::core::ptr::null_mut::<lxb_dom_node_t>(),
     );
     }
-}
 
 
 #[no_mangle]

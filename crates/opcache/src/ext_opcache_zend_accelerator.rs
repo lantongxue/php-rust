@@ -5018,10 +5018,8 @@ pub fn zm_activate_zend_accelerator(
     }
 }
 pub fn accel_deactivate() {
-    unsafe {
     zend_jit_deactivate();
     }
-}
 pub fn accel_post_deactivate() -> zend_result {
     unsafe {
     if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).cwd.is_null()) {

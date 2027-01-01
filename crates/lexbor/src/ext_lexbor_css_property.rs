@@ -6928,10 +6928,8 @@ pub fn lxb_css_property_height_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_width_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_box_sizing_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -6986,10 +6984,8 @@ pub fn lxb_css_property_min_width_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_width_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_min_height_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7014,10 +7010,8 @@ pub fn lxb_css_property_min_height_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_width_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_max_width_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7042,10 +7036,8 @@ pub fn lxb_css_property_max_width_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_width_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_max_height_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7070,10 +7062,8 @@ pub fn lxb_css_property_max_height_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_width_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_margin_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7296,10 +7286,8 @@ pub fn lxb_css_property_padding_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_margin_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_padding_top_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7526,10 +7514,8 @@ pub fn lxb_css_property_border_top_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_border_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_border_right_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7554,10 +7540,8 @@ pub fn lxb_css_property_border_right_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_border_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_border_bottom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7582,10 +7566,8 @@ pub fn lxb_css_property_border_bottom_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_border_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_border_left_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7610,10 +7592,8 @@ pub fn lxb_css_property_border_left_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_border_serialize(property, cb, ctx);
     }
-}
 pub fn lxb_css_property_border_top_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7904,10 +7884,8 @@ pub fn lxb_css_property_right_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_bottom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7932,10 +7910,8 @@ pub fn lxb_css_property_bottom_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_left_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7960,10 +7936,8 @@ pub fn lxb_css_property_left_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_inset_block_start_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -7988,10 +7962,8 @@ pub fn lxb_css_property_inset_block_start_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_inset_inline_start_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -8016,10 +7988,8 @@ pub fn lxb_css_property_inset_inline_start_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_inset_block_end_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -8044,10 +8014,8 @@ pub fn lxb_css_property_inset_block_end_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_inset_inline_end_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -8072,10 +8040,8 @@ pub fn lxb_css_property_inset_inline_end_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_top_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_text_transform_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -9471,10 +9437,8 @@ pub fn lxb_css_property_flex_basis_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_width_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_justify_content_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -10345,10 +10309,8 @@ pub fn lxb_css_property_text_decoration_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_property_color_serialize(style, cb, ctx);
     }
-}
 pub fn lxb_css_property_text_decoration_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {

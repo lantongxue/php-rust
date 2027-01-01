@@ -971,10 +971,8 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
     return 0 as ::core::ffi::c_int;
 }
 pub fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
-    unsafe {
     return fpm_scoreboard_tick.get();
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

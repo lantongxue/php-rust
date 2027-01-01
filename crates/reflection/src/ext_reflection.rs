@@ -12888,7 +12888,6 @@ pub fn zim_ReflectionClass_newLazyGhost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
@@ -12896,12 +12895,10 @@ pub fn zim_ReflectionClass_newLazyGhost(
         false_0 != 0,
     );
     }
-}
 pub fn zim_ReflectionClass_newLazyProxy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
@@ -12909,12 +12906,10 @@ pub fn zim_ReflectionClass_newLazyProxy(
         false_0 != 0,
     );
     }
-}
 pub fn zim_ReflectionClass_resetAsLazyGhost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
@@ -12922,12 +12917,10 @@ pub fn zim_ReflectionClass_resetAsLazyGhost(
         true_0 != 0,
     );
     }
-}
 pub fn zim_ReflectionClass_resetAsLazyProxy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
@@ -12935,7 +12928,6 @@ pub fn zim_ReflectionClass_resetAsLazyProxy(
         true_0 != 0,
     );
     }
-}
 pub fn zim_ReflectionClass_isUninitializedLazyObject(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

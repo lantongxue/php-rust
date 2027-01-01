@@ -812,11 +812,9 @@ pub fn lxb_dom_element_attr_remove(
     mut element: *mut lxb_dom_element_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> lxb_status_t {
-    unsafe {
     lxb_dom_attr_remove(attr);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_attr_by_local_name_data(

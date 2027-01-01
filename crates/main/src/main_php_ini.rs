@@ -1723,10 +1723,8 @@ pub fn php_ini_activate_config(
     }
 }
 pub fn php_ini_has_per_dir_config() -> bool {
-    unsafe {
     return has_per_dir_config.get();
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn php_ini_activate_per_dir_config(
     mut path: *mut ::core::ffi::c_char,

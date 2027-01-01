@@ -3865,31 +3865,23 @@ static module_initialized: php_zend_helpers::SyncCell<bool> = php_zend_helpers::
 static module_startup: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true_0 != 0);
 static module_shutdown: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 pub fn php_during_module_startup() -> bool {
-    unsafe {
     return module_startup.get();
     }
-}
 pub fn php_during_module_shutdown() -> bool {
-    unsafe {
     return module_shutdown.get();
     }
-}
 pub fn php_get_module_initialized() -> bool {
-    unsafe {
     return module_initialized.get();
     }
-}
 
 /// Round 16 (harness): mirror the end of php_module_startup, which the
 /// harness never calls — flip the startup flags so php_verror reports
 /// runtime errors under the active function name instead of
 /// "PHP Startup".
 pub fn php_harness_module_startup_done() {
-    unsafe {
     module_initialized.set(true);
     module_startup.set(false);
     }
-}
 
 /// Round 557 (harness): the first half of the pair above, split
 /// out — C sets `module_initialized.set(true` (main/main.c:2426)
@@ -3903,10 +3895,8 @@ pub fn php_harness_module_startup_done() {
 /// preload file reached zend_error_noreturn_unchecked's abort
 /// instead of bailing to accel_preload's catch (measured).
 pub fn php_harness_set_module_initialized() {
-    unsafe {
     module_initialized.set(true);
     }
-}
 
 /// Round 17 (harness): the re-arm half of the pair above. C applies
 /// `-d` values during module startup (php_init_config), so ini errors
@@ -3917,11 +3907,9 @@ pub fn php_harness_set_module_initialized() {
 /// to "Unknown" (e.g. the assert.* deprecation origin). Wrap the `-d`
 /// loop in run_script_inner with begin/done.
 pub fn php_harness_module_startup_begin() {
-    unsafe {
     module_startup.set(true);
     module_initialized.set(false);
     }
-}
 pub fn php_log_err_with_severity(
     mut log_message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
@@ -4345,10 +4333,8 @@ pub unsafe extern "C" fn php_error_docref2(
     }
 }
 pub fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_t) {
-    unsafe {
     zend_html_puts(str, size);
     }
-}
 unsafe fn clear_last_error() {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
         zend_string_release((*core_globals.as_ptr()).last_error_message as *mut zend_string);
@@ -5674,11 +5660,9 @@ pub fn php_module_startup(
 pub fn php_module_shutdown_wrapper(
     mut sapi_globals_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
-    unsafe {
     php_module_shutdown();
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 pub fn php_module_shutdown() {
     unsafe {
     let mut module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

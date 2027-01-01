@@ -1127,10 +1127,8 @@ pub fn lxb_unicode_compose_entry(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
 ) -> *const lxb_unicode_composition_cp_t {
-    unsafe {
     return lxb_unicode_composition_cp(first, second);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_type(
     mut cp: lxb_codepoint_t,

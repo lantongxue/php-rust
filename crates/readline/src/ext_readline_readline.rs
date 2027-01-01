@@ -376,10 +376,8 @@ pub fn zm_shutdown_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     return zm_shutdown_cli_readline(type_0, module_number);
     }
-}
 pub fn zm_deactivate_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -396,10 +394,8 @@ pub fn zm_deactivate_readline(
     }
 }
 pub fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
-    unsafe {
     zm_info_cli_readline(zend_module);
     }
-}
 pub fn zif_readline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

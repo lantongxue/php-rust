@@ -111,10 +111,8 @@ pub fn timelib_days_in_month(
     mut y: timelib_sll,
     mut m: timelib_sll,
 ) -> timelib_sll {
-    unsafe {
     return crate::date_core::days_in_month(y, m);
     }
-}
 pub fn timelib_isoweek_from_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
@@ -269,7 +267,5 @@ pub fn timelib_valid_date(
     mut m: timelib_sll,
     mut d: timelib_sll,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return crate::date_core::valid_date(y, m, d) as ::core::ffi::c_int;
     }
-}

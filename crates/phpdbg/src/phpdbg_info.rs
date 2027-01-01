@@ -678,7 +678,6 @@ pub static phpdbg_info_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t;
 pub fn phpdbg_do_info_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     phpdbg_print_breakpoints(PHPDBG_BREAK_FILE as zend_ulong);
     phpdbg_print_breakpoints(PHPDBG_BREAK_SYM as zend_ulong);
     phpdbg_print_breakpoints(PHPDBG_BREAK_METHOD as zend_ulong);
@@ -690,7 +689,6 @@ pub fn phpdbg_do_info_break(
     phpdbg_print_breakpoints(PHPDBG_BREAK_OPCODE as zend_ulong);
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 pub fn phpdbg_do_info_files(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

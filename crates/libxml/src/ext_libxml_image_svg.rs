@@ -553,10 +553,8 @@ pub fn php_libxml_register_image_svg_handler() {
     }
 }
 pub fn php_libxml_unregister_image_svg_handler() -> zend_result {
-    unsafe {
     return php_image_unregister_handler(svg_image_type_id.get());
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

@@ -999,10 +999,8 @@ pub fn zend_shared_alloc_restore_state() {
     }
 }
 pub fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char {
-    unsafe {
     return g_shared_model.get();
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
     let mut i: ::core::ffi::c_int = 0;

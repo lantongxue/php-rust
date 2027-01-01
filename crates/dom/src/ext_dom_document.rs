@@ -1004,11 +1004,9 @@ pub fn dom_document_implementation_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     php_dom_create_implementation(retval, false_0 != 0);
     return SUCCESS;
     }
-}
 pub fn dom_document_document_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

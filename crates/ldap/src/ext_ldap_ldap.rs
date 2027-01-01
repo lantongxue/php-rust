@@ -3063,11 +3063,9 @@ pub fn zm_shutdown_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
     unsafe {
     let mut tmp: [::core::ffi::c_char; 32] = [0; 32];
