@@ -73,7 +73,7 @@ pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-static mut lxb_css_unit_data: [lxb_css_data_t; 34] = [
+static lxb_css_unit_data: php_zend_helpers::SyncStatic<[lxb_css_data_t; 34]> = php_zend_helpers::SyncStatic([
     lxb_css_data_t {
         name: b"#undef\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: 6 as size_t,
@@ -244,7 +244,7 @@ static mut lxb_css_unit_data: [lxb_css_data_t; 34] = [
         length: 1 as size_t,
         unique: LXB_CSS_UNIT_S as ::core::ffi::c_int as uintptr_t,
     },
-];
+]);
 static lxb_css_unit_absolute_relative_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 84]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

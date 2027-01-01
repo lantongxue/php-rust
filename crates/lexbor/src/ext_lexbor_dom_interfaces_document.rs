@@ -399,12 +399,12 @@ fn lxb_dom_document_scripting(document: &lxb_dom_document_t) -> bool {
 fn lxb_dom_document_scripting_set(document: &mut lxb_dom_document_t, mut scripting: bool) {
     document.scripting = scripting;
 }
-static mut lxb_dom_document_node_cbs: lxb_dom_document_node_cb_t = lxb_dom_document_node_cb_t {
+static lxb_dom_document_node_cbs: php_zend_helpers::SyncStatic<lxb_dom_document_node_cb_t> = php_zend_helpers::SyncStatic(lxb_dom_document_node_cb_t {
     insert: None,
     remove: None,
     destroy: None,
     set_value: None,
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_interface_create(
     mut document: *mut lxb_dom_document_t,
@@ -480,7 +480,7 @@ pub unsafe extern "C" fn lxb_dom_document_init(
     (*document).create_interface = php_zend_helpers::transmute_const(create_interface);
     (*document).clone_interface = php_zend_helpers::transmute_const(clone_interface);
     (*document).destroy_interface = php_zend_helpers::transmute_const(destroy_interface);
-    (*document).node_cb = &raw const lxb_dom_document_node_cbs;
+    (*document).node_cb = &raw const lxb_dom_document_node_cbs as *const _;
     node = document as *mut lxb_dom_node_t;
     (*node).type_0 = LXB_DOM_NODE_TYPE_DOCUMENT;
     (*node).local_name = LXB_TAG__DOCUMENT as ::core::ffi::c_int as uintptr_t;

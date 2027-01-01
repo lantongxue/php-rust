@@ -104,8 +104,8 @@ unsafe fn uriParseAuthorityA(
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
     if first >= afterLast {
-        (*(*state).uri).hostText.first = uriSafeToPointToA;
-        (*(*state).uri).hostText.afterLast = uriSafeToPointToA;
+        (*(*state).uri).hostText.first = *uriSafeToPointToA;
+        (*(*state).uri).hostText.afterLast = *uriSafeToPointToA;
         return afterLast;
     }
     match *first as ::core::ffi::c_int {
@@ -133,8 +133,8 @@ unsafe fn uriParseAuthorityA(
             return uriParseOwnHostUserInfoNzA(state, first, afterLast, memory);
         }
         _ => {
-            (*(*state).uri).hostText.first = uriSafeToPointToA;
-            (*(*state).uri).hostText.afterLast = uriSafeToPointToA;
+            (*(*state).uri).hostText.first = *uriSafeToPointToA;
+            (*(*state).uri).hostText.afterLast = *uriSafeToPointToA;
             return first;
         }
     };
@@ -1904,8 +1904,8 @@ unsafe fn uriPushPathSegmentA(
         return URI_FALSE;
     }
     if first == afterLast {
-        (*segment).text.first = uriSafeToPointToA;
-        (*segment).text.afterLast = uriSafeToPointToA;
+        (*segment).text.first = *uriSafeToPointToA;
+        (*segment).text.afterLast = *uriSafeToPointToA;
     } else {
         (*segment).text.first = first;
         (*segment).text.afterLast = afterLast;

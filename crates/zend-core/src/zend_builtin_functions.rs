@@ -12331,7 +12331,7 @@ static arginfo_gc_enable: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
-static mut frameless_function_infos_property_exists: [zend_frameless_function_info; 2] = unsafe {
+static frameless_function_infos_property_exists: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -12348,8 +12348,8 @@ static mut frameless_function_infos_property_exists: [zend_frameless_function_in
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_class_exists: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_class_exists: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -12374,7 +12374,7 @@ static mut frameless_function_infos_class_exists: [zend_frameless_function_info;
             num_args: 0,
         },
     ]
-};
+});
 pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 63]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"clone\0" as *const u8 as *const ::core::ffi::c_char,

@@ -474,7 +474,7 @@ static lxb_css_at_rule_namespace_cb: php_zend_helpers::SyncStatic<lxb_css_syntax
         ),
     }
 });
-static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
+static lxb_css_at_rule_data: php_zend_helpers::SyncStatic<[lxb_css_entry_at_rule_data_t; 5]> = php_zend_helpers::SyncStatic({
     [
         lxb_css_entry_at_rule_data_t {
             name: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
@@ -579,7 +579,7 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
             initial: NULL,
         },
     ]
-};
+});
 static lxb_css_at_rule_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 6]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

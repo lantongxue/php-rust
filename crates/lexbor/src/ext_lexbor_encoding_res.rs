@@ -71,7 +71,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[no_mangle]
-pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
+pub static lxb_encoding_res_map: php_zend_helpers::SyncStatic<[lxb_encoding_data_t; 43]> = php_zend_helpers::SyncStatic({
     [
         lxb_encoding_data {
             encoding: LXB_ENCODING_DEFAULT,
@@ -974,7 +974,7 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                 as *mut lxb_char_t,
         },
     ]
-};
+});
 pub static lxb_encoding_res_shs_entities: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 220]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

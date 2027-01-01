@@ -64,7 +64,7 @@ pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 use php_lexbor_helpers::decl::{lexbor_hash_insert, lexbor_hash_search, lexbor_shs_entry_get_lower_static};
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
-static mut lxb_ns_res_data: [lxb_ns_data_t; 8] = unsafe {
+static lxb_ns_res_data: php_zend_helpers::SyncStatic<[lxb_ns_data_t; 8]> = php_zend_helpers::SyncStatic(unsafe {
     [
         lxb_ns_data_t {
             entry: lexbor_hash_entry {
@@ -177,8 +177,8 @@ static mut lxb_ns_res_data: [lxb_ns_data_t; 8] = unsafe {
             read_only: true_0 != 0,
         },
     ]
-};
-static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
+});
+static lxb_ns_prefix_res_data: php_zend_helpers::SyncStatic<[lxb_ns_prefix_data_t; 8]> = php_zend_helpers::SyncStatic(unsafe {
     [
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
@@ -285,7 +285,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
             read_only: true_0 != 0,
         },
     ]
-};
+});
 static lxb_ns_res_shs_data: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 29]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

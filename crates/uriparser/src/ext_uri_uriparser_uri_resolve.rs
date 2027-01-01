@@ -165,8 +165,8 @@ unsafe fn uriResolveAbsolutePathFlagA(
             if php_zend_type_core::ptr_is_absent(segment.is_null()) {
                 return URI_ERROR_MALLOC;
             }
-            (*segment).text.first = uriSafeToPointToA;
-            (*segment).text.afterLast = uriSafeToPointToA;
+            (*segment).text.first = *uriSafeToPointToA;
+            (*segment).text.afterLast = *uriSafeToPointToA;
             (*segment).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
             (*absWork).pathHead = segment;
             (*absWork).pathTail = segment;

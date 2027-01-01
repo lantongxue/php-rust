@@ -277,7 +277,7 @@ unsafe fn lxb_tag_name_by_id(
 use self::lxb_tag_name_by_id as lxb_tag_name_upper_by_id;
 
 
-static mut lxb_tag_res_data_default: [lxb_tag_data_t; 198] = unsafe {
+static lxb_tag_res_data_default: php_zend_helpers::SyncStatic<[lxb_tag_data_t; 198]> = php_zend_helpers::SyncStatic(unsafe {
     [
         lxb_tag_data_t {
             entry: lexbor_hash_entry {
@@ -2858,7 +2858,7 @@ static mut lxb_tag_res_data_default: [lxb_tag_data_t; 198] = unsafe {
             read_only: true_0 != 0,
         },
     ]
-};
+});
 static lxb_tag_res_shs_data_default: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 263]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

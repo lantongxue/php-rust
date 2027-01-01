@@ -295,7 +295,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-static mut cal_conversion_table: [CalendarEntry; 4] = {
+static cal_conversion_table: php_zend_helpers::SyncStatic<[CalendarEntry; 4]> = php_zend_helpers::SyncStatic({
     [
         CalendarEntry {
             name: b"Gregorian\0" as *const u8 as *const ::core::ffi::c_char,
@@ -342,7 +342,7 @@ static mut cal_conversion_table: [CalendarEntry; 4] = {
                 as *const *const ::core::ffi::c_char,
         },
     ]
-};
+});
 pub const CAL_JEWISH_ADD_ALAFIM_GERESH: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_ALAFIM: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_GERESHAYIM: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;

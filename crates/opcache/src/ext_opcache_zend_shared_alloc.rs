@@ -224,7 +224,7 @@ pub static mut smm_shared_globals: *mut zend_smm_shared_globals =
     ::core::ptr::null::<zend_smm_shared_globals>() as *mut zend_smm_shared_globals;
 pub static mut lock_file: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut lockfile_name: [::core::ffi::c_char; 4096] = [0; 4096];
-static mut handler_table: [zend_shared_memory_handler_entry; 4] = {
+static handler_table: php_zend_helpers::SyncStatic<[zend_shared_memory_handler_entry; 4]> = php_zend_helpers::SyncStatic({
     [
         _handler_entry {
             name: b"mmap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -243,7 +243,7 @@ static mut handler_table: [zend_shared_memory_handler_entry; 4] = {
             handler: ::core::ptr::null::<zend_shared_memory_handlers>(),
         },
     ]
-};
+});
 pub unsafe fn zend_shared_alloc_create_lock(
     mut lockfile_path: *mut ::core::ffi::c_char,
 ) {

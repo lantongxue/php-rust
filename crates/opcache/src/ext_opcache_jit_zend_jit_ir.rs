@@ -37818,8 +37818,8 @@ pub struct zend_tssa {
 // static const zend_op _nop_opcode = {0}
 // (zend_jit_trace.c:1295). static mut only because
 // zend_op (raw handler pointer) is not Sync; never
-// written, address taken as &raw const _nop_opcode.
-pub static mut _nop_opcode: zend_op = zend_op {
+// written, address taken as &raw const _nop_opcode as *const _.
+pub static _nop_opcode: php_zend_helpers::SyncStatic<zend_op> = php_zend_helpers::SyncStatic(zend_op {
     handler: ::core::ptr::null(),
     op1: znode_op { constant: 0 },
     op2: znode_op { constant: 0 },
@@ -37830,7 +37830,7 @@ pub static mut _nop_opcode: zend_op = zend_op {
     op1_type: 0,
     op2_type: 0,
     result_type: 0,
-};
+});
 
 extern "C" {
     // Zend/Optimizer/zend_inference.h:226; real
@@ -39172,7 +39172,7 @@ pub unsafe fn zend_jit_trace_build_tssa(
     ) as *mut *const zend_op;
     // ((zend_tssa*)tssa)->tssa_opcodes = ssa_opcodes
     (*(tssa as *mut zend_tssa)).tssa_opcodes = ssa_opcodes;
-    *ssa_opcodes.add(ssa_ops_count as usize) = &raw const _nop_opcode;
+    *ssa_opcodes.add(ssa_ops_count as usize) = &raw const _nop_opcode as *const _;
 
     op_array = trace_rec_op_array(trace_buffer);
     // trace_buffer->start

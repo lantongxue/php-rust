@@ -89988,7 +89988,7 @@ static lxb_unicode_table_map_90368_101875: [uint16_t; 11507] = [
     1 as ::core::ffi::c_int as uint16_t,
     1 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_table_map_110576_210042: [uint32_t; 99466] = [
+static lxb_unicode_table_map_110576_210042: php_zend_helpers::SyncStatic<[uint32_t; 99466]> = php_zend_helpers::SyncStatic([
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
@@ -189455,7 +189455,7 @@ static mut lxb_unicode_table_map_110576_210042: [uint32_t; 99466] = [
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
-];
+]);
 static lxb_unicode_table_map_917505_918000: [uint16_t; 495] = [
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
@@ -189965,7 +189965,7 @@ static lxb_unicode_table_map_1048573_1048577: [uint16_t; 4] = [
 static lxb_unicode_table_map_1114109_1114110: [uint16_t; 1] = [
     56 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_entries: [lxb_unicode_entry_t; 6114] = [
+static lxb_unicode_entries: php_zend_helpers::SyncStatic<[lxb_unicode_entry_t; 6114]> = php_zend_helpers::SyncStatic([
     lxb_unicode_entry_t {
         normalization: 0 as uint16_t,
         idna: 0 as uint16_t,
@@ -214422,8 +214422,8 @@ static mut lxb_unicode_entries: [lxb_unicode_entry_t; 6114] = [
         normalization: 367 as uint16_t,
         idna: 2442 as uint16_t,
     },
-];
-static mut lxb_unicode_decomposition_cps: [lxb_codepoint_t; 6982] = [
+]);
+static lxb_unicode_decomposition_cps: php_zend_helpers::SyncStatic<[lxb_codepoint_t; 6982]> = php_zend_helpers::SyncStatic([
     0x20 as ::core::ffi::c_int as lxb_codepoint_t,
     0x20 as ::core::ffi::c_int as lxb_codepoint_t,
     0x308 as ::core::ffi::c_int as lxb_codepoint_t,
@@ -221406,8 +221406,8 @@ static mut lxb_unicode_decomposition_cps: [lxb_codepoint_t; 6982] = [
     0x9f0f as ::core::ffi::c_int as lxb_codepoint_t,
     0x9f16 as ::core::ffi::c_int as lxb_codepoint_t,
     0x2a600 as ::core::ffi::c_int as lxb_codepoint_t,
-];
-static mut lxb_unicode_idna_cps: [lxb_codepoint_t; 5428] = [
+]);
+static lxb_unicode_idna_cps: php_zend_helpers::SyncStatic<[lxb_codepoint_t; 5428]> = php_zend_helpers::SyncStatic([
     0x73 as ::core::ffi::c_int as lxb_codepoint_t,
     0x73 as ::core::ffi::c_int as lxb_codepoint_t,
     0x3c3 as ::core::ffi::c_int as lxb_codepoint_t,
@@ -226836,8 +226836,8 @@ static mut lxb_unicode_idna_cps: [lxb_codepoint_t; 5428] = [
     0x9f0f as ::core::ffi::c_int as lxb_codepoint_t,
     0x9f16 as ::core::ffi::c_int as lxb_codepoint_t,
     0x2a600 as ::core::ffi::c_int as lxb_codepoint_t,
-];
-static mut lxb_unicode_normalization_entries: [lxb_unicode_normalization_entry_t; 5132] = [
+]);
+static lxb_unicode_normalization_entries: php_zend_helpers::SyncStatic<[lxb_unicode_normalization_entry_t; 5132]> = php_zend_helpers::SyncStatic([
     lxb_unicode_normalization_entry_t {
         type_0: 0 as lxb_unicode_decomposition_type_t,
         quick: LXB_UNICODE_QUICK__UNDEF as ::core::ffi::c_int
@@ -284760,8 +284760,8 @@ static mut lxb_unicode_normalization_entries: [lxb_unicode_normalization_entry_t
         decomposition: 0 as uint16_t,
         composition: 147 as uint16_t,
     },
-];
-static mut lxb_unicode_idna_entries: [lxb_unicode_idna_entry_t; 3951] = [
+]);
+static lxb_unicode_idna_entries: php_zend_helpers::SyncStatic<[lxb_unicode_idna_entry_t; 3951]> = php_zend_helpers::SyncStatic([
     lxb_unicode_idna_entry_t {
         type_0: 0 as lxb_unicode_idna_type_t,
         length: 0 as uint8_t,
@@ -304520,8 +304520,8 @@ static mut lxb_unicode_idna_entries: [lxb_unicode_idna_entry_t; 3951] = [
         length: 1 as uint8_t,
         index: 4904 as uint16_t,
     },
-];
-static mut lxb_unicode_composition_entries: [lxb_unicode_composition_entry_t; 458] = [
+]);
+static lxb_unicode_composition_entries: php_zend_helpers::SyncStatic<[lxb_unicode_composition_entry_t; 458]> = php_zend_helpers::SyncStatic([
     lxb_unicode_composition_entry_t {
         length: 0 as uint8_t,
         index: 0 as uint16_t,
@@ -306812,8 +306812,8 @@ static mut lxb_unicode_composition_entries: [lxb_unicode_composition_entry_t; 45
         index: 5148 as uint16_t,
         cp: 119150 as lxb_codepoint_t,
     },
-];
-static mut lxb_unicode_composition_cps: [lxb_unicode_composition_cp_t; 5150] = [
+]);
+static lxb_unicode_composition_cps: php_zend_helpers::SyncStatic<[lxb_unicode_composition_cp_t; 5150]> = php_zend_helpers::SyncStatic([
     lxb_unicode_composition_cp_t {
         cp: 0x226e as lxb_codepoint_t,
         exclusion: false_0 != 0,
@@ -327414,7 +327414,7 @@ static mut lxb_unicode_composition_cps: [lxb_unicode_composition_cp_t; 5150] = [
         cp: 0x1d1c0 as lxb_codepoint_t,
         exclusion: true_0 != 0,
     },
-];
+]);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

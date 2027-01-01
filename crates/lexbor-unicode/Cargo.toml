@@ -17,3 +17,4 @@ php-c2rust-lexbor-ext = { path = "../lexbor-ext" } # pure-rust round 150 cross-c
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
 php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 105
 php-lexbor-layout = { path = "../lexbor-layout" } # pure-rust round 185
+php-zend-helpers = { path = "../zend-helpers" } # pure-rust round 196

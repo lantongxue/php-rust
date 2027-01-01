@@ -203,7 +203,7 @@ use php_lexbor_helpers::lxb_dom_document_owner;
 
 use php_lexbor_helpers::lxb_dom_attr_value;
 
-static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
+static lxb_dom_attr_res_data_default: php_zend_helpers::SyncStatic<[lxb_dom_attr_data_t; 37]> = php_zend_helpers::SyncStatic(unsafe {
     [
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
@@ -687,7 +687,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
             read_only: true_0 != 0,
         },
     ]
-};
+});
 static lxb_dom_attr_res_shs_data: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 40]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

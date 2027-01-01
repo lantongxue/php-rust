@@ -41,10 +41,10 @@ pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-pub static mut uriSafeToPointToA: *const ::core::ffi::c_char = b"X\0" as *const u8
-    as *const ::core::ffi::c_char;
-pub static mut uriConstPwdA: *const ::core::ffi::c_char = b".\0" as *const u8
-    as *const ::core::ffi::c_char;
+pub static uriSafeToPointToA: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"X\0" as *const u8
+    as *const ::core::ffi::c_char);
+pub static uriConstPwdA: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b".\0" as *const u8
+    as *const ::core::ffi::c_char);
 
 pub unsafe fn uriResetUriA(mut uri: *mut UriUriA) {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
@@ -155,8 +155,8 @@ pub unsafe fn uriCopyRangeAsNeededA(
         (*destRange).first = ::core::ptr::null::<::core::ffi::c_char>();
         (*destRange).afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     } else if (*sourceRange).first == (*sourceRange).afterLast {
-        (*destRange).first = uriSafeToPointToA;
-        (*destRange).afterLast = uriSafeToPointToA;
+        (*destRange).first = *uriSafeToPointToA;
+        (*destRange).afterLast = *uriSafeToPointToA;
     } else {
         return uriCopyRangeA(destRange, sourceRange, memory)
     }
@@ -254,8 +254,8 @@ pub unsafe fn uriRemoveDotSegmentsExA(
                             }
                             if php_zend_type_core::ptr_is_absent(prev.is_null()) {
                                 if uriHasHostA(uri) != 0 {
-                                    (*walker).text.first = uriSafeToPointToA;
-                                    (*walker).text.afterLast = uriSafeToPointToA;
+                                    (*walker).text.first = *uriSafeToPointToA;
+                                    (*walker).text.afterLast = *uriSafeToPointToA;
                                 } else {
                                     (*memory)
                                         .free
@@ -273,8 +273,8 @@ pub unsafe fn uriRemoveDotSegmentsExA(
                                     >();
                                 }
                             } else {
-                                (*walker).text.first = uriSafeToPointToA;
-                                (*walker).text.afterLast = uriSafeToPointToA;
+                                (*walker).text.first = *uriSafeToPointToA;
+                                (*walker).text.afterLast = *uriSafeToPointToA;
                             }
                         }
                         walker = nextBackup;
@@ -378,8 +378,8 @@ pub unsafe fn uriRemoveDotSegmentsExA(
                                         );
                                         return URI_FALSE;
                                     }
-                                    (*segment).text.first = uriSafeToPointToA;
-                                    (*segment).text.afterLast = uriSafeToPointToA;
+                                    (*segment).text.first = *uriSafeToPointToA;
+                                    (*segment).text.afterLast = *uriSafeToPointToA;
                                     (*prevPrev).next = segment as *mut UriPathSegmentStructA;
                                     (*uri).pathTail = segment;
                                 }
@@ -466,8 +466,8 @@ pub unsafe fn uriRemoveDotSegmentsExA(
                                                 as *mut ::core::ffi::c_void,
                                         );
                                     }
-                                    (*segment_0).text.first = uriSafeToPointToA;
-                                    (*segment_0).text.afterLast = uriSafeToPointToA;
+                                    (*segment_0).text.first = *uriSafeToPointToA;
+                                    (*segment_0).text.afterLast = *uriSafeToPointToA;
                                     (*uri).pathHead = segment_0;
                                     (*uri).pathTail = segment_0;
                                 }
@@ -522,8 +522,8 @@ pub unsafe fn uriRemoveDotSegmentsExA(
                                             as *mut ::core::ffi::c_void,
                                     );
                                 }
-                                (*walker).text.first = uriSafeToPointToA;
-                                (*walker).text.afterLast = uriSafeToPointToA;
+                                (*walker).text.first = *uriSafeToPointToA;
+                                (*walker).text.afterLast = *uriSafeToPointToA;
                                 freeWalker = URI_FALSE;
                             }
                             if php_zend_type_core::value_is_nonzero(freeWalker) {
@@ -716,7 +716,7 @@ pub unsafe fn uriFixAmbiguityA(
         return URI_FALSE;
     }
     (*segment).next = (*uri).pathHead as *mut UriPathSegmentStructA;
-    (*segment).text.first = uriConstPwdA;
+    (*segment).text.first = *uriConstPwdA;
     (*segment).text.afterLast = uriConstPwdA.offset(1 as ::core::ffi::c_int as isize);
     (*uri).pathHead = segment;
     return URI_TRUE;
@@ -741,7 +741,7 @@ unsafe fn uriPrependNewDotSegmentA(
         first: ::core::ptr::null::<::core::ffi::c_char>(),
         afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
     };
-    dotRange.first = uriConstPwdA;
+    dotRange.first = *uriConstPwdA;
     dotRange.afterLast = uriConstPwdA.offset(1 as ::core::ffi::c_int as isize);
     if (*uri).owner == URI_TRUE {
         if uriCopyRangeA(&raw mut (*segment).text, &raw mut dotRange, memory)

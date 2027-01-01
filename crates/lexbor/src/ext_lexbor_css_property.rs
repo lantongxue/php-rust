@@ -1846,7 +1846,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
+static lxb_css_property_data: php_zend_helpers::SyncStatic<[lxb_css_entry_data_t; 103]> = php_zend_helpers::SyncStatic({
     [
         lxb_css_entry_data_t {
             name: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
@@ -5159,7 +5159,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                 as *mut ::core::ffi::c_void,
         },
     ]
-};
+});
 static lxb_css_property_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 187]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
