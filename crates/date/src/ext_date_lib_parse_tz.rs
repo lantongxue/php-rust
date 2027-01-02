@@ -2639,13 +2639,13 @@ fn read_64bit_header(
 fn timelib_tzinfo_ctor(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut timelib_tzinfo {
-    unsafe {
+    {
     let mut t: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     t = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<timelib_tzinfo>() as size_t,
     ) as *mut timelib_tzinfo;
-    (*t).name = _estrdup(name);
+    php_zend_helpers::ptr_mut_c(t).name = _estrdup(name);
     return t;
     }
 }
