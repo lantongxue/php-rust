@@ -727,9 +727,9 @@ pub static ce_SimpleXMLElement: php_zend_helpers::SyncCell<*mut zend_class_entry
 >() as *mut zend_class_entry);
 
 fn sxe_unlink_node(mut node: xmlNodePtr) {
-    unsafe {
-    xmlUnlinkNode(node);
-    if php_zend_type_core::ptr_is_absent((*node)._private.is_null()) {
+    {
+    php_zend_helpers::c_xmlUnlinkNode(node);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(node)._private.is_null()) {
         php_libxml_node_free_resource(node);
     }
     }

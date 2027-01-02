@@ -3707,8 +3707,8 @@ fn php_dom_is_equal_attr(
     mut this_attr: *const xmlAttr,
     mut other_attr: *const xmlAttr,
 ) -> bool {
-    unsafe {
-    return xmlStrEqual((*this_attr).name, (*other_attr).name) != 0
+    {
+    return php_zend_helpers::c_xmlStrEqual(php_zend_helpers::ptr_mut_c(this_attr).name, php_zend_helpers::ptr_mut_c(other_attr).name) != 0
         && php_dom_node_is_ns_uri_equal(
             this_attr as *const xmlNode,
             other_attr as *const xmlNode,

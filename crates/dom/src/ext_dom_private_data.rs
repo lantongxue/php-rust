@@ -609,9 +609,9 @@ fn php_dom_free_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut base: xmlNodePtr,
 ) {
-    unsafe {
+    {
     php_dom_remove_templated_content_in_subtree(private_data, base);
-    xmlFreeNode(base);
+    php_zend_helpers::c_xmlFreeNode(base);
     }
 }
 pub fn php_dom_add_templated_content(

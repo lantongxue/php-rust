@@ -3516,20 +3516,20 @@ pub fn dom_html_document_element_read_helper(
     }
 }
 fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
-    unsafe {
-    return xmlStrEqual(
+    {
+    return php_zend_helpers::c_xmlStrEqual(
         name,
         b"body\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0
-        || xmlStrEqual(
+        || php_zend_helpers::c_xmlStrEqual(
             name,
             b"frameset\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
         ) != 0;
     }
 }
 fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
-    unsafe {
-    return xmlStrEqual(
+    {
+    return php_zend_helpers::c_xmlStrEqual(
         name,
         b"head\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0;

@@ -8192,9 +8192,9 @@ fn is_empty_node(mut nodep: xmlNodePtr) -> bool {
 }
 #[inline]
 fn free_node(mut node: xmlNodePtr) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*node)._private.is_null()) {
-        xmlFreeNode(node);
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(node)._private.is_null()) {
+        php_zend_helpers::c_xmlFreeNode(node);
     }
     }
 }

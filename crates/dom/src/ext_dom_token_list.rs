@@ -939,9 +939,9 @@ fn dom_token_list_get_element(
 fn dom_token_list_get_attr(
     mut intern: *mut dom_token_list_object,
 ) -> *const xmlAttr {
-    unsafe {
+    {
     let mut element_node: *const xmlNode = dom_token_list_get_element(intern);
-    return xmlHasNsProp(
+    return php_zend_helpers::c_xmlHasNsProp(
         element_node,
         b"class\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
         ::core::ptr::null::<xmlChar>(),

@@ -608,6 +608,70 @@ pub fn c___assert_fail(a: *const ::core::ffi::c_char, f: *const ::core::ffi::c_c
 pub fn c_siglongjmp<C>(env: *mut C, v: ::core::ffi::c_int) -> ! { unsafe { sys_var::siglongjmp(env as *mut ::core::ffi::c_void, v) } }
 pub fn c___sigsetjmp<C>(env: *mut C, save: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_var::__sigsetjmp(env as *mut ::core::ffi::c_void, save) } }
 
+
+/// System-library isolation wrappers by library (round 223): libxml,
+/// imagemagick, pgsql, openssl, sodium. Unsafe stays in helpers.
+mod sys_ext {
+    unsafe extern "C" {
+    pub fn xmlStrEqual(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlAddChild(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlNewDocNode(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void, p3: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlStrdup(p0: *mut ::core::ffi::c_void) -> *mut u8;
+    pub fn xmlDocGetRootElement(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlUnlinkNode(p0: *mut ::core::ffi::c_void);
+    pub fn xmlValidateName(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlStrlen(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlFreeDoc(p0: *mut ::core::ffi::c_void);
+    pub fn xmlSearchNs(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlFreeNode(p0: *mut ::core::ffi::c_void);
+    pub fn xmlNewNs(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlHasNsProp(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn MagickRelinquishMemory(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn DestroyPixelWand(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQclear(p0: *mut ::core::ffi::c_void);
+    pub fn PQresultStatus(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQexec(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQstatus(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQgetResult(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQfreemem(p0: *mut ::core::ffi::c_void);
+    pub fn EVP_PKEY_free(p0: *mut ::core::ffi::c_void);
+    pub fn BIO_free(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn X509_free(p0: *mut ::core::ffi::c_void);
+    pub fn randombytes_buf(b: *mut ::core::ffi::c_void, n: usize);
+    pub fn ldap_err2string(e: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn curl_easy_setopt(h: *mut ::core::ffi::c_void, o: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
+    }
+}
+pub fn c_xmlStrEqual<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext::xmlStrEqual(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlAddChild<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_ext::xmlAddChild(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlNewDocNode<P0, P1, P2, P3, R>(p0: *const P0, p1: *const P1, p2: *const P2, p3: *const P3) -> *mut R { unsafe { sys_ext::xmlNewDocNode(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void, p3 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlStrdup<P0>(p0: *const P0) -> *mut u8 { unsafe { sys_ext::xmlStrdup(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlDocGetRootElement<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext::xmlDocGetRootElement(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlUnlinkNode<P0>(p0: *const P0) { unsafe { sys_ext::xmlUnlinkNode(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlValidateName<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext::xmlValidateName(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlStrlen<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext::xmlStrlen(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlFreeDoc<P0>(p0: *const P0) { unsafe { sys_ext::xmlFreeDoc(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlSearchNs<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2) -> *mut R { unsafe { sys_ext::xmlSearchNs(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlFreeNode<P0>(p0: *const P0) { unsafe { sys_ext::xmlFreeNode(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlNewNs<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2) -> *mut R { unsafe { sys_ext::xmlNewNs(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlHasNsProp<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2) -> *mut R { unsafe { sys_ext::xmlHasNsProp(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_MagickRelinquishMemory<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext::MagickRelinquishMemory(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_DestroyPixelWand<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext::DestroyPixelWand(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQclear<P0>(p0: *const P0) { unsafe { sys_ext::PQclear(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQresultStatus<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext::PQresultStatus(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQexec<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_ext::PQexec(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQstatus<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext::PQstatus(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQgetResult<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext::PQgetResult(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQfreemem<P0>(p0: *const P0) { unsafe { sys_ext::PQfreemem(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_EVP_PKEY_free<P0>(p0: *const P0) { unsafe { sys_ext::EVP_PKEY_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_BIO_free<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext::BIO_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_X509_free<P0>(p0: *const P0) { unsafe { sys_ext::X509_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_randombytes_buf(b: *mut ::core::ffi::c_void, n: usize) { unsafe { sys_ext::randombytes_buf(b, n) } }
+pub fn c_ldap_err2string(e: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_ext::ldap_err2string(e) } }
+pub fn c_curl_easy_setopt0<H>(h: *mut H, o: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext::curl_easy_setopt(h as *mut ::core::ffi::c_void, o) } }
+pub fn c_curl_easy_setopt1<H, T0>(h: *mut H, o: ::core::ffi::c_int, a0: T0) -> ::core::ffi::c_int { unsafe { sys_ext::curl_easy_setopt(h as *mut ::core::ffi::c_void, o, a0) } }
+pub fn c_curl_easy_setopt2<H, T0, T1>(h: *mut H, o: ::core::ffi::c_int, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_ext::curl_easy_setopt(h as *mut ::core::ffi::c_void, o, a0, a1) } }
+
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).
 /// Quarantined here so call sites in static initializers stay

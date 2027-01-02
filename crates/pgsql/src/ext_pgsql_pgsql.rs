@@ -1635,9 +1635,9 @@ fn pgsql_result_get_constructor(
     }
 }
 fn pgsql_result_free(mut pg_result: *mut pgsql_result_handle) {
-    unsafe {
-    PQclear((*pg_result).result);
-    (*pg_result).result = ::core::ptr::null_mut::<PGresult>();
+    {
+    php_zend_helpers::c_PQclear(php_zend_helpers::ptr_mut_c(pg_result).result);
+    php_zend_helpers::ptr_mut_c(pg_result).result = ::core::ptr::null_mut::<PGresult>();
     }
 }
 fn pgsql_result_free_obj(mut obj: *mut zend_object) {
