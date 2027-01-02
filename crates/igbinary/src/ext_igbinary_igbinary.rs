@@ -134,33 +134,33 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
-extern "C" {
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn hash_si_ptr_set(h: *mut hash_si_ptr, key: uintptr_t, value: uint32_t);
-    fn hash_si_ptr_init(h: *mut hash_si_ptr, size: size_t) -> ::core::ffi::c_int;
-    fn hash_si_ptr_find_or_insert(
+unsafe extern "C" {
+    safe fn php_var_unserialize_init() -> php_unserialize_data_t;
+    safe fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    safe fn hash_si_ptr_set(h: *mut hash_si_ptr, key: uintptr_t, value: uint32_t);
+    safe fn hash_si_ptr_init(h: *mut hash_si_ptr, size: size_t) -> ::core::ffi::c_int;
+    safe fn hash_si_ptr_find_or_insert(
         h: *mut hash_si_ptr,
         key: uintptr_t,
         value: uint32_t,
     ) -> size_t;
-    fn hash_si_ptr_find(h: *const hash_si_ptr, key: uintptr_t) -> size_t;
-    fn hash_si_ptr_deinit(h: *mut hash_si_ptr);
+    safe fn hash_si_ptr_find(h: *const hash_si_ptr, key: uintptr_t) -> size_t;
+    safe fn hash_si_ptr_deinit(h: *mut hash_si_ptr);
     fn hash_si_init(h: *mut hash_si, size: uint32_t) -> ::core::ffi::c_int;
-    fn hash_si_find_or_insert(
+    safe fn hash_si_find_or_insert(
         h: *mut hash_si,
         key: *mut zend_string,
         value: uint32_t,
     ) -> hash_si_result;
-    fn hash_si_deinit(h: *mut hash_si);
-    fn zend_lazy_object_get_property_info_for_slot(
+    safe fn hash_si_deinit(h: *mut hash_si);
+    safe fn zend_lazy_object_get_property_info_for_slot(
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;
-    fn zend_separate_class_constants_table(
+    safe fn zend_separate_class_constants_table(
         class_type: *mut zend_class_entry,
     ) -> *mut HashTable;
-    fn zend_get_property_info_for_slot_slow(
+    safe fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;

@@ -16,14 +16,14 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
 
 
 
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    fn zend_cpu_supports(feature: zend_cpu_feature) -> ::core::ffi::c_int;
+    safe fn zend_cpu_supports(feature: zend_cpu_feature) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
