@@ -3795,13 +3795,13 @@ pub fn zm_startup_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while !standard_filters[i as usize].ops.is_null() {
         if FAILURE as ::core::ffi::c_int
             == php_stream_filter_register_factory(
-                (*standard_filters[i as usize].ops).label,
+                php_zend_helpers::ptr_mut_c(standard_filters[i as usize].ops).label,
                 standard_filters[i as usize].factory,
             ) as ::core::ffi::c_int
         {
@@ -3816,11 +3816,11 @@ pub fn zm_shutdown_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while !standard_filters[i as usize].ops.is_null() {
-        php_stream_filter_unregister_factory((*standard_filters[i as usize].ops).label);
+        php_stream_filter_unregister_factory(php_zend_helpers::ptr_mut_c(standard_filters[i as usize].ops).label);
         i += 1;
     }
     return SUCCESS;

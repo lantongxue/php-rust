@@ -631,17 +631,17 @@ pub fn lexbor_cached_power_dec(
     mut exp: ::core::ffi::c_int,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
-    unsafe {
+    {
     let mut index: ::core::ffi::c_uint = 0;
     let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
     index = ((exp + LEXBOR_DECIMAL_EXPONENT_OFF) / LEXBOR_DECIMAL_EXPONENT_DIST)
         as ::core::ffi::c_uint;
     cp = (&raw const lexbor_cached_powers.0 as *const lexbor_diyfp_cpe_t)
-        .offset(index as isize) as *const lexbor_diyfp_cpe_t;
-    *dec_exp = (*cp).dec_exp as ::core::ffi::c_int;
+        .wrapping_offset(index as isize) as *const lexbor_diyfp_cpe_t;
+    php_zend_helpers::ptr_write_c(dec_exp, php_zend_helpers::ptr_mut_c(cp).dec_exp as ::core::ffi::c_int);
     return lexbor_diyfp_t {
-        significand: (*cp).significand,
-        exp: (*cp).bin_exp as ::core::ffi::c_int,
+        significand: php_zend_helpers::ptr_mut_c(cp).significand,
+        exp: php_zend_helpers::ptr_mut_c(cp).bin_exp as ::core::ffi::c_int,
     };
     }
 }

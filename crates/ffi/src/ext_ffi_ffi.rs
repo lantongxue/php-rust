@@ -5304,11 +5304,11 @@ fn zend_ffi_cdata_it_get_current_key(
     mut it: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
-    unsafe {
+    {
     let mut iter: *const zend_ffi_cdata_iterator = it as *mut zend_ffi_cdata_iterator;
     let mut __z: *mut zval = key;
-    (*__z).value.lval = (*iter).key;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(iter).key);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 fn zend_ffi_cdata_it_move_forward(mut it: *mut zend_object_iterator) {
@@ -21047,25 +21047,25 @@ pub extern "C" fn zend_ffi_align_as_val(
     mut dcl: *mut zend_ffi_dcl,
     mut align_val: *const zend_ffi_val,
 ) {
-    unsafe {
-    match (*align_val).kind as ::core::ffi::c_uint {
+    {
+    match php_zend_helpers::ptr_mut_c(align_val).kind as ::core::ffi::c_uint {
         2 | 4 => {
-            (*dcl).align = zend_ffi_type_uint32.align;
+            php_zend_helpers::ptr_mut_c(dcl).align = zend_ffi_type_uint32.align;
         }
         3 | 5 => {
-            (*dcl).align = zend_ffi_type_uint64.align;
+            php_zend_helpers::ptr_mut_c(dcl).align = zend_ffi_type_uint64.align;
         }
         6 => {
-            (*dcl).align = zend_ffi_type_float.align;
+            php_zend_helpers::ptr_mut_c(dcl).align = zend_ffi_type_float.align;
         }
         7 => {
-            (*dcl).align = zend_ffi_type_double.align;
+            php_zend_helpers::ptr_mut_c(dcl).align = zend_ffi_type_double.align;
         }
         8 => {
-            (*dcl).align = zend_ffi_type_long_double.align;
+            php_zend_helpers::ptr_mut_c(dcl).align = zend_ffi_type_long_double.align;
         }
         9 | 10 => {
-            (*dcl).align = zend_ffi_type_char.align;
+            php_zend_helpers::ptr_mut_c(dcl).align = zend_ffi_type_char.align;
         }
         _ => {}
     };
@@ -24556,18 +24556,18 @@ pub extern "C" fn zend_ffi_expr_sizeof_type(
     mut val: *mut zend_ffi_val,
     mut dcl: *mut zend_ffi_dcl,
 ) {
-    unsafe {
+    {
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
     zend_ffi_finalize_type(dcl);
-    type_0 = ((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
+    type_0 = (php_zend_helpers::ptr_mut_c(dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
-    (*val).kind = (if (*type_0).size > 0xffffffff as ::core::ffi::c_uint as size_t {
+    php_zend_helpers::ptr_mut_c(val).kind = (if php_zend_helpers::ptr_mut_c(type_0).size > 0xffffffff as ::core::ffi::c_uint as size_t {
         ZEND_FFI_VAL_UINT64 as ::core::ffi::c_int
     } else {
         ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int
     }) as zend_ffi_val_kind;
-    (*val).c2rust_unnamed.u64_0 = (*type_0).size as uint64_t;
-    zend_ffi_type_dtor((*dcl).type_0);
+    php_zend_helpers::ptr_mut_c(val).c2rust_unnamed.u64_0 = php_zend_helpers::ptr_mut_c(type_0).size as uint64_t;
+    zend_ffi_type_dtor(php_zend_helpers::ptr_mut_c(dcl).type_0);
     }
 }
 #[no_mangle]

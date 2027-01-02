@@ -922,19 +922,19 @@ fn xdebug_print_opcode_info(
 fn xdebug_check_branch_entry_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-    let mut cur_opcode: *const zend_op = (*execute_data).opline;
-    if (*op_array)
-        .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
+    {
+    let mut op_array: *mut zend_op_array = &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).func).op_array;
+    let mut cur_opcode: *const zend_op = php_zend_helpers::ptr_mut_c(execute_data).opline;
+    if php_zend_helpers::ptr_mut_c(op_array)
+        .reserved[php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
         .is_null()
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
             != 0
     {
         xdebug_print_opcode_info(execute_data, cur_opcode);
     }
     return xdebug_call_original_opcode_handler_if_set(
-        (*cur_opcode).opcode as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(cur_opcode).opcode as ::core::ffi::c_int,
         execute_data,
     );
     }
@@ -1022,27 +1022,27 @@ fn xdebug_count_line(
 fn xdebug_common_override_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-    let mut cur_opcode: *const zend_op = (*execute_data).opline;
-    if (*op_array)
-        .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
+    {
+    let mut op_array: *mut zend_op_array = &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).func).op_array;
+    let mut cur_opcode: *const zend_op = php_zend_helpers::ptr_mut_c(execute_data).opline;
+    if php_zend_helpers::ptr_mut_c(op_array)
+        .reserved[php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
         .is_null()
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
             != 0
     {
         let mut lineno: ::core::ffi::c_int = 0;
-        lineno = (*cur_opcode).lineno as ::core::ffi::c_int;
+        lineno = php_zend_helpers::ptr_mut_c(cur_opcode).lineno as ::core::ffi::c_int;
         xdebug_print_opcode_info(execute_data, cur_opcode);
         xdebug_count_line(
-            (*op_array).filename,
+            php_zend_helpers::ptr_mut_c(op_array).filename,
             lineno,
             0 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
     }
     return xdebug_call_original_opcode_handler_if_set(
-        (*cur_opcode).opcode as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(cur_opcode).opcode as ::core::ffi::c_int,
         execute_data,
     );
     }
@@ -1050,12 +1050,12 @@ fn xdebug_common_override_handler(
 fn xdebug_coverage_include_or_eval_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-    let mut opline: *const zend_op = (*execute_data).opline;
+    {
+    let mut op_array: *mut zend_op_array = &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).func).op_array;
+    let mut opline: *const zend_op = php_zend_helpers::ptr_mut_c(execute_data).opline;
     xdebug_coverage_record_if_active(execute_data, op_array);
     return xdebug_call_original_opcode_handler_if_set(
-        (*opline).opcode as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(opline).opcode as ::core::ffi::c_int,
         execute_data,
     );
     }
@@ -2537,15 +2537,15 @@ pub fn xdebug_coverage_init_oparray(mut op_array: *mut zend_op_array) {
 fn xdebug_switch_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut cur_opcode: *const zend_op = (*execute_data).opline;
-    if !(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active {
+    {
+    let mut cur_opcode: *const zend_op = php_zend_helpers::ptr_mut_c(execute_data).opline;
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active {
         return xdebug_call_original_opcode_handler_if_set(
-            (*cur_opcode).opcode as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(cur_opcode).opcode as ::core::ffi::c_int,
             execute_data,
         );
     }
-    (*execute_data).opline = (*execute_data).opline.offset(1);
+    php_zend_helpers::ptr_mut_c(execute_data).opline = php_zend_helpers::ptr_mut_c(execute_data).opline.wrapping_offset(1);
     return ZEND_USER_OPCODE_CONTINUE;
     }
 }

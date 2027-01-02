@@ -1413,9 +1413,9 @@ fn get_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
 ) -> uint32_t {
-    unsafe {
+    {
     let mut current_block_3: u64;
-    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
         current_block_3 = 18088007599891946824;
     } else {
         current_block_3 = 9188997750422900590;
@@ -1427,7 +1427,7 @@ fn get_ssa_var_info(
                 | MAY_BE_ANY as uint32_t | MAY_BE_ARRAY_KEY_ANY as uint32_t
                 | MAY_BE_ARRAY_OF_ANY as uint32_t | MAY_BE_ARRAY_OF_REF as uint32_t;
         }
-        _ => return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0,
+        _ => return php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_offset(ssa_var_num as isize)).type_0,
     };
     }
 }

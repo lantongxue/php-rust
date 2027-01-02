@@ -78,18 +78,18 @@ fn ir_gcm_schedule_early(
 
 /* Last Common Ancestor */
 fn ir_gcm_find_lca(mut ctx: *const ir_ctx, mut b1: u32, mut b2: u32) -> u32 {
-    unsafe {
-    let mut dom_depth = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth;
-    while (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth > dom_depth {
-        b1 = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
+    {
+    let mut dom_depth = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth;
+    while php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth > dom_depth {
+        b1 = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
     }
-    dom_depth = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth;
-    while (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth > dom_depth {
-        b2 = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
+    dom_depth = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth;
+    while php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth > dom_depth {
+        b2 = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
     }
     while b1 != b2 {
-        b1 = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
-        b2 = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
+        b1 = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
+        b2 = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
     }
     b2
     }

@@ -1626,16 +1626,16 @@ pub fn mysqlnd_query_read_result_set_header(
 fn mysqlnd_mysqlnd_result_buffered_fetch_lengths_pub(
     result: *const MYSQLND_RES_BUFFERED,
 ) -> *const size_t {
-    unsafe {
+    {
     DBG_ENTER(
         b"mysqlnd_result_buffered::fetch_lengths\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (*result).current_row > (*result).row_count || php_zend_type_core::value_is_zero((*result).current_row) {
+    if php_zend_helpers::ptr_mut_c(result).current_row > php_zend_helpers::ptr_mut_c(result).row_count || php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut_c(result).current_row) {
         DBG_INF(b"EOF\0" as *const u8 as *const ::core::ffi::c_char);
         return ::core::ptr::null::<size_t>();
     }
     DBG_INF(b"non NULL\0" as *const u8 as *const ::core::ffi::c_char);
-    return (*result).lengths;
+    return php_zend_helpers::ptr_mut_c(result).lengths;
     }
 }
 fn mysqlnd_mysqlnd_result_unbuffered_fetch_lengths_pub(

@@ -890,8 +890,8 @@ fn can_replace_op1(
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> bool {
-    unsafe {
-    match (*opline).opcode as ::core::ffi::c_int {
+    {
+    match php_zend_helpers::ptr_mut_c(opline).opcode as ::core::ffi::c_int {
         ZEND_PRE_INC
         | ZEND_PRE_DEC
         | ZEND_PRE_INC_OBJ
@@ -936,22 +936,22 @@ fn can_replace_op1(
         | ZEND_UNSET_CV
         | ZEND_ISSET_ISEMPTY_CV => return false,
         ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {
-            return crate::zend_type_core::flags_are_clear((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t);
+            return crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t);
         }
         ZEND_YIELD => {
-            return crate::zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t);
+            return crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t);
         }
         ZEND_VERIFY_RETURN_TYPE => return false,
         ZEND_OP_DATA => {
-            return (*opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
+            return php_zend_helpers::ptr_mut_c(opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
                 as ::core::ffi::c_int
                 != ZEND_ASSIGN_OBJ_REF
-                && (*opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
+                && php_zend_helpers::ptr_mut_c(opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
                     as ::core::ffi::c_int
                     != ZEND_ASSIGN_STATIC_PROP_REF;
         }
         _ => {
-            if (*ssa_op).op1_def != -(1 as ::core::ffi::c_int) {
+            if php_zend_helpers::ptr_mut_c(ssa_op).op1_def != -(1 as ::core::ffi::c_int) {
                 unreachable!();
             }
         }

@@ -1146,21 +1146,21 @@ fn variable_defined_or_used_in_range(
     mut start: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
+    {
     while start < end {
-        let mut ssa_op: *const zend_ssa_op = (*ssa).ops.wrapping_offset(start as isize) as *mut zend_ssa_op;
-        if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-            && (*(*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize)).var == var
-            || (*ssa_op).op2_def >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.wrapping_offset((*ssa_op).op2_def as isize)).var == var
-            || (*ssa_op).result_def >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.wrapping_offset((*ssa_op).result_def as isize)).var == var
-            || (*ssa_op).op1_use >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.wrapping_offset((*ssa_op).op1_use as isize)).var == var
-            || (*ssa_op).op2_use >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.wrapping_offset((*ssa_op).op2_use as isize)).var == var
-            || (*ssa_op).result_use >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.wrapping_offset((*ssa_op).result_use as isize)).var == var
+        let mut ssa_op: *const zend_ssa_op = php_zend_helpers::ptr_mut_c(ssa).ops.wrapping_offset(start as isize) as *mut zend_ssa_op;
+        if php_zend_helpers::ptr_mut_c(ssa_op).op1_def >= 0 as ::core::ffi::c_int
+            && php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).op1_def as isize)).var == var
+            || php_zend_helpers::ptr_mut_c(ssa_op).op2_def >= 0 as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).op2_def as isize)).var == var
+            || php_zend_helpers::ptr_mut_c(ssa_op).result_def >= 0 as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).result_def as isize)).var == var
+            || php_zend_helpers::ptr_mut_c(ssa_op).op1_use >= 0 as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as isize)).var == var
+            || php_zend_helpers::ptr_mut_c(ssa_op).op2_use >= 0 as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as isize)).var == var
+            || php_zend_helpers::ptr_mut_c(ssa_op).result_use >= 0 as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).result_use as isize)).var == var
         {
             return true;
         }

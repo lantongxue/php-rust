@@ -2956,17 +2956,17 @@ fn full_property_types_compatible(
     mut child_info: *const zend_property_info,
     mut variance: prop_variance,
 ) -> inheritance_status {
-    unsafe {
-    if (*parent_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t
-        == (*child_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t
-        && (*parent_info).type_0.ptr as *mut zend_string
-            == (*child_info).type_0.ptr as *mut zend_string
+    {
+    if php_zend_helpers::ptr_mut_c(parent_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t
+        == php_zend_helpers::ptr_mut_c(child_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t
+        && php_zend_helpers::ptr_mut_c(parent_info).type_0.ptr as *mut zend_string
+            == php_zend_helpers::ptr_mut_c(child_info).type_0.ptr as *mut zend_string
     {
         return INHERITANCE_SUCCESS;
     }
-    if ((*parent_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
+    if (php_zend_helpers::ptr_mut_c(parent_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
         as ::core::ffi::c_int
-        != ((*child_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
+        != (php_zend_helpers::ptr_mut_c(child_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
             as ::core::ffi::c_int
     {
         return INHERITANCE_ERROR;
@@ -2977,10 +2977,10 @@ fn full_property_types_compatible(
         INHERITANCE_SUCCESS as ::core::ffi::c_int
     } else {
         zend_perform_covariant_type_check(
-            (*child_info).ce,
-            (*child_info).type_0,
-            (*parent_info).ce,
-            (*parent_info).type_0,
+            php_zend_helpers::ptr_mut_c(child_info).ce,
+            php_zend_helpers::ptr_mut_c(child_info).type_0,
+            php_zend_helpers::ptr_mut_c(parent_info).ce,
+            php_zend_helpers::ptr_mut_c(parent_info).type_0,
         ) as ::core::ffi::c_int
     }) as inheritance_status;
     let mut status2: inheritance_status = (if variance as ::core::ffi::c_uint
@@ -2989,10 +2989,10 @@ fn full_property_types_compatible(
         INHERITANCE_SUCCESS as ::core::ffi::c_int
     } else {
         zend_perform_covariant_type_check(
-            (*parent_info).ce,
-            (*parent_info).type_0,
-            (*child_info).ce,
-            (*child_info).type_0,
+            php_zend_helpers::ptr_mut_c(parent_info).ce,
+            php_zend_helpers::ptr_mut_c(parent_info).type_0,
+            php_zend_helpers::ptr_mut_c(child_info).ce,
+            php_zend_helpers::ptr_mut_c(child_info).type_0,
         ) as ::core::ffi::c_int
     }) as inheritance_status;
     if status1 as ::core::ffi::c_int == INHERITANCE_SUCCESS as ::core::ffi::c_int

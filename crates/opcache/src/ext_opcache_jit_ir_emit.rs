@@ -23957,18 +23957,18 @@ pub fn ir_emit_return_void(ctx: *mut ir_ctx)
 /// ir_emit_return_int (ir_emit_x86.h:23061-23077).
 pub fn ir_emit_return_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
-    unsafe {
-    let data = (*ctx).data as *mut ir_backend_data;
-    let ret_reg: ir_reg = (*(*data).ra_data.cc).int_ret_reg;
-    let mut op2_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
+    {
+    let data = php_zend_helpers::ptr_mut_c(ctx).data as *mut ir_backend_data;
+    let ret_reg: ir_reg = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(data).ra_data.cc).int_ret_reg;
+    let mut op2_reg: ir_reg = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).regs.wrapping_offset(ref_ as isize))[2];
 
     if op2_reg != ret_reg {
-        let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op2 as isize)).type_ as ir_type;
+        let type_: ir_type = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut_c(insn).op2 as isize)).type_ as ir_type;
 
         if op2_reg != IR_REG_NONE && !ir_reg_spilled(op2_reg) {
             ir_emit_mov(ctx, type_, ret_reg, op2_reg);
         } else {
-            ir_emit_load(ctx, type_, ret_reg, (*insn).op2);
+            ir_emit_load(ctx, type_, ret_reg, php_zend_helpers::ptr_mut_c(insn).op2);
         }
     }
     ir_emit_return_void(ctx);

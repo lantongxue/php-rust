@@ -5768,15 +5768,15 @@ pub fn lxb_css_value_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut data: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     if type_0 >= LXB_CSS_VALUE__LAST_ENTRY as ::core::ffi::c_int as lxb_css_value_type_t
     {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     data = (&raw const lxb_css_value_data as *const lxb_css_data_t)
-        .offset(type_0 as isize) as *const lxb_css_data_t;
-    return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
+        .wrapping_offset(type_0 as isize) as *const lxb_css_data_t;
+    return cb.expect("non-null function pointer")(php_zend_helpers::ptr_mut_c(data).name, php_zend_helpers::ptr_mut_c(data).length, ctx);
     }
 }
 pub fn lxb_css_value_percentage_sr(

@@ -10471,20 +10471,20 @@ pub fn zend_get_object_type_case(
     mut ce: *const zend_class_entry,
     mut upper_case: bool,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
+    {
+    if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
         return if crate::zend_type_core::value_is_nonzero(upper_case as ::core::ffi::c_int) {
             b"Trait\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"trait\0" as *const u8 as *const ::core::ffi::c_char
         };
-    } else if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
+    } else if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
         return if crate::zend_type_core::value_is_nonzero(upper_case as ::core::ffi::c_int) {
             b"Interface\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"interface\0" as *const u8 as *const ::core::ffi::c_char
         };
-    } else if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
+    } else if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         return if crate::zend_type_core::value_is_nonzero(upper_case as ::core::ffi::c_int) {
             b"Enum\0" as *const u8 as *const ::core::ffi::c_char
         } else {

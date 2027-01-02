@@ -419,16 +419,16 @@ fn mbfilter_conv_map_tbl(
     mut n: ::core::ffi::c_uint,
     mut map: *const [::core::ffi::c_ushort; 3],
 ) -> bool {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     while i < n {
-        if (*map.offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int <= c
-            && c <= (*map.offset(i as isize))[1 as ::core::ffi::c_int as usize]
+        if php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int <= c
+            && c <= php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[1 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_int
         {
-            *w = c
-                - (*map.offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
-                + (*map.offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int;
+            php_zend_helpers::ptr_write_c(w, c
+                - php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+                + php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int);
             return php_zend_type_core::value_is_nonzero(true_0);
         }
         i = i.wrapping_add(1);
@@ -442,18 +442,18 @@ fn mbfilter_conv_r_map_tbl(
     mut n: ::core::ffi::c_uint,
     mut map: *const [::core::ffi::c_ushort; 3],
 ) -> bool {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     while i < n {
-        if (*map.offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int <= c
-            && c <= (*map.offset(i as isize))[2 as ::core::ffi::c_int as usize]
+        if php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int <= c
+            && c <= php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[2 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_int
-                - (*map.offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
-                + (*map.offset(i as isize))[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+                - php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+                + php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
         {
-            *w = c
-                + (*map.offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
-                - (*map.offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int;
+            php_zend_helpers::ptr_write_c(w, c
+                + php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+                - php_zend_helpers::ptr_mut_c(map.wrapping_offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int);
             return php_zend_type_core::value_is_nonzero(true_0);
         }
         i = i.wrapping_add(1);

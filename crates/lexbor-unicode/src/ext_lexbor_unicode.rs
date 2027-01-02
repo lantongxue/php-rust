@@ -1157,17 +1157,17 @@ pub fn lxb_unicode_compose_entry(
 pub extern "C" fn lxb_unicode_idna_type(
     mut cp: lxb_codepoint_t,
 ) -> lxb_unicode_idna_type_t {
-    unsafe {
+    {
     let mut idna: *const lxb_unicode_idna_entry_t = ::core::ptr::null::<
         lxb_unicode_idna_entry_t,
     >();
     let mut entry: *const lxb_unicode_entry_t = lxb_unicode_entry(cp);
-    if (*entry).idna as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut_c(entry).idna as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
         return LXB_UNICODE_IDNA_DISALLOWED as ::core::ffi::c_int
             as lxb_unicode_idna_type_t;
     }
     idna = lxb_unicode_idna_entry(entry);
-    return (*idna).type_0;
+    return php_zend_helpers::ptr_mut_c(idna).type_0;
     }
 }
 pub fn lxb_unicode_entry(
@@ -1349,13 +1349,13 @@ pub fn lxb_unicode_full_compatibility(
     mut entry: *const lxb_unicode_normalization_entry_t,
     mut out_length: *mut size_t,
 ) -> *const lxb_codepoint_t {
-    unsafe {
-    if (*entry).length as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
-        *out_length = (*entry).length as size_t;
+    {
+    if php_zend_helpers::ptr_mut_c(entry).length as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+        php_zend_helpers::ptr_write_c(out_length, php_zend_helpers::ptr_mut_c(entry).length as size_t);
         return (&raw const lxb_unicode_decomposition_cps as *const lxb_codepoint_t)
-            .offset((*entry).decomposition as isize) as *const lxb_codepoint_t;
+            .wrapping_offset(php_zend_helpers::ptr_mut_c(entry).decomposition as isize) as *const lxb_codepoint_t;
     }
-    *out_length = 0 as size_t;
+    php_zend_helpers::ptr_write_c(out_length, 0 as size_t);
     return ::core::ptr::null::<lxb_codepoint_t>();
     }
 }
@@ -1386,13 +1386,13 @@ pub extern "C" fn lxb_unicode_idna_map(
     mut entry: *const lxb_unicode_idna_entry_t,
     mut out_length: *mut size_t,
 ) -> *const lxb_codepoint_t {
-    unsafe {
-    if (*entry).length as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
-        *out_length = (*entry).length as size_t;
+    {
+    if php_zend_helpers::ptr_mut_c(entry).length as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+        php_zend_helpers::ptr_write_c(out_length, php_zend_helpers::ptr_mut_c(entry).length as size_t);
         return (&raw const lxb_unicode_idna_cps as *const lxb_codepoint_t)
-            .offset((*entry).index as isize) as *const lxb_codepoint_t;
+            .wrapping_offset(php_zend_helpers::ptr_mut_c(entry).index as isize) as *const lxb_codepoint_t;
     }
-    *out_length = 0 as size_t;
+    php_zend_helpers::ptr_write_c(out_length, 0 as size_t);
     return ::core::ptr::null::<lxb_codepoint_t>();
     }
 }

@@ -1119,22 +1119,22 @@ fn may_break_varargs(
     mut ssa: *const zend_ssa,
     mut ssa_op: *const zend_ssa_op,
 ) -> bool {
-    unsafe {
-    if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-        && ((*(*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize)).var as uint32_t)
-            < (*op_array).num_args
+    {
+    if php_zend_helpers::ptr_mut_c(ssa_op).op1_def >= 0 as ::core::ffi::c_int
+        && (php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).op1_def as isize)).var as uint32_t)
+            < php_zend_helpers::ptr_mut_c(op_array).num_args
     {
         return true;
     }
-    if (*ssa_op).op2_def >= 0 as ::core::ffi::c_int
-        && ((*(*ssa).vars.wrapping_offset((*ssa_op).op2_def as isize)).var as uint32_t)
-            < (*op_array).num_args
+    if php_zend_helpers::ptr_mut_c(ssa_op).op2_def >= 0 as ::core::ffi::c_int
+        && (php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).op2_def as isize)).var as uint32_t)
+            < php_zend_helpers::ptr_mut_c(op_array).num_args
     {
         return true;
     }
-    if (*ssa_op).result_def >= 0 as ::core::ffi::c_int
-        && ((*(*ssa).vars.wrapping_offset((*ssa_op).result_def as isize)).var as uint32_t)
-            < (*op_array).num_args
+    if php_zend_helpers::ptr_mut_c(ssa_op).result_def >= 0 as ::core::ffi::c_int
+        && (php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut_c(ssa_op).result_def as isize)).var as uint32_t)
+            < php_zend_helpers::ptr_mut_c(op_array).num_args
     {
         return true;
     }

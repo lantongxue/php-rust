@@ -1791,8 +1791,8 @@ pub fn ir_insn_set_op(insn: *mut ir_insn, n: i32, val: ir_ref) {
 
 /// ir_insn_find_op (ir.h:810-820).
 pub fn ir_insn_find_op(insn: *const ir_insn, val: ir_ref) -> u32 {
-    unsafe {
-    let n = (*insn).inputs_count as i32;
+    {
+    let n = php_zend_helpers::ptr_mut_c(insn).inputs_count as i32;
     let mut i = 1;
     while i <= n {
         if ir_insn_op(insn, i) == val {

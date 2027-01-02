@@ -1325,14 +1325,14 @@ fn php_uri_parser_whatwg_port_read(
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    if (*lexbor_uri).has_port {
+    if php_zend_helpers::ptr_mut_c(lexbor_uri).has_port {
         let mut __z: *mut zval = retval;
-        (*__z).value.lval = (*lexbor_uri).port as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(lexbor_uri).port as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     } else {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, IS_NULL as uint32_t);
     }
     return SUCCESS;
     }

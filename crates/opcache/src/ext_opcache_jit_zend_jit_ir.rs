@@ -5923,10 +5923,10 @@ pub fn zend_jit_check_exception_undef_result(
     jit: *mut zend_jit_ctx,
     opline: *const zend_op,
 ) {
-    unsafe {
+    {
     let addr = jit_stub_addr(
         jit,
-        if (*opline).result_type & (IS_TMP_VAR | IS_VAR) != 0 {
+        if php_zend_helpers::ptr_mut_c(opline).result_type & (IS_TMP_VAR | IS_VAR) != 0 {
             jit_stub_id::jit_stub_exception_handler_undef
         } else {
             jit_stub_id::jit_stub_exception_handler

@@ -338,14 +338,14 @@ fn uri_parser_php_parse_url_port_read(
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if php_zend_type_core::value_is_nonzero((*parse_url_uri).port) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(parse_url_uri).port) {
         let mut __z: *mut zval = retval;
-        (*__z).value.lval = (*parse_url_uri).port as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(parse_url_uri).port as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     } else {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, IS_NULL as uint32_t);
     }
     return SUCCESS;
     }
