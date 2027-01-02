@@ -25645,7 +25645,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 66]
         },
     ]);
 pub fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_string_constant(
         b"MB_ONIGURUMA_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),

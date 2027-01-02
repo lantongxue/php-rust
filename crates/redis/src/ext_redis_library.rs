@@ -12431,7 +12431,7 @@ pub fn redis_with_metadata(
     mut zsrc: *mut zval,
     mut length: zend_long,
 ) {
-    unsafe {
+    {
     let mut z_sub: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -12447,8 +12447,8 @@ pub fn redis_with_metadata(
         _zend_new_array(2 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = zdst;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_next_index_zval(zdst, zsrc);
     let mut __arr_0: *mut zend_array = if false {
         if 1 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -12460,8 +12460,8 @@ pub fn redis_with_metadata(
         _zend_new_array(1 as uint32_t) as *mut zend_array
     };
     let mut __z_0: *mut zval = &raw mut z_sub;
-    (*__z_0).value.arr = __arr_0 as *mut zend_array;
-    (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).value.arr, __arr_0 as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_assoc_long_ex(
         &raw mut z_sub,
         b"length\0" as *const u8 as *const ::core::ffi::c_char,
