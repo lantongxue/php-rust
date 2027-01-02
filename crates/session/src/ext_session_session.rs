@@ -1509,10 +1509,10 @@ fn php_session_encode() -> *mut zend_string {
     }
 }
 fn php_session_cancel_decode() {
-    unsafe {
+    {
     php_session_destroy();
     php_session_track_init();
-    php_error_docref(
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
         b"Failed to decode session object. Session has been destroyed\0" as *const u8

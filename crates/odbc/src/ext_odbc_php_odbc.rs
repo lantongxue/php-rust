@@ -1183,8 +1183,8 @@ fn odbc_connection_create_object(
 fn odbc_connection_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Odbc\\Connection, use odbc_connect() or odbc_pconnect() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1239,8 +1239,8 @@ fn odbc_result_create_object(
 fn odbc_result_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Odbc\\Result, use an appropriate odbc_* function instead\0"
             as *const u8 as *const ::core::ffi::c_char,

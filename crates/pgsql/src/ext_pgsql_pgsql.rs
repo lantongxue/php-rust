@@ -1483,8 +1483,8 @@ fn pgsql_link_create_object(
 fn pgsql_link_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct PgSql\\Connection, use pg_connect() or pg_pconnect() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1625,8 +1625,8 @@ fn pgsql_result_create_object(
 fn pgsql_result_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct PgSql\\Result, use a dedicated function instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1670,8 +1670,8 @@ fn pgsql_lob_create_object(
 fn pgsql_lob_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct PgSql\\Lob, use pg_lo_open() instead\0" as *const u8
             as *const ::core::ffi::c_char,

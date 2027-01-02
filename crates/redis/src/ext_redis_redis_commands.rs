@@ -1013,8 +1013,8 @@ pub const REDIS_ZCMD_HAS_AGGREGATE: ::core::ffi::c_int = (1 as ::core::ffi::c_in
     << 6 as ::core::ffi::c_int;
 #[inline(always)]
 fn redis_crosslot_warning() {
-    unsafe {
-    php_error_docref(
+    {
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
         b"Warning, not all keys hash to the same slot!\0" as *const u8

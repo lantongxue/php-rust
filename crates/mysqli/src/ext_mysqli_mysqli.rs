@@ -1675,9 +1675,9 @@ fn mysqli_read_na(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
+    {
     if !quiet {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot read property\0" as *const u8 as *const ::core::ffi::c_char,
         );

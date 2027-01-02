@@ -1996,9 +1996,9 @@ fn read_property_default(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
-    unsafe {
-    (*retval).u1.type_info = IS_NULL as uint32_t;
-    php_error_docref(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, IS_NULL as uint32_t);
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
         b"Cannot read property\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2010,8 +2010,8 @@ fn write_property_default(
     mut obj: *mut ::core::ffi::c_void,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    php_error_docref(
+    {
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
         b"Cannot write property\0" as *const u8 as *const ::core::ffi::c_char,

@@ -1139,20 +1139,20 @@ fn zend_bad_property_access(
     mut ce: *const zend_class_entry,
     mut member: *const zend_string,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error3(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot access %s property %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_visibility_string((*property_info).flags),
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        &raw const (*member).val as *const ::core::ffi::c_char,
+        zend_visibility_string(php_zend_helpers::ptr_mut_c(property_info).flags),
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
+        &raw const php_zend_helpers::ptr_mut_c(member).val as *const ::core::ffi::c_char,
     );
     }
 }
 #[inline(never)]
 fn zend_bad_property_name() {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot access property starting with \"\\0\"\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -1164,12 +1164,12 @@ fn zend_forbidden_dynamic_property(
     mut ce: *const zend_class_entry,
     mut member: *const zend_string,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot create dynamic property %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        &raw const (*member).val as *const ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
+        &raw const php_zend_helpers::ptr_mut_c(member).val as *const ::core::ffi::c_char,
     );
     }
 }
@@ -1212,12 +1212,12 @@ fn zend_readonly_property_unset_error(
     mut ce: *mut zend_class_entry,
     mut member: *mut zend_string,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot unset readonly property %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*member).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(member).val as *mut ::core::ffi::c_char,
     );
     }
 }
@@ -1925,13 +1925,13 @@ fn zend_typed_property_uninitialized_access(
     mut prop_info: *const zend_property_info,
     mut name: *mut zend_string,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Typed property %s::$%s must not be accessed before initialization\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*(*prop_info).ce).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop_info).ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(name).val as *mut ::core::ffi::c_char,
     );
     }
 }
@@ -3044,11 +3044,11 @@ pub fn zend_std_write_property(
 }
 #[inline(never)]
 fn zend_bad_array_access(mut ce: *mut zend_class_entry) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error1(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot use object of type %s as array\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
     );
     }
 }
@@ -5322,12 +5322,12 @@ pub fn zend_std_unset_static_property(
     mut ce: *const zend_class_entry,
     mut property_name: *const zend_string,
 ) -> bool {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Attempt to unset static property %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        &raw const (*property_name).val as *const ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
+        &raw const php_zend_helpers::ptr_mut_c(property_name).val as *const ::core::ffi::c_char,
     );
     return false;
     }

@@ -1018,8 +1018,8 @@ fn sysvsem_create_object(
 fn sysvsem_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct SysvSemaphore, use sem_get() instead\0" as *const u8
             as *const ::core::ffi::c_char,

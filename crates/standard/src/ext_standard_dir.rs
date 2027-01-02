@@ -639,8 +639,8 @@ static dir_class_object_handlers: php_zend_helpers::SyncCell<zend_object_handler
     get_properties_for: None,
 });
 fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Directory, use dir() instead\0" as *const u8
             as *const ::core::ffi::c_char,

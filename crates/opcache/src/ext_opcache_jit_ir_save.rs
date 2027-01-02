@@ -20,18 +20,18 @@ pub fn ir_print_proto(
     func_proto: ir_ref,
     f: *mut libc::FILE,
 ) {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(func_proto) {
         let proto = ir_get_str(ctx, func_proto) as *const ir_proto_t;
         ir_print_proto_ex(
-            (*proto).flags,
-            (*proto).ret_type as ir_type,
-            (*proto).params_count as u32,
-            (*proto).param_types.as_ptr(),
+            php_zend_helpers::ptr_mut_c(proto).flags,
+            php_zend_helpers::ptr_mut_c(proto).ret_type as ir_type,
+            php_zend_helpers::ptr_mut_c(proto).params_count as u32,
+            php_zend_helpers::ptr_mut_c(proto).param_types.as_ptr(),
             f,
         );
     } else {
-        fprintf(f, c"(): int32_t".as_ptr());
+        php_zend_helpers::c_fprintf0(f, c"(): int32_t".as_ptr());
     }
     }
 }

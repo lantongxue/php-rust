@@ -845,9 +845,9 @@ fn OnUpdateAutoDetectLineEndings(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if zend_ini_parse_bool(new_value) {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_DEPRECATED,
             b"auto_detect_line_endings is deprecated\0" as *const u8 as *const ::core::ffi::c_char,
         );

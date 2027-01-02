@@ -1325,8 +1325,8 @@ fn php_tidy_free(mut buf: *mut ::core::ffi::c_void) {
     }
 }
 fn php_tidy_panic(mut msg: ctmbstr) {
-    unsafe {
-    php_error_docref(
+    {
+    php_zend_helpers::c_php_error_docref1(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
         b"Could not allocate memory for tidy! (Reason: %s)\0" as *const u8
@@ -5266,8 +5266,8 @@ pub fn zim_tidyNode___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"You should not create a tidyNode manually\0" as *const u8
             as *const ::core::ffi::c_char,

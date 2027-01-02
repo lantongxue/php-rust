@@ -1626,8 +1626,8 @@ pub fn zim_Closure_getCurrent(
 fn zend_closure_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Instantiation of class Closure is not allowed\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -2167,8 +2167,8 @@ pub fn zim_Closure___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Instantiation of class Closure is not allowed\0" as *const u8
             as *const ::core::ffi::c_char,

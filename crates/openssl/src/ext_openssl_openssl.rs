@@ -1798,8 +1798,8 @@ fn php_openssl_request_create_object(
 fn php_openssl_request_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct OpenSSLCertificateSigningRequest, use openssl_csr_new() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1883,8 +1883,8 @@ fn php_openssl_pkey_create_object(
 fn php_openssl_pkey_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct OpenSSLAsymmetricKey, use openssl_pkey_new() instead\0"
             as *const u8 as *const ::core::ffi::c_char,

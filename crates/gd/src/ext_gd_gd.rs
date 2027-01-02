@@ -1406,8 +1406,8 @@ static php_gd_image_object_handlers: php_zend_helpers::SyncCell<zend_object_hand
 fn php_gd_image_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"You cannot initialize a GdImage object except through helper functions\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1586,8 +1586,8 @@ fn php_gd_font_object_free(mut zobj: *mut zend_object) {
 fn php_gd_font_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"You cannot initialize a GdFont object except through helper functions\0"
             as *const u8 as *const ::core::ffi::c_char,

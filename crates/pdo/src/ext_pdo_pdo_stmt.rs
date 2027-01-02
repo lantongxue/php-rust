@@ -6125,8 +6125,8 @@ fn row_prop_write(
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot write to PDORow property\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -6238,16 +6238,16 @@ fn row_prop_delete(
     mut offset: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot unset PDORow property\0" as *const u8 as *const ::core::ffi::c_char,
     );
     }
 }
 fn row_dim_delete(mut object: *mut zend_object, mut offset: *mut zval) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot unset PDORow offset\0" as *const u8 as *const ::core::ffi::c_char,
     );

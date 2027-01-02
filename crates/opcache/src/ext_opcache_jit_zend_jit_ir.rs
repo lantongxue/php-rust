@@ -69674,11 +69674,11 @@ pub fn zend_jit_debug_config(
     new_val: zend_long,
     stage: c_int,
 ) -> c_int {
-    unsafe {
+    {
     if stage != ZEND_INI_STAGE_STARTUP {
         if (old_val ^ new_val) & ZEND_JIT_DEBUG_PERSISTENT != 0 {
             if stage == ZEND_INI_STAGE_RUNTIME {
-                zend_error(
+                php_zend_helpers::c_zend_error0(
                     E_WARNING,
                     c"Some opcache.jit_debug bits cannot be changed after startup"
                         .as_ptr(),

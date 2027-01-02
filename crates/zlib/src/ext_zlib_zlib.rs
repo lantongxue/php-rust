@@ -4506,8 +4506,8 @@ fn inflate_context_create_object(
 fn inflate_context_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct InflateContext, use inflate_init() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -4579,8 +4579,8 @@ fn deflate_context_create_object(
 fn deflate_context_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct DeflateContext, use deflate_init() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -15461,9 +15461,9 @@ fn OnUpdate_zlib_output_handler(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if stage == PHP_INI_STAGE_RUNTIME && php_zend_type_core::flags_any_set(php_output_get_status(), PHP_OUTPUT_SENT) {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
             E_WARNING,
             b"Cannot change zlib.output_handler - headers already sent\0" as *const u8

@@ -2457,12 +2457,12 @@ fn redis_bless_scan_free(mut object: *mut zend_object) {
 fn redis_bless_scan_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error1(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"The \"%s\" class is reserved for internal use and cannot be manually instantiated\0"
             as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(object).ce).name).val as *mut ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
     }

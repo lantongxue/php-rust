@@ -1256,8 +1256,8 @@ pub fn zim_WeakReference___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Direct instantiation of WeakReference is not allowed, use WeakReference::create instead\0"
             as *const u8 as *const ::core::ffi::c_char,

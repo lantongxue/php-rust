@@ -2538,8 +2538,8 @@ pub extern "C" fn zend_oob_double_to_long_error(mut d: ::core::ffi::c_double) {
 
 #[no_mangle]
 pub extern "C" fn zend_nan_coerced_to_type_warning(mut type_0: uint8_t) {
-    unsafe {
-    zend_error(
+    {
+    php_zend_helpers::c_zend_error1(
         E_WARNING,
         crate::zend_type_core::nan_coerced_format().as_ptr() as *const ::core::ffi::c_char,
         zend_get_type_by_const(type_0 as ::core::ffi::c_int),
@@ -3317,8 +3317,8 @@ pub fn mul_function(
     };
     }
 fn zend_power_base_0_exponent_lt_0_error() {
-    unsafe {
-    zend_error(
+    {
+    php_zend_helpers::c_zend_error0(
         E_DEPRECATED,
         b"Power of base 0 and negative exponent is deprecated\0" as *const u8
             as *const ::core::ffi::c_char,

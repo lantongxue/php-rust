@@ -866,14 +866,14 @@ pub const MYSQLND_PS_SKIP_RESULT_W_LEN: ::core::ffi::c_int = -(1 as ::core::ffi:
 pub const MYSQLND_PS_SKIP_RESULT_STR: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 #[inline]
 fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
-    unsafe {
-    php_error_docref(
+    {
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
         b"Malformed server packet. Field length pointing after the end of packet\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    *row = ::core::ptr::null::<zend_uchar>();
+    php_zend_helpers::ptr_write_c(row, ::core::ptr::null::<zend_uchar>());
     }
 }
 #[inline]

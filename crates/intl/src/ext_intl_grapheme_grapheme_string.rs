@@ -160,8 +160,8 @@ fn parse_strpos(
     locale: &mut *mut ::core::ffi::c_char,
     locale_len: &mut usize,
 ) -> bool {
-    unsafe {
-    zend_parse_parameters(
+    {
+    php_zend_helpers::c_zend_parse_parameters7(
         num_args(execute_data),
         b"ss|lp\0".as_ptr() as *const ::core::ffi::c_char,
         haystack,

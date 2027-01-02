@@ -1892,9 +1892,9 @@ fn php_zipobj_get_zip_comment(
     }
 }
 fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) && php_zend_type_core::value_is_nonzero((*(*obj).archive).close as ::core::ffi::c_int) {
-        zend_throw_error(
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).archive.is_null()) && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(obj).archive).close as ::core::ffi::c_int) {
+        php_zend_helpers::c_zend_throw_error0(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Already being closed\0" as *const u8 as *const ::core::ffi::c_char,
         );

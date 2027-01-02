@@ -777,16 +777,16 @@ unsafe extern "C" fn do_to_zval_err(
 }
 #[no_mangle]
 pub extern "C" fn err_msg_dispose(mut err: *mut err_s) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*err).msg.is_null()) {
-        php_error_docref(
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(err).msg.is_null()) {
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
-            (*err).level,
+            php_zend_helpers::ptr_mut_c(err).level,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-            (*err).msg,
+            php_zend_helpers::ptr_mut_c(err).msg,
         );
-        if php_zend_type_core::value_is_nonzero((*err).should_free) {
-            _efree((*err).msg as *mut ::core::ffi::c_void);
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(err).should_free) {
+            _efree(php_zend_helpers::ptr_mut_c(err).msg as *mut ::core::ffi::c_void);
         }
     }
     }

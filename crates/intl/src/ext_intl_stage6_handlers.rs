@@ -662,8 +662,8 @@ pub fn zim_ResourceBundle_getIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
-    if zend_parse_parameters(
+    {
+    if php_zend_helpers::c_zend_parse_parameters0(
         num_args(execute_data),
         b"\0".as_ptr() as *const ::core::ffi::c_char,
     ) == FAILURE

@@ -898,8 +898,8 @@ fn ftp_object_create(
 fn ftp_object_get_constructor(
     mut zobj: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct FTP\\Connection, use ftp_connect() or ftp_ssl_connect() instead\0"
             as *const u8 as *const ::core::ffi::c_char,

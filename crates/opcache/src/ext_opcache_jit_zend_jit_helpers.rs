@@ -6984,9 +6984,9 @@ pub fn zend_jit_assign_op_to_typed_ref_tmp(
 /// The new reference is created before the notice,
 /// as upstream.
 pub fn zend_jit_only_vars_by_reference(arg: *mut zval) {
-    unsafe {
+    {
     help603b_zval_new_ref(arg, arg);
-    zend_error(
+    php_zend_helpers::c_zend_error0(
         HELP603B_E_NOTICE,
         c"Only variables should be passed by reference".as_ptr(),
     );
@@ -6996,9 +6996,9 @@ pub fn zend_jit_only_vars_by_reference(arg: *mut zval) {
 /// zend_jit_invalid_array_use (2679-2685).
 /// Warning should not occur on null.
 pub fn zend_jit_invalid_array_use(container: *const zval) {
-    unsafe {
+    {
     if z_type_p(container) != IS_NULL {
-        zend_error(
+        php_zend_helpers::c_zend_error1(
             E_WARNING,
             c"Cannot use %s as array".as_ptr(),
             zend_zval_type_name(container),
@@ -7009,8 +7009,8 @@ pub fn zend_jit_invalid_array_use(container: *const zval) {
 
 /// zend_jit_invalid_array_access (2687-2690).
 pub fn zend_jit_invalid_array_access(container: *mut zval) {
-    unsafe {
-    zend_error(
+    {
+    php_zend_helpers::c_zend_error1(
         E_WARNING,
         c"Trying to access array offset on %s".as_ptr(),
         zend_zval_value_name(container),
@@ -7032,8 +7032,8 @@ pub fn zend_jit_invalid_property_read(
     container: *mut zval,
     property_name: *const c_char,
 ) {
-    unsafe {
-    zend_error(
+    {
+    php_zend_helpers::c_zend_error2(
         E_WARNING,
         c"Attempt to read property \"%s\" on %s".as_ptr(),
         property_name,

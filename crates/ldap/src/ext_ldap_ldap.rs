@@ -1332,8 +1332,8 @@ fn ldap_link_create_object(
 fn ldap_link_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct LDAP\\Connection, use ldap_connect() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1383,8 +1383,8 @@ fn ldap_result_create_object(
 fn ldap_result_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct LDAP\\Result, use the dedicated functions instead\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -1430,8 +1430,8 @@ fn ldap_result_entry_create_object(
 fn ldap_result_entry_get_constructor(
     mut obj: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct LDAP\\ResultEntry, use the dedicated functions instead\0"
             as *const u8 as *const ::core::ffi::c_char,

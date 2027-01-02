@@ -2895,8 +2895,8 @@ pub fn php_libxml_issue_error(
     mut level: ::core::ffi::c_int,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*libxml_globals.as_ptr()).error_list.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(libxml_globals.as_ptr()).error_list.is_null()) {
         php_list_set_error_structure(
             ::core::ptr::null_mut::<xmlError>(),
             msg,
@@ -2904,7 +2904,7 @@ pub fn php_libxml_issue_error(
             0 as ::core::ffi::c_int,
         );
     } else {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
             level,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,

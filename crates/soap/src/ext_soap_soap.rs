@@ -1408,8 +1408,8 @@ fn soap_url_object_free(mut obj: *mut zend_object) {
 fn soap_url_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Soap\\Url\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -1465,8 +1465,8 @@ fn soap_sdl_object_free(mut obj: *mut zend_object) {
 fn soap_sdl_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Soap\\Sdl\0" as *const u8
             as *const ::core::ffi::c_char,

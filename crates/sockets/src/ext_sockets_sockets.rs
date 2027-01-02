@@ -824,8 +824,8 @@ fn socket_create_object(
 fn socket_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Socket, use socket_create() instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -910,8 +910,8 @@ fn address_info_create_object(
 fn address_info_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct AddressInfo, use socket_addrinfo_lookup() instead\0"
             as *const u8 as *const ::core::ffi::c_char,

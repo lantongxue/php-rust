@@ -2801,13 +2801,13 @@ fn zend_throw_auto_init_in_ref_error(mut prop: *const zend_property_info) {
 fn zend_throw_access_uninit_prop_by_ref_error(
     mut prop: *const zend_property_info,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot access uninitialized non-nullable property %s::$%s by reference\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop).name),
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop).name),
     );
     }
 }
@@ -3174,8 +3174,8 @@ pub fn zend_readonly_property_modification_error_ex(
     mut class_name: *const ::core::ffi::c_char,
     mut prop_name: *const ::core::ffi::c_char,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot modify readonly property %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
         class_name,
@@ -3187,13 +3187,13 @@ pub fn zend_readonly_property_modification_error_ex(
 pub extern "C" fn zend_readonly_property_indirect_modification_error(
     mut info: *const zend_property_info,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot indirectly modify readonly property %s::$%s\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*(*info).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*info).name),
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(info).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(info).name),
     );
     }
 }
@@ -3209,13 +3209,13 @@ pub fn zend_invalid_class_constant_type_error(type_0: uint8_t) {
 pub fn zend_object_released_while_assigning_to_property_error(
     mut info: *const zend_property_info,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Object was released while assigning to property %s::$%s\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*(*info).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*info).name),
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(info).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(info).name),
     );
     }
 }
@@ -4031,11 +4031,11 @@ pub fn zend_verify_class_constant_type(
 }
 #[inline(never)]
 fn zend_use_object_as_array(mut object: *const zend_object) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error1(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot use object of type %s as array\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(object).ce).name).val as *mut ::core::ffi::c_char,
     );
     }
 }
@@ -4974,8 +4974,8 @@ pub fn zend_use_of_deprecated_trait(
 }
 #[no_mangle]
 pub extern "C" fn zend_false_to_array_deprecated() {
-    unsafe {
-    zend_error(
+    {
+    php_zend_helpers::c_zend_error0(
         E_DEPRECATED,
         b"Automatic conversion of false to array is deprecated\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -5950,8 +5950,8 @@ fn zend_get_target_symbol_table(
 }
 #[inline(never)]
 fn zend_undefined_offset(mut lval: zend_long) {
-    unsafe {
-    zend_error(
+    {
+    php_zend_helpers::c_zend_error1(
         E_WARNING,
         crate::zend_type_core::undefined_key_literal(false)
             .as_ptr() as *const ::core::ffi::c_char,
@@ -6044,12 +6044,12 @@ pub extern "C" fn zend_undefined_method(
     mut ce: *const zend_class_entry,
     mut method: *const zend_string,
 ) {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error2(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Call to undefined method %s::%s()\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        &raw const (*method).val as *const ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
+        &raw const php_zend_helpers::ptr_mut_c(method).val as *const ::core::ffi::c_char,
     );
     }
 }
@@ -6119,8 +6119,8 @@ pub fn zend_param_must_be_ref(
 }
 #[inline(never)]
 fn zend_use_scalar_as_array() {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot use a scalar value as an array\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -6128,8 +6128,8 @@ fn zend_use_scalar_as_array() {
 }
 #[inline(never)]
 pub fn zend_cannot_add_element() {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot add element to the array as the next element is already occupied\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -6150,8 +6150,8 @@ pub extern "C" fn zend_use_resource_as_offset(mut dim: *const zval) {
 }
 #[inline(never)]
 fn zend_use_new_element_for_string() {
-    unsafe {
-    zend_throw_error(
+    {
+    php_zend_helpers::c_zend_throw_error0(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"[] operator not supported for strings\0" as *const u8 as *const ::core::ffi::c_char,
     );

@@ -1714,12 +1714,12 @@ pub fn msgpack_convert_template(
     mut tpl: *mut zval,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     match zval_get_type(tpl) as ::core::ffi::c_int {
         IS_ARRAY => return msgpack_convert_array(return_value, tpl, value),
         IS_STRING | IS_OBJECT => return msgpack_convert_object(return_value, tpl, value),
         _ => {
-            zend_error(
+            php_zend_helpers::c_zend_error1(
                 E_ERROR,
                 b"[msgpack] (%s) Template type is unsupported\0" as *const u8
                     as *const ::core::ffi::c_char,
