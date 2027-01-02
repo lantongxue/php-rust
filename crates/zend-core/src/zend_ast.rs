@@ -98,7 +98,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

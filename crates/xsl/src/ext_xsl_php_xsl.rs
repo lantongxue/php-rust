@@ -94,7 +94,7 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub struct _xsltCompMatch {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn xsltFreeStylesheet(style: xsltStylesheetPtr);
     static mut xsltMaxDepth: ::core::ffi::c_int;
     static mut xsltMaxVars: ::core::ffi::c_int;

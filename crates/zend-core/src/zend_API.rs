@@ -4,8 +4,8 @@ use crate::zend_operators::zend_incompatible_double_to_long_error;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-    fn fast_registration() -> bool;
+unsafe extern "C" {
+    safe fn fast_registration() -> bool;
 }
 use crate::zend::zend_flf_handlers;
 use crate::zend::zend_flf_functions;
@@ -174,7 +174,7 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // for the pointer-only uses in this translation).
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
-extern "C" {
+unsafe extern "C" {
 
 
 

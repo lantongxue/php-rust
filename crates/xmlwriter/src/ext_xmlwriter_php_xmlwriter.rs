@@ -9,7 +9,7 @@ pub struct _xmlTextWriter {
 }
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
-extern "C" {
+unsafe extern "C" {
     fn xmlOutputBufferCreateIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,

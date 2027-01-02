@@ -91,8 +91,8 @@ pub struct _xsltSecurityPrefs {
     _private: [u8; 0],
 }
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
-    fn php_dom_xpath_callbacks_update_single_method_handler(
+unsafe extern "C" {
+    safe fn php_dom_xpath_callbacks_update_single_method_handler(
         registry: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathContextPtr,
         ns: *mut zend_string,
@@ -101,7 +101,7 @@ extern "C" {
         name_validation: php_dom_xpath_callback_name_validation,
         register_func: php_dom_xpath_callbacks_register_func_ctx,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_update_method_handler(
+    safe fn php_dom_xpath_callbacks_update_method_handler(
         registry: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathContextPtr,
         ns: *mut zend_string,
@@ -110,7 +110,7 @@ extern "C" {
         name_validation: php_dom_xpath_callback_name_validation,
         register_func: php_dom_xpath_callbacks_register_func_ctx,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_php_ns(
+    safe fn php_dom_xpath_callbacks_call_php_ns(
         xpath_callbacks: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathParserContextPtr,
         num_args: ::core::ffi::c_int,
@@ -118,7 +118,7 @@ extern "C" {
         intern: *mut dom_object,
         proxy_factory: php_dom_xpath_callbacks_proxy_factory,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_custom_ns(
+    safe fn php_dom_xpath_callbacks_call_custom_ns(
         xpath_callbacks: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathParserContextPtr,
         num_args: ::core::ffi::c_int,
@@ -127,12 +127,12 @@ extern "C" {
         proxy_factory: php_dom_xpath_callbacks_proxy_factory,
     ) -> zend_result;
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_ns_is_fast(
+    safe fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn xsl_free_sheet(intern: *mut xsl_object);
-    fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
+    safe fn xsl_free_sheet(intern: *mut xsl_object);
+    safe fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
     fn xsltParseStylesheetDoc(doc: xmlDocPtr) -> xsltStylesheetPtr;
     fn xsltNewSecurityPrefs() -> xsltSecurityPrefsPtr;
     fn xsltFreeSecurityPrefs(sec: xsltSecurityPrefsPtr);

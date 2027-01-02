@@ -68,7 +68,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
     static mut zend_random_bytes_insecure: php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()>;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,

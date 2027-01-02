@@ -3,20 +3,20 @@ use crate::zend_variables::zval_ptr_dtor;
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
-extern "C" {
-    fn scdf_init(
+unsafe extern "C" {
+    safe fn scdf_init(
         ctx: *mut zend_optimizer_ctx,
         scdf: *mut scdf_ctx,
         op_array: *mut zend_op_array,
         ssa: *mut zend_ssa,
     );
-    fn scdf_mark_edge_feasible(
+    safe fn scdf_mark_edge_feasible(
         scdf: *mut scdf_ctx,
         from: ::core::ffi::c_int,
         to: ::core::ffi::c_int,
     );
-    fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
-    fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
+    safe fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
+    safe fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
 }
 use crate::zend::zend_flf_functions;
 use php_zend_helpers::sys::{stderr};
@@ -97,7 +97,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

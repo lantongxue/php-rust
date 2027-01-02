@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
-extern "C" {
+unsafe extern "C" {
 }
 use crate::zend_compile::zend_create_member_string;
 use crate::zend_string::zend_string_concat2;

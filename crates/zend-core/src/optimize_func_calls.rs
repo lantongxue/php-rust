@@ -1,7 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
+unsafe extern "C" {
 }
 use crate::zend_compile::zend_get_call_op;
 use crate::zend_optimizer::zend_optimizer_convert_to_free_op1;

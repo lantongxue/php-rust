@@ -186,7 +186,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
+unsafe extern "C" {
     fn strncat(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -197,24 +197,24 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __buflen: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_get_compiled_filename() -> *mut zend_string;
-    fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_is_compiling() -> bool;
-    fn zend_register_auto_global(
+    safe fn zend_get_compiled_filename() -> *mut zend_string;
+    safe fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
+    safe fn zend_is_compiling() -> bool;
+    safe fn zend_register_auto_global(
         name: *mut zend_string,
         jit: bool,
         auto_global_callback: zend_auto_global_callback,
     ) -> zend_result;
-    fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    fn gc_enable(enable: bool) -> bool;
-    fn gc_enabled() -> bool;
+    safe fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
+    safe fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
+    safe fn gc_enable(enable: bool) -> bool;
+    safe fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
     static mut language_scanner_globals: zend_php_scanner_globals;
-    fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
+    safe fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
 
-    fn zend_is_executing() -> bool;
-    fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
+    safe fn zend_is_executing() -> bool;
+    safe fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
