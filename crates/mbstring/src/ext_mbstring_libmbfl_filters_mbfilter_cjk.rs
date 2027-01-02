@@ -6220,28 +6220,28 @@ fn mbfl_filt_conv_any_jis_flush(
 fn mbfl_filt_conv_wchar_cp50220_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut mode: ::core::ffi::c_int = MBFL_HAN2ZEN_KATAKANA | MBFL_HAN2ZEN_GLUE;
-    if php_zend_type_core::value_is_nonzero((*filter).cache) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(filter).cache) {
         let mut s: ::core::ffi::c_int = mb_convert_kana_codepoint(
-            (*filter).cache as uint32_t,
+            php_zend_helpers::ptr_mut_c(filter).cache as uint32_t,
             0 as uint32_t,
             ::core::ptr::null_mut::<bool>(),
             ::core::ptr::null_mut::<uint32_t>(),
             mode as ::core::ffi::c_uint,
         ) as ::core::ffi::c_int;
-        (*filter).filter_function = Some(
+        php_zend_helpers::ptr_mut_c(filter).filter_function = Some(
             mbfl_filt_conv_wchar_cp50221
                ,
         )
            ;
         mbfl_filt_conv_wchar_cp50221(s, filter);
-        (*filter).filter_function = Some(
+        php_zend_helpers::ptr_mut_c(filter).filter_function = Some(
             mbfl_filt_conv_wchar_cp50220
                ,
         )
            ;
-        (*filter).cache = 0 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut_c(filter).cache = 0 as ::core::ffi::c_int;
     }
     return mbfl_filt_conv_any_jis_flush(filter);
     }
