@@ -1,18 +1,18 @@
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_free;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_realloc;
-extern "C" {
-    fn lxb_encoding_encode_utf_8_single(
+unsafe extern "C" {
+    safe fn lxb_encoding_encode_utf_8_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_decode_valid_utf_8_single(
+    safe fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_utf_8_length(data: lxb_char_t) -> uint8_t;
+    safe fn lxb_encoding_decode_utf_8_length(data: lxb_char_t) -> uint8_t;
 
 
 
