@@ -59,8 +59,8 @@ pub extern "C" fn hash_si_ptr_init(
 }
 #[no_mangle]
 pub extern "C" fn hash_si_ptr_deinit(mut h: *mut hash_si_ptr) {
-    unsafe {
-    _efree((*h).data as *mut ::core::ffi::c_void);
+    {
+    _efree(php_zend_helpers::ptr_mut_c(h).data as *mut ::core::ffi::c_void);
     }
 }
 #[inline]

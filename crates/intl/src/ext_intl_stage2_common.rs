@@ -219,7 +219,7 @@ pub fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
 }
 /// zend_string_efree
 pub fn zend_string_efree(s: *mut zend_string) {
-    unsafe {
+    {
     _efree(s as *mut ::core::ffi::c_void);
     }
 }
@@ -298,9 +298,9 @@ pub fn retval_empty_string(rv: *mut zval) {
     }
 }
 pub fn array_init(rv: *mut zval) {
-    unsafe {
-    (*rv).value.arr = _zend_new_array(0);
-    (*rv).u1 = IS_ARRAY_EX;
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(rv).value.arr, _zend_new_array(0));
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(rv).u1, IS_ARRAY_EX);
     }
 }
 pub fn retval_empty_array(rv: *mut zval) {
@@ -325,7 +325,7 @@ pub fn add_assoc_str(
     key: *const ::core::ffi::c_char,
     value: *mut zend_string,
 ) {
-    unsafe {
+    {
     add_assoc_str_ex(arg, key, libc_strlen(key), value);
     }
 }
@@ -526,7 +526,7 @@ pub fn zend_try_array_init(zv: *mut zval) -> *mut zval {
 /// INTL_CHECK_LOCALE_LEN: returns true if too long (error set,
 /// caller RETURN_NULLs). INTL_MAX_LOCALE_LEN = 156.
 pub fn intl_check_locale_len(locale_len: usize) -> bool {
-    unsafe {
+    {
     if locale_len > 156 {
         intl_error_set(
             ::core::ptr::null_mut(),

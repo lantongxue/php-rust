@@ -3791,7 +3791,7 @@ pub fn zim_HashContext___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         zend_ce_error.get(),
         b"Illegal call to private/final constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3830,7 +3830,7 @@ fn php_hashcontext_dtor(mut obj: *mut zend_object) {
     }
 }
 fn php_hashcontext_free(mut obj: *mut zend_object) {
-    unsafe {
+    {
     php_hashcontext_dtor(obj);
     zend_object_std_dtor(obj);
     }
@@ -4424,7 +4424,7 @@ pub fn zm_shutdown_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_hash_destroy(php_hash_hashtable.as_ptr());
     return SUCCESS;
     }

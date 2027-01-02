@@ -52,7 +52,7 @@ unsafe extern "C" {
 
 // php_intl_idn_check_status
 fn php_intl_idn_check_status(err: UErrorCode, msg: &[u8]) -> i32 {
-    unsafe {
+    {
     intl_error_set_code(::core::ptr::null_mut(), err);
     if err > U_ZERO_ERROR {
         intl_error_set_custom_msg(

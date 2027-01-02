@@ -9240,7 +9240,7 @@ fn igbinary_zend_hash_add_or_find(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_hash_lookup(ht, key as *mut zend_string) as *mut zval;
     }
 }
@@ -9249,7 +9249,7 @@ fn igbinary_zend_hash_index_add_or_find(
     mut ht: *mut HashTable,
     mut key: zend_long,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_hash_index_lookup(ht, key as zend_ulong) as *mut zval;
     }
 }

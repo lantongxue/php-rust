@@ -29,8 +29,8 @@ static COLLATOR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php
 });
 
 fn collator_objects_free(object: *mut ::core::ffi::c_void) {
-    unsafe {
-    let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    {
+    let co = (object as *mut u8).wrapping_sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(co));
     collator_object_destroy(co);
     }

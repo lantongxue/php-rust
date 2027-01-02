@@ -255,14 +255,14 @@ pub fn add_deprecated_since_83(class_const: *mut ::core::ffi::c_void) {
 /// intl_error_reset(NULL) + INTL_METHOD_INIT_VARS prologue is
 /// done by callers; this resets the global error.
 pub fn reset_global_error() {
-    unsafe {
+    {
     intl_error_reset(::core::ptr::null_mut());
     }
 }
 
 /// eumalloc(n): safe_emalloc(n, sizeof(UChar), 0)
 pub fn eumalloc(n: i32) -> *mut u16 {
-    unsafe {
+    {
     _safe_emalloc(n as usize, 2, 0) as *mut u16
     }
 }

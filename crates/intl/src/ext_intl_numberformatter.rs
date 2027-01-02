@@ -213,8 +213,8 @@ fn formatter_data_free(nfo: *mut intl_object_layout) {
     }
 }
 fn numberformatter_object_free(object: *mut ::core::ffi::c_void) {
-    unsafe {
-    let nfo = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    {
+    let nfo = (object as *mut u8).wrapping_sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(nfo));
     formatter_data_free(nfo);
     }

@@ -597,7 +597,7 @@ pub extern "C" fn intl_error_set(
     mut code: UErrorCode,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     intl_error_set_code(err, code);
     intl_error_set_custom_msg(err, msg);
     }
@@ -608,7 +608,7 @@ pub extern "C" fn intl_errors_set(
     mut code: UErrorCode,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     intl_errors_set_code(err, code);
     intl_errors_set_custom_msg(err, msg);
     }

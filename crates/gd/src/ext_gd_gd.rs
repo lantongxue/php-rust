@@ -20644,7 +20644,7 @@ fn _php_image_output_putbuf(
     }
 }
 fn _php_image_output_ctxfree(mut ctx: *mut gdIOCtx) {
-    unsafe {
+    {
     _efree(ctx as *mut ::core::ffi::c_void);
     }
 }
@@ -20691,10 +20691,10 @@ fn _php_image_stream_putbuf(
     }
 }
 fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
-        (*ctx).data = NULL_0;
+        php_zend_helpers::ptr_mut_c(ctx).data = NULL_0;
     }
     _efree(ctx as *mut ::core::ffi::c_void);
     }

@@ -287,8 +287,8 @@ fn msgformat_data_free(mfo: *mut msg_object_layout) {
 // ---- msgformat_class.cpp ----
 
 fn messageformatter_object_free(object: *mut ::core::ffi::c_void) {
-    unsafe {
-    let mfo = (object as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout;
+    {
+    let mfo = (object as *mut u8).wrapping_sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout;
     zend_object_std_dtor(object);
     msgformat_data_free(mfo);
     }

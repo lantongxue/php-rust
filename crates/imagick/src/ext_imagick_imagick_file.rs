@@ -428,7 +428,7 @@ fn php_imagick_is_virtual_format(
 fn php_imagick_is_url(
     mut filename: *const ::core::ffi::c_char,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut path_for_open: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -537,10 +537,10 @@ pub extern "C" fn php_imagick_file_init(
 }
 #[no_mangle]
 pub extern "C" fn php_imagick_file_deinit(mut file: *mut php_imagick_file_t) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*file).absolute_path.is_null()) {
-        _efree((*file).absolute_path as *mut ::core::ffi::c_void);
-        (*file).absolute_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(file).absolute_path.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(file).absolute_path as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(file).absolute_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     }
 }

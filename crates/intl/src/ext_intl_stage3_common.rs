@@ -312,7 +312,7 @@ pub fn register_internal_class(
 }
 
 pub fn declare_long_const(ce: *mut zend_class_entry, name: &[u8], value: i64) {
-    unsafe {
+    {
     let mut const_value = zval {
         value: zend_value { lval: value },
         u1: IS_LONG,
@@ -444,10 +444,10 @@ pub fn zval_get_string(op: *mut zval) -> *mut zend_string {
 }
 /// array_init_size(zv, size)
 pub fn array_init_size(rv: *mut zval, size: u32) {
-    unsafe {
-    (*rv).value.arr = _zend_new_array(size);
-    (*rv).u1 = IS_ARRAY_EX;
-    (*rv).u2 = 0;
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(rv).value.arr, _zend_new_array(size));
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(rv).u1, IS_ARRAY_EX);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(rv).u2, 0);
     }
 }
 /// Hash bucket iteration with key (ZEND_HASH_FOREACH_KEY_VAL):

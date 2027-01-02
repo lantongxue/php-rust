@@ -201,7 +201,7 @@ fn find_offset(list: &[&[u8]], key: *const ::core::ffi::c_char) -> i16 {
 
 // getPreferredTag
 fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     let gr_offset = find_offset(LOC_GRANDFATHERED, gf_tag);
     if php_zend_type_core::value_is_negative(gr_offset) {
         return ::core::ptr::null_mut();
@@ -887,7 +887,7 @@ fn append_multiple_key_values(
 
 // handleAppendResult
 fn handle_append_result(result: i32) -> bool {
-    unsafe {
+    {
     intl_error_reset(::core::ptr::null_mut());
     if result == FAILURE {
         intl_error_set(
