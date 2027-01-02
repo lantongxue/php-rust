@@ -27,8 +27,8 @@ pub fn php_dom_follow_spec_doc_ref(
 }
 
 pub fn php_dom_follow_spec_intern(mut intern: *const dom_object) -> bool {
-    unsafe {
-    return php_dom_follow_spec_doc_ref((*intern).document);
+    {
+    return php_dom_follow_spec_doc_ref(php_zend_helpers::ptr_mut_c(intern).document);
     }
 }
 
@@ -152,9 +152,9 @@ pub fn php_dom_get_private_data(
 pub fn php_libxml_node_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_libxml_node_object {
-    unsafe {
+    {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-((*(*obj).handlers).offset as isize)) as *mut php_libxml_node_object;
+        .wrapping_offset(-(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(obj).handlers).offset as isize)) as *mut php_libxml_node_object;
     }
 }
 

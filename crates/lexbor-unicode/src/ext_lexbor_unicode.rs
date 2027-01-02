@@ -1301,10 +1301,10 @@ pub fn lxb_unicode_composition_cp(
 pub fn lxb_unicode_normalization_entry(
     mut entry: *const lxb_unicode_entry_t,
 ) -> *const lxb_unicode_normalization_entry_t {
-    unsafe {
+    {
     return (&raw const lxb_unicode_normalization_entries
         as *const lxb_unicode_normalization_entry_t)
-        .offset((*entry).normalization as isize)
+        .wrapping_offset(php_zend_helpers::ptr_mut_c(entry).normalization as isize)
         as *const lxb_unicode_normalization_entry_t;
     }
 }
@@ -1362,9 +1362,9 @@ pub fn lxb_unicode_full_compatibility(
 pub fn lxb_unicode_idna_entry(
     mut entry: *const lxb_unicode_entry_t,
 ) -> *const lxb_unicode_idna_entry_t {
-    unsafe {
+    {
     return (&raw const lxb_unicode_idna_entries as *const lxb_unicode_idna_entry_t)
-        .offset((*entry).idna as isize) as *const lxb_unicode_idna_entry_t;
+        .wrapping_offset(php_zend_helpers::ptr_mut_c(entry).idna as isize) as *const lxb_unicode_idna_entry_t;
     }
 }
 #[no_mangle]

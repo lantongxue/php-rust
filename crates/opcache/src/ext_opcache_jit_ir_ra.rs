@@ -4142,9 +4142,9 @@ fn ir_add_to_unhandled_spill(
 }
 
 fn scratch_regset_of(mut ctx: *mut ir_ctx) -> ir_regset {
-    unsafe {
-    let data = (*ctx).data as *mut ir_reg_alloc_data;
-    ir_scratch_regset[((*(*data).cc).scratch_reg - IR_REG_NUM) as usize]
+    {
+    let data = php_zend_helpers::ptr_mut_c(ctx).data as *mut ir_reg_alloc_data;
+    ir_scratch_regset[(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(data).cc).scratch_reg - IR_REG_NUM) as usize]
     }
 }
 

@@ -452,8 +452,8 @@ fn phpdbg_command_name(
 pub extern "C" fn phpdbg_get_param_type(
     mut param: *const phpdbg_param_t,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    match (*param).type_0 as ::core::ffi::c_uint {
+    {
+    match php_zend_helpers::ptr_mut_c(param).type_0 as ::core::ffi::c_uint {
         9 => return b"stack\0" as *const u8 as *const ::core::ffi::c_char,
         0 => return b"empty\0" as *const u8 as *const ::core::ffi::c_char,
         1 => return b"address\0" as *const u8 as *const ::core::ffi::c_char,

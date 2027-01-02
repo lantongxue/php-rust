@@ -301,9 +301,9 @@ use php_zend_helpers::zend_string_realloc;
 pub(crate) fn php_dom_get_content_or_empty(
     mut node: *const xmlNode,
 ) -> *const xmlChar {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
-        (*node).content
+    {
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(node).content.is_null()) {
+        php_zend_helpers::ptr_mut_c(node).content
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar
     };

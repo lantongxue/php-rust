@@ -2661,8 +2661,8 @@ pub fn dom_get_doc_classmap(
 pub fn dom_get_strict_error(
     mut document: *mut php_libxml_ref_obj,
 ) -> bool {
-    unsafe {
-    return (*dom_get_doc_props_read_only(document)).stricterror;
+    {
+    return php_zend_helpers::ptr_mut_c(dom_get_doc_props_read_only(document)).stricterror;
     }
 }
 pub fn dom_object_get_node(mut obj: *mut dom_object) -> xmlNodePtr {

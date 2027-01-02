@@ -841,8 +841,8 @@ pub fn clear_stack_ref(mut stack: *mut zend_jit_trace_stack, slot: u32) {
     php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = 0;
     }
 pub fn stack_ref(mut stack: *const zend_jit_trace_stack, slot: u32) -> ir_ref {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).ref_
+    {
+    php_zend_helpers::ptr_mut_c(stack.wrapping_add(slot as usize)).ref_
     }
 }
 pub fn set_stack_ref(mut stack: *mut zend_jit_trace_stack, slot: u32, ref_: ir_ref) {
@@ -859,28 +859,28 @@ pub fn set_stack_ref_ex(
     php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = flags;
     }
 pub fn stack_info(mut stack: *const zend_jit_trace_stack, slot: u32) -> u32 {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).info()
+    {
+    php_zend_helpers::ptr_mut_c(stack.wrapping_add(slot as usize)).info()
     }
 }
 pub fn stack_type(stack: *const zend_jit_trace_stack, slot: u32) -> u8 {
-    unsafe {
-    (*stack.add(slot as usize)).type_
+    {
+    php_zend_helpers::ptr_mut_c(stack.wrapping_add(slot as usize)).type_
     }
 }
 pub fn stack_mem_type(mut stack: *const zend_jit_trace_stack, slot: u32) -> u8 {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).mem_type
+    {
+    php_zend_helpers::ptr_mut_c(stack.wrapping_add(slot as usize)).mem_type
     }
 }
 pub fn stack_reg(stack: *const zend_jit_trace_stack, slot: u32) -> i8 {
-    unsafe {
-    (*stack.add(slot as usize)).reg
+    {
+    php_zend_helpers::ptr_mut_c(stack.wrapping_add(slot as usize)).reg
     }
 }
 pub fn stack_flags(mut stack: *const zend_jit_trace_stack, slot: u32) -> u8 {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).flags
+    {
+    php_zend_helpers::ptr_mut_c(stack.wrapping_add(slot as usize)).flags
     }
 }
 pub fn set_stack_info(mut stack: *mut zend_jit_trace_stack, slot: u32, info: u32) {
@@ -2842,9 +2842,9 @@ pub fn jit_z_ptr_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
 }
 
 pub fn jit_z_ptr(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> ir_ref {
-    unsafe {
+    {
     if z_mode(addr) == IS_CONST_ZVAL {
-        jit_const_addr(jit, (*z_zv(addr)).value.ptr as usize)
+        jit_const_addr(jit, php_zend_helpers::ptr_read(&raw const php_zend_helpers::ptr_mut_c(z_zv(addr)).value.ptr) as usize)
     } else {
         let a = jit_zval_addr(jit, addr);
         jit_z_ptr_ref(jit, a)
@@ -12793,9 +12793,9 @@ pub const MAY_BE_ARRAY_OF_ANY: u32 = MAY_BE_ANY << 10;
 
 // get_ssa_var_info (zend_inference.h:161-168).
 pub fn get_ssa_var_info(ssa: *const zend_ssa, ssa_var_num: c_int) -> u32 {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && php_zend_type_core::value_is_nonnegative(ssa_var_num) {
-        (*(*ssa).var_info.add(ssa_var_num as usize)).type_
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ssa).var_info.is_null()) && php_zend_type_core::value_is_nonnegative(ssa_var_num) {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(ssa_var_num as usize)).type_
     } else {
         MAY_BE_UNDEF
             | MAY_BE_RC1
@@ -45889,13 +45889,13 @@ fn jit_op_range(
     ssa: *const zend_ssa,
     ssa_use: c_int,
 ) -> *mut zend_ssa_range {
-    unsafe {
-    if type_ & (IS_TMP_VAR | IS_VAR | IS_CV) != 0
-        && php_zend_type_core::ptr_is_present((*ssa).var_info.is_null())
-        && php_zend_type_core::value_is_nonnegative(ssa_use)
-        && ssa_var_info_has_range((*ssa).var_info.add(ssa_use as usize))
     {
-        ssa_var_info_range((*ssa).var_info.add(ssa_use as usize))
+    if type_ & (IS_TMP_VAR | IS_VAR | IS_CV) != 0
+        && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ssa).var_info.is_null())
+        && php_zend_type_core::value_is_nonnegative(ssa_use)
+        && ssa_var_info_has_range(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(ssa_use as usize))
+    {
+        ssa_var_info_range(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(ssa_use as usize))
     } else {
         ::core::ptr::null_mut()
     }
@@ -46392,27 +46392,27 @@ fn op_reg_addr(
 pub fn zend_jit_may_be_polymorphic_call(
     opline: *const zend_op,
 ) -> bool {
-    unsafe {
-    if (*opline).opcode == ZEND_INIT_FCALL
-        || (*opline).opcode == ZEND_INIT_FCALL_BY_NAME
-        || (*opline).opcode == ZEND_INIT_NS_FCALL_BY_NAME
-        || (*opline).opcode
+    {
+    if php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_INIT_FCALL
+        || php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_INIT_FCALL_BY_NAME
+        || php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_INIT_NS_FCALL_BY_NAME
+        || php_zend_helpers::ptr_mut_c(opline).opcode
             == ZEND_INIT_PARENT_PROPERTY_HOOK_CALL
     {
         false
-    } else if (*opline).opcode == ZEND_INIT_METHOD_CALL
-        || (*opline).opcode == ZEND_INIT_DYNAMIC_CALL
+    } else if php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_INIT_METHOD_CALL
+        || php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_INIT_DYNAMIC_CALL
     {
         true
-    } else if (*opline).opcode
+    } else if php_zend_helpers::ptr_mut_c(opline).opcode
         == ZEND_INIT_STATIC_METHOD_CALL
     {
-        (*opline).op1_type != IS_CONST
-            || (*opline).op2_type != IS_CONST
-    } else if (*opline).opcode == ZEND_INIT_USER_CALL {
-        (*opline).op2_type != IS_CONST
-    } else if (*opline).opcode == ZEND_NEW {
-        (*opline).op1_type != IS_CONST
+        php_zend_helpers::ptr_mut_c(opline).op1_type != IS_CONST
+            || php_zend_helpers::ptr_mut_c(opline).op2_type != IS_CONST
+    } else if php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_INIT_USER_CALL {
+        php_zend_helpers::ptr_mut_c(opline).op2_type != IS_CONST
+    } else if php_zend_helpers::ptr_mut_c(opline).opcode == ZEND_NEW {
+        php_zend_helpers::ptr_mut_c(opline).op1_type != IS_CONST
     } else {
         unreachable!()
     }
@@ -46589,15 +46589,15 @@ pub fn ssa_op1_has_range(
     opline: *const zend_op,
     ssa_op: *const zend_ssa_op,
 ) -> bool {
-    unsafe {
-    if (*opline).op1_type == IS_CONST {
-        let zv = rt_constant(opline, (*opline).op1);
+    {
+    if php_zend_helpers::ptr_mut_c(opline).op1_type == IS_CONST {
+        let zv = rt_constant(opline, php_zend_helpers::ptr_mut_c(opline).op1);
         z_type_p(zv) == IS_LONG
     } else {
-        (*opline).op1_type != IS_UNUSED
-            && php_zend_type_core::ptr_is_present((*ssa).var_info.is_null())
-            && php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use)
-            && ssa_var_info_has_range((*ssa).var_info.add((*ssa_op).op1_use as usize))
+        php_zend_helpers::ptr_mut_c(opline).op1_type != IS_UNUSED
+            && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ssa).var_info.is_null())
+            && php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use)
+            && ssa_var_info_has_range(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize))
     }
     }
 }
@@ -46607,15 +46607,15 @@ pub fn ssa_op2_has_range(
     opline: *const zend_op,
     ssa_op: *const zend_ssa_op,
 ) -> bool {
-    unsafe {
-    if (*opline).op2_type == IS_CONST {
-        let zv = rt_constant(opline, (*opline).op2);
+    {
+    if php_zend_helpers::ptr_mut_c(opline).op2_type == IS_CONST {
+        let zv = rt_constant(opline, php_zend_helpers::ptr_mut_c(opline).op2);
         z_type_p(zv) == IS_LONG
     } else {
-        (*opline).op2_type != IS_UNUSED
-            && php_zend_type_core::ptr_is_present((*ssa).var_info.is_null())
-            && php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use)
-            && ssa_var_info_has_range((*ssa).var_info.add((*ssa_op).op2_use as usize))
+        php_zend_helpers::ptr_mut_c(opline).op2_type != IS_UNUSED
+            && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ssa).var_info.is_null())
+            && php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use)
+            && ssa_var_info_has_range(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize))
     }
     }
 }
@@ -57393,14 +57393,14 @@ fn trace_rec_level(mut trace: *const zend_jit_trace_rec) -> u8 {
 // atomic acquire loads of the tagged
 // uintptr_t slots.
 fn zend_accel_hash_load_entry(ptr: *const usize) -> *mut c_void {
-    unsafe {
-    (*(ptr as *const ::core::sync::atomic::AtomicUsize))
+    {
+    php_zend_helpers::ptr_mut_c((ptr as *const ::core::sync::atomic::AtomicUsize))
         .load(::core::sync::atomic::Ordering::Acquire) as *mut c_void
     }
 }
 fn zend_accel_hash_direct_data(entry: *const c_void) -> *mut c_void {
-    unsafe {
-    let data = (*((entry as *const u8).add(ACCEL_HASH_ENTRY_DATA_OFFSET)
+    {
+    let data = php_zend_helpers::ptr_mut_c(((entry as *const u8).wrapping_add(ACCEL_HASH_ENTRY_DATA_OFFSET)
         as *const ::core::sync::atomic::AtomicUsize))
         .load(::core::sync::atomic::Ordering::Acquire);
     if php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT) {
@@ -61374,8 +61374,8 @@ pub fn zend_jit_trace_exit(
 pub fn zend_jit_trace_supported(
     opline: *const zend_op,
 ) -> u8 {
-    unsafe {
-    match (*opline).opcode {
+    {
+    match php_zend_helpers::ptr_mut_c(opline).opcode {
         ZEND_CATCH | ZEND_FAST_CALL | ZEND_FAST_RET => {
             ZEND_JIT_TRACE_UNSUPPORTED
         }
@@ -62111,8 +62111,8 @@ pub fn zend_jit_hash(ptr: *const c_void) -> zend_long {
 pub fn zend_jit_op_array_hash(
     op_array: *const zend_op_array,
 ) -> zend_long {
-    unsafe {
-    zend_jit_hash((*op_array).opcodes as *const c_void)
+    {
+    zend_jit_hash(php_zend_helpers::ptr_mut_c(op_array).opcodes as *const c_void)
     }
 }
 

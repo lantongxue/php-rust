@@ -3163,10 +3163,10 @@ pub fn zend_match_unhandled_error(mut value: *const zval) {
 pub extern "C" fn zend_readonly_property_modification_error(
     mut info: *const zend_property_info,
 ) {
-    unsafe {
+    {
     zend_readonly_property_modification_error_ex(
-        &raw mut (*(*(*info).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*info).name),
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(info).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(info).name),
     );
     }
 }
@@ -3494,7 +3494,7 @@ pub extern "C" fn zend_verify_property_type(
     mut property: *mut zval,
     mut strict: bool,
 ) -> bool {
-    unsafe {
+    {
     return i_zend_verify_property_type(info, property, strict);
     }
 }
@@ -3806,7 +3806,7 @@ pub extern "C" fn zend_check_user_type_slow(
     mut ref_0: *const zend_reference,
     mut is_return_type: bool,
 ) -> bool {
-    unsafe {
+    {
     return zend_check_type_slow(type_0, arg, ref_0, is_return_type, crate::zend_type_core::c_bool_is_true(false_0));
     }
 }
@@ -6653,7 +6653,7 @@ fn zend_fetch_dimension_address_inner_W(
     mut dim: *const zval,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_fetch_dimension_address_inner(ht, dim, IS_TMP_VAR, BP_VAR_W, execute_data);
     }
 }
@@ -6663,7 +6663,7 @@ fn zend_fetch_dimension_address_inner_W_CONST(
     mut dim: *const zval,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_fetch_dimension_address_inner(ht, dim, IS_CONST, BP_VAR_W, execute_data);
     }
 }
@@ -6673,7 +6673,7 @@ fn zend_fetch_dimension_address_inner_RW(
     mut dim: *const zval,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_fetch_dimension_address_inner(ht, dim, IS_TMP_VAR, BP_VAR_RW, execute_data);
     }
 }
@@ -6683,7 +6683,7 @@ fn zend_fetch_dimension_address_inner_RW_CONST(
     mut dim: *const zval,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_fetch_dimension_address_inner(ht, dim, IS_CONST, BP_VAR_RW, execute_data);
     }
 }
@@ -8629,7 +8629,7 @@ fn zend_assign_to_property_reference_this_const(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
+    {
     zend_assign_to_property_reference(
         container,
         IS_UNUSED as uint32_t,
@@ -8649,7 +8649,7 @@ fn zend_assign_to_property_reference_var_const(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
+    {
     zend_assign_to_property_reference(
         container,
         IS_VAR as uint32_t,
@@ -8669,7 +8669,7 @@ fn zend_assign_to_property_reference_this_var(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
+    {
     zend_assign_to_property_reference(
         container,
         IS_UNUSED as uint32_t,
@@ -8689,7 +8689,7 @@ fn zend_assign_to_property_reference_var_var(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
+    {
     zend_assign_to_property_reference(
         container,
         IS_VAR as uint32_t,
@@ -9903,7 +9903,7 @@ fn i_free_compiled_variables(mut execute_data: *mut zend_execute_data) {
 }
 #[no_mangle]
 pub extern "C" fn zend_free_compiled_variables(mut execute_data: *mut zend_execute_data) {
-    unsafe {
+    {
     i_free_compiled_variables(execute_data);
     }
 }
@@ -10072,7 +10072,7 @@ fn init_func_run_time_cache_i(mut op_array: *mut zend_op_array) {
 }
 #[inline(never)]
 fn init_func_run_time_cache(mut op_array: *mut zend_op_array) {
-    unsafe {
+    {
     init_func_run_time_cache_i(op_array);
     }
 }
@@ -11712,7 +11712,7 @@ fn zend_quick_get_constant(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
+    {
     _zend_quick_get_constant(
         key,
         flags,
@@ -11728,7 +11728,7 @@ fn zend_quick_check_constant(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) -> zend_result {
-    unsafe {
+    {
     return _zend_quick_get_constant(
         key,
         0 as uint32_t,
@@ -12251,7 +12251,7 @@ pub extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data) -> ze
 }
 #[no_mangle]
 pub extern "C" fn zend_free_extra_named_params(mut extra_named_params: *mut zend_array) {
-    unsafe {
+    {
     zend_array_release(extra_named_params as *mut zend_array);
     }
 }
@@ -13705,7 +13705,7 @@ fn ZEND_FETCH_STATIC_PROP_R_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 0 as ::core::ffi::c_int);
     }
 }
@@ -13713,7 +13713,7 @@ fn ZEND_FETCH_STATIC_PROP_W_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 1 as ::core::ffi::c_int);
     }
 }
@@ -13721,7 +13721,7 @@ fn ZEND_FETCH_STATIC_PROP_RW_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 2 as ::core::ffi::c_int);
     }
 }
@@ -13742,7 +13742,7 @@ fn ZEND_FETCH_STATIC_PROP_UNSET_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 5 as ::core::ffi::c_int);
     }
 }
@@ -13750,7 +13750,7 @@ fn ZEND_FETCH_STATIC_PROP_IS_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 3 as ::core::ffi::c_int);
     }
 }
@@ -38226,7 +38226,7 @@ fn ZEND_FETCH_R_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         execute_data,
         opline,
@@ -38238,7 +38238,7 @@ fn ZEND_FETCH_W_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         execute_data,
         opline,
@@ -38250,7 +38250,7 @@ fn ZEND_FETCH_RW_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         execute_data,
         opline,
@@ -38277,7 +38277,7 @@ fn ZEND_FETCH_UNSET_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         execute_data,
         opline,
@@ -38289,7 +38289,7 @@ fn ZEND_FETCH_IS_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         execute_data,
         opline,
@@ -57844,7 +57844,7 @@ fn ZEND_FETCH_R_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         execute_data,
         opline,
@@ -57856,7 +57856,7 @@ fn ZEND_FETCH_W_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         execute_data,
         opline,
@@ -57868,7 +57868,7 @@ fn ZEND_FETCH_RW_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         execute_data,
         opline,
@@ -57895,7 +57895,7 @@ fn ZEND_FETCH_UNSET_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         execute_data,
         opline,
@@ -57907,7 +57907,7 @@ fn ZEND_FETCH_IS_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         execute_data,
         opline,
@@ -103855,7 +103855,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(execute_data, opline);
     }
 }
@@ -129800,7 +129800,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(execute_data, opline);
     }
 }
@@ -149757,7 +149757,7 @@ fn ZEND_FETCH_R_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         execute_data,
         opline,
@@ -149769,7 +149769,7 @@ fn ZEND_FETCH_W_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         execute_data,
         opline,
@@ -149781,7 +149781,7 @@ fn ZEND_FETCH_RW_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         execute_data,
         opline,
@@ -149808,7 +149808,7 @@ fn ZEND_FETCH_UNSET_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         execute_data,
         opline,
@@ -149820,7 +149820,7 @@ fn ZEND_FETCH_IS_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     return zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         execute_data,
         opline,
@@ -164373,7 +164373,7 @@ pub extern "C" fn php_rust_interrupt_helper(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
+    {
     zend_interrupt_helper_SPEC(execute_data, opline)
     }
 }

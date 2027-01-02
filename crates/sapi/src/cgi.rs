@@ -238,10 +238,10 @@ pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
             )
         };
         if crate::zend_type_core::value_is_nonpositive(ret) {
-            unsafe { crate::main_main::php_handle_aborted_connection() };
+            { crate::main_main::php_handle_aborted_connection() };
             return true;
         }
-        ptr = unsafe { ptr.add(ret as usize) };
+        ptr = { ptr.wrapping_add(ret as usize) };
         remaining -= ret as usize;
     }
     true

@@ -5375,8 +5375,8 @@ pub fn _zend_hash_get_valid_pos(
 }
 #[inline(always)]
 pub fn _zend_hash_get_current_pos(mut ht: *const HashTable) -> HashPosition {
-    unsafe {
-    return _zend_hash_get_valid_pos(ht, (*ht).nInternalPointer as HashPosition);
+    {
+    return _zend_hash_get_valid_pos(ht, php_zend_helpers::ptr_mut_c(ht).nInternalPointer as HashPosition);
     }
 }
 pub fn zend_hash_get_current_pos(mut ht: *const HashTable) -> HashPosition {

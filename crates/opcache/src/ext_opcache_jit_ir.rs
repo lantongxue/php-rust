@@ -1062,15 +1062,15 @@ pub fn ir_insn_inputs_to_len(inputs_count: u32) -> u32 {
 
 /// ir_insn_len (ir_private.h:1003-1006).
 pub fn ir_insn_len(insn: *const ir_insn) -> u32 {
-    unsafe {
-    ir_insn_inputs_to_len((*insn).inputs_count as u32)
+    {
+    ir_insn_inputs_to_len(php_zend_helpers::ptr_mut_c(insn).inputs_count as u32)
     }
 }
 
 /// ir_insn_op (ir.h:798-802).
 pub fn ir_insn_op(insn: *const ir_insn, n: i32) -> ir_ref {
-    unsafe {
-    (*insn).ops(n)
+    {
+    php_zend_helpers::ptr_mut_c(insn).ops(n)
     }
 }
 
@@ -1681,8 +1681,8 @@ pub fn ir_print_const(
 /// ir_binding_find (ir.c:1190-1194). C dereferences
 /// ctx->binding unconditionally; callers check it first.
 pub fn ir_binding_find(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
-    let var = ir_hashtab_find((*ctx).binding, ref_ as u32);
+    {
+    let var = ir_hashtab_find(php_zend_helpers::ptr_mut_c(ctx).binding, ref_ as u32);
     if var != IR_INVALID_VAL as ir_ref {
         var
     } else {
@@ -1770,14 +1770,14 @@ pub fn ir_const_is_true(v: *const ir_insn) -> bool {
 
 /// ir_ref_is_true (ir_private.h:914-924).
 pub fn ir_ref_is_true(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
-    unsafe {
+    {
     if ref_ == IR_TRUE {
         true
     } else if ref_ == IR_FALSE {
         false
     } else {
         debug_assert!(ir_is_const_ref(ref_));
-        ir_const_is_true((*ctx).ir_base.offset(ref_ as isize))
+        ir_const_is_true(php_zend_helpers::ptr_mut_c(ctx).ir_base.wrapping_offset(ref_ as isize))
     }
     }
 }
@@ -1846,8 +1846,8 @@ pub fn clear_uses(ctx: *mut ir_ctx, ref_: ir_ref) {
 /// ctx->control (ir.h:688): ir_ref in the data/control union
 /// slot; C reads/writes only the low 4 bytes.
 pub fn ctx_control(ctx: *const ir_ctx) -> ir_ref {
-    unsafe {
-    ((*ctx).data as usize) as u32 as ir_ref
+    {
+    (php_zend_helpers::ptr_mut_c(ctx).data as usize) as u32 as ir_ref
     }
 }
 pub fn set_ctx_control(ctx: *mut ir_ctx, val: ir_ref) {
@@ -2810,8 +2810,8 @@ pub fn ir_bitqueue_del(q: *mut ir_bitqueue, n: u32) {
     ir_bitset_excl(php_zend_helpers::ptr_mut(q).set, n);
     }
 pub fn ir_bitqueue_in(q: *const ir_bitqueue, n: u32) -> bool {
-    unsafe {
-    ir_bitset_in((*q).set, n)
+    {
+    ir_bitset_in(php_zend_helpers::ptr_mut_c(q).set, n)
     }
 }
 

@@ -7655,8 +7655,8 @@ fn help603c_prop_type_full_mask(mut prop_info: *const zend_property_info) -> u32
 /// (zend_execute.h:123-124): ref->sources.ptr
 /// (sources@24) != NULL.
 fn help603c_ref_has_type_sources(ref_: *const zend_reference) -> bool {
-    unsafe {
-    !(*((ref_ as *const u8).add(HELP603C_REF_SOURCES_OFFSET)
+    {
+    !php_zend_helpers::ptr_mut_c(((ref_ as *const u8).wrapping_add(HELP603C_REF_SOURCES_OFFSET)
         as *const *mut c_void))
         .is_null()
     }

@@ -574,8 +574,8 @@ fn get_text_range_length(mut range: *const UriTextRangeA) -> size_t {
 }
 #[inline]
 fn has_text_range(mut range: *const UriTextRangeA) -> bool {
-    unsafe {
-    return php_zend_type_core::ptr_is_present((*range).first.is_null()) && php_zend_type_core::ptr_is_present((*range).afterLast.is_null());
+    {
+    return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(range).first.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(range).afterLast.is_null());
     }
 }
 fn copy_uri(

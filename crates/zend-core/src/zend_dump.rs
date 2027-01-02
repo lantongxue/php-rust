@@ -1141,12 +1141,12 @@ fn zend_dump_ssa_var_info(
     mut ssa_var_num: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
 ) {
-    unsafe {
+    {
     zend_dump_type_info(
-        (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0,
-        (*(*ssa).var_info.offset(ssa_var_num as isize)).ce,
-        if !(*(*ssa).var_info.offset(ssa_var_num as isize)).ce.is_null() {
-            (*(*ssa).var_info.offset(ssa_var_num as isize)).is_instanceof() as ::core::ffi::c_int
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_offset(ssa_var_num as isize)).type_0,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_offset(ssa_var_num as isize)).ce,
+        if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_offset(ssa_var_num as isize)).ce.is_null() {
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_offset(ssa_var_num as isize)).is_instanceof() as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         },

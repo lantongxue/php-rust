@@ -327,9 +327,9 @@ pub fn ir_strtab_str(
     strtab: *const ir_strtab,
     idx: ir_ref,
 ) -> *const c_char {
-    unsafe {
-    debug_assert!(php_zend_type_core::value_is_nonnegative(idx) && (idx as u32) < (*strtab).count);
-    (*((*strtab).data as *const ir_strtab_bucket).add(idx as usize)).str_
+    {
+    debug_assert!(php_zend_type_core::value_is_nonnegative(idx) && (idx as u32) < php_zend_helpers::ptr_mut_c(strtab).count);
+    php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(strtab).data as *const ir_strtab_bucket).wrapping_add(idx as usize)).str_
     }
 }
 

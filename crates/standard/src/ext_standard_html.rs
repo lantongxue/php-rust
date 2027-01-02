@@ -1286,10 +1286,10 @@ fn map_to_unicode(
     mut table: *const enc_to_uni,
     mut res: *mut ::core::ffi::c_uint,
 ) {
-    unsafe {
-    *res = (*(*table).inner
+    {
+    php_zend_helpers::ptr_write_c(res, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(table).inner
         [((code & 0xc0 as ::core::ffi::c_uint) >> 6 as ::core::ffi::c_int) as usize])
-        .uni_cp[(code & 0x3f as ::core::ffi::c_uint) as usize] as ::core::ffi::c_uint;
+        .uni_cp[(code & 0x3f as ::core::ffi::c_uint) as usize] as ::core::ffi::c_uint);
     }
 }
 #[inline]

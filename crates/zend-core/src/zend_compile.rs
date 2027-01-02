@@ -5590,8 +5590,8 @@ fn zend_emit_jump(mut opnum_target: uint32_t) -> uint32_t {
     }
 #[no_mangle]
 pub extern "C" fn zend_is_smart_branch(mut opline: *const zend_op) -> bool {
-    unsafe {
-    match (*opline).opcode as ::core::ffi::c_int {
+    {
+    match php_zend_helpers::ptr_mut_c(opline).opcode as ::core::ffi::c_int {
         ZEND_IS_IDENTICAL
         | ZEND_IS_NOT_IDENTICAL
         | ZEND_IS_EQUAL

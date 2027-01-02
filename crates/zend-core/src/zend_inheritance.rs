@@ -3123,12 +3123,12 @@ fn property_has_operation(
     mut prop_info: *const zend_property_info,
     mut kind: zend_property_hook_kind,
 ) -> bool {
-    unsafe {
-    return crate::zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t)
+    {
+    return crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t)
         && (kind as ::core::ffi::c_uint
             == ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as ::core::ffi::c_uint
-            || crate::zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_READONLY as uint32_t))
-        || crate::zend_type_core::ptr_is_present((*prop_info).hooks.is_null()) && !(*(*prop_info).hooks.offset(kind as isize)).is_null();
+            || crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(prop_info).flags, ZEND_ACC_READONLY as uint32_t))
+        || crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(prop_info).hooks.is_null()) && !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop_info).hooks.wrapping_offset(kind as isize)).is_null();
     }
 }
 fn inherit_property_hook(

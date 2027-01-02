@@ -1534,8 +1534,8 @@ fn cluster_node_is_master(
 }
 #[inline(always)]
 fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
-    unsafe {
-    return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
+    {
+    return php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(c).flags).mode as ::core::ffi::c_int != MULTI;
     }
 }
 #[inline(always)]

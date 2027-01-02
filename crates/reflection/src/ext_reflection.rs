@@ -1341,9 +1341,9 @@ static reflection_object_handlers: php_zend_helpers::SyncCell<zend_object_handle
 });
 #[inline(always)]
 fn prop_get_flags(mut ref_0: *const property_reference) -> uint32_t {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
-        (*(*ref_0).prop).flags
+    {
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ref_0).prop.is_null()) {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ref_0).prop).flags
     } else {
         ZEND_ACC_PUBLIC as uint32_t
     };

@@ -1818,8 +1818,8 @@ fn zend_mm_encode_free_slot(
     mut heap: *const zend_mm_heap,
     mut slot: *const zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
-    unsafe {
-    return ((slot as uintptr_t).swap_bytes() ^ (*heap).shadow_key)
+    {
+    return ((slot as uintptr_t).swap_bytes() ^ php_zend_helpers::ptr_mut_c(heap).shadow_key)
         as *mut zend_mm_free_slot;
     }
 }

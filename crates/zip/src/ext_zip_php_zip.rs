@@ -7601,9 +7601,9 @@ fn php_zip_fetch_object(
 }
 #[inline(always)]
 fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) {
-        (*(*obj).archive).za
+    {
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).archive.is_null()) {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(obj).archive).za
     } else {
         ::core::ptr::null_mut::<zip>()
     };

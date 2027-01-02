@@ -2050,8 +2050,8 @@ fn php_mb_zend_encoding_fetcher(
 fn php_mb_zend_encoding_name_getter(
     mut encoding: *const zend_encoding,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return (*(encoding as *const mbfl_encoding)).name;
+    {
+    return php_zend_helpers::ptr_mut_c((encoding as *const mbfl_encoding)).name;
     }
 }
 fn php_mb_zend_encoding_lexer_compatibility_checker(

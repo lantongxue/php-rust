@@ -57,8 +57,8 @@ fn ops_ptr(insn: *const ir_insn) -> *mut ir_ref {
     insn as *mut ir_ref
 }
 fn use_count(mut ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
-    (*(*ctx).use_lists.wrapping_offset(ref_ as isize)).count
+    {
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ctx).use_lists.wrapping_offset(ref_ as isize)).count
     }
 }
 fn use_edge(mut ctx: *const ir_ctx, ref_: ir_ref, j: ir_ref) -> ir_ref {

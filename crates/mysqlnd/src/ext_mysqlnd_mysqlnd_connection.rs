@@ -2533,18 +2533,18 @@ fn mysqlnd_mysqlnd_conn_data_err_no_pub(
 fn mysqlnd_mysqlnd_conn_data_error_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return &raw mut (*(*conn).error_info).error as *mut ::core::ffi::c_char;
+    {
+    return &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(conn).error_info).error as *mut ::core::ffi::c_char;
     }
 }
 fn mysqlnd_mysqlnd_conn_data_sqlstate_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return if (*(*conn).error_info).sqlstate[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+    {
+    return if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(conn).error_info).sqlstate[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
         != 0
     {
-        &raw mut (*(*conn).error_info).sqlstate as *mut ::core::ffi::c_char
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(conn).error_info).sqlstate as *mut ::core::ffi::c_char
             as *const ::core::ffi::c_char
     } else {
         MYSQLND_SQLSTATE_NULL.as_ptr()

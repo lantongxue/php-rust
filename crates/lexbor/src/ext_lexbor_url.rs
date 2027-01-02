@@ -2412,9 +2412,9 @@ pub fn lxb_url_fragment_set_null(mut url: *mut lxb_url_t) {
 }
 #[inline]
 fn lxb_url_includes_credentials(mut url: *const lxb_url_t) -> bool {
-    unsafe {
-    return php_zend_type_core::value_is_nonzero((*url).username.length)
-        || php_zend_type_core::value_is_nonzero((*url).password.length);
+    {
+    return php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(url).username.length)
+        || php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(url).password.length);
     }
 }
 #[inline]
@@ -7443,11 +7443,11 @@ pub fn lxb_url_serialize_path(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return cb
         .expect(
             "non-null function pointer",
-        )((*path).str_0.data, (*path).str_0.length, ctx);
+        )(php_zend_helpers::ptr_mut_c(path).str_0.data, php_zend_helpers::ptr_mut_c(path).str_0.length, ctx);
     }
 }
 
