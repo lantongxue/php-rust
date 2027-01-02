@@ -94,21 +94,21 @@ pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
 pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
-extern "C" {
-    fn php_pcre_gctx() -> *mut pcre2_general_context_8;
-    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn apc_time() -> time_t;
-    fn apc_stack_size(stack: *mut apc_stack_t) -> ::core::ffi::c_int;
-    fn apc_stack_push(stack: *mut apc_stack_t, item: *mut ::core::ffi::c_void);
-    fn apc_stack_pop(stack: *mut apc_stack_t) -> *mut ::core::ffi::c_void;
-    fn apc_stack_get(stack: *mut apc_stack_t, n: size_t) -> *mut ::core::ffi::c_void;
-    fn apc_stack_destroy(stack: *mut apc_stack_t);
-    fn apc_stack_create(size_hint: size_t) -> *mut apc_stack_t;
-    fn apc_cache_entry_release(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
-    fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
-    fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
+unsafe extern "C" {
+    safe fn php_pcre_gctx() -> *mut pcre2_general_context_8;
+    safe fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
+    safe fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    safe fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    safe fn apc_time() -> time_t;
+    safe fn apc_stack_size(stack: *mut apc_stack_t) -> ::core::ffi::c_int;
+    safe fn apc_stack_push(stack: *mut apc_stack_t, item: *mut ::core::ffi::c_void);
+    safe fn apc_stack_pop(stack: *mut apc_stack_t) -> *mut ::core::ffi::c_void;
+    safe fn apc_stack_get(stack: *mut apc_stack_t, n: size_t) -> *mut ::core::ffi::c_void;
+    safe fn apc_stack_destroy(stack: *mut apc_stack_t);
+    safe fn apc_stack_create(size_hint: size_t) -> *mut apc_stack_t;
+    safe fn apc_cache_entry_release(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
+    safe fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
+    safe fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
     #[link_name = "pcre2_match_data_create_from_pattern_8"]
     fn php_pcre2_match_data_create_from_pattern(
         _: *const pcre2_code_8,

@@ -1,5 +1,5 @@
 use crate::ext_bcmath_bcmath::bcmath_globals;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

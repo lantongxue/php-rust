@@ -15,7 +15,7 @@ pub use ::core::arch::x86_64::{
 // the unaligned vector type is __m128i for these pointer-cast uses
 // (round 529, after ext_mbstring_mbstring).
 pub type __m128i_u = __m128i;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

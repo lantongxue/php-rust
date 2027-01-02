@@ -48,11 +48,11 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub struct curl_pushheaders {
     _private: [u8; 0],
 }
-extern "C" {
-    fn init_curl_handle_into_zval(curl: *mut zval) -> *mut php_curl;
-    fn _php_setup_easy_copy_handlers(ch: *mut php_curl, source: *mut php_curl);
-    fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
-    fn _php_curl_cleanup_handle(_: *mut php_curl);
+unsafe extern "C" {
+    safe fn init_curl_handle_into_zval(curl: *mut zval) -> *mut php_curl;
+    safe fn _php_setup_easy_copy_handlers(ch: *mut php_curl, source: *mut php_curl);
+    safe fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
+    safe fn _php_curl_cleanup_handle(_: *mut php_curl);
     fn curl_multi_init() -> *mut ::core::ffi::c_void;
     fn curl_multi_add_handle(
         multi_handle: *mut ::core::ffi::c_void,

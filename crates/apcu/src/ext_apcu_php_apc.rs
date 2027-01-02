@@ -61,12 +61,12 @@ use crate::ext_apcu_apc_sma::apc_sma_init;
 use crate::ext_apcu_apc_sma::apc_sma_detach;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn apc_time() -> time_t;
-    fn apc_sma_info(sma: *mut apc_sma_t, limited: zend_bool) -> *mut apc_sma_info_t;
-    fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
-    fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
-    fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
+unsafe extern "C" {
+    safe fn apc_time() -> time_t;
+    safe fn apc_sma_info(sma: *mut apc_sma_t, limited: zend_bool) -> *mut apc_sma_info_t;
+    safe fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
+    safe fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
+    safe fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

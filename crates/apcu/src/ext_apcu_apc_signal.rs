@@ -47,7 +47,7 @@ use php_zend_helpers::sys::{free, getpid};
 use crate::ext_apcu_php_apc::apcu_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn sigaction(
         __sig: ::core::ffi::c_int,
         __act: *const sigaction,

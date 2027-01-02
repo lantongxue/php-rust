@@ -1,7 +1,7 @@
 use crate::ext_bcmath_bcmath::bcmath_globals;
 use crate::ext_bcmath_libbcmath_src_convert::bc_copy_and_toggle_bcd;
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

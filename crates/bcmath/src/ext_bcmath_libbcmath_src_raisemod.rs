@@ -8,7 +8,7 @@ use crate::ext_bcmath_libbcmath_src_init::bc_init_num;
 use crate::ext_bcmath_libbcmath_src_neg::bc_is_neg;
 use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply;
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

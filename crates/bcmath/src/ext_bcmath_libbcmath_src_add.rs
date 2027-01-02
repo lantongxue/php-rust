@@ -2,7 +2,7 @@ use crate::ext_bcmath_libbcmath_src_compare::_bc_do_compare;
 use crate::ext_bcmath_libbcmath_src_doaddsub::_bc_do_add;
 use crate::ext_bcmath_libbcmath_src_doaddsub::_bc_do_sub;
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

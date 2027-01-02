@@ -37,11 +37,11 @@ use php_zend_helpers::core_api::{php_error_docref};
 
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memmove};
-extern "C" {
-    fn apc_mutex_unlock(lock: *mut apc_mutex_t) -> zend_bool;
-    fn apc_mutex_lock(lock: *mut apc_mutex_t) -> zend_bool;
-    fn apc_mutex_create(lock: *mut apc_mutex_t) -> zend_bool;
-    fn apc_mmap(
+unsafe extern "C" {
+    safe fn apc_mutex_unlock(lock: *mut apc_mutex_t) -> zend_bool;
+    safe fn apc_mutex_lock(lock: *mut apc_mutex_t) -> zend_bool;
+    safe fn apc_mutex_create(lock: *mut apc_mutex_t) -> zend_bool;
+    safe fn apc_mmap(
         file_mask: *mut ::core::ffi::c_char,
         size: size_t,
         hugepage_size: zend_long,

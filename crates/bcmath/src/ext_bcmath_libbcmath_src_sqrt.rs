@@ -12,7 +12,7 @@ use crate::ext_bcmath_libbcmath_src_raise::bc_raise_bc_exponent;
 use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply;
 use crate::ext_bcmath_libbcmath_src_sub::bc_sub;
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

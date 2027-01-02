@@ -26,7 +26,7 @@ use crate::ext_curl_interface::curl_share_ce;
 use crate::ext_curl_interface::curl_share_persistent_ce;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn curl_share_init() -> *mut ::core::ffi::c_void;
     fn curl_share_setopt(
         share: *mut ::core::ffi::c_void,

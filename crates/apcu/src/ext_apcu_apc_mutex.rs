@@ -2,7 +2,7 @@
 use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_signal::zend_signal_handler_unblock;
 use php_zend_helpers::core_api::{php_error_docref};
-extern "C" {
+unsafe extern "C" {
     fn pthread_mutex_init(
         __mutex: *mut pthread_mutex_t,
         __mutexattr: *const pthread_mutexattr_t,

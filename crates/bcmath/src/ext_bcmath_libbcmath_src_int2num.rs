@@ -1,6 +1,6 @@
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
 use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

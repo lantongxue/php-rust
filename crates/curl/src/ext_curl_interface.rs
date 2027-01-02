@@ -149,7 +149,7 @@ pub struct curl_mime {
 pub struct curl_mimepart {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn curl_mime_init(easy: *mut ::core::ffi::c_void) -> *mut curl_mime;
     fn curl_mime_free(mime: *mut curl_mime);
     fn curl_mime_addpart(mime: *mut curl_mime) -> *mut curl_mimepart;
