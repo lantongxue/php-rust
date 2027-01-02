@@ -1053,7 +1053,7 @@ pub static zend_test_globals: php_zend_helpers::SyncCell<zend_zend_test_globals>
     rearm_vm_interrupt: false,
     print_stderr_mshutdown: false,
     warn_on_startup: false,
-    limit_copy_file_range: 0,
+    limit_copy_file_range: -1, // r219: INI default; interposer is always linked now
     observe_opline_in_zendmm: 0,
     zend_orig_heap: ::core::ptr::null::<zend_mm_heap>() as *mut zend_mm_heap,
     zend_test_heap: ::core::ptr::null::<zend_mm_heap>() as *mut zend_mm_heap,
