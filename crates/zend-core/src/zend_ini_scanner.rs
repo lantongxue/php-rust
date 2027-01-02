@@ -4321,12 +4321,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -7030,12 +7030,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -9736,12 +9736,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -12439,12 +12439,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -15142,12 +15142,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -17845,12 +17845,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -20551,12 +20551,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -23257,12 +23257,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -25960,12 +25960,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -28663,12 +28663,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -31366,12 +31366,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -34069,12 +34069,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -36772,12 +36772,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
@@ -39475,12 +39475,12 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                                     _ => {
                                                                         yyaccept = 5
                                                                             as ::core::ffi::c_uint;
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_cursor =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor
                                                                                 .offset(1);
-                                                                        ini_scanner_globals.get()
+                                                                        (*ini_scanner_globals.as_ptr())
                                                                             .yy_marker =
                                                                             ini_scanner_globals.get()
                                                                                 .yy_cursor;
