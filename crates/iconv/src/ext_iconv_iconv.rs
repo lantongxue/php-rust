@@ -4392,17 +4392,17 @@ pub fn zif_iconv_get_encoding(
 fn php_iconv_stream_filter_dtor(
     mut self_0: *mut php_iconv_stream_filter,
 ) {
-    unsafe {
-    iconv_close((*self_0).cd);
-    if php_zend_type_core::value_is_nonzero((*self_0).persistent) {
-        free((*self_0).to_charset as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_iconv_close(php_zend_helpers::ptr_mut_c(self_0).cd);
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(self_0).persistent) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(self_0).to_charset as *mut ::core::ffi::c_void);
     } else {
-        _efree((*self_0).to_charset as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(self_0).to_charset as *mut ::core::ffi::c_void);
     };
-    if php_zend_type_core::value_is_nonzero((*self_0).persistent) {
-        free((*self_0).from_charset as *mut ::core::ffi::c_void);
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(self_0).persistent) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(self_0).from_charset as *mut ::core::ffi::c_void);
     } else {
-        _efree((*self_0).from_charset as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(self_0).from_charset as *mut ::core::ffi::c_void);
     };
     }
 }

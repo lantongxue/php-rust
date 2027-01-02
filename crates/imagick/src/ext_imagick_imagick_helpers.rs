@@ -1243,11 +1243,11 @@ pub fn php_imagick_thumbnail_dimensions(
     mut new_height: *mut zend_long,
     mut legacy: zend_bool,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut orig_width: zend_long = 0;
     let mut orig_height: zend_long = 0;
-    orig_width = MagickGetImageWidth(magick_wand) as zend_long;
-    orig_height = MagickGetImageHeight(magick_wand) as zend_long;
+    orig_width = php_zend_helpers::c_MagickGetImageWidth(magick_wand) as zend_long;
+    orig_height = php_zend_helpers::c_MagickGetImageHeight(magick_wand) as zend_long;
     match crate::imagick_core::thumbnail_dimensions(
         orig_width,
         orig_height,
@@ -1257,8 +1257,8 @@ pub fn php_imagick_thumbnail_dimensions(
         legacy,
     ) {
         Some((w, h)) => {
-            *new_width = w;
-            *new_height = h;
+            php_zend_helpers::ptr_write_c(new_width, w);
+            php_zend_helpers::ptr_write_c(new_height, h);
             return true;
         }
         None => return false,
@@ -2111,12 +2111,12 @@ pub fn php_imagick_replace_magickwand(
     mut obj: *mut php_imagick_object,
     mut new_wand: *mut MagickWand,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*obj).magick_wand.is_null()) {
-        (*obj).magick_wand = new_wand;
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(obj).magick_wand.is_null()) {
+        php_zend_helpers::ptr_mut_c(obj).magick_wand = new_wand;
     } else {
-        (*obj).magick_wand = DestroyMagickWand((*obj).magick_wand);
-        (*obj).magick_wand = new_wand;
+        php_zend_helpers::ptr_mut_c(obj).magick_wand = php_zend_helpers::c_DestroyMagickWand(php_zend_helpers::ptr_mut_c(obj).magick_wand);
+        php_zend_helpers::ptr_mut_c(obj).magick_wand = new_wand;
     };
     }
 }

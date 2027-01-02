@@ -3367,18 +3367,18 @@ fn php_set_attribute_id(
     mut is_id: bool,
     mut document: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(is_id as ::core::ffi::c_int)
-        && (*attrp).atype as ::core::ffi::c_uint
+        && php_zend_helpers::ptr_mut_c(attrp).atype as ::core::ffi::c_uint
             != XML_ATTRIBUTE_ID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*attrp).atype = XML_ATTRIBUTE_ID;
+        php_zend_helpers::ptr_mut_c(attrp).atype = XML_ATTRIBUTE_ID;
     } else if !is_id
-        && (*attrp).atype as ::core::ffi::c_uint
+        && php_zend_helpers::ptr_mut_c(attrp).atype as ::core::ffi::c_uint
             == XML_ATTRIBUTE_ID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        xmlRemoveID((*attrp).doc as xmlDocPtr, attrp);
-        (*attrp).atype = 0 as xmlAttributeType;
+        php_zend_helpers::c_xmlRemoveID(php_zend_helpers::ptr_mut_c(attrp).doc as xmlDocPtr, attrp);
+        php_zend_helpers::ptr_mut_c(attrp).atype = 0 as xmlAttributeType;
     }
     dom_mark_ids_modified(document);
     }

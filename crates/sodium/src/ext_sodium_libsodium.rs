@@ -1129,15 +1129,15 @@ pub fn zm_startup_sodium(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if sodium_init() < 0 as ::core::ffi::c_int {
-        zend_error_noreturn(
+    {
+    if php_zend_helpers::c_sodium_init() < 0 as ::core::ffi::c_int {
+        php_zend_helpers::c_zend_error_noreturn0(
             E_ERROR,
             b"sodium_init()\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
     sodium_exception_ce.set(register_class_SodiumException(zend_ce_exception.get()));
-    (*sodium_exception_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(sodium_exception_ce.get()).c2rust_unnamed_0.create_object = Some(
         sodium_exception_create_object
            ,
     );

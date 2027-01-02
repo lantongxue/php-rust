@@ -574,11 +574,11 @@ pub const SQLITE_BLOB: ::core::ffi::c_int = 4;
 pub const SQLITE_NULL: ::core::ffi::c_int = 5;
 pub const SQLITE_TEXT: ::core::ffi::c_int = 3;
 fn pdo_sqlite_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
-    unsafe {
-    let mut S: *mut pdo_sqlite_stmt = (*stmt).driver_data as *mut pdo_sqlite_stmt;
-    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
-        sqlite3_finalize((*S).stmt);
-        (*S).stmt = ::core::ptr::null_mut::<sqlite3_stmt>();
+    {
+    let mut S: *mut pdo_sqlite_stmt = php_zend_helpers::ptr_mut_c(stmt).driver_data as *mut pdo_sqlite_stmt;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(S).stmt.is_null()) {
+        php_zend_helpers::c_sqlite3_finalize(php_zend_helpers::ptr_mut_c(S).stmt);
+        php_zend_helpers::ptr_mut_c(S).stmt = ::core::ptr::null_mut::<sqlite3_stmt>();
     }
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
