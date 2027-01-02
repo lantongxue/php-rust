@@ -29,7 +29,7 @@ pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
-extern "C" {
+unsafe extern "C" {
 
 
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;

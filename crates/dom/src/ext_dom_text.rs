@@ -13,7 +13,7 @@ use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

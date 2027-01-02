@@ -65,7 +65,7 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
+unsafe extern "C" {
 
     fn xmlGetUTF8Char(
         utf: *const ::core::ffi::c_uchar,

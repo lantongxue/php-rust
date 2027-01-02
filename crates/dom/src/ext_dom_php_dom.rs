@@ -441,7 +441,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
+unsafe extern "C" {
 
 
 

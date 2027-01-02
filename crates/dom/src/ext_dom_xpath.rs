@@ -49,8 +49,8 @@ pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub struct php_dom_libxml_ns_mapper {
     _private: [u8; 0],
 }
-extern "C" {
-    fn php_dom_xpath_callbacks_update_single_method_handler(
+unsafe extern "C" {
+    safe fn php_dom_xpath_callbacks_update_single_method_handler(
         registry: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathContextPtr,
         ns: *mut zend_string,
@@ -59,7 +59,7 @@ extern "C" {
         name_validation: php_dom_xpath_callback_name_validation,
         register_func: php_dom_xpath_callbacks_register_func_ctx,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_update_method_handler(
+    safe fn php_dom_xpath_callbacks_update_method_handler(
         registry: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathContextPtr,
         ns: *mut zend_string,
@@ -68,7 +68,7 @@ extern "C" {
         name_validation: php_dom_xpath_callback_name_validation,
         register_func: php_dom_xpath_callbacks_register_func_ctx,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_php_ns(
+    safe fn php_dom_xpath_callbacks_call_php_ns(
         xpath_callbacks: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathParserContextPtr,
         num_args: ::core::ffi::c_int,
@@ -76,7 +76,7 @@ extern "C" {
         intern: *mut dom_object,
         proxy_factory: php_dom_xpath_callbacks_proxy_factory,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_custom_ns(
+    safe fn php_dom_xpath_callbacks_call_custom_ns(
         xpath_callbacks: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathParserContextPtr,
         num_args: ::core::ffi::c_int,
@@ -84,12 +84,12 @@ extern "C" {
         intern: *mut dom_object,
         proxy_factory: php_dom_xpath_callbacks_proxy_factory,
     ) -> zend_result;
-    fn php_dom_get_in_scope_ns(
+    safe fn php_dom_get_in_scope_ns(
         ns_mapper: *mut php_dom_libxml_ns_mapper,
         node: *const xmlNode,
         ignore_elements: bool,
     ) -> php_dom_in_scope_ns;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
+    safe fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;
