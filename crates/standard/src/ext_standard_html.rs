@@ -1817,7 +1817,7 @@ pub fn php_escape_html_entities(
     mut flags: ::core::ffi::c_int,
     mut hint_charset: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
-    unsafe {
+    {
     return php_escape_html_entities_ex(
         old,
         oldlen,
