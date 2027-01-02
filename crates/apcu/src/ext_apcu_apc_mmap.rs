@@ -130,9 +130,9 @@ pub fn apc_unmap(
     mut shmaddr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
-    unsafe {
-    if munmap(shmaddr, size) < 0 as ::core::ffi::c_int {
-        php_error_docref(
+    {
+    if php_zend_helpers::c_munmap(shmaddr, size) < 0 as ::core::ffi::c_int {
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"apc_unmap: munmap failed\0" as *const u8 as *const ::core::ffi::c_char,

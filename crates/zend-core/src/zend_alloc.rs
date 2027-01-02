@@ -5768,8 +5768,8 @@ fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
     }
 }
 pub fn start_memory_manager() {
-    unsafe {
-    _real_page_size.set(sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t);
+    {
+    _real_page_size.set(php_zend_helpers::c_sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t);
     alloc_globals_ctor(alloc_globals.as_ptr());
     }
 }

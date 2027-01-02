@@ -2486,8 +2486,8 @@ pub extern "C" fn _zend_bailout(
 }
 #[no_mangle]
 pub extern "C" fn zend_get_page_size() -> size_t {
-    unsafe {
-    return sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t;
+    {
+    return php_zend_helpers::c_sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t;
     }
 }
 #[no_mangle]

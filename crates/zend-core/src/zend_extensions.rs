@@ -600,12 +600,12 @@ pub fn zend_shutdown_extensions() {
     }
 }
 pub fn zend_extension_dtor(mut extension: *mut zend_extension) {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*extension).handle.is_null())
-        && getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char)
+    {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(extension).handle.is_null())
+        && php_zend_helpers::c_getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char)
             .is_null()
     {
-        dlclose((*extension).handle);
+        php_zend_helpers::c_dlclose(php_zend_helpers::ptr_mut_c(extension).handle);
     }
     }
 }

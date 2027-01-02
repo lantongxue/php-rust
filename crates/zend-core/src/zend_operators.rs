@@ -3329,12 +3329,12 @@ fn safe_pow(
     mut base: ::core::ffi::c_double,
     mut exponent: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     if (base == 0.0f64 && exponent < 0.0f64)
     {
         zend_power_base_0_exponent_lt_0_error();
     }
-    return pow(base, exponent);
+    return php_zend_helpers::c_pow(base, exponent);
     }
 }
 fn pow_function_base(

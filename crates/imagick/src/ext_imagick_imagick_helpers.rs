@@ -2152,8 +2152,8 @@ pub fn php_imagick_replace_pixelwand(
 pub fn php_imagick_ensure_not_empty(
     mut magick_wand: *mut MagickWand,
 ) -> zend_bool {
-    unsafe {
-    if MagickGetNumberImages(magick_wand) == 0 as size_t {
+    {
+    if php_zend_helpers::c_MagickGetNumberImages(magick_wand) == 0 as size_t {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Can not process empty Imagick object\0" as *const u8

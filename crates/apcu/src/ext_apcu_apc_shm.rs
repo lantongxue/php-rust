@@ -88,9 +88,9 @@ pub fn apc_shm_attach(mut size: size_t) -> *mut ::core::ffi::c_void {
     }
 }
 pub fn apc_shm_detach(mut shmaddr: *mut ::core::ffi::c_void) {
-    unsafe {
-    if shmdt(shmaddr) < 0 as ::core::ffi::c_int {
-        php_error_docref(
+    {
+    if php_zend_helpers::c_shmdt(shmaddr) < 0 as ::core::ffi::c_int {
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"apc_shm_detach: shmdt failed:\0" as *const u8 as *const ::core::ffi::c_char,

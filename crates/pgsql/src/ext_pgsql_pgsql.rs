@@ -16784,10 +16784,10 @@ fn php_pgsql_fd_set_option(
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut pgsql: *mut PGconn = (*stream).abstract_0 as *mut PGconn;
+    {
+    let mut pgsql: *mut PGconn = php_zend_helpers::ptr_mut_c(stream).abstract_0 as *mut PGconn;
     match option {
-        PHP_STREAM_OPTION_BLOCKING => return PQsetnonblocking(pgsql, value),
+        PHP_STREAM_OPTION_BLOCKING => return php_zend_helpers::c_PQsetnonblocking(pgsql, value),
         _ => return FAILURE as ::core::ffi::c_int,
     };
     }

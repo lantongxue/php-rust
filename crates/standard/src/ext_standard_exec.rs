@@ -672,8 +672,8 @@ pub fn zm_startup_exec(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    cmd_max_len.set(sysconf(_SC_ARG_MAX as ::core::ffi::c_int) as size_t);
+    {
+    cmd_max_len.set(php_zend_helpers::c_sysconf(_SC_ARG_MAX as ::core::ffi::c_int) as size_t);
     if -(1 as ::core::ffi::c_int) as size_t == cmd_max_len.get() {
         cmd_max_len.set(_POSIX_ARG_MAX as size_t);
     }

@@ -122,9 +122,9 @@ pub fn fpm_stdio_init_main() -> ::core::ffi::c_int {
 }
 #[inline]
 fn fpm_use_error_log() -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).daemonize)
-        || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).force_stderr)
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).daemonize)
+        || php_zend_helpers::c_isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).force_stderr)
     {
         return 1 as ::core::ffi::c_int;
     }

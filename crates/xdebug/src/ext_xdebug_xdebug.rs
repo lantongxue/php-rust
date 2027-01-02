@@ -3270,11 +3270,11 @@ fn xdebug_env_config() {
     }
 }
 pub fn xdebug_is_output_tty() -> ::core::ffi::c_int {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.base.output_is_tty == OUTPUT_NOT_CHECKED {
-        (*xdebug_globals.as_ptr()).globals.base.output_is_tty = isatty(STDOUT_FILENO);
+    {
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.output_is_tty == OUTPUT_NOT_CHECKED {
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.output_is_tty = php_zend_helpers::c_isatty(STDOUT_FILENO);
     }
-    return (*xdebug_globals.as_ptr()).globals.base.output_is_tty;
+    return php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.output_is_tty;
     }
 }
 pub fn zm_startup_xdebug(
