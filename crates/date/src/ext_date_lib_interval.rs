@@ -236,7 +236,7 @@ pub fn timelib_diff_days(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut days: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if timelib_same_timezone(one, two) != 0 {
         let mut earliest: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
@@ -251,20 +251,20 @@ pub fn timelib_diff_days(
             latest = one;
         }
         timelib_hmsf_to_decimal_hour(
-            (*earliest).h as ::core::ffi::c_int,
-            (*earliest).i as ::core::ffi::c_int,
-            (*earliest).s as ::core::ffi::c_int,
-            (*earliest).us as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(earliest).h as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(earliest).i as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(earliest).s as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(earliest).us as ::core::ffi::c_int,
             &raw mut earliest_time,
         );
         timelib_hmsf_to_decimal_hour(
-            (*latest).h as ::core::ffi::c_int,
-            (*latest).i as ::core::ffi::c_int,
-            (*latest).s as ::core::ffi::c_int,
-            (*latest).us as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(latest).h as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(latest).i as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(latest).s as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(latest).us as ::core::ffi::c_int,
             &raw mut latest_time,
         );
-        days = llabs(
+        days = php_zend_helpers::c_llabs(
             timelib_epoch_days_from_time(one) as ::core::ffi::c_longlong
                 - timelib_epoch_days_from_time(two) as ::core::ffi::c_longlong,
         ) as ::core::ffi::c_int;
@@ -272,8 +272,8 @@ pub fn timelib_diff_days(
             days -= 1;
         }
     } else {
-        days = fabs(
-            floor(((*one).sse - (*two).sse) as ::core::ffi::c_double)
+        days = php_zend_helpers::c_fabs(
+            php_zend_helpers::c_floor((php_zend_helpers::ptr_mut_c(one).sse - php_zend_helpers::ptr_mut_c(two).sse) as ::core::ffi::c_double)
                 / 86400 as ::core::ffi::c_int as ::core::ffi::c_double,
         ) as ::core::ffi::c_int;
     }
