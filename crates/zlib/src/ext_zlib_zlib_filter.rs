@@ -402,9 +402,9 @@ fn php_zlib_alloc(
     }
 }
 fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
-    unsafe {
-    if (*(opaque as *mut php_zlib_filter_data)).persistent != 0 {
-        free(address);
+    {
+    if php_zend_helpers::ptr_mut_c((opaque as *mut php_zlib_filter_data)).persistent != 0 {
+        php_zend_helpers::c_free(address);
     } else {
         _efree(address);
     };

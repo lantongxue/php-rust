@@ -439,10 +439,10 @@ pub fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
     }
 }
 pub fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
-    unsafe {
-    xdebug_hash_destroy((*maps).remote_to_local_map);
-    xdebug_hash_destroy((*maps).local_to_remote_map);
-    free(maps as *mut ::core::ffi::c_void);
+    {
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(maps).remote_to_local_map);
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(maps).local_to_remote_map);
+    php_zend_helpers::c_free(maps as *mut ::core::ffi::c_void);
     }
 }
 #[no_mangle]

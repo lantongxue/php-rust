@@ -1623,11 +1623,11 @@ pub fn xdebug_debug_init_if_requested_on_xdebug_break() {
     }
     }
 fn xdebug_update_ide_key(mut new_key: *mut ::core::ffi::c_char) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {
-        free((*xdebug_globals.as_ptr()).globals.debugger.ide_key as *mut ::core::ffi::c_void);
+    {
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.debugger.ide_key as *mut ::core::ffi::c_void);
     }
-    (*xdebug_globals.as_ptr()).globals.debugger.ide_key = strdup(new_key);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.debugger.ide_key = php_zend_helpers::c_strdup(new_key);
     }
 }
 fn xdebug_handle_start_session() -> ::core::ffi::c_int {

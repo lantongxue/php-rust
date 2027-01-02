@@ -2012,18 +2012,18 @@ pub fn xdebug_tracing_post_deactivate() {
 pub fn xdebug_tracing_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
+    {
     if xdebug_lib_start_with_request(XDEBUG_MODE_TRACING) != 0
         || xdebug_lib_start_with_trigger(
             XDEBUG_MODE_TRACING,
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         ) != 0
     {
-        free(
+        php_zend_helpers::c_free(
             xdebug_start_trace(
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
-                (*op_array).filename,
-                (*xdebug_globals.as_ptr()).settings.tracing.trace_options as ::core::ffi::c_long,
+                php_zend_helpers::ptr_mut_c(op_array).filename,
+                php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.tracing.trace_options as ::core::ffi::c_long,
             ) as *mut ::core::ffi::c_void,
         );
     }

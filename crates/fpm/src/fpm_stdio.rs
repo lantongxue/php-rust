@@ -216,10 +216,10 @@ pub fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
     }
 }
 pub fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
-    unsafe {
+    {
     if fpm_use_error_log() != 0 {
-        if (*fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
-            dup2(STDOUT_FILENO, STDERR_FILENO);
+        if php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
+            php_zend_helpers::c_dup2(STDOUT_FILENO, STDERR_FILENO);
         }
     }
     return 0 as ::core::ffi::c_int;

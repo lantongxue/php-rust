@@ -389,15 +389,15 @@ fn xdebug_filter_match_path_include(
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*fse).filename.is_null())
-        && strncasecmp(
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(fse).filename.is_null())
+        && php_zend_helpers::c_strncasecmp(
             filter,
-            &raw mut (*(*fse).filename).val as *mut ::core::ffi::c_char,
-            strlen(filter),
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(fse).filename).val as *mut ::core::ffi::c_char,
+            php_zend_helpers::c_strlen(filter),
         ) == 0 as ::core::ffi::c_int
     {
-        *filtered_flag = 0 as ::core::ffi::c_uchar;
+        php_zend_helpers::ptr_write_c(filtered_flag, 0 as ::core::ffi::c_uchar);
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
@@ -408,15 +408,15 @@ fn xdebug_filter_match_path_exclude(
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*fse).filename.is_null())
-        && strncasecmp(
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(fse).filename.is_null())
+        && php_zend_helpers::c_strncasecmp(
             filter,
-            &raw mut (*(*fse).filename).val as *mut ::core::ffi::c_char,
-            strlen(filter),
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(fse).filename).val as *mut ::core::ffi::c_char,
+            php_zend_helpers::c_strlen(filter),
         ) == 0 as ::core::ffi::c_int
     {
-        *filtered_flag = 1 as ::core::ffi::c_uchar;
+        php_zend_helpers::ptr_write_c(filtered_flag, 1 as ::core::ffi::c_uchar);
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;

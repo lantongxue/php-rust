@@ -822,8 +822,8 @@ pub extern "C" fn fpm_scoreboard_copy(
 pub extern "C" fn fpm_scoreboard_free_copy(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
-    unsafe {
-    free(scoreboard as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(scoreboard as *mut ::core::ffi::c_void);
     }
 }
 #[no_mangle]

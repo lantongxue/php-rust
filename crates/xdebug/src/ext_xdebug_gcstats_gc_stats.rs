@@ -843,12 +843,12 @@ pub fn xdebug_gcstats_rinit() {
     xdebug_init_gc_stats_globals(&raw mut php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.gc_stats);
     }
 pub fn xdebug_gcstats_rshutdown() {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.gc_stats.active {
+    {
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.gc_stats.active {
         xdebug_gc_stats_stop();
     }
-    if !(*xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
-        free((*xdebug_globals.as_ptr()).globals.gc_stats.filename as *mut ::core::ffi::c_void);
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.gc_stats.filename as *mut ::core::ffi::c_void);
     }
     }
 }

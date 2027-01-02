@@ -1708,13 +1708,13 @@ fn sapi_cgibin_getenv(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
-        let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
+        let mut request: *mut fcgi_request = php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).server_context
             as *mut fcgi_request;
         return fcgi_getenv(request, name, name_len as ::core::ffi::c_int);
     }
-    return getenv(name);
+    return php_zend_helpers::c_getenv(name);
     }
 }
 fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {

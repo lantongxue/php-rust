@@ -2968,12 +2968,12 @@ fn helpc_zend_string_efree(s: *mut zend_string) {
 /// zend_string_release_ex(s, persistent=false)
 /// (zend_string.h:424-437), static inline.
 fn helpc_zend_string_release_ex(s: *mut zend_string, persistent: bool) {
-    unsafe {
+    {
     if php_zend_type_core::flags_are_clear(helpc_gc_flags(s as *const c_void), IS_STR_INTERNED) {
         if helpc_gc_delref(s as *mut c_void) == 0 {
             if persistent {
                 
-                free(s as *mut c_void);
+                php_zend_helpers::c_free(s as *mut c_void);
             } else {
                 _efree(s as *mut c_void);
             }

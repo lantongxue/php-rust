@@ -871,8 +871,8 @@ pub fn xdebug_addslashes(
     }
 }
 pub fn xdebug_get_pid() -> zend_ulong {
-    unsafe {
-    return getpid() as zend_ulong;
+    {
+    return php_zend_helpers::c_getpid() as zend_ulong;
     }
 }
 pub fn xdebug_setcookie(

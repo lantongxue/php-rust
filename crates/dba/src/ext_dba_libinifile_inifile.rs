@@ -636,9 +636,9 @@ fn inifile_key_cmp(
     mut k1: *const key_type,
     mut k2: *const key_type,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if strcasecmp((*k1).group, (*k2).group) == 0 {
-        if strcasecmp((*k1).name, (*k2).name) == 0 {
+    {
+    if php_zend_helpers::c_strcasecmp(php_zend_helpers::ptr_mut_c(k1).group, php_zend_helpers::ptr_mut_c(k2).group) == 0 {
+        if php_zend_helpers::c_strcasecmp(php_zend_helpers::ptr_mut_c(k1).name, php_zend_helpers::ptr_mut_c(k2).name) == 0 {
             return 0 as ::core::ffi::c_int
         } else {
             return 1 as ::core::ffi::c_int

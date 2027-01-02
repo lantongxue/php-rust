@@ -831,9 +831,9 @@ fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
     }
 }
 fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*file_globals_p).tmp_host_buf.is_null()) {
-        free((*file_globals_p).tmp_host_buf as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(file_globals_p).tmp_host_buf.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(file_globals_p).tmp_host_buf as *mut ::core::ffi::c_void);
     }
     }
 }

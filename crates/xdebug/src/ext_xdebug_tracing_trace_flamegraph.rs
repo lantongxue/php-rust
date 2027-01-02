@@ -307,11 +307,11 @@ fn fg_function_ctor() -> *mut flamegraph_function {
 }
 #[inline]
 fn fg_function_dtor(mut function: *mut flamegraph_function) {
-    unsafe {
-    if !(*function).prefix.is_null() {
-        xdebug_str_free((*function).prefix);
+    {
+    if !php_zend_helpers::ptr_mut_c(function).prefix.is_null() {
+        xdebug_str_free(php_zend_helpers::ptr_mut_c(function).prefix);
     }
-    free(function as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(function as *mut ::core::ffi::c_void);
     }
 }
 #[inline]

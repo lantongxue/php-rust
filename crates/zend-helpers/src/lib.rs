@@ -123,6 +123,76 @@ mod sys_libc {
     pub fn strncpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char, n: usize) -> *mut ::core::ffi::c_char;
     pub fn strcat(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     pub fn strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn free(p: *mut ::core::ffi::c_void);
+    pub fn malloc(n: usize) -> *mut ::core::ffi::c_void;
+    pub fn calloc(a: usize, b: usize) -> *mut ::core::ffi::c_void;
+    pub fn realloc(p: *mut ::core::ffi::c_void, n: usize) -> *mut ::core::ffi::c_void;
+    pub fn strerror(e: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn strcasecmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    pub fn strncasecmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char, n: usize) -> ::core::ffi::c_int;
+    pub fn getenv(n: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn strtol(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_long;
+    pub fn strtoll(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_longlong;
+    pub fn strtoul(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_ulong;
+    pub fn strtoull(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_ulonglong;
+    pub fn atof(s: *const ::core::ffi::c_char) -> ::core::ffi::c_double;
+    pub fn exit(c: ::core::ffi::c_int) -> !;
+    pub fn abort() -> !;
+    pub fn fclose(s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn fflush(s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn fileno(s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn fputc(c: ::core::ffi::c_int, s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn fputs(s: *const ::core::ffi::c_char, f: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn fread(p: *mut ::core::ffi::c_void, a: usize, b: usize, s: *mut ::core::ffi::c_void) -> ::core::ffi::c_ulong;
+    pub fn fwrite(p: *const ::core::ffi::c_void, a: usize, b: usize, s: *mut ::core::ffi::c_void) -> ::core::ffi::c_ulong;
+    pub fn time(t: *mut i64) -> i64;
+    pub fn gettimeofday(tv: *mut ::core::ffi::c_void, tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn strftime(s: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, tp: *const ::core::ffi::c_void) -> usize;
+    pub fn abs(x: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn labs(x: ::core::ffi::c_long) -> ::core::ffi::c_long;
+    pub fn stat(p: *const ::core::ffi::c_char, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn fstat(fd: ::core::ffi::c_int, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn lstat(p: *const ::core::ffi::c_char, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn getpid() -> i32;
+    pub fn unlink(p: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    pub fn access(p: *const ::core::ffi::c_char, m: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn getcwd(b: *mut ::core::ffi::c_char, n: usize) -> *mut ::core::ffi::c_char;
+    pub fn dup(fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn dup2(a: ::core::ffi::c_int, b: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn socket(d: ::core::ffi::c_int, t: ::core::ffi::c_int, p: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn setsockopt(fd: ::core::ffi::c_int, l: ::core::ffi::c_int, o: ::core::ffi::c_int, v: *const ::core::ffi::c_void, n: u32) -> ::core::ffi::c_int;
+    pub fn getsockopt(fd: ::core::ffi::c_int, l: ::core::ffi::c_int, o: ::core::ffi::c_int, v: *mut ::core::ffi::c_void, n: *mut u32) -> ::core::ffi::c_int;
+    pub fn strpbrk(s: *const ::core::ffi::c_char, a: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn inet_ntop(af: ::core::ffi::c_int, cp: *const ::core::ffi::c_void, b: *mut ::core::ffi::c_char, n: u32) -> *const ::core::ffi::c_char;
+    pub fn inet_pton(af: ::core::ffi::c_int, cp: *const ::core::ffi::c_char, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn poll(fds: *mut ::core::ffi::c_void, n: u64, t: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn umask(m: ::core::ffi::c_uint) -> ::core::ffi::c_uint;
+    pub fn floor(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn ceil(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn fabs(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn sqrt(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn exp(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn log(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn log10(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn sin(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn cos(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn tan(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn trunc(x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn fmod(x: ::core::ffi::c_double, y: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn atan2(y: ::core::ffi::c_double, x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn hypot(x: ::core::ffi::c_double, y: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    pub fn isalpha(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isdigit(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isalnum(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isspace(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn islower(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isprint(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn ispunct(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isxdigit(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn iscntrl(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn isgraph(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn toupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int;
 }
 }
 pub fn c_strlen(s: *const ::core::ffi::c_char) -> usize { unsafe { sys_libc::strlen(s) } }
@@ -139,6 +209,76 @@ pub fn c_strcpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *
 pub fn c_strncpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char, n: usize) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strncpy(d, s, n) } }
 pub fn c_strcat(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strcat(d, s) } }
 pub fn c_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strdup(s) } }
+pub fn c_free(p: *mut ::core::ffi::c_void) { unsafe { sys_libc::free(p) } }
+pub fn c_malloc(n: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::malloc(n) } }
+pub fn c_calloc(a: usize, b: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::calloc(a, b) } }
+pub fn c_realloc(p: *mut ::core::ffi::c_void, n: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::realloc(p, n) } }
+pub fn c_strerror(e: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strerror(e) } }
+pub fn c_strcasecmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_libc::strcasecmp(a, b) } }
+pub fn c_strncasecmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char, n: usize) -> ::core::ffi::c_int { unsafe { sys_libc::strncasecmp(a, b, n) } }
+pub fn c_getenv(n: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::getenv(n) } }
+pub fn c_strtol(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_long { unsafe { sys_libc::strtol(s, e, b) } }
+pub fn c_strtoll(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_longlong { unsafe { sys_libc::strtoll(s, e, b) } }
+pub fn c_strtoul(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_ulong { unsafe { sys_libc::strtoul(s, e, b) } }
+pub fn c_strtoull(s: *const ::core::ffi::c_char, e: *mut *mut ::core::ffi::c_char, b: ::core::ffi::c_int) -> ::core::ffi::c_ulonglong { unsafe { sys_libc::strtoull(s, e, b) } }
+pub fn c_atof(s: *const ::core::ffi::c_char) -> ::core::ffi::c_double { unsafe { sys_libc::atof(s) } }
+pub fn c_exit(c: ::core::ffi::c_int) -> ! { unsafe { sys_libc::exit(c) } }
+pub fn c_abort() -> ! { unsafe { sys_libc::abort() } }
+pub fn c_fclose(s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::fclose(s) } }
+pub fn c_fflush(s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::fflush(s) } }
+pub fn c_fileno(s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::fileno(s) } }
+pub fn c_fputc(c: ::core::ffi::c_int, s: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::fputc(c, s) } }
+pub fn c_fputs(s: *const ::core::ffi::c_char, f: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::fputs(s, f) } }
+pub fn c_fread(p: *mut ::core::ffi::c_void, a: usize, b: usize, s: *mut ::core::ffi::c_void) -> ::core::ffi::c_ulong { unsafe { sys_libc::fread(p, a, b, s) } }
+pub fn c_fwrite(p: *const ::core::ffi::c_void, a: usize, b: usize, s: *mut ::core::ffi::c_void) -> ::core::ffi::c_ulong { unsafe { sys_libc::fwrite(p, a, b, s) } }
+pub fn c_time(t: *mut i64) -> i64 { unsafe { sys_libc::time(t) } }
+pub fn c_gettimeofday(tv: *mut ::core::ffi::c_void, tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::gettimeofday(tv, tz) } }
+pub fn c_strftime(s: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, tp: *const ::core::ffi::c_void) -> usize { unsafe { sys_libc::strftime(s, n, f, tp) } }
+pub fn c_abs(x: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::abs(x) } }
+pub fn c_labs(x: ::core::ffi::c_long) -> ::core::ffi::c_long { unsafe { sys_libc::labs(x) } }
+pub fn c_stat(p: *const ::core::ffi::c_char, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::stat(p, b) } }
+pub fn c_fstat(fd: ::core::ffi::c_int, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::fstat(fd, b) } }
+pub fn c_lstat(p: *const ::core::ffi::c_char, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::lstat(p, b) } }
+pub fn c_getpid() -> i32 { unsafe { sys_libc::getpid() } }
+pub fn c_unlink(p: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_libc::unlink(p) } }
+pub fn c_access(p: *const ::core::ffi::c_char, m: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::access(p, m) } }
+pub fn c_getcwd(b: *mut ::core::ffi::c_char, n: usize) -> *mut ::core::ffi::c_char { unsafe { sys_libc::getcwd(b, n) } }
+pub fn c_dup(fd: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::dup(fd) } }
+pub fn c_dup2(a: ::core::ffi::c_int, b: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::dup2(a, b) } }
+pub fn c_socket(d: ::core::ffi::c_int, t: ::core::ffi::c_int, p: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::socket(d, t, p) } }
+pub fn c_setsockopt(fd: ::core::ffi::c_int, l: ::core::ffi::c_int, o: ::core::ffi::c_int, v: *const ::core::ffi::c_void, n: u32) -> ::core::ffi::c_int { unsafe { sys_libc::setsockopt(fd, l, o, v, n) } }
+pub fn c_getsockopt(fd: ::core::ffi::c_int, l: ::core::ffi::c_int, o: ::core::ffi::c_int, v: *mut ::core::ffi::c_void, n: *mut u32) -> ::core::ffi::c_int { unsafe { sys_libc::getsockopt(fd, l, o, v, n) } }
+pub fn c_strpbrk(s: *const ::core::ffi::c_char, a: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strpbrk(s, a) } }
+pub fn c_inet_ntop(af: ::core::ffi::c_int, cp: *const ::core::ffi::c_void, b: *mut ::core::ffi::c_char, n: u32) -> *const ::core::ffi::c_char { unsafe { sys_libc::inet_ntop(af, cp, b, n) } }
+pub fn c_inet_pton(af: ::core::ffi::c_int, cp: *const ::core::ffi::c_char, b: *mut ::core::ffi::c_void) -> ::core::ffi::c_int { unsafe { sys_libc::inet_pton(af, cp, b) } }
+pub fn c_poll(fds: *mut ::core::ffi::c_void, n: u64, t: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::poll(fds, n, t) } }
+pub fn c_umask(m: ::core::ffi::c_uint) -> ::core::ffi::c_uint { unsafe { sys_libc::umask(m) } }
+pub fn c_floor(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::floor(x) } }
+pub fn c_ceil(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::ceil(x) } }
+pub fn c_fabs(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::fabs(x) } }
+pub fn c_sqrt(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::sqrt(x) } }
+pub fn c_exp(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::exp(x) } }
+pub fn c_log(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::log(x) } }
+pub fn c_log10(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::log10(x) } }
+pub fn c_sin(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::sin(x) } }
+pub fn c_cos(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::cos(x) } }
+pub fn c_tan(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::tan(x) } }
+pub fn c_trunc(x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::trunc(x) } }
+pub fn c_fmod(x: ::core::ffi::c_double, y: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::fmod(x, y) } }
+pub fn c_atan2(y: ::core::ffi::c_double, x: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::atan2(y, x) } }
+pub fn c_hypot(x: ::core::ffi::c_double, y: ::core::ffi::c_double) -> ::core::ffi::c_double { unsafe { sys_libc::hypot(x, y) } }
+pub fn c_isalpha(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isalpha(c) } }
+pub fn c_isdigit(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isdigit(c) } }
+pub fn c_isalnum(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isalnum(c) } }
+pub fn c_isspace(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isspace(c) } }
+pub fn c_isupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isupper(c) } }
+pub fn c_islower(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::islower(c) } }
+pub fn c_isprint(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isprint(c) } }
+pub fn c_ispunct(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::ispunct(c) } }
+pub fn c_isxdigit(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isxdigit(c) } }
+pub fn c_iscntrl(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::iscntrl(c) } }
+pub fn c_isgraph(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::isgraph(c) } }
+pub fn c_toupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_libc::toupper(c) } }
 
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).

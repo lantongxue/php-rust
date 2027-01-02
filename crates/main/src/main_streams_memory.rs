@@ -711,10 +711,10 @@ pub static php_stream_memory_ops: php_zend_helpers::SyncStatic<php_stream_ops> =
 pub extern "C" fn php_stream_mode_from_str(
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if !strpbrk(mode, b"a\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
+    {
+    if !php_zend_helpers::c_strpbrk(mode, b"a\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
         return TEMP_STREAM_APPEND;
-    } else if !strpbrk(mode, b"w+\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
+    } else if !php_zend_helpers::c_strpbrk(mode, b"w+\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
         return TEMP_STREAM_DEFAULT;
     }
     return TEMP_STREAM_READONLY;

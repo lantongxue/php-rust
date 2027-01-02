@@ -915,12 +915,12 @@ fn php_conv_base64_encode_ctor(
     }
 }
 fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
-        if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
-            free((*inst).lbchars as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(inst).lbchars_dup) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(inst).lbchars.is_null()) {
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(inst).persistent as ::core::ffi::c_int) {
+            php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(inst).lbchars as *mut ::core::ffi::c_void);
         } else {
-            _efree((*inst).lbchars as *mut ::core::ffi::c_void);
+            _efree(php_zend_helpers::ptr_mut_c(inst).lbchars as *mut ::core::ffi::c_void);
         };
     }
     }

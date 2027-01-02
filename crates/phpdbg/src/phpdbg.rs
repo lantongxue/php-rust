@@ -3346,8 +3346,8 @@ fn phpdbg_signal_handler(
     }
 }
 extern "C" fn phpdbg_sighup_handler(mut sig: ::core::ffi::c_int) -> ! {
-    unsafe {
-    exit(0 as ::core::ffi::c_int);
+    {
+    php_zend_helpers::c_exit(0 as ::core::ffi::c_int);
     }
 }
 pub fn phpdbg_malloc_wrapper(

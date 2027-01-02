@@ -5541,11 +5541,11 @@ pub fn zend_test_custom_realloc(
 fn zend_test_reset_heap(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*zend_test_globals_0).zend_test_heap.is_null()) {
-        free((*zend_test_globals_0).zend_test_heap as *mut ::core::ffi::c_void);
-        (*zend_test_globals_0).zend_test_heap = ::core::ptr::null_mut::<zend_mm_heap>();
-        zend_mm_set_heap((*zend_test_globals_0).zend_orig_heap);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(zend_test_globals_0).zend_test_heap.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(zend_test_globals_0).zend_test_heap as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(zend_test_globals_0).zend_test_heap = ::core::ptr::null_mut::<zend_mm_heap>();
+        zend_mm_set_heap(php_zend_helpers::ptr_mut_c(zend_test_globals_0).zend_orig_heap);
     }
     }
 }

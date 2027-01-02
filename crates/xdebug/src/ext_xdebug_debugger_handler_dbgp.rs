@@ -2043,9 +2043,9 @@ fn return_stackframe(
     }
 }
 fn xdebug_hash_admin_dtor(mut admin: *mut xdebug_brk_admin) {
-    unsafe {
-    free((*admin).key as *mut ::core::ffi::c_void);
-    free(admin as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(admin).key as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(admin as *mut ::core::ffi::c_void);
     }
 }
 fn breakpoint_admin_add(

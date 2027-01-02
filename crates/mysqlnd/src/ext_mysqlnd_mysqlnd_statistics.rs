@@ -1219,9 +1219,9 @@ pub fn mysqlnd_stats_init(
     }
 }
 pub fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        free(stats as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(stats as *mut ::core::ffi::c_void);
     } else {
         _efree(stats as *mut ::core::ffi::c_void);
     };

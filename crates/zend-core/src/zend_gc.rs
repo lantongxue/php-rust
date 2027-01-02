@@ -597,10 +597,10 @@ fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
     php_zend_helpers::ptr_mut(gc_globals.as_ptr()).num_roots = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).num_roots.wrapping_sub(1);
     }
 fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*gc_globals_0).buf.is_null()) {
-        free((*gc_globals_0).buf as *mut ::core::ffi::c_void);
-        (*gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
+    {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(gc_globals_0).buf.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(gc_globals_0).buf as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
     }
     }
 }

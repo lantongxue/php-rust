@@ -687,12 +687,12 @@ fn xdebug_vector_alloc(
 }
 #[inline]
 pub(crate) fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
-    unsafe {
-    while php_zend_type_core::value_is_nonzero((*v).count) {
+    {
+    while php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(v).count) {
         xdebug_vector_pop(v);
     }
-    free((*v).data);
-    free(v as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(v).data);
+    php_zend_helpers::c_free(v as *mut ::core::ffi::c_void);
     }
 }
 pub const XFUNC_UNKNOWN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2203,18 +2203,18 @@ fn xdebug_closure_serialize_deny_wrapper(
 fn xdebug_fiber_entry_ctor(
     mut stack: *mut xdebug_vector,
 ) -> *mut xdebug_fiber_entry {
-    unsafe {
-    let mut tmp: *mut xdebug_fiber_entry = malloc(
+    {
+    let mut tmp: *mut xdebug_fiber_entry = php_zend_helpers::c_malloc(
         ::core::mem::size_of::<xdebug_fiber_entry>() as size_t,
     ) as *mut xdebug_fiber_entry;
-    (*tmp).stack = stack;
+    php_zend_helpers::ptr_mut_c(tmp).stack = stack;
     return tmp;
     }
 }
 fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
-    unsafe {
-    xdebug_vector_destroy((*entry).stack);
-    free(entry as *mut ::core::ffi::c_void);
+    {
+    xdebug_vector_destroy(php_zend_helpers::ptr_mut_c(entry).stack);
+    php_zend_helpers::c_free(entry as *mut ::core::ffi::c_void);
     }
 }
 fn create_key_for_fiber(

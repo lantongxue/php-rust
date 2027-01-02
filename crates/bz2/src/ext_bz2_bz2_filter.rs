@@ -430,9 +430,9 @@ fn php_bz2_free(
     mut opaque: *mut ::core::ffi::c_void,
     mut address: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    if (*(opaque as *mut php_bz2_filter_data)).persistent != 0 {
-        free(address);
+    {
+    if php_zend_helpers::ptr_mut_c((opaque as *mut php_bz2_filter_data)).persistent != 0 {
+        php_zend_helpers::c_free(address);
     } else {
         _efree(address);
     };

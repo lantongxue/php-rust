@@ -1011,12 +1011,12 @@ fn find_boundary(
     }
 }
 fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_char) -> bool {
-    unsafe {
-    return strcasecmp(
+    {
+    return php_zend_helpers::c_strcasecmp(
         name,
         b"Content-Disposition\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0
-        || strcasecmp(
+        || php_zend_helpers::c_strcasecmp(
             name,
             b"Content-Type\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0;

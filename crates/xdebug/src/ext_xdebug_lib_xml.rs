@@ -221,11 +221,11 @@ pub extern "C" fn xdebug_xml_add_child(
     }
 }
 fn xdebug_xml_text_node_dtor(mut node: *mut xdebug_xml_text_node) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*node).free_value) && php_zend_type_core::ptr_is_present((*node).text.is_null()) {
-        free((*node).text as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(node).free_value) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(node).text.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(node).text as *mut ::core::ffi::c_void);
     }
-    free(node as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(node as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_xml_add_text(

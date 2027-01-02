@@ -1083,9 +1083,9 @@ fn php_pcre_free(
     mut block: *mut ::core::ffi::c_void,
     mut data: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     if true {
-        free(block);
+        php_zend_helpers::c_free(block);
     } else {
         _efree(block);
     };
@@ -1513,9 +1513,9 @@ fn zm_shutdown_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    free(php_pcre_version.get() as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_pcre_version.get() as *mut ::core::ffi::c_void);
     return SUCCESS;
     }
 }

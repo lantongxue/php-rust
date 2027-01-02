@@ -945,8 +945,8 @@ fn redis_strncasecmp(
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return strncasecmp(s1, s2, n);
+    {
+    return php_zend_helpers::c_strncasecmp(s1, s2, n);
     }
 }
 #[inline(always)]

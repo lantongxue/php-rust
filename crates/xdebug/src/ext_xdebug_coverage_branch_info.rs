@@ -656,11 +656,11 @@ pub fn xdebug_path_new(
     }
 }
 pub fn xdebug_path_free(mut path: *mut xdebug_path) {
-    unsafe {
-    if !(*path).elements.is_null() {
-        free((*path).elements as *mut ::core::ffi::c_void);
+    {
+    if !php_zend_helpers::ptr_mut_c(path).elements.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(path).elements as *mut ::core::ffi::c_void);
     }
-    free(path as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(path as *mut ::core::ffi::c_void);
     }
 }
 fn xdebug_branch_find_last_element(

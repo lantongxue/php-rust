@@ -5361,9 +5361,9 @@ pub extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_void) {
 }
 
 fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*core_globals_0).php_binary.is_null()) {
-        free((*core_globals_0).php_binary as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(core_globals_0).php_binary.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(core_globals_0).php_binary as *mut ::core::ffi::c_void);
     }
     php_shutdown_ticks(core_globals_0);
     }

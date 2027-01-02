@@ -282,9 +282,9 @@ pub fn virtual_cwd_startup() {
     cwd_globals_ctor(cwd_globals.as_ptr());
     }
 pub fn virtual_cwd_shutdown() {
-    unsafe {
+    {
     cwd_globals_dtor(cwd_globals.as_ptr());
-    free((*main_cwd_state.as_ptr()).cwd as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd as *mut ::core::ffi::c_void);
     }
 }
 pub fn virtual_cwd_activate() {

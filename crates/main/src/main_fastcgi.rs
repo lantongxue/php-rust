@@ -902,13 +902,13 @@ pub fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero(is_initialized.get()) { return fcgi_init() } else { return is_fastcgi.get() };
     }
 pub fn fcgi_shutdown() {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(is_initialized.get()) {
         zend_hash_destroy(fcgi_mgmt_vars.as_ptr());
     }
     is_fastcgi.set(0 as ::core::ffi::c_int);
-    if php_zend_type_core::ptr_is_present((*allowed_clients.as_ptr()).is_null()) {
-        free(allowed_clients.get() as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(allowed_clients.as_ptr()).is_null()) {
+        php_zend_helpers::c_free(allowed_clients.get() as *mut ::core::ffi::c_void);
     }
     }
 }

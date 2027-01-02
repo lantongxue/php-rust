@@ -304,8 +304,8 @@ pub fn xdebug_file_init(mut xf: *mut xdebug_file) {
     }
 }
 pub fn xdebug_file_ctor() -> *mut xdebug_file {
-    unsafe {
-    let mut tmp: *mut xdebug_file = malloc(
+    {
+    let mut tmp: *mut xdebug_file = php_zend_helpers::c_malloc(
         ::core::mem::size_of::<xdebug_file>() as size_t,
     ) as *mut xdebug_file;
     xdebug_file_init(tmp);
@@ -321,9 +321,9 @@ pub fn xdebug_file_deinit(mut xf: *mut xdebug_file) {
     }
 }
 pub fn xdebug_file_dtor(mut xf: *mut xdebug_file) {
-    unsafe {
+    {
     xdebug_file_deinit(xf);
-    free(xf as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(xf as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_file_open(

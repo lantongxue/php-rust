@@ -698,9 +698,9 @@ pub static zend_xdebug_filter_offset: php_zend_helpers::SyncCell<::core::ffi::c_
 pub static zend_xdebug_cc_run_offset: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1
     as ::core::ffi::c_int));
 fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     let mut line: *mut xdebug_coverage_line = data as *mut xdebug_coverage_line;
-    free(line as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(line as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_coverage_file_ctor(
@@ -2448,16 +2448,16 @@ pub extern "C" fn xdebug_coverage_execute_ex_end(
     mut tmp_filename: *mut zend_string,
     mut tmp_function_name: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
-    if (*fse).filtered_code_coverage == 0
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
+    {
+    if php_zend_helpers::ptr_mut_c(fse).filtered_code_coverage == 0
+        && php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
             != 0
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_unused as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_unused as ::core::ffi::c_int
             != 0
     {
         xdebug_code_coverage_end_of_function(op_array, tmp_filename, tmp_function_name);
     }
-    free(tmp_function_name as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(tmp_function_name as *mut ::core::ffi::c_void);
     zend_string_release(tmp_filename as *mut zend_string);
     }
 }
@@ -2552,18 +2552,18 @@ fn xdebug_switch_handler(
 fn xdebug_fiber_entry_ctor(
     mut path_info: *mut xdebug_path_info,
 ) -> *mut xdebug_fiber_entry {
-    unsafe {
-    let mut tmp: *mut xdebug_fiber_entry = malloc(
+    {
+    let mut tmp: *mut xdebug_fiber_entry = php_zend_helpers::c_malloc(
         ::core::mem::size_of::<xdebug_fiber_entry>() as size_t,
     ) as *mut xdebug_fiber_entry;
-    (*tmp).path_info = path_info;
+    php_zend_helpers::ptr_mut_c(tmp).path_info = path_info;
     return tmp;
     }
 }
 fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
-    unsafe {
-    xdebug_path_info_dtor((*entry).path_info);
-    free(entry as *mut ::core::ffi::c_void);
+    {
+    xdebug_path_info_dtor(php_zend_helpers::ptr_mut_c(entry).path_info);
+    php_zend_helpers::c_free(entry as *mut ::core::ffi::c_void);
     }
 }
 fn create_key_for_fiber(

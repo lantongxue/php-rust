@@ -82,11 +82,11 @@ pub fn xdebug_llist_brk_dtor(
     xdebug_brk_info_dtor(brk_info);
     }
 pub fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
-    unsafe {
-    (*ei).refcount -= 1;
-    if (*ei).refcount == 0 as ::core::ffi::c_int {
-        zend_string_release((*ei).contents as *mut zend_string);
-        free(ei as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::ptr_mut_c(ei).refcount -= 1;
+    if php_zend_helpers::ptr_mut_c(ei).refcount == 0 as ::core::ffi::c_int {
+        zend_string_release(php_zend_helpers::ptr_mut_c(ei).contents as *mut zend_string);
+        php_zend_helpers::c_free(ei as *mut ::core::ffi::c_void);
     }
     }
 }

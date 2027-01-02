@@ -27,12 +27,12 @@ pub fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
 
 
 pub fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) {
-    unsafe {
-    if !(*stack).elements.is_null() {
-        if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
-            free((*stack).elements as *mut ::core::ffi::c_void);
+    {
+    if !php_zend_helpers::ptr_mut_c(stack).elements.is_null() {
+        if crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(stack).persistent as ::core::ffi::c_int) {
+            php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(stack).elements as *mut ::core::ffi::c_void);
         } else {
-            _efree((*stack).elements as *mut ::core::ffi::c_void);
+            _efree(php_zend_helpers::ptr_mut_c(stack).elements as *mut ::core::ffi::c_void);
         };
     }
     }

@@ -518,11 +518,11 @@ pub fn xdebug_library_minit() {
 fn xdebug_multi_opcode_handler_dtor(
     mut ptr: *mut xdebug_multi_opcode_handler_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ptr).next.is_null()) {
-        xdebug_multi_opcode_handler_dtor((*ptr).next);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ptr).next.is_null()) {
+        xdebug_multi_opcode_handler_dtor(php_zend_helpers::ptr_mut_c(ptr).next);
     }
-    free(ptr as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(ptr as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_library_mshutdown() {

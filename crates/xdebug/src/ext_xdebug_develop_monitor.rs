@@ -364,8 +364,8 @@ fn init_function_monitor_hash(
 fn xdebug_hash_function_monitor_dtor(
     mut function: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
-    free(function as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(function as *mut ::core::ffi::c_void);
     }
 }
 fn xdebug_monitored_function_init(

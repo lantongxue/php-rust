@@ -115,8 +115,8 @@ pub fn xdebug_llist_destroy(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     xdebug_llist_empty(l, user);
-    free(l as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(l as *mut ::core::ffi::c_void);
     }
 }

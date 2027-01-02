@@ -365,8 +365,8 @@ pub fn xdebug_superglobals_dump_dtor(
     mut user: *mut ::core::ffi::c_void,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    free(ptr);
+    {
+    php_zend_helpers::c_free(ptr);
     }
 }
 fn dump_hash_elem(

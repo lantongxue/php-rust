@@ -26,8 +26,8 @@ fn uriDefaultMalloc(
     mut unused_memory: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return malloc(size);
+    {
+    return php_zend_helpers::c_malloc(size);
     }
 }
 fn uriDefaultCalloc(
@@ -35,8 +35,8 @@ fn uriDefaultCalloc(
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return calloc(nmemb, size);
+    {
+    return php_zend_helpers::c_calloc(nmemb, size);
     }
 }
 fn uriDefaultRealloc(
@@ -44,8 +44,8 @@ fn uriDefaultRealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return realloc(ptr, size);
+    {
+    return php_zend_helpers::c_realloc(ptr, size);
     }
 }
 fn uriDefaultReallocarray(
@@ -67,8 +67,8 @@ fn uriDefaultFree(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    free(ptr);
+    {
+    php_zend_helpers::c_free(ptr);
     }
 }
 pub fn uriMemoryManagerIsComplete(

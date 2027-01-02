@@ -25,9 +25,9 @@ pub extern "C" fn xdebug_set_create(
     }
 }
 pub fn xdebug_set_free(mut set: *mut xdebug_set) {
-    unsafe {
-    free((*set).setinfo as *mut ::core::ffi::c_void);
-    free(set as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(set).setinfo as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(set as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_set_add(

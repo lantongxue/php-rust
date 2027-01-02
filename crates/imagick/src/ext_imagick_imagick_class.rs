@@ -17191,11 +17191,11 @@ pub fn zim_Imagick_thumbnailImage(
 fn im_round_helper_class(
     mut value: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     if value >= 0.0f64 {
-        return floor(value + 0.5f64)
+        return php_zend_helpers::c_floor(value + 0.5f64)
     } else {
-        return ceil(value - 0.5f64)
+        return php_zend_helpers::c_ceil(value - 0.5f64)
     };
     }
 }

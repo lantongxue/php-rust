@@ -121,8 +121,8 @@ fn fpm_children_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    free(last_faults.get() as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(last_faults.get() as *mut ::core::ffi::c_void);
     }
 }
 fn fpm_child_alloc() -> *mut fpm_child_s {
@@ -142,12 +142,12 @@ fn fpm_child_alloc() -> *mut fpm_child_s {
     }
 }
 fn fpm_child_free(mut child: *mut fpm_child_s) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*child).log_stream.is_null()) {
-        zlog_stream_close((*child).log_stream);
-        free((*child).log_stream as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(child).log_stream.is_null()) {
+        zlog_stream_close(php_zend_helpers::ptr_mut_c(child).log_stream);
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(child).log_stream as *mut ::core::ffi::c_void);
     }
-    free(child as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(child as *mut ::core::ffi::c_void);
     }
 }
 fn fpm_postponed_child_free(

@@ -179018,10 +179018,10 @@ pub fn zend_vm_init() {
 }
 static zend_handlers_table: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
 pub fn zend_vm_dtor() {
-    unsafe {
+    {
     if crate::zend_type_core::ptr_is_present(zend_handlers_table.get().is_null()) {
         zend_hash_destroy(zend_handlers_table.get());
-        free(zend_handlers_table.get() as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(zend_handlers_table.get() as *mut ::core::ffi::c_void);
         zend_handlers_table.set(::core::ptr::null_mut::<HashTable>());
     }
     }

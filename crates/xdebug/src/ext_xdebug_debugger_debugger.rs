@@ -2121,9 +2121,9 @@ pub fn xdebug_debugger_get_breakable_lines_from_oparray(
 fn xdebug_function_lines_map_dtor(
     mut lines_map: *mut xdebug_function_lines_map_item,
 ) {
-    unsafe {
-    xdebug_set_free((*lines_map).lines_breakable);
-    free(lines_map as *mut ::core::ffi::c_void);
+    {
+    xdebug_set_free(php_zend_helpers::ptr_mut_c(lines_map).lines_breakable);
+    php_zend_helpers::c_free(lines_map as *mut ::core::ffi::c_void);
     }
 }
 fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list) {

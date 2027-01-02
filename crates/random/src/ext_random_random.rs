@@ -968,9 +968,9 @@ pub fn php_random_status_free(
     mut status: *mut ::core::ffi::c_void,
     persistent: bool,
 ) {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        free(status);
+        php_zend_helpers::c_free(status);
     } else {
         _efree(status);
     };
