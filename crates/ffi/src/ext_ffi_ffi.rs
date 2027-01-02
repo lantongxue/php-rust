@@ -10170,9 +10170,9 @@ fn zend_ffi_cleanup_type(
 fn zend_ffi_remember_type(
     mut type_0: *mut zend_ffi_type,
 ) -> *mut zend_ffi_type {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*ffi_globals.as_ptr()).weak_types.is_null()) {
-        (*ffi_globals.as_ptr()).weak_types = (if false {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types.is_null()) {
+        php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -10244,15 +10244,15 @@ fn zend_ffi_remember_type(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            (*ffi_globals.as_ptr()).weak_types,
+            php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types,
             0 as uint32_t,
             Some(zend_ffi_type_hash_dtor),
             false,
         );
     }
-    (*type_0).attr |= ZEND_FFI_ATTR_STORED as uint32_t;
+    php_zend_helpers::ptr_mut_c(type_0).attr |= ZEND_FFI_ATTR_STORED as uint32_t;
     zend_hash_next_index_insert_ptr(
-        (*ffi_globals.as_ptr()).weak_types,
+        php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types,
         (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type
             as *mut ::core::ffi::c_void,
     );
@@ -16674,16 +16674,16 @@ pub fn zm_deactivate_ffi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ffi_globals.as_ptr()).callbacks.is_null()) {
-        zend_hash_destroy((*ffi_globals.as_ptr()).callbacks);
-        _efree((*ffi_globals.as_ptr()).callbacks as *mut ::core::ffi::c_void);
-        (*ffi_globals.as_ptr()).callbacks = ::core::ptr::null_mut::<HashTable>();
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).callbacks.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).callbacks);
+        _efree(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).callbacks as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).callbacks = ::core::ptr::null_mut::<HashTable>();
     }
-    if php_zend_type_core::ptr_is_present((*ffi_globals.as_ptr()).weak_types.is_null()) {
-        zend_hash_destroy((*ffi_globals.as_ptr()).weak_types);
-        _efree((*ffi_globals.as_ptr()).weak_types as *mut ::core::ffi::c_void);
-        (*ffi_globals.as_ptr()).weak_types = ::core::ptr::null_mut::<HashTable>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types);
+        _efree(php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).weak_types = ::core::ptr::null_mut::<HashTable>();
     }
     return SUCCESS;
     }
@@ -17288,8 +17288,8 @@ pub extern "C" fn zend_ffi_resolve_const(
 }
 #[no_mangle]
 pub extern "C" fn zend_ffi_make_enum_type(mut dcl: *mut zend_ffi_dcl) {
-    unsafe {
-    let mut type_0: *mut zend_ffi_type = (if (*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int
+    {
+    let mut type_0: *mut zend_ffi_type = (if php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).persistent as ::core::ffi::c_int
         != 0
     {
         __zend_malloc(::core::mem::size_of::<zend_ffi_type>() as size_t)
@@ -17364,24 +17364,24 @@ pub extern "C" fn zend_ffi_make_enum_type(mut dcl: *mut zend_ffi_dcl) {
     } else {
         _emalloc(::core::mem::size_of::<zend_ffi_type>() as size_t)
     }) as *mut zend_ffi_type;
-    (*type_0).kind = ZEND_FFI_TYPE_ENUM;
-    (*type_0).attr = (*ffi_globals.as_ptr()).default_type_attr
-        | ((*dcl).attr as ::core::ffi::c_int & ZEND_FFI_ENUM_ATTRS) as uint32_t;
-    (*type_0).c2rust_unnamed.enumeration.tag_name = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut_c(type_0).kind = ZEND_FFI_TYPE_ENUM;
+    php_zend_helpers::ptr_mut_c(type_0).attr = php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).default_type_attr
+        | (php_zend_helpers::ptr_mut_c(dcl).attr as ::core::ffi::c_int & ZEND_FFI_ENUM_ATTRS) as uint32_t;
+    php_zend_helpers::ptr_mut_c(type_0).c2rust_unnamed.enumeration.tag_name = ::core::ptr::null_mut::<
         zend_string,
     >();
-    if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
-        (*type_0).size = zend_ffi_type_uint8.size;
-        (*type_0).align = zend_ffi_type_uint8.align;
-        (*type_0).c2rust_unnamed.enumeration.kind = ZEND_FFI_TYPE_UINT8;
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(type_0).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
+        php_zend_helpers::ptr_mut_c(type_0).size = zend_ffi_type_uint8.size;
+        php_zend_helpers::ptr_mut_c(type_0).align = zend_ffi_type_uint8.align;
+        php_zend_helpers::ptr_mut_c(type_0).c2rust_unnamed.enumeration.kind = ZEND_FFI_TYPE_UINT8;
     } else {
-        (*type_0).size = zend_ffi_type_uint32.size;
-        (*type_0).align = zend_ffi_type_uint32.align;
-        (*type_0).c2rust_unnamed.enumeration.kind = ZEND_FFI_TYPE_UINT32;
+        php_zend_helpers::ptr_mut_c(type_0).size = zend_ffi_type_uint32.size;
+        php_zend_helpers::ptr_mut_c(type_0).align = zend_ffi_type_uint32.align;
+        php_zend_helpers::ptr_mut_c(type_0).c2rust_unnamed.enumeration.kind = ZEND_FFI_TYPE_UINT32;
     }
-    (*dcl).type_0 = (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
+    php_zend_helpers::ptr_mut_c(dcl).type_0 = (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
-    (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int & !ZEND_FFI_ENUM_ATTRS) as uint16_t;
+    php_zend_helpers::ptr_mut_c(dcl).attr = (php_zend_helpers::ptr_mut_c(dcl).attr as ::core::ffi::c_int & !ZEND_FFI_ENUM_ATTRS) as uint16_t;
     }
 }
 #[no_mangle]

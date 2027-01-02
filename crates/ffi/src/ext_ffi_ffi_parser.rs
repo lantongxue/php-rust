@@ -11288,7 +11288,7 @@ fn parse_enumerator(
     mut max: *mut int64_t,
     mut last: *mut int64_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -11757,13 +11757,13 @@ fn parse_parameter_declaration(
     mut sym: ::core::ffi::c_int,
     mut args: *mut *mut HashTable,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
     let mut name_len: size_t = 0 as size_t;
-    let mut old_allow_vla: bool = (*ffi_globals.as_ptr()).allow_vla;
-    (*ffi_globals.as_ptr()).allow_vla = true;
+    let mut old_allow_vla: bool = php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).allow_vla;
+    php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).allow_vla = true;
     let mut param_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: 0 as uint32_t,
         align: 0 as uint32_t,
@@ -11779,7 +11779,7 @@ fn parse_parameter_declaration(
         &raw mut name_len,
     );
     zend_ffi_add_arg(args, name, name_len, &raw mut param_dcl);
-    (*ffi_globals.as_ptr()).allow_vla = old_allow_vla;
+    php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).allow_vla = old_allow_vla;
     return sym;
     }
 }
@@ -12168,7 +12168,7 @@ fn parse_conditional_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12198,7 +12198,7 @@ fn parse_logical_or_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12216,7 +12216,7 @@ fn parse_logical_and_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12234,7 +12234,7 @@ fn parse_inclusive_or_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12252,7 +12252,7 @@ fn parse_exclusive_or_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12270,7 +12270,7 @@ fn parse_and_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12288,7 +12288,7 @@ fn parse_equality_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12346,7 +12346,7 @@ fn parse_shift_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12370,7 +12370,7 @@ fn parse_additive_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12394,7 +12394,7 @@ fn parse_multiplicative_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12422,7 +12422,7 @@ fn parse_cast_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut do_cast: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: 0 as uint32_t,

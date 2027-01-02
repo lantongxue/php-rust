@@ -5829,46 +5829,46 @@ fn exif_file_sections_realloc(
     }
 }
 fn exif_file_sections_free(mut ImageInfo: *mut image_info_type) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*ImageInfo).file.count) {
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(ImageInfo).file.count) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        while i < (*ImageInfo).file.count {
-            if !(*(*ImageInfo).file.list.offset(i as isize)).data.is_null() {
+        while i < php_zend_helpers::ptr_mut_c(ImageInfo).file.count {
+            if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ImageInfo).file.list.wrapping_offset(i as isize)).data.is_null() {
                 _efree(
-                    (*(*ImageInfo).file.list.offset(i as isize)).data
+                    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ImageInfo).file.list.wrapping_offset(i as isize)).data
                         as *mut ::core::ffi::c_void,
                 );
             }
             i += 1;
         }
     }
-    if php_zend_type_core::ptr_is_present((*ImageInfo).file.list.is_null()) {
-        _efree((*ImageInfo).file.list as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ImageInfo).file.list.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(ImageInfo).file.list as *mut ::core::ffi::c_void);
     }
-    (*ImageInfo).file.count = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(ImageInfo).file.count = 0 as ::core::ffi::c_int;
     }
 }
 fn exif_alloc_image_info_data(
     mut info_list: *mut image_info_list,
 ) -> *mut image_info_data {
-    unsafe {
-    if (*info_list).count == (*info_list).alloc_count {
-        let mut new_alloc_count: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero((*info_list).alloc_count) {
-            (*info_list).alloc_count * 2 as ::core::ffi::c_int
+    {
+    if php_zend_helpers::ptr_mut_c(info_list).count == php_zend_helpers::ptr_mut_c(info_list).alloc_count {
+        let mut new_alloc_count: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(info_list).alloc_count) {
+            php_zend_helpers::ptr_mut_c(info_list).alloc_count * 2 as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
         };
-        (*info_list).list = _safe_erealloc(
-            (*info_list).list as *mut ::core::ffi::c_void,
+        php_zend_helpers::ptr_mut_c(info_list).list = _safe_erealloc(
+            php_zend_helpers::ptr_mut_c(info_list).list as *mut ::core::ffi::c_void,
             new_alloc_count as size_t,
             ::core::mem::size_of::<image_info_data>() as size_t,
             0 as size_t,
         ) as *mut image_info_data;
-        (*info_list).alloc_count = new_alloc_count;
+        php_zend_helpers::ptr_mut_c(info_list).alloc_count = new_alloc_count;
     }
-    let fresh4 = (*info_list).count;
-    (*info_list).count = (*info_list).count + 1;
-    return (*info_list).list.offset(fresh4 as isize) as *mut image_info_data;
+    let fresh4 = php_zend_helpers::ptr_mut_c(info_list).count;
+    php_zend_helpers::ptr_mut_c(info_list).count = php_zend_helpers::ptr_mut_c(info_list).count + 1;
+    return php_zend_helpers::ptr_mut_c(info_list).list.wrapping_offset(fresh4 as isize) as *mut image_info_data;
     }
 }
 fn exif_iif_add_value(
@@ -7120,12 +7120,12 @@ fn exif_process_string(
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     byte_count = zend_strnlen(value, byte_count);
     if php_zend_type_core::value_is_positive(byte_count) {
         return exif_process_undefined(result, value, byte_count);
     }
-    *result = _estrndup(b"\0" as *const u8 as *const ::core::ffi::c_char, 1 as size_t);
+    php_zend_helpers::ptr_write_c(result, _estrndup(b"\0" as *const u8 as *const ::core::ffi::c_char, 1 as size_t));
     return byte_count.wrapping_add(1 as size_t) as ::core::ffi::c_int;
     }
 }

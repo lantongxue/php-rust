@@ -784,13 +784,13 @@ pub fn dom_document_convert_to_modern(
     mut document: *mut php_libxml_ref_obj,
     mut lxml_doc: xmlDocPtr,
 ) {
-    unsafe {
+    {
     let mut private_data: *mut php_dom_private_data = php_dom_private_data_create()
         as *mut php_dom_private_data;
     let mut ns_mapper: *mut php_dom_libxml_ns_mapper = php_dom_ns_mapper_from_private(
         private_data as *mut php_dom_private_data,
     );
-    (*document).private_data = php_dom_libxml_private_data_header(
+    php_zend_helpers::ptr_mut_c(document).private_data = php_dom_libxml_private_data_header(
         private_data as *mut php_dom_private_data,
     ) as *mut php_libxml_private_data_header;
     dom_mark_namespaces_as_attributes_too(ns_mapper, lxml_doc);

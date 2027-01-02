@@ -652,7 +652,7 @@ fn enumerate_providers_fn(
     file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut zdesc: *mut zval = ud as *mut zval;
     let mut tmp_array: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -669,8 +669,8 @@ fn enumerate_providers_fn(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut tmp_array;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_assoc_string(
         &raw mut tmp_array,
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -696,7 +696,7 @@ fn describe_dict_fn(
     file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut zdesc: *mut zval = ud as *mut zval;
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -708,8 +708,8 @@ fn describe_dict_fn(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = zdesc;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_assoc_string(zdesc, b"lang\0" as *const u8 as *const ::core::ffi::c_char, lang);
     add_assoc_string(zdesc, b"name\0" as *const u8 as *const ::core::ffi::c_char, name);
     add_assoc_string(zdesc, b"desc\0" as *const u8 as *const ::core::ffi::c_char, desc);
@@ -723,7 +723,7 @@ fn php_enchant_list_dicts_fn(
     provider_file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut zdesc: *mut zval = ud as *mut zval;
     let mut tmp_array: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -740,8 +740,8 @@ fn php_enchant_list_dicts_fn(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut tmp_array;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_assoc_string(
         &raw mut tmp_array,
         b"lang_tag\0" as *const u8 as *const ::core::ffi::c_char,
