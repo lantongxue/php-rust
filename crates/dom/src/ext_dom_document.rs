@@ -97,7 +97,7 @@ pub struct _xmlSchemaParserCtxt {
 pub struct _xmlSchemaValidCtxt {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
 
 
 

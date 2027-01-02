@@ -157,26 +157,26 @@ pub struct php_dom_libxml_ns_mapper {
     _private: [u8; 0],
 }
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
-    fn php_dom_ns_is_fast(
+unsafe extern "C" {
+    safe fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
+    safe fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
         mapper: *mut php_dom_libxml_ns_mapper,
         prefix: *const ::core::ffi::c_char,
         uri: *const ::core::ffi::c_char,
     ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
+    safe fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
         mapper: *mut php_dom_libxml_ns_mapper,
         prefix: *const xmlChar,
         prefix_len: size_t,
         uri: *mut zend_string,
     ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
+    safe fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
+    safe fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn xmlStrndup(cur: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
     fn xmlValidateName(
         value: *const xmlChar,

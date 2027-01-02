@@ -6,7 +6,7 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     static mut tcversion: *const ::core::ffi::c_char;
     fn tcfree(ptr: *mut ::core::ffi::c_void);
     fn tcadbnew() -> *mut TCADB;

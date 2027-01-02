@@ -50,7 +50,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

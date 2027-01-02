@@ -19,12 +19,12 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
-    fn php_dom_ns_is_fast(
+unsafe extern "C" {
+    safe fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn dom_modern_nodelist_get_index(
+    safe fn dom_modern_nodelist_get_index(
         offset: *const zval,
     ) -> dom_nodelist_dimension_index;
 }

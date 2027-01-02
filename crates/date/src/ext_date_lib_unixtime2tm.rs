@@ -5,7 +5,7 @@ use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
 
 use crate::ext_date_lib_timelib::timelib_time_offset_dtor;
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type __int32_t = i32;

@@ -16,38 +16,38 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-extern "C" {
-    fn lxb_css_selectors_parse(
+unsafe extern "C" {
+    safe fn lxb_css_selectors_parse(
         parser: *mut lxb_css_parser_t,
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_css_selector_list_t;
-    fn lxb_css_selector_list_destroy_memory(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_parser_init(
+    safe fn lxb_css_selector_list_destroy_memory(list: *mut lxb_css_selector_list_t);
+    safe fn lxb_css_parser_init(
         parser: *mut lxb_css_parser_t,
         tkz: *mut lxb_css_syntax_tokenizer_t,
     ) -> lxb_status_t;
-    fn lxb_css_parser_destroy(
+    safe fn lxb_css_parser_destroy(
         parser: *mut lxb_css_parser_t,
         self_destroy: bool,
     ) -> *mut lxb_css_parser_t;
     static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
-    fn lxb_selectors_match_node(
+    safe fn lxb_selectors_match_node(
         selectors: *mut lxb_selectors_t,
         node: *const xmlNode,
         list: *const lxb_css_selector_list_t,
         cb: lxb_selectors_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_selectors_init(selectors: *mut lxb_selectors_t) -> lxb_status_t;
-    fn lxb_selectors_find(
+    safe fn lxb_selectors_init(selectors: *mut lxb_selectors_t) -> lxb_status_t;
+    safe fn lxb_selectors_find(
         selectors: *mut lxb_selectors_t,
         root: *const xmlNode,
         list: *const lxb_css_selector_list_t,
         cb: lxb_selectors_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_selectors_destroy(selectors: *mut lxb_selectors_t);
+    safe fn lxb_selectors_destroy(selectors: *mut lxb_selectors_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

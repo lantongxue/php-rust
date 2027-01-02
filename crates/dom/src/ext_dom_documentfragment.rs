@@ -14,7 +14,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
-extern "C" {
+unsafe extern "C" {
     fn xmlNewDocFragment(doc: xmlDocPtr) -> xmlNodePtr;
     fn xmlAddChildList(parent: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
     fn xmlParseBalancedChunkMemory(

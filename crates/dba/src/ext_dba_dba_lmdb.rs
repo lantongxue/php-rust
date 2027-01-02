@@ -18,7 +18,7 @@ pub struct MDB_txn {
 pub struct MDB_cursor {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn mdb_strerror(err: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn mdb_env_create(env: *mut *mut MDB_env) -> ::core::ffi::c_int;
     fn mdb_env_open(

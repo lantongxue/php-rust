@@ -51,30 +51,30 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn cdb_read(
+unsafe extern "C" {
+    safe fn cdb_read(
         _: *mut cdb,
         _: *mut ::core::ffi::c_char,
         _: ::core::ffi::c_uint,
         _: uint32,
     ) -> ::core::ffi::c_int;
-    fn cdb_make_start(_: *mut cdb_make, _: *mut php_stream) -> ::core::ffi::c_int;
-    fn cdb_make_finish(_: *mut cdb_make) -> ::core::ffi::c_int;
-    fn cdb_make_add(
+    safe fn cdb_make_start(_: *mut cdb_make, _: *mut php_stream) -> ::core::ffi::c_int;
+    safe fn cdb_make_finish(_: *mut cdb_make) -> ::core::ffi::c_int;
+    safe fn cdb_make_add(
         _: *mut cdb_make,
         _: *mut ::core::ffi::c_char,
         _: ::core::ffi::c_uint,
         _: *mut ::core::ffi::c_char,
         _: ::core::ffi::c_uint,
     ) -> ::core::ffi::c_int;
-    fn cdb_init(_: *mut cdb, fp: *mut php_stream);
-    fn cdb_free(_: *mut cdb);
-    fn cdb_findnext(
+    safe fn cdb_init(_: *mut cdb, fp: *mut php_stream);
+    safe fn cdb_free(_: *mut cdb);
+    safe fn cdb_findnext(
         _: *mut cdb,
         _: *mut ::core::ffi::c_char,
         _: ::core::ffi::c_uint,
     ) -> ::core::ffi::c_int;
-    fn cdb_find(
+    safe fn cdb_find(
         _: *mut cdb,
         _: *mut ::core::ffi::c_char,
         _: ::core::ffi::c_uint,

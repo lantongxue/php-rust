@@ -13,30 +13,30 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn inifile_val_free(val: *mut val_type);
-    fn inifile_replace(
+unsafe extern "C" {
+    safe fn inifile_val_free(val: *mut val_type);
+    safe fn inifile_replace(
         dba: *mut inifile,
         key: *const key_type,
         val: *const val_type,
     ) -> ::core::ffi::c_int;
-    fn inifile_nextkey(dba: *mut inifile) -> ::core::ffi::c_int;
-    fn inifile_key_string(key: *const key_type) -> *mut ::core::ffi::c_char;
-    fn inifile_key_split(group_name: *const ::core::ffi::c_char) -> key_type;
-    fn inifile_key_free(key: *mut key_type);
-    fn inifile_free(dba: *mut inifile, persistent: ::core::ffi::c_int);
-    fn inifile_firstkey(dba: *mut inifile) -> ::core::ffi::c_int;
-    fn inifile_fetch(
+    safe fn inifile_nextkey(dba: *mut inifile) -> ::core::ffi::c_int;
+    safe fn inifile_key_string(key: *const key_type) -> *mut ::core::ffi::c_char;
+    safe fn inifile_key_split(group_name: *const ::core::ffi::c_char) -> key_type;
+    safe fn inifile_key_free(key: *mut key_type);
+    safe fn inifile_free(dba: *mut inifile, persistent: ::core::ffi::c_int);
+    safe fn inifile_firstkey(dba: *mut inifile) -> ::core::ffi::c_int;
+    safe fn inifile_fetch(
         dba: *mut inifile,
         key: *const key_type,
         skip: ::core::ffi::c_int,
     ) -> val_type;
-    fn inifile_delete_ex(
+    safe fn inifile_delete_ex(
         dba: *mut inifile,
         key: *const key_type,
         found: *mut bool,
     ) -> ::core::ffi::c_int;
-    fn inifile_append(
+    safe fn inifile_append(
         dba: *mut inifile,
         key: *const key_type,
         val: *const val_type,

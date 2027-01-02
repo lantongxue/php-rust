@@ -7,7 +7,7 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn dbminit(file: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fetch(key: datum) -> datum;
     fn store(key: datum, content: datum) -> ::core::ffi::c_int;

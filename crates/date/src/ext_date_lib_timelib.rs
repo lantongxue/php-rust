@@ -1,5 +1,5 @@
 use crate::ext_date_lib_tm2unixtime::timelib_update_ts;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type size_t = usize;

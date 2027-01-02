@@ -32,45 +32,45 @@ pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-extern "C" {
-    fn php_dom_ns_is_fast(
+unsafe extern "C" {
+    safe fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn lxb_html_document_parse_fragment_chunk_end(
+    safe fn lxb_html_document_parse_fragment_chunk_end(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_html_document_parse_fragment_chunk_begin(
+    safe fn lxb_html_document_parse_fragment_chunk_begin(
         document: *mut lxb_html_document_t,
         element: *mut lxb_dom_element_t,
     ) -> lxb_status_t;
-    fn lxb_html_document_parse_fragment_chunk(
+    safe fn lxb_html_document_parse_fragment_chunk(
         document: *mut lxb_html_document_t,
         html: *const lxb_char_t,
         size: size_t,
     ) -> lxb_status_t;
-    fn lxb_html_document_create() -> *mut lxb_html_document_t;
-    fn lxb_encoding_decode_utf_8_single(
+    safe fn lxb_html_document_create() -> *mut lxb_html_document_t;
+    safe fn lxb_encoding_decode_utf_8_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lxb_html_document_destroy(
+    safe fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    safe fn lxb_html_document_destroy(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_document_t;
-    fn lxb_dom_element_interface_create(
+    safe fn lxb_dom_element_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_element_t;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
+    safe fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    fn php_dom_get_in_scope_ns(
+    safe fn php_dom_get_in_scope_ns(
         ns_mapper: *mut php_dom_libxml_ns_mapper,
         node: *const xmlNode,
         ignore_elements: bool,
     ) -> php_dom_in_scope_ns;
-    fn lexbor_libxml2_bridge_convert_fragment(
+    safe fn lexbor_libxml2_bridge_convert_fragment(
         start_node: *mut lxb_dom_node_t,
         lxml_doc: xmlDocPtr,
         fragment_out: *mut xmlNodePtr,
@@ -79,8 +79,8 @@ extern "C" {
         in_template_contents: bool,
         private_data: *mut php_dom_private_data,
     ) -> lexbor_libxml2_bridge_status;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn dom_xml_serialize(
+    safe fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
+    safe fn dom_xml_serialize(
         ctx: xmlSaveCtxtPtr,
         out: xmlOutputBufferPtr,
         node: xmlNodePtr,
@@ -88,7 +88,7 @@ extern "C" {
         require_well_formed: bool,
         private_data: *mut php_dom_private_data,
     ) -> ::core::ffi::c_int;
-    fn dom_html5_serialize(
+    safe fn dom_html5_serialize(
         ctx: *mut dom_html5_serialize_context,
         node: *const xmlNode,
     ) -> zend_result;

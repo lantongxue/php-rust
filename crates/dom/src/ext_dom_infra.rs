@@ -1,4 +1,4 @@
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

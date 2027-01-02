@@ -46,17 +46,17 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn flatfile_store(
+unsafe extern "C" {
+    safe fn flatfile_store(
         dba: *mut flatfile,
         key_datum: datum,
         value_datum: datum,
         mode: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn flatfile_nextkey(dba: *mut flatfile) -> datum;
-    fn flatfile_firstkey(dba: *mut flatfile) -> datum;
-    fn flatfile_fetch(dba: *mut flatfile, key_datum: datum) -> datum;
-    fn flatfile_delete(dba: *mut flatfile, key_datum: datum) -> ::core::ffi::c_int;
+    safe fn flatfile_nextkey(dba: *mut flatfile) -> datum;
+    safe fn flatfile_firstkey(dba: *mut flatfile) -> datum;
+    safe fn flatfile_fetch(dba: *mut flatfile, key_datum: datum) -> datum;
+    safe fn flatfile_delete(dba: *mut flatfile, key_datum: datum) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

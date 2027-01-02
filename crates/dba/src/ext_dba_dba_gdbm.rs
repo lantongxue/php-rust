@@ -10,7 +10,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct gdbm_file_info {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     static mut gdbm_version: *const ::core::ffi::c_char;
     fn gdbm_open(
         _: *const ::core::ffi::c_char,

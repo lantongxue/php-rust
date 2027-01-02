@@ -16,7 +16,7 @@ pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-extern "C" {
+unsafe extern "C" {
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferGetContent(out: xmlOutputBufferPtr) -> *const xmlChar;
     fn xmlOutputBufferGetSize(out: xmlOutputBufferPtr) -> size_t;

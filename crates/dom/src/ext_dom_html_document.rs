@@ -61,83 +61,83 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
-extern "C" {
-    fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
-    fn php_dom_ns_is_fast(
+unsafe extern "C" {
+    safe fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
+    safe fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn lxb_html_encoding_init(em: *mut lxb_html_encoding_t) -> lxb_status_t;
-    fn lxb_html_encoding_determine(
+    safe fn lxb_html_encoding_init(em: *mut lxb_html_encoding_t) -> lxb_status_t;
+    safe fn lxb_html_encoding_determine(
         em: *mut lxb_html_encoding_t,
         data: *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_status_t;
-    fn lxb_html_encoding_destroy(
+    safe fn lxb_html_encoding_destroy(
         em: *mut lxb_html_encoding_t,
         self_destroy: bool,
     ) -> *mut lxb_html_encoding_t;
-    fn lxb_html_document_parse_chunk_end(
+    safe fn lxb_html_document_parse_chunk_end(
         document: *mut lxb_html_document_t,
     ) -> lxb_status_t;
-    fn lxb_html_document_parse_chunk_begin(
+    safe fn lxb_html_document_parse_chunk_begin(
         document: *mut lxb_html_document_t,
     ) -> lxb_status_t;
-    fn lxb_html_document_parse_chunk(
+    safe fn lxb_html_document_parse_chunk(
         document: *mut lxb_html_document_t,
         html: *const lxb_char_t,
         size: size_t,
     ) -> lxb_status_t;
-    fn lxb_html_document_create() -> *mut lxb_html_document_t;
-    fn lxb_encoding_data_by_pre_name(
+    safe fn lxb_html_document_create() -> *mut lxb_html_document_t;
+    safe fn lxb_encoding_data_by_pre_name(
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_encoding_data_t;
-    fn lxb_encoding_data_by_name(
+    safe fn lxb_encoding_data_by_name(
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_encoding_data_t;
-    fn lxb_encoding_encode_iso_2022_jp_eof(
+    safe fn lxb_encoding_encode_iso_2022_jp_eof(
         ctx: *mut lxb_encoding_encode_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_decode_utf_8_single(
+    safe fn lxb_encoding_decode_utf_8_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_utf_8(
+    safe fn lxb_encoding_decode_utf_8(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lxb_html_document_destroy(
+    safe fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    safe fn lxb_html_document_destroy(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_document_t;
-    fn lxb_encoding_encode_utf_8_single(
+    safe fn lxb_encoding_encode_utf_8_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
+    safe fn php_dom_private_data_create() -> *mut php_dom_private_data;
+    safe fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    fn lexbor_libxml2_bridge_parse_set_error_callbacks(
+    safe fn lexbor_libxml2_bridge_parse_set_error_callbacks(
         ctx: *mut lexbor_libxml2_bridge_parse_context,
         tokenizer_error_reporter: lexbor_libxml2_bridge_tokenizer_error_reporter,
         tree_error_reporter: lexbor_libxml2_bridge_tree_error_reporter,
     );
-    fn lexbor_libxml2_bridge_convert_document(
+    safe fn lexbor_libxml2_bridge_convert_document(
         document: *mut lxb_html_document_t,
         doc_out: *mut xmlDocPtr,
         compact_text_nodes: bool,
         create_default_ns: bool,
         private_data: *mut php_dom_private_data,
     ) -> lexbor_libxml2_bridge_status;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn lexbor_libxml2_bridge_report_errors(
+    safe fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
+    safe fn lexbor_libxml2_bridge_report_errors(
         ctx: *const lexbor_libxml2_bridge_parse_context,
         parser: *mut lxb_html_parser_t,
         input_html: *const lxb_char_t,
@@ -145,10 +145,10 @@ extern "C" {
         error_index_offset_tokenizer: *mut size_t,
         error_index_offset_tree: *mut size_t,
     );
-    fn lexbor_libxml2_bridge_parse_context_init(
+    safe fn lexbor_libxml2_bridge_parse_context_init(
         ctx: *mut lexbor_libxml2_bridge_parse_context,
     );
-    fn lexbor_libxml2_bridge_copy_observations(
+    safe fn lexbor_libxml2_bridge_copy_observations(
         tree: *mut lxb_html_tree_t,
         observations: *mut lexbor_libxml2_bridge_extracted_observations,
     );

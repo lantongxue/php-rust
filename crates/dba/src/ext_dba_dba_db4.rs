@@ -54,7 +54,7 @@ pub struct __db_foreign_info {
 pub struct __fname {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn db_create(_: *mut *mut DB, _: *mut DB_ENV, _: u_int32_t) -> ::core::ffi::c_int;
     fn db_strerror(_: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
 }

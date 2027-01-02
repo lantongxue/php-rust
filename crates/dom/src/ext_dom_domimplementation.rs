@@ -30,7 +30,7 @@ use crate::ext_dom_xml_document::dom_set_xml_class;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -4,7 +4,7 @@ use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
 use php_zend_helpers::sys::{abs, memset};
 use crate::ext_date_lib_timelib::timelib_hms_to_seconds;
 use crate::ext_date_lib_unixtime2tm::timelib_date_from_epoch_days;
-extern "C" {
+unsafe extern "C" {
 
 
 }
