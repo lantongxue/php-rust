@@ -24,16 +24,16 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 // 360, create_object 384, info.internal.builtin_functions 504).
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
-extern "C" {
+unsafe extern "C" {
     // ext_intl_normalizer_normalizer_normalize.rs
     // zend_string_init_interned.get() is a function-pointer variable
     // in Zend (zend_string.h), not a function.
-    fn zend_register_internal_class_with_flags(
+    safe fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         ce_flags: u32,
     ) -> *mut zend_class_entry;
-    fn zend_declare_typed_class_constant(
+    safe fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,

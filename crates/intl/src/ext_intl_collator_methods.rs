@@ -18,7 +18,7 @@ const COLLATOR_SORT_NUMERIC: i64 = 2;
 const E_WARNING: i32 = 1 << 1;
 const IS_DOUBLE_TYPE: u8 = 5;
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "ucol_open_74"]
     fn ucol_open(
         loc: *const ::core::ffi::c_char,

@@ -20,7 +20,7 @@ use crate::ext_intl_stage6_common::*;
 use crate::ext_intl_stage5_handlers::{zend_object_iterator_funcs_layout, zend_object_iterator_layout};
 use crate::ext_intl_stage6_consts::SPOOF_CONSTS;
 
-extern "C" {
+unsafe extern "C" {
 }
 
 // ================= ResourceBundle =================

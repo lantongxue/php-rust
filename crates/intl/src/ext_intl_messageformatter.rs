@@ -62,8 +62,8 @@ const U_INVALID_FORMAT_ERROR: UErrorCode = 3;
 const U_INVALID_STATE_ERROR: UErrorCode = 27;
 const U_MEMORY_ALLOCATION_ERROR: UErrorCode = 7;
 
-extern "C" {
-    fn php_date_get_interface_ce() -> *mut zend_class_entry;
+unsafe extern "C" {
+    safe fn php_date_get_interface_ce() -> *mut zend_class_entry;
     #[link_name = "umsg_open_74"]
     fn umsg_open(
         pattern: *const u16,
@@ -98,11 +98,11 @@ extern "C" {
     fn ucal_getDefaultTimeZone(result: *mut u16, capacity: i32, status: *mut UErrorCode) -> i32;
     #[link_name = "ucal_setDefaultTimeZone_74"]
     fn ucal_setDefaultTimeZone(zone_id: *const u16, status: *mut UErrorCode);
-    fn instanceof_function_slow(
+    safe fn instanceof_function_slow(
         instance_ce: *mut zend_class_entry,
         ce: *mut zend_class_entry,
     ) -> bool; // timelib_tzinfo*, name@0
-    fn zend_call_known_function(
+    safe fn zend_call_known_function(
         fn_: *mut ::core::ffi::c_void,
         object: *mut ::core::ffi::c_void,
         called_scope: *mut zend_class_entry,
@@ -1276,7 +1276,7 @@ fn quote_literal(out: &mut Vec<u8>, text: &[u8]) {
 /// subformat would render it.
 fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
     unsafe {
-    extern "C" {
+    unsafe extern "C" {
         #[link_name = "unum_open_74"]
         fn unum_open2(style: i32, pattern: *const u16, pattern_length: i32, locale: *const ::core::ffi::c_char, parse_error: *mut UParseError, status: *mut UErrorCode) -> *mut ::core::ffi::c_void;
         #[link_name = "unum_close_74"]
@@ -1522,7 +1522,7 @@ fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bool {
         // timezone_process throws IntlException for a zone ICU
         // does not know; detect via ucal_open returning
         // Etc/Unknown for an unknown ID.
-        extern "C" {
+        unsafe extern "C" {
             #[link_name = "ucal_open_74"]
             fn ucal_open(zone_id: *const u16, len: i32, locale: *const ::core::ffi::c_char, type_: i32, status: *mut UErrorCode) -> *mut ::core::ffi::c_void;
             #[link_name = "ucal_close_74"]
@@ -2000,7 +2000,7 @@ fn parse_subformat(
     pos: usize,
 ) -> Option<(ParsedValue, usize)> {
     unsafe {
-    extern "C" {
+    unsafe extern "C" {
         #[link_name = "unum_open_74"]
         fn unum_open3(style: i32, pattern: *const u16, pattern_length: i32, locale: *const ::core::ffi::c_char, parse_error: *mut UParseError, status: *mut UErrorCode) -> *mut ::core::ffi::c_void;
         #[link_name = "unum_close_74"]

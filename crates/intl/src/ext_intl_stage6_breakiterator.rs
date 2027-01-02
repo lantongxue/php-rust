@@ -34,7 +34,7 @@ use crate::ext_intl_stage6_arginfo::*;
 use crate::ext_intl_stage6_common::*;
 use crate::ext_intl_stage6_consts::{BREAKITER_CONSTS, PARTS_CONSTS};
 
-extern "C" {
+unsafe extern "C" {
     fn zend_throw_exception_ex(
         ce: *mut zend_class_entry,
         code: i64,

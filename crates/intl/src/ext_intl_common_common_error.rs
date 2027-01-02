@@ -2,7 +2,7 @@ use crate::ext_intl_intl_error::intl_error_get_code;
 use crate::ext_intl_intl_error::intl_error_get_message;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
 
 
 }

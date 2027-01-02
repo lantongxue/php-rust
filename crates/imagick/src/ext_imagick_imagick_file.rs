@@ -29,7 +29,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _MagickWand = php_zend_layout::Magickwand;
-extern "C" {
+unsafe extern "C" {
 
     fn MagickSetLastIterator(_: *mut MagickWand);
     fn GetPathComponent(

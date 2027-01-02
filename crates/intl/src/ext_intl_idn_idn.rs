@@ -23,7 +23,7 @@ const INTL_IDN_TO_ASCII: i32 = 0;
 const INTL_IDN_TO_UTF8: i32 = 1;
 const INTL_IDN_VARIANT_UTS46: i64 = 1;
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "uidna_openUTS46_74"]
     fn uidna_openUTS46(options: u32, status: *mut UErrorCode) -> *mut UIDNA;
     #[link_name = "uidna_close_74"]

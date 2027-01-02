@@ -51,7 +51,7 @@ static LOC_PREFERRED_GRANDFATHERED: &[Option<&[u8]>] = &[
     Some(b"hsn\0"), None,
 ];
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "uloc_getDefault_74"]
     fn uloc_getDefault() -> *const ::core::ffi::c_char;
     #[link_name = "uloc_getLanguage_74"]

@@ -3,7 +3,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type size_t = usize;

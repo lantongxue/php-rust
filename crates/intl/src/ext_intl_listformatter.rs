@@ -17,7 +17,7 @@ use crate::ext_intl_stage4_common::*;
 pub struct UListFormatter {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     #[link_name = "ulistfmt_openForType_74"]
     fn ulistfmt_openForType(
         locale: *const ::core::ffi::c_char,

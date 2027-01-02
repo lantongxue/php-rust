@@ -56,10 +56,10 @@ pub struct UDateFormat {
 }
 pub type UEnumeration = php_zend_layout::Uenumeration;
 
-extern "C" {
-    pub fn php_date_get_timezone_ce() -> *mut zend_class_entry;
-    pub fn php_date_get_date_ce() -> *mut zend_class_entry;
-    pub fn php_date_get_interface_ce() -> *mut zend_class_entry;
+unsafe extern "C" {
+    pub safe fn php_date_get_timezone_ce() -> *mut zend_class_entry;
+    pub safe fn php_date_get_date_ce() -> *mut zend_class_entry;
+    pub safe fn php_date_get_interface_ce() -> *mut zend_class_entry;
     #[link_name = "ucal_open_74"]
     pub fn ucal_open(
         zone_id: *const u16,
@@ -343,12 +343,12 @@ extern "C" {
     #[link_name = "udat_setLenient_74"]
     pub fn udat_setLenient(fmt: *mut UDateFormat, lenient: i8);
 
-    pub fn instanceof_function_slow(
+    pub safe fn instanceof_function_slow(
         instance_ce: *mut zend_class_entry,
         ce: *mut zend_class_entry,
     ) -> bool;
-    pub fn get_timezone_info() -> *mut ::core::ffi::c_void; // timelib_tzinfo*, name@0
-    pub fn zend_call_known_function(
+    pub safe fn get_timezone_info() -> *mut ::core::ffi::c_void; // timelib_tzinfo*, name@0
+    pub safe fn zend_call_known_function(
         fn_: *mut ::core::ffi::c_void,
         object: *mut ::core::ffi::c_void,
         called_scope: *mut zend_class_entry,
@@ -357,8 +357,8 @@ extern "C" {
         params: *mut zval,
         named_params: *mut ::core::ffi::c_void,
     );
-    pub fn get_active_function_or_method_name() -> *mut zend_string;
-    pub fn zend_throw_error_exception(
+    pub safe fn get_active_function_or_method_name() -> *mut zend_string;
+    pub safe fn zend_throw_error_exception(
         ce: *mut zend_class_entry,
         message: *mut zend_string,
         code: i64,
@@ -371,15 +371,15 @@ extern "C" {
         ...
     );
     pub fn zend_argument_count_error(format: *const ::core::ffi::c_char, ...);
-    pub fn zend_get_parameters_array_ex(num_args: u32, args: *mut zval) -> i32;
-    pub fn object_init_with_constructor(
+    pub safe fn zend_get_parameters_array_ex(num_args: u32, args: *mut zval) -> i32;
+    pub safe fn object_init_with_constructor(
         zv: *mut zval,
         ce: *mut zend_class_entry,
         param_count: u32,
         params: *mut zval,
         named_params: *mut ::core::ffi::c_void,
     ) -> i32;
-    pub fn _is_numeric_string_ex(
+    pub safe fn _is_numeric_string_ex(
         str_: *const ::core::ffi::c_char,
         length: usize,
         lval: *mut i64,
@@ -388,26 +388,26 @@ extern "C" {
         oflow_info: *mut i32,
         trailing_data: *mut bool,
     ) -> u8;
-    pub fn zend_try_assign_typed_ref_bool(
+    pub safe fn zend_try_assign_typed_ref_bool(
         ref_: *mut zend_reference,
         value: bool,
     ) -> i32;
-    pub fn _try_convert_to_string(zv: *mut zval) -> bool;
-    pub fn zend_zval_value_name(zv: *mut zval) -> *const ::core::ffi::c_char;
-    pub fn zend_hash_str_update(
+    pub safe fn _try_convert_to_string(zv: *mut zval) -> bool;
+    pub safe fn zend_zval_value_name(zv: *mut zval) -> *const ::core::ffi::c_char;
+    pub safe fn zend_hash_str_update(
         ht: *mut zend_array,
         key: *const ::core::ffi::c_char,
         len: usize,
         data: *mut zval,
     ) -> *mut zval;
-    pub fn zend_hash_copy(
+    pub safe fn zend_hash_copy(
         target: *mut zend_array,
         source: *const zend_array,
         copy_ctor: php_zend_layout::OptRustFn1<*mut zval, ()>,
     );
-    pub fn zend_hash_destroy(ht: *mut zend_array);
-    pub fn zval_add_ref(zv: *mut zval);
-    pub fn zend_iterator_init(iter: *mut ::core::ffi::c_void);
+    pub safe fn zend_hash_destroy(ht: *mut zend_array);
+    pub safe fn zval_add_ref(zv: *mut zval);
+    pub safe fn zend_iterator_init(iter: *mut ::core::ffi::c_void);
 }
 
 // ---- UTF-16 helpers ----

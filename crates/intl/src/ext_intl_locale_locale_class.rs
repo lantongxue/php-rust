@@ -39,13 +39,13 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 // Normalizer class translation.
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
-extern "C" {
-    fn zend_register_internal_class_with_flags(
+unsafe extern "C" {
+    safe fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         ce_flags: u32,
     ) -> *mut zend_class_entry;
-    fn zend_declare_typed_class_constant(
+    safe fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,

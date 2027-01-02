@@ -73,7 +73,7 @@ pub type _MagickWand = php_zend_layout::Magickwand;
 pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
-extern "C" {
+unsafe extern "C" {
     fn MagickGetException(
         _: *const MagickWand,
         _: *mut ExceptionType,

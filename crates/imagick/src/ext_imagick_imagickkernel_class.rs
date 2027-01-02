@@ -54,7 +54,7 @@ use crate::ext_imagick_imagick::php_imagickkernel_exception_class_entry;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn ParseGeometry(
         _: *const ::core::ffi::c_char,
         _: *mut GeometryInfo,

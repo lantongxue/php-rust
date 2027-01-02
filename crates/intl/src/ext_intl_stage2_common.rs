@@ -49,15 +49,15 @@ pub const IS_ARRAY_EX: u32 = IS_ARRAY | (1 << 8) | (2 << 8); // refcounted|colle
 pub const FAILURE: i32 = -1;
 pub const SUCCESS: i32 = 0;
 
-extern "C" {
+unsafe extern "C" {
     // ext_intl_php_intl.rs
-    pub fn intl_locale_get_default() -> *const ::core::ffi::c_char;
-    pub fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
-    pub fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
-    pub fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
+    pub safe fn intl_locale_get_default() -> *const ::core::ffi::c_char;
+    pub safe fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+    pub safe fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
+    pub safe fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
     // ext_intl_intl_error.rs
-    pub fn intl_error_reset(err: *mut intl_error);
-    pub fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
+    pub safe fn intl_error_reset(err: *mut intl_error);
+    pub safe fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
     // ext_intl_intl_convert.rs
     pub fn intl_convert_utf8_to_utf16(
         target: *mut *mut u16,
@@ -66,7 +66,7 @@ extern "C" {
         src_len: usize,
         status: *mut UErrorCode,
     );
-    pub fn intl_convert_utf16_to_utf8(
+    pub safe fn intl_convert_utf16_to_utf8(
         src: *const u16,
         src_len: i32,
         status: *mut UErrorCode,
@@ -84,64 +84,64 @@ extern "C" {
     ) -> i32;
     pub fn zend_argument_value_error(arg_num: u32, format: *const ::core::ffi::c_char, ...);
     pub fn zend_argument_type_error(arg_num: u32, format: *const ::core::ffi::c_char, ...);
-    pub fn zend_argument_must_not_be_empty_error(arg_num: u32);
-    pub fn _efree(ptr: *mut ::core::ffi::c_void);
-    pub fn _emalloc(size: usize) -> *mut ::core::ffi::c_void;
-    pub fn _safe_femalloc(
+    pub safe fn zend_argument_must_not_be_empty_error(arg_num: u32);
+    pub safe fn _efree(ptr: *mut ::core::ffi::c_void);
+    pub safe fn _emalloc(size: usize) -> *mut ::core::ffi::c_void;
+    pub safe fn _safe_femalloc(
         nmemb: usize,
         size: usize,
         offset: usize,
     ) -> *mut ::core::ffi::c_void;
-    pub fn _erealloc(ptr: *mut ::core::ffi::c_void, size: usize) -> *mut ::core::ffi::c_void;
-    pub fn _ecalloc(nmemb: usize, size: usize) -> *mut ::core::ffi::c_void;
-    pub fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    pub fn _estrndup(s: *const ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
+    pub safe fn _erealloc(ptr: *mut ::core::ffi::c_void, size: usize) -> *mut ::core::ffi::c_void;
+    pub safe fn _ecalloc(nmemb: usize, size: usize) -> *mut ::core::ffi::c_void;
+    pub safe fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub safe fn _estrndup(s: *const ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
     pub fn zend_string_init(
         s: *const ::core::ffi::c_char,
         len: usize,
         persistent: bool,
     ) -> *mut zend_string;
-    pub fn _zend_new_array(size: u32) -> *mut zend_array;
-    pub fn zend_hash_str_find(
+    pub safe fn _zend_new_array(size: u32) -> *mut zend_array;
+    pub safe fn zend_hash_str_find(
         ht: *const zend_array,
         key: *const ::core::ffi::c_char,
         len: usize,
     ) -> *mut zval;
-    pub fn add_assoc_str_ex(
+    pub safe fn add_assoc_str_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
         key_len: usize,
         value: *mut zend_string,
     ) -> i32;
-    pub fn add_assoc_long_ex(
+    pub safe fn add_assoc_long_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
         key_len: usize,
         value: i64,
     ) -> i32;
-    pub fn add_assoc_bool_ex(
+    pub safe fn add_assoc_bool_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
         key_len: usize,
         value: bool,
     ) -> i32;
-    pub fn add_next_index_stringl(
+    pub safe fn add_next_index_stringl(
         arg: *mut zval,
         str_: *const ::core::ffi::c_char,
         len: usize,
     ) -> i32;
-    pub fn zend_array_destroy(ht: *mut zend_array);
-    pub fn zval_ptr_dtor(zv: *mut zval);
-    pub fn zval_ptr_safe_dtor(zv: *mut zval);
-    pub fn zend_try_assign_typed_ref_long(
+    pub safe fn zend_array_destroy(ht: *mut zend_array);
+    pub safe fn zval_ptr_dtor(zv: *mut zval);
+    pub safe fn zval_ptr_safe_dtor(zv: *mut zval);
+    pub safe fn zend_try_assign_typed_ref_long(
         ref_: *mut zend_reference,
         lval: i64,
     ) -> i32;
-    pub fn zend_try_assign_typed_ref_arr(
+    pub safe fn zend_try_assign_typed_ref_arr(
         ref_: *mut zend_reference,
         arr: *mut zend_array,
     ) -> i32;
-    pub fn zend_str_tolower(s: *mut ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
+    pub safe fn zend_str_tolower(s: *mut ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
     static mut executor_globals: [u8; 4096];
 }
 

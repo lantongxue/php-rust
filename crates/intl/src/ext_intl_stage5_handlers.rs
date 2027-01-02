@@ -16,7 +16,7 @@ use crate::ext_intl_stage5_common::*;
 pub use crate::ext_intl_stage5_calendar::*;
 pub use crate::ext_intl_stage5_dateformatter::*;
 
-extern "C" {
+unsafe extern "C" {
     fn zend_class_implements(
         class_entry: *mut zend_class_entry,
         num_interfaces: ::core::ffi::c_int,

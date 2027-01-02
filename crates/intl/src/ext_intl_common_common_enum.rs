@@ -34,15 +34,15 @@ pub struct zend_attribute {
     pub argc: u32,
     pub args: [zend_attribute_arg; 1],
 }
-extern "C" {
-    fn zend_register_long_constant(
+unsafe extern "C" {
+    safe fn zend_register_long_constant(
         name: *const ::core::ffi::c_char,
         name_len: usize,
         lval: i64,
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn zend_add_attribute(
+    safe fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
         argc: u32,

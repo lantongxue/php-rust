@@ -29,7 +29,7 @@ const UNUM_FORMAT_SYMBOL_COUNT: i64 = 18;
 const U_UNSUPPORTED_ERROR: UErrorCode = 16;
 const LC_NUMERIC: i32 = 1;
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "unum_open_74"]
     fn unum_open(
         style: i32,

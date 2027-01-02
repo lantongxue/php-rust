@@ -13,19 +13,19 @@ use crate::ext_intl_stage3_common::*;
 pub const ZEND_ACC_DEPRECATED: u32 = 1 << 11;
 pub const ZEND_ACC_NO_DYNAMIC_PROPERTIES: u32 = 1 << 13;
 
-extern "C" {
-    pub fn intl_errors_reset(err: *mut intl_error_layout);
-    pub fn canonicalize_locale_string(locale: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    pub fn zval_get_long_func(op: *mut zval, is_strict: bool) -> i64;
-    pub fn zval_try_get_long(op: *mut zval, failed: *mut bool) -> i64;
-    pub fn zval_get_double_func(op: *mut zval) -> f64;
-    pub fn convert_to_double(op: *mut zval);
-    pub fn zend_try_assign_typed_ref_str(
+unsafe extern "C" {
+    pub safe fn intl_errors_reset(err: *mut intl_error_layout);
+    pub safe fn canonicalize_locale_string(locale: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub safe fn zval_get_long_func(op: *mut zval, is_strict: bool) -> i64;
+    pub safe fn zval_try_get_long(op: *mut zval, failed: *mut bool) -> i64;
+    pub safe fn zval_get_double_func(op: *mut zval) -> f64;
+    pub safe fn convert_to_double(op: *mut zval);
+    pub safe fn zend_try_assign_typed_ref_str(
         ref_: *mut zend_reference,
         str_: *mut zend_string,
     ) -> i32;
-    pub fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
-    pub fn zend_hash_str_find(
+    pub safe fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
+    pub safe fn zend_hash_str_find(
         ht: *const zend_array,
         key: *const ::core::ffi::c_char,
         len: usize,
@@ -180,7 +180,7 @@ pub fn declare_long_const_flags(
         u2: 0,
     };
     // zend_declare_typed_class_constant returns zend_class_constant*
-    extern "C" {
+    unsafe extern "C" {
         #[link_name = "zend_declare_typed_class_constant"]
         fn declare_typed(
             ce: *mut zend_class_entry,
@@ -227,8 +227,8 @@ pub fn add_deprecated_since_83(class_const: *mut ::core::ffi::c_void) {
         argc: u32,
         args: [zend_attribute_arg; 1],
     }
-    extern "C" {
-        fn zend_add_attribute(
+    unsafe extern "C" {
+        safe fn zend_add_attribute(
             attributes: *mut *mut ::core::ffi::c_void,
             name: *mut zend_string,
             argc: u32,

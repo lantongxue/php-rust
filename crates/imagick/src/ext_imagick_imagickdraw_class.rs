@@ -52,8 +52,8 @@ pub struct _Ascii85Info {
 }
 pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _DrawingWand = php_zend_layout::Drawingwand;
-extern "C" {
-    fn php_imagick_zval_to_pointinfo_array(
+unsafe extern "C" {
+    safe fn php_imagick_zval_to_pointinfo_array(
         coordinate_array: *mut zval,
         num_elements: *mut ::core::ffi::c_int,
     ) -> *mut PointInfo;

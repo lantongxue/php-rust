@@ -37,12 +37,12 @@ const IS_STRING_EX: u32 = 6 | (1 << 8); // IS_STRING | IS_TYPE_REFCOUNTED<<8
 const IS_OBJECT: u32 = 8;
 const FAILURE: ::core::ffi::c_int = -1;
 
-extern "C" {
-    fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
-    fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
-    fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
+unsafe extern "C" {
+    safe fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+    safe fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
+    safe fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
     // ext_intl_intl_error.rs (c2rust of intl_error.c)
-    fn intl_error_reset(err: *mut intl_error);
+    safe fn intl_error_reset(err: *mut intl_error);
     // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
     fn intl_convert_utf8_to_utf16(
         target: *mut *mut u16,
@@ -51,7 +51,7 @@ extern "C" {
         src_len: usize,
         status: *mut UErrorCode,
     );
-    fn intl_convert_utf16_to_utf8(
+    safe fn intl_convert_utf16_to_utf8(
         src: *const u16,
         src_len: i32,
         status: *mut UErrorCode,
@@ -62,7 +62,7 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn _safe_femalloc(
+    safe fn _safe_femalloc(
         nmemb: usize,
         size: usize,
         offset: usize,

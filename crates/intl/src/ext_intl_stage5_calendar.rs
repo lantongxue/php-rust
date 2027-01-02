@@ -238,7 +238,7 @@ extern "C" fn calendar_get_debug_info(
         if php_zend_type_core::value_is_nonpositive(uec) && php_zend_type_core::ptr_is_present(locale.is_null()) {
             retval_stringl(&raw mut zv, locale, libc_strlen(locale));
         } else {
-            extern "C" {
+            unsafe extern "C" {
                 #[link_name = "u_errorName_74"]
                 fn u_errorName(code: UErrorCode) -> *const ::core::ffi::c_char;
             }
@@ -295,7 +295,7 @@ extern "C" fn calendar_get_debug_info(
                     res as i64,
                 );
             } else {
-                extern "C" {
+                unsafe extern "C" {
                     #[link_name = "u_errorName_74"]
                     fn u_errorName(code: UErrorCode) -> *const ::core::ffi::c_char;
                 }

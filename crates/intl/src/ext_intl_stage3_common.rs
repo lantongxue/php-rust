@@ -160,36 +160,36 @@ pub struct UParseError {
     pub post_context: [u16; 16],
 }
 
-extern "C" {
-    pub fn intl_parse_error_to_string(pe: *mut UParseError) -> smart_str;
+unsafe extern "C" {
+    pub safe fn intl_parse_error_to_string(pe: *mut UParseError) -> smart_str;
     // ext_intl_php_intl.rs globals (current_collator@0,
     // compare_func@16, error_level@48, use_exceptions@56)
     pub static mut intl_globals: [u8; 64];
-    pub fn intl_errors_set_custom_msg(
+    pub safe fn intl_errors_set_custom_msg(
         err: *mut intl_error_layout,
         msg: *const ::core::ffi::c_char,
     );
-    pub fn intl_errors_set(
+    pub safe fn intl_errors_set(
         err: *mut intl_error_layout,
         code: UErrorCode,
         msg: *const ::core::ffi::c_char,
     );
 
     // ext_intl_intl_error.rs / ext_intl_intl_convert.rs
-    pub fn intl_error_init(err: *mut intl_error_layout);
-    pub fn intl_error_get_message(err: *mut intl_error_layout) -> *mut zend_string;
-    pub fn intl_convert_utf8_to_utf16_zstr(
+    pub safe fn intl_error_init(err: *mut intl_error_layout);
+    pub safe fn intl_error_get_message(err: *mut intl_error_layout) -> *mut zend_string;
+    pub safe fn intl_convert_utf8_to_utf16_zstr(
         src: *const ::core::ffi::c_char,
         src_len: usize,
         status: *mut UErrorCode,
     ) -> *mut zend_string;
     pub static mut zend_string_init_interned: php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
-    pub fn zend_register_internal_class_with_flags(
+    pub safe fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         ce_flags: u32,
     ) -> *mut zend_class_entry;
-    pub fn zend_declare_typed_class_constant(
+    pub safe fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,
@@ -197,7 +197,7 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     );
-    pub fn zend_declare_typed_property(
+    pub safe fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         default_value: *mut zval,
@@ -207,15 +207,15 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     pub static std_object_handlers: zend_object_handlers;
 
-    pub fn object_init_ex(zv: *mut zval, ce: *mut zend_class_entry);
-    pub fn zend_object_std_init(zo: *mut ::core::ffi::c_void, ce: *mut zend_class_entry);
-    pub fn object_properties_init(zo: *mut ::core::ffi::c_void, ce: *mut zend_class_entry);
-    pub fn zend_object_std_dtor(zo: *mut ::core::ffi::c_void);
-    pub fn zend_objects_clone_members(
+    pub safe fn object_init_ex(zv: *mut zval, ce: *mut zend_class_entry);
+    pub safe fn zend_object_std_init(zo: *mut ::core::ffi::c_void, ce: *mut zend_class_entry);
+    pub safe fn object_properties_init(zo: *mut ::core::ffi::c_void, ce: *mut zend_class_entry);
+    pub safe fn zend_object_std_dtor(zo: *mut ::core::ffi::c_void);
+    pub safe fn zend_objects_clone_members(
         new_zo: *mut ::core::ffi::c_void,
         old_zo: *mut ::core::ffi::c_void,
     );
-    pub fn zend_update_property(
+    pub safe fn zend_update_property(
         ce: *mut zend_class_entry,
         zo: *mut ::core::ffi::c_void,
         name: *const ::core::ffi::c_char,
@@ -227,7 +227,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut ::core::ffi::c_void;
-    pub fn zend_throw_exception(
+    pub safe fn zend_throw_exception(
         ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
         code: i64,
@@ -245,39 +245,39 @@ extern "C" {
         ...
     );
     pub fn zend_error(error_type: i32, format: *const ::core::ffi::c_char, ...);
-    pub fn add_next_index_str(arg: *mut zval, value: *mut zend_string) -> i32;
-    pub fn zend_hash_sort_ex(
+    pub safe fn add_next_index_str(arg: *mut zval, value: *mut zend_string) -> i32;
+    pub safe fn zend_hash_sort_ex(
         ht: *mut zend_array,
         sort_func: *mut ::core::ffi::c_void,
         compare_func: *mut ::core::ffi::c_void,
         renumber: bool,
     );
-    pub fn zend_sort(
+    pub safe fn zend_sort(
         base: *mut ::core::ffi::c_void,
         nmemb: usize,
         siz: usize,
         compare: *mut ::core::ffi::c_void,
         swap: *mut ::core::ffi::c_void,
     );
-    pub fn zend_array_dup(source: *const zend_array) -> *mut zend_array;
-    pub fn compare_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> i32;
-    pub fn numeric_compare_function(op1: *mut zval, op2: *mut zval) -> i32;
-    pub fn convert_to_long(zv: *mut zval);
-    pub fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
-    pub fn zend_hash_update(
+    pub safe fn zend_array_dup(source: *const zend_array) -> *mut zend_array;
+    pub safe fn compare_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> i32;
+    pub safe fn numeric_compare_function(op1: *mut zval, op2: *mut zval) -> i32;
+    pub safe fn convert_to_long(zv: *mut zval);
+    pub safe fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
+    pub safe fn zend_hash_update(
         ht: *mut zend_array,
         key: *mut zend_string,
         data: *mut zval,
     ) -> *mut zval;
-    pub fn zend_hash_index_update(ht: *mut zend_array, h: u64, data: *mut zval) -> *mut zval;
-    pub fn zend_hash_next_index_insert(ht: *mut zend_array, data: *mut zval) -> *mut zval;
-    pub fn zend_hash_real_init_packed(ht: *mut zend_array);
-    pub fn _safe_emalloc(
+    pub safe fn zend_hash_index_update(ht: *mut zend_array, h: u64, data: *mut zval) -> *mut zval;
+    pub safe fn zend_hash_next_index_insert(ht: *mut zend_array, data: *mut zval) -> *mut zval;
+    pub safe fn zend_hash_real_init_packed(ht: *mut zend_array);
+    pub safe fn _safe_emalloc(
         nmemb: usize,
         size: usize,
         offset: usize,
     ) -> *mut ::core::ffi::c_void;
-    pub fn _safe_erealloc(
+    pub safe fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: usize,
         size: usize,

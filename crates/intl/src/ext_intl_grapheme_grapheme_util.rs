@@ -47,7 +47,7 @@ const UCOL_STRENGTH: i32 = 5;
 const UCOL_SECONDARY: i32 = 1;
 const UCOL_OFF: i32 = 16;
 
-extern "C" {
+unsafe extern "C" {
     // access it through the exported intl_globals symbol.
     static mut intl_globals: [usize; 8];
 

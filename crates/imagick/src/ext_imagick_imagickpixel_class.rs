@@ -20,7 +20,7 @@ use crate::ext_imagick_imagick_helpers::php_imagickpixel_ensure_not_null;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _PixelWand = php_zend_layout::Pixelwand;
-extern "C" {
+unsafe extern "C" {
     fn PixelGetColorAsString(_: *const PixelWand) -> *mut ::core::ffi::c_char;
     fn PixelGetAlpha(_: *const PixelWand) -> ::core::ffi::c_double;
     fn PixelGetBlack(_: *const PixelWand) -> ::core::ffi::c_double;

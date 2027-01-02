@@ -20,7 +20,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _MagickWand = php_zend_layout::Magickwand;
 pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
-extern "C" {
+unsafe extern "C" {
     fn PixelSetIteratorRow(_: *mut PixelIterator, _: ssize_t) -> MagickBooleanType;
     fn PixelSyncIterator(_: *mut PixelIterator) -> MagickBooleanType;
     fn NewPixelIterator(_: *mut MagickWand) -> *mut PixelIterator;

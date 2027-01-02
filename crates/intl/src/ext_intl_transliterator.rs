@@ -19,7 +19,7 @@ const TRANSLITERATOR_FORWARD: i64 = 0; // UTRANS_FORWARD
 const TRANSLITERATOR_REVERSE: i64 = 1; // UTRANS_REVERSE
 const E_WARNING: i32 = 1 << 1;
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "utrans_openU_74"]
     fn utrans_openU(
         id: *const u16,
@@ -816,8 +816,8 @@ pub fn zif_transliterator_transliterate(
     }
 }
 
-extern "C" {
-    fn zend_zval_type_name(zv: *mut zval) -> *const ::core::ffi::c_char;
+unsafe extern "C" {
+    safe fn zend_zval_type_name(zv: *mut zval) -> *const ::core::ffi::c_char;
 }
 
 /// instanceof_function(ce, Transliterator_ce_ptr.get()) via parent

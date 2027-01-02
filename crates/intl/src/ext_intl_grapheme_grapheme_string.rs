@@ -20,13 +20,13 @@ pub struct UText {
 const UBRK_DONE: i32 = -1;
 const UCOL_EQUAL: i32 = 0;
 
-extern "C" {
-    fn grapheme_get_break_iterator(
+unsafe extern "C" {
+    safe fn grapheme_get_break_iterator(
         stack_buffer: *mut ::core::ffi::c_void,
         status: *mut UErrorCode,
     ) -> *mut UBreakIterator;
     // ext_intl_grapheme_grapheme_util.rs
-    fn grapheme_ascii_check(day: *const u8, len: usize) -> i64;
+    safe fn grapheme_ascii_check(day: *const u8, len: usize) -> i64;
     // ICU C API
     #[link_name = "ubrk_close_74"]
     fn ubrk_close(bi: *mut UBreakIterator);

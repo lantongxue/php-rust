@@ -8,9 +8,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn php_json_yyparse(parser: *mut php_json_parser) -> ::core::ffi::c_int;
-    fn php_json_parser_init_ex(
+unsafe extern "C" {
+    safe fn php_json_yyparse(parser: *mut php_json_parser) -> ::core::ffi::c_int;
+    safe fn php_json_parser_init_ex(
         parser: *mut php_json_parser,
         return_value: *mut zval,
         str: *const ::core::ffi::c_char,
@@ -19,7 +19,7 @@ extern "C" {
         max_depth: ::core::ffi::c_int,
         methods: *const php_json_parser_methods,
     );
-    fn php_json_parser_init(
+    safe fn php_json_parser_init(
         parser: *mut php_json_parser,
         return_value: *mut zval,
         str: *const ::core::ffi::c_char,
@@ -27,16 +27,16 @@ extern "C" {
         options: ::core::ffi::c_int,
         max_depth: ::core::ffi::c_int,
     );
-    fn php_json_parser_error_code(parser: *const php_json_parser) -> php_json_error_code;
-    fn php_json_get_validate_methods() -> *const php_json_parser_methods;
-    fn php_json_escape_string(
+    safe fn php_json_parser_error_code(parser: *const php_json_parser) -> php_json_error_code;
+    safe fn php_json_get_validate_methods() -> *const php_json_parser_methods;
+    safe fn php_json_escape_string(
         buf: *mut smart_str,
         s: *const ::core::ffi::c_char,
         len: size_t,
         options: ::core::ffi::c_int,
         encoder: *mut php_json_encoder,
     ) -> zend_result;
-    fn php_json_encode_zval(
+    safe fn php_json_encode_zval(
         buf: *mut smart_str,
         val: *mut zval,
         options: ::core::ffi::c_int,

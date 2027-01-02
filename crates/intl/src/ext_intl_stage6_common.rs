@@ -67,8 +67,8 @@ macro_rules! icu {
     };
 }
 
-extern "C" {
-    pub fn intl_errors_set_code(err: *mut intl_error_layout, code: UErrorCode);
+unsafe extern "C" {
+    pub safe fn intl_errors_set_code(err: *mut intl_error_layout, code: UErrorCode);
     icu!(u_errorName, "u_errorName_74", (code: UErrorCode) -> *const ::core::ffi::c_char);
 
     // ures_*
@@ -248,27 +248,27 @@ extern "C" {
         num_interfaces: ::core::ffi::c_int,
         ...
     );
-    pub fn zend_create_internal_iterator_zval(return_value: *mut zval, object: *mut zval);
-    pub fn zend_illegal_container_offset(
+    pub safe fn zend_create_internal_iterator_zval(return_value: *mut zval, object: *mut zval);
+    pub safe fn zend_illegal_container_offset(
         ce_name: *mut zend_string,
         offset: *mut zval,
         type_: ::core::ffi::c_int,
     );
     pub fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    pub fn zend_parse_arg_str_or_long_slow(
+    pub safe fn zend_parse_arg_str_or_long_slow(
         arg: *mut zval,
         dest_str: *mut *mut zend_string,
         dest_long: *mut i64,
         arg_num: u32,
     ) -> bool;
-    pub fn zend_zval_value_name(zv: *mut zval) -> *const ::core::ffi::c_char;
-    pub fn zend_call_function(
+    pub safe fn zend_zval_value_name(zv: *mut zval) -> *const ::core::ffi::c_char;
+    pub safe fn zend_call_function(
         fci: *mut zend_fcall_info,
         fcc: *mut zend_fcall_info_cache,
     ) -> i32;
-    pub fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    pub fn add_next_index_long(arg: *mut zval, value: i64) -> i32;
-    pub fn add_next_index_string(arg: *mut zval, value: *const ::core::ffi::c_char) -> i32;
+    pub safe fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
+    pub safe fn add_next_index_long(arg: *mut zval, value: i64) -> i32;
+    pub safe fn add_next_index_string(arg: *mut zval, value: *const ::core::ffi::c_char) -> i32;
     #[link_name = "_zend_new_array"]
     pub fn zend_new_array(size: u32) -> *mut zend_array;
     #[link_name = "zend_spprintf"]

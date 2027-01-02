@@ -19,8 +19,8 @@ const U_BUFFER_OVERFLOW_ERROR: UErrorCode = 15;
 const SUCCESS: ::core::ffi::c_int = 0;
 const FAILURE: ::core::ffi::c_int = -1;
 
-extern "C" {
-    fn zend_string_truncate(
+unsafe extern "C" {
+    safe fn zend_string_truncate(
         s: *mut zend_string,
         len: usize,
         persistent: bool,

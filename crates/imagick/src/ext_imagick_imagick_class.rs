@@ -116,24 +116,24 @@ pub struct _Ascii85Info {
 pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
-extern "C" {
-    fn php_imagick_write_file(
+unsafe extern "C" {
+    safe fn php_imagick_write_file(
         intern: *mut php_imagick_object,
         file: *mut php_imagick_file_t,
         type_0: ImagickOperationType,
         adjoin: zend_bool,
     ) -> php_imagick_rw_result_t;
-    fn php_imagick_read_file(
+    safe fn php_imagick_read_file(
         intern: *mut php_imagick_object,
         file: *mut php_imagick_file_t,
         type_0: ImagickOperationType,
     ) -> php_imagick_rw_result_t;
-    fn php_imagick_file_init(
+    safe fn php_imagick_file_init(
         file: *mut php_imagick_file_t,
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,
     ) -> zend_bool;
-    fn php_imagick_file_deinit(file: *mut php_imagick_file_t);
+    safe fn php_imagick_file_deinit(file: *mut php_imagick_file_t);
     fn MagickSetIteratorIndex(_: *mut MagickWand, _: ssize_t) -> MagickBooleanType;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;
