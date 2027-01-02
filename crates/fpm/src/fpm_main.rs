@@ -1718,8 +1718,8 @@ fn sapi_cgibin_getenv(
     }
 }
 fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
-    unsafe {
-    let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
+    {
+    let mut request: *mut fcgi_request = php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
     return fcgi_quick_getenv(
         request,

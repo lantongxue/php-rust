@@ -156,78 +156,78 @@ pub extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts: timeli
 }
 #[no_mangle]
 pub extern "C" fn timelib_update_from_sse(mut tm: *mut timelib_time) {
-    unsafe {
+    {
     let mut sse: timelib_sll = 0;
-    let mut z: ::core::ffi::c_int = (*tm).z;
-    let mut dst: ::core::ffi::c_int = (*tm).dst;
-    sse = (*tm).sse;
-    match (*tm).zone_type {
+    let mut z: ::core::ffi::c_int = php_zend_helpers::ptr_mut_c(tm).z;
+    let mut dst: ::core::ffi::c_int = php_zend_helpers::ptr_mut_c(tm).dst;
+    sse = php_zend_helpers::ptr_mut_c(tm).sse;
+    match php_zend_helpers::ptr_mut_c(tm).zone_type {
         2 | 1 => {
             timelib_unixtime2gmt(
                 tm,
-                (*tm).sse
-                    + (*tm).z as timelib_sll
-                    + ((*tm).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
+                php_zend_helpers::ptr_mut_c(tm).sse
+                    + php_zend_helpers::ptr_mut_c(tm).z as timelib_sll
+                    + (php_zend_helpers::ptr_mut_c(tm).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
             );
         }
         3 => {
             let mut offset: int32_t = 0 as int32_t;
             timelib_get_time_zone_offset_info(
-                (*tm).sse,
-                (*tm).tz_info,
+                php_zend_helpers::ptr_mut_c(tm).sse,
+                php_zend_helpers::ptr_mut_c(tm).tz_info,
                 &raw mut offset,
                 ::core::ptr::null_mut::<timelib_sll>(),
                 ::core::ptr::null_mut::<::core::ffi::c_uint>(),
             );
-            timelib_unixtime2gmt(tm, (*tm).sse + offset as timelib_sll);
+            timelib_unixtime2gmt(tm, php_zend_helpers::ptr_mut_c(tm).sse + offset as timelib_sll);
         }
         _ => {
-            timelib_unixtime2gmt(tm, (*tm).sse);
+            timelib_unixtime2gmt(tm, php_zend_helpers::ptr_mut_c(tm).sse);
         }
     }
-    (*tm).sse = sse;
-    (*tm).is_localtime = 1 as ::core::ffi::c_uint;
-    (*tm).have_zone = 1 as ::core::ffi::c_uint;
-    (*tm).z = z;
-    (*tm).dst = dst;
+    php_zend_helpers::ptr_mut_c(tm).sse = sse;
+    php_zend_helpers::ptr_mut_c(tm).is_localtime = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tm).have_zone = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tm).z = z;
+    php_zend_helpers::ptr_mut_c(tm).dst = dst;
     }
 }
 #[no_mangle]
 pub extern "C" fn timelib_unixtime2local(mut tm: *mut timelib_time, mut ts: timelib_sll) {
-    unsafe {
+    {
     let mut gmt_offset: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
-    let mut tz: *mut timelib_tzinfo = (*tm).tz_info;
-    match (*tm).zone_type {
+    let mut tz: *mut timelib_tzinfo = php_zend_helpers::ptr_mut_c(tm).tz_info;
+    match php_zend_helpers::ptr_mut_c(tm).zone_type {
         2 | 1 => {
-            let mut z: ::core::ffi::c_int = (*tm).z;
-            let mut dst: ::core::ffi::c_int = (*tm).dst;
+            let mut z: ::core::ffi::c_int = php_zend_helpers::ptr_mut_c(tm).z;
+            let mut dst: ::core::ffi::c_int = php_zend_helpers::ptr_mut_c(tm).dst;
             timelib_unixtime2gmt(
                 tm,
-                ts + (*tm).z as timelib_sll
-                    + ((*tm).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
+                ts + php_zend_helpers::ptr_mut_c(tm).z as timelib_sll
+                    + (php_zend_helpers::ptr_mut_c(tm).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
             );
-            (*tm).sse = ts;
-            (*tm).z = z;
-            (*tm).dst = dst;
+            php_zend_helpers::ptr_mut_c(tm).sse = ts;
+            php_zend_helpers::ptr_mut_c(tm).z = z;
+            php_zend_helpers::ptr_mut_c(tm).dst = dst;
         }
         3 => {
             gmt_offset = timelib_get_time_zone_info(ts, tz);
-            timelib_unixtime2gmt(tm, ts + (*gmt_offset).offset as timelib_sll);
-            (*tm).sse = ts;
-            (*tm).dst = (*gmt_offset).is_dst as ::core::ffi::c_int;
-            (*tm).z = (*gmt_offset).offset as ::core::ffi::c_int;
-            (*tm).tz_info = tz;
-            timelib_time_tz_abbr_update(tm, (*gmt_offset).abbr);
+            timelib_unixtime2gmt(tm, ts + php_zend_helpers::ptr_mut_c(gmt_offset).offset as timelib_sll);
+            php_zend_helpers::ptr_mut_c(tm).sse = ts;
+            php_zend_helpers::ptr_mut_c(tm).dst = php_zend_helpers::ptr_mut_c(gmt_offset).is_dst as ::core::ffi::c_int;
+            php_zend_helpers::ptr_mut_c(tm).z = php_zend_helpers::ptr_mut_c(gmt_offset).offset as ::core::ffi::c_int;
+            php_zend_helpers::ptr_mut_c(tm).tz_info = tz;
+            timelib_time_tz_abbr_update(tm, php_zend_helpers::ptr_mut_c(gmt_offset).abbr);
             timelib_time_offset_dtor(gmt_offset);
         }
         _ => {
-            (*tm).is_localtime = 0 as ::core::ffi::c_uint;
-            (*tm).have_zone = 0 as ::core::ffi::c_uint;
+            php_zend_helpers::ptr_mut_c(tm).is_localtime = 0 as ::core::ffi::c_uint;
+            php_zend_helpers::ptr_mut_c(tm).have_zone = 0 as ::core::ffi::c_uint;
             return;
         }
     }
-    (*tm).is_localtime = 1 as ::core::ffi::c_uint;
-    (*tm).have_zone = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tm).is_localtime = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tm).have_zone = 1 as ::core::ffi::c_uint;
     }
 }
 #[no_mangle]

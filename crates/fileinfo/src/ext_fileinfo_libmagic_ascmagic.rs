@@ -132,7 +132,7 @@ pub extern "C" fn file_ascmagic(
     mut b: *const buffer,
     mut text: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ubuf: *mut file_unichar_t = ::core::ptr::null_mut::<file_unichar_t>();
     let mut ulen: size_t = 0 as size_t;
     let mut rv: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -170,9 +170,9 @@ pub extern "C" fn file_ascmagic(
     let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    bb = *b;
-    bb.flen = trim_nuls((*b).fbuf as *const ::core::ffi::c_uchar, (*b).flen);
-    if bb.flen & 1 as size_t != 0 && (*b).flen & 1 as size_t == 0 {
+    bb = php_zend_helpers::ptr_read(b);
+    bb.flen = trim_nuls(php_zend_helpers::ptr_mut_c(b).fbuf as *const ::core::ffi::c_uchar, php_zend_helpers::ptr_mut_c(b).flen);
+    if bb.flen & 1 as size_t != 0 && php_zend_helpers::ptr_mut_c(b).flen & 1 as size_t == 0 {
         bb.flen = bb.flen.wrapping_add(1);
     }
     if file_encoding(

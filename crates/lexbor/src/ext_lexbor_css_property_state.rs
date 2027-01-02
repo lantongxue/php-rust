@@ -1731,33 +1731,33 @@ fn lxb_css_property_state_percentage_none(
     mut token: *const lxb_css_syntax_token_t,
     mut np: *mut lxb_css_value_percentage_type_t,
 ) -> bool {
-    unsafe {
+    {
     let mut num: ::core::ffi::c_double = 0.;
     let mut type_0: lxb_css_value_type_t = 0;
-    if (*token).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_uint
         == LXB_CSS_SYNTAX_TOKEN_PERCENTAGE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*np).type_0 = LXB_CSS_VALUE__PERCENTAGE as ::core::ffi::c_int
+        php_zend_helpers::ptr_mut_c(np).type_0 = LXB_CSS_VALUE__PERCENTAGE as ::core::ffi::c_int
             as lxb_css_value_type_t;
-    } else if (*token).type_0 as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_uint
         == LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         type_0 = lxb_css_value_by_name(
-            (*(token as *mut lxb_css_syntax_token_ident_t)).data,
-            (*(token as *mut lxb_css_syntax_token_ident_t)).length,
+            php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_ident_t)).data,
+            php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_ident_t)).length,
         );
         if type_0 != LXB_CSS_VALUE_NONE as ::core::ffi::c_int as lxb_css_value_type_t {
             return false_0 != 0;
         }
-        (*np).type_0 = LXB_CSS_VALUE_NONE as ::core::ffi::c_int as lxb_css_value_type_t;
+        php_zend_helpers::ptr_mut_c(np).type_0 = LXB_CSS_VALUE_NONE as ::core::ffi::c_int as lxb_css_value_type_t;
         lxb_css_syntax_parser_consume(parser);
         return true_0 != 0;
     } else {
         return false_0 != 0
     }
-    num = (*(token as *mut lxb_css_syntax_token_number_t)).num;
-    (*np).percentage.num = num;
-    (*np).percentage.is_float = (*(token as *mut lxb_css_syntax_token_number_t))
+    num = php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_number_t)).num;
+    php_zend_helpers::ptr_mut_c(np).percentage.num = num;
+    php_zend_helpers::ptr_mut_c(np).percentage.is_float = php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_number_t))
         .is_float;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
@@ -2582,22 +2582,22 @@ fn lxb_css_property_state_color_handler(
     mut color: *mut lxb_css_value_color_t,
     mut status: *mut lxb_status_t,
 ) -> bool {
-    unsafe {
+    {
     let mut res: bool = false;
     let mut type_0: lxb_css_value_type_t = 0;
-    *status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-    match (*token).type_0 as ::core::ffi::c_uint {
+    php_zend_helpers::ptr_write_c(status, LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t);
+    match php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_uint {
         4 => {
-            (*color).type_0 = LXB_CSS_VALUE_HEX as ::core::ffi::c_int
+            php_zend_helpers::ptr_mut_c(color).type_0 = LXB_CSS_VALUE_HEX as ::core::ffi::c_int
                 as lxb_css_value_type_t;
             return lxb_css_property_state_color_hex(parser, token, color);
         }
         2 => {
             type_0 = lxb_css_value_by_name(
-                (*(token as *mut lxb_css_syntax_token_function_t)).data,
-                (*(token as *mut lxb_css_syntax_token_function_t)).length,
+                php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_function_t)).data,
+                php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_function_t)).length,
             );
-            (*color).type_0 = type_0;
+            php_zend_helpers::ptr_mut_c(color).type_0 = type_0;
             match type_0 {
                 219 | 220 => {
                     res = lxb_css_property_state_color_rgba(parser, color);
@@ -2612,20 +2612,20 @@ fn lxb_css_property_state_color_handler(
                     res = lxb_css_property_state_color_lch(parser, color);
                 }
                 228 | _ => {
-                    *status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+                    php_zend_helpers::ptr_write_c(status, LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t);
                     return false_0 != 0;
                 }
             }
             if !res {
-                *status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
-                    as lxb_status_t;
+                php_zend_helpers::ptr_write_c(status, LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
+                    as lxb_status_t);
             }
             return res;
         }
         1 => {
             type_0 = lxb_css_value_by_name(
-                (*(token as *mut lxb_css_syntax_token_ident_t)).data,
-                (*(token as *mut lxb_css_syntax_token_ident_t)).length,
+                php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_ident_t)).data,
+                php_zend_helpers::ptr_mut_c((token as *mut lxb_css_syntax_token_ident_t)).length,
             );
             match type_0 {
                 49 | 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207 | 208 | 209 | 210
@@ -2642,7 +2642,7 @@ fn lxb_css_property_state_color_handler(
                 | 170 | 171 | 172 | 173 | 174 | 175 | 176 | 177 | 178 | 179 | 180 | 181
                 | 182 | 183 | 184 | 185 | 186 | 187 | 188 | 189 | 190 | 191 | 192 | 193
                 | 194 | 195 | 196 | 197 | 198 | 199 => {
-                    (*color).type_0 = type_0;
+                    php_zend_helpers::ptr_mut_c(color).type_0 = type_0;
                 }
                 _ => return false_0 != 0,
             }

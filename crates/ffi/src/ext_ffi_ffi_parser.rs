@@ -10326,7 +10326,7 @@ fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
 fn parse_declarations(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     while { const __S: &[u8; 14] = b"\x82\xFF\xFF\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {
@@ -10916,13 +10916,13 @@ fn parse_struct_or_union_specifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym == YY_STRUCT {
         sym = get_sym();
-        (*dcl).flags |= ZEND_FFI_DCL_STRUCT as uint32_t;
+        php_zend_helpers::ptr_mut_c(dcl).flags |= ZEND_FFI_DCL_STRUCT as uint32_t;
     } else if sym == YY_UNION {
         sym = get_sym();
-        (*dcl).flags |= ZEND_FFI_DCL_UNION as uint32_t;
+        php_zend_helpers::ptr_mut_c(dcl).flags |= ZEND_FFI_DCL_UNION as uint32_t;
     } else {
         yy_error_sym(b"unexpected\0" as *const u8 as *const ::core::ffi::c_char, sym);
     }
@@ -10956,7 +10956,7 @@ fn parse_struct_contents(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut current_block: u64;
     let mut sym2: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
@@ -10979,9 +10979,9 @@ fn parse_struct_contents(
     {
         sym = parse_struct_declaration(sym, dcl);
         loop {
-            save_pos = (*ffi_globals.as_ptr()).pos;
-            save_text = (*ffi_globals.as_ptr()).text;
-            save_line = (*ffi_globals.as_ptr()).line;
+            save_pos = php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).pos;
+            save_text = php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).text;
+            save_line = php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).line;
             alt2 = -(2 as ::core::ffi::c_int);
             sym2 = sym;
             if sym2 == YY__SEMICOLON {
@@ -11015,9 +11015,9 @@ fn parse_struct_contents(
                 }
                 _ => {}
             }
-            (*ffi_globals.as_ptr()).pos = save_pos;
-            (*ffi_globals.as_ptr()).text = save_text;
-            (*ffi_globals.as_ptr()).line = save_line;
+            php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).pos = save_pos;
+            php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).text = save_text;
+            php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).line = save_line;
             if alt2 != 3 as ::core::ffi::c_int {
                 break;
             }
@@ -11049,7 +11049,7 @@ fn parse_struct_declaration(
     mut sym: ::core::ffi::c_int,
     mut struct_dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut common_field_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: 0 as uint32_t,
         align: 0 as uint32_t,
@@ -11091,7 +11091,7 @@ fn parse_struct_declarator(
     mut struct_dcl: *mut zend_ffi_dcl,
     mut field_dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -11146,7 +11146,7 @@ fn parse_enum_specifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym != YY_ENUM {
         yy_error_sym(
             b"'enum' expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11154,7 +11154,7 @@ fn parse_enum_specifier(
         );
     }
     sym = get_sym();
-    (*dcl).flags |= ZEND_FFI_DCL_ENUM as uint32_t;
+    php_zend_helpers::ptr_mut_c(dcl).flags |= ZEND_FFI_DCL_ENUM as uint32_t;
     if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize]
         as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
@@ -11312,7 +11312,7 @@ fn parse_declarator(
     mut name: *mut *const ::core::ffi::c_char,
     mut name_len: *mut size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut nested_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: ZEND_FFI_DCL_CHAR as uint32_t,
         align: 0 as uint32_t,
@@ -11358,7 +11358,7 @@ fn parse_abstract_declarator(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut nested_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: ZEND_FFI_DCL_CHAR as uint32_t,
         align: 0 as uint32_t,
@@ -11402,7 +11402,7 @@ fn parse_parameter_declarator(
     mut name: *mut *const ::core::ffi::c_char,
     mut name_len: *mut size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut nested_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: ZEND_FFI_DCL_CHAR as uint32_t,
         align: 0 as uint32_t,
@@ -11450,7 +11450,7 @@ fn parse_pointer(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if sym != YY__STAR {
         yy_error_sym(
             b"'*' expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11929,7 +11929,7 @@ fn parse_attrib(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -11947,8 +11947,8 @@ fn parse_attrib(
                 zend_ffi_add_attribute(dcl, name, name_len);
             } else if sym == YY__LPAREN {
                 sym = get_sym();
-                orig_attribute_parsing = (*ffi_globals.as_ptr()).attribute_parsing;
-                (*ffi_globals.as_ptr()).attribute_parsing = true;
+                orig_attribute_parsing = php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).attribute_parsing;
+                php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).attribute_parsing = true;
                 sym = parse_assignment_expression(sym, &raw mut val);
                 zend_ffi_add_attribute_value(
                     dcl,
@@ -11964,7 +11964,7 @@ fn parse_attrib(
                     n += 1;
                     zend_ffi_add_attribute_value(dcl, name, name_len, n, &raw mut val);
                 }
-                (*ffi_globals.as_ptr()).attribute_parsing = orig_attribute_parsing;
+                php_zend_helpers::ptr_mut_c(ffi_globals.as_ptr()).attribute_parsing = orig_attribute_parsing;
                 if sym != YY__RPAREN {
                     yy_error_sym(
                         b"')' expected, got\0" as *const u8
@@ -12312,7 +12312,7 @@ fn parse_relational_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op2: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },

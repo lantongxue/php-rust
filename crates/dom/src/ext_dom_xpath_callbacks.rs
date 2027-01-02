@@ -596,87 +596,87 @@ pub fn php_dom_xpath_callbacks_ctor(
 pub fn php_dom_xpath_callbacks_clean_node_list(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*registry).node_list.is_null()) {
-        zend_hash_destroy((*registry).node_list);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(registry).node_list.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(registry).node_list);
         if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-                _efree_8((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_8(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-                _efree_16((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_16(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-                _efree_24((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_24(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-                _efree_32((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_32(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-                _efree_40((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_40(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-                _efree_48((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_48(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-                _efree_56((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_56(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-                _efree_64((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_64(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-                _efree_80((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_80(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-                _efree_96((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_96(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-                _efree_112((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_112(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-                _efree_128((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_128(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-                _efree_160((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_160(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-                _efree_192((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_192(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-                _efree_224((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_224(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-                _efree_256((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_256(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-                _efree_320((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_320(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-                _efree_384((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_384(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-                _efree_448((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_448(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-                _efree_512((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_512(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-                _efree_640((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_640(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-                _efree_768((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_768(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-                _efree_896((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_896(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-                _efree_1024((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_1024(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-                _efree_1280((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_1280(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-                _efree_1536((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_1536(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-                _efree_1792((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_1792(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-                _efree_2048((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_2048(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-                _efree_2560((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_2560(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-                _efree_3072((*registry).node_list as *mut ::core::ffi::c_void);
+                _efree_3072(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize
                 <= ZEND_MM_MAX_LARGE_SIZE
             {
                 _efree_large(
-                    (*registry).node_list as *mut ::core::ffi::c_void,
+                    php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             } else {
                 _efree_huge(
-                    (*registry).node_list as *mut ::core::ffi::c_void,
+                    php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             }
         } else {
-            _efree((*registry).node_list as *mut ::core::ffi::c_void);
+            _efree(php_zend_helpers::ptr_mut_c(registry).node_list as *mut ::core::ffi::c_void);
         }
-        (*registry).node_list = ::core::ptr::null_mut::<HashTable>();
+        php_zend_helpers::ptr_mut_c(registry).node_list = ::core::ptr::null_mut::<HashTable>();
     }
     }
 }

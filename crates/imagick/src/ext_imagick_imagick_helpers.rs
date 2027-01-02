@@ -1802,7 +1802,7 @@ pub fn php_imagick_throw_exception(
     mut type_0: php_imagick_class_type_t,
     mut description: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     let mut code: ::core::ffi::c_int = 0;
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     match type_0 as ::core::ffi::c_uint {
