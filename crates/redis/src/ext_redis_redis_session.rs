@@ -566,7 +566,7 @@ fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    unsafe {
+    {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
@@ -616,7 +616,7 @@ fn redis_strncasecmp(
 }
 #[inline]
 fn redis_cmd_free(mut cmd: *mut RedisCmd) {
-    unsafe {
+    {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
     }
 }
@@ -3313,10 +3313,10 @@ fn cluster_send_rcmd(
     mut c: *mut redisCluster,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
-    unsafe {
+    {
     return cluster_send_command(
         c,
-        (*cmd).slot,
+        php_zend_helpers::ptr_mut_c(cmd).slot,
         redis_cmd_str(cmd),
         redis_cmd_len(cmd) as ::core::ffi::c_int,
     );
