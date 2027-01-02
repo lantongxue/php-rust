@@ -3353,7 +3353,7 @@ extern "C" fn phpdbg_sighup_handler(mut sig: ::core::ffi::c_int) -> ! {
 pub fn phpdbg_malloc_wrapper(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return _zend_mm_alloc(zend_mm_get_heap(), size);
     }
 }
@@ -3371,7 +3371,7 @@ pub fn phpdbg_realloc_wrapper(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return _zend_mm_realloc(zend_mm_get_heap(), ptr, size);
     }
 }

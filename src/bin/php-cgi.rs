@@ -482,7 +482,7 @@ fn main_inner() -> ExitCode {
                 // cgi_main.c:2262-2275: usage after destroying
                 // the FastCGI request and shutting the library
                 // down (the bind already happened).
-                unsafe {
+                {
                     if !fcgi_request.is_null() {
                         php_c2rust::main_fastcgi::fcgi_destroy_request(
                             fcgi_request,
@@ -496,7 +496,7 @@ fn main_inner() -> ExitCode {
             }
             match c as u8 as char {
                 'h' | '?' => {
-                    unsafe {
+                    {
                         if !fcgi_request.is_null() {
                             php_c2rust::main_fastcgi::fcgi_destroy_request(
                                 fcgi_request,
@@ -1184,7 +1184,7 @@ fn fcgi_accept_loop(
     use php_c2rust::main_fastcgi as fcgi;
     let mut requests: c_int = 0;
     let mut exit_status: i32 = 0;
-    while unsafe { fcgi::fcgi_accept_request(request) } >= 0 {
+    while { fcgi::fcgi_accept_request(request) } >= 0 {
         {
             php_zend_helpers::ptr_mut(sapi_globals.as_ptr()).server_context =
                 request as *mut std::ffi::c_void;
@@ -1207,7 +1207,7 @@ fn fcgi_accept_loop(
         }
         requests += 1;
         if max_requests != 0 && requests == max_requests {
-            unsafe {
+            {
                 fcgi::fcgi_finish_request(request, 1);
             }
             if max_requests != 1 {
@@ -1217,7 +1217,7 @@ fn fcgi_accept_loop(
             break;
         }
     }
-    unsafe {
+    {
         if !request.is_null() {
             fcgi::fcgi_destroy_request(request);
         }

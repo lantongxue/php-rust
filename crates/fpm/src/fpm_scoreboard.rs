@@ -627,7 +627,7 @@ pub extern "C" fn fpm_scoreboard_update(
     mut action: ::core::ffi::c_int,
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
-    unsafe {
+    {
     fpm_scoreboard_update_begin(scoreboard);
     fpm_scoreboard_update_commit(
         idle,

@@ -6124,7 +6124,7 @@ fn zend_test_read_post(
     mut buffer: *mut ::core::ffi::c_char,
     mut count_bytes: size_t,
 ) -> size_t {
-    unsafe {
+    {
     let mut read_bytes: ssize_t = _php_stream_read(
         zend_test_post_stream.get(),
         buffer,
@@ -9173,7 +9173,7 @@ pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_FILES: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline(always)]
 fn zend_weakrefs_hash_destroy(mut ht: *mut HashTable) {
-    unsafe {
+    {
     zend_weakrefs_hash_clean(ht);
     zend_hash_destroy(ht);
     }

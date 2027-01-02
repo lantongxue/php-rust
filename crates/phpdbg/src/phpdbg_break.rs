@@ -98,7 +98,7 @@ pub static phpdbg_break_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t
 pub fn phpdbg_do_break_at(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     phpdbg_set_breakpoint_at(param);
     return SUCCESS as ::core::ffi::c_int;
     }

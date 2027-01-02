@@ -555,7 +555,7 @@ fn fpm_resources_prepare(
     }
 }
 fn fpm_resources_discard(mut child: *mut fpm_child_s) {
-    unsafe {
+    {
     fpm_scoreboard_proc_free(child);
     fpm_stdio_discard_pipes(child);
     fpm_child_free(child);
@@ -577,7 +577,7 @@ fn fpm_child_resources_use(mut child: *mut fpm_child_s) {
     }
 }
 fn fpm_parent_resources_use(mut child: *mut fpm_child_s) {
-    unsafe {
+    {
     fpm_stdio_parent_use_pipes(child);
     fpm_child_link(child);
     }
