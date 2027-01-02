@@ -787,7 +787,7 @@ fn phar_zip_u2d_time(
     mut dtime: *mut ::core::ffi::c_char,
     mut ddate: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     let mut ctime: uint16_t = 0;
     let mut cdate: uint16_t = 0;
     let mut tm: *mut tm = ::core::ptr::null_mut::<tm>();
@@ -804,15 +804,15 @@ fn phar_zip_u2d_time(
         tm_gmtoff: 0,
         tm_zone: ::core::ptr::null::<::core::ffi::c_char>(),
     };
-    tm = localtime_r(&raw mut time_0, &raw mut tmbuf);
-    if (*tm).tm_year >= 80 as ::core::ffi::c_int {
-        cdate = ((((*tm).tm_year + 1900 as ::core::ffi::c_int
+    tm = php_zend_helpers::c_localtime_r(&raw mut time_0, &raw mut tmbuf);
+    if php_zend_helpers::ptr_mut_c(tm).tm_year >= 80 as ::core::ffi::c_int {
+        cdate = (((php_zend_helpers::ptr_mut_c(tm).tm_year + 1900 as ::core::ffi::c_int
             - 1980 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int)
-            + (((*tm).tm_mon + 1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-            + (*tm).tm_mday) as uint16_t;
-        ctime = (((*tm).tm_hour << 11 as ::core::ffi::c_int)
-            + ((*tm).tm_min << 5 as ::core::ffi::c_int)
-            + ((*tm).tm_sec >> 1 as ::core::ffi::c_int)) as uint16_t;
+            + ((php_zend_helpers::ptr_mut_c(tm).tm_mon + 1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
+            + php_zend_helpers::ptr_mut_c(tm).tm_mday) as uint16_t;
+        ctime = ((php_zend_helpers::ptr_mut_c(tm).tm_hour << 11 as ::core::ffi::c_int)
+            + (php_zend_helpers::ptr_mut_c(tm).tm_min << 5 as ::core::ffi::c_int)
+            + (php_zend_helpers::ptr_mut_c(tm).tm_sec >> 1 as ::core::ffi::c_int)) as uint16_t;
     } else {
         cdate = (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
             + 1 as ::core::ffi::c_int) as uint16_t;

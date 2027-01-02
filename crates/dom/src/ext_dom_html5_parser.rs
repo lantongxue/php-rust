@@ -1621,8 +1621,8 @@ pub extern "C" fn lexbor_libxml2_bridge_convert_fragment(
     mut in_template_contents: bool,
     mut private_data: *mut php_dom_private_data,
 ) -> lexbor_libxml2_bridge_status {
-    unsafe {
-    let mut fragment: xmlNodePtr = xmlNewDocFragment(lxml_doc);
+    {
+    let mut fragment: xmlNodePtr = php_zend_helpers::c_xmlNewDocFragment(lxml_doc);
     if php_zend_type_core::ptr_is_absent(fragment.is_null()) {
         return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
     }
@@ -1639,10 +1639,10 @@ pub extern "C" fn lexbor_libxml2_bridge_convert_fragment(
         != LEXBOR_LIBXML2_BRIDGE_STATUS_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_dom_remove_templated_content_in_subtree(private_data, fragment);
-        xmlFreeNode(fragment);
+        php_zend_helpers::c_xmlFreeNode(fragment);
         return status;
     }
-    *fragment_out = fragment;
+    php_zend_helpers::ptr_write_c(fragment_out, fragment);
     return LEXBOR_LIBXML2_BRIDGE_STATUS_OK;
     }
 }

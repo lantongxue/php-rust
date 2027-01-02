@@ -1528,10 +1528,10 @@ fn php_imagick_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut intern: *mut php_imagick_object = php_imagick_fetch_object(object);
-    if php_zend_type_core::ptr_is_present((*intern).magick_wand.is_null()) {
-        *count = MagickGetNumberImages((*intern).magick_wand) as zend_long;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(intern).magick_wand.is_null()) {
+        php_zend_helpers::ptr_write_c(count, php_zend_helpers::c_MagickGetNumberImages(php_zend_helpers::ptr_mut_c(intern).magick_wand) as zend_long);
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;

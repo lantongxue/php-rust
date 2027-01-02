@@ -853,10 +853,10 @@ fn grapheme_extract_bytecount_iter(
     _pstr: *const u8,
     _str_len: i32,
 ) -> i32 {
-    unsafe {
+    {
     let mut ret_pos = 0;
     loop {
-        let pos = ubrk_next(bi);
+        let pos = php_zend_helpers::c_ubrk_next(bi);
         if UBRK_DONE == pos {
             break;
         }
@@ -874,10 +874,10 @@ fn grapheme_extract_count_iter(
     _pstr: *const u8,
     _str_len: i32,
 ) -> i32 {
-    unsafe {
+    {
     let mut ret_pos = 0;
     while php_zend_type_core::value_is_nonzero(size) {
-        let next_pos = ubrk_next(bi);
+        let next_pos = php_zend_helpers::c_ubrk_next(bi);
         if UBRK_DONE == next_pos {
             break;
         }

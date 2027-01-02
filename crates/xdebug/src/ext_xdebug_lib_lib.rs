@@ -602,7 +602,7 @@ pub fn xdebug_library_post_deactivate() {
     }
 }
 pub fn xdebug_disable_opcache_optimizer() {
-    unsafe {
+    {
     let mut key: *mut zend_string = zend_string_init(
         b"opcache.optimization_level\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
@@ -615,7 +615,7 @@ pub fn xdebug_disable_opcache_optimizer() {
             .wrapping_sub(1 as size_t),
         true,
     ) as *mut zend_string;
-    zend_alter_ini_entry(key, value, ZEND_INI_SYSTEM, ZEND_INI_STAGE_STARTUP);
+    php_zend_helpers::c_zend_alter_ini_entry(key, value, ZEND_INI_SYSTEM, ZEND_INI_STAGE_STARTUP);
     zend_string_release(key as *mut zend_string);
     zend_string_release(value as *mut zend_string);
     }

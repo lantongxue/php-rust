@@ -21,10 +21,10 @@ pub const ZLOG_DEBUG: C2RustUnnamed = 1;
 pub const CLOCK_MONOTONIC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static monotonic_works: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub fn fpm_clock_init() -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
     monotonic_works.set(0 as ::core::ffi::c_int);
-    if 0 as ::core::ffi::c_int == clock_gettime(CLOCK_MONOTONIC, &raw mut ts) {
+    if 0 as ::core::ffi::c_int == php_zend_helpers::c_clock_gettime(CLOCK_MONOTONIC, &raw mut ts) {
         monotonic_works.set(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;

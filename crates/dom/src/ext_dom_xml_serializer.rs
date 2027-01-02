@@ -2040,10 +2040,10 @@ fn dom_xml_output_indents(
     mut out: xmlOutputBufferPtr,
     mut indent: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (xmlOutputBufferWrite(
+    {
+    if (php_zend_helpers::c_xmlOutputBufferWrite(
         out,
-        strlen(b"\n\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
+        php_zend_helpers::c_strlen(b"\n\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b"\n\0" as *const u8 as *const ::core::ffi::c_char,
     ) < 0 as ::core::ffi::c_int)
     {
@@ -2051,9 +2051,9 @@ fn dom_xml_output_indents(
     }
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < indent {
-        if (xmlOutputBufferWrite(
+        if (php_zend_helpers::c_xmlOutputBufferWrite(
             out,
-            strlen(b"  \0" as *const u8 as *const ::core::ffi::c_char)
+            php_zend_helpers::c_strlen(b"  \0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             b"  \0" as *const u8 as *const ::core::ffi::c_char,
         ) < 0 as ::core::ffi::c_int)

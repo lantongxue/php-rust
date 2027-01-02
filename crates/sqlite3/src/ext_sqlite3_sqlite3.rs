@@ -5632,16 +5632,16 @@ fn php_sqlite3_stmt_object_free_storage(mut object: *mut zend_object) {
     }
 }
 fn php_sqlite3_result_object_free_storage(mut object: *mut zend_object) {
-    unsafe {
+    {
     let mut intern: *mut php_sqlite3_result = php_sqlite3_result_from_obj(object);
     sqlite3result_clear_column_names_cache(intern);
-    if php_zend_type_core::ptr_is_present((*intern).stmt_obj.is_null()) {
-        if (*(*intern).stmt_obj).initialised {
-            sqlite3_reset((*(*intern).stmt_obj).stmt);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(intern).stmt_obj.is_null()) {
+        if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(intern).stmt_obj).initialised {
+            php_zend_helpers::c_sqlite3_reset(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(intern).stmt_obj).stmt);
         }
-        zend_object_release(&raw mut (*(*intern).stmt_obj).zo);
+        zend_object_release(&raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(intern).stmt_obj).zo);
     }
-    zend_object_std_dtor(&raw mut (*intern).zo);
+    zend_object_std_dtor(&raw mut php_zend_helpers::ptr_mut_c(intern).zo);
     }
 }
 fn php_sqlite3_object_new(
