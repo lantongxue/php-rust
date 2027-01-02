@@ -36,7 +36,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // for the pointer-only uses in this translation).
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
-extern "C" {
+unsafe extern "C" {
     static mut executor_globals: zend_executor_globals;
 }
 pub type __uint8_t = u8;

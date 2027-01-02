@@ -1,5 +1,5 @@
 use crate::zend_compile::zend_resolve_goto_label;
-extern "C" {
+unsafe extern "C" {
 
 }
 use crate::zend_compile::compiler_globals;
@@ -93,7 +93,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // for the pointer-only uses in this translation).
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

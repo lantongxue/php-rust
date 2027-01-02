@@ -95,7 +95,7 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m128i_u = __m128i;
 
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
 
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;

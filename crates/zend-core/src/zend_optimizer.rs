@@ -2,24 +2,24 @@ use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-    fn zend_binary_op_produces_error(opcode: uint32_t, op1: *const zval, op2: *const zval) -> bool;
-    fn zend_unary_op_produces_error(opcode: uint32_t, op: *const zval) -> bool;
-    fn zend_try_ct_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval) -> bool;
+unsafe extern "C" {
+    safe fn zend_binary_op_produces_error(opcode: uint32_t, op1: *const zval, op2: *const zval) -> bool;
+    safe fn zend_unary_op_produces_error(opcode: uint32_t, op: *const zval) -> bool;
+    safe fn zend_try_ct_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval) -> bool;
 }
 
-extern "C" {
-    fn zend_analyze_call_graph(
+unsafe extern "C" {
+    safe fn zend_analyze_call_graph(
         arena: *mut *mut zend_arena,
         script: *mut zend_script,
         call_graph: *mut zend_call_graph,
     );
-    fn zend_build_call_graph(
+    safe fn zend_build_call_graph(
         arena: *mut *mut zend_arena,
         script: *mut zend_script,
         call_graph: *mut zend_call_graph,
     );
-    fn zend_build_call_map(
+    safe fn zend_build_call_map(
         arena: *mut *mut zend_arena,
         info: *mut zend_func_info,
         op_array: *const zend_op_array,
@@ -90,10 +90,10 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    fn zend_vm_set_opcode_handler_ex(
+unsafe extern "C" {
+    safe fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
+    safe fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
+    safe fn zend_vm_set_opcode_handler_ex(
         opcode: *mut zend_op,
         op1_info: uint32_t,
         op2_info: uint32_t,

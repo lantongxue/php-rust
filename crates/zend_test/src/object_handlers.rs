@@ -12,7 +12,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
+unsafe extern "C" {
 }
 pub type zend_object_unset_dimension_t = php_zend_layout::NominalObjectUnsetDimension;
 pub type zval = php_zend_layout::NominalZval;

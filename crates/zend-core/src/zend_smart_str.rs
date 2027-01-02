@@ -43,7 +43,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // instead of another local copy; stable Rust has no VaListImpl.
 use crate::zend_va_list::VaListImpl;
 
-extern "C" {
+unsafe extern "C" {
     static mut zend_printf_to_smart_string: Option<
         unsafe extern "C" fn(
             *mut smart_string,

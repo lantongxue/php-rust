@@ -17,7 +17,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 pub type __dirstream = php_zend_layout::Dirstream;
-extern "C" {
+unsafe extern "C" {
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
     fn lchown(

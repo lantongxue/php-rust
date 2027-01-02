@@ -124,7 +124,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // for the pointer-only uses in this translation).
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
-extern "C" {
+unsafe extern "C" {
 
 
 }
