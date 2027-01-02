@@ -50,7 +50,7 @@ use crate::ext_date_lib_parse_date_scan_a::timelib_scan;
 use crate::ext_date_lib_parse_tz::timelib_tzinfo_clone;
 use crate::ext_date_lib_timelib::timelib_strncasecmp;
 use crate::ext_date_lib_tm2unixtime::timelib_do_normalize;
-extern "C" {
+unsafe extern "C" {
 
 
 

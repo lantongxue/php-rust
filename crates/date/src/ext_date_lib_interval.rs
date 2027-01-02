@@ -15,7 +15,7 @@ use crate::ext_date_lib_timelib::timelib_hms_to_seconds;
 use crate::ext_date_lib_tm2unixtime::timelib_do_rel_normalize;
 use crate::ext_date_lib_tm2unixtime::timelib_do_normalize;
 use crate::ext_date_lib_tm2unixtime::timelib_epoch_days_from_time;
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -9,10 +9,10 @@ pub type _ttinfo = php_zend_layout::TtinfoV2;
 // for the pointer-only uses in this translation).
 pub type _tlinfo = php_zend_layout::TlinfoV2;
 
-extern "C" {
-    fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
-    fn timelib_time_dtor(t: *mut timelib_time);
-    fn timelib_time_ctor() -> *mut timelib_time;
+unsafe extern "C" {
+    safe fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
+    safe fn timelib_time_dtor(t: *mut timelib_time);
+    safe fn timelib_time_ctor() -> *mut timelib_time;
 }
 pub type __uint32_t = u32;
 pub type __int64_t = i64;
