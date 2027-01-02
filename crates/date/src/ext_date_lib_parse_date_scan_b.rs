@@ -1,7 +1,7 @@
 use crate::ext_date_lib_dow::timelib_daynr_from_weeknr;
 use crate::ext_date_lib_parse_date_scan_a::timelib_parse_zone;
 use crate::ext_date_lib_timelib::timelib_strcasecmp;
-extern "C" {
+unsafe extern "C" {
 
 
 
