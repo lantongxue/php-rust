@@ -787,7 +787,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 // for the pointer-only uses in this translation).
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "zif_header_register_callback"]
     fn zif_header_register_callback_extern(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn strtoull(
