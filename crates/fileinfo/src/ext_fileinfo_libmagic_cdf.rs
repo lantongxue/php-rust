@@ -197,7 +197,7 @@ fn cdf_malloc(
     mut line: size_t,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         _femalloc(n)
     } else if false {
@@ -1778,7 +1778,7 @@ pub extern "C" fn cdf_read_doc_summary_info(
     mut dir: *const cdf_dir_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return cdf_read_user_stream(
         info,
         h,
@@ -1801,7 +1801,7 @@ pub extern "C" fn cdf_read_summary_info(
     mut dir: *const cdf_dir_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return cdf_read_user_stream(
         info,
         h,

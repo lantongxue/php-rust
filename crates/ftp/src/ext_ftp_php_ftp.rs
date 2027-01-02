@@ -908,10 +908,10 @@ fn ftp_object_get_constructor(
     }
 }
 fn ftp_object_destroy(mut zobj: *mut zend_object) {
-    unsafe {
+    {
     let mut obj: *mut php_ftp_object = ftp_object_from_zend_object(zobj);
-    if php_zend_type_core::ptr_is_present((*obj).ftp.is_null()) {
-        ftp_close((*obj).ftp);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).ftp.is_null()) {
+        ftp_close(php_zend_helpers::ptr_mut_c(obj).ftp);
     }
     zend_object_std_dtor(zobj);
     }

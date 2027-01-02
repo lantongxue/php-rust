@@ -95,10 +95,10 @@ pub extern "C" fn buffer_init(
 }
 #[no_mangle]
 pub extern "C" fn buffer_fini(mut b: *mut buffer) {
-    unsafe {
-    _efree((*b).ebuf);
-    (*b).ebuf = NULL;
-    (*b).elen = 0 as size_t;
+    {
+    _efree(php_zend_helpers::ptr_mut_c(b).ebuf);
+    php_zend_helpers::ptr_mut_c(b).ebuf = NULL;
+    php_zend_helpers::ptr_mut_c(b).elen = 0 as size_t;
     }
 }
 pub fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_int {

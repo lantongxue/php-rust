@@ -5044,7 +5044,7 @@ pub const APACHE_PROXY_BALANCER_PREFIX: [::core::ffi::c_char; 18] = { const __S:
 fn fpm_init_request(
     mut listen_fd: ::core::ffi::c_int,
 ) -> *mut fcgi_request {
-    unsafe {
+    {
     let mut req: *mut fcgi_request = fcgi_init_request(
         listen_fd,
         Some(fpm_request_accepting),

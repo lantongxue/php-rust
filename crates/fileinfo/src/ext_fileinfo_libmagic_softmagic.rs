@@ -2843,9 +2843,9 @@ fn save_cont(
     }
 }
 fn restore_cont(mut ms: *mut magic_set, mut c: *mut cont) {
-    unsafe {
-    _efree((*ms).c.li as *mut ::core::ffi::c_void);
-    (*ms).c = *c;
+    {
+    _efree(php_zend_helpers::ptr_mut_c(ms).c.li as *mut ::core::ffi::c_void);
+    php_zend_helpers::ptr_mut_c(ms).c = php_zend_helpers::ptr_read(c);
     }
 }
 fn mget(
@@ -4742,7 +4742,7 @@ fn print_sep(
     mut ms: *mut magic_set,
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(firstline) {
         return 0 as ::core::ffi::c_int;
     }

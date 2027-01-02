@@ -393,10 +393,10 @@ pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 
 fn file_clearbuf(mut ms: *mut magic_set) {
-    unsafe {
-    _efree((*ms).o.buf as *mut ::core::ffi::c_void);
-    (*ms).o.buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*ms).o.blen = 0 as size_t;
+    {
+    _efree(php_zend_helpers::ptr_mut_c(ms).o.buf as *mut ::core::ffi::c_void);
+    php_zend_helpers::ptr_mut_c(ms).o.buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(ms).o.blen = 0 as size_t;
     }
 }
 fn file_checkfield(
@@ -704,12 +704,12 @@ fn checkdone(
     mut ms: *mut magic_set,
     mut rv: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
+    {
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_CONTINUE) {
         return 1 as ::core::ffi::c_int;
     }
     if file_separator(ms) == -(1 as ::core::ffi::c_int) {
-        *rv = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_write_c(rv, -(1 as ::core::ffi::c_int));
     }
     return 0 as ::core::ffi::c_int;
     }
