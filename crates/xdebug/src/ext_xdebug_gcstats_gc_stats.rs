@@ -729,26 +729,26 @@ pub fn zif_xdebug_stop_gcstats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.gc_stats.active {
-        zend_error(
+    {
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.gc_stats.active {
+        php_zend_helpers::c_zend_error0(
             E_NOTICE,
             b"Garbage Collection statistics was not started\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(return_value).u1.type_info, IS_FALSE as uint32_t);
         return;
     }
     xdebug_gc_stats_stop();
-    let mut _s: *const ::core::ffi::c_char = (*xdebug_globals.as_ptr()).globals.gc_stats.filename;
+    let mut _s: *const ::core::ffi::c_char = php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.gc_stats.filename;
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
         _s,
-        strlen(_s),
+        php_zend_helpers::c_strlen(_s),
         false,
     ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     }
 }
 pub fn zif_xdebug_get_gc_run_count(

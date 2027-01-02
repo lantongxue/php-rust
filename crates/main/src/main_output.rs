@@ -1455,10 +1455,10 @@ pub fn php_output_get_start_lineno() -> ::core::ffi::c_int {
 }
 #[inline]
 fn php_output_lock_error(mut op: ::core::ffi::c_int) -> bool {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero(op) && php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) && php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).running.is_null()) {
+    {
+    if php_zend_type_core::value_is_nonzero(op) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).active.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).running.is_null()) {
         php_output_deactivate();
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
             E_ERROR,
             b"Cannot use output buffering in output buffering display handlers\0" as *const u8

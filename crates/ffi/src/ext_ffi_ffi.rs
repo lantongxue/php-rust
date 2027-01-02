@@ -4612,27 +4612,27 @@ fn zend_ffi_ctype_name(
     }
 }
 fn zend_ffi_return_unsupported(mut type_0: *mut zend_ffi_type) {
-    unsafe {
+    {
     type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
-    if (*type_0).kind as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI return struct/union is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-    } else if (*type_0).kind as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI return array is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     } else {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI internal error. Unsupported return type\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4641,27 +4641,27 @@ fn zend_ffi_return_unsupported(mut type_0: *mut zend_ffi_type) {
     }
 }
 fn zend_ffi_pass_unsupported(mut type_0: *mut zend_ffi_type) {
-    unsafe {
+    {
     type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
-    if (*type_0).kind as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI passing struct/union is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-    } else if (*type_0).kind as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI passing array is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     } else {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI internal error. Unsupported parameter type\0" as *const u8
                 as *const ::core::ffi::c_char,

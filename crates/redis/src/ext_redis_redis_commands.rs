@@ -29225,12 +29225,12 @@ fn get_xclaim_i64_arg(
     mut key: *const ::core::ffi::c_char,
     mut zv: *const zval,
 ) -> int64_t {
-    unsafe {
+    {
     let mut retval: int64_t = -(1 as ::core::ffi::c_int) as int64_t;
     if zval_get_i64(zv, &raw mut retval) == FAILURE as ::core::ffi::c_int
         || php_zend_type_core::value_is_negative(retval)
     {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Invalid XCLAIM option '%s' will be ignored\0" as *const u8

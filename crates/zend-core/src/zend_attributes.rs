@@ -635,8 +635,8 @@ pub fn zend_attribute_attribute_get_flags(
     mut attr: *mut zend_attribute,
     mut scope: *mut zend_class_entry,
 ) -> uint32_t {
-    unsafe {
-    if crate::zend_type_core::value_is_positive((*attr).argc) {
+    {
+    if crate::zend_type_core::value_is_positive(php_zend_helpers::ptr_mut_c(attr).argc) {
         let mut flags: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -649,7 +649,7 @@ pub fn zend_attribute_attribute_get_flags(
             return 0 as uint32_t;
         }
         if !crate::zend_type_core::attribute_flags_type_ok(zval_get_type(&raw const flags) as ::core::ffi::c_int) {
-            zend_throw_error(
+            php_zend_helpers::c_zend_throw_error1(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 crate::zend_type_core::attribute_flags_type_format().as_ptr()
                     as *const ::core::ffi::c_char,
@@ -658,9 +658,9 @@ pub fn zend_attribute_attribute_get_flags(
             zval_ptr_dtor(&raw mut flags);
             return 0 as uint32_t;
         }
-        let mut flags_l: uint32_t = flags.value.lval as uint32_t;
+        let mut flags_l: uint32_t = php_zend_helpers::ptr_read(&raw const flags.value.lval) as uint32_t;
         if !crate::zend_type_core::attribute_flags_valid(flags_l) {
-            zend_throw_error(
+            php_zend_helpers::c_zend_throw_error0(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 crate::zend_type_core::attribute_flags_invalid_literal().as_ptr()
                     as *const ::core::ffi::c_char,

@@ -659,7 +659,7 @@ pub fn zif_xdebug_start_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -667,7 +667,7 @@ pub fn zif_xdebug_start_error_collection(
         0 as ::core::ffi::c_int
     } == 0
     {
-        zend_error(
+        php_zend_helpers::c_zend_error1(
             E_WARNING,
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to '%s'\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -675,23 +675,23 @@ pub fn zif_xdebug_start_error_collection(
         );
         return;
     }
-    if (*xdebug_globals.as_ptr()).globals.library.do_collect_errors as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.do_collect_errors as ::core::ffi::c_int
         == 1 as ::core::ffi::c_int
     {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_NOTICE,
             b"Error collection was already started\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     }
-    (*xdebug_globals.as_ptr()).globals.library.do_collect_errors = true;
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.do_collect_errors = true;
     }
 }
 pub fn zif_xdebug_stop_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -699,7 +699,7 @@ pub fn zif_xdebug_stop_error_collection(
         0 as ::core::ffi::c_int
     } == 0
     {
-        zend_error(
+        php_zend_helpers::c_zend_error1(
             E_WARNING,
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to '%s'\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -707,16 +707,16 @@ pub fn zif_xdebug_stop_error_collection(
         );
         return;
     }
-    if (*xdebug_globals.as_ptr()).globals.library.do_collect_errors as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.do_collect_errors as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_NOTICE,
             b"Error collection was not started\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     }
-    (*xdebug_globals.as_ptr()).globals.library.do_collect_errors = false;
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.do_collect_errors = false;
     }
 }
 pub fn zif_xdebug_memory_usage(
@@ -740,7 +740,7 @@ pub fn zif_xdebug_time_index(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -748,22 +748,22 @@ pub fn zif_xdebug_time_index(
         0 as ::core::ffi::c_int
     } == 0
     {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_WARNING,
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to 'develop'\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
         let mut __z: *mut zval = return_value;
-        (*__z).value.dval = 0.0f64;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.dval, 0.0f64);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_DOUBLE as uint32_t);
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.dval = xdebug_get_nanotime()
-        .wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).value.dval, xdebug_get_nanotime()
+        .wrapping_sub(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.start_nanotime)
         as ::core::ffi::c_double
-        / 1000000000 as ::core::ffi::c_int as ::core::ffi::c_double;
-    (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+        / 1000000000 as ::core::ffi::c_int as ::core::ffi::c_double);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).u1.type_info, IS_DOUBLE as uint32_t);
     }
 }
 pub fn zif_xdebug_print_function_stack(

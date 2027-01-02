@@ -127,17 +127,17 @@ pub fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
 }
 
 pub fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
-    unsafe {
-    (*zend_signal_globals.as_ptr()).depth += 1;
+    {
+    php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth += 1;
     if apc_lock_wlock_impl(lock) {
         return true;
     }
-    let fresh1 = (*zend_signal_globals.as_ptr()).depth;
-    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
-    if fresh1 == (*zend_signal_globals.as_ptr()).blocked {
+    let fresh1 = php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth;
+    php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth = php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth - 1;
+    if fresh1 == php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
-    php_error_docref(
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
         b"Failed to acquire write lock\0" as *const u8 as *const ::core::ffi::c_char,
@@ -146,17 +146,17 @@ pub fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
     }
 }
 pub fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
-    unsafe {
-    (*zend_signal_globals.as_ptr()).depth += 1;
+    {
+    php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth += 1;
     if apc_lock_rlock_impl(lock) {
         return true;
     }
-    let fresh0 = (*zend_signal_globals.as_ptr()).depth;
-    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
-    if fresh0 == (*zend_signal_globals.as_ptr()).blocked {
+    let fresh0 = php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth;
+    php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth = php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).depth - 1;
+    if fresh0 == php_zend_helpers::ptr_mut_c(zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
-    php_error_docref(
+    php_zend_helpers::c_php_error_docref0(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
         b"Failed to acquire read lock\0" as *const u8 as *const ::core::ffi::c_char,

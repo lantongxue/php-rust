@@ -5364,13 +5364,13 @@ fn dbstmt_prop_delete(
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     if zend_string_equals_cstr(
         name,
         b"queryString\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Property queryString is read only\0" as *const u8 as *const ::core::ffi::c_char,
         );

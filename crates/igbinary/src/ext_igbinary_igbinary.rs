@@ -5736,20 +5736,20 @@ fn igbinary_unserialize_zval_fast(
 fn igbinary_unserialize_enter_nested(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*igsd).max_depth > 0 as zend_long && (*igsd).cur_depth >= (*igsd).max_depth)
+    {
+    if (php_zend_helpers::ptr_mut_c(igsd).max_depth > 0 as zend_long && php_zend_helpers::ptr_mut_c(igsd).cur_depth >= php_zend_helpers::ptr_mut_c(igsd).max_depth)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Maximum depth of %ld exceeded. The depth limit can be changed using the max_depth igbinary_unserialize() option or the igbinary.unserialize_max_depth ini setting\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            (*igsd).max_depth,
+            php_zend_helpers::ptr_mut_c(igsd).max_depth,
         );
         return 1 as ::core::ffi::c_int;
     }
-    (*igsd).cur_depth += 1;
+    php_zend_helpers::ptr_mut_c(igsd).cur_depth += 1;
     return 0 as ::core::ffi::c_int;
     }
 }

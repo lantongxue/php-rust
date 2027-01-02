@@ -1041,7 +1041,7 @@ fn php_next_marker(
     mut last_marker: ::core::ffi::c_int,
     mut ff_read: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
-    unsafe {
+    {
     let mut a: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut marker: ::core::ffi::c_int = 0;
     if php_zend_type_core::value_is_zero(ff_read) {
@@ -1057,7 +1057,7 @@ fn php_next_marker(
             extraneous = extraneous.wrapping_add(1);
         }
         if php_zend_type_core::value_is_nonzero(extraneous) {
-            php_error_docref(
+            php_zend_helpers::c_php_error_docref1(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"Corrupt JPEG data: %zu extraneous bytes before marker\0" as *const u8
@@ -1314,7 +1314,7 @@ fn php_read4(mut stream: *mut php_stream) -> ::core::ffi::c_uint {
 }
 pub const JPEG2000_MARKER_SIZ: ::core::ffi::c_int = 0x51 as ::core::ffi::c_int;
 fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    unsafe {
+    {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut highest_bit_depth: ::core::ffi::c_int = 0;
     let mut bit_depth: ::core::ffi::c_int = 0;
@@ -1322,7 +1322,7 @@ fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut i: ::core::ffi::c_uint = 0;
     first_marker_id = _php_stream_getc(stream) as ::core::ffi::c_uchar;
     if first_marker_id as ::core::ffi::c_int != JPEG2000_MARKER_SIZ {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"JPEG2000 codestream corrupt(Expected SIZ marker not found after SOC)\0" as *const u8
@@ -1334,23 +1334,23 @@ fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
     php_read2(stream);
     php_read2(stream);
-    (*result).width = php_read4(stream);
-    (*result).height = php_read4(stream);
+    php_zend_helpers::ptr_mut_c(result).width = php_read4(stream);
+    php_zend_helpers::ptr_mut_c(result).height = php_read4(stream);
     if _php_stream_seek(stream, 24 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         _efree(result as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
-    (*result).channels = php_read2(stream) as ::core::ffi::c_uint;
-    if (*result).channels == 0 as ::core::ffi::c_uint
+    php_zend_helpers::ptr_mut_c(result).channels = php_read2(stream) as ::core::ffi::c_uint;
+    if php_zend_helpers::ptr_mut_c(result).channels == 0 as ::core::ffi::c_uint
         && php_zend_type_core::value_is_nonzero(_php_stream_eof(stream) as ::core::ffi::c_int)
-        || (*result).channels > 256 as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut_c(result).channels > 256 as ::core::ffi::c_uint
     {
         _efree(result as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
     highest_bit_depth = 0 as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_uint;
-    while i < (*result).channels {
+    while i < php_zend_helpers::ptr_mut_c(result).channels {
         bit_depth = _php_stream_getc(stream);
         bit_depth += 1;
         if bit_depth > highest_bit_depth {
@@ -1360,7 +1360,7 @@ fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         _php_stream_getc(stream);
         i = i.wrapping_add(1);
     }
-    (*result).bits = highest_bit_depth as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(result).bits = highest_bit_depth as ::core::ffi::c_uint;
     return result;
     }
 }

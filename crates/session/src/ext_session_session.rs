@@ -1135,20 +1135,20 @@ fn php_session_session_already_started_error(
     mut severity: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_started_filename.is_null()) {
-        php_error_docref(
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_started_filename.is_null()) {
+        php_zend_helpers::c_php_error_docref3(
             ::core::ptr::null::<::core::ffi::c_char>(),
             severity,
             b"%s (started from %s on line %u)\0" as *const u8
                 as *const ::core::ffi::c_char,
             message,
-            &raw mut (*(*ps_globals.as_ptr()).session_started_filename).val
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_started_filename).val
                 as *mut ::core::ffi::c_char,
-            (*ps_globals.as_ptr()).session_started_lineno,
+            php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_started_lineno,
         );
-    } else if (*ps_globals.as_ptr()).auto_start {
-        php_error_docref(
+    } else if php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).auto_start {
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
             severity,
             b"%s (session started automatically)\0" as *const u8
@@ -1156,7 +1156,7 @@ fn php_session_session_already_started_error(
             message,
         );
     } else {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
             severity,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2460,18 +2460,18 @@ fn OnUpdateSessionLong(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Session ini settings cannot be changed at runtime when session.upload_progress.enabled is On\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2481,7 +2481,7 @@ fn OnUpdateSessionLong(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2502,18 +2502,18 @@ fn OnUpdateSessionStr(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Session ini settings cannot be changed at runtime when session.upload_progress.enabled is On\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2523,7 +2523,7 @@ fn OnUpdateSessionStr(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2544,18 +2544,18 @@ fn OnUpdateSessionBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error0(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Session ini settings cannot be changed at runtime when session.upload_progress.enabled is On\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2565,7 +2565,7 @@ fn OnUpdateSessionBool(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(

@@ -37,22 +37,22 @@ pub fn ir_print_proto(
 }
 
 fn ir_print_call_conv(flags: u32, f: *mut libc::FILE) {
-    unsafe {
+    {
     match flags & IR_CALL_CONV_MASK {
         IR_CC_BUILTIN => {
-            fprintf(f, c" __builtin".as_ptr());
+            php_zend_helpers::c_fprintf0(f, c" __builtin".as_ptr());
         }
         IR_CC_FASTCALL => {
-            fprintf(f, c" __fastcall".as_ptr());
+            php_zend_helpers::c_fprintf0(f, c" __fastcall".as_ptr());
         }
         IR_CC_PRESERVE_NONE => {
-            fprintf(f, c" __preserve_none".as_ptr());
+            php_zend_helpers::c_fprintf0(f, c" __preserve_none".as_ptr());
         }
         IR_CC_X86_64_SYSV => {
-            fprintf(f, c" __sysv".as_ptr());
+            php_zend_helpers::c_fprintf0(f, c" __sysv".as_ptr());
         }
         IR_CC_X86_64_MS => {
-            fprintf(f, c" __win64".as_ptr());
+            php_zend_helpers::c_fprintf0(f, c" __win64".as_ptr());
         }
         _ => {
             debug_assert!((flags & IR_CALL_CONV_MASK) == IR_CC_DEFAULT);

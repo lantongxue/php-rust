@@ -3857,9 +3857,9 @@ pub extern "C" fn ftp_nb_put(
 pub extern "C" fn ftp_nb_continue_write(
     mut ftp: *mut ftpbuf_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*ftp).in_use {
-        php_error_docref(
+    {
+    if php_zend_helpers::ptr_mut_c(ftp).in_use {
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"FTP\\Connection is already in use\0" as *const u8
@@ -3867,35 +3867,35 @@ pub extern "C" fn ftp_nb_continue_write(
         );
         return PHP_FTP_FAILED;
     }
-    if !data_writeable(ftp, (*(*ftp).data).fd) {
+    if !data_writeable(ftp, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ftp).data).fd) {
         return PHP_FTP_MOREDATA;
     }
-    (*ftp).in_use = true_0 != 0;
+    php_zend_helpers::ptr_mut_c(ftp).in_use = true_0 != 0;
     if !(ftp_send_stream_to_data_socket(
         ftp,
-        (*ftp).data,
-        (*ftp).stream,
-        (*ftp).type_0,
+        php_zend_helpers::ptr_mut_c(ftp).data,
+        php_zend_helpers::ptr_mut_c(ftp).stream,
+        php_zend_helpers::ptr_mut_c(ftp).type_0,
         true_0 != 0,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
     {
-        if !_php_stream_eof((*ftp).stream) {
-            (*ftp).in_use = false_0 != 0;
+        if !_php_stream_eof(php_zend_helpers::ptr_mut_c(ftp).stream) {
+            php_zend_helpers::ptr_mut_c(ftp).in_use = false_0 != 0;
             return PHP_FTP_MOREDATA;
         }
         data_close(ftp);
         if !(!ftp_getresp(ftp)
-            || (*ftp).resp != 226 as ::core::ffi::c_int
-                && (*ftp).resp != 250 as ::core::ffi::c_int)
+            || php_zend_helpers::ptr_mut_c(ftp).resp != 226 as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut_c(ftp).resp != 250 as ::core::ffi::c_int)
         {
-            (*ftp).nb = false;
-            (*ftp).in_use = false_0 != 0;
+            php_zend_helpers::ptr_mut_c(ftp).nb = false;
+            php_zend_helpers::ptr_mut_c(ftp).in_use = false_0 != 0;
             return PHP_FTP_FINISHED;
         }
     }
     data_close(ftp);
-    (*ftp).nb = false;
-    (*ftp).in_use = false_0 != 0;
+    php_zend_helpers::ptr_mut_c(ftp).nb = false;
+    php_zend_helpers::ptr_mut_c(ftp).in_use = false_0 != 0;
     return PHP_FTP_FAILED;
     }
 }

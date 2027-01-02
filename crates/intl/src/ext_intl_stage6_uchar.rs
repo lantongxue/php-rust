@@ -165,9 +165,9 @@ fn retval_cp_string(return_value: *mut zval, cp: i32) {
 fn parse_cp_arg(
     execute_data: *mut zend_execute_data,
 ) -> Option<(i32, bool)> {
-    unsafe {
+    {
     let mut arg: *mut zval = ::core::ptr::null_mut();
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters1(
         num_args(execute_data),
         b"z\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut arg,
@@ -257,10 +257,10 @@ pub fn zim_IntlChar_ord(
 fn cp_and_long(
     execute_data: *mut zend_execute_data,
 ) -> Option<(i32, i64)> {
-    unsafe {
+    {
     let mut arg: *mut zval = ::core::ptr::null_mut();
     let mut prop: i64 = 0;
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters2(
         num_args(execute_data),
         b"zl\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut arg,
@@ -726,10 +726,10 @@ fn cp_and_opt_long(
     execute_data: *mut zend_execute_data,
     default: i64,
 ) -> Option<(i32, bool, i64)> {
-    unsafe {
+    {
     let mut arg: *mut zval = ::core::ptr::null_mut();
     let mut opt: i64 = default;
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters2(
         num_args(execute_data),
         b"z|l\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut arg,

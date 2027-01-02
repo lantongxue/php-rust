@@ -3168,7 +3168,7 @@ pub fn zif_xdebug_get_stack_depth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -3176,21 +3176,21 @@ pub fn zif_xdebug_get_stack_depth(
         0 as ::core::ffi::c_int
     } == 0
     {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_WARNING,
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to 'develop'\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
         let mut __z: *mut zval = return_value;
-        (*__z).value.lval = 0 as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, 0 as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = (*(*xdebug_globals.as_ptr()).globals.base.stack)
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).value.lval, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.stack)
         .count
-        .wrapping_sub(1 as size_t) as zend_long;
-    (*__z_0).u1.type_info = IS_LONG as uint32_t;
+        .wrapping_sub(1 as size_t) as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).u1.type_info, IS_LONG as uint32_t);
     }
 }
 pub fn zif_xdebug_get_function_stack(

@@ -600,13 +600,13 @@ fn OnUpdateShmSize(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut s: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
+    {
+    let mut s: zend_long = zend_ini_parse_quantity_warn(new_value, php_zend_helpers::ptr_mut_c(entry).name);
     if php_zend_type_core::value_is_nonpositive(s) {
         return FAILURE as ::core::ffi::c_int;
     }
     if s < 1048576 as zend_long {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"apc.shm_size now uses M/G suffixes, please update your ini files\0"
@@ -614,7 +614,7 @@ fn OnUpdateShmSize(
         );
         s = s * 1048576 as zend_long;
     }
-    (*apcu_globals.as_ptr()).shm_size = s;
+    php_zend_helpers::ptr_mut_c(apcu_globals.as_ptr()).shm_size = s;
     return SUCCESS as ::core::ffi::c_int;
     }
 }
@@ -626,11 +626,11 @@ fn OnUpdateMmapHugepageSize(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut s: zend_long = 0;
-    s = zend_ini_parse_quantity_warn(new_value, (*entry).name);
+    s = zend_ini_parse_quantity_warn(new_value, php_zend_helpers::ptr_mut_c(entry).name);
     if php_zend_type_core::value_is_negative(s) {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_CORE_ERROR,
             b"apc.mmap_hugepage_size must be a positive integer\0" as *const u8
@@ -639,7 +639,7 @@ fn OnUpdateMmapHugepageSize(
         return FAILURE as ::core::ffi::c_int;
     }
     if s & s - 1 as zend_long != 0 {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_CORE_ERROR,
             b"apc.mmap_hugepage_size must be a power of 2\0" as *const u8
@@ -647,7 +647,7 @@ fn OnUpdateMmapHugepageSize(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    (*apcu_globals.as_ptr()).mmap_hugepage_size = s;
+    php_zend_helpers::ptr_mut_c(apcu_globals.as_ptr()).mmap_hugepage_size = s;
     return SUCCESS as ::core::ffi::c_int;
     }
 }

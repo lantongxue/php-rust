@@ -1965,7 +1965,7 @@ fn log_cb(
     mut severity: ::core::ffi::c_int,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     let mut error_type: ::core::ffi::c_int = 0;
     match severity {
         0 => {
@@ -1984,7 +1984,7 @@ fn log_cb(
             error_type = E_NOTICE;
         }
     }
-    php_error_docref(
+    php_zend_helpers::c_php_error_docref1(
         ::core::ptr::null::<::core::ffi::c_char>(),
         error_type,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,

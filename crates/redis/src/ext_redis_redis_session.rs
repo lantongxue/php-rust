@@ -789,7 +789,7 @@ pub fn redis_pool_free(mut pool: *mut redis_pool) {
     }
 }
 fn session_gc_maxlifetime() -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut value: zend_long = zend_ini_long(
         b"session.gc_maxlifetime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -797,7 +797,7 @@ fn session_gc_maxlifetime() -> ::core::ffi::c_int {
         0 as ::core::ffi::c_int,
     );
     if value > INT_MAX as zend_long {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,
             b"session.gc_maxlifetime overflows INT_MAX, truncating.\0" as *const u8
@@ -805,7 +805,7 @@ fn session_gc_maxlifetime() -> ::core::ffi::c_int {
         );
         return INT_MAX;
     } else if php_zend_type_core::value_is_nonpositive(value) {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,
             b"session.gc_maxlifetime php_zend_type_core::value_is_nonpositive(is), defaulting to 1440 seconds\0" as *const u8
@@ -1528,9 +1528,9 @@ fn lock_release(
     mut redis_sock: *mut RedisSock,
     mut status: *mut redis_session_lock_status,
 ) {
-    unsafe {
+    {
     let mut res: delResult = DEL_NO_CMD;
-    if !(*status).is_locked || php_zend_type_core::ptr_is_absent((*status).lock_key.is_null()) {
+    if !php_zend_helpers::ptr_mut_c(status).is_locked || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(status).lock_key.is_null()) {
         return;
     }
     redis_sock_clear_err(redis_sock);
@@ -1551,18 +1551,18 @@ fn lock_release(
     } else if res as ::core::ffi::c_uint
         == DEL_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*status).is_locked = false;
-    } else if php_zend_type_core::ptr_is_present((*redis_sock).err.is_null()) {
-        php_error_docref(
+        php_zend_helpers::ptr_mut_c(status).is_locked = false;
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(redis_sock).err.is_null()) {
+        php_zend_helpers::c_php_error_docref1(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Failed to release session lock: %s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut (*(*redis_sock).err).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(redis_sock).err).val as *mut ::core::ffi::c_char,
         );
         redis_sock_clear_err(redis_sock);
     } else {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Failed to release session lock\0" as *const u8

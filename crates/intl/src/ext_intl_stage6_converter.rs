@@ -127,12 +127,12 @@ pub fn zim_UConverter_toUCallback(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut reason: i64 = 0;
     let mut source: *mut zend_string = ::core::ptr::null_mut();
     let mut code_units: *mut zend_string = ::core::ptr::null_mut();
     let mut error: *mut zval = ::core::ptr::null_mut();
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters4(
         num_args(execute_data),
         b"lSSz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut reason,
@@ -150,12 +150,12 @@ pub fn zim_UConverter_fromUCallback(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut reason: i64 = 0;
     let mut source: *mut zval = ::core::ptr::null_mut();
     let mut code_point: i64 = 0;
     let mut error: *mut zval = ::core::ptr::null_mut();
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters4(
         num_args(execute_data),
         b"lalz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut reason,

@@ -237,17 +237,17 @@ fn driver_driver_version_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
+    {
     if quiet {
         return FAILURE;
     }
-    zend_error(
+    php_zend_helpers::c_zend_error0(
         E_DEPRECATED,
         b"The driver_version property is deprecated\0" as *const u8 as *const ::core::ffi::c_char,
     );
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = 101009 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, 101009 as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     return SUCCESS;
     }
 }

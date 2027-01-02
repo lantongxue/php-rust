@@ -913,15 +913,15 @@ fn ps_fetch_is_length_too_short(
     length: zend_ulong,
     min_length: ::core::ffi::c_uint,
 ) -> bool {
-    unsafe {
+    {
     if (length < min_length as zend_ulong) {
-        php_error_docref(
+        php_zend_helpers::c_php_error_docref0(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Malformed server packet. Field length is too short for the field type\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        *row = ::core::ptr::null::<zend_uchar>();
+        php_zend_helpers::ptr_write_c(row, ::core::ptr::null::<zend_uchar>());
         return true_0 != 0;
     }
     return false_0 != 0;

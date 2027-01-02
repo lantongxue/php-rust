@@ -864,11 +864,11 @@ pub fn collator_convert_zstr_utf16_to_utf8(
 pub fn collator_convert_zstr_utf8_to_utf16(
     utf8_str: *mut zend_string,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let mut zstr = intl_convert_utf8_to_utf16_zstr(zstr_val(utf8_str), zstr_len(utf8_str), &raw mut status);
     if php_zend_type_core::value_is_positive(status) {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_WARNING,
             b"Error casting object to string in collator_convert_zstr_utf8_to_utf16()\0"
                 .as_ptr() as *const ::core::ffi::c_char,

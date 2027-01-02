@@ -1157,7 +1157,7 @@ pub fn php_stream_xport_crypto_setup(
     mut crypto_method: php_stream_xport_crypt_method_t,
     mut session_stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut param: php_stream_xport_crypto_param = _php_stream_xport_crypto_param {
         inputs: C2RustUnnamed_21 {
             session: ::core::ptr::null_mut::<php_stream>(),
@@ -1168,7 +1168,7 @@ pub fn php_stream_xport_crypto_setup(
         op: STREAM_XPORT_CRYPTO_OP_SETUP,
     };
     let mut ret: ::core::ffi::c_int = 0;
-    memset(
+    php_zend_helpers::c_memset(
         &raw mut param as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_stream_xport_crypto_param>() as size_t,
@@ -1185,7 +1185,7 @@ pub fn php_stream_xport_crypto_setup(
     if ret == PHP_STREAM_OPTION_RETURN_OK {
         return param.outputs.returncode;
     }
-    php_error_docref(
+    php_zend_helpers::c_php_error_docref0(
         b"streams.crypto\0" as *const u8 as *const ::core::ffi::c_char,
         E_WARNING,
         b"This stream does not support SSL/crypto\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1197,7 +1197,7 @@ pub fn php_stream_xport_crypto_enable(
     mut stream: *mut php_stream,
     mut activate: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut param: php_stream_xport_crypto_param = _php_stream_xport_crypto_param {
         inputs: C2RustUnnamed_21 {
             session: ::core::ptr::null_mut::<php_stream>(),
@@ -1208,7 +1208,7 @@ pub fn php_stream_xport_crypto_enable(
         op: STREAM_XPORT_CRYPTO_OP_SETUP,
     };
     let mut ret: ::core::ffi::c_int = 0;
-    memset(
+    php_zend_helpers::c_memset(
         &raw mut param as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_stream_xport_crypto_param>() as size_t,
@@ -1224,7 +1224,7 @@ pub fn php_stream_xport_crypto_enable(
     if ret == PHP_STREAM_OPTION_RETURN_OK {
         return param.outputs.returncode;
     }
-    php_error_docref(
+    php_zend_helpers::c_php_error_docref0(
         b"streams.crypto\0" as *const u8 as *const ::core::ffi::c_char,
         E_WARNING,
         b"This stream does not support SSL/crypto\0" as *const u8 as *const ::core::ffi::c_char,

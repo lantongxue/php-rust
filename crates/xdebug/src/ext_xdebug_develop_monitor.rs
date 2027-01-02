@@ -501,7 +501,7 @@ pub fn zif_xdebug_stop_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -509,23 +509,23 @@ pub fn zif_xdebug_stop_function_monitor(
         0 as ::core::ffi::c_int
     } == 0
     {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_WARNING,
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to 'develop'\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.develop.do_monitor_functions as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
-        zend_error(
+        php_zend_helpers::c_zend_error0(
             E_NOTICE,
             b"Function monitoring was not started\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     }
-    (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
     }
 }
 pub fn zif_xdebug_get_monitored_functions(

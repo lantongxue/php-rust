@@ -455,11 +455,11 @@ pub fn zif_resourcebundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut fallback: bool = true;
     let mut resource_bundle: *mut zval = ::core::ptr::null_mut();
     let mut index_z: *mut zval = ::core::ptr::null_mut();
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters4(
         num_args(execute_data),
         b"Oz|b\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut resource_bundle,
@@ -491,10 +491,10 @@ pub fn zim_ResourceBundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut fallback: bool = true;
     let mut index_z: *mut zval = ::core::ptr::null_mut();
-    if zend_parse_parameters(
+    if php_zend_helpers::c_zend_parse_parameters2(
         num_args(execute_data),
         b"z|b\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut index_z,

@@ -2909,17 +2909,17 @@ fn dom_unset_property(
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
-    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null())
-        && zend_hash_exists((*obj).prop_handler, member as *mut zend_string)
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).prop_handler.is_null())
+        && zend_hash_exists(php_zend_helpers::ptr_mut_c(obj).prop_handler, member as *mut zend_string)
             as ::core::ffi::c_int != 0
     {
-        zend_throw_error(
+        php_zend_helpers::c_zend_throw_error2(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot unset %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
-            &raw mut (*member).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(object).ce).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(member).val as *mut ::core::ffi::c_char,
         );
         return;
     }

@@ -3033,14 +3033,14 @@ fn php_tidy_set_clean_output(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut status: ::core::ffi::c_int = 0;
     let mut value: bool = false;
     value = zend_ini_parse_bool(new_value);
     if stage == PHP_INI_STAGE_RUNTIME {
         status = php_output_get_status();
         if php_zend_type_core::value_is_nonzero(value as ::core::ffi::c_int) && php_zend_type_core::flags_any_set(status, PHP_OUTPUT_WRITTEN) {
-            php_error_docref(
+            php_zend_helpers::c_php_error_docref0(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"Cannot enable tidy.clean_output - there has already been output\0"
@@ -3049,7 +3049,7 @@ fn php_tidy_set_clean_output(
             return FAILURE as ::core::ffi::c_int;
         }
         if php_zend_type_core::flags_any_set(status, PHP_OUTPUT_SENT) {
-            php_error_docref(
+            php_zend_helpers::c_php_error_docref0(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"Cannot change tidy.clean_output - headers already sent\0" as *const u8
