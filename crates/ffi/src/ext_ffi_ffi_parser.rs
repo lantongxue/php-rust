@@ -11,116 +11,116 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct _zend_ffi_type {
     _private: [u8; 0],
 }
-extern "C" {
-    fn zend_ffi_validate_type_name(dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_val_string(
+unsafe extern "C" {
+    safe fn zend_ffi_validate_type_name(dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_val_string(
         val: *mut zend_ffi_val,
         str: *const ::core::ffi::c_char,
         str_len: size_t,
     );
-    fn zend_ffi_val_number(
+    safe fn zend_ffi_val_number(
         val: *mut zend_ffi_val,
         base: ::core::ffi::c_int,
         str: *const ::core::ffi::c_char,
         str_len: size_t,
     );
-    fn zend_ffi_val_float_number(
+    safe fn zend_ffi_val_float_number(
         val: *mut zend_ffi_val,
         str: *const ::core::ffi::c_char,
         str_len: size_t,
     );
-    fn zend_ffi_val_character(
+    safe fn zend_ffi_val_character(
         val: *mut zend_ffi_val,
         str: *const ::core::ffi::c_char,
         str_len: size_t,
     );
-    fn zend_ffi_set_abi(dcl: *mut zend_ffi_dcl, abi: uint16_t);
-    fn zend_ffi_resolve_typedef(
+    safe fn zend_ffi_set_abi(dcl: *mut zend_ffi_dcl, abi: uint16_t);
+    safe fn zend_ffi_resolve_typedef(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         dcl: *mut zend_ffi_dcl,
     );
-    fn zend_ffi_resolve_const(
+    safe fn zend_ffi_resolve_const(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         val: *mut zend_ffi_val,
     );
-    fn zend_ffi_nested_declaration(
+    safe fn zend_ffi_nested_declaration(
         dcl: *mut zend_ffi_dcl,
         nested_dcl: *mut zend_ffi_dcl,
     );
-    fn zend_ffi_make_struct_type(dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_make_pointer_type(dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_make_func_type(
+    safe fn zend_ffi_make_struct_type(dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_make_pointer_type(dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_make_func_type(
         dcl: *mut zend_ffi_dcl,
         args: *mut HashTable,
         nested_dcl: *mut zend_ffi_dcl,
     );
-    fn zend_ffi_make_enum_type(dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_make_array_type(dcl: *mut zend_ffi_dcl, len: *const zend_ffi_val);
-    fn zend_ffi_expr_sub(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_sizeof_val(val: *mut zend_ffi_val);
-    fn zend_ffi_expr_sizeof_type(val: *mut zend_ffi_val, dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_expr_shift_right(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_shift_left(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_plus(val: *mut zend_ffi_val);
-    fn zend_ffi_expr_neg(val: *mut zend_ffi_val);
-    fn zend_ffi_expr_mul(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_mod(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_is_not_equal(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_is_less_or_equal(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_is_less(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_is_greater_or_equal(
+    safe fn zend_ffi_make_enum_type(dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_make_array_type(dcl: *mut zend_ffi_dcl, len: *const zend_ffi_val);
+    safe fn zend_ffi_expr_sub(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_sizeof_val(val: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_sizeof_type(val: *mut zend_ffi_val, dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_expr_shift_right(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_shift_left(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_plus(val: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_neg(val: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_mul(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_mod(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_is_not_equal(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_is_less_or_equal(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_is_less(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_is_greater_or_equal(
         val: *mut zend_ffi_val,
         op2: *const zend_ffi_val,
     );
-    fn zend_ffi_expr_is_greater(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_is_equal(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_div(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_conditional(
+    safe fn zend_ffi_expr_is_greater(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_is_equal(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_div(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_conditional(
         val: *mut zend_ffi_val,
         op2: *const zend_ffi_val,
         op3: *const zend_ffi_val,
     );
-    fn zend_ffi_expr_cast(val: *mut zend_ffi_val, dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_expr_bw_xor(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_bw_or(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_bw_not(val: *mut zend_ffi_val);
-    fn zend_ffi_expr_bw_and(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_expr_bool_or(val: *mut zend_ffi_val, op2: *mut zend_ffi_val);
-    fn zend_ffi_expr_bool_not(val: *mut zend_ffi_val);
-    fn zend_ffi_expr_bool_and(val: *mut zend_ffi_val, op2: *mut zend_ffi_val);
-    fn zend_ffi_expr_alignof_val(val: *mut zend_ffi_val);
-    fn zend_ffi_expr_alignof_type(val: *mut zend_ffi_val, dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_expr_add(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
-    fn zend_ffi_declare_tag(
+    safe fn zend_ffi_expr_cast(val: *mut zend_ffi_val, dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_expr_bw_xor(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_bw_or(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_bw_not(val: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_bw_and(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_expr_bool_or(val: *mut zend_ffi_val, op2: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_bool_not(val: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_bool_and(val: *mut zend_ffi_val, op2: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_alignof_val(val: *mut zend_ffi_val);
+    safe fn zend_ffi_expr_alignof_type(val: *mut zend_ffi_val, dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_expr_add(val: *mut zend_ffi_val, op2: *const zend_ffi_val);
+    safe fn zend_ffi_declare_tag(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         dcl: *mut zend_ffi_dcl,
         incomplete: bool,
     );
-    fn zend_ffi_declare(
+    safe fn zend_ffi_declare(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         dcl: *mut zend_ffi_dcl,
     );
-    fn zend_ffi_cleanup_dcl(dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_align_as_val(dcl: *mut zend_ffi_dcl, align_val: *const zend_ffi_val);
-    fn zend_ffi_align_as_type(dcl: *mut zend_ffi_dcl, align_dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_adjust_struct_size(dcl: *mut zend_ffi_dcl);
-    fn zend_ffi_add_msvc_attribute_value(
+    safe fn zend_ffi_cleanup_dcl(dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_align_as_val(dcl: *mut zend_ffi_dcl, align_val: *const zend_ffi_val);
+    safe fn zend_ffi_align_as_type(dcl: *mut zend_ffi_dcl, align_dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_adjust_struct_size(dcl: *mut zend_ffi_dcl);
+    safe fn zend_ffi_add_msvc_attribute_value(
         dcl: *mut zend_ffi_dcl,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         val: *const zend_ffi_val,
     );
-    fn zend_ffi_add_field(
+    safe fn zend_ffi_add_field(
         struct_dcl: *mut zend_ffi_dcl,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         field_dcl: *mut zend_ffi_dcl,
     );
-    fn zend_ffi_add_enum_val(
+    safe fn zend_ffi_add_enum_val(
         enum_dcl: *mut zend_ffi_dcl,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
@@ -129,32 +129,32 @@ extern "C" {
         max: *mut int64_t,
         last: *mut int64_t,
     );
-    fn zend_ffi_add_bit_field(
+    safe fn zend_ffi_add_bit_field(
         struct_dcl: *mut zend_ffi_dcl,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         field_dcl: *mut zend_ffi_dcl,
         bits: *const zend_ffi_val,
     );
-    fn zend_ffi_add_attribute_value(
+    safe fn zend_ffi_add_attribute_value(
         dcl: *mut zend_ffi_dcl,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         n: ::core::ffi::c_int,
         val: *const zend_ffi_val,
     );
-    fn zend_ffi_add_attribute(
+    safe fn zend_ffi_add_attribute(
         dcl: *mut zend_ffi_dcl,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
     );
-    fn zend_ffi_add_arg(
+    safe fn zend_ffi_add_arg(
         args: *mut *mut HashTable,
         name: *const ::core::ffi::c_char,
         name_len: size_t,
         arg_dcl: *mut zend_ffi_dcl,
     );
-    fn zend_ffi_add_anonymous_field(
+    safe fn zend_ffi_add_anonymous_field(
         struct_dcl: *mut zend_ffi_dcl,
         field_dcl: *mut zend_ffi_dcl,
     );

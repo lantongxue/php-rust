@@ -238,7 +238,7 @@ pub fn strtold(
     endptr: *mut *mut core::ffi::c_char,
 ) -> f128 {
     unsafe {
-    extern "C" {
+    unsafe extern "C" {
         fn strtold(
             nptr: *const core::ffi::c_char,
             endptr: *mut *mut core::ffi::c_char,

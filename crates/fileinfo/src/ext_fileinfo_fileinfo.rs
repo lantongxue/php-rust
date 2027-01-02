@@ -51,22 +51,22 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub struct magic_set {
     _private: [u8; 0],
 }
-extern "C" {
-    fn magic_stream(_: magic_t, _: *mut php_stream) -> *const ::core::ffi::c_char;
-    fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn magic_open(_: ::core::ffi::c_int) -> magic_t;
-    fn magic_load(_: magic_t, _: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn magic_getflags(_: magic_t) -> ::core::ffi::c_int;
-    fn magic_error(_: magic_t) -> *const ::core::ffi::c_char;
-    fn magic_errno(_: magic_t) -> ::core::ffi::c_int;
-    fn magic_close(_: magic_t);
-    fn magic_buffer(
+unsafe extern "C" {
+    safe fn magic_stream(_: magic_t, _: *mut php_stream) -> *const ::core::ffi::c_char;
+    safe fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn magic_open(_: ::core::ffi::c_int) -> magic_t;
+    safe fn magic_load(_: magic_t, _: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    safe fn magic_getflags(_: magic_t) -> ::core::ffi::c_int;
+    safe fn magic_error(_: magic_t) -> *const ::core::ffi::c_char;
+    safe fn magic_errno(_: magic_t) -> ::core::ffi::c_int;
+    safe fn magic_close(_: magic_t);
+    safe fn magic_buffer(
         _: magic_t,
         _: *const ::core::ffi::c_void,
         _: size_t,
     ) -> *const ::core::ffi::c_char;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
+    safe fn php_le_stream_context() -> ::core::ffi::c_int;
+    safe fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,

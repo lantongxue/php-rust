@@ -107,8 +107,8 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // Round 535: c2rust emitted ::f128/::num_traits for C long
 // double; replaced by the local crate::f128 (x87 80-bit).
-extern "C" {
-    fn zend_ffi_parse_type(
+unsafe extern "C" {
+    safe fn zend_ffi_parse_type(
         str: *const ::core::ffi::c_char,
         len: size_t,
         dcl: *mut zend_ffi_dcl,
@@ -164,7 +164,7 @@ extern "C" {
         rvalue: *mut ::core::ffi::c_void,
         avalue: *mut *mut ::core::ffi::c_void,
     );
-    fn php_glob(
+    safe fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
