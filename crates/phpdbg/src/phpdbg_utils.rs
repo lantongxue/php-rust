@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::phpdbg::phpdbg_globals;
 use php_zend_helpers::sys::{stdout};
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
@@ -1583,7 +1584,7 @@ pub fn phpdbg_parse_variable_with_arg(
                                         input,
                                         keylen
                                             .wrapping_sub(
-                                                propkey.offset_from(key) as ::core::ffi::c_long as size_t,
+                                                propkey.c_offset_from(key) as ::core::ffi::c_long as size_t,
                                             ) as ::core::ffi::c_int,
                                         propkey,
                                         if *input.offset(len.wrapping_sub(1 as size_t) as isize)
@@ -1917,7 +1918,7 @@ pub fn phpdbg_check_caught_ex(
     } else {
         op = (*execute_data).opline;
     }
-    op_num = op.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
+    op_num = op.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
     i = 0 as uint32_t;
     while i < (*op_array).last_try_catch as uint32_t
         && (*(*op_array).try_catch_array.offset(i as isize)).try_op <= op_num

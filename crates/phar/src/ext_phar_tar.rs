@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams_filter::php_stream_filter_create;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -1618,14 +1619,14 @@ pub fn phar_parse_tarfile(
         (*myphar).ext = memchr(
             p as *const ::core::ffi::c_void,
             '.' as i32,
-            (*myphar).fname.offset(fname_len as isize).offset_from(p)
+            (*myphar).fname.offset(fname_len as isize).c_offset_from(p)
                 as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if (*myphar).ext == p {
             (*myphar).ext = memchr(
                 p.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
                 '.' as i32,
-                ((*myphar).fname.offset(fname_len as isize).offset_from(p)
+                ((*myphar).fname.offset(fname_len as isize).c_offset_from(p)
                     as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
             ) as *mut ::core::ffi::c_char;
         }
@@ -1633,7 +1634,7 @@ pub fn phar_parse_tarfile(
             (*myphar).ext_len = (*myphar)
                 .fname
                 .offset(fname_len as isize)
-                .offset_from((*myphar).ext) as ::core::ffi::c_long as uint32_t;
+                .c_offset_from((*myphar).ext) as ::core::ffi::c_long as uint32_t;
         }
     }
     phar_request_initialize();
@@ -1829,7 +1830,7 @@ fn phar_tar_writeheaders_int(
         }
         if *boundary == 0
             || boundary
-                .offset_from(
+                .c_offset_from(
                     &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char,
                 ) as ::core::ffi::c_long > 155 as ::core::ffi::c_long
         {
@@ -1851,7 +1852,7 @@ fn phar_tar_writeheaders_int(
             &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_void,
             boundary
-                .offset_from(
+                .c_offset_from(
                     &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char,
                 ) as ::core::ffi::c_long as size_t,
         );
@@ -1864,7 +1865,7 @@ fn phar_tar_writeheaders_int(
                 .wrapping_sub(
                     boundary
                         .offset(1 as ::core::ffi::c_int as isize)
-                        .offset_from(
+                        .c_offset_from(
                             &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char,
                         ) as ::core::ffi::c_long as size_t,
                 ),
@@ -2459,7 +2460,7 @@ pub fn phar_tar_flush(
                 return EOF;
             }
             let mut len: size_t = (pos
-                .offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t)
                 .wrapping_add(
                     strlen(&raw const halt_stub as *const ::core::ffi::c_char),

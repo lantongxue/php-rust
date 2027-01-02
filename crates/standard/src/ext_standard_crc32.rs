@@ -326,7 +326,7 @@ pub fn php_crc32_bulk_update(
         &[]
     } else {
         // Both the Zend string and stream callers provide nr readable bytes.
-        { ::core::slice::from_raw_parts(p.cast::<u8>(), nr) }
+        { php_zend_helpers::c_slice(p.cast::<u8>(), nr) }
     };
     php_hash_algorithms::crc::update(crc, input, php_hash_algorithms::crc::Variant::Crc32B)
     }

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, __m256i, __m512i, _mm_add_epi8, _mm_madd_epi16, _mm_mulhi_epu16, _mm_mullo_epi16,
@@ -357,9 +358,9 @@ fn php_base64_encode_impl(
     flags: zend_long,
 ) -> *mut ::core::ffi::c_uchar {
     unsafe {
-    let input = ::core::slice::from_raw_parts(in_0, inl);
+    let input = php_zend_helpers::c_slice(in_0, inl);
     // Callers allocate 4 * ceil(inl/3) + 1 (plus SIMD headroom).
-    let out_slice = ::core::slice::from_raw_parts_mut(out, (inl + 2) / 3 * 4);
+    let out_slice = php_zend_helpers::c_slice_mut(out, (inl + 2) / 3 * 4);
     let written = crate::base64_core::encode(
         input,
         out_slice,
@@ -378,9 +379,9 @@ fn php_base64_decode_impl(
     strict: bool,
 ) -> ::core::ffi::c_int {
     unsafe {
-    let input = ::core::slice::from_raw_parts(in_0, inl);
+    let input = php_zend_helpers::c_slice(in_0, inl);
     // Callers allocate the full input length for the output buffer.
-    let out_slice = ::core::slice::from_raw_parts_mut(out, *outl + inl + 1);
+    let out_slice = php_zend_helpers::c_slice_mut(out, *outl + inl + 1);
     if crate::base64_core::decode(input, out_slice, &mut *outl, strict) {
         *out.offset(*outl as isize) = 0;
         1
@@ -787,7 +788,7 @@ pub fn php_base64_encode_avx2(
     }
     o = php_base64_encode_impl(c, length, o, flags);
     (*result).len = o
-        .offset_from(
+        .c_offset_from(
             &raw mut (*result).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
         ) as ::core::ffi::c_long as size_t;
@@ -826,7 +827,7 @@ pub fn php_base64_encode_ssse3(
     }
     o = php_base64_encode_impl(c, length, o, flags);
     (*result).len = o
-        .offset_from(
+        .c_offset_from(
             &raw mut (*result).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
         ) as ::core::ffi::c_long as size_t;
@@ -1262,7 +1263,7 @@ pub fn php_base64_encode_default(
     p = &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     p = php_base64_encode_impl(str, length, p, flags);
     (*result).len = p
-        .offset_from(
+        .c_offset_from(
             &raw mut (*result).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
         ) as ::core::ffi::c_long as size_t;

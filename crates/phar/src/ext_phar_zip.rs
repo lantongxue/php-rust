@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams_filter::php_stream_filter_create;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
@@ -451,10 +452,10 @@ fn zend_memnrstr(
         return zend_memrchr(
             haystack as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
-            p.offset_from(haystack) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(haystack) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
     }
-    off_p = end.offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
+    off_p = end.c_offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
     off_s = if php_zend_type_core::value_is_positive(off_p) { off_p as size_t } else { 0 as size_t };
     if needle_len > off_s {
         return ::core::ptr::null::<::core::ffi::c_char>();
@@ -469,7 +470,7 @@ fn zend_memnrstr(
             p = zend_memrchr(
                 haystack as *const ::core::ffi::c_void,
                 *needle as ::core::ffi::c_int,
-                (p.offset_from(haystack) as ::core::ffi::c_long
+                (p.c_offset_from(haystack) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long) as size_t,
             ) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(p.is_null()) {
@@ -1064,7 +1065,7 @@ pub fn phar_parse_zipfile(
                     as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int) as uint16_t as zend_off_t
                 != size
-                    - metadata.offset_from(&raw mut buf as *mut ::core::ffi::c_char)
+                    - metadata.c_offset_from(&raw mut buf as *mut ::core::ffi::c_char)
                         as zend_off_t
             {
                 if php_zend_type_core::ptr_is_present(error.is_null()) {
@@ -1109,7 +1110,7 @@ pub fn phar_parse_zipfile(
             (*mydata).ext = memchr(
                 ext as *const ::core::ffi::c_void,
                 '.' as i32,
-                (*mydata).fname.offset(fname_len as isize).offset_from(ext)
+                (*mydata).fname.offset(fname_len as isize).c_offset_from(ext)
                     as ::core::ffi::c_long as size_t,
             ) as *mut ::core::ffi::c_char;
             if (*mydata).ext == ext {
@@ -1117,7 +1118,7 @@ pub fn phar_parse_zipfile(
                     ext.offset(1 as ::core::ffi::c_int as isize)
                         as *const ::core::ffi::c_void,
                     '.' as i32,
-                    ((*mydata).fname.offset(fname_len as isize).offset_from(ext)
+                    ((*mydata).fname.offset(fname_len as isize).c_offset_from(ext)
                         as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
                 ) as *mut ::core::ffi::c_char;
             }
@@ -1125,7 +1126,7 @@ pub fn phar_parse_zipfile(
                 (*mydata).ext_len = (*mydata)
                     .fname
                     .offset(fname_len as isize)
-                    .offset_from((*mydata).ext) as ::core::ffi::c_long as uint32_t;
+                    .c_offset_from((*mydata).ext) as ::core::ffi::c_long as uint32_t;
             }
         }
         _php_stream_seek(
@@ -5434,7 +5435,7 @@ pub fn phar_zip_flush(
                 return EOF;
             }
             let mut len: size_t = (pos
-                .offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t)
                 .wrapping_add(
                     strlen(&raw const halt_stub as *const ::core::ffi::c_char),

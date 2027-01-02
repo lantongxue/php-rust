@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 pub type size_t = usize;
 pub type phar_path_check_result = ::core::ffi::c_uint;
 pub const pcr_err_empty_entry: phar_path_check_result = 8;
@@ -37,7 +38,7 @@ pub fn phar_path_check(
     loop {
         yych = 0;
         yyaccept = 0 as ::core::ffi::c_uint;
-        (p.offset(*len as isize).offset_from(p) as ::core::ffi::c_long)
+        (p.offset(*len as isize).c_offset_from(p) as ::core::ffi::c_long)
             < 4 as ::core::ffi::c_long;
         yych = *p;
         if yych as ::core::ffi::c_int <= '[' as i32 {
@@ -120,7 +121,7 @@ pub fn phar_path_check(
                 if **s as ::core::ffi::c_int == '/' as i32 {
                     *s = (*s).offset(1);
                 }
-                *len = (p.offset_from(*s as *const ::core::ffi::c_uchar)
+                *len = (p.c_offset_from(*s as *const ::core::ffi::c_uchar)
                     as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t;
                 *error = ::core::ptr::null::<::core::ffi::c_char>();
                 return pcr_use_query;
@@ -316,7 +317,7 @@ pub fn phar_path_check(
                 *s = (*s).offset(1);
                 *len = (*len).wrapping_sub(1);
             }
-            if (p.offset_from(*s as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
+            if (p.c_offset_from(*s as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
                 - 1 as ::core::ffi::c_long) as size_t != *len
             {
                 *error = b"illegal character\0" as *const u8

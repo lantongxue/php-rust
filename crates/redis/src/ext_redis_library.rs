@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_redis_redis::redis_exception_ce;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -2915,7 +2916,7 @@ pub fn redis_parse_info_response(
                             add_assoc_long_ex(
                                 z_ret,
                                 p1,
-                                p.offset_from(p1) as ::core::ffi::c_long as size_t,
+                                p.c_offset_from(p1) as ::core::ffi::c_long as size_t,
                                 lval,
                             );
                             current_block_10 = 15904375183555213903;
@@ -2925,7 +2926,7 @@ pub fn redis_parse_info_response(
                                 add_assoc_double_ex(
                                     z_ret,
                                     p1,
-                                    p.offset_from(p1) as ::core::ffi::c_long as size_t,
+                                    p.c_offset_from(p1) as ::core::ffi::c_long as size_t,
                                     dval,
                                 );
                                 current_block_10 = 15904375183555213903;
@@ -2942,7 +2943,7 @@ pub fn redis_parse_info_response(
                             add_assoc_string_ex(
                                 z_ret,
                                 p1,
-                                p.offset_from(p1) as ::core::ffi::c_long as size_t,
+                                p.c_offset_from(p1) as ::core::ffi::c_long as size_t,
                                 p.offset(1 as ::core::ffi::c_int as isize),
                             );
                         }
@@ -3013,7 +3014,7 @@ fn redis_parse_client_info(
                         add_assoc_long_ex(
                             z_ret,
                             p1,
-                            p.offset_from(p1) as ::core::ffi::c_long as size_t,
+                            p.c_offset_from(p1) as ::core::ffi::c_long as size_t,
                             lval,
                         );
                     }
@@ -3021,7 +3022,7 @@ fn redis_parse_client_info(
                         add_assoc_double_ex(
                             z_ret,
                             p1,
-                            p.offset_from(p1) as ::core::ffi::c_long as size_t,
+                            p.c_offset_from(p1) as ::core::ffi::c_long as size_t,
                             dval,
                         );
                     }
@@ -3029,7 +3030,7 @@ fn redis_parse_client_info(
                         add_assoc_string_ex(
                             z_ret,
                             p1,
-                            p.offset_from(p1) as ::core::ffi::c_long as size_t,
+                            p.c_offset_from(p1) as ::core::ffi::c_long as size_t,
                             p.offset(1 as ::core::ffi::c_int as isize),
                         );
                     }
@@ -9160,7 +9161,7 @@ fn redis_sock_connect_impl(
             &raw mut scheme as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
             b"%.*s\0" as *const u8 as *const ::core::ffi::c_char,
-            pos.offset_from(address) as ::core::ffi::c_long as ::core::ffi::c_int,
+            pos.c_offset_from(address) as ::core::ffi::c_long as ::core::ffi::c_int,
             address,
         );
         address = pos

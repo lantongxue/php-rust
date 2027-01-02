@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -653,7 +654,7 @@ fn cli_get_prompt(
             if php_zend_type_core::ptr_is_present(prompt_end.is_null()) {
                 code = _estrndup(
                     prompt_spec.offset(1 as ::core::ffi::c_int as isize),
-                    (prompt_end.offset_from(prompt_spec) as ::core::ffi::c_long
+                    (prompt_end.c_offset_from(prompt_spec) as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long) as size_t,
                 );
                 (*cli_readline_globals.as_ptr()).prompt_str = &raw mut retval;
@@ -671,7 +672,7 @@ fn cli_get_prompt(
                 {
                     zend_eval_stringl(
                         code,
-                        (prompt_end.offset_from(prompt_spec) as ::core::ffi::c_long
+                        (prompt_end.c_offset_from(prompt_spec) as ::core::ffi::c_long
                             - 1 as ::core::ffi::c_long) as size_t,
                         ::core::ptr::null_mut::<zval>(),
                         b"php prompt code\0" as *const u8 as *const ::core::ffi::c_char,
@@ -706,7 +707,7 @@ fn cli_is_valid_code(
     mut prompt: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
     unsafe {
-    let bytes = ::core::slice::from_raw_parts(code as *const u8, len);
+    let bytes = php_zend_helpers::c_slice(code as *const u8, len);
     let (valid, shape) = crate::readline_core::valid_code(
         bytes,
         (*compiler_globals.as_ptr()).short_tags as ::core::ffi::c_int != 0,
@@ -956,7 +957,7 @@ extern "C" fn cli_completion_generator(
             b"::\0" as *const u8 as *const ::core::ffi::c_char,
         );
         if php_zend_type_core::ptr_is_present(class_name_end.is_null()) {
-            let mut class_name_len: size_t = class_name_end.offset_from(text)
+            let mut class_name_len: size_t = class_name_end.c_offset_from(text)
                 as ::core::ffi::c_long as size_t;
             class_name = zend_string_alloc(class_name_len, false)
                 as *mut zend_string;
@@ -1261,7 +1262,7 @@ fn readline_shell_run() -> ::core::ffi::c_int {
                         line.offset(1 as ::core::ffi::c_int as isize)
                             as *mut ::core::ffi::c_char,
                         (param
-                            .offset_from(
+                            .c_offset_from(
                                 line.offset(1 as ::core::ffi::c_int as isize)
                                     as *mut ::core::ffi::c_char,
                             ) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)

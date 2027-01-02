@@ -16,11 +16,11 @@ pub fn php_sha512_crypt_r(
     // crypt_core; here we only take the C strings and honour the
     // output buffer contract (NULL when it cannot hold the result
     // plus its NUL terminator, as the C code did).
-    let key = ::core::slice::from_raw_parts(key.cast::<u8>(), strlen(key));
-    let salt = ::core::slice::from_raw_parts(salt.cast::<u8>(), strlen(salt));
+    let key = php_zend_helpers::c_slice(key.cast::<u8>(), strlen(key));
+    let salt = php_zend_helpers::c_slice(salt.cast::<u8>(), strlen(salt));
     match crate::crypt_core::sha512_crypt(key, salt) {
         Some(out) if php_zend_type_core::value_is_positive(buflen) && out.len() + 1 <= buflen as usize => {
-            ::core::ptr::copy_nonoverlapping(
+            php_zend_helpers::c_copy_nonoverlapping(
                 out.as_ptr().cast::<::core::ffi::c_char>(),
                 buffer,
                 out.len(),

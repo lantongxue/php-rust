@@ -621,7 +621,7 @@ fn browscap_pattern_slice<'a>(pattern: *const zend_string) -> &'a [u8] {
     if php_zend_type_core::value_is_zero((*pattern).len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             &raw const (*pattern).val as *const ::core::ffi::c_char as *const u8,
             (*pattern).len,
         )
@@ -655,7 +655,7 @@ fn browscap_convert_pattern(
     let pat = browscap_pattern_slice(pattern);
     let regex_len = crate::browscap_core::compute_regex_len(pat);
     let res = zend_string_alloc(regex_len, persistent) as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*res).val as *mut ::core::ffi::c_char as *mut u8,
         regex_len + 1,
     );

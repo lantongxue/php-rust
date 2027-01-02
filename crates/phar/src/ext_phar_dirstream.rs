@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::php_stream_wrapper_log_error;
 use crate::ext_phar_phar::phar_globals;
 use php_zend_core::zend_string::zend_one_char_string;
@@ -795,7 +796,7 @@ fn phar_make_dirstream(
                             ) as *const ::core::ffi::c_char;
                             if php_zend_type_core::ptr_is_present(has_slash.is_null()) {
                                 keylen = has_slash
-                                    .offset_from(
+                                    .c_offset_from(
                                         &raw mut (*str_key).val as *mut ::core::ffi::c_char,
                                     ) as ::core::ffi::c_long as size_t;
                             }
@@ -836,7 +837,7 @@ fn phar_make_dirstream(
                             save = save
                                 .offset(-(dirlen.wrapping_add(1 as size_t) as isize));
                             entry = _safe_emalloc(
-                                (has_slash_0.offset_from(save) as ::core::ffi::c_long
+                                (has_slash_0.c_offset_from(save) as ::core::ffi::c_long
                                     as size_t)
                                     .wrapping_add(dirlen),
                                 1 as size_t,
@@ -848,12 +849,12 @@ fn phar_make_dirstream(
                                     .offset(dirlen as isize)
                                     .offset(1 as ::core::ffi::c_int as isize)
                                     as *const ::core::ffi::c_void,
-                                (has_slash_0.offset_from(save) as ::core::ffi::c_long
+                                (has_slash_0.c_offset_from(save) as ::core::ffi::c_long
                                     as size_t)
                                     .wrapping_sub(dirlen)
                                     .wrapping_sub(1 as size_t),
                             );
-                            keylen = (has_slash_0.offset_from(save)
+                            keylen = (has_slash_0.c_offset_from(save)
                                 as ::core::ffi::c_long as size_t)
                                 .wrapping_sub(dirlen)
                                 .wrapping_sub(1 as size_t);
@@ -983,7 +984,7 @@ pub fn phar_wrapper_open_dir(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if !(crate::phar_core::is_phar_scheme(::core::slice::from_raw_parts(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
+    if !(crate::phar_core::is_phar_scheme(php_zend_helpers::c_slice(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
@@ -1236,7 +1237,7 @@ pub fn phar_wrapper_mkdir(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if !(crate::phar_core::is_phar_scheme(::core::slice::from_raw_parts(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
+    if !(crate::phar_core::is_phar_scheme(php_zend_helpers::c_slice(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
@@ -1509,7 +1510,7 @@ pub fn phar_wrapper_rmdir(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if !(crate::phar_core::is_phar_scheme(::core::slice::from_raw_parts(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
+    if !(crate::phar_core::is_phar_scheme(php_zend_helpers::c_slice(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(

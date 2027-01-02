@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(core_intrinsics, extern_types, raw_ref_op)]
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_execute_API::zend_autoload;
 use php_zend_core::zend_compile::zend_compile_file;
 use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
@@ -1282,7 +1283,7 @@ fn spl_autoload(
         ptr = memchr(
             ptr as *const ::core::ffi::c_void,
             '\\' as i32,
-            end.offset_from(ptr) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             break;
@@ -1393,7 +1394,7 @@ pub fn zif_spl_autoload(
     {
         pos1 = strchr(pos, ',' as i32);
         if php_zend_type_core::ptr_is_present(pos1.is_null()) {
-            pos1_len = pos1.offset_from(pos) as ::core::ffi::c_long as ::core::ffi::c_int;
+            pos1_len = pos1.c_offset_from(pos) as ::core::ffi::c_long as ::core::ffi::c_int;
         } else {
             pos1_len = pos_len;
         }

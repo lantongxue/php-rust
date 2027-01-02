@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_redis_library::redis_check_eof;
 use crate::ext_redis_library::redis_key_prefix_zstr;
 use crate::ext_redis_library::redis_read_geosearch_response;
@@ -3330,7 +3331,7 @@ pub extern "C" fn cluster_init_seeds(
         sock = redis_sock_create(
             REDIS_SOCK_CLUSTER,
             seed,
-            sep.offset_from(seed) as ::core::ffi::c_long as ::core::ffi::c_int,
+            sep.c_offset_from(seed) as ::core::ffi::c_long as ::core::ffi::c_int,
             atoi(sep.offset(1 as ::core::ffi::c_int as isize)),
             (*(*c).flags).timeout,
             (*(*c).flags).read_timeout,
@@ -3454,7 +3455,7 @@ fn cluster_set_redirection(
     let fresh7 = port;
     port = port.offset(1);
     *fresh7 = '\0' as i32 as ::core::ffi::c_char;
-    if (port.offset_from(host) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
+    if (port.c_offset_from(host) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
         as usize >= ::core::mem::size_of::<[::core::ffi::c_char; 255]>() as usize
     {
         return -(1 as ::core::ffi::c_int);
@@ -3491,7 +3492,7 @@ fn cluster_set_redirection(
     } else {
         REDIR_ASK as ::core::ffi::c_int
     }) as CLUSTER_REDIR_TYPE;
-    (*c).redir_host_len = (port.offset_from(host) as ::core::ffi::c_long
+    (*c).redir_host_len = (port.c_offset_from(host) as ::core::ffi::c_long
         - 1 as ::core::ffi::c_long) as ::core::ffi::c_int;
     memcpy(
         &raw mut (*c).redir_host as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,

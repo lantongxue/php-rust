@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_standard::ext_standard_file::php_csv_handle_escape_argument;
 use php_c2rust_standard::ext_standard_file::php_fgetcsv;
 use php_c2rust_standard::ext_standard_file::php_le_stream_context;
@@ -1243,7 +1244,7 @@ fn spl_filesystem_dir_open(
             spl_filesystem_dir_read(intern);
             if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
                 && spl_filesystem_is_dot(
-                    ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+                    php_zend_helpers::c_cstr_from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
                 ) as ::core::ffi::c_int
                     != 0)
             {
@@ -1390,7 +1391,7 @@ fn spl_filesystem_object_clone(
                     spl_filesystem_dir_read(intern);
                     if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
                         && spl_filesystem_is_dot(
-                            ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+                            php_zend_helpers::c_cstr_from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
                         ) as ::core::ffi::c_int
                             != 0)
                     {
@@ -2124,7 +2125,7 @@ pub fn zim_DirectoryIterator_next(
         spl_filesystem_dir_read(intern);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+                php_zend_helpers::c_cstr_from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {
@@ -2431,7 +2432,7 @@ pub fn zim_SplFileInfo_getExtension(
         (*ret).len,
     ) as *const ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(p.is_null()) {
-        idx = p.offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        idx = p.c_offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             as size_t;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -2496,7 +2497,7 @@ pub fn zim_DirectoryIterator_getExtension(
         (*fname).len,
     ) as *const ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(p.is_null()) {
-        idx = p.offset_from(&raw mut (*fname).val as *mut ::core::ffi::c_char)
+        idx = p.c_offset_from(&raw mut (*fname).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -2791,7 +2792,7 @@ pub fn zim_DirectoryIterator_isDot(
         return;
     }
     (*return_value).u1.type_info = (if spl_filesystem_is_dot(
-        ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+        php_zend_helpers::c_cstr_from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
     ) as ::core::ffi::c_int
         != 0
     {
@@ -3742,7 +3743,7 @@ pub fn zim_FilesystemIterator_rewind(
         spl_filesystem_dir_read(intern);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+                php_zend_helpers::c_cstr_from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {
@@ -3876,7 +3877,7 @@ pub fn zim_RecursiveDirectoryIterator_hasChildren(
         return;
     }
     if spl_filesystem_is_invalid_or_dot(
-        ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+        php_zend_helpers::c_cstr_from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
     ) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -4393,7 +4394,7 @@ fn spl_filesystem_tree_it_move_forward(mut iter: *mut zend_object_iterator) {
         spl_filesystem_dir_read(object);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                ::core::ffi::CStr::from_ptr(&raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+                php_zend_helpers::c_cstr_from_ptr(&raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {
@@ -4427,7 +4428,7 @@ fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_iterator) {
         spl_filesystem_dir_read(object);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                ::core::ffi::CStr::from_ptr(&raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char),
+                php_zend_helpers::c_cstr_from_ptr(&raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {

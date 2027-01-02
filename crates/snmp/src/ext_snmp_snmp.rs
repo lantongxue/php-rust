@@ -3147,7 +3147,7 @@ fn snmp_session_set_sec_level(
     mut level: *mut zend_string,
 ) -> bool {
     unsafe {
-    match crate::snmp_core::sec_level(::core::slice::from_raw_parts(
+    match crate::snmp_core::sec_level(php_zend_helpers::c_slice(
         &raw const (*level).val as *const u8,
         (*level).len,
     )) {
@@ -3170,7 +3170,7 @@ fn snmp_session_set_auth_protocol(
     mut prot: *mut zend_string,
 ) -> bool {
     unsafe {
-    match crate::snmp_core::auth_protocol(::core::slice::from_raw_parts(
+    match crate::snmp_core::auth_protocol(php_zend_helpers::c_slice(
         &raw const (*prot).val as *const u8,
         (*prot).len,
     )) {
@@ -3211,7 +3211,7 @@ fn snmp_session_set_sec_protocol(
     mut prot: *mut zend_string,
 ) -> bool {
     unsafe {
-    match crate::snmp_core::priv_protocol(::core::slice::from_raw_parts(
+    match crate::snmp_core::priv_protocol(php_zend_helpers::c_slice(
         &raw const (*prot).val as *const u8,
         (*prot).len,
     )) {

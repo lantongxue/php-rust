@@ -20,6 +20,7 @@
 //! `zend_compile.c` landed.
 
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_execute_API::zend_call_function;
 // Round 18: zend_call_function declared with zend_API's fcall_info
 // types (each module's struct copies are distinct types — same
@@ -203,13 +204,13 @@ fn sapi_apply_default_charset(
         let newlen = len + 9 + charset_len;
         let newtype =
             crate::zend_alloc::_emalloc(newlen + 1) as *mut ::core::ffi::c_char;
-        std::ptr::copy_nonoverlapping(*mimetype, newtype, len);
-        std::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(*mimetype, newtype, len);
+        php_zend_helpers::c_copy_nonoverlapping(
             b";charset=\0" as *const u8 as *const ::core::ffi::c_char,
             newtype.add(len),
             9,
         );
-        std::ptr::copy_nonoverlapping(charset, newtype.add(len + 9), charset_len);
+        php_zend_helpers::c_copy_nonoverlapping(charset, newtype.add(len + 9), charset_len);
         *newtype.add(newlen) = 0;
         crate::zend_alloc::_efree(*mimetype as *mut ::core::ffi::c_void);
         *mimetype = newtype;
@@ -236,7 +237,7 @@ fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char 
     } else {
         b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
     };
-    let mimetype_bytes = std::ffi::CStr::from_ptr(mimetype).to_bytes();
+    let mimetype_bytes = php_zend_helpers::c_cstr_from_ptr(mimetype).to_bytes();
     let mimetype_len = mimetype_bytes.len() as u32;
     let charset_len = libc::strlen(charset) as u32;
     let content_type: *mut ::core::ffi::c_char;
@@ -247,13 +248,13 @@ fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char 
         *len_out = mimetype_len + 10 + charset_len;
         content_type =
             crate::zend_alloc::_emalloc((*len_out as usize) + 1) as *mut ::core::ffi::c_char;
-        std::ptr::copy_nonoverlapping(mimetype, content_type, mimetype_len as usize);
-        std::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(mimetype, content_type, mimetype_len as usize);
+        php_zend_helpers::c_copy_nonoverlapping(
             b"; charset=\0" as *const u8 as *const ::core::ffi::c_char,
             content_type.add(mimetype_len as usize),
             10,
         );
-        std::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             charset,
             content_type.add(mimetype_len as usize + 10),
             charset_len as usize,
@@ -263,7 +264,7 @@ fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char 
         *len_out = mimetype_len;
         content_type =
             crate::zend_alloc::_emalloc((*len_out as usize) + 1) as *mut ::core::ffi::c_char;
-        std::ptr::copy_nonoverlapping(mimetype, content_type, mimetype_len as usize + 1);
+        php_zend_helpers::c_copy_nonoverlapping(mimetype, content_type, mimetype_len as usize + 1);
     }
     content_type
     }
@@ -451,7 +452,7 @@ pub extern "C" fn sapi_header_op(
         header_line_len = (*p).line_len;
         header_line =
             crate::zend_alloc::_emalloc(header_line_len + 1) as *mut ::core::ffi::c_char;
-        std::ptr::copy_nonoverlapping((*p).line, header_line, header_line_len);
+        php_zend_helpers::c_copy_nonoverlapping((*p).line, header_line, header_line_len);
         *header_line.add(header_line_len) = 0;
         if op == crate::ext_standard_head::SAPI_HEADER_DELETE_PREFIX {
             header_len = (*p).c2rust_unnamed.header_len;
@@ -568,7 +569,7 @@ pub extern "C" fn sapi_header_op(
 
     // Check the header for a few cases that we have special support for.
     if header_line_len >= 5
-        && std::slice::from_raw_parts(header_line.cast::<u8>(), 5)
+        && php_zend_helpers::c_slice(header_line.cast::<u8>(), 5)
             .eq_ignore_ascii_case(b"HTTP/")
     {
         sapi_update_response_code(sapi_extract_response_code(header_line));
@@ -585,8 +586,8 @@ pub extern "C" fn sapi_header_op(
             *colon_offset = 0;
             // HTTP field names use ASCII case folding, independent of the process locale.
             // strchr located the colon inside the same validated header buffer.
-            let name_len = colon_offset.offset_from(header_line) as usize;
-            let header_name = std::slice::from_raw_parts(header_line.cast::<u8>(), name_len);
+            let name_len = colon_offset.c_offset_from(header_line) as usize;
+            let header_name = php_zend_helpers::c_slice(header_line.cast::<u8>(), name_len);
             if header_name.eq_ignore_ascii_case(b"Content-Type")
             {
                 let mut ptr = colon_offset.offset(1);
@@ -599,14 +600,14 @@ pub extern "C" fn sapi_header_op(
                 }
                 mimetype =
                     crate::zend_alloc::_emalloc(len + 1) as *mut ::core::ffi::c_char;
-                std::ptr::copy_nonoverlapping(ptr, mimetype, len);
+                php_zend_helpers::c_copy_nonoverlapping(ptr, mimetype, len);
                 *mimetype.add(len) = 0;
                 let newlen = sapi_apply_default_charset(&raw mut mimetype, len);
                 if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.mimetype.is_null()) {
                     (*sg).sapi_headers.mimetype =
                         crate::zend_alloc::_emalloc(libc::strlen(mimetype) + 1)
                             as *mut ::core::ffi::c_char;
-                    std::ptr::copy_nonoverlapping(
+                    php_zend_helpers::c_copy_nonoverlapping(
                         mimetype,
                         (*sg).sapi_headers.mimetype,
                         libc::strlen(mimetype) + 1,
@@ -618,12 +619,12 @@ pub extern "C" fn sapi_header_op(
                     let new_header_len = newlen + 14;
                     let newheader = crate::zend_alloc::_emalloc(new_header_len + 1)
                         as *mut ::core::ffi::c_char;
-                    std::ptr::copy_nonoverlapping(
+                    php_zend_helpers::c_copy_nonoverlapping(
                         b"Content-type: \0" as *const u8 as *const ::core::ffi::c_char,
                         newheader,
                         14,
                     );
-                    std::ptr::copy_nonoverlapping(
+                    php_zend_helpers::c_copy_nonoverlapping(
                         mimetype,
                         newheader.add(14),
                         libc::strlen(mimetype) + 1,
@@ -794,12 +795,12 @@ pub extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
             default_header.header = crate::zend_alloc::_emalloc(
                 default_header.header_len + 1,
             ) as *mut ::core::ffi::c_char;
-            std::ptr::copy_nonoverlapping(
+            php_zend_helpers::c_copy_nonoverlapping(
                 b"Content-type: \0" as *const u8 as *const ::core::ffi::c_char,
                 default_header.header,
                 14,
             );
-            std::ptr::copy_nonoverlapping(
+            php_zend_helpers::c_copy_nonoverlapping(
                 (*sg).sapi_headers.mimetype,
                 default_header.header.add(14),
                 len as usize + 1,
@@ -1001,7 +1002,7 @@ pub fn sapi_activate() {
         }
         let method0 = (*sg).request_info.request_method;
         (*sg).request_info.headers_only = crate::zend_type_core::ptr_is_present(method0.is_null())
-            && { ::std::ffi::CStr::from_ptr(method0) }.to_bytes()
+            && { php_zend_helpers::c_cstr_from_ptr(method0) }.to_bytes()
                 == b"HEAD";
         if let Some(activate) = (*module).activate {
             activate();
@@ -1009,7 +1010,7 @@ pub fn sapi_activate() {
         let method = (*sg).request_info.request_method;
         let content_type = (*sg).request_info.content_type;
         let is_post = crate::zend_type_core::ptr_is_present(method.is_null())
-            && { ::std::ffi::CStr::from_ptr(method) }.to_bytes() == b"POST";
+            && { php_zend_helpers::c_cstr_from_ptr(method) }.to_bytes() == b"POST";
         if (*crate::main_main::core_globals.as_ptr()).enable_post_data_reading
             && crate::zend_type_core::ptr_is_present(content_type.is_null())
             && is_post
@@ -1086,7 +1087,7 @@ pub fn sapi_cli_log_message(
     if crate::zend_type_core::ptr_is_present(message.is_null()) {
         eprintln!(
             "{}",
-            std::ffi::CStr::from_ptr(message).to_string_lossy()
+            php_zend_helpers::c_cstr_from_ptr(message).to_string_lossy()
         );
     }
     }
@@ -1510,7 +1511,7 @@ pub extern "C" fn sapi_read_post_data() {
     if crate::zend_type_core::ptr_is_absent(content_type.is_null()) {
         return;
     }
-    let full = { ::std::ffi::CStr::from_ptr(content_type) }.to_bytes();
+    let full = { php_zend_helpers::c_cstr_from_ptr(content_type) }.to_bytes();
     let mut cut = full.len();
     for (i, &b) in full.iter().enumerate() {
         if b == b';' || b == b',' || b == b' ' {
@@ -1742,7 +1743,7 @@ pub fn zif_cli_set_process_title(
         (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
         return;
     }
-    let bytes = std::slice::from_raw_parts(title as *const u8, title_len);
+    let bytes = php_zend_helpers::c_slice(title as *const u8, title_len);
     match crate::ps_title::set_ps_title(bytes) {
         Ok(()) => {
             (*return_value).u1.type_info = crate::zend_constants::IS_TRUE as u32;

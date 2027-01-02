@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
 use php_c2rust_standard::ext_standard_file::php_le_stream_context;
 use php_c2rust_uri::ext_uri_php_uri::php_uri_get_parser;
@@ -652,7 +653,7 @@ fn http_context_add_header(
         while *p != 0 {
             if *p as ::core::ffi::c_int == ':' as i32 {
                 if name_len < 0 as ::core::ffi::c_int {
-                    name_len = p.offset_from(s) as ::core::ffi::c_long
+                    name_len = p.c_offset_from(s) as ::core::ffi::c_long
                         as ::core::ffi::c_int;
                 }
                 break;
@@ -661,7 +662,7 @@ fn http_context_add_header(
                     || *p as ::core::ffi::c_int == '\t' as i32
                 {
                     if name_len < 0 as ::core::ffi::c_int {
-                        name_len = p.offset_from(s) as ::core::ffi::c_long
+                        name_len = p.c_offset_from(s) as ::core::ffi::c_long
                             as ::core::ffi::c_int;
                     }
                 } else if *p as ::core::ffi::c_int == '\r' as i32
@@ -759,7 +760,7 @@ fn http_context_add_header(
                 smart_str_appendl(
                     soap_headers,
                     s,
-                    p.offset_from(s) as ::core::ffi::c_long as size_t,
+                    p.c_offset_from(s) as ::core::ffi::c_long as size_t,
                 );
                 smart_str_appendl(
                     soap_headers,
@@ -2962,19 +2963,19 @@ pub fn make_http_soap_request(
                 let mut cookie_value_len: size_t = 0;
                 if php_zend_type_core::ptr_is_present(sempos.is_null()) {
                     cookie_value_len = sempos
-                        .offset_from(eqpos.offset(1 as ::core::ffi::c_int as isize))
+                        .c_offset_from(eqpos.offset(1 as ::core::ffi::c_int as isize))
                         as ::core::ffi::c_long as size_t;
                 } else {
                     cookie_value_len = strlen(cookie)
                         .wrapping_sub(
-                            eqpos.offset_from(cookie) as ::core::ffi::c_long as size_t,
+                            eqpos.c_offset_from(cookie) as ::core::ffi::c_long as size_t,
                         )
                         .wrapping_sub(1 as size_t);
                 }
                 smart_str_appendl(
                     &raw mut name,
                     cookie,
-                    eqpos.offset_from(cookie) as ::core::ffi::c_long as size_t,
+                    eqpos.c_offset_from(cookie) as ::core::ffi::c_long as size_t,
                 );
                 smart_str_0(&raw mut name);
                 let mut __arr_0: *mut zend_array = if false {
@@ -3022,7 +3023,7 @@ pub fn make_http_soap_request(
                                 1 as zend_ulong,
                                 eqpos,
                                 if php_zend_type_core::ptr_is_present(sempos.is_null()) {
-                                    sempos.offset_from(eqpos) as ::core::ffi::c_long as size_t
+                                    sempos.c_offset_from(eqpos) as ::core::ffi::c_long as size_t
                                 } else {
                                     strlen(eqpos)
                                 },
@@ -3043,7 +3044,7 @@ pub fn make_http_soap_request(
                                 2 as zend_ulong,
                                 eqpos,
                                 if php_zend_type_core::ptr_is_present(sempos.is_null()) {
-                                    sempos.offset_from(eqpos) as ::core::ffi::c_long as size_t
+                                    sempos.c_offset_from(eqpos) as ::core::ffi::c_long as size_t
                                 } else {
                                     strlen(eqpos)
                                 },
@@ -3078,7 +3079,7 @@ pub fn make_http_soap_request(
                             &raw mut zcookie,
                             1 as zend_ulong,
                             t,
-                            c.offset_from(t) as ::core::ffi::c_long as size_t,
+                            c.c_offset_from(t) as ::core::ffi::c_long as size_t,
                         );
                     }
                 }
@@ -3310,19 +3311,19 @@ pub fn make_http_soap_request(
                         if php_zend_type_core::ptr_is_present(p.is_null()) {
                             let mut s: *mut zend_string = zend_string_safe_alloc(
                                 1 as size_t,
-                                p.offset_from(t_0) as ::core::ffi::c_long as size_t,
+                                p.c_offset_from(t_0) as ::core::ffi::c_long as size_t,
                                 (*(*new_uri).path).len.wrapping_add(2 as size_t),
                                 false,
                             ) as *mut zend_string;
                             strncpy(
                                 &raw mut (*s).val as *mut ::core::ffi::c_char,
                                 t_0,
-                                (p.offset_from(t_0) as ::core::ffi::c_long
+                                (p.c_offset_from(t_0) as ::core::ffi::c_long
                                     + 1 as ::core::ffi::c_long) as size_t,
                             );
                             *(&raw mut (*s).val as *mut ::core::ffi::c_char)
                                 .offset(
-                                    (p.offset_from(t_0) as ::core::ffi::c_long
+                                    (p.c_offset_from(t_0) as ::core::ffi::c_long
                                         + 1 as ::core::ffi::c_long) as isize,
                                 ) = 0 as ::core::ffi::c_char;
                             strcat(
@@ -3636,7 +3637,7 @@ pub fn make_http_soap_request(
         let mut cmplen: ::core::ffi::c_int = 0;
         pos = strstr(content_type, b";\0" as *const u8 as *const ::core::ffi::c_char);
         if php_zend_type_core::ptr_is_present(pos.is_null()) {
-            cmplen = pos.offset_from(content_type) as ::core::ffi::c_long
+            cmplen = pos.c_offset_from(content_type) as ::core::ffi::c_long
                 as ::core::ffi::c_int;
         } else {
             cmplen = strlen(content_type) as ::core::ffi::c_int;
@@ -3907,7 +3908,7 @@ fn get_http_header_value_nodup(
                     eol = eol.offset(-1);
                 }
             }
-            *len = eol.offset_from(tmp) as ::core::ffi::c_long as size_t;
+            *len = eol.c_offset_from(tmp) as ::core::ffi::c_long as size_t;
             return tmp;
         }
         pos = strchr(pos, '\n' as i32);

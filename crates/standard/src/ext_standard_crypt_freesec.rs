@@ -45,12 +45,12 @@ pub extern "C" fn _crypt_extended_r(
     while *setting.add(setting_len) != 0 {
         setting_len += 1;
     }
-    let key = ::core::slice::from_raw_parts(key, key_len);
-    let setting = ::core::slice::from_raw_parts(setting.cast::<u8>(), setting_len);
+    let key = php_zend_helpers::c_slice(key, key_len);
+    let setting = php_zend_helpers::c_slice(setting.cast::<u8>(), setting_len);
     match crate::crypt_core::des_crypt(key, setting) {
         Some(out) => {
             let output = &raw mut (*data).output as *mut u8;
-            ::core::ptr::copy_nonoverlapping(out.as_ptr(), output, out.len());
+            php_zend_helpers::c_copy_nonoverlapping(out.as_ptr(), output, out.len());
             *output.add(out.len()) = 0;
             output.cast::<::core::ffi::c_char>()
         }

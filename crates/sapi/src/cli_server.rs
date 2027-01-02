@@ -1432,7 +1432,7 @@ pub fn sapi_cli_server_log_message(
 ) {
     unsafe {
     if crate::zend_type_core::ptr_is_present(message.is_null()) {
-        log_line(&{ std::ffi::CStr::from_ptr(message) }.to_string_lossy());
+        log_line(&{ php_zend_helpers::c_cstr_from_ptr(message) }.to_string_lossy());
     }
     }
 }
@@ -1494,7 +1494,7 @@ fn errno_string(errno: i32) -> String {
         if crate::zend_type_core::ptr_is_absent(s.is_null()) {
             return format!("Unknown error {errno}");
         }
-        std::ffi::CStr::from_ptr(s).to_string_lossy().into_owned()
+        php_zend_helpers::c_cstr_from_ptr(s).to_string_lossy().into_owned()
     }
 }
 
@@ -1733,7 +1733,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
                     if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
                         "?".to_owned()
                     } else {
-                        std::ffi::CStr::from_ptr(ptr).to_string_lossy().into_owned()
+                        php_zend_helpers::c_cstr_from_ptr(ptr).to_string_lossy().into_owned()
                     }
                 },
                 None => "?".to_owned(),
@@ -3595,7 +3595,7 @@ fn build_server_vars(
                 None
             } else {
                 Some(
-                    std::ffi::CStr::from_ptr(p)
+                    php_zend_helpers::c_cstr_from_ptr(p)
                         .to_string_lossy()
                         .into_owned(),
                 )

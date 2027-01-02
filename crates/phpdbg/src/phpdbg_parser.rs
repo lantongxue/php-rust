@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{free, malloc, memcpy, strdup, strlen};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
@@ -1193,7 +1194,7 @@ fn yytnamerr(
         }
     }
     if php_zend_type_core::ptr_is_present(yyres.is_null()) {
-        return stpcpy(yyres, yystr).offset_from(yyres) as ::core::ffi::c_long
+        return stpcpy(yyres, yystr).c_offset_from(yyres) as ::core::ffi::c_long
     } else {
         return strlen(yystr) as ::core::ffi::c_long
     };
@@ -1448,7 +1449,7 @@ pub fn phpdbg_parse() -> ::core::ffi::c_int {
         if yyss.offset(yystacksize as isize).offset(-(1 as ::core::ffi::c_int as isize))
             <= yyssp
         {
-            let mut yysize: ::core::ffi::c_long = yyssp.offset_from(yyss)
+            let mut yysize: ::core::ffi::c_long = yyssp.c_offset_from(yyss)
                 as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
             if YYMAXDEPTH as ::core::ffi::c_long <= yystacksize {
                 current_block = 4842125554312600915;

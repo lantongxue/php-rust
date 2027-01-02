@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::php_file_le_pstream;
 use php_c2rust_main::main_streams::php_file_le_stream;
 use php_c2rust_main::main_streams_plain_wrapper::_php_stream_fopen_from_fd;
@@ -514,10 +515,10 @@ fn __cmsg_nxthdr(
     }
     if (__msg_control_ptr
         .offset((*__mhdr).msg_controllen as isize)
-        .offset_from(__cmsg_ptr) as ::core::ffi::c_long as size_t) < __size_needed
+        .c_offset_from(__cmsg_ptr) as ::core::ffi::c_long as size_t) < __size_needed
         || (__msg_control_ptr
             .offset((*__mhdr).msg_controllen as isize)
-            .offset_from(__cmsg_ptr) as ::core::ffi::c_long as size_t)
+            .c_offset_from(__cmsg_ptr) as ::core::ffi::c_long as size_t)
             .wrapping_sub(__size_needed) < (*__cmsg).cmsg_len
     {
         return ::core::ptr::null_mut::<cmsghdr>();
@@ -1820,7 +1821,7 @@ extern "C" fn to_zval_read_sun_path(
     let mut __z: *mut zval = zv;
     let mut __s: *mut zend_string = zend_string_init(
         &raw mut (*saddr).sun_path as *mut ::core::ffi::c_char,
-        nul_pos.offset_from(&raw mut (*saddr).sun_path as *mut ::core::ffi::c_char)
+        nul_pos.c_offset_from(&raw mut (*saddr).sun_path as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t,
         false,
     ) as *mut zend_string;
@@ -3479,7 +3480,7 @@ pub extern "C" fn to_zval_read_fd_array(
     let mut dummy_cmsg: *mut cmsghdr = ::core::ptr::null_mut::<cmsghdr>();
     let mut data_offset: size_t = 0;
     data_offset = (&raw mut (*dummy_cmsg).__cmsg_data as *mut ::core::ffi::c_uchar)
-        .offset_from(dummy_cmsg as *mut ::core::ffi::c_uchar) as ::core::ffi::c_long
+        .c_offset_from(dummy_cmsg as *mut ::core::ffi::c_uchar) as ::core::ffi::c_long
         as size_t;
     cmsg_len = zend_hash_str_find_ptr(
         &raw mut (*ctx).params,

@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 use php_zend_core::zend_API::add_assoc_zval_ex;
 use php_zend_core::zend_alloc::_efree;
@@ -2893,7 +2894,7 @@ pub fn zim_SplObjectStorage_unserialize(
         spl_ce_UnexpectedValueException.get(),
         0 as zend_long,
         b"Error at offset %zd of %zd bytes\0" as *const u8 as *const ::core::ffi::c_char,
-        (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long,
+        (p as *mut ::core::ffi::c_char).c_offset_from(buf) as ::core::ffi::c_long,
         buf_len,
     );
     }

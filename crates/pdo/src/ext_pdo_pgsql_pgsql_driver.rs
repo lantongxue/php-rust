@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_pdo_pgsql_pgsql_statement::pgsql_stmt_methods;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
@@ -4040,7 +4041,7 @@ fn pdo_pgsql_handle_factory(
         p = memchr(
             p as *const ::core::ffi::c_void,
             ';' as i32,
-            e.offset_from(p) as ::core::ffi::c_long as size_t,
+            e.c_offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(p.is_null()) {
             break;

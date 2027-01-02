@@ -459,10 +459,10 @@ fn master_to_zval_with_doc_cleanup(
     {
         master_to_zval(ret, encode, data);
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         bailout = true_0 != 0;
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
     if bailout {
         if !(zval_get_type(ret) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(ret as *mut zval);

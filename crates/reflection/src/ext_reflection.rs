@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_interfaces::zend_ce_stringable;
 use php_zend_core::zend_exceptions::zend_ce_exception;
@@ -8046,7 +8047,7 @@ pub fn zim_ReflectionFunctionAbstract_getNamespaceName(
         let mut __z_0: *mut zval = return_value;
         let mut __s_0: *mut zend_string = zend_string_init(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
-            backslash.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+            backslash.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
@@ -8103,7 +8104,7 @@ pub fn zim_ReflectionFunctionAbstract_getShortName(
             let mut __s: *mut zend_string = zend_string_init(
                 backslash.offset(1 as ::core::ffi::c_int as isize),
                 (*name).len.wrapping_sub(
-                    (backslash.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+                    (backslash.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         + 1 as ::core::ffi::c_long) as size_t,
                 ),
@@ -10748,7 +10749,7 @@ pub fn zim_ReflectionClass_getProperty(
     );
     if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         fully_qualified = true_0 != 0;
-        classname_len = tmp.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+        classname_len = tmp.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         classname = zend_string_init(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -14326,7 +14327,7 @@ pub fn zim_ReflectionClass_getNamespaceName(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
-            backslash.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+            backslash.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
@@ -14380,7 +14381,7 @@ pub fn zim_ReflectionClass_getShortName(
         let mut __s: *mut zend_string = zend_string_init(
             backslash.offset(1 as ::core::ffi::c_int as isize),
             (*name).len.wrapping_sub(
-                (backslash.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+                (backslash.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long) as size_t,
             ),
@@ -20276,7 +20277,7 @@ pub fn zim_ReflectionConstant___construct(
     ) as *const ::core::ffi::c_char;
     let mut ns_len: size_t = 0 as size_t;
     if php_zend_type_core::ptr_is_present(ns_end.is_null()) {
-        ns_len = ns_end.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+        ns_len = ns_end.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         zend_str_tolower_copy(
             &raw mut (*lc_name).val as *mut ::core::ffi::c_char,
@@ -20389,7 +20390,7 @@ pub fn zim_ReflectionConstant_getNamespaceName(
     ) as *const ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut length: size_t = backslash
-            .offset_from(&raw mut (*(*const_).name).val as *mut ::core::ffi::c_char)
+            .c_offset_from(&raw mut (*(*const_).name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -20445,7 +20446,7 @@ pub fn zim_ReflectionConstant_getShortName(
     ) as *const ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut prefix: size_t = (backslash
-            .offset_from(&raw mut (*(*const_).name).val as *mut ::core::ffi::c_char)
+            .c_offset_from(&raw mut (*(*const_).name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long
             + 1 as ::core::ffi::c_long) as size_t;
         let mut length: size_t = (*(*const_).name).len.wrapping_sub(prefix);
@@ -37608,7 +37609,7 @@ fn instantiate_reflection_method(
             );
             return;
         }
-        tmp_len = tmp.offset_from(name) as size_t;
+        tmp_len = tmp.c_offset_from(name) as size_t;
         class_name = zend_string_init(name, tmp_len, false);
         method_name = tmp.offset(2 as ::core::ffi::c_int as isize);
         method_name_len = (*arg1_str)

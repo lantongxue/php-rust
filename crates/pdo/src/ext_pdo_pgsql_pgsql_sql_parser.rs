@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 pub type pdo_scanner_t = _pdo_scanner_t;
 pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
 pub fn pdo_pgsql_scanner(
@@ -9,7 +10,7 @@ pub fn pdo_pgsql_scanner(
     (*s).tok = cursor;
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if ((*s).end.offset_from(cursor) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if ((*s).end.c_offset_from(cursor) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         if (*s).end.offset(-(1 as ::core::ffi::c_int as isize)) <= cursor {
             (*s).cur = cursor;
             return 6 as ::core::ffi::c_int;

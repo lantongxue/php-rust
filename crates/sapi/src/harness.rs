@@ -368,7 +368,7 @@ fn capture_write(s: *const c_char, len: usize) -> usize {
             write(s, len);
         }
     }
-    let bytes = { std::slice::from_raw_parts(s as *const u8, len) };
+    let bytes = { php_zend_helpers::c_slice(s as *const u8, len) };
     output_write(bytes);
     len
     }
@@ -1147,7 +1147,7 @@ fn resolve_ini_value(name: &str, raw_value: &str) -> (Option<String>, bool) {
                 let s: *mut z::zend_string = (*zv).value.str_0;
                 if crate::zend_type_core::ptr_is_present(s.is_null()) {
                     let bytes =
-                        std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
+                        php_zend_helpers::c_slice((*s).val.as_ptr() as *const u8, (*s).len);
                     return (
                         Some(String::from_utf8_lossy(bytes).into_owned()),
                         true,
@@ -1502,7 +1502,7 @@ fn snapshot_table(table: *mut h::HashTable) -> TableSnapshot {
     let bucket_bytes =
         n_table_size as usize * std::mem::size_of::<h::Bucket>();
     let mut bytes = vec![0u8; hash_bytes + bucket_bytes];
-    std::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         ((*table).c2rust_unnamed.arData as *const u8).sub(hash_bytes),
         bytes.as_mut_ptr(),
         hash_bytes + bucket_bytes,
@@ -1542,7 +1542,7 @@ fn restore_table(snap: &TableSnapshot) {
                 .sub((-(cur_mask as i32) as usize) * std::mem::size_of::<u32>())
         };
         let block = libc::malloc(snap.bytes.len()) as *mut u8;
-        std::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             snap.bytes.as_ptr(),
             block,
             snap.bytes.len(),
@@ -1555,7 +1555,7 @@ fn restore_table(snap: &TableSnapshot) {
         (*table).nTableMask = snap.n_table_mask;
         (*table).nTableSize = snap.n_table_size;
     } else if cur_size == snap.n_table_size {
-        std::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             snap.bytes.as_ptr(),
             ((*table).c2rust_unnamed.arData as *mut u8).sub(hash_bytes),
             snap.bytes.len(),
@@ -1567,7 +1567,7 @@ fn restore_table(snap: &TableSnapshot) {
         // arHash for the grown mask (HT_INVALID_IDX = -1 fill,
         // then prepend each live bucket to its chain).
         let ar_data = (*table).c2rust_unnamed.arData;
-        std::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             snap.bytes.as_ptr().add(hash_bytes),
             ar_data as *mut u8,
             snap.n_num_used as usize * std::mem::size_of::<h::Bucket>(),
@@ -3192,7 +3192,7 @@ pub fn request_startup() {
     for name in ["url_rewriter.tags", "session.trans_sid_tags"] {
         let v = zi::zend_ini_string(name.as_ptr() as *const c_char, name.len(), 0);
         if crate::zend_type_core::ptr_is_present(v.is_null()) {
-            let s = { std::ffi::CStr::from_ptr(v) }.to_str().unwrap_or("");
+            let s = { php_zend_helpers::c_cstr_from_ptr(v) }.to_str().unwrap_or("");
             apply_ini_entry(name, s);
         }
     }
@@ -8452,7 +8452,7 @@ fn print_ini_diff_inner() {
                             None
                         } else {
                             Some(
-                                std::slice::from_raw_parts(
+                                php_zend_helpers::c_slice(
                                     (*(*entry).def).value as *const u8,
                                     (*(*entry).def).value_length as usize,
                                 )
@@ -8524,8 +8524,8 @@ fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
     if la != lb {
         return false;
     }
-    let sa = { std::slice::from_raw_parts((*a).val.as_ptr() as *const u8, la) };
-    let sb = { std::slice::from_raw_parts((*b).val.as_ptr() as *const u8, lb) };
+    let sa = { php_zend_helpers::c_slice((*a).val.as_ptr() as *const u8, la) };
+    let sb = { php_zend_helpers::c_slice((*b).val.as_ptr() as *const u8, lb) };
     sa == sb
     }
 }
@@ -8544,7 +8544,7 @@ fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
     if crate::zend_type_core::ptr_is_absent(s.is_null()) {
         b""
     } else {
-        std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len)
+        php_zend_helpers::c_slice((*s).val.as_ptr() as *const u8, (*s).len)
     }
     }
 }
@@ -9018,13 +9018,13 @@ fn cli_error_cb(
         let prepend: &[u8] = if crate::zend_type_core::ptr_is_absent((*mm::core_globals.as_ptr()).error_prepend_string.is_null()) {
             b""
         } else {
-            { ::std::ffi::CStr::from_ptr((*mm::core_globals.as_ptr()).error_prepend_string) }
+            { php_zend_helpers::c_cstr_from_ptr((*mm::core_globals.as_ptr()).error_prepend_string) }
                 .to_bytes()
         };
         let append: &[u8] = if crate::zend_type_core::ptr_is_absent((*mm::core_globals.as_ptr()).error_append_string.is_null()) {
             b""
         } else {
-            { ::std::ffi::CStr::from_ptr((*mm::core_globals.as_ptr()).error_append_string) }
+            { php_zend_helpers::c_cstr_from_ptr((*mm::core_globals.as_ptr()).error_append_string) }
                 .to_bytes()
         };
         if (*mm::core_globals.as_ptr()).html_errors {
@@ -9043,7 +9043,7 @@ fn cli_error_cb(
                 b""
             } else {
                 {
-                    std::slice::from_raw_parts(
+                    php_zend_helpers::c_slice(
                         (*message).val.as_ptr() as *const u8,
                         (*message).len,
                     )
@@ -9402,7 +9402,7 @@ fn ini_constant_string(name: &str) -> String {
             } else {
                 let s = unsafe { &*str_0 };
                 let bytes =
-                    unsafe { std::slice::from_raw_parts(s.val.as_ptr() as *const u8, s.len) };
+                    unsafe { php_zend_helpers::c_slice(s.val.as_ptr() as *const u8, s.len) };
                 String::from_utf8_lossy(bytes).into_owned()
             }
         }
@@ -9432,7 +9432,7 @@ fn ini_var_lookup(name: &str, fallback: Option<&str>) -> String {
                     let s: *mut z::zend_string = (*zv).value.str_0;
                     if crate::zend_type_core::ptr_is_present(s.is_null()) {
                         let bytes =
-                            std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
+                            php_zend_helpers::c_slice((*s).val.as_ptr() as *const u8, (*s).len);
                         return String::from_utf8_lossy(bytes).into_owned();
                     }
                 }
@@ -9441,7 +9441,7 @@ fn ini_var_lookup(name: &str, fallback: Option<&str>) -> String {
         if let Ok(n) = CString::new(name) {
             let p = libc::getenv(n.as_ptr());
             if crate::zend_type_core::ptr_is_present(p.is_null()) {
-                let bytes = std::ffi::CStr::from_ptr(p).to_bytes();
+                let bytes = php_zend_helpers::c_cstr_from_ptr(p).to_bytes();
                 return String::from_utf8_lossy(bytes).into_owned();
             }
         }
@@ -10439,7 +10439,7 @@ fn expand_path(filename: &str) -> Option<String> {
         None
     } else {
         Some(
-            { ::std::ffi::CStr::from_ptr(real) }
+            { php_zend_helpers::c_cstr_from_ptr(real) }
                 .to_string_lossy()
                 .into_owned(),
         )
@@ -10527,7 +10527,7 @@ fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
         if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             return None;
         }
-        let b = { ::std::ffi::CStr::from_ptr(p) }.to_bytes();
+        let b = { php_zend_helpers::c_cstr_from_ptr(p) }.to_bytes();
         if b.is_empty() {
             None
         } else {
@@ -11580,7 +11580,7 @@ fn run_script_inner(
         let n = CString::new(*name).unwrap();
         let cur = zi::zend_ini_string(n.as_ptr(), name.len(), 0);
         if crate::zend_type_core::ptr_is_present(cur.is_null()) {
-            let cur_s = { std::ffi::CStr::from_ptr(cur) };
+            let cur_s = { php_zend_helpers::c_cstr_from_ptr(cur) };
             if cur_s.to_bytes() == value.as_bytes() {
                 continue;
             }
@@ -11765,7 +11765,7 @@ fn run_script_inner(
         && !STARTUP_OUTPUT_SENT.load(std::sync::atomic::Ordering::SeqCst)
     {
         let version =
-            { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
+            { php_zend_helpers::c_cstr_from_ptr(mm::PHP_VERSION.as_ptr()) }
                 .to_str()
                 .unwrap_or("8.5.14-dev");
         let line = format!("X-Powered-By: PHP/{version}");
@@ -11812,7 +11812,7 @@ fn run_script_inner(
         && { *(*mm::core_globals.as_ptr()).output_handler } != 0
     {
         let handler =
-            { std::ffi::CStr::from_ptr((*mm::core_globals.as_ptr()).output_handler) };
+            { php_zend_helpers::c_cstr_from_ptr((*mm::core_globals.as_ptr()).output_handler) };
         let mut oh = h::_zval_struct {
             value: h::_zend_value { lval: 0 },
             u1: h::C2RustUnnamed_0 { type_info: 0 },
@@ -12101,7 +12101,7 @@ fn run_script_inner(
                         if crate::zend_type_core::ptr_is_absent(line.is_null()) {
                             break;
                         }
-                        buf.extend_from_slice(std::slice::from_raw_parts(
+                        buf.extend_from_slice(php_zend_helpers::c_slice(
                             line as *const u8,
                             line_len,
                         ));
@@ -13335,7 +13335,7 @@ fn server_read_post(buf: *mut c_char, count: usize) -> usize {
     let avail = g.0.len().saturating_sub(g.1);
     let n = avail.min(count);
     if crate::zend_type_core::value_is_positive(n) {
-        std::ptr::copy_nonoverlapping(g.0.as_ptr().add(g.1), buf as *mut u8, n);
+        php_zend_helpers::c_copy_nonoverlapping(g.0.as_ptr().add(g.1), buf as *mut u8, n);
         g.1 += n;
     }
     n
@@ -13484,7 +13484,7 @@ pub(crate) fn snapshot_status_line() {
     }
     let mut slot = SENT_STATUS_LINE.lock().unwrap();
     if slot.is_none() {
-        let line = std::ffi::CStr::from_ptr((*sg).sapi_headers.http_status_line)
+        let line = php_zend_helpers::c_cstr_from_ptr((*sg).sapi_headers.http_status_line)
             .to_string_lossy()
             .into_owned();
         *slot = Some(line);
@@ -13506,7 +13506,7 @@ pub fn server_status_line() -> Option<String> {
         return None;
     }
     Some(
-        std::ffi::CStr::from_ptr((*sg).sapi_headers.http_status_line)
+        php_zend_helpers::c_cstr_from_ptr((*sg).sapi_headers.http_status_line)
             .to_string_lossy()
             .into_owned(),
     )
@@ -13561,7 +13561,7 @@ pub fn server_response_headers() -> (i32, Vec<(String, String)>) {
             as *const crate::ext_opcache_zend_accelerator::sapi_header_struct;
         if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
             let bytes =
-                std::slice::from_raw_parts((*h).header as *const u8, (*h).header_len);
+                php_zend_helpers::c_slice((*h).header as *const u8, (*h).header_len);
             let line = String::from_utf8_lossy(bytes).into_owned();
             match line.split_once(':') {
                 Some((name, value)) => {
@@ -13596,7 +13596,7 @@ pub fn server_response_header_lines() -> Vec<String> {
             as *const crate::ext_opcache_zend_accelerator::sapi_header_struct;
         if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
             let bytes =
-                std::slice::from_raw_parts((*h).header as *const u8, (*h).header_len);
+                php_zend_helpers::c_slice((*h).header as *const u8, (*h).header_len);
             out.push(String::from_utf8_lossy(bytes).into_owned());
         }
         el = (*el).next;

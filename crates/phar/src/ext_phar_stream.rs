@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_stat_path;
 use php_c2rust_main::main_streams::php_stream_wrapper_log_error;
 use crate::ext_phar_phar::phar_globals;
@@ -1036,7 +1037,7 @@ fn phar_wrapper_open_url(
                 } else {
                     cwd = strrchr(entry_0, '/' as i32);
                     if php_zend_type_core::ptr_is_present(cwd.is_null()) {
-                        (*phar_globals.as_ptr()).cwd_len = cwd.offset_from(entry_0)
+                        (*phar_globals.as_ptr()).cwd_len = cwd.c_offset_from(entry_0)
                             as ::core::ffi::c_long as uint32_t;
                         (*phar_globals.as_ptr()).cwd = _estrndup(
                             entry_0,

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_redis_library::redis_sock_create;
 use crate::ext_redis_library::redis_sock_server_open;
 use php_c2rust_hash::ext_hash_hash::php_hash_fetch_ops;
@@ -516,7 +517,7 @@ fn ra_load_hosts(
             port = 6379 as ::core::ffi::c_short;
             p = strrchr(host, ':' as i32);
             if php_zend_type_core::ptr_is_present(p.is_null()) {
-                host_len = p.offset_from(host) as ::core::ffi::c_long
+                host_len = p.c_offset_from(host) as ::core::ffi::c_long
                     as ::core::ffi::c_int;
                 port = atoi(p.offset(1 as ::core::ffi::c_int as isize))
                     as ::core::ffi::c_short;
@@ -852,7 +853,7 @@ fn ra_find_name(
             if redis_strncmp(
                 p,
                 name,
-                next.offset_from(p) as ::core::ffi::c_long as size_t,
+                next.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) == 0 as ::core::ffi::c_int
             {
                 return 1 as ::core::ffi::c_int;
@@ -1819,7 +1820,7 @@ fn ra_extract_key(
     }
     return zend_string_init(
         start.offset(1 as ::core::ffi::c_int as isize),
-        (end.offset_from(start) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
+        (end.c_offset_from(start) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
             as size_t,
         false,
     ) as *mut zend_string;

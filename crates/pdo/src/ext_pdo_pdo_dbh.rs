@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -1603,7 +1604,7 @@ pub fn php_pdo_internal_construct_driver(
     }
     driver = pdo_find_driver(
         data_source,
-        colon.offset_from(data_source) as ::core::ffi::c_long as ::core::ffi::c_int,
+        colon.c_offset_from(data_source) as ::core::ffi::c_long as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(driver.is_null()) {
         zend_throw_exception_ex(

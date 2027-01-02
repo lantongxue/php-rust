@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memcpy};
 use php_zend_helpers::sys::{__errno_location};
 
@@ -681,7 +682,7 @@ pub fn lzf_decompress(
             break;
         }
     }
-    return op.offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
+    return op.c_offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
         as ::core::ffi::c_uint;
     }
 }

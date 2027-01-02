@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{stdin, stdout, stderr};
 use php_sapi::zend_alloc_shim_generated::sapi_globals;
@@ -1976,7 +1977,7 @@ fn phpdbg_oplog_fill_executable(
         let mut opcode: uint8_t = (*cur).opcode;
         if !phpdbg_is_ignored_opcode(opcode) {
             if by_opcode {
-                insert_idx = cur.offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                insert_idx = cur.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as zend_long;
             } else {
                 insert_idx = (*cur).lineno as zend_long;
@@ -2467,7 +2468,7 @@ pub fn zif_phpdbg_end_oplog(
             }
         }
         if by_opcode {
-            insert_idx = (*cur).op.offset_from((*cur).opcodes) as ::core::ffi::c_long
+            insert_idx = (*cur).op.c_offset_from((*cur).opcodes) as ::core::ffi::c_long
                 as zend_long;
             current_block_62 = 13281731871476506071;
         } else if phpdbg_is_ignored_opcode((*(*cur).op).opcode) {
@@ -3635,7 +3636,7 @@ fn main_0(
             }
             php_optarg = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
-        ::core::ptr::write_volatile(
+        php_zend_helpers::c_write_volatile(
             &mut quit_immediately as *mut bool,
             phpdbg_startup_run.get() > 1 as ::core::ffi::c_int,
         );

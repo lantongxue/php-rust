@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_compile::zend_compile_string;
 use php_zend_core::zend_compile::zend_compile_file;
 // Round 550: sapi/phpdbg TU translated mechanically with
@@ -1273,7 +1274,7 @@ pub fn phpdbg_compile_file(
         if *bufptr as ::core::ffi::c_int == '\n' as i32 {
             line = line.wrapping_add(1);
             *(&raw mut (*dataptr).line as *mut uint32_t).wrapping_offset(line as isize) = (bufptr
-                .offset_from(data.buf) as ::core::ffi::c_long as uint32_t)
+                .c_offset_from(data.buf) as ::core::ffi::c_long as uint32_t)
                 .wrapping_add(1 as uint32_t);
         }
     }
@@ -1288,7 +1289,7 @@ pub fn phpdbg_compile_file(
             ),
     ) as *mut phpdbg_file_source;
     *(&raw mut (*dataptr).line as *mut uint32_t).wrapping_offset(line as isize) = endptr
-        .offset_from(data.buf) as ::core::ffi::c_long as uint32_t;
+        .c_offset_from(data.buf) as ::core::ffi::c_long as uint32_t;
     zend_hash_del(
         &raw mut (*phpdbg_globals.as_ptr()).file_sources,
         (*ret).filename as *mut zend_string,
@@ -1638,14 +1639,14 @@ pub fn phpdbg_compile_string(
         if *bufptr as ::core::ffi::c_int == '\n' as i32 {
             line = line.wrapping_add(1);
             *(&raw mut (*dataptr).line as *mut uint32_t).wrapping_offset(line as isize) = (bufptr
-                .offset_from((*dataptr).buf) as ::core::ffi::c_long as uint32_t)
+                .c_offset_from((*dataptr).buf) as ::core::ffi::c_long as uint32_t)
                 .wrapping_add(1 as uint32_t);
         }
     }
     line = line.wrapping_add(1);
     (*dataptr).lines = line;
     *(&raw mut (*dataptr).line as *mut uint32_t).wrapping_offset(line as isize) = endptr
-        .offset_from((*dataptr).buf) as ::core::ffi::c_long as uint32_t;
+        .c_offset_from((*dataptr).buf) as ::core::ffi::c_long as uint32_t;
     op_array = phpdbg_globals.get()
         .compile_string
         .expect("non-null function pointer")(source_string, filename, position);

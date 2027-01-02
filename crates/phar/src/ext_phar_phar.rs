@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_eof;
@@ -1024,7 +1025,7 @@ fn phar_split_cache_list() {
         let mut len: size_t = 0;
         end = strchr(key, DEFAULT_DIR_SEPARATOR);
         if php_zend_type_core::ptr_is_present(end.is_null()) {
-            len = end.offset_from(key) as ::core::ffi::c_long as size_t;
+            len = end.c_offset_from(key) as ::core::ffi::c_long as size_t;
         } else {
             len = strlen(key);
         }
@@ -3120,7 +3121,7 @@ fn phar_parse_pharfile(
             buffer = buffer.offset(4 as ::core::ffi::c_int as isize);
         }
     }
-    if len as size_t > endbuffer.offset_from(buffer) as ::core::ffi::c_long as size_t {
+    if len as size_t > endbuffer.c_offset_from(buffer) as ::core::ffi::c_long as size_t {
         _efree(savebuf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(mydata.is_null()) {
             phar_destroy_phar_data(mydata);
@@ -3251,7 +3252,7 @@ fn phar_parse_pharfile(
             entry.manifest_pos = manifest_index;
         }
         if filename_len as size_t
-            > (endbuffer.offset_from(buffer) as ::core::ffi::c_long
+            > (endbuffer.c_offset_from(buffer) as ::core::ffi::c_long
                 - 24 as ::core::ffi::c_long) as size_t
         {
             _efree(savebuf as *mut ::core::ffi::c_void);
@@ -3344,7 +3345,7 @@ fn phar_parse_pharfile(
             ::core::mem::size_of::<uint32_t>() as size_t,
         );
         buffer = buffer.offset(4 as ::core::ffi::c_int as isize);
-        if len as size_t > endbuffer.offset_from(buffer) as ::core::ffi::c_long as size_t
+        if len as size_t > endbuffer.c_offset_from(buffer) as ::core::ffi::c_long as size_t
         {
             zend_string_free(entry.filename as *mut zend_string);
             _efree(savebuf as *mut ::core::ffi::c_void);
@@ -3543,7 +3544,7 @@ fn phar_parse_pharfile(
         (*mydata).ext = memchr(
             endbuffer as *const ::core::ffi::c_void,
             '.' as i32,
-            (*mydata).fname.offset(fname_len as isize).offset_from(endbuffer)
+            (*mydata).fname.offset(fname_len as isize).c_offset_from(endbuffer)
                 as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if (*mydata).ext == endbuffer {
@@ -3551,7 +3552,7 @@ fn phar_parse_pharfile(
                 endbuffer.offset(1 as ::core::ffi::c_int as isize)
                     as *const ::core::ffi::c_void,
                 '.' as i32,
-                ((*mydata).fname.offset(fname_len as isize).offset_from(endbuffer)
+                ((*mydata).fname.offset(fname_len as isize).c_offset_from(endbuffer)
                     as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
             ) as *mut ::core::ffi::c_char;
         }
@@ -3559,7 +3560,7 @@ fn phar_parse_pharfile(
             (*mydata).ext_len = (*mydata)
                 .fname
                 .offset((*mydata).fname_len as isize)
-                .offset_from((*mydata).ext) as ::core::ffi::c_long as uint32_t;
+                .c_offset_from((*mydata).ext) as ::core::ffi::c_long as uint32_t;
         }
     }
     (*mydata).alias = if php_zend_type_core::ptr_is_present(alias.is_null()) {
@@ -3833,7 +3834,7 @@ pub fn phar_open_or_create_filename(
                 as *const ::core::ffi::c_char;
             php_zend_type_core::ptr_is_present(z.is_null())
         }
-        && ext_str.offset(ext_len as isize).offset_from(z) as ::core::ffi::c_long
+        && ext_str.offset(ext_len as isize).c_offset_from(z) as ::core::ffi::c_long
             >= 2 as ::core::ffi::c_long
         && memcmp(
             z.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
@@ -3859,7 +3860,7 @@ pub fn phar_open_or_create_filename(
                 as *const ::core::ffi::c_char;
             php_zend_type_core::ptr_is_present(z.is_null())
         }
-        && ext_str.offset(ext_len as isize).offset_from(z) as ::core::ffi::c_long
+        && ext_str.offset(ext_len as isize).c_offset_from(z) as ::core::ffi::c_long
             >= 2 as ::core::ffi::c_long
         && memcmp(
             z.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
@@ -3990,14 +3991,14 @@ pub fn phar_create_or_parse_filename(
         (*mydata).ext = memchr(
             p as *const ::core::ffi::c_void,
             '.' as i32,
-            (*mydata).fname.offset(fname_len as isize).offset_from(p)
+            (*mydata).fname.offset(fname_len as isize).c_offset_from(p)
                 as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if (*mydata).ext == p {
             (*mydata).ext = memchr(
                 p.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
                 '.' as i32,
-                ((*mydata).fname.offset(fname_len as isize).offset_from(p)
+                ((*mydata).fname.offset(fname_len as isize).c_offset_from(p)
                     as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
             ) as *mut ::core::ffi::c_char;
         }
@@ -4005,7 +4006,7 @@ pub fn phar_create_or_parse_filename(
             (*mydata).ext_len = (*mydata)
                 .fname
                 .offset(fname_len as isize)
-                .offset_from((*mydata).ext) as ::core::ffi::c_long as uint32_t;
+                .c_offset_from((*mydata).ext) as ::core::ffi::c_long as uint32_t;
         }
     }
     if php_zend_type_core::ptr_is_present(pphar.is_null()) {
@@ -4643,7 +4644,7 @@ fn phar_open_from_fp(
             }
         {
             halt_offset = (halt_offset as ::core::ffi::c_long
-                + pos.offset_from(&raw mut buffer as *mut ::core::ffi::c_char)
+                + pos.c_offset_from(&raw mut buffer as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long) as zend_long;
             return phar_parse_pharfile(
                 fp,
@@ -4713,7 +4714,7 @@ fn phar_analyze_path(
     >();
     let mut filename: *mut ::core::ffi::c_char = _estrndup(
         fname,
-        (ext.offset_from(fname) as ::core::ffi::c_long as size_t).wrapping_add(ext_len),
+        (ext.c_offset_from(fname) as ::core::ffi::c_long as size_t).wrapping_add(ext_len),
     );
     realpath = expand_filepath(filename, ::core::ptr::null_mut::<::core::ffi::c_char>());
     if php_zend_type_core::ptr_is_present(realpath.is_null()) {
@@ -4785,7 +4786,7 @@ fn phar_analyze_path(
                 if php_zend_type_core::ptr_is_present(slash.is_null()) {
                     slash = slash
                         .offset(
-                            (ext.offset_from(fname) as ::core::ffi::c_long as size_t)
+                            (ext.c_offset_from(fname) as ::core::ffi::c_long as size_t)
                                 .wrapping_add(ext_len) as isize,
                         );
                     *slash = '\0' as i32 as ::core::ffi::c_char;
@@ -4846,7 +4847,7 @@ fn phar_check_str(
                 && *pos.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
                     == '/' as i32
             || ext_len
-                .wrapping_sub(pos.offset_from(ext_str) as ::core::ffi::c_long as size_t)
+                .wrapping_sub(pos.c_offset_from(ext_str) as ::core::ffi::c_long as size_t)
                 < 5 as size_t
             || {
                 pos = pos.offset(5 as ::core::ffi::c_int as isize);
@@ -4919,7 +4920,7 @@ pub fn phar_detect_phar_fname_ext(
     if php_zend_type_core::ptr_is_present(pos.is_null()) && pos != filename {
         if *pos.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
             == ':' as i32
-            && (pos.offset_from(filename) as ::core::ffi::c_long as size_t)
+            && (pos.c_offset_from(filename) as ::core::ffi::c_long as size_t)
                 < filename_len.wrapping_sub(1 as size_t)
             && *pos.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '/' as i32
@@ -4931,7 +4932,7 @@ pub fn phar_detect_phar_fname_ext(
         if zend_hash_str_exists(
             &raw mut (*phar_globals.as_ptr()).phar_alias_map,
             filename as *mut ::core::ffi::c_char,
-            pos.offset_from(filename) as ::core::ffi::c_long as size_t,
+            pos.c_offset_from(filename) as ::core::ffi::c_long as size_t,
         ) {
             *ext_str = pos;
             *ext_len = -(1 as ::core::ffi::c_int) as size_t;
@@ -4941,7 +4942,7 @@ pub fn phar_detect_phar_fname_ext(
             && zend_hash_str_exists(
                 cached_alias.as_ptr(),
                 filename as *mut ::core::ffi::c_char,
-                pos.offset_from(filename) as ::core::ffi::c_long as size_t,
+                pos.c_offset_from(filename) as ::core::ffi::c_long as size_t,
             ) as ::core::ffi::c_int != 0
         {
             *ext_str = pos;
@@ -5135,7 +5136,7 @@ pub fn phar_detect_phar_fname_ext(
                 '.' as i32,
                 filename_len
                     .wrapping_sub(
-                        pos.offset_from(filename) as ::core::ffi::c_long as size_t,
+                        pos.c_offset_from(filename) as ::core::ffi::c_long as size_t,
                     )
                     .wrapping_sub(1 as size_t),
             ) as *const ::core::ffi::c_char;
@@ -5147,7 +5148,7 @@ pub fn phar_detect_phar_fname_ext(
             pos as *const ::core::ffi::c_void,
             '/' as i32,
             filename_len
-                .wrapping_sub(pos.offset_from(filename) as ::core::ffi::c_long as size_t),
+                .wrapping_sub(pos.c_offset_from(filename) as ::core::ffi::c_long as size_t),
         ) as *const ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(slash.is_null()) {
             *ext_str = pos;
@@ -5155,7 +5156,7 @@ pub fn phar_detect_phar_fname_ext(
             return phar_check_str(filename, *ext_str, *ext_len, executable, for_create);
         }
         *ext_str = pos;
-        *ext_len = slash.offset_from(pos) as ::core::ffi::c_long as size_t;
+        *ext_len = slash.c_offset_from(pos) as ::core::ffi::c_long as size_t;
         if phar_check_str(filename, *ext_str, *ext_len, executable, for_create)
             as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
         {
@@ -5435,10 +5436,10 @@ pub fn phar_fix_filepath(
             ptr as *const ::core::ffi::c_void,
             '/' as i32,
             path_length
-                .wrapping_sub(ptr.offset_from(path) as ::core::ffi::c_long as size_t),
+                .wrapping_sub(ptr.c_offset_from(path) as ::core::ffi::c_long as size_t),
         ) as *mut ::core::ffi::c_char;
         if !(php_zend_type_core::ptr_is_present(ptr.is_null())
-            && ptr.offset_from(tok) as ::core::ffi::c_long == 0 as ::core::ffi::c_long
+            && ptr.c_offset_from(tok) as ::core::ffi::c_long == 0 as ::core::ffi::c_long
             && *ptr as ::core::ffi::c_int == '/' as i32
             && {
                 ptr = ptr.offset(1);
@@ -5454,10 +5455,10 @@ pub fn phar_fix_filepath(
     }
     if php_zend_type_core::ptr_is_absent(ptr.is_null())
         && path_length
-            .wrapping_sub(tok.offset_from(path) as ::core::ffi::c_long as size_t) != 0
+            .wrapping_sub(tok.c_offset_from(path) as ::core::ffi::c_long as size_t) != 0
     {
         match path_length
-            .wrapping_sub(tok.offset_from(path) as ::core::ffi::c_long as size_t)
+            .wrapping_sub(tok.c_offset_from(path) as ::core::ffi::c_long as size_t)
         {
             1 => {
                 if *tok as ::core::ffi::c_int == '.' as i32 {
@@ -5491,7 +5492,7 @@ pub fn phar_fix_filepath(
         return path;
     }
     's_139: while php_zend_type_core::ptr_is_present(ptr.is_null()) {
-        ptr_length = ptr.offset_from(tok) as ::core::ffi::c_long as size_t;
+        ptr_length = ptr.c_offset_from(tok) as ::core::ffi::c_long as size_t;
         loop {
             if ptr_length >= 2 as size_t && !php_check_dots(tok, ptr_length) {
                 while newpath_len > 1 as size_t
@@ -5541,11 +5542,11 @@ pub fn phar_fix_filepath(
                     '/' as i32,
                     path_length
                         .wrapping_sub(
-                            ptr.offset_from(path) as ::core::ffi::c_long as size_t,
+                            ptr.c_offset_from(path) as ::core::ffi::c_long as size_t,
                         ),
                 ) as *mut ::core::ffi::c_char;
                 if !(php_zend_type_core::ptr_is_present(ptr.is_null())
-                    && ptr.offset_from(tok) as ::core::ffi::c_long
+                    && ptr.c_offset_from(tok) as ::core::ffi::c_long
                         == 0 as ::core::ffi::c_long
                     && *ptr as ::core::ffi::c_int == '/' as i32
                     && {
@@ -5562,13 +5563,13 @@ pub fn phar_fix_filepath(
             }
             if !(php_zend_type_core::ptr_is_absent(ptr.is_null())
                 && path_length
-                    .wrapping_sub(tok.offset_from(path) as ::core::ffi::c_long as size_t)
+                    .wrapping_sub(tok.c_offset_from(path) as ::core::ffi::c_long as size_t)
                     != 0)
             {
                 break;
             }
             ptr_length = path_length
-                .wrapping_sub(tok.offset_from(path) as ::core::ffi::c_long as size_t);
+                .wrapping_sub(tok.c_offset_from(path) as ::core::ffi::c_long as size_t);
             ptr = path.offset(path_length as isize);
         }
     }
@@ -5627,7 +5628,7 @@ pub fn phar_split_fname(
         }
         ext_len = 0 as size_t;
     }
-    *arch_len = (ext_str.offset_from(filename) as ::core::ffi::c_long as size_t)
+    *arch_len = (ext_str.c_offset_from(filename) as ::core::ffi::c_long as size_t)
         .wrapping_add(ext_len);
     *arch = _estrndup(filename, *arch_len);
     if *ext_str.offset(ext_len as isize) != 0 {
@@ -6185,7 +6186,7 @@ pub fn phar_flush_ex(
             return EOF;
         }
         let mut len: size_t = (pos
-            .offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
+            .c_offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t)
             .wrapping_add(strlen(&raw const halt_stub as *const ::core::ffi::c_char));
         let end_sequence: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b" ?>\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

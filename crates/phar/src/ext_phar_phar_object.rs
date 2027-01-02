@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_interfaces::zend_ce_arrayaccess;
 use php_zend_core::zend_compile::zend_compile_file;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_UnexpectedValueException;
@@ -1374,14 +1375,14 @@ fn phar_file_action(
                         as ::core::ffi::c_int == '/' as i32
                     {
                         (*phar_globals.as_ptr()).cwd_len = cwd
-                            .offset_from(entry.offset(1 as ::core::ffi::c_int as isize))
+                            .c_offset_from(entry.offset(1 as ::core::ffi::c_int as isize))
                             as ::core::ffi::c_long as uint32_t;
                         (*phar_globals.as_ptr()).cwd = _estrndup(
                             entry.offset(1 as ::core::ffi::c_int as isize),
                             (*phar_globals.as_ptr()).cwd_len as size_t,
                         );
                     } else {
-                        (*phar_globals.as_ptr()).cwd_len = cwd.offset_from(entry)
+                        (*phar_globals.as_ptr()).cwd_len = cwd.c_offset_from(entry)
                             as ::core::ffi::c_long as uint32_t;
                         (*phar_globals.as_ptr()).cwd = _estrndup(
                             entry,
@@ -2424,11 +2425,11 @@ pub fn zim_Phar_webPhar(
                     }
                     pt = _estrndup(
                         testit,
-                        (pt.offset_from(testit) as ::core::ffi::c_long as size_t)
+                        (pt.c_offset_from(testit) as ::core::ffi::c_long as size_t)
                             .wrapping_add(
                                 fname_len
                                     .wrapping_sub(
-                                        basename.offset_from(fname) as ::core::ffi::c_long as size_t,
+                                        basename.c_offset_from(fname) as ::core::ffi::c_long as size_t,
                                     ),
                             ),
                     );
@@ -2452,11 +2453,11 @@ pub fn zim_Phar_webPhar(
             entry_len = strlen(path_info);
             entry_len = entry_len
                 .wrapping_sub(
-                    (pt.offset_from(path_info) as ::core::ffi::c_long as size_t)
+                    (pt.c_offset_from(path_info) as ::core::ffi::c_long as size_t)
                         .wrapping_add(
                             fname_len
                                 .wrapping_sub(
-                                    basename.offset_from(fname) as ::core::ffi::c_long as size_t,
+                                    basename.c_offset_from(fname) as ::core::ffi::c_long as size_t,
                                 ),
                         ),
                 );
@@ -2465,18 +2466,18 @@ pub fn zim_Phar_webPhar(
                     .offset(
                         fname_len
                             .wrapping_sub(
-                                basename.offset_from(fname) as ::core::ffi::c_long as size_t,
+                                basename.c_offset_from(fname) as ::core::ffi::c_long as size_t,
                             ) as isize,
                     ),
                 entry_len,
             );
             pt = _estrndup(
                 path_info,
-                (pt.offset_from(path_info) as ::core::ffi::c_long as size_t)
+                (pt.c_offset_from(path_info) as ::core::ffi::c_long as size_t)
                     .wrapping_add(
                         fname_len
                             .wrapping_sub(
-                                basename.offset_from(fname) as ::core::ffi::c_long as size_t,
+                                basename.c_offset_from(fname) as ::core::ffi::c_long as size_t,
                             ),
                     ),
             );
@@ -2687,7 +2688,7 @@ pub fn zim_Phar_webPhar(
                             .offset(
                                 fname_len
                                     .wrapping_sub(
-                                        basename.offset_from(fname) as ::core::ffi::c_long as size_t,
+                                        basename.c_offset_from(fname) as ::core::ffi::c_long as size_t,
                                     ) as isize,
                             );
                         sa = *tmp;
@@ -9569,7 +9570,7 @@ fn phar_extract_file(
             .offset(
                 dest_len
                     .wrapping_add(
-                        slash.offset_from(filename) as ::core::ffi::c_long as size_t,
+                        slash.c_offset_from(filename) as ::core::ffi::c_long as size_t,
                     )
                     .wrapping_add(1 as size_t) as isize,
             ) = '\0' as i32 as ::core::ffi::c_char;
@@ -9629,7 +9630,7 @@ fn phar_extract_file(
             .offset(
                 dest_len
                     .wrapping_add(
-                        slash.offset_from(filename) as ::core::ffi::c_long as size_t,
+                        slash.c_offset_from(filename) as ::core::ffi::c_long as size_t,
                     )
                     .wrapping_add(1 as size_t) as isize,
             ) = '/' as i32 as ::core::ffi::c_char;

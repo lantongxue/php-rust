@@ -2210,7 +2210,7 @@ pub static numDefaultEncodings: ::core::ffi::c_int = (::core::mem::size_of::<[en
 pub fn whiteSpace_replace(mut str: *mut xmlChar) {
     unsafe {
     let len = strlen(str as *const ::core::ffi::c_char);
-    crate::soap_core::whitespace_replace(::core::slice::from_raw_parts_mut(
+    crate::soap_core::whitespace_replace(php_zend_helpers::c_slice_mut(
         str, len,
     ));
     }
@@ -2219,7 +2219,7 @@ pub fn whiteSpace_collapse(mut str: *mut xmlChar) {
     unsafe {
     let len = strlen(str as *const ::core::ffi::c_char);
     let new_len = crate::soap_core::whitespace_collapse(
-        ::core::slice::from_raw_parts_mut(str, len),
+        php_zend_helpers::c_slice_mut(str, len),
     );
     *str.offset(new_len as isize) = 0 as xmlChar;
     }
@@ -5225,7 +5225,7 @@ fn to_zval_object_ex(
                             {
                                 master_to_zval(&raw mut data_0, (*attr).encode, dummy);
                             } else {
-                                (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                                (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
                                 xmlFreeNode(dummy);
                                 _zend_bailout(
                                     b"/home/hatch/workspace/php-src/ext/soap/php_encoding.c\0"
@@ -5233,7 +5233,7 @@ fn to_zval_object_ex(
                                     1564 as uint32_t,
                                 );
                             }
-                            (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                            (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
                             xmlFreeNode(dummy);
                             set_zval_property(ret, (*attr).name, &raw mut data_0);
                         }

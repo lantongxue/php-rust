@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memset};
 
 pub type size_t = usize;
@@ -53,11 +54,11 @@ pub fn lzf_compress(
                     & (HSIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint) as isize,
             );
         ref_0 = (in_data as *const u8_0).offset(*hslot as isize);
-        *hslot = ip.offset_from(in_data as *const u8_0) as ::core::ffi::c_long
+        *hslot = ip.c_offset_from(in_data as *const u8_0) as ::core::ffi::c_long
             as LZF_HSLOT;
         if true && ref_0 < ip
             && {
-                off = (ip.offset_from(ref_0) as ::core::ffi::c_long
+                off = (ip.c_offset_from(ref_0) as ::core::ffi::c_long
                     - 1 as ::core::ffi::c_long) as ::core::ffi::c_ulong;
                 off < LZF_MAX_OFF as ::core::ffi::c_ulong
             } && ref_0 > in_data as *mut u8_0 as *const u8_0
@@ -67,7 +68,7 @@ pub fn lzf_compress(
                 == *(ip as *mut u16_0) as ::core::ffi::c_int
         {
             let mut len: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
-            let mut maxlen: ::core::ffi::c_uint = (in_end.offset_from(ip)
+            let mut maxlen: ::core::ffi::c_uint = (in_end.c_offset_from(ip)
                 as ::core::ffi::c_long - len as ::core::ffi::c_long)
                 as ::core::ffi::c_uint;
             maxlen = if maxlen > LZF_MAX_REF as ::core::ffi::c_uint {
@@ -270,14 +271,14 @@ pub fn lzf_compress(
             htab[(hval.wrapping_mul(0x1e35a7bd as ::core::ffi::c_uint)
                 >> 32 as ::core::ffi::c_int - HLOG - 8 as ::core::ffi::c_int
                 & (HSIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint) as usize] = ip
-                .offset_from(in_data as *const u8_0) as ::core::ffi::c_long as LZF_HSLOT;
+                .c_offset_from(in_data as *const u8_0) as ::core::ffi::c_long as LZF_HSLOT;
             ip = ip.offset(1);
             hval = hval << 8 as ::core::ffi::c_int
                 | *ip.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint;
             htab[(hval.wrapping_mul(0x1e35a7bd as ::core::ffi::c_uint)
                 >> 32 as ::core::ffi::c_int - HLOG - 8 as ::core::ffi::c_int
                 & (HSIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint) as usize] = ip
-                .offset_from(in_data as *const u8_0) as ::core::ffi::c_long as LZF_HSLOT;
+                .c_offset_from(in_data as *const u8_0) as ::core::ffi::c_long as LZF_HSLOT;
             ip = ip.offset(1);
         } else {
             if ((op >= out_end) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -324,7 +325,7 @@ pub fn lzf_compress(
     *op.offset((-lit - 1 as ::core::ffi::c_int) as isize) = (lit
         - 1 as ::core::ffi::c_int) as u8_0;
     op = op.offset(-((php_zend_type_core::value_is_zero(lit)) as ::core::ffi::c_int as isize));
-    return op.offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
+    return op.c_offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
         as ::core::ffi::c_uint;
     }
 }

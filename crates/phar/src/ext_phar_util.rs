@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
@@ -594,7 +595,7 @@ fn phar_get_link_location(
     if php_zend_type_core::ptr_is_present(p.is_null()) {
         let mut new_name: *mut zend_string = zend_string_init(
             &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char,
-            p.offset_from(&raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char)
+            p.c_offset_from(&raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t,
             false_0 != 0,
         ) as *mut zend_string;
@@ -4284,7 +4285,7 @@ pub fn phar_add_virtual_dirs(
         if php_zend_type_core::ptr_is_absent(s.is_null()) {
             break;
         }
-        filename_len = s.offset_from(filename) as ::core::ffi::c_long as size_t;
+        filename_len = s.c_offset_from(filename) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::value_is_zero(filename_len) {
             break;
         }
@@ -4520,7 +4521,7 @@ fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_data) {
     (*phar).fname = _estrndup((*phar).fname, (*phar).fname_len as size_t);
     (*phar).ext = (*phar)
         .fname
-        .offset((*phar).ext.offset_from(fname) as ::core::ffi::c_long as isize);
+        .offset((*phar).ext.c_offset_from(fname) as ::core::ffi::c_long as isize);
     if php_zend_type_core::ptr_is_present((*phar).alias.is_null()) {
         (*phar).alias = _estrndup((*phar).alias, (*phar).alias_len as size_t);
     }

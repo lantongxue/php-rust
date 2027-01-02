@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::phpdbg::phpdbg_globals;
 use crate::phpdbg_prompt::phpdbg_prompt_commands;
 use php_zend_core::zend_alloc::_efree;
@@ -541,7 +542,7 @@ fn pretty_print(mut text: *const ::core::ffi::c_char) {
         p = p.wrapping_offset(1);
     }
     size = (size as ::core::ffi::c_long
-        + (p.offset_from(text) as ::core::ffi::c_long + 1 as ::core::ffi::c_long))
+        + (p.c_offset_from(text) as ::core::ffi::c_long + 1 as ::core::ffi::c_long))
         as uint32_t;
     new = (if false {
         if size <= 8 as uint32_t {
@@ -689,12 +690,12 @@ fn pretty_print(mut text: *const ::core::ffi::c_char) {
     let fresh5 = q;
     q = q.wrapping_offset(1);
     *fresh5 = '\0' as i32 as ::core::ffi::c_char;
-    if q.offset_from(new) as ::core::ffi::c_long > size as ::core::ffi::c_long {
+    if q.c_offset_from(new) as ::core::ffi::c_long > size as ::core::ffi::c_long {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Output overrun of %u bytes\0" as *const u8 as *const ::core::ffi::c_char,
-            (q.offset_from(new) as ::core::ffi::c_long - size as ::core::ffi::c_long)
+            (q.c_offset_from(new) as ::core::ffi::c_long - size as ::core::ffi::c_long)
                 as uint32_t,
         );
     }

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_soap_php_encoding::get_conversion;
 use crate::ext_soap_php_encoding::master_to_xml;
 use crate::ext_soap_php_encoding::master_to_zval;
@@ -4232,7 +4233,7 @@ pub fn zim_SoapServer___construct(
                 cache_wsdl,
             );
         } else {
-            (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+            (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
             xmlCharEncCloseFunc((*service).encoding as *mut xmlCharEncodingHandler);
             (*service).encoding = ::core::ptr::null_mut::<xmlCharEncodingHandler>();
             _zend_bailout(
@@ -4241,7 +4242,7 @@ pub fn zim_SoapServer___construct(
                 1024 as uint32_t,
             );
         }
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         if php_zend_type_core::ptr_is_absent((*service).uri.is_null()) {
             if !(*(*service).sdl).target_ns.is_null() {
                 (*service).uri = _estrdup((*(*service).sdl).target_ns);
@@ -4257,10 +4258,10 @@ pub fn zim_SoapServer___construct(
     }
     let mut server_obj: *mut soap_server_object = soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object));
     (*server_obj).service = service;
-    (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-    (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-    (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-    (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+    (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+    (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+    (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+    (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
     }
 }
 pub fn zim_SoapServer_setPersistence(
@@ -4881,10 +4882,10 @@ pub fn zim_SoapServer_handle(
             b"Cannot fetch SoapServer object\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-        (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-        (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-        (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+        (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+        (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+        (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+        (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
         return;
     }
     (*soap_globals.as_ptr()).soap_version = (*service).version;
@@ -4962,10 +4963,10 @@ pub fn zim_SoapServer_handle(
                     ::core::ptr::null_mut::<zend_string>(),
                 );
             }
-            (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-            (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-            (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-            (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+            (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+            (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+            (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+            (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
             return;
         } else {
             soap_server_fault_en(
@@ -5088,11 +5089,11 @@ pub fn zim_SoapServer_handle(
                                 b"Can't uncompress compressed request\0" as *const u8
                                     as *const ::core::ffi::c_char,
                             );
-                            (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-                            (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
+                            (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+                            (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
                             (*soap_globals.as_ptr()).error_object.value.obj = _old_error_object
                                 as *mut zend_object;
-                            (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+                            (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
                             return;
                         }
                     } else {
@@ -5104,11 +5105,11 @@ pub fn zim_SoapServer_handle(
                             &raw mut (*(*encoding).value.str_0).val
                                 as *mut ::core::ffi::c_char,
                         );
-                        (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-                        (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
+                        (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+                        (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
                         (*soap_globals.as_ptr()).error_object.value.obj = _old_error_object
                             as *mut zend_object;
-                        (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+                        (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
                         return;
                     }
                 }
@@ -5133,10 +5134,10 @@ pub fn zim_SoapServer_handle(
                 php_stream_filter_remove(zf, true);
             }
         } else {
-            (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-            (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-            (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-            (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+            (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+            (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+            (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+            (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
             return;
         }
     } else {
@@ -5219,7 +5220,7 @@ pub fn zim_SoapServer_handle(
             &raw mut soap_headers,
         );
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         xmlFreeDoc(doc_request);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
@@ -5227,7 +5228,7 @@ pub fn zim_SoapServer_handle(
             1449 as uint32_t,
         );
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
     xmlFreeDoc(doc_request);
     retval.u1.type_info = IS_NULL as uint32_t;
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
@@ -6020,10 +6021,10 @@ pub fn zim_SoapServer_handle(
         _efree(params as *mut ::core::ffi::c_void);
     }
     zval_ptr_dtor_str(&raw mut function_name);
-    (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-    (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-    (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-    (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+    (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+    (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+    (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+    (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
     }
 }
 pub fn zim_SoapServer_fault(
@@ -6087,10 +6088,10 @@ pub fn zim_SoapServer_fault(
             b"Cannot fetch SoapServer object\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-        (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-        (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-        (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
+        (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+        (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+        (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+        (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
         return;
     }
     old_encoding = (*soap_globals.as_ptr()).encoding;
@@ -6592,8 +6593,8 @@ fn soap_real_error_handler(
                 _efree(_old_http_status_line as *mut ::core::ffi::c_void);
             }
         } else {
-            (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-            (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
+            (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
+            (*compiler_globals.as_ptr()).in_compilation = php_zend_helpers::c_read_volatile(_old_in_compilation_ptr);
             (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
                 as *mut _zend_execute_data;
             if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).sapi_headers.http_status_line.is_null()) {
@@ -6605,7 +6606,7 @@ fn soap_real_error_handler(
             (*sapi_globals.as_ptr()).sapi_headers.http_status_line = _old_http_status_line;
             (*sapi_globals.as_ptr()).sapi_headers.http_response_code = _old_http_response_code;
         }
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         (*core_globals.as_ptr()).display_errors = old as uint8_t;
         if php_zend_type_core::value_is_nonzero(fault_0) {
             soap_server_fault_ex(
@@ -7362,8 +7363,8 @@ pub fn zim_SoapClient___construct(
             }
         }
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-        (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
+        (*compiler_globals.as_ptr()).in_compilation = php_zend_helpers::c_read_volatile(_old_in_compilation_ptr);
         (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
             as *mut _zend_execute_data;
         if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
@@ -7372,13 +7373,13 @@ pub fn zim_SoapClient___construct(
                 soap_fault_class_entry.get(),
             )
         {
-            ::core::ptr::write_volatile(_bailout_ptr, true_0 != 0);
+            php_zend_helpers::c_write_volatile(_bailout_ptr, true_0 != 0);
         }
-        if ::core::ptr::read_volatile(_old_stack_top_ptr) != (*executor_globals.as_ptr()).vm_stack_top {
+        if php_zend_helpers::c_read_volatile(_old_stack_top_ptr) != (*executor_globals.as_ptr()).vm_stack_top {
             while php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).vm_stack).prev.is_null())
-                && ((::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char)
+                && ((php_zend_helpers::c_read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char)
                     < (*executor_globals.as_ptr()).vm_stack as *mut ::core::ffi::c_char
-                    || ::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char
+                    || php_zend_helpers::c_read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char
                         > (*(*executor_globals.as_ptr()).vm_stack).end as *mut ::core::ffi::c_char)
             {
                 let mut tmp_0: zend_vm_stack = (*(*executor_globals.as_ptr()).vm_stack).prev;
@@ -7386,15 +7387,15 @@ pub fn zim_SoapClient___construct(
                 (*executor_globals.as_ptr()).vm_stack = tmp_0;
                 (*executor_globals.as_ptr()).vm_stack_end = (*tmp_0).end;
             }
-            (*(*executor_globals.as_ptr()).vm_stack).top = ::core::ptr::read_volatile(_old_stack_top_ptr);
+            (*(*executor_globals.as_ptr()).vm_stack).top = php_zend_helpers::c_read_volatile(_old_stack_top_ptr);
         }
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-    (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-    (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-    (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-    (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
-    if ::core::ptr::read_volatile(_bailout_ptr) {
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
+    (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+    (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+    (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+    (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
+    if php_zend_helpers::c_read_volatile(_bailout_ptr) {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7580,10 +7581,10 @@ fn do_request(
             }
         }
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         _bailout = true_0 != 0;
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
     zval_ptr_dtor(
         (&raw mut params as *mut zval).offset(2 as ::core::ffi::c_int as isize)
             as *mut zval,
@@ -7597,7 +7598,7 @@ fn do_request(
             as *mut zval,
     );
     xmlFree.expect("non-null function pointer")(buf as *mut ::core::ffi::c_void);
-    if ::core::ptr::read_volatile(_bailout_ptr) {
+    if php_zend_helpers::c_read_volatile(_bailout_ptr) {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8091,8 +8092,8 @@ fn do_soap_call(
             );
         }
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-        (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
+        (*compiler_globals.as_ptr()).in_compilation = php_zend_helpers::c_read_volatile(_old_in_compilation_ptr);
         (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
             as *mut _zend_execute_data;
         if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
@@ -8101,13 +8102,13 @@ fn do_soap_call(
                 soap_fault_class_entry.get(),
             )
         {
-            ::core::ptr::write_volatile(_bailout_ptr, true_0 != 0);
+            php_zend_helpers::c_write_volatile(_bailout_ptr, true_0 != 0);
         }
-        if ::core::ptr::read_volatile(_old_stack_top_ptr) != (*executor_globals.as_ptr()).vm_stack_top {
+        if php_zend_helpers::c_read_volatile(_old_stack_top_ptr) != (*executor_globals.as_ptr()).vm_stack_top {
             while php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).vm_stack).prev.is_null())
-                && ((::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char)
+                && ((php_zend_helpers::c_read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char)
                     < (*executor_globals.as_ptr()).vm_stack as *mut ::core::ffi::c_char
-                    || ::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char
+                    || php_zend_helpers::c_read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char
                         > (*(*executor_globals.as_ptr()).vm_stack).end as *mut ::core::ffi::c_char)
             {
                 let mut tmp_0: zend_vm_stack = (*(*executor_globals.as_ptr()).vm_stack).prev;
@@ -8115,15 +8116,15 @@ fn do_soap_call(
                 (*executor_globals.as_ptr()).vm_stack = tmp_0;
                 (*executor_globals.as_ptr()).vm_stack_end = (*tmp_0).end;
             }
-            (*(*executor_globals.as_ptr()).vm_stack).top = ::core::ptr::read_volatile(_old_stack_top_ptr);
+            (*(*executor_globals.as_ptr()).vm_stack).top = php_zend_helpers::c_read_volatile(_old_stack_top_ptr);
         }
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-    (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
-    (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
-    (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
-    (*soap_globals.as_ptr()).soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
-    if ::core::ptr::read_volatile(_bailout_ptr) {
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
+    (*soap_globals.as_ptr()).use_soap_error_handler = php_zend_helpers::c_read_volatile(_old_handler_ptr);
+    (*soap_globals.as_ptr()).error_code = php_zend_helpers::c_read_volatile(_old_error_code_ptr);
+    (*soap_globals.as_ptr()).error_object.value.obj = php_zend_helpers::c_read_volatile(_old_error_object_ptr) as *mut zend_object;
+    (*soap_globals.as_ptr()).soap_version = php_zend_helpers::c_read_volatile(_old_soap_version_ptr);
+    if php_zend_helpers::c_read_volatile(_bailout_ptr) {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -11927,7 +11928,7 @@ fn serialize_response_call(
         }
         encode_finish();
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         xmlFreeDoc(doc);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
@@ -11935,7 +11936,7 @@ fn serialize_response_call(
             4018 as uint32_t,
         );
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
     if php_zend_type_core::ptr_is_present(function.is_null()) && php_zend_type_core::ptr_is_absent((*function).responseName.is_null())
         && php_zend_type_core::ptr_is_absent((*body).children.is_null()) && php_zend_type_core::ptr_is_absent(head.is_null())
     {
@@ -12365,7 +12366,7 @@ fn serialize_function_call(
         }
         encode_finish();
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         xmlFreeDoc(doc as xmlDocPtr);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
@@ -12373,7 +12374,7 @@ fn serialize_function_call(
             4224 as uint32_t,
         );
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
     return doc as xmlDocPtr;
     }
 }
@@ -13161,7 +13162,7 @@ fn type_to_string(
                     if php_zend_type_core::ptr_is_absent(end.is_null()) {
                         len = strlen((*ext).val);
                     } else {
-                        len = end.offset_from((*ext).val) as ::core::ffi::c_long
+                        len = end.c_offset_from((*ext).val) as ::core::ffi::c_long
                             as size_t;
                     }
                     if php_zend_type_core::value_is_zero(len) {

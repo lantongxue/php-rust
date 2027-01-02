@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::__zend_malloc;
@@ -1319,7 +1320,7 @@ fn php_array_key_compare_string_case_unstable_i(
         l1 = (&raw mut buf1 as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(s1) as ::core::ffi::c_long as size_t;
+            .c_offset_from(s1) as ::core::ffi::c_long as size_t;
     }
     if php_zend_type_core::ptr_is_present((*s).key.is_null()) {
         s2 = &raw mut (*(*s).key).val as *mut ::core::ffi::c_char;
@@ -1334,7 +1335,7 @@ fn php_array_key_compare_string_case_unstable_i(
         l2 = (&raw mut buf2 as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(s2) as ::core::ffi::c_long as size_t;
+            .c_offset_from(s2) as ::core::ffi::c_long as size_t;
     }
     return zend_binary_strcasecmp(s1, l1, s2, l2);
     }
@@ -1364,7 +1365,7 @@ fn php_array_key_compare_string_unstable_i(
         l1 = (&raw mut buf1 as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(s1) as ::core::ffi::c_long as size_t;
+            .c_offset_from(s1) as ::core::ffi::c_long as size_t;
     }
     if php_zend_type_core::ptr_is_present((*s).key.is_null()) {
         s2 = &raw mut (*(*s).key).val as *mut ::core::ffi::c_char;
@@ -1379,7 +1380,7 @@ fn php_array_key_compare_string_unstable_i(
         l2 = (&raw mut buf2 as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(s2) as ::core::ffi::c_long as size_t;
+            .c_offset_from(s2) as ::core::ffi::c_long as size_t;
     }
     return zend_binary_strcmp(s1, l1, s2, l2);
     }
@@ -1409,7 +1410,7 @@ fn php_array_key_compare_string_natural_general(
         l1 = (&raw mut buf1 as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(s1) as ::core::ffi::c_long as size_t;
+            .c_offset_from(s1) as ::core::ffi::c_long as size_t;
     }
     if php_zend_type_core::ptr_is_present((*s).key.is_null()) {
         s2 = &raw mut (*(*s).key).val as *mut ::core::ffi::c_char;
@@ -1424,7 +1425,7 @@ fn php_array_key_compare_string_natural_general(
         l2 = (&raw mut buf2 as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(s2) as ::core::ffi::c_long as size_t;
+            .c_offset_from(s2) as ::core::ffi::c_long as size_t;
     }
     return strnatcmp_ex(s1, l1, s2, l2, php_zend_type_core::value_is_nonzero(fold_case));
     }
@@ -14625,7 +14626,7 @@ pub fn zif_array_slice(
             (*__fill_ht).nInternalPointer = 0 as uint32_t;
         } else {
             let mut n: zend_long = 0 as zend_long;
-            let mut idx: zend_long = zv.offset_from((*ht).c2rust_unnamed.arPacked) as zend_long;
+            let mut idx: zend_long = zv.c_offset_from((*ht).c2rust_unnamed.arPacked) as zend_long;
             while zv != end {
                 if !((php_zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
                 {

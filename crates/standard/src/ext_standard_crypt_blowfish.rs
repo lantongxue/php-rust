@@ -35,11 +35,11 @@ pub fn php_crypt_blowfish_rn(
     while *setting.add(setting_len) != 0 {
         setting_len += 1;
     }
-    let key = ::core::slice::from_raw_parts(key.cast::<u8>(), key_len);
-    let setting = ::core::slice::from_raw_parts(setting.cast::<u8>(), setting_len);
+    let key = php_zend_helpers::c_slice(key.cast::<u8>(), key_len);
+    let setting = php_zend_helpers::c_slice(setting.cast::<u8>(), setting_len);
     match crate::crypt_core::blowfish_crypt(key, setting) {
         Some(out) => {
-            ::core::ptr::copy_nonoverlapping(
+            php_zend_helpers::c_copy_nonoverlapping(
                 out.as_ptr().cast::<::core::ffi::c_char>(),
                 output,
                 out.len(),

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_alloc::_estrndup;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_disable_entity_loader;
@@ -821,7 +822,7 @@ pub fn parse_namespace(
     if php_zend_type_core::ptr_is_present(found.is_null()) && found != inval as *const ::core::ffi::c_char {
         *namespace = _estrndup(
             inval as *const ::core::ffi::c_char,
-            found.offset_from(inval as *const ::core::ffi::c_char) as ::core::ffi::c_long
+            found.c_offset_from(inval as *const ::core::ffi::c_char) as ::core::ffi::c_long
                 as size_t,
         );
         found = found.offset(1);

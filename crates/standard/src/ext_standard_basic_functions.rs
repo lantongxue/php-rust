@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{environ};
 use php_zend_core::sapi_globals::sapi_globals;
@@ -3178,7 +3179,7 @@ pub fn zif_ip2long(
         }
         return;
     }
-    let addr_slice = ::core::slice::from_raw_parts(addr as *const u8, addr_len);
+    let addr_slice = php_zend_helpers::c_slice(addr as *const u8, addr_len);
     let parsed = crate::net_core::ipv4_to_long(addr_slice);
     if php_zend_type_core::value_is_zero(addr_len) || parsed.is_none() {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -3264,7 +3265,7 @@ pub fn zif_long2ip(
     ip = sip as zend_ulong;
     crate::net_core::long_to_ipv4(
         ip as u64,
-        ::core::slice::from_raw_parts_mut(&raw mut str as *mut u8, 40),
+        php_zend_helpers::c_slice_mut(&raw mut str as *mut u8, 40),
     );
     let mut _s: *const ::core::ffi::c_char = &raw mut str as *mut ::core::ffi::c_char;
     let mut __z_0: *mut zval = return_value;
@@ -3533,7 +3534,7 @@ pub fn zif_putenv(
     if php_zend_type_core::ptr_is_present(p.is_null()) {
         pe.key = zend_string_init(
             setting,
-            p.offset_from(setting) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(setting) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
     } else {

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_soap_php_encoding::sdl_guess_convert_xml;
 use crate::ext_soap_php_encoding::sdl_guess_convert_zval;
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -1368,7 +1369,7 @@ pub extern "C" fn sdl_set_uri_credentials(
     }
     s = strchr(s.offset(3 as ::core::ffi::c_int as isize), '/' as i32);
     l1 = if php_zend_type_core::ptr_is_present(s.is_null()) {
-        s.offset_from((*(*ctx).sdl).source) as ::core::ffi::c_long as size_t
+        s.c_offset_from((*(*ctx).sdl).source) as ::core::ffi::c_long as size_t
     } else {
         strlen((*(*ctx).sdl).source)
     };
@@ -1378,7 +1379,7 @@ pub extern "C" fn sdl_set_uri_credentials(
     }
     s = strchr(s.offset(3 as ::core::ffi::c_int as isize), '/' as i32);
     l2 = if php_zend_type_core::ptr_is_present(s.is_null()) {
-        s.offset_from(uri) as ::core::ffi::c_long as size_t
+        s.c_offset_from(uri) as ::core::ffi::c_long as size_t
     } else {
         strlen(uri)
     };
@@ -1502,7 +1503,7 @@ pub extern "C" fn sdl_set_uri_credentials(
                             (*(*header).value.str_0)
                                 .len
                                 .wrapping_sub(
-                                    rest.offset_from(s) as ::core::ffi::c_long as size_t,
+                                    rest.c_offset_from(s) as ::core::ffi::c_long as size_t,
                                 ),
                             false,
                         ) as *mut zend_string;
@@ -1514,7 +1515,7 @@ pub extern "C" fn sdl_set_uri_credentials(
                             &raw mut (*(*header).value.str_0).val
                                 as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                             s
-                                .offset_from(
+                                .c_offset_from(
                                     &raw mut (*(*header).value.str_0).val
                                         as *mut ::core::ffi::c_char,
                                 ) as ::core::ffi::c_long as size_t,
@@ -1524,7 +1525,7 @@ pub extern "C" fn sdl_set_uri_credentials(
                                 as *mut ::core::ffi::c_char)
                                 .offset(
                                     s
-                                        .offset_from(
+                                        .c_offset_from(
                                             &raw mut (*(*header).value.str_0).val
                                                 as *mut ::core::ffi::c_char,
                                         ) as ::core::ffi::c_long as isize,
@@ -1534,7 +1535,7 @@ pub extern "C" fn sdl_set_uri_credentials(
                                 .len
                                 .wrapping_sub(
                                     rest
-                                        .offset_from(
+                                        .c_offset_from(
                                             &raw mut (*(*header).value.str_0).val
                                                 as *mut ::core::ffi::c_char,
                                         ) as ::core::ffi::c_long as size_t,
@@ -1736,7 +1737,7 @@ fn load_wsdl_ex(
                             true_0 != 0,
                         );
                     } else {
-                        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
                         xmlFree
                             .expect(
                                 "non-null function pointer",
@@ -1747,7 +1748,7 @@ fn load_wsdl_ex(
                             376 as uint32_t,
                         );
                     }
-                    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
                     xmlFree
                         .expect(
                             "non-null function pointer",
@@ -5904,7 +5905,7 @@ fn load_wsdl(
             );
         }
     } else {
-        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
         zend_hash_destroy(&raw mut ctx.docs);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/php_sdl.c\0" as *const u8
@@ -5912,7 +5913,7 @@ fn load_wsdl(
             1148 as uint32_t,
         );
     }
-    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = php_zend_helpers::c_read_volatile(__orig_bailout_ptr);
     zend_hash_destroy(&raw mut ctx.messages);
     zend_hash_destroy(&raw mut ctx.bindings);
     zend_hash_destroy(&raw mut ctx.portTypes);

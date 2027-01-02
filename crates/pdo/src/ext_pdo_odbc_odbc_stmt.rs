@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_pdo_pdo_dbh::php_pdo_stmt_valid_db_obj_handle;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -2033,7 +2034,7 @@ fn odbc_stmt_param_hook(
                                     .offset((*P).len as isize);
                                 (*P).len = 0 as SQLINTEGER;
                                 loop {
-                                    amount = end.offset_from(ptr) as ::core::ffi::c_long
+                                    amount = end.c_offset_from(ptr) as ::core::ffi::c_long
                                         as ::core::ffi::c_int;
                                     if amount == 0 as ::core::ffi::c_int {
                                         break;

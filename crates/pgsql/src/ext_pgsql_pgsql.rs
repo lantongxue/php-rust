@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_ini::display_link_numbers;
 use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -1848,7 +1849,7 @@ fn _php_pgsql_identifier_is_escaped(
     mut len: size_t,
 ) -> bool {
     unsafe {
-    crate::pgsql_core::identifier_is_escaped(::core::slice::from_raw_parts(
+    crate::pgsql_core::identifier_is_escaped(php_zend_helpers::c_slice(
         identifier as *const u8,
         len,
     ))
@@ -9765,7 +9766,7 @@ pub fn zif_pg_lo_open(
         return;
     }
     pgsql = (*link).conn;
-    match crate::pgsql_core::lo_mode(::core::slice::from_raw_parts(
+    match crate::pgsql_core::lo_mode(php_zend_helpers::c_slice(
         &raw const (*mode).val as *const u8,
         (*mode).len,
     )) {
@@ -10413,7 +10414,7 @@ pub fn zif_pg_lo_read_all(
     }
     tbytes = 0 as ::core::ffi::c_int;
     loop {
-        ::core::ptr::write_volatile(
+        php_zend_helpers::c_write_volatile(
             &mut nbytes as *mut ::core::ffi::c_int,
             lo_read(
                 (*pgsql).conn,
@@ -20206,7 +20207,7 @@ fn build_tablename(
         (*table).len,
     ) as *const ::core::ffi::c_char;
     let mut len: size_t = if php_zend_type_core::ptr_is_present(dot.is_null()) {
-        dot.offset_from(&raw const (*table).val as *const ::core::ffi::c_char)
+        dot.c_offset_from(&raw const (*table).val as *const ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t
     } else {
         (*table).len

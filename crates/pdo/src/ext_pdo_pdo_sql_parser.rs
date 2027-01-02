@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 unsafe extern "C" {
     safe fn pdo_raise_impl_error(
         dbh: *mut pdo_dbh_t,
@@ -575,7 +576,7 @@ fn default_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
     (*s).tok = cursor;
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if ((*s).end.offset_from(cursor) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if ((*s).end.c_offset_from(cursor) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         if (*s).end.offset(-(1 as ::core::ffi::c_int as isize)) <= cursor {
             (*s).cur = cursor;
             return 6 as ::core::ffi::c_int;
@@ -1018,7 +1019,7 @@ pub extern "C" fn pdo_parse_params(
         }
         if php_zend_type_core::ptr_is_present(custom_quote.pos.is_null()) {
             if t == PDO_PARSER_CUSTOM_QUOTE as ptrdiff_t
-                && custom_quote.len == s.cur.offset_from(s.tok) as ::core::ffi::c_long as size_t
+                && custom_quote.len == s.cur.c_offset_from(s.tok) as ::core::ffi::c_long as size_t
                 && strncmp(s.tok, custom_quote.pos, custom_quote.len) == 0
             {
                 custom_quote.pos = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1037,7 +1038,7 @@ pub extern "C" fn pdo_parse_params(
             }
         } else if t == PDO_PARSER_CUSTOM_QUOTE as ptrdiff_t {
             custom_quote.pos = s.tok;
-            custom_quote.len = s.cur.offset_from(s.tok) as ::core::ffi::c_long as size_t;
+            custom_quote.len = s.cur.c_offset_from(s.tok) as ::core::ffi::c_long as size_t;
             continue;
         } else {
             if !(t == PDO_PARSER_BIND as ptrdiff_t
@@ -1052,7 +1053,7 @@ pub extern "C" fn pdo_parse_params(
             {
                 continue;
             } else if t == PDO_PARSER_BIND as ptrdiff_t {
-                let mut len: ptrdiff_t = s.cur.offset_from(s.tok) as ptrdiff_t;
+                let mut len: ptrdiff_t = s.cur.c_offset_from(s.tok) as ptrdiff_t;
                 if (&raw mut (*inquery).val as *mut ::core::ffi::c_char)
                     < s.cur.offset(-(len as isize)) as *mut ::core::ffi::c_char
                     && *(*__ctype_b_loc())
@@ -1147,7 +1148,7 @@ pub extern "C" fn pdo_parse_params(
         );
         (*plc).next = ::core::ptr::null_mut::<placeholder>();
         (*plc).pos = s.tok;
-        (*plc).len = s.cur.offset_from(s.tok) as ::core::ffi::c_long as size_t;
+        (*plc).len = s.cur.c_offset_from(s.tok) as ::core::ffi::c_long as size_t;
         if t == PDO_PARSER_ESCAPED_QUESTION as ptrdiff_t {
             (*plc).bindno = PDO_PARSER_BINDNO_ESCAPED_CHAR;
             (*plc).quoted = (*zend_one_char_string.as_ptr())['?' as i32 as usize] as *mut zend_string;
@@ -1893,7 +1894,7 @@ pub extern "C" fn pdo_parse_params(
                             &raw mut (*inquery).val as *mut ::core::ffi::c_char;
                         plc = placeholders;
                         loop {
-                            t = (*plc).pos.offset_from(ptr) as ::core::ffi::c_long as ptrdiff_t;
+                            t = (*plc).pos.c_offset_from(ptr) as ::core::ffi::c_long as ptrdiff_t;
                             if php_zend_type_core::value_is_nonzero(t) {
                                 memcpy(
                                     newbuffer as *mut ::core::ffi::c_void,
@@ -1926,7 +1927,7 @@ pub extern "C" fn pdo_parse_params(
                         }
                         t = (&raw mut (*inquery).val as *mut ::core::ffi::c_char)
                             .offset((*inquery).len as isize)
-                            .offset_from(ptr) as ::core::ffi::c_long
+                            .c_offset_from(ptr) as ::core::ffi::c_long
                             as ptrdiff_t;
                         if php_zend_type_core::value_is_nonzero(t) {
                             memcpy(
@@ -1938,7 +1939,7 @@ pub extern "C" fn pdo_parse_params(
                         }
                         *newbuffer = '\0' as i32 as ::core::ffi::c_char;
                         (**outquery).len = newbuffer
-                            .offset_from(&raw mut (**outquery).val as *mut ::core::ffi::c_char)
+                            .c_offset_from(&raw mut (**outquery).val as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as size_t;
                         ret = 1 as ::core::ffi::c_int;

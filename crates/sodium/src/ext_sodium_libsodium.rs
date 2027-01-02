@@ -7050,7 +7050,7 @@ pub fn zif_sodium_pad(
         false,
     ) as *mut zend_string;
     if php_zend_type_core::value_is_positive(unpadded_len) {
-        ::core::ptr::write_volatile(&mut st as *mut size_t, 1 as size_t);
+        php_zend_helpers::c_write_volatile(&mut st as *mut size_t, 1 as size_t);
         i = 0 as size_t;
         k = unpadded_len;
         j = 0 as size_t;
@@ -7058,7 +7058,7 @@ pub fn zif_sodium_pad(
             *(&raw mut (*padded).val as *mut ::core::ffi::c_char).offset(j as isize) = *unpadded
                 .offset(i as isize);
             k = k.wrapping_sub(st);
-            ::core::ptr::write_volatile(
+            php_zend_helpers::c_write_volatile(
                 &mut st as *mut size_t,
                 !(((k as uint64_t >> 48 as ::core::ffi::c_int
                     | k as uint64_t >> 32 as ::core::ffi::c_int

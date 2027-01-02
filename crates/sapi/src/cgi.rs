@@ -435,7 +435,7 @@ pub fn sapi_cgi_send_headers(
         if (*CGI_GLOBALS.as_ptr()).rfc2616_headers
             && crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null())
         {
-            let line = std::ffi::CStr::from_ptr(
+            let line = php_zend_helpers::c_cstr_from_ptr(
                 (*sg).sapi_headers.http_status_line,
             )
             .to_bytes();
@@ -453,7 +453,7 @@ pub fn sapi_cgi_send_headers(
             let sp = if crate::zend_type_core::ptr_is_absent(status_line.is_null()) {
                 None
             } else {
-                let line = std::ffi::CStr::from_ptr(status_line).to_bytes();
+                let line = php_zend_helpers::c_cstr_from_ptr(status_line).to_bytes();
                 line.iter().position(|&b| b == b' ').filter(|&sp| {
                     sp >= 5
                         && line[..5].eq_ignore_ascii_case(b"HTTP/")
@@ -462,7 +462,7 @@ pub fn sapi_cgi_send_headers(
             if let Some(sp) = sp {
                 // slprintf(buf, sizeof(buf), "Status:%s", s)
                 let line =
-                    std::ffi::CStr::from_ptr(status_line).to_bytes();
+                    php_zend_helpers::c_cstr_from_ptr(status_line).to_bytes();
                 buf = b"Status:".to_vec();
                 buf.extend_from_slice(&line[sp..]);
                 buf.truncate(SAPI_CGI_MAX_HEADER_LENGTH - 1);
@@ -481,7 +481,7 @@ pub fn sapi_cgi_send_headers(
                 ) as *mut sapi_header_struct;
                 while crate::zend_type_core::ptr_is_present(h.is_null()) {
                     if (*h).header_len > 7
-                        && std::slice::from_raw_parts(
+                        && php_zend_helpers::c_slice(
                             (*h).header as *const u8,
                             7,
                         )
@@ -528,7 +528,7 @@ pub fn sapi_cgi_send_headers(
     while crate::zend_type_core::ptr_is_present(h.is_null()) {
         // prevent CRLFCRLF
         if crate::zend_type_core::value_is_positive((*h).header_len) {
-            let header = std::slice::from_raw_parts(
+            let header = php_zend_helpers::c_slice(
                 (*h).header as *const u8,
                 (*h).header_len,
             );
@@ -652,7 +652,7 @@ pub fn sapi_cgi_log_message(
         let request = (*sg).server_context
             as *mut crate::main_fastcgi::fcgi_request;
         if crate::zend_type_core::ptr_is_present(request.is_null()) {
-            let bytes = std::ffi::CStr::from_ptr(message).to_bytes();
+            let bytes = php_zend_helpers::c_cstr_from_ptr(message).to_bytes();
             let mut buf = bytes.to_vec();
             buf.push(b'\n');
             let ret = crate::main_fastcgi::fcgi_write(
@@ -669,7 +669,7 @@ pub fn sapi_cgi_log_message(
     }
     eprintln!(
         "{}",
-        std::ffi::CStr::from_ptr(message).to_string_lossy()
+        php_zend_helpers::c_cstr_from_ptr(message).to_string_lossy()
     );
     }
 }
@@ -690,7 +690,7 @@ fn cgi_import_environment_variables(
     let pg = crate::main_main::core_globals.as_ptr();
     let order = (*pg).variables_order;
     if crate::zend_type_core::ptr_is_present(order.is_null()) {
-        let order_bytes = std::ffi::CStr::from_ptr(order).to_bytes();
+        let order_bytes = php_zend_helpers::c_cstr_from_ptr(order).to_bytes();
         if order_bytes.contains(&b'E') || order_bytes.contains(&b'e') {
             let env_zval = (&raw mut (*pg).http_globals
                 as *mut crate::main_main::zval)
@@ -837,10 +837,10 @@ pub fn sapi_cgi_register_variables(
             libc::getenv(b"PATH_INFO\0".as_ptr() as *const c_char)
         };
         if crate::zend_type_core::ptr_is_present(path_info.is_null()) {
-            let pi = std::ffi::CStr::from_ptr(path_info).to_bytes();
+            let pi = php_zend_helpers::c_cstr_from_ptr(path_info).to_bytes();
             if crate::zend_type_core::ptr_is_present(script_name.is_null()) {
                 let sn =
-                    std::ffi::CStr::from_ptr(script_name).to_bytes();
+                    php_zend_helpers::c_cstr_from_ptr(script_name).to_bytes();
                 let mut v = sn.to_vec();
                 v.extend_from_slice(pi);
                 v
@@ -848,7 +848,7 @@ pub fn sapi_cgi_register_variables(
                 pi.to_vec()
             }
         } else if crate::zend_type_core::ptr_is_present(script_name.is_null()) {
-            std::ffi::CStr::from_ptr(script_name).to_bytes().to_vec()
+            php_zend_helpers::c_cstr_from_ptr(script_name).to_bytes().to_vec()
         } else {
             Vec::new()
         }
@@ -857,7 +857,7 @@ pub fn sapi_cgi_register_variables(
         if crate::zend_type_core::ptr_is_absent(uri.is_null()) {
             Vec::new()
         } else {
-            std::ffi::CStr::from_ptr(uri).to_bytes().to_vec()
+            php_zend_helpers::c_cstr_from_ptr(uri).to_bytes().to_vec()
         }
     };
     // input_filter(PARSE_SERVER=5, "PHP_SELF", ...) then
@@ -949,7 +949,7 @@ fn php_cgi_ini_activate_user_config(
                 return;
             }
             path_buf =
-                std::ffi::CStr::from_ptr(real).to_bytes().to_vec();
+                php_zend_helpers::c_cstr_from_ptr(real).to_bytes().to_vec();
             libc::free(real as *mut c_void);
         }
         let path_len = path_buf.len();
@@ -1028,7 +1028,7 @@ pub fn sapi_cgi_activate() -> c_int {
         };
         if crate::zend_type_core::ptr_is_present(server_name.is_null()) {
             let mut name =
-                std::ffi::CStr::from_ptr(server_name).to_bytes().to_vec();
+                php_zend_helpers::c_cstr_from_ptr(server_name).to_bytes().to_vec();
             name.make_ascii_lowercase();
             crate::main_php_ini::php_ini_activate_per_host_config(
                 name.as_ptr() as *const c_char,
@@ -1042,7 +1042,7 @@ pub fn sapi_cgi_activate() -> c_int {
             && *(*pg).user_ini_filename != 0)
     {
         // Prepare search path: dirname(path_translated) + '/'.
-        let pt = std::ffi::CStr::from_ptr(
+        let pt = php_zend_helpers::c_cstr_from_ptr(
             (*sg).request_info.path_translated,
         )
         .to_bytes()
@@ -1083,7 +1083,7 @@ pub fn sapi_cgi_activate() -> c_int {
             };
             if crate::zend_type_core::ptr_is_present(doc_root.is_null()) {
                 let mut dr =
-                    std::ffi::CStr::from_ptr(doc_root).to_bytes().to_vec();
+                    php_zend_helpers::c_cstr_from_ptr(doc_root).to_bytes().to_vec();
                 if dr.last() == Some(&b'/') {
                     dr.pop();
                 }
@@ -1130,7 +1130,7 @@ fn is_valid_path(path: *const c_char) -> bool {
     if crate::zend_type_core::ptr_is_absent(path.is_null()) {
         return false;
     }
-    let p = unsafe { std::ffi::CStr::from_ptr(path) }.to_bytes();
+    let p = unsafe { php_zend_helpers::c_cstr_from_ptr(path) }.to_bytes();
     let is_slash = |b: u8| b == b'/';
     if p.len() >= 2
         && p[0] == b'.'
@@ -1281,7 +1281,7 @@ pub fn init_request_info(
                 || crate::zend_type_core::ptr_is_absent(real_path.is_null()));
         if needs_fix {
             // Stat back through the '/'s for the base script.
-            let mut pt = std::ffi::CStr::from_ptr(script_path_translated)
+            let mut pt = php_zend_helpers::c_cstr_from_ptr(script_path_translated)
                 .to_bytes()
                 .to_vec();
             let len = pt.len();
@@ -1366,14 +1366,14 @@ pub fn init_request_info(
                             l -= 1;
                         }
                         let mut path_translated =
-                            std::slice::from_raw_parts(
+                            php_zend_helpers::c_slice(
                                 env_document_root as *const u8,
                                 l,
                             )
                             .to_vec();
                         if crate::zend_type_core::ptr_is_present(env_path_info.is_null()) {
                             path_translated.extend_from_slice(
-                                std::ffi::CStr::from_ptr(env_path_info)
+                                php_zend_helpers::c_cstr_from_ptr(env_path_info)
                                     .to_bytes(),
                             );
                         }
@@ -1396,7 +1396,7 @@ pub fn init_request_info(
                         let mut path_translated = pt[..ptlen].to_vec();
                         if crate::zend_type_core::ptr_is_present(env_path_info.is_null()) {
                             path_translated.extend_from_slice(
-                                std::ffi::CStr::from_ptr(env_path_info)
+                                php_zend_helpers::c_cstr_from_ptr(env_path_info)
                                     .to_bytes(),
                             );
                         }
@@ -1498,7 +1498,7 @@ pub fn init_request_info(
     if is_valid_path(script_path_translated) {
         // estrdup: the harness leaks per request like elsewhere.
         let dup = CString::new(
-            std::ffi::CStr::from_ptr(script_path_translated).to_bytes(),
+            php_zend_helpers::c_cstr_from_ptr(script_path_translated).to_bytes(),
         )
         .unwrap()
         .into_raw();
@@ -1581,7 +1581,7 @@ pub fn zif_apache_request_headers_cgi(
     }
     let mut env = environ;
     while crate::zend_type_core::ptr_is_present(env.is_null()) && crate::zend_type_core::ptr_is_present((*env).is_null()) {
-        let entry = std::ffi::CStr::from_ptr(*env).to_bytes();
+        let entry = php_zend_helpers::c_cstr_from_ptr(*env).to_bytes();
         env = env.add(1);
         let Some(eq) = entry.iter().position(|&b| b == b'=') else {
             continue;

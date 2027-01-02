@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_redis_library::redis_key_prefix;
 use crate::ext_redis_library::redis_key_prefix_zstr;
 use crate::ext_redis_library::redis_pack;
@@ -412,7 +413,7 @@ fn smart_string_append_unsigned_ex(
                 ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
             )
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
+            .c_offset_from(result) as ::core::ffi::c_long as size_t,
         persistent,
     );
     }
@@ -916,7 +917,7 @@ pub fn redis_cmd_cat_key_long(
     len = (&raw mut buf as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
         .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(key) as ::core::ffi::c_long as size_t;
+        .c_offset_from(key) as ::core::ffi::c_long as size_t;
     if php_zend_type_core::ptr_is_absent((*cmd).redis_sock.is_null()) {
         redis_cmd_cat_str(cmd, key, len);
         return true;
@@ -961,7 +962,7 @@ pub fn redis_cmd_cat_key_arrkey(
                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
             )
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(key) as ::core::ffi::c_long as size_t;
+            .c_offset_from(key) as ::core::ffi::c_long as size_t;
     } else {
         key = &raw mut (*str).val as *mut ::core::ffi::c_char;
         len = (*str).len;
@@ -1015,7 +1016,7 @@ pub extern "C" fn redis_cmd_cat_long(
     len = (&raw mut buf as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
         .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
+        .c_offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
     }
 }
@@ -1040,7 +1041,7 @@ pub fn redis_cmd_cat_ulong(
     len = (&raw mut buf as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
         .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
+        .c_offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
     }
 }
@@ -1059,7 +1060,7 @@ pub fn redis_cmd_cat_u64(mut cmd: *mut RedisCmd, mut u64: uint64_t) {
     len = (&raw mut buf as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
         .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
+        .c_offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
     }
 }
@@ -1087,7 +1088,7 @@ pub fn redis_cmd_cat_double(
     redis_cmd_cat_str(
         cmd,
         &raw mut buf as *mut ::core::ffi::c_char,
-        nul.offset_from(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        nul.c_offset_from(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             as size_t,
     );
     }
@@ -1246,7 +1247,7 @@ pub extern "C" fn redis_cmd_len(mut cmd: *mut RedisCmd) -> size_t {
         .s
         .len
         .wrapping_sub(
-            (*cmd).head.offset_from((*cmd).s.c) as ::core::ffi::c_long as size_t,
+            (*cmd).head.c_offset_from((*cmd).s.c) as ::core::ffi::c_long as size_t,
         );
     }
 }

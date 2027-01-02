@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::phpdbg::phpdbg_globals;
 use php_c2rust_main::main_streams::_php_stream_stat_path;
 use php_zend_core::zend_alloc::__zend_malloc;
@@ -4382,7 +4383,7 @@ fn phpdbg_find_breakpoint_param(
             {
                 return (*param).type_0 as ::core::ffi::c_uint
                     == STR_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
-                    || (*execute_data).opline.offset_from((*ops).opcodes) as zend_long
+                    || (*execute_data).opline.c_offset_from((*ops).opcodes) as zend_long
                         == (*param).num;
             }
         }
@@ -4438,7 +4439,7 @@ fn phpdbg_find_breakpoint_param(
                     {
                         return (*param).type_0 as ::core::ffi::c_uint
                             == METHOD_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
-                            || (*execute_data).opline.offset_from((*ops_0).opcodes)
+                            || (*execute_data).opline.c_offset_from((*ops_0).opcodes)
                                 as zend_long == (*param).num;
                     }
                 }

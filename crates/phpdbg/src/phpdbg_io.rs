@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::phpdbg::phpdbg_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_helpers::sys::{memchr, memcpy, memmove, read, write};
@@ -441,7 +442,7 @@ fn phpdbg_output_pager(
         p = memchr(
             p as *const ::core::ffi::c_void,
             '\n' as i32,
-            endp.offset_from(p) as ::core::ffi::c_long as size_t,
+            endp.c_offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(p.is_null()) {
             break;
@@ -456,13 +457,13 @@ fn phpdbg_output_pager(
             + write(
                 fd,
                 ptr.offset(bytes as isize) as *const ::core::ffi::c_void,
-                (p.offset_from(ptr) as ::core::ffi::c_long
+                (p.c_offset_from(ptr) as ::core::ffi::c_long
                     - bytes as ::core::ffi::c_long) as size_t,
             )) as ::core::ffi::c_int;
         if memchr(
                 p as *const ::core::ffi::c_void,
                 '\n' as i32,
-                endp.offset_from(p) as ::core::ffi::c_long as size_t,
+                endp.c_offset_from(p) as ::core::ffi::c_long as size_t,
             )
             .is_null()
         {

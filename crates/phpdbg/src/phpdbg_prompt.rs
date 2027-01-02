@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_execute_API::zend_execute_ex;
 use php_zend_core::zend_compile::zend_compile_string;
 use php_zend_core::zend_compile::zend_compile_file;
@@ -2142,7 +2143,7 @@ pub fn phpdbg_do_stdin(
                                 &raw mut (*phpdbg_globals.as_ptr()).input_buffer
                                     as *mut ::core::ffi::c_char,
                                 nl
-                                    .offset_from(
+                                    .c_offset_from(
                                         &raw mut (*phpdbg_globals.as_ptr()).input_buffer
                                             as *mut ::core::ffi::c_char,
                                     ) as ::core::ffi::c_long as size_t,
@@ -2173,12 +2174,12 @@ pub fn phpdbg_do_stdin(
                         &raw mut code,
                         &raw mut (*phpdbg_globals.as_ptr()).input_buffer as *mut ::core::ffi::c_char,
                         nl
-                            .offset_from(
+                            .c_offset_from(
                                 &raw mut (*phpdbg_globals.as_ptr()).input_buffer
                                     as *mut ::core::ffi::c_char,
                             ) as ::core::ffi::c_long as size_t,
                     );
-                    (*phpdbg_globals.as_ptr()).input_buflen = buf.offset_from(nl)
+                    (*phpdbg_globals.as_ptr()).input_buflen = buf.c_offset_from(nl)
                         as ::core::ffi::c_long as ::core::ffi::c_int;
                     memmove(
                         &raw mut (*phpdbg_globals.as_ptr()).input_buffer as *mut ::core::ffi::c_char
@@ -2192,7 +2193,7 @@ pub fn phpdbg_do_stdin(
                         &raw mut code,
                         &raw mut (*phpdbg_globals.as_ptr()).input_buffer as *mut ::core::ffi::c_char,
                         buf
-                            .offset_from(
+                            .c_offset_from(
                                 &raw mut (*phpdbg_globals.as_ptr()).input_buffer
                                     as *mut ::core::ffi::c_char,
                             ) as ::core::ffi::c_long as size_t,
@@ -2949,143 +2950,143 @@ pub fn phpdbg_do_run(
                         let mut sep: ::core::ffi::c_char = ' ' as i32
                             as ::core::ffi::c_char;
                         let mut buf: *mut ::core::ffi::c_char = (if false {
-                            if end.offset_from(p) as ::core::ffi::c_long
+                            if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 8 as ::core::ffi::c_long
                             {
                                 _emalloc_8()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 16 as ::core::ffi::c_long
                             {
                                 _emalloc_16()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 24 as ::core::ffi::c_long
                             {
                                 _emalloc_24()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 32 as ::core::ffi::c_long
                             {
                                 _emalloc_32()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 40 as ::core::ffi::c_long
                             {
                                 _emalloc_40()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 48 as ::core::ffi::c_long
                             {
                                 _emalloc_48()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 56 as ::core::ffi::c_long
                             {
                                 _emalloc_56()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 64 as ::core::ffi::c_long
                             {
                                 _emalloc_64()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 80 as ::core::ffi::c_long
                             {
                                 _emalloc_80()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 96 as ::core::ffi::c_long
                             {
                                 _emalloc_96()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 112 as ::core::ffi::c_long
                             {
                                 _emalloc_112()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 128 as ::core::ffi::c_long
                             {
                                 _emalloc_128()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 160 as ::core::ffi::c_long
                             {
                                 _emalloc_160()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 192 as ::core::ffi::c_long
                             {
                                 _emalloc_192()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 224 as ::core::ffi::c_long
                             {
                                 _emalloc_224()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 256 as ::core::ffi::c_long
                             {
                                 _emalloc_256()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 320 as ::core::ffi::c_long
                             {
                                 _emalloc_320()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 384 as ::core::ffi::c_long
                             {
                                 _emalloc_384()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 448 as ::core::ffi::c_long
                             {
                                 _emalloc_448()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 512 as ::core::ffi::c_long
                             {
                                 _emalloc_512()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 640 as ::core::ffi::c_long
                             {
                                 _emalloc_640()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 768 as ::core::ffi::c_long
                             {
                                 _emalloc_768()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 896 as ::core::ffi::c_long
                             {
                                 _emalloc_896()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 1024 as ::core::ffi::c_long
                             {
                                 _emalloc_1024()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 1280 as ::core::ffi::c_long
                             {
                                 _emalloc_1280()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 1536 as ::core::ffi::c_long
                             {
                                 _emalloc_1536()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 1792 as ::core::ffi::c_long
                             {
                                 _emalloc_1792()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 2048 as ::core::ffi::c_long
                             {
                                 _emalloc_2048()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 2560 as ::core::ffi::c_long
                             {
                                 _emalloc_2560()
-                            } else if end.offset_from(p) as ::core::ffi::c_long
+                            } else if end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long <= 3072 as ::core::ffi::c_long
                             {
                                 _emalloc_3072()
-                            } else if (end.offset_from(p) as ::core::ffi::c_long
+                            } else if (end.c_offset_from(p) as ::core::ffi::c_long
                                 + 2 as ::core::ffi::c_long) as size_t
                                 <= ZEND_MM_MAX_LARGE_SIZE
                             {
                                 _emalloc_large(
-                                    (end.offset_from(p) as ::core::ffi::c_long
+                                    (end.c_offset_from(p) as ::core::ffi::c_long
                                         + 2 as ::core::ffi::c_long) as size_t,
                                 )
                             } else {
                                 _emalloc_huge(
-                                    (end.offset_from(p) as ::core::ffi::c_long
+                                    (end.c_offset_from(p) as ::core::ffi::c_long
                                         + 2 as ::core::ffi::c_long) as size_t,
                                 )
                             }
                         } else {
                             _emalloc(
-                                (end.offset_from(p) as ::core::ffi::c_long
+                                (end.c_offset_from(p) as ::core::ffi::c_long
                                     + 2 as ::core::ffi::c_long) as size_t,
                             )
                         }) as *mut ::core::ffi::c_char;
@@ -3221,7 +3222,7 @@ pub fn phpdbg_do_run(
                                 let ref mut fresh11 = *argv.offset(argc as isize);
                                 *fresh11 = _erealloc(
                                     buf as *mut ::core::ffi::c_void,
-                                    q.offset_from(buf) as ::core::ffi::c_long as size_t,
+                                    q.c_offset_from(buf) as ::core::ffi::c_long as size_t,
                                 ) as *mut ::core::ffi::c_char;
                                 if *p != 0 {
                                     loop {
@@ -5025,7 +5026,7 @@ pub fn phpdbg_force_interruption() {
                     b"Current opline: %p (op #%u) in %s:%u\0" as *const u8
                         as *const ::core::ffi::c_char,
                     (*data).opline,
-                    (*data).opline.offset_from((*(*data).func).op_array.opcodes)
+                    (*data).opline.c_offset_from((*(*data).func).op_array.opcodes)
                         as ::core::ffi::c_long as uint32_t,
                     &raw mut (*(*(*data).func).op_array.filename).val
                         as *mut ::core::ffi::c_char,

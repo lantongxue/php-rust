@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -4175,7 +4176,7 @@ pub fn ps_srlzr_decode_php(
             retval = FAILURE;
             break 's_21;
         }
-        namelen = q.offset_from(p) as ::core::ffi::c_long as ptrdiff_t;
+        namelen = q.c_offset_from(p) as ::core::ffi::c_long as ptrdiff_t;
         name = zend_string_init(p, namelen as size_t, false)
             as *mut zend_string;
         q = q.offset(1);
@@ -5832,34 +5833,34 @@ pub fn zif_session_set_cookie_params(
                     {
                         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
                     }
-                    if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(0)
+                    if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(0)
                     {
                         lifetime = zval_get_string(value as *mut zval);
                         found += 1;
-                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(1)
+                    } else if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(1)
                     {
                         path = zval_get_string(value as *mut zval);
                         found += 1;
-                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(2)
+                    } else if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(2)
                     {
                         domain = zval_get_string(value as *mut zval);
                         found += 1;
-                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(3)
+                    } else if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(3)
                     {
                         secure = zend_is_true(value);
                         secure_null = false;
                         found += 1;
-                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(4)
+                    } else if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(4)
                     {
                         partitioned = zend_is_true(value);
                         partitioned_null = false;
                         found += 1;
-                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(5)
+                    } else if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(5)
                     {
                         httponly = zend_is_true(value);
                         httponly_null = false;
                         found += 1;
-                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(6)
+                    } else if crate::session_core::cookie_key(php_zend_helpers::c_slice(&raw const (*key).val as *const u8, (*key).len)) == Some(6)
                     {
                         samesite = zval_get_string(value as *mut zval);
                         found += 1;

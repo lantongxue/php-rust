@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_soap_php_encoding::sdl_guess_convert_xml;
 use crate::ext_soap_php_encoding::sdl_guess_convert_zval;
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -2351,7 +2352,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 8 as usize
             {
                 _emalloc_8()
@@ -2363,7 +2364,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 16 as usize
             {
                 _emalloc_16()
@@ -2375,7 +2376,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 24 as usize
             {
                 _emalloc_24()
@@ -2387,7 +2388,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 32 as usize
             {
                 _emalloc_32()
@@ -2399,7 +2400,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 40 as usize
             {
                 _emalloc_40()
@@ -2411,7 +2412,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 48 as usize
             {
                 _emalloc_48()
@@ -2423,7 +2424,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 56 as usize
             {
                 _emalloc_56()
@@ -2435,7 +2436,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 64 as usize
             {
                 _emalloc_64()
@@ -2447,7 +2448,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 80 as usize
             {
                 _emalloc_80()
@@ -2459,7 +2460,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 96 as usize
             {
                 _emalloc_96()
@@ -2471,7 +2472,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 112 as usize
             {
                 _emalloc_112()
@@ -2483,7 +2484,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 128 as usize
             {
                 _emalloc_128()
@@ -2495,7 +2496,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 160 as usize
             {
                 _emalloc_160()
@@ -2507,7 +2508,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 192 as usize
             {
                 _emalloc_192()
@@ -2519,7 +2520,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 224 as usize
             {
                 _emalloc_224()
@@ -2531,7 +2532,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 256 as usize
             {
                 _emalloc_256()
@@ -2543,7 +2544,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 320 as usize
             {
                 _emalloc_320()
@@ -2555,7 +2556,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 384 as usize
             {
                 _emalloc_384()
@@ -2567,7 +2568,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 448 as usize
             {
                 _emalloc_448()
@@ -2579,7 +2580,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 512 as usize
             {
                 _emalloc_512()
@@ -2591,7 +2592,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 640 as usize
             {
                 _emalloc_640()
@@ -2603,7 +2604,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 768 as usize
             {
                 _emalloc_768()
@@ -2615,7 +2616,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 896 as usize
             {
                 _emalloc_896()
@@ -2627,7 +2628,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 1024 as usize
             {
                 _emalloc_1024()
@@ -2639,7 +2640,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 1280 as usize
             {
                 _emalloc_1280()
@@ -2651,7 +2652,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 1536 as usize
             {
                 _emalloc_1536()
@@ -2663,7 +2664,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 1792 as usize
             {
                 _emalloc_1792()
@@ -2675,7 +2676,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 2048 as usize
             {
                 _emalloc_2048()
@@ -2687,7 +2688,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 2560 as usize
             {
                 _emalloc_2560()
@@ -2699,7 +2700,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= 3072 as usize
             {
                 _emalloc_3072()
@@ -2711,7 +2712,7 @@ fn schema_list(
                             ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                 as isize,
                         )
-                        .offset_from(res) as ::core::ffi::c_long as usize,
+                        .c_offset_from(res) as ::core::ffi::c_long as usize,
                 ) <= ZEND_MM_MAX_LARGE_SIZE
             {
                 _emalloc_large(
@@ -2723,7 +2724,7 @@ fn schema_list(
                                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                         as isize,
                                 )
-                                .offset_from(res) as ::core::ffi::c_long as size_t,
+                                .c_offset_from(res) as ::core::ffi::c_long as size_t,
                         ),
                 )
             } else {
@@ -2736,7 +2737,7 @@ fn schema_list(
                                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                         as isize,
                                 )
-                                .offset_from(res) as ::core::ffi::c_long as size_t,
+                                .c_offset_from(res) as ::core::ffi::c_long as size_t,
                         ),
                 )
             }
@@ -2750,7 +2751,7 @@ fn schema_list(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as size_t,
+                            .c_offset_from(res) as ::core::ffi::c_long as size_t,
                     ),
             )
         }) as *mut ::core::ffi::c_char;
@@ -2772,7 +2773,7 @@ fn schema_list(
                 .offset(
                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
                 )
-                .offset_from(res) as ::core::ffi::c_long as size_t,
+                .c_offset_from(res) as ::core::ffi::c_long as size_t,
         );
         (*newType_0).name = str;
         (*newType_0).namens = _estrdup(
@@ -3291,7 +3292,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 8 as usize
                 {
                     _emalloc_8()
@@ -3303,7 +3304,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 16 as usize
                 {
                     _emalloc_16()
@@ -3315,7 +3316,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 24 as usize
                 {
                     _emalloc_24()
@@ -3327,7 +3328,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 32 as usize
                 {
                     _emalloc_32()
@@ -3339,7 +3340,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 40 as usize
                 {
                     _emalloc_40()
@@ -3351,7 +3352,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 48 as usize
                 {
                     _emalloc_48()
@@ -3363,7 +3364,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 56 as usize
                 {
                     _emalloc_56()
@@ -3375,7 +3376,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 64 as usize
                 {
                     _emalloc_64()
@@ -3387,7 +3388,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 80 as usize
                 {
                     _emalloc_80()
@@ -3399,7 +3400,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 96 as usize
                 {
                     _emalloc_96()
@@ -3411,7 +3412,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 112 as usize
                 {
                     _emalloc_112()
@@ -3423,7 +3424,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 128 as usize
                 {
                     _emalloc_128()
@@ -3435,7 +3436,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 160 as usize
                 {
                     _emalloc_160()
@@ -3447,7 +3448,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 192 as usize
                 {
                     _emalloc_192()
@@ -3459,7 +3460,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 224 as usize
                 {
                     _emalloc_224()
@@ -3471,7 +3472,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 256 as usize
                 {
                     _emalloc_256()
@@ -3483,7 +3484,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 320 as usize
                 {
                     _emalloc_320()
@@ -3495,7 +3496,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 384 as usize
                 {
                     _emalloc_384()
@@ -3507,7 +3508,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 448 as usize
                 {
                     _emalloc_448()
@@ -3519,7 +3520,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 512 as usize
                 {
                     _emalloc_512()
@@ -3531,7 +3532,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 640 as usize
                 {
                     _emalloc_640()
@@ -3543,7 +3544,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 768 as usize
                 {
                     _emalloc_768()
@@ -3555,7 +3556,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 896 as usize
                 {
                     _emalloc_896()
@@ -3567,7 +3568,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1024 as usize
                 {
                     _emalloc_1024()
@@ -3579,7 +3580,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1280 as usize
                 {
                     _emalloc_1280()
@@ -3591,7 +3592,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1536 as usize
                 {
                     _emalloc_1536()
@@ -3603,7 +3604,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1792 as usize
                 {
                     _emalloc_1792()
@@ -3615,7 +3616,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 2048 as usize
                 {
                     _emalloc_2048()
@@ -3627,7 +3628,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 2560 as usize
                 {
                     _emalloc_2560()
@@ -3639,7 +3640,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 3072 as usize
                 {
                     _emalloc_3072()
@@ -3651,7 +3652,7 @@ fn schema_union(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= ZEND_MM_MAX_LARGE_SIZE
                 {
                     _emalloc_large(
@@ -3663,7 +3664,7 @@ fn schema_union(
                                         ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                             as isize,
                                     )
-                                    .offset_from(res) as ::core::ffi::c_long as size_t,
+                                    .c_offset_from(res) as ::core::ffi::c_long as size_t,
                             ),
                     )
                 } else {
@@ -3676,7 +3677,7 @@ fn schema_union(
                                         ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                             as isize,
                                     )
-                                    .offset_from(res) as ::core::ffi::c_long as size_t,
+                                    .c_offset_from(res) as ::core::ffi::c_long as size_t,
                             ),
                     )
                 }
@@ -3690,7 +3691,7 @@ fn schema_union(
                                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                         as isize,
                                 )
-                                .offset_from(res) as ::core::ffi::c_long as size_t,
+                                .c_offset_from(res) as ::core::ffi::c_long as size_t,
                         ),
                 )
             }) as *mut ::core::ffi::c_char;
@@ -3715,7 +3716,7 @@ fn schema_union(
                         ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                             as isize,
                     )
-                    .offset_from(res) as ::core::ffi::c_long as size_t,
+                    .c_offset_from(res) as ::core::ffi::c_long as size_t,
             );
             (*newType_0).name = str_0;
             (*newType_0).namens = _estrdup(
@@ -9125,7 +9126,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 8 as usize
                 {
                     _emalloc_8()
@@ -9137,7 +9138,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 16 as usize
                 {
                     _emalloc_16()
@@ -9149,7 +9150,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 24 as usize
                 {
                     _emalloc_24()
@@ -9161,7 +9162,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 32 as usize
                 {
                     _emalloc_32()
@@ -9173,7 +9174,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 40 as usize
                 {
                     _emalloc_40()
@@ -9185,7 +9186,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 48 as usize
                 {
                     _emalloc_48()
@@ -9197,7 +9198,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 56 as usize
                 {
                     _emalloc_56()
@@ -9209,7 +9210,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 64 as usize
                 {
                     _emalloc_64()
@@ -9221,7 +9222,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 80 as usize
                 {
                     _emalloc_80()
@@ -9233,7 +9234,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 96 as usize
                 {
                     _emalloc_96()
@@ -9245,7 +9246,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 112 as usize
                 {
                     _emalloc_112()
@@ -9257,7 +9258,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 128 as usize
                 {
                     _emalloc_128()
@@ -9269,7 +9270,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 160 as usize
                 {
                     _emalloc_160()
@@ -9281,7 +9282,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 192 as usize
                 {
                     _emalloc_192()
@@ -9293,7 +9294,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 224 as usize
                 {
                     _emalloc_224()
@@ -9305,7 +9306,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 256 as usize
                 {
                     _emalloc_256()
@@ -9317,7 +9318,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 320 as usize
                 {
                     _emalloc_320()
@@ -9329,7 +9330,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 384 as usize
                 {
                     _emalloc_384()
@@ -9341,7 +9342,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 448 as usize
                 {
                     _emalloc_448()
@@ -9353,7 +9354,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 512 as usize
                 {
                     _emalloc_512()
@@ -9365,7 +9366,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 640 as usize
                 {
                     _emalloc_640()
@@ -9377,7 +9378,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 768 as usize
                 {
                     _emalloc_768()
@@ -9389,7 +9390,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 896 as usize
                 {
                     _emalloc_896()
@@ -9401,7 +9402,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1024 as usize
                 {
                     _emalloc_1024()
@@ -9413,7 +9414,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1280 as usize
                 {
                     _emalloc_1280()
@@ -9425,7 +9426,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1536 as usize
                 {
                     _emalloc_1536()
@@ -9437,7 +9438,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 1792 as usize
                 {
                     _emalloc_1792()
@@ -9449,7 +9450,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 2048 as usize
                 {
                     _emalloc_2048()
@@ -9461,7 +9462,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 2560 as usize
                 {
                     _emalloc_2560()
@@ -9473,7 +9474,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= 3072 as usize
                 {
                     _emalloc_3072()
@@ -9485,7 +9486,7 @@ fn schema_attribute(
                                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                     as isize,
                             )
-                            .offset_from(res) as ::core::ffi::c_long as usize,
+                            .c_offset_from(res) as ::core::ffi::c_long as usize,
                     ) <= ZEND_MM_MAX_LARGE_SIZE
                 {
                     _emalloc_large(
@@ -9497,7 +9498,7 @@ fn schema_attribute(
                                         ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                             as isize,
                                     )
-                                    .offset_from(res) as ::core::ffi::c_long as size_t,
+                                    .c_offset_from(res) as ::core::ffi::c_long as size_t,
                             ),
                     )
                 } else {
@@ -9510,7 +9511,7 @@ fn schema_attribute(
                                         ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                             as isize,
                                     )
-                                    .offset_from(res) as ::core::ffi::c_long as size_t,
+                                    .c_offset_from(res) as ::core::ffi::c_long as size_t,
                             ),
                     )
                 }
@@ -9524,7 +9525,7 @@ fn schema_attribute(
                                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                                         as isize,
                                 )
-                                .offset_from(res) as ::core::ffi::c_long as size_t,
+                                .c_offset_from(res) as ::core::ffi::c_long as size_t,
                         ),
                 )
             }) as *mut ::core::ffi::c_char;
@@ -9549,7 +9550,7 @@ fn schema_attribute(
                         ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize
                             as isize,
                     )
-                    .offset_from(res) as ::core::ffi::c_long as size_t,
+                    .c_offset_from(res) as ::core::ffi::c_long as size_t,
             );
             (*dummy_type).name = str;
             (*dummy_type).namens = _estrdup(
