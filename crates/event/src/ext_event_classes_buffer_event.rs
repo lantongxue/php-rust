@@ -35,7 +35,7 @@ pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn evutil_parse_sockaddr_port(
         str: *const ::core::ffi::c_char,
         out: *mut sockaddr,

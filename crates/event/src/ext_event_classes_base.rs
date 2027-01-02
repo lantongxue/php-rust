@@ -13,7 +13,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
 pub type event_config = php_zend_layout::EventConfig;
-extern "C" {
+unsafe extern "C" {
     fn event_base_loopbreak(_: *mut event_base) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

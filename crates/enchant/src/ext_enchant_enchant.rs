@@ -39,7 +39,7 @@ pub struct str_enchant_broker {
 pub struct str_enchant_dict {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn enchant_get_version() -> *const ::core::ffi::c_char;
     fn enchant_broker_init() -> *mut EnchantBroker;
     fn enchant_broker_free(broker: *mut EnchantBroker);

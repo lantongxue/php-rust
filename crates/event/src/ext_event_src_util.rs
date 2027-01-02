@@ -42,7 +42,7 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type event_base = php_zend_layout::EventBase;
-extern "C" {
+unsafe extern "C" {
     fn getsockname(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,

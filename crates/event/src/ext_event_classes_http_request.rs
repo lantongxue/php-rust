@@ -22,7 +22,7 @@ pub type bufferevent = php_zend_layout::Bufferevent;
 pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
-extern "C" {
+unsafe extern "C" {
     fn evhttp_send_error(
         req: *mut evhttp_request,
         error: ::core::ffi::c_int,

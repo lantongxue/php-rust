@@ -57,7 +57,7 @@ pub struct stack_st_X509_NAME {
     _private: [u8; 0],
 }
 pub type ssl_method_st = php_zend_layout::SslMethodSt;
-extern "C" {
+unsafe extern "C" {
     fn SSL_CTX_clear_options(ctx: *mut SSL_CTX, op: uint64_t) -> uint64_t;
     fn SSL_CTX_set_options(ctx: *mut SSL_CTX, op: uint64_t) -> uint64_t;
     fn SSL_CTX_set_cipher_list(

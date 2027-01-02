@@ -44,7 +44,7 @@ use crate::ext_event_src_util::php_event_zval_to_fd;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type evbuffer = php_zend_layout::Evbuffer;
-extern "C" {
+unsafe extern "C" {
     fn evbuffer_new() -> *mut evbuffer;
     fn evbuffer_enable_locking(
         buf: *mut evbuffer,

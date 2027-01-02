@@ -15,7 +15,7 @@ pub type bufferevent = php_zend_layout::Bufferevent;
 pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
-extern "C" {
+unsafe extern "C" {
     fn evconnlistener_get_fd(lev: *mut evconnlistener) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

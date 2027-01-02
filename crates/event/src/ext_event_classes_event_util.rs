@@ -14,7 +14,7 @@ use crate::ext_event_src_util::php_event_zval_to_fd;
 use crate::ext_event_src_util::_php_event_getsockname;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn RAND_poll() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

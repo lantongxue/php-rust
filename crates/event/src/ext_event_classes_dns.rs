@@ -12,7 +12,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evdns_base = php_zend_layout::EvdnsBase;
-extern "C" {
+unsafe extern "C" {
     fn evdns_base_new(
         event_base: *mut event_base,
         initialize_nameservers: ::core::ffi::c_int,

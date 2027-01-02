@@ -25,7 +25,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
-extern "C" {
+unsafe extern "C" {
     fn evconnlistener_new(
         base: *mut event_base,
         cb: evconnlistener_cb,

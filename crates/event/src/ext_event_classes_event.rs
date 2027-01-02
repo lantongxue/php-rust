@@ -20,7 +20,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
-extern "C" {
+unsafe extern "C" {
     fn event_get_supported_methods() -> *mut *const ::core::ffi::c_char;
     fn event_new(
         _: *mut event_base,

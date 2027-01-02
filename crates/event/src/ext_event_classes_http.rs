@@ -29,7 +29,7 @@ pub struct evhttp {
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
-extern "C" {
+unsafe extern "C" {
     fn bufferevent_openssl_socket_new(
         base: *mut event_base,
         fd: ::core::ffi::c_int,

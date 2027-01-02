@@ -294,8 +294,8 @@ pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 pub struct stack_st_void {
     _private: [u8; 0],
 }
-extern "C" {
-    fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
+unsafe extern "C" {
+    safe fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
     fn event_config_free(cfg: *mut event_config);
     fn event_base_free(_: *mut event_base);
     fn event_set_log_callback(cb: event_log_cb);
