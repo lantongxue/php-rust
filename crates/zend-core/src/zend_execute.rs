@@ -204,37 +204,37 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
-    fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
-    fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
+unsafe extern "C" {
+    safe fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
+    safe fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
     static std_object_handlers: zend_object_handlers;
-    fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
-    fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
+    safe fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
+    safe fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     static mut zend_write: zend_write_func_t;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
-    fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
+    safe fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
+    safe fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
-    fn zend_bind_class_in_slot(
+    safe fn zend_bind_class_in_slot(
         class_table_slot: *mut zval,
         lcname: *mut zval,
         lc_parent_name: *mut zend_string,
     ) -> *mut zend_class_entry;
-    fn zend_unmangle_property_name_ex(
+    safe fn zend_unmangle_property_name_ex(
         name: *const zend_string,
         class_name: *mut *const ::core::ffi::c_char,
         prop_name: *mut *const ::core::ffi::c_char,
         prop_len: *mut size_t,
     ) -> zend_result;
-    fn zend_make_compiled_string_description(
+    safe fn zend_make_compiled_string_description(
         name: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_is_smart_branch(opline: *const zend_op) -> bool;
-    fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    fn zend_is_callable_ex(
+    safe fn zend_is_smart_branch(opline: *const zend_op) -> bool;
+    safe fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
+    safe fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,
         check_flags: uint32_t,
@@ -242,55 +242,55 @@ extern "C" {
         fcc: *mut zend_fcall_info_cache,
         error: *mut *mut ::core::ffi::c_char,
     ) -> bool;
-    fn zend_is_callable(
+    safe fn zend_is_callable(
         callable: *mut zval,
         check_flags: uint32_t,
         callable_name: *mut *mut zend_string,
     ) -> bool;
-    fn zend_update_class_constant(
+    safe fn zend_update_class_constant(
         c: *mut zend_class_constant,
         name: *const zend_string,
         scope: *mut zend_class_entry,
     ) -> zend_result;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
-    fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
-    fn zend_read_property_ex(
+    safe fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
+    safe fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
+    safe fn zend_read_property_ex(
         scope: *mut zend_class_entry,
         object: *mut zend_object,
         name: *mut zend_string,
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_get_default_from_internal_arg_info(
+    safe fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
+    safe fn zend_rebuild_symbol_table() -> *mut zend_array;
+    safe fn zend_get_default_from_internal_arg_info(
         default_value_zval: *mut zval,
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
-    fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
+    safe fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
         php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
-    fn zend_lookup_class_ex(
+    safe fn zend_lookup_class_ex(
         name: *mut zend_string,
         lcname: *mut zend_string,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
-    fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
-    fn zend_timeout() -> !;
-    fn zend_fetch_class(
+    safe fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
+    safe fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
+    safe fn zend_timeout() -> !;
+    safe fn zend_fetch_class(
         class_name: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_fetch_class_by_name(
+    safe fn zend_fetch_class_by_name(
         class_name: *mut zend_string,
         lcname: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     static mut zend_extensions: zend_llist;
-    fn zend_do_link_class(
+    safe fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
         key: *const zend_string,
@@ -1646,7 +1646,7 @@ fn zend_cast_zval_to_array(
     mut op1_type: uint8_t,
 ) {
     unsafe {
-    extern "C" {
+    unsafe extern "C" {
     }
     if crate::zend_type_core::cast_array_wrap_path(
         op1_type as ::core::ffi::c_int,
@@ -164593,7 +164593,7 @@ pub extern "C" fn php_rust_interrupt_helper(
     ".size php_rust_handler_trampoline, .-php_rust_handler_trampoline",
 );
 
-extern "C" {
+unsafe extern "C" {
     fn php_rust_vm_loop(ex: *mut zend_execute_data);
     fn php_rust_halt_trampoline();
     fn php_rust_handler_trampoline();
@@ -179708,7 +179708,7 @@ pub fn zend_vm_call_opcode_handler(
     // opline->handler is a HYBRID trampoline (r14/r15 in
     // and out); call it with that convention and read
     // the updated execute_data/opline pair back.
-    extern "C" {
+    unsafe extern "C" {
         fn php_rust_call_hybrid_handler(
             handler: *const ::core::ffi::c_void,
             execute_data: *mut zend_execute_data,
