@@ -7,7 +7,7 @@ use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_events::fpm_event_fire;
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{close, free, getpid, malloc, memset};
-extern "C" {
+unsafe extern "C" {
     fn epoll_create(__size: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn epoll_ctl(
         __epfd: ::core::ffi::c_int,

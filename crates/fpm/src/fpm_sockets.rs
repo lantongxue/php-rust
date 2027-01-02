@@ -26,15 +26,15 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
-extern "C" {
-    fn fpm_unix_set_socket_permissions(
+unsafe extern "C" {
+    safe fn fpm_unix_set_socket_permissions(
         wp: *mut fpm_worker_pool_s,
         path: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn fpm_unix_resolve_socket_permissions(
+    safe fn fpm_unix_resolve_socket_permissions(
         wp: *mut fpm_worker_pool_s,
     ) -> ::core::ffi::c_int;
-    fn fpm_scoreboard_update(
+    safe fn fpm_scoreboard_update(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
         lq: ::core::ffi::c_int,

@@ -29,7 +29,7 @@ use crate::zlog::zlog_stream_set_msg_suffix;
 use crate::zlog::zlog_stream_str;
 use crate::zlog::zlog_stream_finish;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type size_t = usize;

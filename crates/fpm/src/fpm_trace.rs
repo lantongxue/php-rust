@@ -3,7 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_trace_ptrace::fpm_trace_get_long;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub const SIZEOF_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

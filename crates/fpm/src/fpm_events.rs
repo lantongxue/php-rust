@@ -26,7 +26,7 @@ use crate::fpm_signals::fpm_signals_get_fd;
 use crate::fpm_stdio::fpm_stdio_restore_original_stderr;
 use crate::fpm_stdio::fpm_stdio_redirect_stderr_to_error_log;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

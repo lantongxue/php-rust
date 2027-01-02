@@ -4,7 +4,7 @@ use php_zend_helpers::sys::{__errno_location};
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
-extern "C" {
+unsafe extern "C" {
     fn ptrace(__request: __ptrace_request, ...) -> ::core::ffi::c_long;
 }
 pub type __pid_t = ::core::ffi::c_int;

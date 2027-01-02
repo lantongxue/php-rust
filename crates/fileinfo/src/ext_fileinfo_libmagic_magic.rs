@@ -48,17 +48,17 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+unsafe extern "C" {
+    safe fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn file_printf(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn file_ms_free(_: *mut magic_set);
-    fn file_ms_alloc(_: ::core::ffi::c_int) -> *mut magic_set;
-    fn file_getbuffer(_: *mut magic_set) -> *const ::core::ffi::c_char;
-    fn file_fsmagic(
+    safe fn file_ms_free(_: *mut magic_set);
+    safe fn file_ms_alloc(_: ::core::ffi::c_int) -> *mut magic_set;
+    safe fn file_getbuffer(_: *mut magic_set) -> *const ::core::ffi::c_char;
+    safe fn file_fsmagic(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,
         _: *mut zend_stat_t,
@@ -69,7 +69,7 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     );
-    fn file_buffer(
+    safe fn file_buffer(
         _: *mut magic_set,
         _: *mut php_stream,
         _: *mut zend_stat_t,
@@ -77,7 +77,7 @@ extern "C" {
         _: *const ::core::ffi::c_void,
         _: size_t,
     ) -> ::core::ffi::c_int;
-    fn file_apprentice(
+    safe fn file_apprentice(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

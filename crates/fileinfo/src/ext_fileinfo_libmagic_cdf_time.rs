@@ -1,7 +1,7 @@
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{mktime};
-extern "C" {
+unsafe extern "C" {
     fn ctime_r(
         __timer: *const time_t,
         __buf: *mut ::core::ffi::c_char,

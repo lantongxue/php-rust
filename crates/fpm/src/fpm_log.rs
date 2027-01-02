@@ -31,15 +31,15 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
-extern "C" {
-    fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
-    fn fpm_scoreboard_proc_acquire(
+unsafe extern "C" {
+    safe fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
+    safe fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
+    safe fn fpm_scoreboard_proc_acquire(
         scoreboard: *mut fpm_scoreboard_s,
         child_index: ::core::ffi::c_int,
         nohang: ::core::ffi::c_int,
     ) -> *mut fpm_scoreboard_proc_s;
-    fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
+    safe fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

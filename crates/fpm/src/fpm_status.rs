@@ -27,23 +27,23 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
-extern "C" {
-    fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
-    fn fpm_scoreboard_free_copy(scoreboard: *mut fpm_scoreboard_s);
-    fn fpm_scoreboard_copy(
+unsafe extern "C" {
+    safe fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
+    safe fn fpm_scoreboard_free_copy(scoreboard: *mut fpm_scoreboard_s);
+    safe fn fpm_scoreboard_copy(
         scoreboard: *mut fpm_scoreboard_s,
         copy_procs: ::core::ffi::c_int,
     ) -> *mut fpm_scoreboard_s;
-    fn fpm_request_get_stage_name(
+    safe fn fpm_request_get_stage_name(
         stage: ::core::ffi::c_int,
     ) -> *const ::core::ffi::c_char;
-    fn fpm_php_is_key_in_table(
+    safe fn fpm_php_is_key_in_table(
         table: *mut zend_string,
         key: *const ::core::ffi::c_char,
         key_len: size_t,
     ) -> bool;
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn sapi_add_header_ex(
+    safe fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
+    safe fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,
         header_line_len: size_t,
         duplicate: bool,

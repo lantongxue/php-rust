@@ -146,15 +146,15 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
-extern "C" {
-    fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
-    fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
-    fn php_ini_has_per_host_config() -> bool;
-    fn php_ini_activate_per_dir_config(path: *mut ::core::ffi::c_char, path_len: size_t);
+unsafe extern "C" {
+    safe fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
+    safe fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
+    safe fn php_ini_has_per_host_config() -> bool;
+    safe fn php_ini_activate_per_dir_config(path: *mut ::core::ffi::c_char, path_len: size_t);
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    fn php_request_startup() -> zend_result;
-    fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_header() -> bool;
+    safe fn php_request_startup() -> zend_result;
+    safe fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
+    safe fn php_header() -> bool;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -10,7 +10,7 @@ use crate::fpm_php::fpm_php_soft_quit;
 use php_zend_helpers::sys::{fcntl};
 use php_zend_helpers::sys::{__errno_location, sigemptyset, socket, socketpair};
 use php_zend_helpers::sys::{close, getpid, memset, write};
-extern "C" {
+unsafe extern "C" {
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(
         __set: *mut sigset_t,

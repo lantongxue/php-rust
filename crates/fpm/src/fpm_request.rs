@@ -7,9 +7,9 @@ use php_zend_helpers::sys::{strlcpy, time};
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
-extern "C" {
-    fn fpm_trace_signal(pid: pid_t) -> ::core::ffi::c_int;
-    fn fpm_scoreboard_update_commit(
+unsafe extern "C" {
+    safe fn fpm_trace_signal(pid: pid_t) -> ::core::ffi::c_int;
+    safe fn fpm_scoreboard_update_commit(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
         lq: ::core::ffi::c_int,
@@ -21,24 +21,24 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
-    fn fpm_scoreboard_update_begin(scoreboard: *mut fpm_scoreboard_s);
-    fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
-    fn fpm_scoreboard_proc_get_from_child(
+    safe fn fpm_scoreboard_update_begin(scoreboard: *mut fpm_scoreboard_s);
+    safe fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
+    safe fn fpm_scoreboard_proc_get_from_child(
         child: *mut fpm_child_s,
     ) -> *mut fpm_scoreboard_proc_s;
-    fn fpm_scoreboard_proc_acquire(
+    safe fn fpm_scoreboard_proc_acquire(
         scoreboard: *mut fpm_scoreboard_s,
         child_index: ::core::ffi::c_int,
         nohang: ::core::ffi::c_int,
     ) -> *mut fpm_scoreboard_proc_s;
-    fn fpm_php_script_filename() -> *mut ::core::ffi::c_char;
-    fn fpm_php_request_uri() -> *mut ::core::ffi::c_char;
-    fn fpm_php_request_method() -> *mut ::core::ffi::c_char;
-    fn fpm_php_query_string() -> *mut ::core::ffi::c_char;
-    fn fpm_php_content_length() -> size_t;
-    fn fpm_php_auth_user() -> *mut ::core::ffi::c_char;
-    fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
+    safe fn fpm_php_script_filename() -> *mut ::core::ffi::c_char;
+    safe fn fpm_php_request_uri() -> *mut ::core::ffi::c_char;
+    safe fn fpm_php_request_method() -> *mut ::core::ffi::c_char;
+    safe fn fpm_php_query_string() -> *mut ::core::ffi::c_char;
+    safe fn fpm_php_content_length() -> size_t;
+    safe fn fpm_php_auth_user() -> *mut ::core::ffi::c_char;
+    safe fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
     fn times(__buffer: *mut tms) -> clock_t;
 }
 pub type size_t = usize;

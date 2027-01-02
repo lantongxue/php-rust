@@ -52,25 +52,25 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
 pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
-extern "C" {
-    fn pcre_get_compiled_regex(
+unsafe extern "C" {
+    safe fn pcre_get_compiled_regex(
         regex: *mut zend_string,
         capture_count: *mut uint32_t,
     ) -> *mut pcre2_code_8;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn php_pcre_create_match_data(
+    safe fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    safe fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    safe fn php_pcre_create_match_data(
         _: uint32_t,
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
-    fn php_uri_parse_to_struct(
+    safe fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,
         uri_str: *const ::core::ffi::c_char,
         uri_str_len: size_t,
         read_mode: php_uri_component_read_mode,
         silent: bool,
     ) -> *mut php_uri;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
+    safe fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     // Round 508: bundled-pcre2 rename, mapped like ext_pcre (build.rs).
     #[link_name = "pcre2_match_8"]
     fn php_pcre2_match(

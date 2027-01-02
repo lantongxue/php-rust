@@ -24,8 +24,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn fpm_scoreboard_update(
+unsafe extern "C" {
+    safe fn fpm_scoreboard_update(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
         lq: ::core::ffi::c_int,
@@ -37,7 +37,7 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
-    fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

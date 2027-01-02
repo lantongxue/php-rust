@@ -17,16 +17,16 @@ use crate::fpm_sockets::fpm_sockets_init_main;
 use crate::fpm_stdio::fpm_stdio_init_main;
 use crate::fpm_stdio::fpm_stdio_init_final;
 use crate::fpm_worker_pool::fpm_worker_pool_init_main;
-extern "C" {
-    fn fpm_unix_init_main() -> ::core::ffi::c_int;
-    fn fpm_scoreboard_init_main() -> ::core::ffi::c_int;
-    fn fpm_event_init_main() -> ::core::ffi::c_int;
-    fn fpm_env_init_main() -> ::core::ffi::c_int;
-    fn fpm_conf_init_main(
+unsafe extern "C" {
+    safe fn fpm_unix_init_main() -> ::core::ffi::c_int;
+    safe fn fpm_scoreboard_init_main() -> ::core::ffi::c_int;
+    safe fn fpm_event_init_main() -> ::core::ffi::c_int;
+    safe fn fpm_env_init_main() -> ::core::ffi::c_int;
+    safe fn fpm_conf_init_main(
         test_conf: ::core::ffi::c_int,
         force_daemon: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn fpm_children_create_initial(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    safe fn fpm_children_create_initial(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

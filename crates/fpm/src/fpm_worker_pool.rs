@@ -5,15 +5,15 @@
 use crate::fpm::fpm_globals;
 use crate::fpm_cleanup::fpm_cleanup_add;
 use php_zend_helpers::sys::{free, getpid, malloc, memset};
-extern "C" {
-    fn fpm_worker_pool_config_free(
+unsafe extern "C" {
+    safe fn fpm_worker_pool_config_free(
         wpc: *mut fpm_worker_pool_config_s,
     ) -> ::core::ffi::c_int;
-    fn fpm_unix_free_socket_permissions(
+    safe fn fpm_unix_free_socket_permissions(
         wp: *mut fpm_worker_pool_s,
     ) -> ::core::ffi::c_int;
-    fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
-    fn fpm_children_free(child: *mut fpm_child_s) -> ::core::ffi::c_int;
+    safe fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
+    safe fn fpm_children_free(child: *mut fpm_child_s) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

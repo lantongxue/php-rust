@@ -57,7 +57,7 @@ pub type ssl_method_st = php_zend_layout::SslMethodSt;
 pub struct ssl_session_st {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,

@@ -54,8 +54,8 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
-extern "C" {
-    fn php_pcre_replace_impl(
+unsafe extern "C" {
+    safe fn php_pcre_replace_impl(
         pce: *mut pcre_cache_entry,
         subject_str: *mut zend_string,
         subject: *const ::core::ffi::c_char,
@@ -64,12 +64,12 @@ extern "C" {
         limit: size_t,
         replace_count: *mut size_t,
     ) -> *mut zend_string;
-    fn pcre_get_compiled_regex_cache_ex(
+    safe fn pcre_get_compiled_regex_cache_ex(
         regex: *mut zend_string,
         locale_aware: bool,
     ) -> *mut pcre_cache_entry;
-    fn file_trycdf(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_softmagic(
+    safe fn file_trycdf(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    safe fn file_softmagic(
         _: *mut magic_set,
         _: *const buffer,
         _: *mut uint16_t,
@@ -77,16 +77,16 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn file_is_tar(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_is_simh(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_is_json(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_is_csv(
+    safe fn file_is_tar(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    safe fn file_is_simh(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    safe fn file_is_json(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    safe fn file_is_csv(
         _: *mut magic_set,
         _: *const buffer,
         _: ::core::ffi::c_int,
         _: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn file_encoding(
+    safe fn file_encoding(
         _: *mut magic_set,
         _: *const buffer,
         _: *mut *mut file_unichar_t,
@@ -95,7 +95,7 @@ extern "C" {
         _: *mut *const ::core::ffi::c_char,
         _: *mut *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn file_ascmagic(
+    safe fn file_ascmagic(
         _: *mut magic_set,
         _: *const buffer,
         _: ::core::ffi::c_int,

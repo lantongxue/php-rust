@@ -34,8 +34,8 @@ use php_zend_core::zend_alloc::_emalloc_huge;
 use php_zend_core::zend_alloc::_emalloc_large;
 use php_zend_core::zend_alloc::_ecalloc;
 
-extern "C" {
-    fn file_oomem(_: *mut magic_set, _: size_t);
+unsafe extern "C" {
+    safe fn file_oomem(_: *mut magic_set, _: size_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

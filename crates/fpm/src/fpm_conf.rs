@@ -33,17 +33,17 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
-extern "C" {
-    fn fpm_worker_pool_free(wp: *mut fpm_worker_pool_s);
-    fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s;
-    fn fpm_unix_test_config(wp: *mut fpm_worker_pool_s) -> bool;
-    fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
+unsafe extern "C" {
+    safe fn fpm_worker_pool_free(wp: *mut fpm_worker_pool_s);
+    safe fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s;
+    safe fn fpm_unix_test_config(wp: *mut fpm_worker_pool_s) -> bool;
+    safe fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
+    safe fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
+    safe fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
-    fn php_glob(
+    safe fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,

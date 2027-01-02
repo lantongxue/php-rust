@@ -16,13 +16,13 @@ use crate::fpm_events::fpm_event_add;
 use crate::fpm_signals::fpm_signal_names;
 use crate::fpm_signals::fpm_signals_block;
 use crate::fpm_stdio::fpm_stdio_restore_original_stderr;
-extern "C" {
-    fn fpm_socket_get_listening_queue(
+unsafe extern "C" {
+    safe fn fpm_socket_get_listening_queue(
         sock: ::core::ffi::c_int,
         cur_lq: *mut ::core::ffi::c_uint,
         max_lq: *mut ::core::ffi::c_uint,
     ) -> ::core::ffi::c_int;
-    fn fpm_scoreboard_update_commit(
+    safe fn fpm_scoreboard_update_commit(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
         lq: ::core::ffi::c_int,
@@ -34,8 +34,8 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
-    fn fpm_scoreboard_update_begin(scoreboard: *mut fpm_scoreboard_s);
-    fn fpm_scoreboard_update(
+    safe fn fpm_scoreboard_update_begin(scoreboard: *mut fpm_scoreboard_s);
+    safe fn fpm_scoreboard_update(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
         lq: ::core::ffi::c_int,
@@ -47,20 +47,20 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
-    fn fpm_request_last_activity(
+    safe fn fpm_request_last_activity(
         child: *mut fpm_child_s,
         tv: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn fpm_request_is_idle(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_request_check_timed_out(
+    safe fn fpm_request_is_idle(child: *mut fpm_child_s) -> ::core::ffi::c_int;
+    safe fn fpm_request_check_timed_out(
         child: *mut fpm_child_s,
         tv: *mut timeval,
         terminate_timeout: ::core::ffi::c_int,
         slowlog_timeout: ::core::ffi::c_int,
         track_finished: ::core::ffi::c_int,
     );
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn fpm_children_make(
+    safe fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
+    safe fn fpm_children_make(
         wp: *mut fpm_worker_pool_s,
         in_event_loop: ::core::ffi::c_int,
         nb_to_spawn: ::core::ffi::c_int,

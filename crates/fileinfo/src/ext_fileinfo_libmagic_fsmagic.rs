@@ -1,7 +1,7 @@
 use php_zend_helpers::sys::{strerror};
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{__errno_location};
-extern "C" {
+unsafe extern "C" {
     fn file_printf(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,

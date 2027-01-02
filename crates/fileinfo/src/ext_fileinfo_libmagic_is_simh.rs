@@ -1,5 +1,5 @@
 use php_zend_helpers::sys::{memcpy};
-extern "C" {
+unsafe extern "C" {
     fn file_printf(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,

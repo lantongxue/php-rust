@@ -9,7 +9,7 @@ use crate::fpm_shm::fpm_shm_alloc;
 use php_zend_helpers::sys::{strlcpy, sysconf, time};
 use php_zend_helpers::sys::{free, getpid, malloc, memset};
 use crate::fpm_shm::fpm_shm_free;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

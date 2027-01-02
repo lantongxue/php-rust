@@ -35,8 +35,8 @@ use php_zend_core::zend_alloc::_emalloc_large;
 use php_zend_helpers::decl8::{buffer_fini, buffer_init};
 use php_zend_helpers::sys::{strcmp};
 
-extern "C" {
-    fn file_softmagic(
+unsafe extern "C" {
+    safe fn file_softmagic(
         _: *mut magic_set,
         _: *const buffer,
         _: *mut uint16_t,
@@ -44,8 +44,8 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
-    fn file_replace(
+    safe fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
+    safe fn file_replace(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,
         _: *const ::core::ffi::c_char,
@@ -55,9 +55,9 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn file_printedlen(_: *const magic_set) -> size_t;
-    fn file_oomem(_: *mut magic_set, _: size_t);
-    fn file_encoding(
+    safe fn file_printedlen(_: *const magic_set) -> size_t;
+    safe fn file_oomem(_: *mut magic_set, _: size_t);
+    safe fn file_encoding(
         _: *mut magic_set,
         _: *const buffer,
         _: *mut *mut file_unichar_t,
