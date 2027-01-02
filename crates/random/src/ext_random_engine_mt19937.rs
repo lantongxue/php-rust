@@ -624,7 +624,7 @@ pub static php_random_algo_mt19937: php_random_algo = {
 pub fn php_random_mt19937_seed_default(
     mut state: *mut php_random_status_state_mt19937,
 ) {
-    unsafe {
+    {
     let mut seed: uint32_t = 0 as uint32_t;
     if php_random_bytes_silent(
         &raw mut seed as *mut ::core::ffi::c_void,

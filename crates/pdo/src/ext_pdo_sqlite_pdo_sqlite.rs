@@ -1607,7 +1607,7 @@ pub fn zm_shutdown_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_pdo_unregister_driver(&raw const pdo_sqlite_driver);
     return SUCCESS;
     }

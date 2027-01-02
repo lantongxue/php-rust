@@ -2721,14 +2721,14 @@ fn pdo_firebird_fetch_error_func(
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
 ) {
-    unsafe {
-    let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
+    {
+    let mut H: *mut pdo_firebird_db_handle = php_zend_helpers::ptr_mut_c(dbh).driver_data
         as *mut pdo_firebird_db_handle;
-    if (*H).einfo.sqlcode != IS_NULL {
-        add_next_index_long(info, (*H).einfo.sqlcode as zend_long);
+    if php_zend_helpers::ptr_mut_c(H).einfo.sqlcode != IS_NULL {
+        add_next_index_long(info, php_zend_helpers::ptr_mut_c(H).einfo.sqlcode as zend_long);
     }
-    if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) && php_zend_type_core::value_is_nonzero((*H).einfo.errmsg_length) {
-        add_next_index_stringl(info, (*H).einfo.errmsg, (*H).einfo.errmsg_length);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(H).einfo.errmsg.is_null()) && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(H).einfo.errmsg_length) {
+        add_next_index_stringl(info, php_zend_helpers::ptr_mut_c(H).einfo.errmsg, php_zend_helpers::ptr_mut_c(H).einfo.errmsg_length);
     }
     }
 }

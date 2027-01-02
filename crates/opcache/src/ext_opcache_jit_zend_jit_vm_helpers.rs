@@ -251,7 +251,7 @@ fn gc_may_leak(mut p: *mut c_void) -> bool {
 /// OBJ_RELEASE(obj) = zend_object_release
 /// (zend_objects_API.h:45,74-81).
 fn obj_release(obj: *mut c_void) {
-    unsafe {
+    {
     if gc_delref(obj) == 0 {
         zend_objects_store_del(obj);
     } else if gc_may_leak(obj) {

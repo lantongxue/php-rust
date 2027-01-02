@@ -6651,7 +6651,7 @@ fn preload_error_cb(
     error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
-    unsafe {
+    {
     if php_zend_type_core::flags_any_set(type_0, E_FATAL_ERRORS) {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/opcache/ZendAccelerator.c\0" as *const u8

@@ -77,7 +77,7 @@ pub extern "C" fn php_signal(
     mut func: Option<Sigfunc>,
     mut restart: ::core::ffi::c_int,
 ) -> Option<Sigfunc> {
-    unsafe {
+    {
     return php_signal4(signo, func, restart, 0 as ::core::ffi::c_int);
     }
 }

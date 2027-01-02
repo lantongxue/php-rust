@@ -1308,7 +1308,7 @@ static err_initializer: php_zend_helpers::SyncStatic<[pdo_sqlstate_info; 266]> =
     ]
 });
 pub fn pdo_sqlstate_fini_error_table() {
-    unsafe {
+    {
     zend_hash_destroy(err_hash.as_ptr());
     }
 }

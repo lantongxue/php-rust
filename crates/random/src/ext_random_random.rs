@@ -943,12 +943,12 @@ pub fn php_random_status_alloc(
     mut algo: *const php_random_algo,
     persistent: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return if php_zend_type_core::value_is_positive((*algo).state_size) {
+    {
+    return if php_zend_type_core::value_is_positive(php_zend_helpers::ptr_mut_c(algo).state_size) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            __zend_calloc(1 as size_t, (*algo).state_size)
+            __zend_calloc(1 as size_t, php_zend_helpers::ptr_mut_c(algo).state_size)
         } else {
-            _ecalloc(1 as size_t, (*algo).state_size)
+            _ecalloc(1 as size_t, php_zend_helpers::ptr_mut_c(algo).state_size)
         }
     } else {
         NULL_0
@@ -994,9 +994,9 @@ pub fn php_random_engine_common_init(
     }
 }
 pub fn php_random_engine_common_free_object(mut object: *mut zend_object) {
-    unsafe {
+    {
     let mut engine: *mut php_random_engine = php_random_engine_from_obj(object);
-    php_random_status_free((*engine).engine.state, false_0 != 0);
+    php_random_status_free(php_zend_helpers::ptr_mut_c(engine).engine.state, false_0 != 0);
     zend_object_std_dtor(object);
     }
 }

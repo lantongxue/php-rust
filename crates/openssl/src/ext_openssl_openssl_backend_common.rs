@@ -3868,19 +3868,19 @@ pub fn php_openssl_add_method_or_alias(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    add_next_index_string(arg as *mut zval, (*name).name as *mut ::core::ffi::c_char);
+    {
+    add_next_index_string(arg as *mut zval, php_zend_helpers::ptr_mut_c(name).name as *mut ::core::ffi::c_char);
     }
 }
 pub fn php_openssl_add_method(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    if (*name).alias == 0 as ::core::ffi::c_int {
+    {
+    if php_zend_helpers::ptr_mut_c(name).alias == 0 as ::core::ffi::c_int {
         add_next_index_string(
             arg as *mut zval,
-            (*name).name as *mut ::core::ffi::c_char,
+            php_zend_helpers::ptr_mut_c(name).name as *mut ::core::ffi::c_char,
         );
     }
     }

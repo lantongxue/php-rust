@@ -1577,7 +1577,7 @@ fn OnUpdateJit(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if zend_jit_config(new_value, stage) == SUCCESS as ::core::ffi::c_int {
         return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     }

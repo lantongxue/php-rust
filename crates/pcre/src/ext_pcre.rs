@@ -1005,7 +1005,7 @@ fn php_pcre_malloc(
     mut size: size_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         __zend_malloc(size)
     } else if false {
@@ -1095,7 +1095,7 @@ fn php_pcre_emalloc(
     mut size: size_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         _femalloc(size)
     } else if false {
@@ -1173,7 +1173,7 @@ fn php_pcre_efree(
     mut block: *mut ::core::ffi::c_void,
     mut data: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     _efree(block);
     }
 }
@@ -2140,7 +2140,7 @@ pub extern "C" fn pcre_get_compiled_regex_cache_ex(
 pub extern "C" fn pcre_get_compiled_regex_cache(
     mut regex: *mut zend_string,
 ) -> *mut pcre_cache_entry {
-    unsafe {
+    {
     return pcre_get_compiled_regex_cache_ex(regex, true_0 != 0);
     }
 }

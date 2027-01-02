@@ -1403,7 +1403,7 @@ fn zm_shutdown_pdo_mysql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_pdo_unregister_driver(&raw const pdo_mysql_driver);
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;

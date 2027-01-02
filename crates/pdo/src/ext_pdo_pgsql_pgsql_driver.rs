@@ -1183,11 +1183,11 @@ fn pdo_pgsql_fetch_error_func(
 pub extern "C" fn pdo_pgsql_cleanup_notice_callback(
     mut H: *mut pdo_pgsql_db_handle,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*H).notice_callback.is_null()) {
-        zend_fcc_dtor((*H).notice_callback);
-        _efree((*H).notice_callback as *mut ::core::ffi::c_void);
-        (*H).notice_callback = ::core::ptr::null_mut::<zend_fcall_info_cache>();
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(H).notice_callback.is_null()) {
+        zend_fcc_dtor(php_zend_helpers::ptr_mut_c(H).notice_callback);
+        _efree(php_zend_helpers::ptr_mut_c(H).notice_callback as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(H).notice_callback = ::core::ptr::null_mut::<zend_fcall_info_cache>();
     }
     }
 }
