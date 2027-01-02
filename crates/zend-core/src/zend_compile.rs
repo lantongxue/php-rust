@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_execute_API::zend_execute_internal;
 use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_execute::execute_ex;
@@ -1859,7 +1860,7 @@ fn zend_get_unqualified_name(
         *result = ns_separator.offset(1 as ::core::ffi::c_int as isize);
         *result_len = (&raw const (*name).val as *const ::core::ffi::c_char)
             .offset((*name).len as isize)
-            .offset_from(*result) as ::core::ffi::c_long as size_t;
+            .c_offset_from(*result) as ::core::ffi::c_long as size_t;
         return crate::zend_type_core::c_bool_is_true(1);
     }
     return crate::zend_type_core::c_bool_is_true(0);
@@ -2924,7 +2925,7 @@ fn zend_add_const_name_literal(
     ) as *const ::core::ffi::c_char;
     if crate::zend_type_core::ptr_is_present(after_ns.is_null()) {
         after_ns = after_ns.offset(1 as ::core::ffi::c_int as isize);
-        ns_len = (after_ns.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+        ns_len = (after_ns.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long
             - 1 as ::core::ffi::c_long) as size_t;
         after_ns_len = (*name).len.wrapping_sub(ns_len).wrapping_sub(1 as size_t);
@@ -3571,7 +3572,7 @@ fn zend_resolve_non_class_name(
         *is_fully_qualified = crate::zend_type_core::c_bool_is_true(1);
     }
     if crate::zend_type_core::ptr_is_present(compound.is_null()) && crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).file_context.imports.is_null()) {
-        let mut len: size_t = compound.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+        let mut len: size_t = compound.c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         let mut import_name_0: *mut zend_string = zend_hash_str_find_ptr_lc(
             (*compiler_globals.as_ptr()).file_context.imports,
@@ -3679,7 +3680,7 @@ fn zend_resolve_class_name(
         ) as *mut ::core::ffi::c_char;
         if crate::zend_type_core::ptr_is_present(compound.is_null()) {
             let mut len: size_t = compound
-                .offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t;
             let mut import_name: *mut zend_string = zend_hash_str_find_ptr_lc(
                 (*compiler_globals.as_ptr()).file_context.imports,
@@ -5388,7 +5389,7 @@ pub extern "C" fn zend_dirname(
     *end.offset(1 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
     return (end
         .offset(1 as ::core::ffi::c_int as isize)
-        .offset_from(path) as ::core::ffi::c_long as size_t)
+        .c_offset_from(path) as ::core::ffi::c_long as size_t)
         .wrapping_add(len_adjust as size_t);
     }
 }
@@ -6797,7 +6798,7 @@ fn zend_delayed_compile_prop(
                         );
                         (*oplines.offset(i as isize)).opcode = ZEND_NOP as uint8_t;
                         (*oplines.offset(i as isize)).extended_value =
-                            opline_0.offset_from((*(*compiler_globals.as_ptr()).active_op_array).opcodes)
+                            opline_0.c_offset_from((*(*compiler_globals.as_ptr()).active_op_array).opcodes)
                                 as ::core::ffi::c_long as uint32_t;
                     }
                     i = i.wrapping_add(1);
@@ -8119,7 +8120,7 @@ fn zend_compile_dynamic_call(
         {
             let mut class: *mut zend_string = zend_string_init(
                 &raw mut (*str).val as *mut ::core::ffi::c_char,
-                (colon.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
+                (colon.c_offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     - 1 as ::core::ffi::c_long) as size_t,
                 crate::zend_type_core::c_bool_is_true(0),
@@ -8129,7 +8130,7 @@ fn zend_compile_dynamic_call(
                 (*str)
                     .len
                     .wrapping_sub(
-                        colon.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
+                        colon.c_offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long as size_t,
                     )
                     .wrapping_sub(1 as size_t),
@@ -9382,7 +9383,7 @@ fn find_frameless_function_offset(
     let mut current: *mut *mut ::core::ffi::c_void = handlers;
     while crate::zend_type_core::ptr_is_present(current.is_null()) {
         if *current == handler {
-            return current.offset_from(handlers) as ::core::ffi::c_long as uint32_t;
+            return current.c_offset_from(handlers) as ::core::ffi::c_long as uint32_t;
         }
         current = current.offset(1);
     }
@@ -9675,7 +9676,7 @@ fn zend_compile_func_sprintf(
         p = memchr(
             p as *const ::core::ffi::c_void,
             '%' as i32,
-            end.offset_from(p) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             break;
@@ -9733,7 +9734,7 @@ fn zend_compile_func_sprintf(
         p = memchr(
             p as *const ::core::ffi::c_void,
             '%' as i32,
-            end.offset_from(p) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             break;
@@ -9754,7 +9755,7 @@ fn zend_compile_func_sprintf(
             let mut __z_0: *mut zval = &raw mut const_node.u.constant;
             let mut __s_0: *mut zend_string = zend_string_init(
                 offset,
-                p.offset_from(offset) as ::core::ffi::c_long as size_t,
+                p.c_offset_from(offset) as ::core::ffi::c_long as size_t,
                 crate::zend_type_core::c_bool_is_true(0),
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
@@ -9832,7 +9833,7 @@ fn zend_compile_func_sprintf(
         let mut __z_1: *mut zval = &raw mut const_node_0.u.constant;
         let mut __s_1: *mut zend_string = zend_string_init(
             offset,
-            end.offset_from(offset) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(offset) as ::core::ffi::c_long as size_t,
             crate::zend_type_core::c_bool_is_true(0),
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -10443,7 +10444,7 @@ fn zend_compile_call(
             .literals
             .offset((*opline).op2.constant as isize))
         .u2
-        .extra = fbc_bucket.offset_from((*(*compiler_globals.as_ptr()).function_table).c2rust_unnamed.arData)
+        .extra = fbc_bucket.c_offset_from((*(*compiler_globals.as_ptr()).function_table).c2rust_unnamed.arData)
             as ::core::ffi::c_long as uint32_t;
     }
     zend_compile_call_common(result, args_ast, fbc, (*ast).lineno);
@@ -10894,7 +10895,7 @@ fn zend_compile_static_var_common(
     );
     (*opline).op1_type = IS_CV as uint8_t;
     (*opline).op1.var = lookup_cv(var_name) as uint32_t;
-    (*opline).extended_value = (value as *mut ::core::ffi::c_char).offset_from(
+    (*opline).extended_value = (value as *mut ::core::ffi::c_char).c_offset_from(
         (*(*(*compiler_globals.as_ptr()).active_op_array).static_variables)
             .c2rust_unnamed
             .arData as *mut ::core::ffi::c_char,
@@ -10972,7 +10973,7 @@ fn zend_compile_static_var(mut ast: *mut zend_ast) {
             &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
         );
         let mut placeholder_offset: uint32_t = (placeholder_ptr as *mut ::core::ffi::c_char)
-            .offset_from(
+            .c_offset_from(
                 (*(*(*compiler_globals.as_ptr()).active_op_array).static_variables)
                     .c2rust_unnamed
                     .arData as *mut ::core::ffi::c_char,
@@ -11546,7 +11547,7 @@ pub fn zend_resolve_goto_label(
     let mut remove_oplines: ::core::ffi::c_int = (*opline).op1.num as ::core::ffi::c_int;
     let mut label: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut opnum: uint32_t =
-        opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
+        opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
     label = (*op_array).literals.offset((*opline).op2.constant as isize);
     if crate::zend_type_core::ptr_is_absent((*compiler_globals.as_ptr()).context.labels.is_null()) || {
         dest = zend_hash_find_ptr(
@@ -12350,7 +12351,7 @@ fn zend_compile_switch(mut ast: *mut zend_ast) {
                 zval_addref_p(_pz as *mut zval);
             }
         }
-        opnum_switch = opline.offset_from((*(*compiler_globals.as_ptr()).active_op_array).opcodes)
+        opnum_switch = opline.c_offset_from((*(*compiler_globals.as_ptr()).active_op_array).opcodes)
             as ::core::ffi::c_long as uint32_t;
     }
     jmpnz_opnums = _safe_emalloc(
@@ -12848,7 +12849,7 @@ fn zend_compile_match(mut result: *mut znode, mut ast: *mut zend_ast) {
                 zval_addref_p(_pz as *mut zval);
             }
         }
-        opnum_match = opline.offset_from((*(*compiler_globals.as_ptr()).active_op_array).opcodes)
+        opnum_match = opline.c_offset_from((*(*compiler_globals.as_ptr()).active_op_array).opcodes)
             as ::core::ffi::c_long as uint32_t;
     } else {
         jmpnz_opnums = _safe_emalloc(
@@ -15626,7 +15627,7 @@ fn zend_compile_closure_binding(
         );
         (*opline).op2_type = IS_CV as uint8_t;
         (*opline).op2.var = lookup_cv(var_name) as uint32_t;
-        (*opline).extended_value = (value as *mut ::core::ffi::c_char).offset_from(
+        (*opline).extended_value = (value as *mut ::core::ffi::c_char).c_offset_from(
             (*(*op_array).static_variables).c2rust_unnamed.arData as *mut ::core::ffi::c_char,
         ) as ::core::ffi::c_long as uint32_t
             | mode;
@@ -15785,7 +15786,7 @@ fn compile_implicit_lexical_binds(
                 var_name as *mut zend_string,
                 &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
             );
-            let mut offset: uint32_t = (value as *mut ::core::ffi::c_char).offset_from(
+            let mut offset: uint32_t = (value as *mut ::core::ffi::c_char).c_offset_from(
                 (*(*op_array).static_variables).c2rust_unnamed.arData as *mut ::core::ffi::c_char,
             ) as ::core::ffi::c_long as uint32_t;
             opline = zend_emit_op(

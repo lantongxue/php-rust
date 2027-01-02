@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_dfg::zend_build_dfg;
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy, memmove, memset};
@@ -4359,7 +4360,7 @@ fn zend_ssa_rename_in_block(
     end = opline.offset((*blocks.offset(n as isize)).len as isize);
     while opline < end {
         let mut k: uint32_t =
-            opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
+            opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
         if (*opline).opcode as ::core::ffi::c_int != ZEND_OP_DATA {
             ssa_vars_count = _zend_ssa_rename_op(
                 op_array,
@@ -6165,7 +6166,7 @@ pub fn zend_ssa_remove_instr(
     if (*ssa_op).result_use >= 0 as ::core::ffi::c_int {
         zend_ssa_unlink_use_chain(
             ssa,
-            ssa_op.offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int,
+            ssa_op.c_offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int,
             (*ssa_op).result_use,
         );
         (*ssa_op).result_use = -(1 as ::core::ffi::c_int);
@@ -6175,7 +6176,7 @@ pub fn zend_ssa_remove_instr(
         if (*ssa_op).op1_use != (*ssa_op).op2_use {
             zend_ssa_unlink_use_chain(
                 ssa,
-                ssa_op.offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int,
+                ssa_op.c_offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int,
                 (*ssa_op).op1_use,
             );
         } else {
@@ -6187,7 +6188,7 @@ pub fn zend_ssa_remove_instr(
     if (*ssa_op).op2_use >= 0 as ::core::ffi::c_int {
         zend_ssa_unlink_use_chain(
             ssa,
-            ssa_op.offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int,
+            ssa_op.c_offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int,
             (*ssa_op).op2_use,
         );
         (*ssa_op).op2_use = -(1 as ::core::ffi::c_int);
@@ -6361,7 +6362,7 @@ pub fn zend_ssa_remove_uses_of_var(
     let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut use_0: ::core::ffi::c_int = 0;
     let mut _var_num: ::core::ffi::c_int =
-        var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+        var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*var).phi_use_chain;
     while crate::zend_type_core::ptr_is_present(phi.is_null()) {
@@ -6384,7 +6385,7 @@ pub fn zend_ssa_remove_uses_of_var(
     }
     (*var).phi_use_chain = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut _var_num_0: ::core::ffi::c_int =
-        var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+        var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next: ::core::ffi::c_int = 0;
     use_0 = (*var).use_chain;
     while use_0 >= 0 as ::core::ffi::c_int {
@@ -6584,7 +6585,7 @@ fn propagate_phi_type_widening(
     unsafe {
     let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut _var_num: ::core::ffi::c_int = ((*ssa).vars.offset(var as isize) as *mut zend_ssa_var)
-        .offset_from((*ssa).vars) as ::core::ffi::c_long
+        .c_offset_from((*ssa).vars) as ::core::ffi::c_long
         as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*(*ssa).vars.offset(var as isize)).phi_use_chain;
@@ -6615,7 +6616,7 @@ pub fn zend_ssa_rename_var_uses(
     let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     (*new_var).set_no_val((*new_var).no_val() && (*old_var).no_val());
     let mut _var_num: ::core::ffi::c_int =
-        old_var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+        old_var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next: ::core::ffi::c_int = 0;
     use_0 = (*old_var).use_chain;
     while use_0 >= 0 as ::core::ffi::c_int {
@@ -6665,7 +6666,7 @@ pub fn zend_ssa_rename_var_uses(
     }
     (*old_var).use_chain = -(1 as ::core::ffi::c_int);
     let mut _var_num_0: ::core::ffi::c_int =
-        old_var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+        old_var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*old_var).phi_use_chain;
     while crate::zend_type_core::ptr_is_present(phi.is_null()) {

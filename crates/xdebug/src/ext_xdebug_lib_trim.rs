@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{malloc, memcpy, strdup, strlen};
 use php_zend_helpers::sys::{__ctype_b_loc};
 
@@ -54,15 +55,15 @@ pub fn xdebug_trim(
     }
     end = end.offset(1);
     trimmed = malloc(
-        (end.offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (end.c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         trimmed as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        end.offset_from(begin) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
-    *trimmed.offset(end.offset_from(begin) as ::core::ffi::c_long as isize) = '\0' as i32
+    *trimmed.offset(end.c_offset_from(begin) as ::core::ffi::c_long as isize) = '\0' as i32
         as ::core::ffi::c_char;
     return trimmed;
     }

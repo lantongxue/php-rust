@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_string::zend_string_init_interned;
 use php_zend_helpers::sys::{stderr};
 use crate::zend_extensions::zend_get_resource_handle;
@@ -309,7 +310,7 @@ fn zend_range_info(
                     (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                         .offset(0 as ::core::ffi::c_int as isize))
                     .opline
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) as *mut zend_ssa_op
             } else {
@@ -327,7 +328,7 @@ fn zend_range_info(
                     (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                         .offset(1 as ::core::ffi::c_int as isize))
                     .opline
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) as *mut zend_ssa_op
             } else {
@@ -348,7 +349,7 @@ fn zend_range_info(
                         (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                             .offset(2 as ::core::ffi::c_int as isize))
                         .opline
-                        .offset_from((*op_array).opcodes)
+                        .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as *mut zend_ssa_op
                 } else {

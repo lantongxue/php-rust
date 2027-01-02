@@ -511,7 +511,7 @@ pub fn zend_signal_deactivate() {
             x = x.wrapping_add(1);
         }
     }
-    ::core::ptr::write_volatile(
+    php_zend_helpers::c_write_volatile(
         (&raw mut (*zend_signal_globals.as_ptr()).active as *mut ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );

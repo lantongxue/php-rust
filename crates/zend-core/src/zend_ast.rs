@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend_closures::zend_ce_closure;
@@ -2863,7 +2864,7 @@ pub fn zend_ast_evaluate_inner(
                                 fptr = zend_fetch_function_str(
                                     backslash.offset(1 as ::core::ffi::c_int as isize),
                                     (*function_name_lc).len.wrapping_sub(
-                                        (backslash.offset_from(
+                                        (backslash.c_offset_from(
                                             &raw mut (*function_name_lc).val
                                                 as *mut ::core::ffi::c_char,
                                         )

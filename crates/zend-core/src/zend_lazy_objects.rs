@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend::zend_standard_class_def;
 use crate::zend_compile::executor_globals;
 use crate::zend_API::object_init_ex;
@@ -1599,7 +1600,7 @@ pub extern "C" fn zend_lazy_object_get_property_info_for_slot(
     let mut table: *mut *mut zend_property_info =
         (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
     let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
+        slot.c_offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
     if crate::zend_type_core::value_is_nonnegative(prop_num) && prop_num < (*(*obj).ce).default_properties_count as intptr_t {
         if !(*table.offset(prop_num as isize)).is_null() {
             return *table.offset(prop_num as isize) as *mut zend_property_info;
@@ -1630,7 +1631,7 @@ fn zend_get_property_info_for_slot(
     let mut table: *mut *mut zend_property_info =
         (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
     let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
+        slot.c_offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
     if !(*table.offset(prop_num as isize)).is_null() {
         return *table.offset(prop_num as isize);
     } else {

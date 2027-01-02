@@ -383,7 +383,7 @@ pub fn zend_inline_hash_func(
     let bytes = if crate::zend_type_core::value_is_zero(len) {
         &[][..]
     } else {
-        ::core::slice::from_raw_parts(str.cast::<u8>(), len)
+        php_zend_helpers::c_slice(str.cast::<u8>(), len)
     };
     crate::zend_hash_core::inline_hash_func(bytes)
     }

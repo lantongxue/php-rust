@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::executor_globals;
 use crate::zend_optimizer::zend_optimizer_classify_function;
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -772,7 +773,7 @@ fn zend_mark_reachable(
     );
     zend_worklist_push(
         &raw mut work,
-        b.offset_from((*cfg).blocks) as ::core::ffi::c_long as ::core::ffi::c_int,
+        b.c_offset_from((*cfg).blocks) as ::core::ffi::c_long as ::core::ffi::c_int,
     );
     while zend_worklist_len(&work) != 0 {
         let mut i: ::core::ffi::c_int = 0;
@@ -840,7 +841,7 @@ fn zend_mark_reachable(
                 if crate::zend_type_core::flags_are_clear((*succ).flags, ZEND_BB_REACHABLE as uint32_t) {
                     zend_worklist_push(
                         &raw mut work,
-                        succ.offset_from((*cfg).blocks) as ::core::ffi::c_long
+                        succ.c_offset_from((*cfg).blocks) as ::core::ffi::c_long
                             as ::core::ffi::c_int,
                     );
                 }
@@ -998,7 +999,7 @@ fn zend_mark_reachable_blocks(
                             zend_optimizer_get_loop_var_def(op_array, opline);
                         if crate::zend_type_core::ptr_is_present(def_opline.is_null()) {
                             let mut def_block: uint32_t = *block_map_0
-                                .offset(def_opline.offset_from((*op_array).opcodes)
+                                .offset(def_opline.c_offset_from((*op_array).opcodes)
                                     as ::core::ffi::c_long
                                     as isize);
                             if crate::zend_type_core::flags_any_set((*blocks.offset(def_block as isize)).flags, ZEND_BB_REACHABLE as uint32_t)
@@ -1170,7 +1171,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) == 0
                 {
@@ -1180,7 +1181,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 );
                 *fresh12 = (*fresh12).wrapping_add(1);
@@ -1206,7 +1207,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) == 0
                 {
@@ -1216,7 +1217,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 );
                 *fresh15 = (*fresh15).wrapping_add(1);
@@ -1243,7 +1244,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) == 0
                 {
@@ -1253,7 +1254,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 );
                 *fresh17 = (*fresh17).wrapping_add(1);
@@ -1270,7 +1271,7 @@ pub extern "C" fn zend_build_cfg(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) == 0
                     {
@@ -1280,7 +1281,7 @@ pub extern "C" fn zend_build_cfg(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     );
                     *fresh19 = (*fresh19).wrapping_add(1);
@@ -1297,7 +1298,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) == 0
                 {
@@ -1307,7 +1308,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 );
                 *fresh21 = (*fresh21).wrapping_add(1);
@@ -1323,7 +1324,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) == 0
                 {
@@ -1333,7 +1334,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 );
                 *fresh23 = (*fresh23).wrapping_add(1);
@@ -1376,7 +1377,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline as *mut ::core::ffi::c_char)
                                 .offset((*zv_0).value.lval as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) == 0
                         {
@@ -1386,7 +1387,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline as *mut ::core::ffi::c_char)
                                 .offset((*zv_0).value.lval as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         );
                         *fresh25 = (*fresh25).wrapping_add(1);
@@ -1398,7 +1399,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 ) == 0
                 {
@@ -1408,7 +1409,7 @@ pub extern "C" fn zend_build_cfg(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as isize,
                 );
                 *fresh26 = (*fresh26).wrapping_add(1);
@@ -1599,7 +1600,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline_0 as *mut ::core::ffi::c_char)
                                 .offset((*opline_0).op1.jmp_offset as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as ::core::ffi::c_int;
                 }
@@ -1619,7 +1620,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline_0 as *mut ::core::ffi::c_char)
                                 .offset((*opline_0).op2.jmp_offset as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as ::core::ffi::c_int;
                     *(*block).successors.offset(1 as ::core::ffi::c_int as isize) =
@@ -1633,7 +1634,7 @@ pub extern "C" fn zend_build_cfg(
                                 ((opline_0 as *mut ::core::ffi::c_char).offset(
                                     (*opline_0).op2.jmp_offset as ::core::ffi::c_int as isize,
                                 ) as *mut zend_op)
-                                    .offset_from((*op_array).opcodes)
+                                    .c_offset_from((*op_array).opcodes)
                                     as ::core::ffi::c_long as isize,
                             ) as ::core::ffi::c_int;
                         *(*block).successors.offset(1 as ::core::ffi::c_int as isize) =
@@ -1651,7 +1652,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline_0 as *mut ::core::ffi::c_char)
                                 .offset((*opline_0).extended_value as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as ::core::ffi::c_int;
                     *(*block).successors.offset(1 as ::core::ffi::c_int as isize) =
@@ -1664,7 +1665,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline_0 as *mut ::core::ffi::c_char)
                                 .offset((*opline_0).op2.jmp_offset as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as ::core::ffi::c_int;
                     *(*block).successors.offset(1 as ::core::ffi::c_int as isize) =
@@ -1677,7 +1678,7 @@ pub extern "C" fn zend_build_cfg(
                             ((opline_0 as *mut ::core::ffi::c_char)
                                 .offset((*opline_0).op1.jmp_offset as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as ::core::ffi::c_int;
                     *(*block).successors.offset(1 as ::core::ffi::c_int as isize) =
@@ -1739,7 +1740,7 @@ pub extern "C" fn zend_build_cfg(
                                 ((opline_0 as *mut ::core::ffi::c_char)
                                     .offset((*zv_1).value.lval as ::core::ffi::c_int as isize)
                                     as *mut zend_op)
-                                    .offset_from((*op_array).opcodes)
+                                    .c_offset_from((*op_array).opcodes)
                                     as ::core::ffi::c_long as isize,
                             )
                                 as ::core::ffi::c_int;
@@ -1754,7 +1755,7 @@ pub extern "C" fn zend_build_cfg(
                         ((opline_0 as *mut ::core::ffi::c_char)
                             .offset((*opline_0).extended_value as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     )
                         as ::core::ffi::c_int;

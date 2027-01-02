@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend::zend_flf_functions;
 use crate::zend_func_info::zend_func_info_rid;
 use crate::zend_optimizer::zend_optimizer_get_called_func;
@@ -954,12 +955,12 @@ pub extern "C" fn zend_build_call_map(
     while crate::zend_type_core::ptr_is_present(call.is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         let ref mut fresh11 = *map
-            .offset((*call).caller_init_opline.offset_from((*op_array).opcodes)
+            .offset((*call).caller_init_opline.c_offset_from((*op_array).opcodes)
                 as ::core::ffi::c_long as isize);
         *fresh11 = call;
         if crate::zend_type_core::ptr_is_present((*call).caller_call_opline.is_null()) {
             let ref mut fresh12 = *map
-                .offset((*call).caller_call_opline.offset_from((*op_array).opcodes)
+                .offset((*call).caller_call_opline.c_offset_from((*op_array).opcodes)
                     as ::core::ffi::c_long as isize);
             *fresh12 = call;
         }
@@ -973,7 +974,7 @@ pub extern "C" fn zend_build_call_map(
                     let ref mut fresh13 = *map.offset(
                         (*(&raw mut (*call).arg_info as *mut zend_send_arg_info).offset(i as isize))
                             .opline
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     );
                     *fresh13 = call;

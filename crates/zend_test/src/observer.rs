@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -401,7 +402,7 @@ fn observer_set_user_opcode_handler(
             if php_zend_type_core::ptr_is_present(s.is_null()) {
                 let mut opcode: uint8_t = zend_get_opcode_id(
                     s,
-                    e.offset_from(s) as ::core::ffi::c_long as size_t,
+                    e.c_offset_from(s) as ::core::ffi::c_long as size_t,
                 );
                 if opcode as ::core::ffi::c_int <= ZEND_VM_LAST_OPCODE {
                     zend_set_user_opcode_handler(opcode, std::mem::transmute(handler));
@@ -410,7 +411,7 @@ fn observer_set_user_opcode_handler(
                         E_WARNING,
                         b"Invalid opcode name %.*s\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        e.offset_from(s) as ::core::ffi::c_long as ::core::ffi::c_int,
+                        e.c_offset_from(s) as ::core::ffi::c_long as ::core::ffi::c_int,
                         e,
                     );
                 }
@@ -1086,7 +1087,7 @@ fn zend_test_observer_OnUpdateCommaList(
             }
             let mut str: *mut zend_string = zend_string_init(
                 start,
-                ptr.offset_from(start) as ::core::ffi::c_long as size_t,
+                ptr.c_offset_from(start) as ::core::ffi::c_long as size_t,
                 true,
             ) as *mut zend_string;
             zend_hash_add_empty_element(*p, str as *mut zend_string);
@@ -1097,7 +1098,7 @@ fn zend_test_observer_OnUpdateCommaList(
             start,
             (&raw mut (*new_value).val as *mut ::core::ffi::c_char)
                 .offset((*new_value).len as isize)
-                .offset_from(start) as ::core::ffi::c_long as size_t,
+                .c_offset_from(start) as ::core::ffi::c_long as size_t,
             true,
         ) as *mut zend_string;
         zend_hash_add_empty_element(*p, str_0 as *mut zend_string);

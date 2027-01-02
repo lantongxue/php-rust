@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::compiler_globals;
 use crate::zend_language_scanner::language_scanner_globals;
 use crate::zend_string::zend_empty_string;
@@ -16292,7 +16293,7 @@ fn zend_yytnamerr(
         ) as *const ::core::ffi::c_uchar;
         if crate::zend_type_core::ptr_is_present(tokcontent_end.is_null()) {
             tokcontent_len =
-                tokcontent_end.offset_from(tokcontent) as ::core::ffi::c_long as size_t;
+                tokcontent_end.c_offset_from(tokcontent) as ::core::ffi::c_long as size_t;
         }
         if crate::zend_type_core::value_is_positive(tokcontent_len)
             && strcmp(
@@ -30971,7 +30972,7 @@ pub fn zendparse() -> ::core::ffi::c_int {
             <= yyssp
         {
             let mut yysize: ::core::ffi::c_long =
-                yyssp.offset_from(yyss) as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
+                yyssp.c_offset_from(yyss) as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
             if YYMAXDEPTH as ::core::ffi::c_long <= yystacksize {
                 current_block = 16422651609110174422;
                 break;

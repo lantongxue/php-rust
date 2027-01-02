@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_API::zend_get_type_by_const;
 use crate::zend_inheritance::zend_visibility_string;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -2089,7 +2090,7 @@ pub fn zend_std_read_property(
                     if crate::zend_type_core::ptr_is_present(retval.is_null()) {
                         if crate::zend_type_core::ptr_is_present(cache_slot.is_null()) {
                             let mut idx_0: uintptr_t =
-                                (retval as *mut ::core::ffi::c_char).offset_from(
+                                (retval as *mut ::core::ffi::c_char).c_offset_from(
                                     (*(*zobj).properties).c2rust_unnamed.arData
                                         as *mut ::core::ffi::c_char,
                                 ) as ::core::ffi::c_long
@@ -5635,7 +5636,7 @@ pub fn zend_std_has_property(
                     if crate::zend_type_core::ptr_is_present(value.is_null()) {
                         if crate::zend_type_core::ptr_is_present(cache_slot.is_null()) {
                             let mut idx_0: uintptr_t =
-                                (value as *mut ::core::ffi::c_char).offset_from(
+                                (value as *mut ::core::ffi::c_char).c_offset_from(
                                     (*(*zobj).properties).c2rust_unnamed.arData
                                         as *mut ::core::ffi::c_char,
                                 ) as ::core::ffi::c_long

@@ -148,7 +148,7 @@ pub fn save_ps_args() -> Vec<String> {
         // Copy argv strings (strdup) and build the new argv array.
         let mut argv_copies: Vec<CString> = Vec::with_capacity(argc + 1);
         for i in 0..argc {
-            argv_copies.push(CStr::from_ptr(*argv.add(i)).to_owned());
+            argv_copies.push(php_zend_helpers::c_cstr_from_ptr(*argv.add(i)).to_owned());
         }
         let mut new_argv: Vec<*mut c_char> = argv_copies
             .iter()
@@ -160,7 +160,7 @@ pub fn save_ps_args() -> Vec<String> {
         let mut env_copies: Vec<CString> = Vec::new();
         let mut i: usize = 0;
         while !(*environ.add(i)).is_null() {
-            env_copies.push(CStr::from_ptr(*environ.add(i)).to_owned());
+            env_copies.push(php_zend_helpers::c_cstr_from_ptr(*environ.add(i)).to_owned());
             i += 1;
         }
         let mut new_environ: Vec<*mut c_char> = env_copies
@@ -216,7 +216,7 @@ pub fn set_ps_title(title: &[u8]) -> Result<(), *const c_char> {
     }
     let buffer = st.buffer as *mut c_char;
     unsafe {
-        std::ptr::copy_nonoverlapping(title.as_ptr(), buffer as *mut u8, title.len());
+        php_zend_helpers::c_copy_nonoverlapping(title.as_ptr(), buffer as *mut u8, title.len());
         // Include the final NUL (C memcpys title_len+1), then pad the
         // rest of the buffer with NULs (PS_PADDING on Linux).
         std::ptr::write_bytes(buffer.add(title.len()) as *mut u8, 0, st.size - title.len());

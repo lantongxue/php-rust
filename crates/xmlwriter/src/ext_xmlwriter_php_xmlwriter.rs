@@ -711,7 +711,7 @@ fn _xmlwriter_get_valid_file_path(
     xmlParseURIReference(uri as xmlURIPtr, escsource as *mut ::core::ffi::c_char);
     xmlFree.expect("non-null function pointer")(escsource as *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
-        let source_bytes = ::core::slice::from_raw_parts(
+        let source_bytes = php_zend_helpers::c_slice(
             source as *const u8,
             strlen(source),
         );

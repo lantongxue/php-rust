@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_string::zend_one_char_string;
 use crate::zend_alloc::_safe_realloc;
 use crate::zend_variables::zval_ptr_dtor;
@@ -1011,7 +1012,7 @@ pub fn zend_lex_tstring(
     {
         end = end.offset(1);
     }
-    let mut length: size_t = end.offset_from(ident) as ::core::ffi::c_long as size_t;
+    let mut length: size_t = end.c_offset_from(ident) as ::core::ffi::c_long as size_t;
     if crate::zend_type_core::value_is_zero(length) {
         zend_throw_exception(
             zend_ce_parse_error.get(),
@@ -1078,7 +1079,7 @@ fn zend_multibyte_detect_utf_encoding(
             break;
         } else {
             offset =
-                (p.offset_from(script) as ::core::ffi::c_long + 4 as ::core::ffi::c_long) as size_t;
+                (p.c_offset_from(script) as ::core::ffi::c_long + 4 as ::core::ffi::c_long) as size_t;
         }
     }
     offset = 0 as size_t;
@@ -1192,14 +1193,14 @@ fn zend_multibyte_detect_unicode() -> *const zend_encoding {
     ) as *mut ::core::ffi::c_uchar;
     if crate::zend_type_core::ptr_is_present(pos1.is_null()) {
         pos2 = language_scanner_globals.script_org;
-        while pos1.offset_from(pos2) as ::core::ffi::c_long as size_t
+        while pos1.c_offset_from(pos2) as ::core::ffi::c_long as size_t
             >= (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
                 .wrapping_sub(1 as usize)
         {
             pos2 = memchr(
                 pos2 as *const ::core::ffi::c_void,
                 '_' as i32,
-                pos1.offset_from(pos2) as ::core::ffi::c_long as size_t,
+                pos1.c_offset_from(pos2) as ::core::ffi::c_long as size_t,
             ) as *mut ::core::ffi::c_uchar;
             if crate::zend_type_core::ptr_is_absent(pos2.is_null()) {
                 break;
@@ -1874,7 +1875,7 @@ pub fn zend_get_scanned_file_offset() -> size_t {
     unsafe {
     let mut offset: size_t = language_scanner_globals
         .yy_cursor
-        .offset_from(language_scanner_globals.yy_start)
+        .c_offset_from(language_scanner_globals.yy_start)
         as ::core::ffi::c_long as size_t;
     if language_scanner_globals.input_filter.is_some() {
         let mut original_offset: size_t = offset;
@@ -2210,17 +2211,17 @@ pub fn zend_multibyte_yyinput_again(
     language_scanner_globals.yy_cursor = new_yy_start.offset(
         language_scanner_globals
             .yy_cursor
-            .offset_from(language_scanner_globals.yy_start) as ::core::ffi::c_long as isize,
+            .c_offset_from(language_scanner_globals.yy_start) as ::core::ffi::c_long as isize,
     );
     language_scanner_globals.yy_marker = new_yy_start.offset(
         language_scanner_globals
             .yy_marker
-            .offset_from(language_scanner_globals.yy_start) as ::core::ffi::c_long as isize,
+            .c_offset_from(language_scanner_globals.yy_start) as ::core::ffi::c_long as isize,
     );
     language_scanner_globals.yy_text = new_yy_start.offset(
         language_scanner_globals
             .yy_text
-            .offset_from(language_scanner_globals.yy_start) as ::core::ffi::c_long as isize,
+            .c_offset_from(language_scanner_globals.yy_start) as ::core::ffi::c_long as isize,
     );
     language_scanner_globals.yy_limit = new_yy_start.offset(length as isize);
     language_scanner_globals.yy_start = new_yy_start;
@@ -2635,7 +2636,7 @@ fn zend_scan_escape_string(
                     s = s.offset(1);
                 }
                 *t = 0 as ::core::ffi::c_char;
-                (*(*zendlval).value.str_0).len = t.offset_from(
+                (*(*zendlval).value.str_0).len = t.c_offset_from(
                     &raw mut (*(*zendlval).value.str_0).val as *mut ::core::ffi::c_char,
                 ) as ::core::ffi::c_long as size_t;
             }
@@ -2776,9 +2777,9 @@ fn strip_multiline_string_indentation(
             break;
         }
         let mut len: size_t = if crate::zend_type_core::ptr_is_present(nl.is_null()) {
-            (nl.offset_from(str) as ::core::ffi::c_long as size_t).wrapping_add(newline_len)
+            (nl.c_offset_from(str) as ::core::ffi::c_long as size_t).wrapping_add(newline_len)
         } else {
-            end.offset_from(str) as ::core::ffi::c_long as size_t
+            end.c_offset_from(str) as ::core::ffi::c_long as size_t
         };
         memmove(
             copy as *mut ::core::ffi::c_void,
@@ -2798,7 +2799,7 @@ fn strip_multiline_string_indentation(
         _ => {
             *copy = '\0' as i32 as ::core::ffi::c_char;
             (*(*zendlval).value.str_0).len = copy
-                .offset_from(&raw mut (*(*zendlval).value.str_0).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*(*zendlval).value.str_0).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t;
             return true;
         }
@@ -5360,7 +5361,7 @@ pub extern "C" fn lex_scan(
                         }
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         current_block = 7365977369746131980;
@@ -5373,7 +5374,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 if language_scanner_globals.yy_cursor
@@ -5411,7 +5412,7 @@ pub extern "C" fn lex_scan(
                                         language_scanner_globals.yy_cursor.offset(1);
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     enter_nesting('[' as i32 as ::core::ffi::c_char);
@@ -6963,7 +6964,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -7066,7 +7067,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -7227,7 +7228,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -7378,7 +7379,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -7529,7 +7530,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -7674,7 +7675,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -7809,7 +7810,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -7944,7 +7945,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -8058,7 +8059,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -8170,7 +8171,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -8312,7 +8313,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -8392,7 +8393,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -8532,7 +8533,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -8651,7 +8652,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -8754,7 +8755,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -8915,7 +8916,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -9066,7 +9067,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -9217,7 +9218,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -9362,7 +9363,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -9497,7 +9498,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -9632,7 +9633,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -9746,7 +9747,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -9858,7 +9859,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -10000,7 +10001,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -10080,7 +10081,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -10220,7 +10221,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -10339,7 +10340,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -10442,7 +10443,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -10603,7 +10604,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -10754,7 +10755,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -10905,7 +10906,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -11050,7 +11051,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -11185,7 +11186,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -11320,7 +11321,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -11434,7 +11435,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -11546,7 +11547,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -11688,7 +11689,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -11768,7 +11769,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -11908,7 +11909,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -12027,7 +12028,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -12130,7 +12131,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -12291,7 +12292,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -12442,7 +12443,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -12593,7 +12594,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -12738,7 +12739,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -12873,7 +12874,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -13008,7 +13009,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -13122,7 +13123,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -13234,7 +13235,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -13376,7 +13377,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -13456,7 +13457,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -13596,7 +13597,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -13715,7 +13716,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -13818,7 +13819,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -13979,7 +13980,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -14130,7 +14131,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -14281,7 +14282,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -14426,7 +14427,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -14561,7 +14562,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -14696,7 +14697,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -14810,7 +14811,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -14922,7 +14923,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -15064,7 +15065,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -15144,7 +15145,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -15284,7 +15285,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -15403,7 +15404,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -15506,7 +15507,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -15667,7 +15668,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -15818,7 +15819,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -15969,7 +15970,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -16114,7 +16115,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -16249,7 +16250,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -16384,7 +16385,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -16498,7 +16499,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -16610,7 +16611,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -16752,7 +16753,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -16832,7 +16833,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -16972,7 +16973,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -17091,7 +17092,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -17194,7 +17195,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -17355,7 +17356,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -17506,7 +17507,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -17657,7 +17658,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -17802,7 +17803,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -17937,7 +17938,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -18072,7 +18073,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -18186,7 +18187,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -18298,7 +18299,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -18440,7 +18441,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -18520,7 +18521,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -18660,7 +18661,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -18779,7 +18780,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -18882,7 +18883,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -19043,7 +19044,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -19194,7 +19195,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -19345,7 +19346,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -19490,7 +19491,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -19625,7 +19626,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -19760,7 +19761,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -19874,7 +19875,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -19986,7 +19987,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -20128,7 +20129,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -20208,7 +20209,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -20348,7 +20349,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -20467,7 +20468,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -20570,7 +20571,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -20731,7 +20732,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -20882,7 +20883,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -21033,7 +21034,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -21178,7 +21179,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -21313,7 +21314,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -21448,7 +21449,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -21562,7 +21563,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -21674,7 +21675,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -21816,7 +21817,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -21896,7 +21897,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -22036,7 +22037,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -22155,7 +22156,7 @@ pub extern "C" fn lex_scan(
                                                                                 .offset(1);
                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                 .yy_cursor
-                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                             token = T_INT_CAST as ::core::ffi::c_int;
                                                                             current_block =
@@ -22258,7 +22259,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -22419,7 +22420,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_STRING_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -22570,7 +22571,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 token = T_OBJECT_CAST as ::core::ffi::c_int;
                                                                                                 current_block = 112195778610454779;
@@ -22721,7 +22722,7 @@ pub extern "C" fn lex_scan(
                                                                                                     .offset(1);
                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                     .yy_cursor
-                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                     as ::core::ffi::c_long != 0
@@ -22866,7 +22867,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_UNSET_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -23001,7 +23002,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_DOUBLE_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -23136,7 +23137,7 @@ pub extern "C" fn lex_scan(
                                                                                             .offset(1);
                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                             .yy_cursor
-                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                         token = T_ARRAY_CAST as ::core::ffi::c_int;
                                                                                         current_block = 112195778610454779;
@@ -23250,7 +23251,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 token = T_VOID_CAST as ::core::ffi::c_int;
                                                                                 current_block = 112195778610454779;
@@ -23362,7 +23363,7 @@ pub extern "C" fn lex_scan(
                                                                                     .offset(1);
                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                     .yy_cursor
-                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                     as ::core::ffi::c_long != 0
@@ -23504,7 +23505,7 @@ pub extern "C" fn lex_scan(
                                                                                                 .offset(1);
                                                                                             language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                 .yy_cursor
-                                                                                                .offset_from(language_scanner_globals.yy_text)
+                                                                                                .c_offset_from(language_scanner_globals.yy_text)
                                                                                                 as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                             token = T_BOOL_CAST as ::core::ffi::c_int;
                                                                                             current_block = 112195778610454779;
@@ -23584,7 +23585,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                                     as ::core::ffi::c_long != 0
@@ -23724,7 +23725,7 @@ pub extern "C" fn lex_scan(
                                                                                                             .offset(1);
                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                             .yy_cursor
-                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                         if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                                                                                             as ::core::ffi::c_long != 0
@@ -23762,7 +23763,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 if exit_nesting(
@@ -23841,7 +23842,7 @@ pub extern "C" fn lex_scan(
                                             language_scanner_globals.yy_cursor.offset(1);
                                         language_scanner_globals.yy_leng = language_scanner_globals
                                             .yy_cursor
-                                            .offset_from(language_scanner_globals.yy_text)
+                                            .c_offset_from(language_scanner_globals.yy_text)
                                             as ::core::ffi::c_long
                                             as ::core::ffi::c_uint;
                                         token = T_ELLIPSIS as ::core::ffi::c_int;
@@ -24288,7 +24289,7 @@ pub extern "C" fn lex_scan(
                                             language_scanner_globals.yy_cursor.offset(1);
                                         language_scanner_globals.yy_leng = language_scanner_globals
                                             .yy_cursor
-                                            .offset_from(language_scanner_globals.yy_text)
+                                            .c_offset_from(language_scanner_globals.yy_text)
                                             as ::core::ffi::c_long
                                             as ::core::ffi::c_uint;
                                         _yy_push_state(
@@ -69781,7 +69782,7 @@ pub extern "C" fn lex_scan(
                                                                                                                                             .offset(1);
                                                                                                                                         language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                                             .yy_cursor
-                                                                                                                                            .offset_from(language_scanner_globals.yy_text)
+                                                                                                                                            .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                                             as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                                         token = T_PRIVATE_SET as ::core::ffi::c_int;
                                                                                                                                         current_block = 18408456832790287756;
@@ -70005,7 +70006,7 @@ pub extern "C" fn lex_scan(
                                                                                                                                                     .offset(1);
                                                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                                                     .yy_cursor
-                                                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                                                 token = T_PROTECTED_SET as ::core::ffi::c_int;
                                                                                                                                                 current_block = 18408456832790287756;
@@ -70201,7 +70202,7 @@ pub extern "C" fn lex_scan(
                                                                                                                     .offset(1);
                                                                                                                 language_scanner_globals.yy_leng = language_scanner_globals
                                                                                                                     .yy_cursor
-                                                                                                                    .offset_from(language_scanner_globals.yy_text)
+                                                                                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                                                                                     as ::core::ffi::c_long as ::core::ffi::c_uint;
                                                                                                                 token = T_PUBLIC_SET as ::core::ffi::c_int;
                                                                                                                 current_block = 18408456832790287756;
@@ -89194,7 +89195,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 language_scanner_globals.yy_state =
@@ -89208,7 +89209,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 _yy_push_state(yycST_IN_SCRIPTING as ::core::ffi::c_int);
@@ -89234,7 +89235,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
@@ -89642,7 +89643,7 @@ pub extern "C" fn lex_scan(
                             10570719081292997246 => {
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 while language_scanner_globals.yy_cursor
@@ -89673,7 +89674,7 @@ pub extern "C" fn lex_scan(
                                 }
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 token = T_COMMENT as ::core::ffi::c_int;
@@ -90015,7 +90016,7 @@ pub extern "C" fn lex_scan(
                                             language_scanner_globals.yy_leng =
                                                 language_scanner_globals
                                                     .yy_cursor
-                                                    .offset_from(language_scanner_globals.yy_text)
+                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                     as ::core::ffi::c_long
                                                     as ::core::ffi::c_uint;
                                             doc_com = 0;
@@ -90217,7 +90218,7 @@ pub extern "C" fn lex_scan(
                                 }
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 let mut p: *mut ::core::ffi::c_char =
@@ -90306,7 +90307,7 @@ pub extern "C" fn lex_scan(
                         }
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         current_block = 7365977369746131980;
@@ -90324,7 +90325,7 @@ pub extern "C" fn lex_scan(
                                             language_scanner_globals.yy_cursor.offset(1);
                                         language_scanner_globals.yy_leng = language_scanner_globals
                                             .yy_cursor
-                                            .offset_from(language_scanner_globals.yy_text)
+                                            .c_offset_from(language_scanner_globals.yy_text)
                                             as ::core::ffi::c_long
                                             as ::core::ffi::c_uint;
                                         token = T_OBJECT_OPERATOR as ::core::ffi::c_int;
@@ -90444,7 +90445,7 @@ pub extern "C" fn lex_scan(
                                             language_scanner_globals.yy_leng =
                                                 language_scanner_globals
                                                     .yy_cursor
-                                                    .offset_from(language_scanner_globals.yy_text)
+                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                     as ::core::ffi::c_long
                                                     as ::core::ffi::c_uint;
                                             token =
@@ -90481,7 +90482,7 @@ pub extern "C" fn lex_scan(
                                             5867555086018396594 => {}
                                             _ => {
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -90546,7 +90547,7 @@ pub extern "C" fn lex_scan(
                                                     }
                                                 }
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -90612,7 +90613,7 @@ pub extern "C" fn lex_scan(
                                         language_scanner_globals.yy_cursor.offset(1);
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     while language_scanner_globals.yy_cursor
@@ -90643,7 +90644,7 @@ pub extern "C" fn lex_scan(
                                     }
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     token = T_COMMENT as ::core::ffi::c_int;
@@ -90693,7 +90694,7 @@ pub extern "C" fn lex_scan(
                                 }
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 language_scanner_globals.yy_cursor =
@@ -90866,7 +90867,7 @@ pub extern "C" fn lex_scan(
                 }
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -90937,7 +90938,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         (*compiler_globals.as_ptr()).zend_lineno += 1;
@@ -90950,7 +90951,7 @@ pub extern "C" fn lex_scan(
                 }
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -90988,7 +90989,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         language_scanner_globals.yy_state =
@@ -91072,7 +91073,7 @@ pub extern "C" fn lex_scan(
                                                     language_scanner_globals.yy_leng =
                                                         language_scanner_globals
                                                             .yy_cursor
-                                                            .offset_from(
+                                                            .c_offset_from(
                                                                 language_scanner_globals.yy_text,
                                                             )
                                                             as ::core::ffi::c_long
@@ -91136,7 +91137,7 @@ pub extern "C" fn lex_scan(
                                                     language_scanner_globals.yy_leng =
                                                         language_scanner_globals
                                                             .yy_cursor
-                                                            .offset_from(
+                                                            .c_offset_from(
                                                                 language_scanner_globals.yy_text,
                                                             )
                                                             as ::core::ffi::c_long
@@ -91202,7 +91203,7 @@ pub extern "C" fn lex_scan(
                     _ => {
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if !(*compiler_globals.as_ptr()).short_tags {
@@ -91292,7 +91293,7 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     yy_pop_state();
@@ -91346,7 +91347,7 @@ pub extern "C" fn lex_scan(
                     }
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_STRING as ::core::ffi::c_int;
@@ -91444,7 +91445,7 @@ pub extern "C" fn lex_scan(
                             }
                             language_scanner_globals.yy_leng = language_scanner_globals
                                 .yy_cursor
-                                .offset_from(language_scanner_globals.yy_text)
+                                .c_offset_from(language_scanner_globals.yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             token = T_VARIABLE as ::core::ffi::c_int;
@@ -91682,7 +91683,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -91717,7 +91718,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         language_scanner_globals.yy_state =
@@ -91752,7 +91753,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         _yy_push_state(yycST_LOOKING_FOR_VARNAME as ::core::ffi::c_int);
@@ -91829,7 +91830,7 @@ pub extern "C" fn lex_scan(
                                                 language_scanner_globals.yy_cursor =
                                                     language_scanner_globals.yy_cursor.offset(1);
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -91903,7 +91904,7 @@ pub extern "C" fn lex_scan(
                                                 language_scanner_globals.yy_cursor =
                                                     language_scanner_globals.yy_cursor.offset(1);
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -91945,7 +91946,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 language_scanner_globals.yy_cursor =
@@ -91975,7 +91976,7 @@ pub extern "C" fn lex_scan(
                                     }
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     token = T_VARIABLE as ::core::ffi::c_int;
@@ -91994,7 +91995,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         _yy_push_state(yycST_IN_SCRIPTING as ::core::ffi::c_int);
@@ -92026,7 +92027,7 @@ pub extern "C" fn lex_scan(
                         }
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if crate::zend_type_core::value_is_nonzero(language_scanner_globals.scanned_string_len) {
@@ -92127,7 +92128,7 @@ pub extern "C" fn lex_scan(
                             _ => {
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 if (zend_scan_escape_string(
@@ -92188,7 +92189,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         _yy_push_state(yycST_LOOKING_FOR_VARNAME as ::core::ffi::c_int);
@@ -92265,7 +92266,7 @@ pub extern "C" fn lex_scan(
                                                 language_scanner_globals.yy_cursor =
                                                     language_scanner_globals.yy_cursor.offset(1);
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -92339,7 +92340,7 @@ pub extern "C" fn lex_scan(
                                                 language_scanner_globals.yy_cursor =
                                                     language_scanner_globals.yy_cursor.offset(1);
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -92381,7 +92382,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 language_scanner_globals.yy_cursor =
@@ -92411,7 +92412,7 @@ pub extern "C" fn lex_scan(
                                     }
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     token = T_VARIABLE as ::core::ffi::c_int;
@@ -92430,7 +92431,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         _yy_push_state(yycST_IN_SCRIPTING as ::core::ffi::c_int);
@@ -92457,7 +92458,7 @@ pub extern "C" fn lex_scan(
                     _ => {
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         let mut heredoc_label_0: *mut zend_heredoc_label = zend_ptr_stack_top(
@@ -92595,7 +92596,7 @@ pub extern "C" fn lex_scan(
                                             language_scanner_globals.yy_leng =
                                                 language_scanner_globals
                                                     .yy_cursor
-                                                    .offset_from(language_scanner_globals.yy_text)
+                                                    .c_offset_from(language_scanner_globals.yy_text)
                                                     as ::core::ffi::c_long
                                                     as ::core::ffi::c_uint;
                                             let mut p_2: *mut ::core::ffi::c_char =
@@ -92641,7 +92642,7 @@ pub extern "C" fn lex_scan(
                                                     >= 0x80 as ::core::ffi::c_int)
                                                 && ((*heredoc_label_0).length
                                                     as ::core::ffi::c_long)
-                                                    < language_scanner_globals.yy_limit.offset_from(
+                                                    < language_scanner_globals.yy_limit.c_offset_from(
                                                         language_scanner_globals.yy_cursor,
                                                     )
                                                         as ::core::ffi::c_long
@@ -92760,7 +92761,7 @@ pub extern "C" fn lex_scan(
                                 _ => {
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     let mut __z_17: *mut zval = zendlval;
@@ -92897,7 +92898,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         _yy_push_state(yycST_LOOKING_FOR_VARNAME as ::core::ffi::c_int);
@@ -92974,7 +92975,7 @@ pub extern "C" fn lex_scan(
                                                 language_scanner_globals.yy_cursor =
                                                     language_scanner_globals.yy_cursor.offset(1);
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -93048,7 +93049,7 @@ pub extern "C" fn lex_scan(
                                                 language_scanner_globals.yy_cursor =
                                                     language_scanner_globals.yy_cursor.offset(1);
                                                 language_scanner_globals.yy_leng =
-                                                    language_scanner_globals.yy_cursor.offset_from(
+                                                    language_scanner_globals.yy_cursor.c_offset_from(
                                                         language_scanner_globals.yy_text,
                                                     )
                                                         as ::core::ffi::c_long
@@ -93090,7 +93091,7 @@ pub extern "C" fn lex_scan(
                                     language_scanner_globals.yy_cursor.offset(1);
                                 language_scanner_globals.yy_leng = language_scanner_globals
                                     .yy_cursor
-                                    .offset_from(language_scanner_globals.yy_text)
+                                    .c_offset_from(language_scanner_globals.yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 language_scanner_globals.yy_cursor =
@@ -93120,7 +93121,7 @@ pub extern "C" fn lex_scan(
                                     }
                                     language_scanner_globals.yy_leng = language_scanner_globals
                                         .yy_cursor
-                                        .offset_from(language_scanner_globals.yy_text)
+                                        .c_offset_from(language_scanner_globals.yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     token = T_VARIABLE as ::core::ffi::c_int;
@@ -93137,7 +93138,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 language_scanner_globals.yy_state = yycST_IN_SCRIPTING as ::core::ffi::c_int;
@@ -93151,7 +93152,7 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     _yy_push_state(yycST_IN_SCRIPTING as ::core::ffi::c_int);
@@ -93183,7 +93184,7 @@ pub extern "C" fn lex_scan(
                     }
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
@@ -93265,7 +93266,7 @@ pub extern "C" fn lex_scan(
                         }
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (zend_scan_escape_string(
@@ -93311,7 +93312,7 @@ pub extern "C" fn lex_scan(
             }
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             yy_pop_state();
@@ -93399,14 +93400,14 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_COALESCE_EQUAL as ::core::ffi::c_int;
                 } else {
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_COALESCE as ::core::ffi::c_int;
@@ -93441,7 +93442,7 @@ pub extern "C" fn lex_scan(
             }
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -93464,7 +93465,7 @@ pub extern "C" fn lex_scan(
         14446202296950510319 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
@@ -93485,7 +93486,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_IS_GREATER_OR_EQUAL as ::core::ffi::c_int;
@@ -93498,14 +93499,14 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_SR_EQUAL as ::core::ffi::c_int;
                 } else {
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_SR as ::core::ffi::c_int;
@@ -93524,14 +93525,14 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_IS_IDENTICAL as ::core::ffi::c_int;
                 } else {
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_IS_EQUAL as ::core::ffi::c_int;
@@ -93541,7 +93542,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_DOUBLE_ARROW as ::core::ffi::c_int;
@@ -93557,14 +93558,14 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_SPACESHIP as ::core::ffi::c_int;
             } else {
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_IS_SMALLER_OR_EQUAL as ::core::ffi::c_int;
@@ -93575,7 +93576,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_SL_EQUAL as ::core::ffi::c_int;
@@ -93588,14 +93589,14 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_POW_EQUAL as ::core::ffi::c_int;
             } else {
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_POW as ::core::ffi::c_int;
@@ -93609,7 +93610,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_IS_NOT_IDENTICAL as ::core::ffi::c_int;
@@ -93623,7 +93624,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_BOOLEAN_OR as ::core::ffi::c_int;
@@ -93641,7 +93642,7 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_OR_EQUAL as ::core::ffi::c_int;
@@ -93650,7 +93651,7 @@ pub extern "C" fn lex_scan(
                         language_scanner_globals.yy_cursor.offset(1);
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     token = T_PIPE as ::core::ffi::c_int;
@@ -93662,7 +93663,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_XOR_EQUAL as ::core::ffi::c_int;
@@ -93672,7 +93673,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_PAAMAYIM_NEKUDOTAYIM as ::core::ffi::c_int;
@@ -93682,7 +93683,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_DIV_EQUAL as ::core::ffi::c_int;
@@ -93692,7 +93693,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CONCAT_EQUAL as ::core::ffi::c_int;
@@ -93701,7 +93702,7 @@ pub extern "C" fn lex_scan(
         16898193927599400786 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut end_1: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -93728,7 +93729,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_MINUS_EQUAL as ::core::ffi::c_int;
@@ -93737,7 +93738,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 _yy_push_state(yycST_LOOKING_FOR_PROPERTY as ::core::ffi::c_int);
@@ -93752,7 +93753,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_DEC as ::core::ffi::c_int;
@@ -93766,7 +93767,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_PLUS_EQUAL as ::core::ffi::c_int;
@@ -93779,7 +93780,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_INC as ::core::ffi::c_int;
@@ -93790,7 +93791,7 @@ pub extern "C" fn lex_scan(
                 language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 token = T_MUL_EQUAL as ::core::ffi::c_int;
@@ -93803,7 +93804,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_AND_EQUAL as ::core::ffi::c_int;
@@ -93813,7 +93814,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_BOOLEAN_AND as ::core::ffi::c_int;
@@ -94131,7 +94132,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_MOD_EQUAL as ::core::ffi::c_int;
@@ -94150,7 +94151,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut heredoc_label_1: *mut zend_heredoc_label =
@@ -94182,7 +94183,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut heredoc_label_2: *mut zend_heredoc_label =
@@ -94244,7 +94245,7 @@ pub extern "C" fn lex_scan(
                     if language_scanner_globals.yy_cursor == language_scanner_globals.yy_limit {
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         let mut p_5: *mut ::core::ffi::c_char =
@@ -94282,7 +94283,7 @@ pub extern "C" fn lex_scan(
                             && ((*heredoc_label_2).length as ::core::ffi::c_long)
                                 < language_scanner_globals
                                     .yy_limit
-                                    .offset_from(language_scanner_globals.yy_cursor)
+                                    .c_offset_from(language_scanner_globals.yy_cursor)
                                     as ::core::ffi::c_long
                             && memcmp(
                                 language_scanner_globals.yy_cursor as *const ::core::ffi::c_void,
@@ -94380,7 +94381,7 @@ pub extern "C" fn lex_scan(
                     _ => {
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         let mut __z_25: *mut zval = zendlval;
@@ -94456,7 +94457,7 @@ pub extern "C" fn lex_scan(
         11524283049094239254 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NS_SEPARATOR as ::core::ffi::c_int;
@@ -94465,7 +94466,7 @@ pub extern "C" fn lex_scan(
         4014953649076014837 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_STRING as ::core::ffi::c_int;
@@ -94484,7 +94485,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -94507,7 +94508,7 @@ pub extern "C" fn lex_scan(
                             language_scanner_globals.yy_cursor.offset(1);
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         current_block = 6930811285952240378;
@@ -94527,7 +94528,7 @@ pub extern "C" fn lex_scan(
                 } else {
                     language_scanner_globals.yy_leng = language_scanner_globals
                         .yy_limit
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     (*zendlval).u1.type_info = IS_NULL as uint32_t;
@@ -94648,7 +94649,7 @@ pub extern "C" fn lex_scan(
                                     s = s.offset(1);
                                 }
                                 *t = 0 as ::core::ffi::c_char;
-                                (*(*zendlval).value.str_0).len = t.offset_from(
+                                (*(*zendlval).value.str_0).len = t.c_offset_from(
                                     &raw mut (*(*zendlval).value.str_0).val
                                         as *mut ::core::ffi::c_char,
                                 )
@@ -94721,7 +94722,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut bprefix: ::core::ffi::c_int = if *(language_scanner_globals.yy_text
@@ -94745,7 +94746,7 @@ pub extern "C" fn lex_scan(
                     34 => {
                         language_scanner_globals.yy_leng = language_scanner_globals
                             .yy_cursor
-                            .offset_from(language_scanner_globals.yy_text)
+                            .c_offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (zend_scan_escape_string(
@@ -94819,7 +94820,7 @@ pub extern "C" fn lex_scan(
                 _ => {
                     language_scanner_globals.scanned_string_len = (language_scanner_globals
                         .yy_cursor
-                        .offset_from(language_scanner_globals.yy_text)
+                        .c_offset_from(language_scanner_globals.yy_text)
                         as ::core::ffi::c_long
                         - language_scanner_globals.yy_leng as ::core::ffi::c_long)
                         as ::core::ffi::c_int;
@@ -94912,7 +94913,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -94929,7 +94930,7 @@ pub extern "C" fn lex_scan(
             language_scanner_globals.yy_cursor = language_scanner_globals.yy_cursor.offset(1);
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
@@ -94948,7 +94949,7 @@ pub extern "C" fn lex_scan(
         7648599511878505831 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_HALT_COMPILER as ::core::ffi::c_int;
@@ -94957,7 +94958,7 @@ pub extern "C" fn lex_scan(
         18070013846190583263 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NS_C as ::core::ffi::c_int;
@@ -94966,7 +94967,7 @@ pub extern "C" fn lex_scan(
         13863159523305484053 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_PROPERTY_C as ::core::ffi::c_int;
@@ -94975,7 +94976,7 @@ pub extern "C" fn lex_scan(
         3364302900184146199 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FUNC_C as ::core::ffi::c_int;
@@ -94984,7 +94985,7 @@ pub extern "C" fn lex_scan(
         8060187834920193628 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_REQUIRE_ONCE as ::core::ffi::c_int;
@@ -94993,7 +94994,7 @@ pub extern "C" fn lex_scan(
         6195823197275148570 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_INCLUDE_ONCE as ::core::ffi::c_int;
@@ -95002,7 +95003,7 @@ pub extern "C" fn lex_scan(
         17764919000440427781 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -95017,7 +95018,7 @@ pub extern "C" fn lex_scan(
         8452832548850253778 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -95048,7 +95049,7 @@ pub extern "C" fn lex_scan(
         12792279432854270557 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NAME_RELATIVE as ::core::ffi::c_int;
@@ -95059,7 +95060,7 @@ pub extern "C" fn lex_scan(
         17856942245268966315 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_METHOD_C as ::core::ffi::c_int;
@@ -95068,7 +95069,7 @@ pub extern "C" fn lex_scan(
         3240566589413965502 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_INSTANCEOF as ::core::ffi::c_int;
@@ -95077,7 +95078,7 @@ pub extern "C" fn lex_scan(
         16215553233872936735 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_IMPLEMENTS as ::core::ffi::c_int;
@@ -95086,7 +95087,7 @@ pub extern "C" fn lex_scan(
         7211247317493345405 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ENDFOREACH as ::core::ffi::c_int;
@@ -95095,7 +95096,7 @@ pub extern "C" fn lex_scan(
         2359071280147961660 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ENDDECLARE as ::core::ffi::c_int;
@@ -95104,7 +95105,7 @@ pub extern "C" fn lex_scan(
         3101920258157118015 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_TRAIT_C as ::core::ffi::c_int;
@@ -95113,7 +95114,7 @@ pub extern "C" fn lex_scan(
         1141708738214802230 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CLASS_C as ::core::ffi::c_int;
@@ -95122,7 +95123,7 @@ pub extern "C" fn lex_scan(
         12594310129914355178 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_PROTECTED as ::core::ffi::c_int;
@@ -95131,7 +95132,7 @@ pub extern "C" fn lex_scan(
         2119607823539807584 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NAMESPACE as ::core::ffi::c_int;
@@ -95140,7 +95141,7 @@ pub extern "C" fn lex_scan(
         15459582606135799622 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_INTERFACE as ::core::ffi::c_int;
@@ -95149,7 +95150,7 @@ pub extern "C" fn lex_scan(
         10317121220595817672 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_INSTEADOF as ::core::ffi::c_int;
@@ -95158,7 +95159,7 @@ pub extern "C" fn lex_scan(
         11525132301177697881 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ENDSWITCH as ::core::ffi::c_int;
@@ -95167,7 +95168,7 @@ pub extern "C" fn lex_scan(
         2919554465043446617 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_LINE as ::core::ffi::c_int;
@@ -95176,7 +95177,7 @@ pub extern "C" fn lex_scan(
         16533086939204560900 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FILE as ::core::ffi::c_int;
@@ -95185,7 +95186,7 @@ pub extern "C" fn lex_scan(
         13877824304032037392 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_READONLY as ::core::ffi::c_int;
@@ -95194,7 +95195,7 @@ pub extern "C" fn lex_scan(
         18111105641828911629 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FUNCTION as ::core::ffi::c_int;
@@ -95203,7 +95204,7 @@ pub extern "C" fn lex_scan(
         11761690451760192543 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ENDWHILE as ::core::ffi::c_int;
@@ -95212,7 +95213,7 @@ pub extern "C" fn lex_scan(
         3781297886796745590 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CONTINUE as ::core::ffi::c_int;
@@ -95221,7 +95222,7 @@ pub extern "C" fn lex_scan(
         4112709040751600973 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CALLABLE as ::core::ffi::c_int;
@@ -95230,7 +95231,7 @@ pub extern "C" fn lex_scan(
         4294429819037380685 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ABSTRACT as ::core::ffi::c_int;
@@ -95239,7 +95240,7 @@ pub extern "C" fn lex_scan(
         20525085135153893 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_DIR as ::core::ffi::c_int;
@@ -95248,7 +95249,7 @@ pub extern "C" fn lex_scan(
         7298563137461813030 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_REQUIRE as ::core::ffi::c_int;
@@ -95257,7 +95258,7 @@ pub extern "C" fn lex_scan(
         6300246985137363483 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_PRIVATE as ::core::ffi::c_int;
@@ -95266,7 +95267,7 @@ pub extern "C" fn lex_scan(
         229551827375668388 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_INCLUDE as ::core::ffi::c_int;
@@ -95275,7 +95276,7 @@ pub extern "C" fn lex_scan(
         8745147489244148786 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FOREACH as ::core::ffi::c_int;
@@ -95284,7 +95285,7 @@ pub extern "C" fn lex_scan(
         2653122159358575289 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FINALLY as ::core::ffi::c_int;
@@ -95293,7 +95294,7 @@ pub extern "C" fn lex_scan(
         8696597344945275531 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_EXTENDS as ::core::ffi::c_int;
@@ -95302,7 +95303,7 @@ pub extern "C" fn lex_scan(
         11421970268028960166 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_DEFAULT as ::core::ffi::c_int;
@@ -95311,7 +95312,7 @@ pub extern "C" fn lex_scan(
         10099205036323673899 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_DECLARE as ::core::ffi::c_int;
@@ -95320,7 +95321,7 @@ pub extern "C" fn lex_scan(
         16066784185061053166 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_SWITCH as ::core::ffi::c_int;
@@ -95329,7 +95330,7 @@ pub extern "C" fn lex_scan(
         11324552264604454705 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_STATIC as ::core::ffi::c_int;
@@ -95338,7 +95339,7 @@ pub extern "C" fn lex_scan(
         11502977199883769789 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_RETURN as ::core::ffi::c_int;
@@ -95347,7 +95348,7 @@ pub extern "C" fn lex_scan(
         13576366812633268959 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_PUBLIC as ::core::ffi::c_int;
@@ -95356,7 +95357,7 @@ pub extern "C" fn lex_scan(
         14797912815159288173 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_GLOBAL as ::core::ffi::c_int;
@@ -95365,7 +95366,7 @@ pub extern "C" fn lex_scan(
         2444329534137535567 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -95379,7 +95380,7 @@ pub extern "C" fn lex_scan(
         1234378223806653068 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ENDFOR as ::core::ffi::c_int;
@@ -95388,7 +95389,7 @@ pub extern "C" fn lex_scan(
         10285886679823840549 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ELSEIF as ::core::ffi::c_int;
@@ -95397,7 +95398,7 @@ pub extern "C" fn lex_scan(
         11855229558364479789 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_YIELD as ::core::ffi::c_int;
@@ -95406,7 +95407,7 @@ pub extern "C" fn lex_scan(
         819036214498588830 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_WHILE as ::core::ffi::c_int;
@@ -95415,7 +95416,7 @@ pub extern "C" fn lex_scan(
         1583983847144793007 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_UNSET as ::core::ffi::c_int;
@@ -95424,7 +95425,7 @@ pub extern "C" fn lex_scan(
         1140613967758136347 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_TRAIT as ::core::ffi::c_int;
@@ -95433,7 +95434,7 @@ pub extern "C" fn lex_scan(
         18423899072996201557 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_THROW as ::core::ffi::c_int;
@@ -95442,7 +95443,7 @@ pub extern "C" fn lex_scan(
         15105619191030710816 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_PRINT as ::core::ffi::c_int;
@@ -95451,7 +95452,7 @@ pub extern "C" fn lex_scan(
         9921324046149661601 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_MATCH as ::core::ffi::c_int;
@@ -95460,7 +95461,7 @@ pub extern "C" fn lex_scan(
         5630361480165287052 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ISSET as ::core::ffi::c_int;
@@ -95469,7 +95470,7 @@ pub extern "C" fn lex_scan(
         18342581621837868310 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FINAL as ::core::ffi::c_int;
@@ -95478,7 +95479,7 @@ pub extern "C" fn lex_scan(
         11676724428289064470 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ENDIF as ::core::ffi::c_int;
@@ -95487,7 +95488,7 @@ pub extern "C" fn lex_scan(
         7498544416118637368 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_EMPTY as ::core::ffi::c_int;
@@ -95496,7 +95497,7 @@ pub extern "C" fn lex_scan(
         10590667931340770248 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CONST as ::core::ffi::c_int;
@@ -95505,7 +95506,7 @@ pub extern "C" fn lex_scan(
         11436194815214572686 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CLONE as ::core::ffi::c_int;
@@ -95514,7 +95515,7 @@ pub extern "C" fn lex_scan(
         2891917936684535655 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CLASS as ::core::ffi::c_int;
@@ -95523,7 +95524,7 @@ pub extern "C" fn lex_scan(
         17163560287903720618 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CATCH as ::core::ffi::c_int;
@@ -95532,7 +95533,7 @@ pub extern "C" fn lex_scan(
         7664637044473284652 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_BREAK as ::core::ffi::c_int;
@@ -95541,7 +95542,7 @@ pub extern "C" fn lex_scan(
         7896781034560872989 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ARRAY as ::core::ffi::c_int;
@@ -95550,7 +95551,7 @@ pub extern "C" fn lex_scan(
         13200665636580629458 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_LIST as ::core::ffi::c_int;
@@ -95559,7 +95560,7 @@ pub extern "C" fn lex_scan(
         4795246335912903139 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_GOTO as ::core::ffi::c_int;
@@ -95568,7 +95569,7 @@ pub extern "C" fn lex_scan(
         3588413711367633781 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_EXIT as ::core::ffi::c_int;
@@ -95577,7 +95578,7 @@ pub extern "C" fn lex_scan(
         17267532863123577265 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_EVAL as ::core::ffi::c_int;
@@ -95586,7 +95587,7 @@ pub extern "C" fn lex_scan(
         15116592771240252444 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ELSE as ::core::ffi::c_int;
@@ -95595,7 +95596,7 @@ pub extern "C" fn lex_scan(
         17924459519949741762 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_ECHO as ::core::ffi::c_int;
@@ -95604,7 +95605,7 @@ pub extern "C" fn lex_scan(
         8500654341889085907 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_CASE as ::core::ffi::c_int;
@@ -95613,7 +95614,7 @@ pub extern "C" fn lex_scan(
         15595054250697878042 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_LOGICAL_XOR as ::core::ffi::c_int;
@@ -95622,7 +95623,7 @@ pub extern "C" fn lex_scan(
         2224497907341432168 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_VAR as ::core::ffi::c_int;
@@ -95631,7 +95632,7 @@ pub extern "C" fn lex_scan(
         14610854643562409842 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_USE as ::core::ffi::c_int;
@@ -95640,7 +95641,7 @@ pub extern "C" fn lex_scan(
         15562189949338455810 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_TRY as ::core::ffi::c_int;
@@ -95649,7 +95650,7 @@ pub extern "C" fn lex_scan(
         12726832855267678684 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NEW as ::core::ffi::c_int;
@@ -95658,7 +95659,7 @@ pub extern "C" fn lex_scan(
         11397256692442806420 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FOR as ::core::ffi::c_int;
@@ -95667,7 +95668,7 @@ pub extern "C" fn lex_scan(
         3679939709327536130 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_EXIT as ::core::ffi::c_int;
@@ -95676,7 +95677,7 @@ pub extern "C" fn lex_scan(
         18436667693550345013 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NAME_QUALIFIED as ::core::ffi::c_int;
@@ -95686,7 +95687,7 @@ pub extern "C" fn lex_scan(
         11431383420066292436 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_LOGICAL_AND as ::core::ffi::c_int;
@@ -95695,7 +95696,7 @@ pub extern "C" fn lex_scan(
         6170585257335629413 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut len_3: size_t = language_scanner_globals
@@ -95755,7 +95756,7 @@ pub extern "C" fn lex_scan(
         10198924269519029775 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut len_2: size_t = language_scanner_globals
@@ -95813,7 +95814,7 @@ pub extern "C" fn lex_scan(
         17338508975898870164 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut len_1: size_t = language_scanner_globals
@@ -95874,7 +95875,7 @@ pub extern "C" fn lex_scan(
                     '<' as i32,
                     language_scanner_globals
                         .yy_limit
-                        .offset_from(language_scanner_globals.yy_cursor)
+                        .c_offset_from(language_scanner_globals.yy_cursor)
                         as ::core::ffi::c_long as size_t,
                 )
                     as *mut ::core::ffi::c_uchar;
@@ -95933,7 +95934,7 @@ pub extern "C" fn lex_scan(
             }
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             if language_scanner_globals.output_filter.is_some() {
@@ -96001,7 +96002,7 @@ pub extern "C" fn lex_scan(
         10528301726029972263 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_NAME_FULLY_QUALIFIED as ::core::ffi::c_int;
@@ -96011,7 +96012,7 @@ pub extern "C" fn lex_scan(
         8893303162467486279 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_LOGICAL_OR as ::core::ffi::c_int;
@@ -96020,7 +96021,7 @@ pub extern "C" fn lex_scan(
         11315994560412892781 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_IF as ::core::ffi::c_int;
@@ -96029,7 +96030,7 @@ pub extern "C" fn lex_scan(
         12867124876614161538 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_FN as ::core::ffi::c_int;
@@ -96038,7 +96039,7 @@ pub extern "C" fn lex_scan(
         6912338074899447165 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_DO as ::core::ffi::c_int;
@@ -96047,7 +96048,7 @@ pub extern "C" fn lex_scan(
         17326396481427463184 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_AS as ::core::ffi::c_int;
@@ -96056,7 +96057,7 @@ pub extern "C" fn lex_scan(
         2047644057112300446 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_SL as ::core::ffi::c_int;
@@ -96065,7 +96066,7 @@ pub extern "C" fn lex_scan(
         13179420888318448435 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             language_scanner_globals.yy_cursor = (language_scanner_globals.yy_text
@@ -96117,7 +96118,7 @@ pub extern "C" fn lex_scan(
             }
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_VARIABLE as ::core::ffi::c_int;
@@ -96127,7 +96128,7 @@ pub extern "C" fn lex_scan(
         938092369000083426 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_IS_NOT_EQUAL as ::core::ffi::c_int;
@@ -96136,7 +96137,7 @@ pub extern "C" fn lex_scan(
         3311813003476869983 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut len: size_t = language_scanner_globals.yy_leng as size_t;
@@ -96253,7 +96254,7 @@ pub extern "C" fn lex_scan(
         9515898595149488324 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             enter_nesting(
@@ -96267,7 +96268,7 @@ pub extern "C" fn lex_scan(
         13193481930143188038 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG as ::core::ffi::c_int;
@@ -96276,7 +96277,7 @@ pub extern "C" fn lex_scan(
         5706227035632243100 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = *(language_scanner_globals.yy_text as *mut ::core::ffi::c_char)
@@ -96313,7 +96314,7 @@ pub extern "C" fn lex_scan(
         10950467708957452707 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             token = *(language_scanner_globals.yy_text as *mut ::core::ffi::c_char)
@@ -96341,7 +96342,7 @@ pub extern "C" fn lex_scan(
         6709176386121093606 => {
             language_scanner_globals.yy_leng = language_scanner_globals
                 .yy_cursor
-                .offset_from(language_scanner_globals.yy_text)
+                .c_offset_from(language_scanner_globals.yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut s_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -96500,7 +96501,7 @@ pub extern "C" fn lex_scan(
                 if ((*heredoc_label).length as ::core::ffi::c_long)
                     < language_scanner_globals
                         .yy_limit
-                        .offset_from(language_scanner_globals.yy_cursor)
+                        .c_offset_from(language_scanner_globals.yy_cursor)
                         as ::core::ffi::c_long
                     && memcmp(
                         language_scanner_globals.yy_cursor as *const ::core::ffi::c_void,
@@ -96831,7 +96832,7 @@ pub extern "C" fn lex_scan(
             3378523648998313692 => {
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if language_scanner_globals.yy_leng == 1 as ::core::ffi::c_uint {
@@ -96901,7 +96902,7 @@ pub extern "C" fn lex_scan(
             _ => {
                 language_scanner_globals.yy_leng = language_scanner_globals
                     .yy_cursor
-                    .offset_from(language_scanner_globals.yy_text)
+                    .c_offset_from(language_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 let mut current_block_4377: u64;

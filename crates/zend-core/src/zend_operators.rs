@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_API::zend_get_type_by_const;
 use crate::zend_compile::executor_globals;
 use crate::zend_compile::compiler_globals;
@@ -4025,11 +4026,11 @@ pub fn bitwise_not_function(
                     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
                     crate::zend_arith_core::not_bytes(
-                        ::core::slice::from_raw_parts_mut(
+                        php_zend_helpers::c_slice_mut(
                             &raw mut (*(*result).value.str_0).val as *mut u8,
                             len,
                         ),
-                        ::core::slice::from_raw_parts(
+                        php_zend_helpers::c_slice(
                             &raw mut (*(*op1).value.str_0).val as *const u8,
                             len,
                         ),
@@ -4141,15 +4142,15 @@ pub fn bitwise_or_function(
         // pure-Rust line: byte kernel in forbid zend_arith_core.
         crate::zend_arith_core::bitwise_bytes(
             crate::zend_arith_core::BitwiseOp::Or,
-            ::core::slice::from_raw_parts_mut(
+            php_zend_helpers::c_slice_mut(
                 &raw mut (*str).val as *mut u8,
                 (*(*longer).value.str_0).len,
             ),
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*(*longer).value.str_0).val as *const u8,
                 (*(*longer).value.str_0).len,
             ),
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*(*shorter).value.str_0).val as *const u8,
                 (*(*shorter).value.str_0).len,
             ),
@@ -4321,15 +4322,15 @@ pub fn bitwise_and_function(
         // pure-Rust line: byte kernel in forbid zend_arith_core.
         crate::zend_arith_core::bitwise_bytes(
             crate::zend_arith_core::BitwiseOp::And,
-            ::core::slice::from_raw_parts_mut(
+            php_zend_helpers::c_slice_mut(
                 &raw mut (*str).val as *mut u8,
                 (*(*shorter).value.str_0).len,
             ),
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*(*longer).value.str_0).val as *const u8,
                 (*(*longer).value.str_0).len,
             ),
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*(*shorter).value.str_0).val as *const u8,
                 (*(*shorter).value.str_0).len,
             ),
@@ -4501,15 +4502,15 @@ pub fn bitwise_xor_function(
         // pure-Rust line: byte kernel in forbid zend_arith_core.
         crate::zend_arith_core::bitwise_bytes(
             crate::zend_arith_core::BitwiseOp::Xor,
-            ::core::slice::from_raw_parts_mut(
+            php_zend_helpers::c_slice_mut(
                 &raw mut (*str).val as *mut u8,
                 (*(*shorter).value.str_0).len,
             ),
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*(*longer).value.str_0).val as *const u8,
                 (*(*longer).value.str_0).len,
             ),
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*(*shorter).value.str_0).val as *const u8,
                 (*(*shorter).value.str_0).len,
             ),
@@ -5882,7 +5883,7 @@ pub fn zend_string_only_has_ascii_alphanumeric(
     unsafe {
     // pure-Rust line: logic in forbid zend_case_core.
     return crate::zend_case_core::only_ascii_alphanumeric(
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             &raw const (*str).val as *const ::core::ffi::c_char as *const u8,
             (*str).len,
         ),
@@ -5952,7 +5953,7 @@ fn increment_string(mut str: *mut zval) -> bool {
     // deprecation, copy-on-write and allocation stay here.
     s = &raw mut (*(*str).value.str_0).val as *mut ::core::ffi::c_char;
     let prefix = crate::zend_case_core::increment_string_bytes(
-        ::core::slice::from_raw_parts_mut(s as *mut u8, (*(*str).value.str_0).len),
+        php_zend_helpers::c_slice_mut(s as *mut u8, (*(*str).value.str_0).len),
     );
     if let Some(prefix) = prefix {
         t = zend_string_alloc(
@@ -6469,13 +6470,13 @@ fn zend_str_tolower_impl(
     // ASCII, verified entry by entry).
     if dest as *const ::core::ffi::c_char == str {
         crate::zend_case_core::case_map_in_place(
-            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
+            php_zend_helpers::c_slice_mut(dest as *mut u8, length),
             true,
         );
     } else {
         crate::zend_case_core::case_map_copy(
-            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
-            ::core::slice::from_raw_parts(str as *const u8, length),
+            php_zend_helpers::c_slice_mut(dest as *mut u8, length),
+            php_zend_helpers::c_slice(str as *const u8, length),
             true,
         );
     }
@@ -6493,13 +6494,13 @@ fn zend_str_toupper_impl(
     // ASCII, verified entry by entry).
     if dest as *const ::core::ffi::c_char == str {
         crate::zend_case_core::case_map_in_place(
-            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
+            php_zend_helpers::c_slice_mut(dest as *mut u8, length),
             false,
         );
     } else {
         crate::zend_case_core::case_map_copy(
-            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
-            ::core::slice::from_raw_parts(str as *const u8, length),
+            php_zend_helpers::c_slice_mut(dest as *mut u8, length),
+            php_zend_helpers::c_slice(str as *const u8, length),
             false,
         );
     }
@@ -6625,7 +6626,7 @@ pub fn zend_str_tolower_dup_ex(
     let mut p: *const ::core::ffi::c_uchar = source as *const ::core::ffi::c_uchar;
     let mut end: *const ::core::ffi::c_uchar = p.offset(length as isize);
     if let Some(first) = crate::zend_case_core::first_case_change(
-        ::core::slice::from_raw_parts(source as *const u8, length),
+        php_zend_helpers::c_slice(source as *const u8, length),
         true,
     ) {
         p = p.offset(first as isize);
@@ -6706,16 +6707,16 @@ pub fn zend_str_tolower_dup_ex(
                 memcpy(
                     res as *mut ::core::ffi::c_void,
                     source as *const ::core::ffi::c_void,
-                    p.offset_from(source as *const ::core::ffi::c_uchar)
+                    p.c_offset_from(source as *const ::core::ffi::c_uchar)
                         as ::core::ffi::c_long as size_t,
                 );
             }
             r = (p as *mut ::core::ffi::c_uchar)
-                .offset(res.offset_from(source) as ::core::ffi::c_long as isize);
+                .offset(res.c_offset_from(source) as ::core::ffi::c_long as isize);
             zend_str_tolower_impl(
                 r as *mut ::core::ffi::c_char,
                 p as *const ::core::ffi::c_char,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
             );
             *res.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
             return res;
@@ -6735,7 +6736,7 @@ fn _zend_string_ftolower_ex(
     // pure-Rust line: scan/map in forbid zend_case_core;
     // allocation and refcounting stay in this adapter.
     let mut length: size_t = (*str).len;
-    let src = ::core::slice::from_raw_parts(
+    let src = php_zend_helpers::c_slice(
         &raw const (*str).val as *const ::core::ffi::c_char as *const u8,
         length,
     );
@@ -6745,7 +6746,7 @@ fn _zend_string_ftolower_ex(
         if crate::zend_type_core::ptr_is_absent(res.is_null()) {
             return ::core::ptr::null_mut::<zend_string>();
         }
-        let dst = ::core::slice::from_raw_parts_mut(
+        let dst = php_zend_helpers::c_slice_mut(
             &raw mut (*res).val as *mut ::core::ffi::c_char as *mut u8,
             length,
         );
@@ -6783,14 +6784,14 @@ pub fn zend_string_toupper_ex(
     // pure-Rust line: scan/map in forbid zend_case_core;
     // allocation and refcounting stay in this adapter.
     let mut length: size_t = (*str).len;
-    let src = ::core::slice::from_raw_parts(
+    let src = php_zend_helpers::c_slice(
         &raw const (*str).val as *const ::core::ffi::c_char as *const u8,
         length,
     );
     if let Some(first) = crate::zend_case_core::first_case_change(src, false) {
         let mut res: *mut zend_string =
             zend_string_alloc(length, persistent) as *mut zend_string;
-        let dst = ::core::slice::from_raw_parts_mut(
+        let dst = php_zend_helpers::c_slice_mut(
             &raw mut (*res).val as *mut ::core::ffi::c_char as *mut u8,
             length,
         );
@@ -6815,8 +6816,8 @@ pub fn zend_binary_strcmp(
         return 0 as ::core::ffi::c_int;
     }
     return crate::zend_binary_strcmp_core::binary_strcmp(
-        ::core::slice::from_raw_parts(s1 as *const u8, len1),
-        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        php_zend_helpers::c_slice(s1 as *const u8, len1),
+        php_zend_helpers::c_slice(s2 as *const u8, len2),
     );
     }
 }
@@ -6832,8 +6833,8 @@ pub fn zend_binary_strncmp(
         return 0 as ::core::ffi::c_int;
     }
     return crate::zend_binary_strcmp_core::binary_strncmp(
-        ::core::slice::from_raw_parts(s1 as *const u8, len1),
-        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        php_zend_helpers::c_slice(s1 as *const u8, len1),
+        php_zend_helpers::c_slice(s2 as *const u8, len2),
         length,
     );
     }
@@ -6851,8 +6852,8 @@ pub extern "C" fn zend_binary_strcasecmp(
     }
     let tolower = |c: u8| -> ::core::ffi::c_int { zend_tolower_map[c as usize] as ::core::ffi::c_int };
     return crate::zend_binary_strcmp_core::binary_strcasecmp(
-        ::core::slice::from_raw_parts(s1 as *const u8, len1),
-        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        php_zend_helpers::c_slice(s1 as *const u8, len1),
+        php_zend_helpers::c_slice(s2 as *const u8, len2),
         &tolower,
     );
     }
@@ -6870,8 +6871,8 @@ pub fn zend_binary_strncasecmp(
     }
     let tolower = |c: u8| -> ::core::ffi::c_int { zend_tolower_map[c as usize] as ::core::ffi::c_int };
     return crate::zend_binary_strcmp_core::binary_strncasecmp(
-        ::core::slice::from_raw_parts(s1 as *const u8, len1),
-        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        php_zend_helpers::c_slice(s1 as *const u8, len1),
+        php_zend_helpers::c_slice(s2 as *const u8, len2),
         length,
         &tolower,
     );
@@ -7083,7 +7084,7 @@ pub fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
                 )
                 .offset(-(1 as ::core::ffi::c_int as isize))
-                .offset_from(res) as ::core::ffi::c_long as size_t,
+                .c_offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
         (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
@@ -7137,7 +7138,7 @@ pub fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string {
                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
                 )
                 .offset(-(1 as ::core::ffi::c_int as isize))
-                .offset_from(res) as ::core::ffi::c_long as size_t,
+                .c_offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
         (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
@@ -7166,7 +7167,7 @@ pub fn zend_i64_to_str(mut num: int64_t) -> *mut zend_string {
                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
                 )
                 .offset(-(1 as ::core::ffi::c_int as isize))
-                .offset_from(res) as ::core::ffi::c_long as size_t,
+                .c_offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
         (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
@@ -7228,11 +7229,11 @@ pub extern "C" fn _is_numeric_string_ex(
     unsafe {
     // pure-Rust line: logic in forbid zend_numeric_string_core;
     // zend_strtod passed in as a closure.
-    let bytes: &[u8] = ::core::slice::from_raw_parts(str as *const u8, length);
+    let bytes: &[u8] = php_zend_helpers::c_slice(str as *const u8, length);
     let strtod = |start: usize| -> (::core::ffi::c_double, usize) {
         let mut endptr: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let v = zend_strtod(str.offset(start as isize), &raw mut endptr);
-        (v, endptr.offset_from(str) as usize)
+        (v, endptr.c_offset_from(str) as usize)
     };
     let result = crate::zend_numeric_string_core::is_numeric_string_ex(
         bytes,
@@ -7271,10 +7272,10 @@ pub extern "C" fn zend_memnstr_ex(
 ) -> *const ::core::ffi::c_char {
     unsafe {
     // pure-Rust line: logic in forbid zend_memnstr_core.
-    let haystack_len = end.offset_from(haystack) as size_t;
+    let haystack_len = end.c_offset_from(haystack) as size_t;
     let found = crate::zend_memnstr_core::memnstr(
-        ::core::slice::from_raw_parts(haystack as *const u8, haystack_len),
-        ::core::slice::from_raw_parts(needle as *const u8, needle_len),
+        php_zend_helpers::c_slice(haystack as *const u8, haystack_len),
+        php_zend_helpers::c_slice(needle as *const u8, needle_len),
     );
     return match found {
         Some(pos) => haystack.offset(pos as isize),
@@ -7289,10 +7290,10 @@ pub fn zend_memnrstr_ex(
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
     unsafe {
-    let haystack_len = end.offset_from(haystack) as size_t;
+    let haystack_len = end.c_offset_from(haystack) as size_t;
     let found = crate::zend_memnstr_core::memnrstr(
-        ::core::slice::from_raw_parts(haystack as *const u8, haystack_len),
-        ::core::slice::from_raw_parts(needle as *const u8, needle_len),
+        php_zend_helpers::c_slice(haystack as *const u8, haystack_len),
+        php_zend_helpers::c_slice(needle as *const u8, needle_len),
     );
     return match found {
         Some(pos) => haystack.offset(pos as isize),

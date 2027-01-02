@@ -308,7 +308,7 @@ pub fn zend_static_extension_name(
     path: *const ::core::ffi::c_char,
 ) -> Option<::std::ffi::CString> {
     unsafe {
-    let raw = ::std::ffi::CStr::from_ptr(path).to_bytes();
+    let raw = php_zend_helpers::c_cstr_from_ptr(path).to_bytes();
     let base = match raw.iter().rposition(|b| *b == b'/') {
         Some(i) => &raw[i + 1..],
         None => raw,

@@ -4823,7 +4823,7 @@ fn zif_zend_test_zend_call_stack_use_all(
     if !zend_call_stack_get(&raw mut stack) {
         return;
     }
-    ::core::ptr::write_volatile(
+    php_zend_helpers::c_write_volatile(
         &mut *zend_call_stack_use_all_fun.as_ptr()
             as *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, zend_long>,
         Some(

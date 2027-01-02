@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_llist::zend_llist_add_element;
@@ -635,7 +636,7 @@ fn zend_observer_remove_handler(
                         cur_handler.offset(1 as ::core::ffi::c_int as isize)
                             as *const ::core::ffi::c_void,
                         (::core::mem::size_of::<*mut *mut ::core::ffi::c_void>() as size_t)
-                            .wrapping_mul(last_handler.offset_from(cur_handler)
+                            .wrapping_mul(last_handler.c_offset_from(cur_handler)
                                 as ::core::ffi::c_long
                                 as size_t),
                     );

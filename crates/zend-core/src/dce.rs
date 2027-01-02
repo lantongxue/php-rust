@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_inference::zend_may_throw;
 use crate::zend_ssa::zend_ssa_remove_instr;
 use php_zend_helpers::sys::{memset};
@@ -931,7 +932,7 @@ fn try_remove_var_def(
         if (*def_op).result_def == free_var
             && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
             && (*var).use_chain as ::core::ffi::c_long
-                == opline.offset_from((*(*ctx).op_array).opcodes) as ::core::ffi::c_long
+                == opline.c_offset_from((*(*ctx).op_array).opcodes) as ::core::ffi::c_long
         {
             let mut def_opline: *mut zend_op =
                 (*(*ctx).op_array).opcodes.offset(def as isize) as *mut zend_op;
@@ -1040,7 +1041,7 @@ fn dce_instr(
                 if free_var >= 0 as ::core::ffi::c_int {
                     zend_bitset_excl(
                         (*ctx).instr_dead,
-                        opline.offset_from((*(*ctx).op_array).opcodes) as ::core::ffi::c_long
+                        opline.c_offset_from((*(*ctx).op_array).opcodes) as ::core::ffi::c_long
                             as uint32_t,
                     );
                     return false;
@@ -1062,7 +1063,7 @@ fn dce_instr(
         (*ssa_op).op1_use = free_var;
         (*ssa_op).op1_use_chain = (*(*ssa).vars.offset(free_var as isize)).use_chain;
         (*(*ssa).vars.offset(free_var as isize)).use_chain =
-            ssa_op.offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int;
+            ssa_op.c_offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int;
         return false;
     }
     return true;

@@ -88,7 +88,7 @@ fn prog_name(argv0: &str) -> String {
 }
 
 fn c_str(bytes: &[c_char]) -> &str {
-    unsafe { std::ffi::CStr::from_ptr(bytes.as_ptr()) }
+    unsafe { php_zend_helpers::c_cstr_from_ptr(bytes.as_ptr()) }
         .to_str()
         .unwrap_or("?")
 }
@@ -194,7 +194,7 @@ fn query_string_skips_getopt() -> bool {
     if qs.is_null() {
         return false;
     }
-    let bytes = unsafe { std::ffi::CStr::from_ptr(qs) }.to_bytes();
+    let bytes = unsafe { php_zend_helpers::c_cstr_from_ptr(qs) }.to_bytes();
     if bytes.contains(&b'=') {
         return false;
     }
@@ -272,7 +272,7 @@ impl Scan {
         if self.optarg.is_null() {
             String::new()
         } else {
-            std::ffi::CStr::from_ptr(self.optarg)
+            php_zend_helpers::c_cstr_from_ptr(self.optarg)
                 .to_string_lossy()
                 .into_owned()
         }
@@ -678,7 +678,7 @@ fn run_once(
             None
         } else {
             Some(
-                std::ffi::CStr::from_ptr(pt)
+                php_zend_helpers::c_cstr_from_ptr(pt)
                     .to_string_lossy()
                     .into_owned(),
             )
@@ -1238,7 +1238,7 @@ fn run_fcgi_once(behavior: u8, ini: &[(String, String)]) -> i32 {
             None
         } else {
             Some(
-                std::ffi::CStr::from_ptr(pt)
+                php_zend_helpers::c_cstr_from_ptr(pt)
                     .to_string_lossy()
                     .into_owned(),
             )

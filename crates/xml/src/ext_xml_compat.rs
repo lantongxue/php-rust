@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -350,10 +351,10 @@ fn start_element_emit_default(mut parser: XML_Parser) {
         if *end as ::core::ffi::c_int == '/' as i32 {
             let mut tmp: *mut xmlChar = _estrndup(
                 cur as *const ::core::ffi::c_char,
-                (end.offset_from(cur) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (end.c_offset_from(cur) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *mut xmlChar;
-            *tmp.offset(end.offset_from(cur) as ::core::ffi::c_long as isize) = '>'
+            *tmp.offset(end.c_offset_from(cur) as ::core::ffi::c_long as isize) = '>'
                 as i32 as xmlChar;
             (*parser)
                 .h_default
@@ -362,7 +363,7 @@ fn start_element_emit_default(mut parser: XML_Parser) {
                 )(
                 (*parser).user,
                 tmp,
-                (end.offset_from(cur) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (end.c_offset_from(cur) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as ::core::ffi::c_int,
             );
             _efree(tmp as *mut ::core::ffi::c_void);
@@ -374,7 +375,7 @@ fn start_element_emit_default(mut parser: XML_Parser) {
                 )(
                 (*parser).user,
                 cur as *const XML_Char,
-                (end.offset_from(cur) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (end.c_offset_from(cur) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as ::core::ffi::c_int,
             );
         }
@@ -466,7 +467,7 @@ fn start_element_handler_ns(
             *fresh1 = xmlStrndup(
                 *attributes.offset((y + 3 as ::core::ffi::c_int) as isize),
                 (*attributes.offset((y + 4 as ::core::ffi::c_int) as isize))
-                    .offset_from(
+                    .c_offset_from(
                         *attributes.offset((y + 3 as ::core::ffi::c_int) as isize),
                     ) as ::core::ffi::c_long as ::core::ffi::c_int,
             );
@@ -1395,7 +1396,7 @@ pub extern "C" fn php_XML_GetCurrentByteIndex(
         .wrapping_add(
             (*(*(*parser).parser).input)
                 .cur
-                .offset_from((*(*(*parser).parser).input).base) as ::core::ffi::c_long
+                .c_offset_from((*(*(*parser).parser).input).base) as ::core::ffi::c_long
                 as ::core::ffi::c_ulong,
         ) as ::core::ffi::c_long;
     }

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::compiler_globals;
 use php_zend_helpers::sys::{stderr};
 use crate::zend_compile::executor_globals;
@@ -741,7 +742,7 @@ fn get_const_switch_target(
     return *(*cfg).map.offset(
         ((opline as *mut ::core::ffi::c_char)
             .offset((*zv).value.lval as ::core::ffi::c_int as isize) as *mut zend_op)
-            .offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize,
+            .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize,
     ) as ::core::ffi::c_int;
     }
 }
@@ -2923,7 +2924,7 @@ fn assemble_code_blocks(
                 (*op_array).opcodes.offset((*b).start as isize) as *const ::core::ffi::c_void,
                 ((*b).len as size_t).wrapping_mul(::core::mem::size_of::<zend_op>() as size_t),
             );
-            (*b).start = opline.offset_from(new_opcodes) as ::core::ffi::c_long as uint32_t;
+            (*b).start = opline.c_offset_from(new_opcodes) as ::core::ffi::c_long as uint32_t;
             opline = opline.offset((*b).len as isize);
         }
         b = b.offset(1);
@@ -2947,7 +2948,7 @@ fn assemble_code_blocks(
                         ))
                         .start as isize,
                     ) as *mut ::core::ffi::c_char)
-                        .offset_from(opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as uint32_t;
                 }
@@ -2969,7 +2970,7 @@ fn assemble_code_blocks(
                         ))
                         .start as isize,
                     ) as *mut ::core::ffi::c_char)
-                        .offset_from(opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as uint32_t;
                 }
@@ -2982,7 +2983,7 @@ fn assemble_code_blocks(
                             .start as isize,
                         )
                             as *mut ::core::ffi::c_char)
-                            .offset_from(opline as *mut ::core::ffi::c_char)
+                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as uint32_t;
                     }
@@ -2994,7 +2995,7 @@ fn assemble_code_blocks(
                         ))
                         .start as isize,
                     ) as *mut ::core::ffi::c_char)
-                        .offset_from(opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as uint32_t;
                 }
@@ -3031,7 +3032,7 @@ fn assemble_code_blocks(
                                     .start as isize,
                             )
                                 as *mut ::core::ffi::c_char)
-                                .offset_from(opline as *mut ::core::ffi::c_char)
+                                .c_offset_from(opline as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as zend_long;
                         }
@@ -3044,7 +3045,7 @@ fn assemble_code_blocks(
                         (*blocks.offset(*(*b).successors.offset(fresh7 as isize) as isize)).start
                             as isize,
                     ) as *mut ::core::ffi::c_char)
-                        .offset_from(opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as uint32_t;
                 }
@@ -3602,7 +3603,7 @@ fn zend_jmp_optimization(
                             (*block).len = (*block).len.wrapping_sub(1);
                         }
                         *(*block).successors.offset(0 as ::core::ffi::c_int as isize) =
-                            follow_block.offset_from((*cfg).blocks) as ::core::ffi::c_long
+                            follow_block.c_offset_from((*cfg).blocks) as ::core::ffi::c_long
                                 as ::core::ffi::c_int;
                         (*block).successors_count = 1 as ::core::ffi::c_int;
                         *opt_count = (*opt_count).wrapping_add(1);
@@ -3623,7 +3624,7 @@ fn zend_jmp_optimization(
                                     .successors
                                     .offset(0 as ::core::ffi::c_int as isize);
                             *(*block).successors.offset(1 as ::core::ffi::c_int as isize) =
-                                next_block.offset_from((*cfg).blocks) as ::core::ffi::c_long
+                                next_block.c_offset_from((*cfg).blocks) as ::core::ffi::c_long
                                     as ::core::ffi::c_int;
                             (*follow_block).flags = ((*follow_block).flags as ::core::ffi::c_uint
                                 & !ZEND_BB_REACHABLE)

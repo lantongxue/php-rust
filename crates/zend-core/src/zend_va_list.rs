@@ -63,23 +63,23 @@ impl VaListImpl {
                 let ptr =
                     (self.reg_save_area as *mut u8).add(self.fp_offset as usize) as *const T;
                 self.fp_offset += 16;
-                return ::std::ptr::read_unaligned(ptr);
+                return php_zend_helpers::c_read_unaligned(ptr);
             }
             let ovf = va_list_align_up(self.overflow_arg_area as usize, 8);
             self.overflow_arg_area = (ovf + 8) as *mut ::core::ffi::c_void;
-            return ::std::ptr::read_unaligned(ovf as *const T);
+            return php_zend_helpers::c_read_unaligned(ovf as *const T);
         }
         if self.gp_offset < 48 {
             let ptr = (self.reg_save_area as *mut u8).add(self.gp_offset as usize);
             self.gp_offset += 8;
             let mut out = ::std::mem::MaybeUninit::<T>::uninit();
-            ::std::ptr::copy_nonoverlapping(ptr, out.as_mut_ptr() as *mut u8, size);
+            php_zend_helpers::c_copy_nonoverlapping(ptr, out.as_mut_ptr() as *mut u8, size);
             return out.assume_init();
         }
         let ovf = va_list_align_up(self.overflow_arg_area as usize, 8);
         self.overflow_arg_area = (ovf + 8) as *mut ::core::ffi::c_void;
         let mut out = ::std::mem::MaybeUninit::<T>::uninit();
-        ::std::ptr::copy_nonoverlapping(ovf as *const u8, out.as_mut_ptr() as *mut u8, size);
+        php_zend_helpers::c_copy_nonoverlapping(ovf as *const u8, out.as_mut_ptr() as *mut u8, size);
         out.assume_init()
             }
     }
@@ -97,7 +97,7 @@ impl VaListImpl {
         unsafe {
         let ovf = va_list_align_up(self.overflow_arg_area as usize, 16);
         self.overflow_arg_area = (ovf + 16) as *mut ::core::ffi::c_void;
-        let raw = ::std::ptr::read_unaligned(ovf as *const [u8; 16]);
+        let raw = php_zend_helpers::c_read_unaligned(ovf as *const [u8; 16]);
         let mantissa = u64::from_le_bytes(raw[0..8].try_into().unwrap());
         let sign_exp = u16::from_le_bytes(raw[8..10].try_into().unwrap());
         let sign = (sign_exp >> 15) != 0;

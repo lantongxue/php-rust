@@ -1110,7 +1110,7 @@ fn php_zip_make_relative_path(
     if php_zend_type_core::ptr_is_absent(path.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    match crate::zip_core::relative_path_offset(::core::slice::from_raw_parts(
+    match crate::zip_core::relative_path_offset(php_zend_helpers::c_slice(
         path as *const u8,
         path_len,
     )) {

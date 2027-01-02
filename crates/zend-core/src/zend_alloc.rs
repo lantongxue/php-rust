@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_string::zend_known_strings;
 use php_zend_helpers::sys::{stderr};
 use crate::zend_compile::executor_globals;
@@ -5561,10 +5562,10 @@ fn poison_enable(
         tmp = memchr(
             tmp as *const ::core::ffi::c_void,
             '=' as i32,
-            end.offset_from(tmp) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(tmp) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
         if crate::zend_type_core::ptr_is_absent(tmp.is_null()) {
-            let mut key_len: size_t = end.offset_from(key) as ::core::ffi::c_long
+            let mut key_len: size_t = end.c_offset_from(key) as ::core::ffi::c_long
                 as size_t;
             fprintf(
                 stderr,
@@ -5575,7 +5576,7 @@ fn poison_enable(
             );
             return;
         }
-        let mut key_len_0: size_t = tmp.offset_from(key) as ::core::ffi::c_long
+        let mut key_len_0: size_t = tmp.c_offset_from(key) as ::core::ffi::c_long
             as size_t;
         let mut value: *mut ::core::ffi::c_char = tmp
             .offset(1 as ::core::ffi::c_int as isize);

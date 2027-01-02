@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -2809,7 +2810,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     }
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                 } else {
@@ -2964,7 +2965,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             }
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
         }
@@ -2974,7 +2975,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -2992,7 +2993,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             current_block = 14759355577949317342;
@@ -3021,7 +3022,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 yy_pop_state();
@@ -3104,7 +3105,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             }
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -3145,7 +3146,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -3269,7 +3270,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     yy_pop_state();
@@ -3455,7 +3456,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         _ => {
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             return 0 as ::core::ffi::c_int;
@@ -3543,7 +3544,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 }
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 yy_pop_state();
@@ -3556,7 +3557,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -3567,7 +3568,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 }
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).yy_cursor > (*ini_scanner_globals.as_ptr()).yy_limit {
@@ -3611,7 +3612,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 (*ini_scanner_globals.as_ptr()).yy_cursor = s;
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 zend_ini_escape_string(
@@ -3651,7 +3652,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 }
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -3680,7 +3681,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 return 0 as ::core::ffi::c_int;
@@ -3723,7 +3724,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 }
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -3785,7 +3786,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     _ => {
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -5122,7 +5123,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -5561,7 +5562,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -5575,7 +5576,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -5701,7 +5702,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -6001,7 +6002,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -6166,7 +6167,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -6198,7 +6199,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -6276,7 +6277,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -6404,7 +6405,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -6458,7 +6459,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -6491,7 +6492,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -7831,7 +7832,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -8270,7 +8271,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -8284,7 +8285,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -8410,7 +8411,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -8710,7 +8711,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -8875,7 +8876,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -8907,7 +8908,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -8985,7 +8986,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -9113,7 +9114,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -9167,7 +9168,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -9200,7 +9201,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -10537,7 +10538,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -10976,7 +10977,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -10990,7 +10991,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -11116,7 +11117,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -11416,7 +11417,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -11581,7 +11582,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -11613,7 +11614,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -11691,7 +11692,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -11819,7 +11820,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -11873,7 +11874,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -11906,7 +11907,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -13240,7 +13241,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -13679,7 +13680,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -13693,7 +13694,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -13819,7 +13820,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -14119,7 +14120,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -14284,7 +14285,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -14316,7 +14317,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -14394,7 +14395,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -14522,7 +14523,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -14576,7 +14577,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -14609,7 +14610,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -15943,7 +15944,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -16382,7 +16383,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -16396,7 +16397,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -16522,7 +16523,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -16822,7 +16823,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -16987,7 +16988,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -17019,7 +17020,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -17097,7 +17098,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -17225,7 +17226,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -17279,7 +17280,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -17312,7 +17313,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -18646,7 +18647,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -19085,7 +19086,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -19099,7 +19100,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -19225,7 +19226,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -19525,7 +19526,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -19690,7 +19691,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -19722,7 +19723,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -19800,7 +19801,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -19928,7 +19929,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -19982,7 +19983,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -20015,7 +20016,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -21352,7 +21353,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -21791,7 +21792,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -21805,7 +21806,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -21931,7 +21932,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -22231,7 +22232,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -22396,7 +22397,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -22428,7 +22429,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -22506,7 +22507,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -22634,7 +22635,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -22688,7 +22689,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -22721,7 +22722,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -24058,7 +24059,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -24497,7 +24498,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -24511,7 +24512,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -24637,7 +24638,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -24937,7 +24938,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -25102,7 +25103,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -25134,7 +25135,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -25212,7 +25213,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -25340,7 +25341,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -25394,7 +25395,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -25427,7 +25428,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -26761,7 +26762,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -27200,7 +27201,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -27214,7 +27215,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -27340,7 +27341,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -27640,7 +27641,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -27805,7 +27806,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -27837,7 +27838,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -27915,7 +27916,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -28043,7 +28044,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -28097,7 +28098,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -28130,7 +28131,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -29464,7 +29465,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -29903,7 +29904,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -29917,7 +29918,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -30043,7 +30044,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -30343,7 +30344,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -30508,7 +30509,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -30540,7 +30541,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -30618,7 +30619,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -30746,7 +30747,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -30800,7 +30801,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -30833,7 +30834,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -32167,7 +32168,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -32606,7 +32607,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -32620,7 +32621,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -32746,7 +32747,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -33046,7 +33047,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -33211,7 +33212,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -33243,7 +33244,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -33321,7 +33322,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -33449,7 +33450,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -33503,7 +33504,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -33536,7 +33537,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -34870,7 +34871,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -35309,7 +35310,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -35323,7 +35324,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -35449,7 +35450,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -35749,7 +35750,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -35914,7 +35915,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -35946,7 +35947,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -36024,7 +36025,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -36152,7 +36153,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -36206,7 +36207,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -36239,7 +36240,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -37573,7 +37574,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -38012,7 +38013,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -38026,7 +38027,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -38152,7 +38153,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -38452,7 +38453,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -38617,7 +38618,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -38649,7 +38650,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -38727,7 +38728,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -38855,7 +38856,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -38909,7 +38910,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -38942,7 +38943,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -40276,7 +40277,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -40715,7 +40716,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                         (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -40729,7 +40730,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_cursor = ((*ini_scanner_globals.as_ptr()).yy_text
@@ -40855,7 +40856,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 }
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -41155,7 +41156,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             17736880181140369524 => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -41320,7 +41321,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 15372792761160324086 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -41352,7 +41353,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3539465016563654576 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -41430,7 +41431,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3273305135654963462 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -41558,7 +41559,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 3529459888522787359 => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -41612,7 +41613,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                 _ => {
                                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                         .yy_cursor
-                                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                         as ::core::ffi::c_long
                                         as ::core::ffi::c_uint;
                                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -41645,7 +41646,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         }
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -41710,7 +41711,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     }
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -41721,7 +41722,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     _yy_push_state(yycST_DOUBLE_QUOTES as ::core::ffi::c_int);
@@ -41746,7 +41747,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             }
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -41851,7 +41852,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                     (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -41891,7 +41892,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -42085,7 +42086,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             }
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -42275,7 +42276,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             _ => {
                                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                     .yy_cursor
-                                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 return 0 as ::core::ffi::c_int;
@@ -42289,7 +42290,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     _yy_push_state(yycST_DOUBLE_QUOTES as ::core::ffi::c_int);
@@ -42350,7 +42351,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     4045877322482116267 => {
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -42380,7 +42381,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     15590580412163711903 => {
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -42410,7 +42411,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     1272169584733511634 => {
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -42519,7 +42520,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             _yy_push_state(yycST_VARNAME as ::core::ffi::c_int);
@@ -42557,7 +42558,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                         (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                             .yy_cursor
-                            .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                            .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
                         if *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -42883,7 +42884,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         _ => {
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             return 0 as ::core::ffi::c_int;
@@ -42967,7 +42968,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_RAW {
@@ -43032,7 +43033,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             return 0 as ::core::ffi::c_int;
@@ -43137,7 +43138,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             return 0 as ::core::ffi::c_int;
@@ -43146,7 +43147,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             _yy_push_state(yycST_DOUBLE_QUOTES as ::core::ffi::c_int);
@@ -43156,7 +43157,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -43166,7 +43167,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             _yy_push_state(yycST_DOUBLE_QUOTES as ::core::ffi::c_int);
@@ -43460,7 +43461,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                                                         (*ini_scanner_globals.as_ptr()).yy_leng =
                                                             ini_scanner_globals.get()
                                                                 .yy_cursor
-                                                                .offset_from(
+                                                                .c_offset_from(
                                                                     (*ini_scanner_globals.as_ptr()).yy_text,
                                                                 )
                                                                 as ::core::ffi::c_long
@@ -43682,7 +43683,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             }
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -43705,7 +43706,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             }
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_RAW {
@@ -43719,7 +43720,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(1);
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             return *((*ini_scanner_globals.as_ptr()).yy_text as *const ::core::ffi::c_char)
@@ -43737,7 +43738,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
         12183205734968449183 => {
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut sc: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
@@ -43783,13 +43784,13 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 }
             }
             if crate::zend_type_core::ptr_is_present(sc.is_null()) {
-                (*ini_scanner_globals.as_ptr()).yy_leng = sc.offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                (*ini_scanner_globals.as_ptr()).yy_leng = sc.c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
             } else {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
             }
@@ -43887,7 +43888,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
         6103856927734043905 => {
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             if *ini_scanner_globals.get()
@@ -43925,7 +43926,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                     (*ini_scanner_globals.as_ptr()).yy_cursor = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(-1);
                     (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                         .yy_cursor
-                        .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                        .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                         as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     break;
@@ -44134,7 +44135,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                         _ => {
                             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                                 .yy_cursor
-                                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44181,7 +44182,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
         16085321530528520780 => {
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -44307,7 +44308,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
         5250576585193495047 => {
             (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                 .yy_cursor
-                .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             (*ini_scanner_globals.as_ptr()).lineno += 1;
@@ -44383,7 +44384,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             17743214984271818534 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44412,7 +44413,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             13857846791782447957 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44441,7 +44442,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             12501741936446401646 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44562,7 +44563,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             17982895618130929424 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44591,7 +44592,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             10945600426047866894 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44620,7 +44621,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             6927328446518169316 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44702,7 +44703,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             1881650265884923011 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 if (*ini_scanner_globals.as_ptr()).scanner_mode == ZEND_INI_SCANNER_TYPED
@@ -44731,7 +44732,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
             4804377075063615140 => {
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 while crate::zend_type_core::value_is_nonzero((*ini_scanner_globals.as_ptr()).yy_leng) {
@@ -44847,7 +44848,7 @@ pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 }
                 (*ini_scanner_globals.as_ptr()).yy_leng = ini_scanner_globals.get()
                     .yy_cursor
-                    .offset_from((*ini_scanner_globals.as_ptr()).yy_text)
+                    .c_offset_from((*ini_scanner_globals.as_ptr()).yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
                 while crate::zend_type_core::value_is_nonzero((*ini_scanner_globals.as_ptr()).yy_leng) {

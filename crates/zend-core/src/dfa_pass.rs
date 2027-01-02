@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_func_info::zend_func_info_rid;
 use crate::zend_operators::zend_binary_strcasecmp;
 use crate::zend_ssa::zend_build_ssa;
@@ -790,7 +791,7 @@ fn zend_ssa_remove_nops(
                                 *(*op_array).opcodes.offset(i as isize);
                             *(*ssa).ops.offset(target as isize) = *(*ssa).ops.offset(i as isize);
                             *(*ssa).cfg.map.offset(target as isize) =
-                                b.offset_from(blocks) as ::core::ffi::c_long as uint32_t;
+                                b.c_offset_from(blocks) as ::core::ffi::c_long as uint32_t;
                         }
                         target = target.wrapping_add(1);
                     }
@@ -925,7 +926,7 @@ fn zend_ssa_remove_nops(
                     -(*shiftlist.offset(
                         (*call_info_0)
                             .caller_init_opline
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as isize),
                 );
@@ -934,7 +935,7 @@ fn zend_ssa_remove_nops(
                         -(*shiftlist.offset(
                             (*call_info_0)
                                 .caller_call_opline
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as isize),
                     );
@@ -1552,7 +1553,7 @@ fn zend_ssa_replace_control_link(
             ZEND_JMP | ZEND_FAST_CALL => {
                 (*opline).op1.jmp_offset = ((*op_array).opcodes.offset((*dst).start as isize)
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
             }
             ZEND_JMPZ
@@ -1574,7 +1575,7 @@ fn zend_ssa_replace_control_link(
                 {
                     (*opline).op2.jmp_offset = ((*op_array).opcodes.offset((*dst).start as isize)
                         as *mut ::core::ffi::c_char)
-                        .offset_from(opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as uint32_t;
                 }
@@ -1589,7 +1590,7 @@ fn zend_ssa_replace_control_link(
                         (*opline).op2.jmp_offset =
                             ((*op_array).opcodes.offset((*dst).start as isize)
                                 as *mut ::core::ffi::c_char)
-                                .offset_from(opline as *mut ::core::ffi::c_char)
+                                .c_offset_from(opline as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long as uint32_t;
                     }
                 }
@@ -1598,13 +1599,13 @@ fn zend_ssa_replace_control_link(
                 if ((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     == (*old).start as ::core::ffi::c_long
                 {
                     (*opline).extended_value =
                         ((*op_array).opcodes.offset((*dst).start as isize) as *mut zend_op
                             as *mut ::core::ffi::c_char)
-                            .offset_from(opline as *mut ::core::ffi::c_char)
+                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long as uint32_t;
                 }
             }
@@ -1631,14 +1632,14 @@ fn zend_ssa_replace_control_link(
                         if ((opline as *mut ::core::ffi::c_char)
                             .offset((*zv).value.lval as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long
                             == (*old).start as ::core::ffi::c_long
                         {
                             (*zv).value.lval = ((*op_array).opcodes.offset((*dst).start as isize)
                                 as *mut zend_op
                                 as *mut ::core::ffi::c_char)
-                                .offset_from(opline as *mut ::core::ffi::c_char)
+                                .c_offset_from(opline as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as zend_long;
                         }
@@ -1649,13 +1650,13 @@ fn zend_ssa_replace_control_link(
                 if ((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     == (*old).start as ::core::ffi::c_long
                 {
                     (*opline).extended_value =
                         ((*op_array).opcodes.offset((*dst).start as isize) as *mut zend_op
                             as *mut ::core::ffi::c_char)
-                            .offset_from(opline as *mut ::core::ffi::c_char)
+                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long as uint32_t;
                 }
             }
@@ -1875,7 +1876,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -1884,7 +1885,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -1893,7 +1894,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -1904,7 +1905,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -2345,7 +2346,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -2354,7 +2355,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -2363,7 +2364,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -2374,7 +2375,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -2815,7 +2816,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -2824,7 +2825,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -2833,7 +2834,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -2844,7 +2845,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -3285,7 +3286,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -3294,7 +3295,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -3303,7 +3304,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -3314,7 +3315,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -3755,7 +3756,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -3764,7 +3765,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -3773,7 +3774,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -3784,7 +3785,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -4225,7 +4226,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -4234,7 +4235,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -4243,7 +4244,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -4254,7 +4255,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -4695,7 +4696,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -4704,7 +4705,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -4713,7 +4714,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -4724,7 +4725,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -5165,7 +5166,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -5174,7 +5175,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -5183,7 +5184,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -5194,7 +5195,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -5635,7 +5636,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -5644,7 +5645,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -5653,7 +5654,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -5664,7 +5665,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;
@@ -6105,7 +6106,7 @@ fn zend_dfa_optimize_jmps(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         } else {
@@ -6114,7 +6115,7 @@ fn zend_dfa_optimize_jmps(
                                                     as isize,
                                             )
                                                 as *mut zend_op)
-                                                .offset_from((*op_array).opcodes)
+                                                .c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long
                                                 as uint32_t;
                                         }
@@ -6123,7 +6124,7 @@ fn zend_dfa_optimize_jmps(
                                             (*opline).extended_value as ::core::ffi::c_int as isize,
                                         )
                                             as *mut zend_op)
-                                            .offset_from((*op_array).opcodes)
+                                            .c_offset_from((*op_array).opcodes)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     }
@@ -6134,7 +6135,7 @@ fn zend_dfa_optimize_jmps(
                                     (*opline).op1.jmp_offset =
                                         ((*op_array).opcodes.offset(target as isize)
                                             as *mut ::core::ffi::c_char)
-                                            .offset_from(opline as *mut ::core::ffi::c_char)
+                                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                                             as ::core::ffi::c_long
                                             as uint32_t;
                                     (*opline).op2_type = IS_UNUSED as uint8_t;

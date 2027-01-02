@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend::zend_getenv;
 use php_zend_helpers::sys::{stderr};
 use crate::zend_string::zend_empty_string;
@@ -2052,7 +2053,7 @@ fn yytnamerr(
         }
     }
     if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
-        return stpcpy(yyres, yystr).offset_from(yyres) as ::core::ffi::c_long;
+        return stpcpy(yyres, yystr).c_offset_from(yyres) as ::core::ffi::c_long;
     } else {
         return strlen(yystr) as ::core::ffi::c_long;
     };
@@ -2332,7 +2333,7 @@ fn ini_parse() -> ::core::ffi::c_int {
             <= yyssp
         {
             let mut yysize: ::core::ffi::c_long =
-                yyssp.offset_from(yyss) as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
+                yyssp.c_offset_from(yyss) as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
             if YYMAXDEPTH as ::core::ffi::c_long <= yystacksize {
                 current_block = 3972396602920633861;
                 break;

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_ssa::zend_ssa_remove_instr;
 use crate::zend_ssa::zend_ssa_remove_defs_of_instr;
 use crate::zend_ssa::zend_ssa_remove_phi;
@@ -557,7 +558,7 @@ fn cleanup_loop_var_free_block(
     let mut op_array: *const zend_op_array = (*scdf).op_array;
     let mut cfg: *const zend_cfg = &raw mut (*ssa).cfg;
     let mut block_num: ::core::ffi::c_int =
-        block.offset_from((*cfg).blocks) as ::core::ffi::c_long as ::core::ffi::c_int;
+        block.c_offset_from((*cfg).blocks) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut removed_ops: uint32_t = 0 as uint32_t;
     let mut phi: *mut zend_ssa_phi = (*(*ssa).blocks.offset(block_num as isize)).phis;
     while crate::zend_type_core::ptr_is_present(phi.is_null()) {

@@ -547,7 +547,7 @@ fn rust_gzip_read(
     if php_zend_type_core::ptr_is_absent(dst.is_null()) || len > isize::MAX as usize { return -1; }
     // PHP supplies writable output storage, which need not have been initialized.
     let out = {
-        ::core::slice::from_raw_parts_mut(dst.cast::<::core::mem::MaybeUninit<u8>>(), len)
+        php_zend_helpers::c_slice_mut(dst.cast::<::core::mem::MaybeUninit<u8>>(), len)
     };
     let state = { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
     let mut read = 0;
@@ -689,7 +689,7 @@ fn try_open_rust_gzip(
 ) -> Option<*mut php_stream> {
     unsafe {
     use std::{fs::File, io::Seek, mem::ManuallyDrop, os::fd::{FromRawFd, IntoRawFd}};
-    if php_zend_type_core::value_is_negative(fd) || !matches!({ ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
+    if php_zend_type_core::value_is_negative(fd) || !matches!({ php_zend_helpers::c_cstr_from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
         return None;
     }
     if php_zend_type_core::ptr_is_present(context.is_null()) && !{

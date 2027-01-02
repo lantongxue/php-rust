@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::decl2::{xdebug_strndup};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use php_zend_helpers::sys::{fclose, fopen, fread};
@@ -57,14 +58,14 @@ pub fn xdebug_scan_mountinfo_for_private_tmp(
             mount_start = memrchr(
                 *(*lines).args.offset(i as isize) as *const ::core::ffi::c_void,
                 ' ' as i32,
-                tmp_entry_start.offset_from(*(*lines).args.offset(i as isize))
+                tmp_entry_start.c_offset_from(*(*lines).args.offset(i as isize))
                     as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_present(mount_start.is_null()) {
                 mount_start = mount_start.offset(1);
                 mount_end = strchr(mount_start, ' ' as i32);
                 if php_zend_type_core::ptr_is_present(mount_end.is_null()) {
-                    if !((mount_end.offset_from(mount_start) as ::core::ffi::c_long)
+                    if !((mount_end.c_offset_from(mount_start) as ::core::ffi::c_long)
                         < 5 as ::core::ffi::c_long)
                     {
                         if *mount_end.offset(-(4 as ::core::ffi::c_int) as isize)
@@ -112,7 +113,7 @@ pub fn xdebug_scan_mountinfo_for_private_tmp(
                             xdebug_str_addl(
                                 &raw mut tmp_path,
                                 mount_start,
-                                mount_end.offset_from(mount_start) as ::core::ffi::c_long
+                                mount_end.c_offset_from(mount_start) as ::core::ffi::c_long
                                     as ::core::ffi::c_int,
                                 false_0,
                             );
@@ -120,7 +121,7 @@ pub fn xdebug_scan_mountinfo_for_private_tmp(
                         } else {
                             *private_tmp = xdebug_strndup(
                                 mount_start,
-                                mount_end.offset_from(mount_start) as ::core::ffi::c_long
+                                mount_end.c_offset_from(mount_start) as ::core::ffi::c_long
                                     as ::core::ffi::c_int,
                             );
                         }

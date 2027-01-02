@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::executor_globals;
 use crate::zend_string::zend_string_init_interned;
 use crate::zend_API::object_init_ex;
@@ -581,7 +582,7 @@ fn gc_link_unused(mut root: *mut gc_root_buffer) {
         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
         | GC_UNUSED as usize) as uintptr_t as *mut ::core::ffi::c_void
         as *mut zend_refcounted;
-    (*gc_globals.as_ptr()).unused = root.offset_from((*gc_globals.as_ptr()).buf) as ::core::ffi::c_long as uint32_t;
+    (*gc_globals.as_ptr()).unused = root.c_offset_from((*gc_globals.as_ptr()).buf) as ::core::ffi::c_long as uint32_t;
     }
 }
 #[inline(always)]
@@ -1683,7 +1684,7 @@ fn gc_compact() {
                 p = (p as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
                     as *mut zend_refcounted;
                 idx = gc_compress(
-                    free_0.offset_from((*gc_globals.as_ptr()).buf) as ::core::ffi::c_long as uint32_t
+                    free_0.c_offset_from((*gc_globals.as_ptr()).buf) as ::core::ffi::c_long as uint32_t
                 );
                 (*p).gc.u.type_info = (*p).gc.u.type_info
                     & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
@@ -3019,7 +3020,7 @@ pub fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
 pub extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc_buffer) {
     unsafe {
     let mut old_capacity: size_t =
-        (*gc_buffer).end.offset_from((*gc_buffer).start) as ::core::ffi::c_long as size_t;
+        (*gc_buffer).end.c_offset_from((*gc_buffer).start) as ::core::ffi::c_long as size_t;
     let mut new_capacity: size_t = if crate::zend_type_core::value_is_zero(old_capacity) {
         64 as size_t
     } else {
@@ -3064,7 +3065,7 @@ fn zend_gc_check_root_tmpvars() {
                     continue;
                 }
             }
-            let mut op_num: uint32_t = opline.offset_from((*(*ex).func).op_array.opcodes)
+            let mut op_num: uint32_t = opline.c_offset_from((*(*ex).func).op_array.opcodes)
                 as ::core::ffi::c_long as uint32_t;
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*func).op_array.last_live_range as uint32_t {
@@ -3115,7 +3116,7 @@ fn zend_gc_remove_root_tmpvars() {
                     continue;
                 }
             }
-            let mut op_num: uint32_t = opline.offset_from((*(*ex).func).op_array.opcodes)
+            let mut op_num: uint32_t = opline.c_offset_from((*(*ex).func).op_array.opcodes)
                 as ::core::ffi::c_long as uint32_t;
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*func).op_array.last_live_range as uint32_t {

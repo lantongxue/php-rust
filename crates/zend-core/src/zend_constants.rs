@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_inheritance::zend_visibility_string;
 use crate::zend_object_handlers::zend_check_protected;
 unsafe extern "C" {
@@ -837,7 +838,7 @@ fn zend_get_halt_offset_constant(
     if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         return ::core::ptr::null_mut::<zend_constant>();
     } else if crate::zend_type_core::is_halt_offset_name(
-        ::core::slice::from_raw_parts(name as *const u8, name_len),
+        php_zend_helpers::c_slice(name as *const u8, name_len),
     )    {
         let mut cfilename: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut haltname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -869,7 +870,7 @@ pub fn _zend_get_special_const(
 ) -> *mut zend_constant {
     unsafe {
     // pure-Rust line: name classification in forbid zend_type_core.
-    match crate::zend_type_core::special_const_kind(::core::slice::from_raw_parts(
+    match crate::zend_type_core::special_const_kind(php_zend_helpers::c_slice(
         name as *const u8,
         len,
     )) {
@@ -1253,7 +1254,7 @@ pub fn zend_get_constant_ex(
     {
         let (mut class_name_len, mut const_name_len) =
             crate::zend_type_core::const_class_split_lens(
-                colon.offset_from(name) as i64,
+                colon.c_offset_from(name) as i64,
                 name_len as u64,
             );
         let mut const_name_len: size_t = const_name_len as size_t;
@@ -1281,7 +1282,7 @@ pub fn zend_get_constant_ex(
     {
         let (mut prefix_len, const_name_len_0, lcname_len_0, use_heap_0) =
             crate::zend_type_core::const_namespace_lens(
-                colon.offset_from(name) as i64,
+                colon.c_offset_from(name) as i64,
                 name_len as u64,
             );
         let mut const_name_len_0: size_t = const_name_len_0 as size_t;
@@ -1571,7 +1572,7 @@ pub fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_constant {
         ) as *mut zend_string;
         zend_str_tolower(
             &raw mut (*lowercase_name).val as *mut ::core::ffi::c_char,
-            slash.offset_from(&raw mut (*(*c).name).val as *mut ::core::ffi::c_char)
+            slash.c_offset_from(&raw mut (*(*c).name).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t,
         );
         lowercase_name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(

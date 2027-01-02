@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::zend_resolve_goto_label;
 unsafe extern "C" {
 
@@ -971,7 +972,7 @@ pub fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
                     while _prop < _end {
                         prop_info = *_prop;
                         if (*prop_info).ce == ce
-                            && p.offset_from(static_members) as ::core::ffi::c_long
+                            && p.c_offset_from(static_members) as ::core::ffi::c_long
                                 == (*prop_info).offset as ::core::ffi::c_long
                         {
                             zend_ref_del_type_source(
@@ -2007,7 +2008,7 @@ fn emit_live_range(
                 {
                     block_start_op = block_start_op.offset(-1);
                 }
-                start = block_start_op.offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                start = block_start_op.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as uint32_t;
                 if start != end {
                     emit_live_range_raw(op_array, var_num, kind, start, end);
@@ -2019,7 +2020,7 @@ fn emit_live_range(
                     {
                         start = def_opline
                             .offset(1 as ::core::ffi::c_int as isize)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as uint32_t;
                         emit_live_range_raw(op_array, var_num, kind, start, end);
                         return;
@@ -2034,10 +2035,10 @@ fn emit_live_range(
                 }
                 start = def_opline
                     .offset(1 as ::core::ffi::c_int as isize)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as uint32_t;
                 end =
-                    use_opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
+                    use_opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
                 emit_live_range_raw(op_array, var_num, kind, start, end);
                 return;
             }
@@ -2440,7 +2441,7 @@ fn zend_calc_live_ranges(
             if (*r1).start > (*r1.offset(1 as ::core::ffi::c_int as isize)).start {
                 zend_sort(
                     r1 as *mut ::core::ffi::c_void,
-                    (r2.offset_from(r1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                    (r2.c_offset_from(r1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                         as size_t,
                     ::core::mem::size_of::<zend_live_range>() as size_t,
                     ::core::mem::transmute::<
@@ -2585,7 +2586,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).op1.opline_num as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 current_block_82 = 8062065914618164218;
             }
@@ -2594,7 +2595,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                 if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t) {
                     zend_check_finally_breakout(
                         op_array,
-                        opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t,
+                        opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t,
                         jmp_target,
                     );
                 }
@@ -2606,7 +2607,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).op1.opline_num as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 current_block_82 = 8062065914618164218;
             }
@@ -2615,7 +2616,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                 if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t) {
                     zend_check_finally_breakout(
                         op_array,
-                        opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t,
+                        opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t,
                         (*opline).op1.opline_num,
                     );
                 }
@@ -2640,7 +2641,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).op2.opline_num as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 current_block_82 = 8062065914618164218;
             }
@@ -2660,7 +2661,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).op2.opline_num as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 current_block_82 = 8062065914618164218;
             }
@@ -2670,7 +2671,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).extended_value as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 current_block_82 = 8062065914618164218;
             }
@@ -2681,7 +2682,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                             .opcodes
                             .offset((*opline).op2.opline_num as isize)
                             as *mut zend_op as *mut ::core::ffi::c_char)
-                            .offset_from(opline as *mut ::core::ffi::c_char)
+                            .c_offset_from(opline as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long as uint32_t;
                 }
                 current_block_82 = 8062065914618164218;
@@ -2716,7 +2717,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                         (*zv).value.lval =
                             ((*op_array).opcodes.offset((*zv).value.lval as isize) as *mut zend_op
                                 as *mut ::core::ffi::c_char)
-                                .offset_from(opline as *mut ::core::ffi::c_char)
+                                .c_offset_from(opline as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long as zend_long;
                     }
                     _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
@@ -2727,7 +2728,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).extended_value as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 current_block_82 = 8062065914618164218;
             }
@@ -2742,7 +2743,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
                     .offset((*opline).op1.opline_num as isize)
                     as *mut zend_op
                     as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
             }
             _ => {}
@@ -2750,7 +2751,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
         if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op1.constant = ((*op_array).literals.offset((*opline).op1.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         } else if (*opline).op1_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0 {
             (*opline).op1.var = (((*op_array).last_var as uint32_t)
@@ -2763,7 +2764,7 @@ pub fn pass_two(mut op_array: *mut zend_op_array) {
         if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op2.constant = ((*op_array).literals.offset((*opline).op2.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         } else if (*opline).op2_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0 {
             (*opline).op2.var = (((*op_array).last_var as uint32_t)

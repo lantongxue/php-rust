@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_alloc::_efree;
@@ -382,7 +383,7 @@ pub fn xdebug_strrstr(
             break;
         }
         loc = found;
-        pos = (found.offset_from(haystack) as ::core::ffi::c_long
+        pos = (found.c_offset_from(haystack) as ::core::ffi::c_long
             + 1 as ::core::ffi::c_long) as size_t;
     }
     return loc;
@@ -500,7 +501,7 @@ pub fn xdebug_raw_url_decode(
         dest = dest.offset(1);
     }
     *dest = '\0' as i32 as ::core::ffi::c_char;
-    return dest.offset_from(str) as ::core::ffi::c_long as ::core::ffi::c_int;
+    return dest.c_offset_from(str) as ::core::ffi::c_long as ::core::ffi::c_int;
     }
 }
 static hexchars: [::core::ffi::c_uchar; 17] = unsafe {

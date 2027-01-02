@@ -463,7 +463,7 @@ fn zend_compute_escaped_string_len(
     let bytes = if crate::zend_type_core::value_is_zero(l) {
         &[][..]
     } else {
-        ::core::slice::from_raw_parts(s.cast::<u8>(), l)
+        php_zend_helpers::c_slice(s.cast::<u8>(), l)
     };
     crate::zend_smart_str_core::escaped_string_len(bytes)
     }
@@ -477,14 +477,14 @@ pub fn smart_str_append_escaped(
     let bytes = if crate::zend_type_core::value_is_zero(l) {
         &[][..]
     } else {
-        ::core::slice::from_raw_parts(s.cast::<u8>(), l)
+        php_zend_helpers::c_slice(s.cast::<u8>(), l)
     };
     let len = crate::zend_smart_str_core::escaped_string_len(bytes);
     smart_str_alloc(str, len, false);
     let res = (&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
         .offset((*(*str).s).len as isize) as *mut u8;
     (*(*str).s).len = (*(*str).s).len.wrapping_add(len);
-    let out = ::core::slice::from_raw_parts_mut(res, len);
+    let out = php_zend_helpers::c_slice_mut(res, len);
     crate::zend_smart_str_core::write_escaped(bytes, out);
     }
 }

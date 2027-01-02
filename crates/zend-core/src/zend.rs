@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_gc::gc_collect_cycles;
 use crate::zend_exceptions::zend_ce_value_error;
 use crate::zend_exceptions::zend_ce_type_error;
@@ -3731,7 +3732,7 @@ pub extern "C" fn zend_map_ptr_new() -> *mut ::core::ffi::c_void {
     *ptr = NULL_0;
     (*compiler_globals.as_ptr()).map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last.wrapping_add(1);
     return (ptr as *mut ::core::ffi::c_char)
-        .offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
+        .c_offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
 }
@@ -3985,7 +3986,7 @@ pub extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
     *ptr = NULL_0;
     zend_map_ptr_static_last.set((*zend_map_ptr_static_last.as_ptr()).wrapping_add(1));
     return (ptr as *mut ::core::ffi::c_char)
-        .offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
+        .c_offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
 }
@@ -4106,7 +4107,7 @@ fn smart_str_append_unsigned_ex(
         (&raw mut buf as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
+            .c_offset_from(result) as ::core::ffi::c_long as size_t,
         persistent,
     );
     }
@@ -4280,7 +4281,7 @@ fn zend_random_bytes_insecure_impl(
     size: size_t,
 ) {
     unsafe {
-    let buf = ::std::slice::from_raw_parts_mut(bytes as *mut u8, size);
+    let buf = php_zend_helpers::c_slice_mut(bytes as *mut u8, size);
     let mut f =
         ::std::fs::File::open("/dev/urandom").expect("php-c2rust: cannot open /dev/urandom");
     ::std::io::Read::read_exact(&mut f, buf).expect("php-c2rust: cannot read /dev/urandom");
@@ -4319,14 +4320,14 @@ fn zend_error_cb_default(
     let msg = if crate::zend_type_core::ptr_is_absent(message.is_null()) {
         String::new()
     } else {
-        { ::std::ffi::CStr::from_ptr((*message).val.as_ptr()) }
+        { php_zend_helpers::c_cstr_from_ptr((*message).val.as_ptr()) }
             .to_string_lossy()
             .into_owned()
     };
     let file = if crate::zend_type_core::ptr_is_absent(error_filename.is_null()) {
         String::from("Unknown")
     } else {
-        { ::std::ffi::CStr::from_ptr((*error_filename).val.as_ptr()) }
+        { php_zend_helpers::c_cstr_from_ptr((*error_filename).val.as_ptr()) }
             .to_string_lossy()
             .into_owned()
     };

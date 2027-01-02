@@ -2081,7 +2081,7 @@ fn xsl_create_parameter_key(
     unsafe {
     let key_kind = crate::xsl_core::parameter_key_kind(
         php_zend_type_core::value_is_zero((*namespace).len),
-        ::core::slice::from_raw_parts(&raw const (*name).val as *const u8, (*name).len),
+        php_zend_helpers::c_slice(&raw const (*name).val as *const u8, (*name).len),
     );
     if key_kind == 0 {
         return zend_string_copy(name as *mut zend_string) as *mut zend_string;

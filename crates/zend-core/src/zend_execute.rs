@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend::zend_ticks_function;
 use crate::zend::zend_standard_class_def;
 use crate::zend_interfaces::zend_ce_countable;
@@ -1778,7 +1779,7 @@ fn zend_vm_stack_push_call_frame_ex(
     if crate::zend_type_core::vm_stack_extend_needed(
         used_stack,
         (executor_globals.vm_stack_end as *mut ::core::ffi::c_char)
-            .offset_from(call as *mut ::core::ffi::c_char)
+            .c_offset_from(call as *mut ::core::ffi::c_char)
             as uint32_t,
     ) {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
@@ -1909,7 +1910,7 @@ fn zend_vm_stack_extend_call_frame(
     if crate::zend_type_core::vm_extend_frame_fits(
         executor_globals
             .vm_stack_end
-            .offset_from(executor_globals.vm_stack_top)
+            .c_offset_from(executor_globals.vm_stack_top)
             as uint32_t,
         additional_args,
     ) {
@@ -10295,7 +10296,7 @@ pub extern "C" fn zend_vm_stack_copy_call_frame(
     unsafe {
     let mut new_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut used_stack: ::core::ffi::c_int =
-        (executor_globals.vm_stack_top.offset_from(call as *mut zval) as ::core::ffi::c_long
+        (executor_globals.vm_stack_top.c_offset_from(call as *mut zval) as ::core::ffi::c_long
             + additional_args as ::core::ffi::c_long) as ::core::ffi::c_int;
     new_call = zend_vm_stack_extend(
         (used_stack as size_t).wrapping_mul(::core::mem::size_of::<zval>() as size_t),
@@ -10926,9 +10927,9 @@ pub extern "C" fn zend_unfinished_execution_gc_ex(
     ) {
         op_num = executor_globals
             .opline_before_exception
-            .offset_from((*op_array).opcodes as *const zend_op) as ::core::ffi::c_long as uint32_t;
+            .c_offset_from((*op_array).opcodes as *const zend_op) as ::core::ffi::c_long as uint32_t;
     } else {
-        op_num = (*execute_data).opline.offset_from((*op_array).opcodes as *const zend_op) as ::core::ffi::c_long
+        op_num = (*execute_data).opline.c_offset_from((*op_array).opcodes as *const zend_op) as ::core::ffi::c_long
             as uint32_t;
     }
     if crate::zend_type_core::ptr_is_present(call.is_null()) {
@@ -10996,7 +10997,7 @@ fn zend_init_dynamic_call_string(
     {
         let mut mname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut cname_length: size_t = (colon
-            .offset_from(&raw mut (*function).val as *mut ::core::ffi::c_char)
+            .c_offset_from(&raw mut (*function).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long
             - 1 as ::core::ffi::c_long) as size_t;
         let mut mname_length: size_t = (*function).len.wrapping_sub(cname_length).wrapping_sub(
@@ -19027,7 +19028,7 @@ fn ZEND_HANDLE_EXCEPTION_SPEC_HANDLER(
             -(1 as ::core::ffi::c_int) as uint32_t,
         );
     }
-    let mut throw_op_num: uint32_t = throw_op.offset_from((*(*execute_data).func).op_array.opcodes as *const zend_op)
+    let mut throw_op_num: uint32_t = throw_op.c_offset_from((*(*execute_data).func).op_array.opcodes as *const zend_op)
         as ::core::ffi::c_long as uint32_t;
     let mut i: ::core::ffi::c_int = 0;
     let mut current_try_catch_offset: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
@@ -19217,7 +19218,7 @@ fn ZEND_FAST_CALL_SPEC_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
     (*fast_call).value.obj = ::core::ptr::null_mut::<zend_object>();
-    (*fast_call).u2.opline_num = opline.offset_from((*(*execute_data).func).op_array.opcodes as *const zend_op)
+    (*fast_call).u2.opline_num = opline.c_offset_from((*(*execute_data).func).op_array.opcodes as *const zend_op)
         as ::core::ffi::c_long as uint32_t;
     if crate::zend_type_core::c_bool_is_true(0)
         && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null())
@@ -19264,7 +19265,7 @@ fn ZEND_FAST_RET_SPEC_HANDLER(
     executor_globals.exception = (*fast_call).value.obj as *mut zend_object;
     (*fast_call).value.obj = ::core::ptr::null_mut::<zend_object>();
     current_try_catch_offset = (*opline).op2.num;
-    current_op_num = opline.offset_from((*(*execute_data).func).op_array.opcodes as *const zend_op)
+    current_op_num = opline.c_offset_from((*(*execute_data).func).op_array.opcodes as *const zend_op)
         as ::core::ffi::c_long as uint32_t;
     return zend_dispatch_try_catch_finally_helper_SPEC(
         execute_data,
@@ -28335,7 +28336,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -28703,7 +28704,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -35047,7 +35048,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -35413,7 +35414,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -41130,7 +41131,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -41492,7 +41493,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -51759,7 +51760,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -52130,7 +52131,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -55541,7 +55542,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -55910,7 +55911,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -59102,7 +59103,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -59467,7 +59468,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -103649,7 +103650,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -104162,7 +104163,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -110264,7 +110265,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -110773,7 +110774,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -117489,7 +117490,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -117986,7 +117987,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -129595,7 +129596,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -130108,7 +130109,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -137840,7 +137841,7 @@ fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
                         varname as *mut zend_string,
                         &raw mut executor_globals.uninitialized_zval,
                     ) as *mut zval;
-                    idx = (value as *mut ::core::ffi::c_char).offset_from(
+                    idx = (value as *mut ::core::ffi::c_char).c_offset_from(
                         executor_globals.symbol_table.c2rust_unnamed.arData
                             as *mut ::core::ffi::c_char,
                     ) as ::core::ffi::c_long as uintptr_t;
@@ -137853,7 +137854,7 @@ fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
                         as *mut ::core::ffi::c_void;
                     current_block_66 = 2719512138335094285;
                 } else {
-                    idx = (value as *mut ::core::ffi::c_char).offset_from(
+                    idx = (value as *mut ::core::ffi::c_char).c_offset_from(
                         executor_globals.symbol_table.c2rust_unnamed.arData
                             as *mut ::core::ffi::c_char,
                     ) as ::core::ffi::c_long as uintptr_t;
@@ -141241,7 +141242,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -141750,7 +141751,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -156722,7 +156723,7 @@ fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -157219,7 +157220,7 @@ fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                                 if crate::zend_type_core::ptr_is_present(retval.is_null())
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
-                                        .offset_from(
+                                        .c_offset_from(
                                             (*(*zobj).properties).c2rust_unnamed.arData
                                                 as *mut ::core::ffi::c_char,
                                         )
@@ -164636,10 +164637,10 @@ fn zend_vm_init_hybrid_trampolines(
         let handler_addr = handler.map(|f| f as usize).unwrap_or(0);
         *slot = 0x48;
         *slot.add(1) = 0xb8;
-        ::core::ptr::write_unaligned(slot.add(2) as *mut u64, handler_addr as u64);
+        php_zend_helpers::c_write_unaligned(slot.add(2) as *mut u64, handler_addr as u64);
         *slot.add(10) = 0x49;
         *slot.add(11) = 0xba;
-        ::core::ptr::write_unaligned(slot.add(12) as *mut u64, generic as u64);
+        php_zend_helpers::c_write_unaligned(slot.add(12) as *mut u64, generic as u64);
         *slot.add(20) = 0x41;
         *slot.add(21) = 0xff;
         *slot.add(22) = 0xe2;

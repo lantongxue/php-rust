@@ -1264,7 +1264,7 @@ pub fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
     unsafe {
     // pure-Rust line: logic in forbid zend_ini_quantity_core;
     // locale isspace passed in.
-    let bytes: &[u8] = ::core::slice::from_raw_parts(
+    let bytes: &[u8] = php_zend_helpers::c_slice(
         &raw const (*str).val as *const u8,
         (*str).len,
     );
@@ -1285,7 +1285,7 @@ fn zend_ini_parse_quantity_internal(
     unsafe {
     // pure-Rust line: logic in forbid zend_ini_quantity_core;
     // locale isdigit and escaped-string writing passed in.
-    let bytes: &[u8] = ::core::slice::from_raw_parts(
+    let bytes: &[u8] = php_zend_helpers::c_slice(
         &raw const (*value).val as *const u8,
         (*value).len,
     );

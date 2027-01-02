@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::executor_globals;
 use crate::zend::zend_error;
 use crate::zend_execute_API::zend_get_executed_scope;
@@ -379,7 +380,7 @@ fn zend_get_property_info_for_slot_self(
     let mut table: *mut *mut zend_property_info =
         (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
     let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
+        slot.c_offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
     if !(*table.offset(prop_num as isize)).is_null() {
         return *table.offset(prop_num as isize);
     } else {
@@ -1141,7 +1142,7 @@ pub extern "C" fn zend_objects_clone_members(
                             (*prop)
                                 .value
                                 .zv
-                                .offset_from(&raw mut (*old_object).properties_table as *mut zval)
+                                .c_offset_from(&raw mut (*old_object).properties_table as *mut zval)
                                 as ::core::ffi::c_long as isize,
                         );
                     new_prop.u1.type_info = IS_INDIRECT as uint32_t;

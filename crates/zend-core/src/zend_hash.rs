@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_compile::executor_globals;
 use crate::zend::zend_throw_error;
 use crate::zend_operators::zend_long_to_str;
@@ -5421,7 +5422,7 @@ pub fn zend_hash_iterator_add(
             (*iter).ht = ht;
             (*iter).pos = pos;
             idx =
-                iter.offset_from((*executor_globals.as_ptr()).ht_iterators) as ::core::ffi::c_long as uint32_t;
+                iter.c_offset_from((*executor_globals.as_ptr()).ht_iterators) as ::core::ffi::c_long as uint32_t;
             (*iter).next_copy = idx;
             if idx.wrapping_add(1 as uint32_t) > (*executor_globals.as_ptr()).ht_iterators_used {
                 (*executor_globals.as_ptr()).ht_iterators_used = idx.wrapping_add(1 as uint32_t);
@@ -5705,7 +5706,7 @@ pub fn zend_hash_iterator_add(
         0 as ::core::ffi::c_int,
         (::core::mem::size_of::<HashTableIterator>() as size_t).wrapping_mul(7 as size_t),
     );
-    idx = iter.offset_from((*executor_globals.as_ptr()).ht_iterators) as ::core::ffi::c_long as uint32_t;
+    idx = iter.c_offset_from((*executor_globals.as_ptr()).ht_iterators) as ::core::ffi::c_long as uint32_t;
     (*iter).next_copy = idx;
     (*executor_globals.as_ptr()).ht_iterators_used = idx.wrapping_add(1 as uint32_t);
     return idx;
@@ -6823,7 +6824,7 @@ pub fn zend_hash_set_bucket_key(
         (*ht).u.flags &= !HASH_FLAG_STATIC_KEYS as uint32_t;
     }
     arData = (*ht).c2rust_unnamed.arData;
-    idx = b.offset_from(arData) as ::core::ffi::c_long as uint32_t;
+    idx = b.c_offset_from(arData) as ::core::ffi::c_long as uint32_t;
     nIndex = ((*b).h | (*ht).nTableMask as zend_ulong) as uint32_t;
     i = *(arData as *mut uint32_t).offset(nIndex as int32_t as isize);
     if i == idx {
@@ -6837,7 +6838,7 @@ pub fn zend_hash_set_bucket_key(
         (*p).val.u2.next = (*b).val.u2.next;
     }
     zend_string_release((*b).key as *mut zend_string);
-    idx = b.offset_from(arData) as ::core::ffi::c_long as uint32_t;
+    idx = b.c_offset_from(arData) as ::core::ffi::c_long as uint32_t;
     (*b).key = key as *mut zend_string;
     (*b).h = (*key).h;
     nIndex = ((*b).h | (*ht).nTableMask as zend_ulong) as uint32_t;
@@ -7681,7 +7682,7 @@ pub fn zend_hash_packed_del_val(mut ht: *mut HashTable, mut zv: *mut zval) {
     unsafe {
     _zend_hash_packed_del_val(
         ht,
-        zv.offset_from((*ht).c2rust_unnamed.arPacked) as ::core::ffi::c_long as uint32_t,
+        zv.c_offset_from((*ht).c2rust_unnamed.arPacked) as ::core::ffi::c_long as uint32_t,
         zv,
     );
     }
@@ -7690,7 +7691,7 @@ pub fn zend_hash_del_bucket(mut ht: *mut HashTable, mut p: *mut Bucket) {
     unsafe {
     _zend_hash_del_el(
         ht,
-        p.offset_from((*ht).c2rust_unnamed.arData) as ::core::ffi::c_long as uint32_t,
+        p.c_offset_from((*ht).c2rust_unnamed.arData) as ::core::ffi::c_long as uint32_t,
         p,
     );
     }
@@ -11998,10 +11999,10 @@ pub extern "C" fn _zend_handle_numeric_str_ex(
         tmp = tmp.offset(1);
     }
     if *tmp as ::core::ffi::c_int == '0' as i32 && length > 1 as size_t
-        || end.offset_from(tmp) as ::core::ffi::c_long
+        || end.c_offset_from(tmp) as ::core::ffi::c_long
             > (MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int) as ::core::ffi::c_long
         || SIZEOF_ZEND_LONG == 4 as ::core::ffi::c_int
-            && end.offset_from(tmp) as ::core::ffi::c_long
+            && end.c_offset_from(tmp) as ::core::ffi::c_long
                 == (MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int) as ::core::ffi::c_long
             && *tmp as ::core::ffi::c_int > '2' as i32
     {

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_closures::zend_ce_closure;
 use crate::zend_compile::executor_globals;
 use crate::zend_func_info::zend_func_info_rid;
@@ -5839,7 +5840,7 @@ pub extern "C" fn zend_inference_propagate_range(
                             call_info = *(*func_info)
                                 .call_map
                                 .offset(
-                                    opline.offset_from((*op_array).opcodes)
+                                    opline.c_offset_from((*op_array).opcodes)
                                         as ::core::ffi::c_long as isize,
                                 );
                             if crate::zend_type_core::ptr_is_absent(call_info.is_null())
@@ -17983,7 +17984,7 @@ fn _zend_update_type_info(
                                 match current_block_4099 {
                                     12578264844157454491 => {
                                         if j as ::core::ffi::c_long
-                                            != opline.offset_from((*op_array).opcodes)
+                                            != opline.c_offset_from((*op_array).opcodes)
                                                 as ::core::ffi::c_long + 1 as ::core::ffi::c_long
                                         {
                                             current_block_4099 = 6354774556806025708;
@@ -38889,7 +38890,7 @@ fn _zend_update_type_info(
                             call_info = *(*func_info)
                                 .call_map
                                 .offset(
-                                    opline.offset_from((*op_array).opcodes)
+                                    opline.c_offset_from((*op_array).opcodes)
                                         as ::core::ffi::c_long as isize,
                                 );
                             if crate::zend_type_core::ptr_is_absent(call_info.is_null()) {
@@ -41268,7 +41269,7 @@ fn is_recursive_tail_call(
             .ssa
             .ops
             .offset(
-                opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize,
+                opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize,
             ))
             .op1_use >= 0 as ::core::ffi::c_int
         && (*(*info)
@@ -41279,7 +41280,7 @@ fn is_recursive_tail_call(
                     .ssa
                     .ops
                     .offset(
-                        opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                             as isize,
                     ))
                     .op1_use as isize,
@@ -41303,7 +41304,7 @@ fn is_recursive_tail_call(
                                 .ssa
                                 .ops
                                 .offset(
-                                    opline.offset_from((*op_array).opcodes)
+                                    opline.c_offset_from((*op_array).opcodes)
                                         as ::core::ffi::c_long as isize,
                                 ))
                                 .op1_use as isize,
@@ -41321,7 +41322,7 @@ fn is_recursive_tail_call(
                     let mut call_info: *mut zend_call_info = *(*info)
                         .call_map
                         .offset(
-                            op.offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                            op.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                                 as isize,
                         );
                     let mut current_block_1: u64;
@@ -41517,7 +41518,7 @@ fn zend_func_return_info(
                             (*ssa)
                                 .ops
                                 .offset(
-                                    opline.offset_from((*op_array).opcodes)
+                                    opline.c_offset_from((*op_array).opcodes)
                                         as ::core::ffi::c_long as isize,
                                 ) as *mut zend_ssa_op
                         } else {
@@ -42756,7 +42757,7 @@ fn zend_mark_cv_references(
                                         let mut _var_num: ::core::ffi::c_int = ((*ssa)
                                             .vars
                                             .offset(var as isize) as *mut zend_ssa_var)
-                                            .offset_from((*ssa).vars) as ::core::ffi::c_long
+                                            .c_offset_from((*ssa).vars) as ::core::ffi::c_long
                                             as ::core::ffi::c_int;
                                         let mut next: ::core::ffi::c_int = 0;
                                         let mut current_block_43: u64;

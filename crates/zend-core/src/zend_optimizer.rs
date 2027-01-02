@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -1744,7 +1745,7 @@ pub fn zend_optimizer_migrate_jump(
                 .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                 as *mut zend_op
                 as *mut ::core::ffi::c_char)
-                .offset_from(new_opline as *mut ::core::ffi::c_char)
+                .c_offset_from(new_opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         ZEND_JMPZ
@@ -1763,7 +1764,7 @@ pub fn zend_optimizer_migrate_jump(
                 .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                 as *mut zend_op
                 as *mut ::core::ffi::c_char)
-                .offset_from(new_opline as *mut ::core::ffi::c_char)
+                .c_offset_from(new_opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         ZEND_FE_FETCH_R | ZEND_FE_FETCH_RW => {
@@ -1771,11 +1772,11 @@ pub fn zend_optimizer_migrate_jump(
                 ((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as isize,
             ) as *mut zend_op
                 as *mut ::core::ffi::c_char)
-                .offset_from(new_opline as *mut ::core::ffi::c_char)
+                .c_offset_from(new_opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         ZEND_CATCH => {
@@ -1784,7 +1785,7 @@ pub fn zend_optimizer_migrate_jump(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op as *mut ::core::ffi::c_char)
-                        .offset_from(new_opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(new_opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as uint32_t;
             }
         }
@@ -1812,11 +1813,11 @@ pub fn zend_optimizer_migrate_jump(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*zv).value.lval as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as *mut zend_op
                         as *mut ::core::ffi::c_char)
-                        .offset_from(new_opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(new_opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as zend_long;
                 }
                 _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
@@ -1826,11 +1827,11 @@ pub fn zend_optimizer_migrate_jump(
                 ((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as isize,
             ) as *mut zend_op
                 as *mut ::core::ffi::c_char)
-                .offset_from(new_opline as *mut ::core::ffi::c_char)
+                .c_offset_from(new_opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         _ => {}
@@ -1853,11 +1854,11 @@ pub fn zend_optimizer_shift_jump(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as isize),
                 ) as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         ZEND_JMPZ
@@ -1880,11 +1881,11 @@ pub fn zend_optimizer_shift_jump(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as isize),
                 ) as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         ZEND_CATCH => {
@@ -1897,11 +1898,11 @@ pub fn zend_optimizer_shift_jump(
                             ((opline as *mut ::core::ffi::c_char)
                                 .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as isize,
                         ) as isize),
                     ) as *mut ::core::ffi::c_char)
-                    .offset_from(opline as *mut ::core::ffi::c_char)
+                    .c_offset_from(opline as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
             }
         }
@@ -1910,16 +1911,16 @@ pub fn zend_optimizer_shift_jump(
                 (((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     - *shiftlist.offset(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as ::core::ffi::c_long) as isize,
             ) as *mut zend_op as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         ZEND_SWITCH_LONG | ZEND_SWITCH_STRING | ZEND_MATCH => {
@@ -1946,18 +1947,18 @@ pub fn zend_optimizer_shift_jump(
                         (((opline as *mut ::core::ffi::c_char)
                             .offset((*zv).value.lval as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long
                             - *shiftlist.offset(
                                 ((opline as *mut ::core::ffi::c_char)
                                     .offset((*zv).value.lval as ::core::ffi::c_int as isize)
                                     as *mut zend_op)
-                                    .offset_from((*op_array).opcodes)
+                                    .c_offset_from((*op_array).opcodes)
                                     as ::core::ffi::c_long as isize,
                             ) as ::core::ffi::c_long) as isize,
                     ) as *mut zend_op
                         as *mut ::core::ffi::c_char)
-                        .offset_from(opline as *mut ::core::ffi::c_char)
+                        .c_offset_from(opline as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as zend_long;
                 }
                 _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
@@ -1967,16 +1968,16 @@ pub fn zend_optimizer_shift_jump(
                 (((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     - *shiftlist.offset(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as ::core::ffi::c_long) as isize,
             ) as *mut zend_op as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         _ => {}
@@ -1996,7 +1997,7 @@ fn zend_optimizer_ignore_class(
         let mut ce_bucket: *mut Bucket =
             (ce_zv as uintptr_t).wrapping_sub(0 as uintptr_t) as *mut Bucket;
         let mut offset: size_t = ce_bucket
-            .offset_from((*(*executor_globals.as_ptr()).class_table).c2rust_unnamed.arData)
+            .c_offset_from((*(*executor_globals.as_ptr()).class_table).c2rust_unnamed.arData)
             as ::core::ffi::c_long as size_t;
         if offset < (*executor_globals.as_ptr()).persistent_classes_count as size_t {
             return false_0 != 0;
@@ -2022,7 +2023,7 @@ fn zend_optimizer_ignore_function(
             let mut fbc_bucket: *mut Bucket =
                 (fbc_zv as uintptr_t).wrapping_sub(0 as uintptr_t) as *mut Bucket;
             let mut offset: size_t = fbc_bucket
-                .offset_from((*(*executor_globals.as_ptr()).function_table).c2rust_unnamed.arData)
+                .c_offset_from((*(*executor_globals.as_ptr()).function_table).c2rust_unnamed.arData)
                 as ::core::ffi::c_long as size_t;
             if offset < (*executor_globals.as_ptr()).persistent_functions_count as size_t {
                 return false_0 != 0;
@@ -2678,14 +2679,14 @@ fn zend_revert_pass_two(mut op_array: *mut zend_op_array) {
             (*opline).op1.constant = ((opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op1.constant as int32_t as isize)
                 as *mut zval)
-                .offset_from((*op_array).literals)
+                .c_offset_from((*op_array).literals)
                 as ::core::ffi::c_long as uint32_t;
         }
         if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op2.constant = ((opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.constant as int32_t as isize)
                 as *mut zval)
-                .offset_from((*op_array).literals)
+                .c_offset_from((*op_array).literals)
                 as ::core::ffi::c_long as uint32_t;
         }
         (*opline).result_type = ((*opline).result_type as ::core::ffi::c_int
@@ -2923,13 +2924,13 @@ fn zend_redo_pass_two(mut op_array: *mut zend_op_array) {
         if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op1.constant = ((*op_array).literals.offset((*opline).op1.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op2.constant = ((*op_array).literals.offset((*opline).op2.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         match (*opline).opcode as ::core::ffi::c_int {
@@ -3035,7 +3036,7 @@ fn zend_redo_pass_two_ex(
     while opline < end {
         let mut ssa_op: *mut zend_ssa_op = (*ssa)
             .ops
-            .offset(opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
+            .offset(opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
             as *mut zend_ssa_op;
         let mut op1_info: uint32_t = if (*opline).op1_type as ::core::ffi::c_int == IS_UNUSED {
             0 as uint32_t
@@ -3064,7 +3065,7 @@ fn zend_redo_pass_two_ex(
         {
             if (*(*ssa)
                 .ops
-                .offset(opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize))
+                .offset(opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize))
             .op1_def
                 >= 0 as ::core::ffi::c_int
             {
@@ -3090,13 +3091,13 @@ fn zend_redo_pass_two_ex(
         if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op1.constant = ((*op_array).literals.offset((*opline).op1.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op2.constant = ((*op_array).literals.offset((*opline).op2.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         match (*opline).opcode as ::core::ffi::c_int {
@@ -3221,7 +3222,7 @@ fn needs_live_range(
     let mut ssa_op: *mut zend_ssa_op = (*func_info)
         .ssa
         .ops
-        .offset(def_opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
+        .offset(def_opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
         as *mut zend_ssa_op;
     let mut ssa_var: ::core::ffi::c_int = (*ssa_op).result_def;
     if ssa_var < 0 as ::core::ffi::c_int {

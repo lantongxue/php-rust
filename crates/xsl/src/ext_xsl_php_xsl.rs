@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_hash_destroy;
@@ -1177,7 +1178,7 @@ fn xsl_objects_write_property(
 }
 fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
     unsafe {
-    let name = ::core::slice::from_raw_parts(
+    let name = php_zend_helpers::c_slice(
         &raw const (*member).val as *const u8,
         (*member).len,
     );
@@ -1253,7 +1254,7 @@ fn xsl_try_output_replaced_error_message(
         php_libxml_ctx_error(
             ctx,
             b"%.*s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
-            msg_replace_location.offset_from(msg) as ::core::ffi::c_long
+            msg_replace_location.c_offset_from(msg) as ::core::ffi::c_long
                 as ::core::ffi::c_int,
             msg,
             replace,

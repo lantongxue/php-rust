@@ -1350,7 +1350,7 @@ pub fn _xmlreader_get_valid_file_path(
     xmlFree.expect("non-null function pointer")(escsource as *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
         let strip = crate::xmlreader_core::file_uri_strip_offset(
-            ::core::slice::from_raw_parts(source as *const u8, strlen(source)),
+            php_zend_helpers::c_slice(source as *const u8, strlen(source)),
         );
         if strip != 0 {
             isFileUri = 1 as ::core::ffi::c_int;

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{free, malloc, memcpy};
 use php_zend_helpers::core_api::{zend_error_noreturn};
 use php_zend_helpers::sys::{snprintf};
@@ -1583,7 +1584,7 @@ pub fn zend_strtod(
                         s = s.offset(1);
                     }
                     nd0 = nd;
-                    bc.dp1 = s.offset_from(s0) as ::core::ffi::c_long
+                    bc.dp1 = s.c_offset_from(s0) as ::core::ffi::c_long
                         as ::core::ffi::c_int;
                     bc.dp0 = bc.dp1;
                     s1 = s;
@@ -1598,7 +1599,7 @@ pub fn zend_strtod(
                     if c == '.' as i32 {
                         s = s.offset(1);
                         c = *s as ::core::ffi::c_int;
-                        bc.dp1 = s.offset_from(s0) as ::core::ffi::c_long
+                        bc.dp1 = s.c_offset_from(s0) as ::core::ffi::c_long
                             as ::core::ffi::c_int;
                         bc.dplen = bc.dp1 - bc.dp0;
                         if crate::zend_type_core::value_is_zero(nd) {
@@ -1608,7 +1609,7 @@ pub fn zend_strtod(
                                 c = *s as ::core::ffi::c_int;
                             }
                             if c > '0' as i32 && c <= '9' as i32 {
-                                bc.dp0 = s0.offset_from(s) as ::core::ffi::c_long
+                                bc.dp0 = s0.c_offset_from(s) as ::core::ffi::c_long
                                     as ::core::ffi::c_int;
                                 bc.dp1 = bc.dp0 + bc.dplen;
                                 s0 = s;
@@ -1725,7 +1726,7 @@ pub fn zend_strtod(
                                             .wrapping_mul(L as uint32_t)
                                             .wrapping_add((c - '0' as i32) as uint32_t) as int32_t;
                                     }
-                                    if s.offset_from(s1) as ::core::ffi::c_long
+                                    if s.c_offset_from(s1) as ::core::ffi::c_long
                                         > 8 as ::core::ffi::c_long || L > 19999 as int32_t
                                     {
                                         e = 19999 as ::core::ffi::c_int;
@@ -2176,7 +2177,7 @@ pub fn zend_strtod(
                                                             }
                                                         }
                                                     } else {
-                                                        ::core::ptr::write_volatile(
+                                                        php_zend_helpers::c_write_volatile(
                                                             &mut aadj as *mut ::core::ffi::c_double,
                                                             ratio(delta, bs),
                                                         );
@@ -2185,11 +2186,11 @@ pub fn zend_strtod(
                                                         >(&aadj as *const ::core::ffi::c_double) <= 2.0f64
                                                         {
                                                             if crate::zend_type_core::value_is_nonzero(bc.dsign) {
-                                                                ::core::ptr::write_volatile(
+                                                                php_zend_helpers::c_write_volatile(
                                                                     &mut aadj1 as *mut ::core::ffi::c_double,
                                                                     1.0f64,
                                                                 );
-                                                                ::core::ptr::write_volatile(
+                                                                php_zend_helpers::c_write_volatile(
                                                                     &mut aadj as *mut ::core::ffi::c_double,
                                                                     ::core::ptr::read_volatile::<
                                                                         ::core::ffi::c_double,
@@ -2211,47 +2212,47 @@ pub fn zend_strtod(
                                                                     current_block = 11165373645405170214;
                                                                     break;
                                                                 } else {
-                                                                    ::core::ptr::write_volatile(
+                                                                    php_zend_helpers::c_write_volatile(
                                                                         &mut aadj as *mut ::core::ffi::c_double,
                                                                         1.0f64,
                                                                     );
-                                                                    ::core::ptr::write_volatile(
+                                                                    php_zend_helpers::c_write_volatile(
                                                                         &mut aadj1 as *mut ::core::ffi::c_double,
                                                                         -1.0f64,
                                                                     );
                                                                 }
                                                             } else {
                                                                 if aadj < 2.0f64 / FLT_RADIX as ::core::ffi::c_double {
-                                                                    ::core::ptr::write_volatile(
+                                                                    php_zend_helpers::c_write_volatile(
                                                                         &mut aadj as *mut ::core::ffi::c_double,
                                                                         1.0f64 / FLT_RADIX as ::core::ffi::c_double,
                                                                     );
                                                                 } else {
-                                                                    ::core::ptr::write_volatile(
+                                                                    php_zend_helpers::c_write_volatile(
                                                                         &mut aadj as *mut ::core::ffi::c_double,
                                                                         ::core::ptr::read_volatile::<
                                                                             ::core::ffi::c_double,
                                                                         >(&aadj as *const ::core::ffi::c_double) * 0.5f64,
                                                                     );
                                                                 }
-                                                                ::core::ptr::write_volatile(
+                                                                php_zend_helpers::c_write_volatile(
                                                                     &mut aadj1 as *mut ::core::ffi::c_double,
                                                                     -aadj,
                                                                 );
                                                             }
                                                         } else {
-                                                            ::core::ptr::write_volatile(
+                                                            php_zend_helpers::c_write_volatile(
                                                                 &mut aadj as *mut ::core::ffi::c_double,
                                                                 ::core::ptr::read_volatile::<
                                                                     ::core::ffi::c_double,
                                                                 >(&aadj as *const ::core::ffi::c_double) * 0.5f64,
                                                             );
-                                                            ::core::ptr::write_volatile(
+                                                            php_zend_helpers::c_write_volatile(
                                                                 &mut aadj1 as *mut ::core::ffi::c_double,
                                                                 if crate::zend_type_core::value_is_nonzero(bc.dsign) { aadj } else { -aadj },
                                                             );
                                                             if 1i32 == 0 as ::core::ffi::c_int {
-                                                                ::core::ptr::write_volatile(
+                                                                php_zend_helpers::c_write_volatile(
                                                                     &mut aadj1 as *mut ::core::ffi::c_double,
                                                                     ::core::ptr::read_volatile::<
                                                                         ::core::ffi::c_double,
@@ -2304,11 +2305,11 @@ pub fn zend_strtod(
                                                                     if crate::zend_type_core::value_is_nonpositive(z) {
                                                                         z = 1 as uint32_t;
                                                                     }
-                                                                    ::core::ptr::write_volatile(
+                                                                    php_zend_helpers::c_write_volatile(
                                                                         &mut aadj as *mut ::core::ffi::c_double,
                                                                         z as ::core::ffi::c_double,
                                                                     );
-                                                                    ::core::ptr::write_volatile(
+                                                                    php_zend_helpers::c_write_volatile(
                                                                         &mut aadj1 as *mut ::core::ffi::c_double,
                                                                         if crate::zend_type_core::value_is_nonzero(bc.dsign) { aadj } else { -aadj },
                                                                     );
@@ -2321,7 +2322,7 @@ pub fn zend_strtod(
                                                                             * Exp_msk1) as uint32_t)
                                                                             .wrapping_sub(y),
                                                                     );
-                                                                ::core::ptr::write_volatile(
+                                                                php_zend_helpers::c_write_volatile(
                                                                     &mut aadj1 as *mut ::core::ffi::c_double,
                                                                     aadj2.d,
                                                                 );
@@ -2347,7 +2348,7 @@ pub fn zend_strtod(
                                                                     if crate::zend_type_core::value_is_zero(bc.scale) {
                                                                         if y == z {
                                                                             L = aadj as int32_t;
-                                                                            ::core::ptr::write_volatile(
+                                                                            php_zend_helpers::c_write_volatile(
                                                                                 &mut aadj as *mut ::core::ffi::c_double,
                                                                                 ::core::ptr::read_volatile::<
                                                                                     ::core::ffi::c_double,

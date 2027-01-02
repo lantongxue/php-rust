@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -1763,7 +1764,7 @@ pub extern "C" fn zend_dump_op(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op1.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                        .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                         as uint32_t,
                 );
             }
@@ -1851,7 +1852,7 @@ pub extern "C" fn zend_dump_op(
                             ((opline as *mut ::core::ffi::c_char)
                                 .offset((*zv).value.lval as ::core::ffi::c_int as isize)
                                 as *mut zend_op)
-                                .offset_from((*op_array).opcodes)
+                                .c_offset_from((*op_array).opcodes)
                                 as ::core::ffi::c_long as uint32_t,
                         );
                     }
@@ -1940,7 +1941,7 @@ pub extern "C" fn zend_dump_op(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as uint32_t,
                     );
                 }
@@ -1965,7 +1966,7 @@ pub extern "C" fn zend_dump_op(
                 ((opline as *mut ::core::ffi::c_char)
                     .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                     as *mut zend_op)
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as uint32_t,
             );
         }
@@ -2053,7 +2054,7 @@ pub fn zend_dump_op_line(
     len = fprintf(
         stderr,
         b"%04u\0" as *const u8 as *const ::core::ffi::c_char,
-        opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t,
+        opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t,
     );
     fprintf(
         stderr,
@@ -2066,7 +2067,7 @@ pub fn zend_dump_op_line(
         if crate::zend_type_core::ptr_is_present(ssa.is_null()) && crate::zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
             ssa_op = (*ssa)
                 .ops
-                .offset(opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
+                .offset(opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
                 as *mut zend_ssa_op;
         }
     }

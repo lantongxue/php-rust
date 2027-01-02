@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_API::zend_read_property;
@@ -1132,7 +1133,7 @@ fn fetch_zval_from_symbol_table(
                         element_length = (name_length as ::core::ffi::c_long
                             - secondStar
                                 .offset(1 as ::core::ffi::c_int as isize)
-                                .offset_from(name) as ::core::ffi::c_long)
+                                .c_offset_from(name) as ::core::ffi::c_long)
                             as ::core::ffi::c_uint;
                         element = prepare_search_key(
                             secondStar.offset(1 as ::core::ffi::c_int as isize),
@@ -1776,7 +1777,7 @@ pub fn xdebug_get_php_symbol(
                         fetch_zval_from_symbol_table(
                             retval,
                             keyword,
-                            keyword_end.offset_from(keyword) as ::core::ffi::c_long
+                            keyword_end.c_offset_from(keyword) as ::core::ffi::c_long
                                 as ::core::ffi::c_uint,
                             type_0,
                             current_classname,
@@ -1819,7 +1820,7 @@ pub fn xdebug_get_php_symbol(
                         fetch_zval_from_symbol_table(
                             retval,
                             keyword,
-                            keyword_end.offset_from(keyword) as ::core::ffi::c_long
+                            keyword_end.c_offset_from(keyword) as ::core::ffi::c_long
                                 as ::core::ffi::c_uint,
                             type_0,
                             current_classname,
@@ -1903,7 +1904,7 @@ pub fn xdebug_get_php_symbol(
                         fetch_zval_from_symbol_table(
                             retval,
                             keyword,
-                            keyword_end.offset_from(keyword) as ::core::ffi::c_long
+                            keyword_end.c_offset_from(keyword) as ::core::ffi::c_long
                                 as ::core::ffi::c_uint,
                             type_0,
                             current_classname,
@@ -1951,7 +1952,7 @@ pub fn xdebug_get_php_symbol(
                             fetch_zval_from_symbol_table(
                                 retval,
                                 keyword,
-                                keyword_end.offset_from(keyword) as ::core::ffi::c_long
+                                keyword_end.c_offset_from(keyword) as ::core::ffi::c_long
                                     as ::core::ffi::c_uint,
                                 type_0,
                                 current_classname,
@@ -1978,7 +1979,7 @@ pub fn xdebug_get_php_symbol(
                             fetch_zval_from_symbol_table(
                                 retval,
                                 keyword,
-                                keyword_end.offset_from(keyword) as ::core::ffi::c_long
+                                keyword_end.c_offset_from(keyword) as ::core::ffi::c_long
                                     as ::core::ffi::c_uint,
                                 type_0,
                                 current_classname,
@@ -2013,7 +2014,7 @@ pub fn xdebug_get_php_symbol(
                             fetch_zval_from_symbol_table(
                                 retval,
                                 keyword,
-                                keyword_end.offset_from(keyword) as ::core::ffi::c_long
+                                keyword_end.c_offset_from(keyword) as ::core::ffi::c_long
                                     as ::core::ffi::c_uint,
                                 type_0,
                                 current_classname,
@@ -2052,7 +2053,7 @@ pub fn xdebug_get_php_symbol(
         fetch_zval_from_symbol_table(
             retval,
             keyword,
-            (ptr.offset(ctr as isize) as *mut ::core::ffi::c_char).offset_from(keyword)
+            (ptr.offset(ctr as isize) as *mut ::core::ffi::c_char).c_offset_from(keyword)
                 as ::core::ffi::c_long as ::core::ffi::c_uint,
             type_0,
             current_classname,
@@ -2073,7 +2074,7 @@ fn xdebug_get_property_info_for_slot(
     let mut table: *mut *mut zend_property_info = (*(*obj).ce).properties_info_table
         as *mut *mut zend_property_info;
     let mut prop_num: intptr_t = val
-        .offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
+        .c_offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
     if php_zend_type_core::value_is_negative(prop_num)
         || prop_num >= (*(*obj).ce).default_properties_count as intptr_t
     {

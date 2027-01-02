@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -852,7 +853,7 @@ fn zend_generator_cleanup_unfinished_execution(
     unsafe {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
     if (*execute_data).opline != (*op_array).opcodes as *const zend_op {
-        let mut op_num: uint32_t = (*execute_data).opline.offset_from((*op_array).opcodes)
+        let mut op_num: uint32_t = (*execute_data).opline.c_offset_from((*op_array).opcodes)
             as ::core::ffi::c_long as uint32_t;
         if crate::zend_type_core::ptr_is_present((*generator).frozen_call_stack.is_null())
         {
@@ -1037,7 +1038,7 @@ fn zend_generator_dtor_storage(mut object: *mut zend_object) {
         return;
     }
     op_num =
-        (*ex).opline.offset_from((*(*ex).func).op_array.opcodes) as ::core::ffi::c_long as uint32_t;
+        (*ex).opline.c_offset_from((*(*ex).func).op_array.opcodes) as ::core::ffi::c_long as uint32_t;
     try_catch_offset = -(1 as ::core::ffi::c_int) as uint32_t;
     i = 0 as ::core::ffi::c_int;
     while i < (*(*ex).func).op_array.last_try_catch {

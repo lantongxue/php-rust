@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -2443,7 +2444,7 @@ fn sccp_visit_instr(
             call =
                 *(*ctx)
                     .call_map
-                    .offset(opline.offset_from((*(*ctx).scdf.op_array).opcodes)
+                    .offset(opline.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                         as ::core::ffi::c_long as isize);
             if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int
                 || crate::zend_type_core::ptr_is_absent(call.is_null())
@@ -2456,7 +2457,7 @@ fn sccp_visit_instr(
             ssa_op =
                 (*(*ctx).scdf.ssa)
                     .ops
-                    .offset(opline.offset_from((*(*ctx).scdf.op_array).opcodes)
+                    .offset(opline.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                         as ::core::ffi::c_long as isize) as *mut zend_ssa_op;
         }
         ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {
@@ -3444,7 +3445,7 @@ fn sccp_visit_instr(
             } else {
                 call_0 = *(*ctx)
                     .call_map
-                    .offset(opline.offset_from((*(*ctx).scdf.op_array).opcodes)
+                    .offset(opline.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                         as ::core::ffi::c_long as isize);
                 name = (*(*ctx).scdf.op_array)
                     .literals
@@ -3480,7 +3481,7 @@ fn sccp_visit_instr(
                                 ctx,
                                 opline_0,
                                 (*(*ctx).scdf.ssa).ops.offset(
-                                    opline_0.offset_from((*(*ctx).scdf.op_array).opcodes)
+                                    opline_0.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                                         as ::core::ffi::c_long
                                         as isize,
                                 ) as *mut zend_ssa_op,
@@ -3560,7 +3561,7 @@ fn sccp_visit_instr(
                             op_data,
                             (*(*ctx).scdf.ssa)
                                 .ops
-                                .offset(op_data.offset_from((*(*ctx).scdf.op_array).opcodes)
+                                .offset(op_data.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                                     as ::core::ffi::c_long
                                     as isize) as *mut zend_ssa_op,
                         );
@@ -3583,7 +3584,7 @@ fn sccp_visit_instr(
                             opline,
                             (*(*ctx).scdf.ssa)
                                 .ops
-                                .offset(opline.offset_from((*(*ctx).scdf.op_array).opcodes)
+                                .offset(opline.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                                     as ::core::ffi::c_long
                                     as isize) as *mut zend_ssa_op,
                         );
@@ -3598,7 +3599,7 @@ fn sccp_visit_instr(
                             opline,
                             (*(*ctx).scdf.ssa)
                                 .ops
-                                .offset(opline.offset_from((*(*ctx).scdf.op_array).opcodes)
+                                .offset(opline.c_offset_from((*(*ctx).scdf.op_array).opcodes)
                                     as ::core::ffi::c_long
                                     as isize) as *mut zend_ssa_op,
                         );
@@ -3871,7 +3872,7 @@ fn sccp_mark_feasible_successors(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*jmp_zv).value.lval as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as ::core::ffi::c_int;
                 } else {
@@ -3879,7 +3880,7 @@ fn sccp_mark_feasible_successors(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                             as *mut zend_op)
-                            .offset_from((*op_array).opcodes)
+                            .c_offset_from((*op_array).opcodes)
                             as ::core::ffi::c_long as isize,
                     ) as ::core::ffi::c_int;
                 }
@@ -3892,7 +3893,7 @@ fn sccp_mark_feasible_successors(
                     ((opline as *mut ::core::ffi::c_char)
                         .offset((*opline).extended_value as ::core::ffi::c_int as isize)
                         as *mut zend_op)
-                        .offset_from((*op_array_0).opcodes)
+                        .c_offset_from((*op_array_0).opcodes)
                         as ::core::ffi::c_long as isize,
                 ) as ::core::ffi::c_int;
                 scdf_mark_edge_feasible(scdf, block_num, target_0);
@@ -4203,14 +4204,14 @@ fn remove_call(
     let mut i: ::core::ffi::c_int = 0;
     call = *(*ctx)
         .call_map
-        .offset(opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize);
+        .offset(opline.c_offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize);
     zend_ssa_remove_instr(ssa, opline, ssa_op);
     zend_ssa_remove_instr(
         ssa,
         (*call).caller_init_opline,
         (*ssa)
             .ops
-            .offset((*call).caller_init_opline.offset_from((*op_array).opcodes)
+            .offset((*call).caller_init_opline.c_offset_from((*op_array).opcodes)
                 as ::core::ffi::c_long as isize) as *mut zend_ssa_op,
     );
     i = 0 as ::core::ffi::c_int;
@@ -4221,7 +4222,7 @@ fn remove_call(
             (*ssa).ops.offset(
                 (*(&raw mut (*call).arg_info as *mut zend_send_arg_info).offset(i as isize))
                     .opline
-                    .offset_from((*op_array).opcodes) as ::core::ffi::c_long
+                    .c_offset_from((*op_array).opcodes) as ::core::ffi::c_long
                     as isize,
             ) as *mut zend_ssa_op,
         );
@@ -4574,7 +4575,7 @@ fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core::ffi::c_int {
                 14916268686031723178 => {}
                 _ => {
                     let mut _var_num: ::core::ffi::c_int =
-                        var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+                        var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
                     let mut next: ::core::ffi::c_int = 0;
                     use_0 = (*var).use_chain;
                     while use_0 >= 0 as ::core::ffi::c_int {
@@ -4769,7 +4770,7 @@ fn scdf_add_to_worklist(
     let mut use_0: ::core::ffi::c_int = 0;
     let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut _var_num: ::core::ffi::c_int =
-        var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+        var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next: ::core::ffi::c_int = 0;
     use_0 = (*var).use_chain;
     while use_0 >= 0 as ::core::ffi::c_int {
@@ -4778,7 +4779,7 @@ fn scdf_add_to_worklist(
         use_0 = next;
     }
     let mut _var_num_0: ::core::ffi::c_int =
-        var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
+        var.c_offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*var).phi_use_chain;
     while crate::zend_type_core::ptr_is_present(phi.is_null()) {

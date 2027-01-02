@@ -125,7 +125,7 @@ fn prog_name(argv0: &str) -> String {
 const HARDCODED_INI: &str = "html_errors=0\nimplicit_flush=1\noutput_buffering=0\nmax_execution_time=0\nmax_input_time=-1\n";
 
 fn c_str(bytes: &[::core::ffi::c_char]) -> &str {
-    unsafe { std::ffi::CStr::from_ptr(bytes.as_ptr()) }
+    unsafe { php_zend_helpers::c_cstr_from_ptr(bytes.as_ptr()) }
         .to_str()
         .unwrap_or("?")
 }

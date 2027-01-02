@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -791,7 +792,7 @@ pub(crate) fn zend_vm_stack_push_call_frame_ex(
     if crate::zend_type_core::vm_stack_extend_needed(
         used_stack,
         ((*executor_globals.as_ptr()).vm_stack_end as *mut ::core::ffi::c_char)
-            .offset_from(call as *mut ::core::ffi::c_char)
+            .c_offset_from(call as *mut ::core::ffi::c_char)
             as uint32_t,
     ) {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
@@ -886,7 +887,7 @@ pub(crate) fn zend_vm_stack_extend_call_frame(
     if crate::zend_type_core::vm_extend_frame_fits(
         executor_globals.get()
             .vm_stack_end
-            .offset_from((*executor_globals.as_ptr()).vm_stack_top)
+            .c_offset_from((*executor_globals.as_ptr()).vm_stack_top)
             as uint32_t,
         additional_args,
     ) {
@@ -4597,7 +4598,7 @@ pub fn zend_set_local_var(
                     ) {
                         let mut var: *mut zval = (execute_data as *mut zval).offset(
                             (ZEND_CALL_FRAME_SLOT
-                                + str.offset_from((*op_array).vars) as ::core::ffi::c_long
+                                + str.c_offset_from((*op_array).vars) as ::core::ffi::c_long
                                     as ::core::ffi::c_int) as isize,
                         );
                         let mut garbage: zval = _zval_struct {
@@ -4693,7 +4694,7 @@ pub fn zend_set_local_var_str(
                     ) {
                         let mut var: *mut zval = (execute_data as *mut zval).offset(
                             (ZEND_CALL_FRAME_SLOT
-                                + str.offset_from((*op_array).vars) as ::core::ffi::c_long
+                                + str.c_offset_from((*op_array).vars) as ::core::ffi::c_long
                                     as ::core::ffi::c_int) as isize,
                         );
                         let mut garbage: zval = _zval_struct {

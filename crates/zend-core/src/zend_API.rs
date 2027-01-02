@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::zend_inheritance::zend_visibility_string;
 use crate::zend_lazy_objects::zend_lazy_object_get_properties;
 use crate::zend_operators::zend_incompatible_double_to_long_error;
@@ -6277,7 +6278,7 @@ pub extern "C" fn zend_register_functions(
                                     (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
                                         start,
                                         if crate::zend_type_core::ptr_is_present(end.is_null()) {
-                                            end.offset_from(start) as ::core::ffi::c_long as size_t
+                                            end.c_offset_from(start) as ::core::ffi::c_long as size_t
                                         } else {
                                             strlen(start)
                                         },
@@ -7128,7 +7129,7 @@ pub fn zend_disable_functions(mut function_list: *const ::core::ffi::c_char) {
         match *e as ::core::ffi::c_int {
             32 | 44 => {
                 if crate::zend_type_core::ptr_is_present(s.is_null()) {
-                    zend_disable_function(s, e.offset_from(s) as ::core::ffi::c_long as size_t);
+                    zend_disable_function(s, e.c_offset_from(s) as ::core::ffi::c_long as size_t);
                     s = ::core::ptr::null::<::core::ffi::c_char>();
                 }
             }
@@ -7141,7 +7142,7 @@ pub fn zend_disable_functions(mut function_list: *const ::core::ffi::c_char) {
         e = e.offset(1);
     }
     if crate::zend_type_core::ptr_is_present(s.is_null()) {
-        zend_disable_function(s, e.offset_from(s) as ::core::ffi::c_long as size_t);
+        zend_disable_function(s, e.c_offset_from(s) as ::core::ffi::c_long as size_t);
     }
     zend_hash_rehash((*compiler_globals.as_ptr()).function_table);
     }
@@ -8427,7 +8428,7 @@ fn zend_is_callable_check_func(
         let mut mlen: size_t = 0;
         colon = colon.offset(-1);
         clen = colon
-            .offset_from(&raw mut (*(*callable).value.str_0).val as *mut ::core::ffi::c_char)
+            .c_offset_from(&raw mut (*(*callable).value.str_0).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         mlen = (*(*callable).value.str_0)
             .len

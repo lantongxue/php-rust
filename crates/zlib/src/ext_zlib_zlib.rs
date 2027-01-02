@@ -1,4 +1,5 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_c2rust_standard::ext_standard_file::file_globals;
@@ -620,7 +621,7 @@ fn rust_inflate_dictionary(
 ) -> ::core::ffi::c_int {
     unsafe {
     // The caller owns the initialized dictionary and passes a non-null pointer.
-    let slice = { ::core::slice::from_raw_parts(dict, len) };
+    let slice = { php_zend_helpers::c_slice(dict, len) };
     { with_rust_inflate(stream, |state| zlib_rs::inflate::set_dictionary(state, slice)) }
     }
 }
@@ -15316,7 +15317,7 @@ pub fn zif_deflate_add(
     match status {
         Z_OK => {
             (*out).len = ((*ctx).Z.next_out as *mut ::core::ffi::c_char)
-                .offset_from(&raw mut (*out).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*out).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t;
             *(&raw mut (*out).val as *mut ::core::ffi::c_char)
                 .offset((*out).len as isize) = 0 as ::core::ffi::c_char;
@@ -15333,7 +15334,7 @@ pub fn zif_deflate_add(
         }
         Z_STREAM_END => {
             (*out).len = ((*ctx).Z.next_out as *mut ::core::ffi::c_char)
-                .offset_from(&raw mut (*out).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*out).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t;
             *(&raw mut (*out).val as *mut ::core::ffi::c_char)
                 .offset((*out).len as isize) = 0 as ::core::ffi::c_char;
