@@ -166,12 +166,12 @@ pub type __m128i_u = __m128i;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m256i_u = __m256i;
 
-extern "C" {
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
-    fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
-    fn php_unicode_convert_case(
+unsafe extern "C" {
+    safe fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    safe fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    safe fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
+    safe fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
+    safe fn php_unicode_convert_case(
         case_mode: php_case_mode,
         srcstr: *const ::core::ffi::c_char,
         srclen: size_t,
@@ -180,9 +180,9 @@ extern "C" {
         illegal_mode: ::core::ffi::c_int,
         illegal_substchar: uint32_t,
     ) -> *mut zend_string;
-    fn php_mb_regex_set_mbctype(enc: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_mb_regex_set_default_mbctype(encname: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_mb_regex_globals_free(pglobals: *mut zend_mb_regex_globals);
+    safe fn php_mb_regex_set_mbctype(enc: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    safe fn php_mb_regex_set_default_mbctype(encname: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    safe fn php_mb_regex_globals_free(pglobals: *mut zend_mb_regex_globals);
     static mbfl_encoding_uuencode: mbfl_encoding;
     static mbfl_encoding_utf16le: mbfl_encoding;
     static mbfl_encoding_utf16be: mbfl_encoding;
@@ -194,7 +194,7 @@ extern "C" {
     static mbfl_encoding_base64: mbfl_encoding;
     static mbfl_encoding_ascii: mbfl_encoding;
     static mbfl_encoding_8bit: mbfl_encoding;
-    fn _php_mb_encoding_handler_ex(
+    safe fn _php_mb_encoding_handler_ex(
         info: *const php_mb_encoding_handler_info_t,
         arg: *mut zval,
         res: *mut ::core::ffi::c_char,

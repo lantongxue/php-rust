@@ -1,4 +1,4 @@
-extern "C" {
+unsafe extern "C" {
     static mbfl_encoding_8859_9: mbfl_encoding;
     static mbfl_encoding_utf8: mbfl_encoding;
 }

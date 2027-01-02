@@ -1,7 +1,7 @@
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_encoding::mbfl_name2encoding;
 use crate::ext_mbstring_mbstring::php_mb_check_encoding;
 use crate::ext_mbstring_mbstring::php_mb_mbchar_bytes;
-extern "C" {
+unsafe extern "C" {
 
 
     static mut mbstring_globals: zend_mbstring_globals;
