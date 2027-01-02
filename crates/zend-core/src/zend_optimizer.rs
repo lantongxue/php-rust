@@ -781,7 +781,7 @@ pub fn zend_optimizer_eval_cast(
     mut type_0: uint32_t,
     mut op1: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     if zend_try_ct_eval_cast(result, type_0, op1) {
         return SUCCESS;
     }
@@ -3406,7 +3406,7 @@ fn step_dump_after_optimizer(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     zend_dump_op_array(
         op_array,
         ZEND_DUMP_LIVE_RANGES as uint32_t,

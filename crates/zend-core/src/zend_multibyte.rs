@@ -303,8 +303,8 @@ fn dummy_encoding_list_parser(
     mut return_size: *mut size_t,
     mut persistent: bool,
 ) -> zend_result {
-    unsafe {
-    *return_list = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+    {
+    php_zend_helpers::ptr_write_c(return_list, (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(0 as size_t)
     } else if false {
         if 0 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -374,8 +374,8 @@ fn dummy_encoding_list_parser(
         }
     } else {
         _emalloc(0 as size_t)
-    }) as *mut *const zend_encoding;
-    *return_size = 0 as size_t;
+    }) as *mut *const zend_encoding);
+    php_zend_helpers::ptr_write_c(return_size, 0 as size_t);
     return SUCCESS;
     }
 }

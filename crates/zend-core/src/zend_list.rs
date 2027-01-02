@@ -943,18 +943,18 @@ fn list_destructors_dtor(mut zv: *mut zval) {
     }
 }
 pub fn zend_init_rsrc_list_dtors() {
-    unsafe {
+    {
     _zend_hash_init(
         list_destructors.as_ptr(),
         64 as uint32_t,
         Some(list_destructors_dtor),
         true,
     );
-    (*list_destructors.as_ptr()).nNextFreeElement = 1 as zend_long;
+    php_zend_helpers::ptr_mut_c(list_destructors.as_ptr()).nNextFreeElement = 1 as zend_long;
     }
 }
 pub fn zend_destroy_rsrc_list_dtors() {
-    unsafe {
+    {
     zend_hash_destroy(list_destructors.as_ptr());
     }
 }

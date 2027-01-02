@@ -459,9 +459,9 @@ pub fn zend_objects_store_init(
     }
 }
 pub fn zend_objects_store_destroy(mut objects: *mut zend_objects_store) {
-    unsafe {
-    _efree((*objects).object_buckets as *mut ::core::ffi::c_void);
-    (*objects).object_buckets = ::core::ptr::null_mut::<*mut zend_object>();
+    {
+    _efree(php_zend_helpers::ptr_mut_c(objects).object_buckets as *mut ::core::ffi::c_void);
+    php_zend_helpers::ptr_mut_c(objects).object_buckets = ::core::ptr::null_mut::<*mut zend_object>();
     }
 }
 pub fn zend_objects_store_call_destructors(mut objects: *mut zend_objects_store) {

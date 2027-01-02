@@ -237,9 +237,9 @@ pub const ZSTR_COPYABLE_CONCAT_PROPERTIES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 #[inline(always)]
 pub fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    unsafe {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
+    {
+    return if crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(s).h) {
+        php_zend_helpers::ptr_mut_c(s).h
     } else {
         zend_string_hash_func(s as *mut zend_string)
     };
@@ -566,7 +566,7 @@ pub fn zend_init_interned_strings_ht(
     mut interned_strings: *mut HashTable,
     mut permanent: bool,
 ) {
-    unsafe {
+    {
     _zend_hash_init(
         interned_strings,
         1024 as uint32_t,

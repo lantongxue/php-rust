@@ -69,10 +69,10 @@ pub fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
     return php_zend_helpers::ptr_ref(stack).top == 0 as ::core::ffi::c_int;
     }
 pub fn zend_stack_destroy(mut stack: *mut zend_stack) {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*stack).elements.is_null()) {
-        _efree((*stack).elements);
-        (*stack).elements = NULL;
+    {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(stack).elements.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(stack).elements);
+        php_zend_helpers::ptr_mut_c(stack).elements = NULL;
     }
     }
 }

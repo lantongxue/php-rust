@@ -1150,9 +1150,9 @@ pub(crate) fn zend_ast_create_ex_1(
     mut attr: zend_ast_attr,
     mut child: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
+    {
     let mut ast: *mut zend_ast = zend_ast_create_1(kind, child);
-    (*ast).attr = attr;
+    php_zend_helpers::ptr_mut_c(ast).attr = attr;
     return ast;
     }
 }
@@ -1163,9 +1163,9 @@ fn zend_ast_create_ex_2(
     mut child1: *mut zend_ast,
     mut child2: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
+    {
     let mut ast: *mut zend_ast = zend_ast_create_2(kind, child1, child2);
-    (*ast).attr = attr;
+    php_zend_helpers::ptr_mut_c(ast).attr = attr;
     return ast;
     }
 }

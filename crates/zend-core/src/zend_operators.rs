@@ -5754,10 +5754,10 @@ pub fn is_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*result).u1.type_info = crate::zend_type_core::identical_bool_result_type(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(result).u1.type_info, crate::zend_type_core::identical_bool_result_type(
         zend_is_identical(op1, op2), false,
-    ) as uint32_t;
+    ) as uint32_t);
     return SUCCESS;
     }
 }
@@ -5766,10 +5766,10 @@ pub fn is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*result).u1.type_info = crate::zend_type_core::identical_bool_result_type(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(result).u1.type_info, crate::zend_type_core::identical_bool_result_type(
         zend_is_identical(op1, op2), true,
-    ) as uint32_t;
+    ) as uint32_t);
     return SUCCESS;
     }
 }
@@ -5778,10 +5778,10 @@ pub fn is_equal_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(result).u1.type_info, crate::zend_type_core::compare_bool_result_type(
         crate::zend_type_core::CompareBoolOp::Equal, zend_compare(op1, op2),
-    ) as uint32_t;
+    ) as uint32_t);
     return SUCCESS;
     }
 }
@@ -5790,10 +5790,10 @@ pub fn is_not_equal_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(result).u1.type_info, crate::zend_type_core::compare_bool_result_type(
         crate::zend_type_core::CompareBoolOp::NotEqual, zend_compare(op1, op2),
-    ) as uint32_t;
+    ) as uint32_t);
     return SUCCESS;
     }
 }
@@ -5802,10 +5802,10 @@ pub fn is_smaller_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(result).u1.type_info, crate::zend_type_core::compare_bool_result_type(
         crate::zend_type_core::CompareBoolOp::Smaller, zend_compare(op1, op2),
-    ) as uint32_t;
+    ) as uint32_t);
     return SUCCESS;
     }
 }
@@ -5814,10 +5814,10 @@ pub fn is_smaller_or_equal_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(result).u1.type_info, crate::zend_type_core::compare_bool_result_type(
         crate::zend_type_core::CompareBoolOp::SmallerOrEqual, zend_compare(op1, op2),
-    ) as uint32_t;
+    ) as uint32_t);
     return SUCCESS;
     }
 }
@@ -7003,7 +7003,7 @@ fn hash_zval_compare_function(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return zend_compare(z1, z2);
     }
 }
@@ -7417,7 +7417,7 @@ pub(crate) fn fast_is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> bool {
-    unsafe {
+    {
     // pure-Rust line: shortcut decision in forbid zend-type-core.
     use crate::zend_type_core::NotIdenticalDecision;
     match crate::zend_type_core::not_identical_fast_decision(
