@@ -46,7 +46,7 @@ use crate::ext_date_lib_unixtime2tm::timelib_unixtime2gmt;
 use php_zend_helpers::sys::{memcmp, memcpy, strcmp, strlen};
 use crate::ext_date_lib_parse_posix::timelib_parse_posix_str;
 use crate::ext_date_lib_parse_posix::timelib_fetch_posix_timezone_offset;
-extern "C" {
+unsafe extern "C" {
 
 
 
