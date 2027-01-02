@@ -76,7 +76,7 @@ pub fn cal_type(cal: *mut UCalendar) -> String {
     if php_zend_type_core::ptr_is_absent(t.is_null()) {
         String::new()
     } else {
-        String::from_utf8_lossy(::core::slice::from_raw_parts(
+        String::from_utf8_lossy(php_zend_helpers::c_slice(
             t as *const u8,
             libc_strlen(t),
         ))
@@ -2312,7 +2312,7 @@ fn greg_set_default_zone(cal: *mut UCalendar) {
     unsafe {
     let tzinfo = get_timezone_info() as *const u8;
     let name = *(tzinfo as *const *const ::core::ffi::c_char);
-    let id_str = String::from_utf8_lossy(::core::slice::from_raw_parts(
+    let id_str = String::from_utf8_lossy(php_zend_helpers::c_slice(
         name as *const u8,
         libc_strlen(name),
     ))

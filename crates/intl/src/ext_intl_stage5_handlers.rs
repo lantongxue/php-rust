@@ -313,7 +313,7 @@ fn parse_string_arg(
 
 fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
     unsafe {
-    ::core::slice::from_raw_parts(s as *const u8, len).to_vec()
+    php_zend_helpers::c_slice(s as *const u8, len).to_vec()
     }
 }
 #[no_mangle]

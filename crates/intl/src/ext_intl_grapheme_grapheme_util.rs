@@ -344,8 +344,8 @@ pub fn grapheme_strrpos_ascii(
         return -1;
     }
     while e >= p {
-        if ::core::slice::from_raw_parts(haystack.offset(e) as *const u8, needle_len)
-            == ::core::slice::from_raw_parts(needle as *const u8, needle_len)
+        if php_zend_helpers::c_slice(haystack.offset(e) as *const u8, needle_len)
+            == php_zend_helpers::c_slice(needle as *const u8, needle_len)
         {
             return (e - p + if php_zend_type_core::value_is_positive(offset) { offset as isize } else { 0 }) as i64;
         }

@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_plaintext_before;
 use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_state_rawtext_before;
 use crate::ext_lexbor_html_tokenizer_state_rcdata::lxb_html_tokenizer_state_rcdata_before;
@@ -1192,9 +1193,9 @@ fn lxb_html_tokenizer_validate_input(
                 p = p.offset(1);
                 continue;
             }
-            if (end.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint) < need
+            if (end.c_offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint) < need
             {
-                len = end.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
+                len = end.c_offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
                 memcpy(
                     &raw mut (*tkz).utf8_buf as *mut lxb_char_t
                         as *mut ::core::ffi::c_void,

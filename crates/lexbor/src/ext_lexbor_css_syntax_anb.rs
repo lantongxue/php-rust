@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_css_parser::lxb_css_parser_memory_fail;
 use crate::ext_lexbor_css_parser::lxb_css_parser_success;
 use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
@@ -522,7 +523,7 @@ fn lxb_css_syntax_anb_state_ident_data(
             p = data;
             (*anb).b = -lexbor_conv_data_to_long(
                 &raw mut data,
-                end.offset_from(data) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(data) as ::core::ffi::c_long as size_t,
             );
             if (*anb).b > 0 as ::core::ffi::c_long || data == p || data < end {
                 return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
@@ -632,7 +633,7 @@ pub fn lxb_css_syntax_anb_serialize(
                 lexbor_conv_float_to_data(
                     (*anb).a as ::core::ffi::c_double,
                     p,
-                    end.offset_from(p) as ::core::ffi::c_long as size_t,
+                    end.c_offset_from(p) as ::core::ffi::c_long as size_t,
                 ) as isize,
             );
         if p >= end {
@@ -647,7 +648,7 @@ pub fn lxb_css_syntax_anb_serialize(
                 "non-null function pointer",
             )(
             &raw mut buf as *mut lxb_char_t,
-            p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
+            p.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
                 as size_t,
             ctx,
         );
@@ -658,7 +659,7 @@ pub fn lxb_css_syntax_anb_serialize(
                 "non-null function pointer",
             )(
             &raw mut buf as *mut lxb_char_t,
-            p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
+            p.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
                 as size_t,
             ctx,
         );
@@ -675,7 +676,7 @@ pub fn lxb_css_syntax_anb_serialize(
             lexbor_conv_float_to_data(
                 (*anb).b as ::core::ffi::c_double,
                 p,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) as isize,
         );
     return cb
@@ -683,7 +684,7 @@ pub fn lxb_css_syntax_anb_serialize(
             "non-null function pointer",
         )(
         &raw mut buf as *mut lxb_char_t,
-        p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
+        p.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
         ctx,
     );
     }

@@ -382,7 +382,7 @@ pub fn listformatter_register_class() {
         declare_long_const(ce, name, value);
     }
     (*ce).create_object = Some(listformatter_create_object);
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
         LISTFORMATTER_HANDLERS.as_ptr(),
         1,

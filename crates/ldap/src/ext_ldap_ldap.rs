@@ -9239,13 +9239,13 @@ fn php_ldap_do_escape(
 ) -> *mut zend_string {
     unsafe {
     let map_slice: &[bool; 256] = &*(map as *const [bool; 256]);
-    let value_slice = ::core::slice::from_raw_parts(value as *const u8, valuelen);
+    let value_slice = php_zend_helpers::c_slice(value as *const u8, valuelen);
     let len = match crate::ldap_core::escaped_len(map_slice, value_slice, flags, ZSTR_MAX_LEN) {
         Some(len) => len,
         None => return ::core::ptr::null_mut::<zend_string>(),
     };
     let ret: *mut zend_string = zend_string_alloc(len, false) as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(&raw mut (*ret).val as *mut u8, len);
+    let out = php_zend_helpers::c_slice_mut(&raw mut (*ret).val as *mut u8, len);
     let p = crate::ldap_core::write_escaped(map_slice, value_slice, flags, out);
     *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(p as isize) = '\0' as i32
         as ::core::ffi::c_char;
@@ -9547,7 +9547,7 @@ pub fn zif_ldap_escape(
     map = crate::ldap_core::escape_map(
         flags,
         if php_zend_type_core::value_is_nonzero(ignoreslen) {
-            ::core::slice::from_raw_parts(ignores as *const u8, ignoreslen)
+            php_zend_helpers::c_slice(ignores as *const u8, ignoreslen)
         } else {
             &[]
         },

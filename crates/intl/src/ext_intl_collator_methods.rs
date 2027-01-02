@@ -6,6 +6,7 @@
 // (ucol_*_74 / u_isspace_74), ext/intl C/C++ never
 // compiled/linked as-is.
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_intl_collator_collator_class::Collator_ce_ptr;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
@@ -570,7 +571,7 @@ fn collator_u_strtod(nptr: *const u16, endptr: *mut *const u16) -> f64 {
         }
     }
     if any {
-        let length = u.offset_from(nstart) as usize;
+        let length = u.c_offset_from(nstart) as usize;
         let mut buf = [0u8; 64];
         let numbuf: *mut u8 = if length < buf.len() {
             buf.as_mut_ptr()

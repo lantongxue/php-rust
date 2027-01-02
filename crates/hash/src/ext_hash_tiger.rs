@@ -218,7 +218,7 @@ pub fn PHP_TIGERUpdate(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, len) };
+    let bytes = { php_zend_helpers::c_slice(input, len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -230,7 +230,7 @@ pub fn PHP_TIGER128Final(
     let mut output = [0 as ::core::ffi::c_uchar; 16];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 16 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 pub fn PHP_TIGER160Final(
@@ -241,7 +241,7 @@ pub fn PHP_TIGER160Final(
     let mut output = [0 as ::core::ffi::c_uchar; 20];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 20 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 pub fn PHP_TIGER192Final(
@@ -252,7 +252,7 @@ pub fn PHP_TIGER192Final(
     let mut output = [0 as ::core::ffi::c_uchar; 24];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 24 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 fn php_tiger_unserialize(

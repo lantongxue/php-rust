@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_unicode_idna::lxb_unicode_idna_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
@@ -2186,7 +2187,7 @@ fn lxb_url_path_shorten(mut url: *mut lxb_url_t) {
         *p = '\0' as i32 as lxb_char_t;
         break;
     }
-    (*str).length = p.offset_from(begin) as ::core::ffi::c_long as size_t;
+    (*str).length = p.c_offset_from(begin) as ::core::ffi::c_long as size_t;
     }
 }
 fn lxb_url_path_append_wo_slash(
@@ -2438,7 +2439,7 @@ fn lxb_url_start_windows_drive_letter(
     mut end: *const lxb_char_t,
 ) -> bool {
     unsafe {
-    let mut length: size_t = end.offset_from(data) as ::core::ffi::c_long as size_t;
+    let mut length: size_t = end.c_offset_from(data) as ::core::ffi::c_long as size_t;
     if length < 2 as size_t {
         return false_0 != 0;
     }
@@ -2477,7 +2478,7 @@ fn lxb_url_windows_drive_letter(
     mut end: *const lxb_char_t,
 ) -> bool {
     unsafe {
-    let mut length: size_t = end.offset_from(data) as ::core::ffi::c_long as size_t;
+    let mut length: size_t = end.c_offset_from(data) as ::core::ffi::c_long as size_t;
     if length < 2 as size_t {
         return false_0 != 0;
     }
@@ -2500,7 +2501,7 @@ fn lxb_url_normalized_windows_drive_letter(
     mut end: *const lxb_char_t,
 ) -> bool {
     unsafe {
-    let mut length: size_t = end.offset_from(data) as ::core::ffi::c_long as size_t;
+    let mut length: size_t = end.c_offset_from(data) as ::core::ffi::c_long as size_t;
     if length < 2 as size_t {
         return false_0 != 0;
     }
@@ -2728,7 +2729,7 @@ fn lxb_url_parse_basic_h(
                 }
             }
             4 => {
-                if end.offset_from(p) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+                if end.c_offset_from(p) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
                     && *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         == '/' as i32
                     && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -2774,7 +2775,7 @@ fn lxb_url_parse_basic_h(
                     }
                     return status;
                 }
-                if end.offset_from(p) as ::core::ffi::c_long >= 1 as ::core::ffi::c_long
+                if end.c_offset_from(p) as ::core::ffi::c_long >= 1 as ::core::ffi::c_long
                 {
                     if *p as ::core::ffi::c_int == '/' as i32 {
                         p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -2854,7 +2855,7 @@ fn lxb_url_parse_basic_h(
                     }
                     return status;
                 }
-                if php_zend_type_core::value_is_zero(end.offset_from(p) as ::core::ffi::c_long)
+                if php_zend_type_core::value_is_zero(end.c_offset_from(p) as ::core::ffi::c_long)
                 {
                     if buf != orig_data {
                         (*parser).buffer = buf as *mut lxb_char_t;
@@ -2883,7 +2884,7 @@ fn lxb_url_parse_basic_h(
                 }
             }
             7 => {
-                c = (if end.offset_from(p) as ::core::ffi::c_long
+                c = (if end.c_offset_from(p) as ::core::ffi::c_long
                     >= 1 as ::core::ffi::c_long
                 {
                     *p as ::core::ffi::c_int
@@ -2958,7 +2959,7 @@ fn lxb_url_parse_basic_h(
             }
             8 => {
                 state = LXB_URL_STATE_SPECIAL_AUTHORITY_IGNORE_SLASHES_STATE;
-                if end.offset_from(p) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+                if end.c_offset_from(p) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
                     && *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         == '/' as i32
                     && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -3561,7 +3562,7 @@ fn lxb_url_parse_basic_h(
                             {
                                 len = tmp
                                     .offset(len as isize)
-                                    .offset_from((*base_url).path.str_0.data)
+                                    .c_offset_from((*base_url).path.str_0.data)
                                     as ::core::ffi::c_long as size_t;
                                 status = lxb_url_path_append_wo_slash(
                                     url,
@@ -3729,7 +3730,7 @@ fn lxb_url_parse_basic_h(
                     if override_state as ::core::ffi::c_uint
                         == LXB_URL_STATE__UNDEF as ::core::ffi::c_int
                             as ::core::ffi::c_uint
-                        && p.offset_from(begin) as ::core::ffi::c_long
+                        && p.c_offset_from(begin) as ::core::ffi::c_long
                             == 2 as ::core::ffi::c_long
                         && lxb_url_windows_drive_letter(begin, p) as ::core::ffi::c_int
                             != 0
@@ -4005,7 +4006,7 @@ fn lxb_url_parse_basic_h(
                         if !lxb_url_is_url_codepoint(cp)
                             && cp != '%' as i32 as lxb_codepoint_t
                             || cp == '%' as i32 as lxb_codepoint_t
-                                && ((end.offset_from(p) as ::core::ffi::c_long)
+                                && ((end.c_offset_from(p) as ::core::ffi::c_long)
                                     < 2 as ::core::ffi::c_long
                                     || lexbor_str_res_map_hex[*p
                                         .offset(0 as ::core::ffi::c_int as isize) as usize]
@@ -4099,7 +4100,7 @@ fn lxb_url_parse_basic_h(
                         if !lxb_url_is_url_codepoint(cp)
                             && cp != '%' as i32 as lxb_codepoint_t
                             || cp == '%' as i32 as lxb_codepoint_t
-                                && ((end.offset_from(p) as ::core::ffi::c_long)
+                                && ((end.c_offset_from(p) as ::core::ffi::c_long)
                                     < 2 as ::core::ffi::c_long
                                     || lexbor_str_res_map_hex[*p
                                         .offset(0 as ::core::ffi::c_int as isize) as usize]
@@ -4133,7 +4134,7 @@ fn lxb_url_parse_basic_h(
                     if !lxb_url_is_url_codepoint(cp)
                         && cp != '%' as i32 as lxb_codepoint_t
                         || cp == '%' as i32 as lxb_codepoint_t
-                            && ((end.offset_from(p) as ::core::ffi::c_long)
+                            && ((end.c_offset_from(p) as ::core::ffi::c_long)
                                 < 2 as ::core::ffi::c_long
                                 || lexbor_str_res_map_hex[*p
                                     .offset(0 as ::core::ffi::c_int as isize) as usize]
@@ -4208,7 +4209,7 @@ fn lxb_url_parse_basic_h(
         }
         schm = lxb_url_scheme_find(
             data,
-            p.offset_from(data) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(data) as ::core::ffi::c_long as size_t,
         );
         if override_state as ::core::ffi::c_uint
             != LXB_URL_STATE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -4251,7 +4252,7 @@ fn lxb_url_parse_basic_h(
         status = lxb_url_str_init(
             &raw mut (*url).scheme.name,
             (*url).mraw,
-            p.offset_from(data) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(data) as ::core::ffi::c_long as size_t,
         );
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             if buf != orig_data {
@@ -4264,7 +4265,7 @@ fn lxb_url_parse_basic_h(
             &raw mut (*url).scheme.name,
             (*url).mraw,
             data,
-            p.offset_from(data) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(data) as ::core::ffi::c_long as size_t,
         );
         p = p.offset(1 as ::core::ffi::c_int as isize);
         if override_state as ::core::ffi::c_uint
@@ -4285,7 +4286,7 @@ fn lxb_url_parse_basic_h(
         if (*schm).type_0 as ::core::ffi::c_uint
             == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if (end.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
+            if (end.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
                 || *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     != '/' as i32
                 || *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -4389,7 +4390,7 @@ fn lxb_url_path_fast_path(
                 count = count.wrapping_add(1 as size_t);
                 last = p.offset(1 as ::core::ffi::c_int as isize);
             } else if c as ::core::ffi::c_int == '%' as i32 {
-                if (end.offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long
+                if (end.c_offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long
                     || lexbor_str_res_map_hex[*p.offset(1 as ::core::ffi::c_int as isize)
                         as usize] as ::core::ffi::c_int == 0xff as ::core::ffi::c_int
                     || lexbor_str_res_map_hex[*p.offset(2 as ::core::ffi::c_int as isize)
@@ -4451,7 +4452,7 @@ fn lxb_url_path_fast_path(
                     status = lxb_url_path_append(
                         url,
                         begin,
-                        p.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -4498,7 +4499,7 @@ fn lxb_url_path_fast_path(
                 status = lxb_url_path_append(
                     url,
                     begin,
-                    last.offset(-(1 as ::core::ffi::c_int as isize)).offset_from(begin)
+                    last.offset(-(1 as ::core::ffi::c_int as isize)).c_offset_from(begin)
                         as ::core::ffi::c_long as size_t,
                 );
                 if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -4511,7 +4512,7 @@ fn lxb_url_path_fast_path(
             status = lxb_url_path_append(
                 url,
                 begin,
-                p.offset_from(begin) as ::core::ffi::c_long as size_t,
+                p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
             );
             if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                 return ::core::ptr::null::<lxb_char_t>();
@@ -4598,7 +4599,7 @@ pub fn lxb_url_path_slow_path(
                     break;
                 }
             }
-            len = (p.offset_from(tmp) as ::core::ffi::c_long * 3 as ::core::ffi::c_long)
+            len = (p.c_offset_from(tmp) as ::core::ffi::c_long * 3 as ::core::ffi::c_long)
                 as size_t;
             if sbuf.offset(len as isize).offset(1 as ::core::ffi::c_int as isize)
                 >= sbuf_end as *mut lxb_char_t
@@ -4607,8 +4608,8 @@ pub fn lxb_url_path_slow_path(
                 let mut offset: size_t = 0;
                 let mut lst: size_t = 0;
                 let mut tmp_0: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-                lst = last.offset_from(sbuf_begin) as ::core::ffi::c_long as size_t;
-                offset = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long as size_t;
+                lst = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long as size_t;
+                offset = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long as size_t;
                 new_len = offset << 1 as ::core::ffi::c_int;
                 if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
                     tmp_0 = lexbor_malloc(new_len) as *mut lxb_char_t;
@@ -4663,9 +4664,9 @@ pub fn lxb_url_path_slow_path(
                     let mut tmp_1: *mut lxb_char_t = ::core::ptr::null_mut::<
                         lxb_char_t,
                     >();
-                    lst_0 = last.offset_from(sbuf_begin) as ::core::ffi::c_long
+                    lst_0 = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                         as size_t;
-                    offset_0 = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long
+                    offset_0 = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                         as size_t;
                     new_len_0 = offset_0 << 1 as ::core::ffi::c_int;
                     if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
@@ -4718,9 +4719,9 @@ pub fn lxb_url_path_slow_path(
                     let mut tmp_2: *mut lxb_char_t = ::core::ptr::null_mut::<
                         lxb_char_t,
                     >();
-                    lst_1 = last.offset_from(sbuf_begin) as ::core::ffi::c_long
+                    lst_1 = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                         as size_t;
-                    offset_1 = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long
+                    offset_1 = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                         as size_t;
                     new_len_1 = offset_1 << 1 as ::core::ffi::c_int;
                     if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
@@ -4770,9 +4771,9 @@ pub fn lxb_url_path_slow_path(
                         let mut tmp_3: *mut lxb_char_t = ::core::ptr::null_mut::<
                             lxb_char_t,
                         >();
-                        lst_2 = last.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        lst_2 = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
-                        offset_2 = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        offset_2 = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
                         new_len_2 = offset_2 << 1 as ::core::ffi::c_int;
                         if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
@@ -4857,9 +4858,9 @@ pub fn lxb_url_path_slow_path(
                         let mut tmp_4: *mut lxb_char_t = ::core::ptr::null_mut::<
                             lxb_char_t,
                         >();
-                        lst_3 = last.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        lst_3 = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
-                        offset_3 = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        offset_3 = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
                         new_len_3 = offset_3 << 1 as ::core::ffi::c_int;
                         if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
@@ -4888,7 +4889,7 @@ pub fn lxb_url_path_slow_path(
                         sbuf_end = tmp_4.offset(new_len_3 as isize);
                     }
                 } else if c as ::core::ffi::c_int == '%' as i32 {
-                    if (end.offset_from(p) as ::core::ffi::c_long)
+                    if (end.c_offset_from(p) as ::core::ffi::c_long)
                         < 3 as ::core::ffi::c_long
                         || lexbor_str_res_map_hex[*p
                             .offset(1 as ::core::ffi::c_int as isize) as usize]
@@ -4949,9 +4950,9 @@ pub fn lxb_url_path_slow_path(
                         let mut tmp_5: *mut lxb_char_t = ::core::ptr::null_mut::<
                             lxb_char_t,
                         >();
-                        lst_4 = last.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        lst_4 = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
-                        offset_4 = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        offset_4 = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
                         new_len_4 = offset_4 << 1 as ::core::ffi::c_int;
                         if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
@@ -5004,9 +5005,9 @@ pub fn lxb_url_path_slow_path(
                         let mut tmp_6: *mut lxb_char_t = ::core::ptr::null_mut::<
                             lxb_char_t,
                         >();
-                        lst_5 = last.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        lst_5 = last.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
-                        offset_5 = sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long
+                        offset_5 = sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long
                             as size_t;
                         new_len_5 = offset_5 << 1 as ::core::ffi::c_int;
                         if sbuf_begin == &raw mut sbuffer as *mut lxb_char_t {
@@ -5046,7 +5047,7 @@ pub fn lxb_url_path_slow_path(
             status = lxb_url_path_append_wo_slash(
                 url,
                 sbuf_begin,
-                sbuf.offset_from(sbuf_begin) as ::core::ffi::c_long as size_t,
+                sbuf.c_offset_from(sbuf_begin) as ::core::ffi::c_long as size_t,
             );
             if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
                 if sbuf_begin != &raw mut sbuffer as *mut lxb_char_t {
@@ -5118,7 +5119,7 @@ fn lxb_url_path_try_dot(
         status = lxb_url_path_append(
             url,
             *begin,
-            ((*start).offset_from(*begin) as ::core::ffi::c_long
+            ((*start).c_offset_from(*begin) as ::core::ffi::c_long
                 - 1 as ::core::ffi::c_long) as size_t,
         );
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -5258,10 +5259,10 @@ fn lxb_url_path_fix_windows_drive(
     if (*url).scheme.type_0 as ::core::ffi::c_uint
         == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_zend_type_core::value_is_zero(count)
-        && (last.offset_from(sbuf) as ::core::ffi::c_long == 3 as ::core::ffi::c_long
+        && (last.c_offset_from(sbuf) as ::core::ffi::c_long == 3 as ::core::ffi::c_long
             && *last.offset(-(1 as ::core::ffi::c_int) as isize) as ::core::ffi::c_int
                 == '/' as i32
-            || last.offset_from(sbuf) as ::core::ffi::c_long == 2 as ::core::ffi::c_long)
+            || last.c_offset_from(sbuf) as ::core::ffi::c_long == 2 as ::core::ffi::c_long)
         && php_zend_type_core::value_is_nonzero(lxb_url_windows_drive_letter(sbuf, last) as ::core::ffi::c_int)
     {
         *sbuf.offset(1 as ::core::ffi::c_int as isize) = ':' as i32 as lxb_char_t;
@@ -5330,7 +5331,7 @@ fn lxb_url_leading_trailing(
         }
     }
     *data = p;
-    *length = end.offset_from(p) as ::core::ffi::c_long as size_t;
+    *length = end.c_offset_from(p) as ::core::ffi::c_long as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
@@ -5384,7 +5385,7 @@ fn lxb_url_remove_tab_newline(
                 return ::core::ptr::null::<lxb_char_t>();
             }
             p_buf = buf;
-            len = p.offset_from(data) as ::core::ffi::c_long as size_t;
+            len = p.c_offset_from(data) as ::core::ffi::c_long as size_t;
             p_buf = p_buf.offset(len as isize);
             memcpy(
                 buf as *mut ::core::ffi::c_void,
@@ -5406,7 +5407,7 @@ fn lxb_url_remove_tab_newline(
                     p = p.offset(1 as ::core::ffi::c_int as isize);
                 }
             }
-            *length = p_buf.offset_from(buf) as ::core::ffi::c_long as size_t;
+            *length = p_buf.c_offset_from(buf) as ::core::ffi::c_long as size_t;
             *buf.offset(*length as isize) = '\0' as i32 as lxb_char_t;
             return buf;
         }
@@ -5484,7 +5485,7 @@ fn lxb_url_percent_encode_after_encoding(
     }
     lxb_url_encoding_init(encoding, &raw mut encode);
     p = data;
-    length = end.offset_from(p) as ::core::ffi::c_long as size_t;
+    length = end.c_offset_from(p) as ::core::ffi::c_long as size_t;
     while p < end {
         let fresh7 = p;
         p = p.offset(1);
@@ -5618,7 +5619,7 @@ fn lxb_url_percent_encode_after_utf_8(
     let mut c: lxb_char_t = 0;
     let mut pd: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     p = data;
-    length = end.offset_from(p) as ::core::ffi::c_long as size_t;
+    length = end.c_offset_from(p) as ::core::ffi::c_long as size_t;
     while p < end {
         let fresh1 = p;
         p = p.offset(1);
@@ -5667,7 +5668,7 @@ fn lxb_url_percent_encode_after_utf_8(
     (*str).length = (*str)
         .length
         .wrapping_add(
-            pd.offset_from((*str).data.offset((*str).length as isize) as *mut lxb_char_t)
+            pd.c_offset_from((*str).data.offset((*str).length as isize) as *mut lxb_char_t)
                 as ::core::ffi::c_long as size_t,
         );
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -5733,7 +5734,7 @@ fn lxb_url_host_parse(
         status = lxb_url_str_init(
             domain,
             mraw,
-            (end.offset_from(data) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+            (end.c_offset_from(data) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                 as size_t,
         );
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -5742,7 +5743,7 @@ fn lxb_url_host_parse(
         if opt as ::core::ffi::c_uint
             & LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int as ::core::ffi::c_uint != 0
         {
-            (*domain).length = end.offset_from(data) as ::core::ffi::c_long as size_t;
+            (*domain).length = end.c_offset_from(data) as ::core::ffi::c_long as size_t;
             memcpy(
                 (*domain).data as *mut ::core::ffi::c_void,
                 data as *const ::core::ffi::c_void,
@@ -5755,7 +5756,7 @@ fn lxb_url_host_parse(
                 domain,
                 mraw,
                 data,
-                end.offset_from(data) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(data) as ::core::ffi::c_long as size_t,
             );
         }
     }
@@ -6340,12 +6341,12 @@ fn lxb_url_ipv6_parse(
     match current_block {
         14276879753920984490 => {
             if php_zend_type_core::ptr_is_present(compress.is_null()) {
-                num = piece.offset_from(compress) as ::core::ffi::c_long as uint16_t;
+                num = piece.c_offset_from(compress) as ::core::ffi::c_long as uint16_t;
                 i = 7 as size_t;
                 while php_zend_type_core::value_is_nonzero(i)
                     && php_zend_type_core::value_is_positive(num as ::core::ffi::c_int)
                 {
-                    idx = (compress.offset_from(ipv6) as ::core::ffi::c_long
+                    idx = (compress.c_offset_from(ipv6) as ::core::ffi::c_long
                         + num as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
                         as size_t;
                     swap = *ipv6.offset(idx as isize);
@@ -6356,7 +6357,7 @@ fn lxb_url_ipv6_parse(
                         as uint16_t;
                 }
                 current_block = 17233182392562552756;
-            } else if piece.offset_from(ipv6) as ::core::ffi::c_long
+            } else if piece.c_offset_from(ipv6) as ::core::ffi::c_long
                 != 8 as ::core::ffi::c_long
             {
                 err_type = LXB_URL_ERROR_TYPE_IPV6_TOO_FEW_PIECES;
@@ -6539,7 +6540,7 @@ fn lxb_url_percent_decode(
     status = lxb_url_str_init(
         str,
         mraw,
-        (end.offset_from(data) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (end.c_offset_from(data) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
     );
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -6580,7 +6581,7 @@ fn lxb_url_percent_decode(
         }
     }
     *dp = '\0' as i32 as lxb_char_t;
-    (*str).length = dp.offset_from((*str).data) as ::core::ffi::c_long as size_t;
+    (*str).length = dp.c_offset_from((*str).data) as ::core::ffi::c_long as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
@@ -7113,7 +7114,7 @@ fn lxb_url_serialize_body(
                     "non-null function pointer",
                 )(
                 &raw mut buf as *mut lxb_char_t,
-                p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
+                p.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
                     as size_t,
                 ctx,
             );
@@ -7278,7 +7279,7 @@ pub fn lxb_url_serialize_host_ipv4(
             lexbor_conv_int64_to_data(
                 (ipv4 >> 24 as ::core::ffi::c_int) as uint8_t as int64_t,
                 p,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) as isize,
         );
     let fresh34 = p;
@@ -7289,7 +7290,7 @@ pub fn lxb_url_serialize_host_ipv4(
             lexbor_conv_int64_to_data(
                 (ipv4 >> 16 as ::core::ffi::c_int) as uint8_t as int64_t,
                 p,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) as isize,
         );
     let fresh35 = p;
@@ -7300,7 +7301,7 @@ pub fn lxb_url_serialize_host_ipv4(
             lexbor_conv_int64_to_data(
                 (ipv4 >> 8 as ::core::ffi::c_int) as uint8_t as int64_t,
                 p,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) as isize,
         );
     let fresh36 = p;
@@ -7311,7 +7312,7 @@ pub fn lxb_url_serialize_host_ipv4(
             lexbor_conv_int64_to_data(
                 ipv4 as uint8_t as int64_t,
                 p,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) as isize,
         );
     *p = '\0' as i32 as lxb_char_t;
@@ -7320,7 +7321,7 @@ pub fn lxb_url_serialize_host_ipv4(
             "non-null function pointer",
         )(
         &raw mut buf as *mut lxb_char_t,
-        p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
+        p.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
         ctx,
     );
     }
@@ -7411,7 +7412,7 @@ pub fn lxb_url_serialize_host_ipv6(
                             lexbor_conv_dec_to_hex(
                                 *ipv6.offset(i as isize) as uint32_t,
                                 p,
-                                end.offset_from(p) as ::core::ffi::c_long as size_t,
+                                end.c_offset_from(p) as ::core::ffi::c_long as size_t,
                                 false_0 != 0,
                             ) as isize,
                         );
@@ -7432,7 +7433,7 @@ pub fn lxb_url_serialize_host_ipv6(
             "non-null function pointer",
         )(
         &raw mut buf as *mut lxb_char_t,
-        p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
+        p.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
         ctx,
     );
     }

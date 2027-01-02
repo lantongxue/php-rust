@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_realloc, lxb_html_tokenizer_attr_last_duplicate, lxb_html_tokenizer_error_add, lxb_html_tokenizer_state_data_before, lxb_html_tokenizer_validate_close_tag, lxb_tag_append_lower};
@@ -353,9 +354,9 @@ pub(crate) fn lxb_html_tokenizer_temp_realloc(
     mut size: size_t,
 ) -> lxb_status_t {
     unsafe {
-    let mut length: size_t = (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long
+    let mut length: size_t = (*tkz).pos.c_offset_from((*tkz).start) as ::core::ffi::c_long
         as size_t;
-    let mut new_size: size_t = ((*tkz).end.offset_from((*tkz).start)
+    let mut new_size: size_t = ((*tkz).end.c_offset_from((*tkz).start)
         as ::core::ffi::c_long as size_t)
         .wrapping_add(size)
         .wrapping_add(4096 as size_t);
@@ -377,7 +378,7 @@ pub(crate) fn lxb_html_tokenizer_temp_append_data(
     mut data: *const lxb_char_t,
 ) -> lxb_status_t {
     unsafe {
-    let mut size: size_t = data.offset_from((*tkz).begin) as ::core::ffi::c_long
+    let mut size: size_t = data.c_offset_from((*tkz).begin) as ::core::ffi::c_long
         as size_t;
     if (*tkz).pos.offset(size as isize) > (*tkz).end as *mut lxb_char_t {
         if lxb_html_tokenizer_temp_realloc(tkz, size) != 0 {
@@ -585,7 +586,7 @@ extern "C" fn lxb_html_tokenizer_state_rawtext_end_tag_open(
         (*tkz).entity_start = (*tkz)
             .pos
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
+            .c_offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
         (*tkz).state = Some(
             lxb_html_tokenizer_state_rawtext_end_tag_name
                ,
@@ -635,7 +636,7 @@ extern "C" fn lxb_html_tokenizer_state_rawtext_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -672,7 +673,7 @@ extern "C" fn lxb_html_tokenizer_state_rawtext_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -709,7 +710,7 @@ extern "C" fn lxb_html_tokenizer_state_rawtext_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),

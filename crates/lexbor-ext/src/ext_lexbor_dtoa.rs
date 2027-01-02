@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_diyfp::lexbor_cached_power_bin;
 use php_zend_helpers::sys::{memcpy, memmove, memset};
 
@@ -274,7 +275,7 @@ fn lexbor_grisu2_gen(
             *p = ('0' as i32 as uint32_t).wrapping_add(d) as lxb_char_t;
             p = p.offset(1 as ::core::ffi::c_int as isize);
             if p == end {
-                return p.offset_from(begin) as ::core::ffi::c_long as size_t;
+                return p.c_offset_from(begin) as ::core::ffi::c_long as size_t;
             }
         }
         kappa -= 1;
@@ -283,13 +284,13 @@ fn lexbor_grisu2_gen(
             *dec_exp += kappa;
             lexbor_grisu2_round(
                 begin,
-                p.offset_from(begin) as ::core::ffi::c_long as size_t,
+                p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                 delta,
                 tmp,
                 (*pow10.as_ptr())[kappa as usize] << -one.exp,
                 wp_w.significand,
             );
-            return p.offset_from(begin) as ::core::ffi::c_long as size_t;
+            return p.c_offset_from(begin) as ::core::ffi::c_long as size_t;
         }
     }
     loop {
@@ -300,7 +301,7 @@ fn lexbor_grisu2_gen(
             *p = ('0' as i32 + c as ::core::ffi::c_int) as lxb_char_t;
             p = p.offset(1 as ::core::ffi::c_int as isize);
             if p == end {
-                return p.offset_from(begin) as ::core::ffi::c_long as size_t;
+                return p.c_offset_from(begin) as ::core::ffi::c_long as size_t;
             }
         }
         p2 &= one.significand.wrapping_sub(1 as uint64_t);
@@ -316,7 +317,7 @@ fn lexbor_grisu2_gen(
         };
         lexbor_grisu2_round(
             begin,
-            p.offset_from(begin) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
             delta,
             p2,
             one.significand,
@@ -324,7 +325,7 @@ fn lexbor_grisu2_gen(
         );
         break;
     }
-    return p.offset_from(begin) as ::core::ffi::c_long as size_t;
+    return p.c_offset_from(begin) as ::core::ffi::c_long as size_t;
     }
 }
 #[inline]
@@ -482,7 +483,7 @@ fn lexbor_write_exponent(
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize) as isize,
         )
-        .offset_from(p) as ::core::ffi::c_long as size_t;
+        .c_offset_from(p) as ::core::ffi::c_long as size_t;
     memcpy(begin as *mut ::core::ffi::c_void, p as *const ::core::ffi::c_void, len);
     return len.wrapping_add(1 as size_t);
     }
@@ -517,7 +518,7 @@ fn lexbor_prettify(
                     begin.offset(length as isize) as *mut lxb_char_t
                         as *mut ::core::ffi::c_void,
                     '0' as i32,
-                    end.offset_from(begin.offset(length as isize) as *mut lxb_char_t)
+                    end.c_offset_from(begin.offset(length as isize) as *mut lxb_char_t)
                         as ::core::ffi::c_long as size_t,
                 );
             }

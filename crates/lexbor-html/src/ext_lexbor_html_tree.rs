@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_html_interface::lxb_html_interface_destroy;
 use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_state_rawtext_before;
 use crate::ext_lexbor_html_tokenizer_state_rcdata::lxb_html_tokenizer_state_rcdata_before;
@@ -1903,7 +1904,7 @@ pub extern "C" fn lxb_html_tree_insert_character(
         data: ::core::ptr::null_mut::<lxb_char_t>(),
         length: 0,
     };
-    size = (*token).text_end.offset_from((*token).text_start) as ::core::ffi::c_long
+    size = (*token).text_end.c_offset_from((*token).text_start) as ::core::ffi::c_long
         as size_t;
     lexbor_str_init(
         &raw mut str,

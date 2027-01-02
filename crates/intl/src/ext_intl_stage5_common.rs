@@ -430,7 +430,7 @@ pub fn utf8_to_utf16(s: &[u8]) -> Option<Vec<u16>> {
         }
         return None;
     }
-    let v = ::core::slice::from_raw_parts(ustr, ulen as usize).to_vec();
+    let v = php_zend_helpers::c_slice(ustr, ulen as usize).to_vec();
     _efree(ustr as *mut ::core::ffi::c_void);
     Some(v)
     }
@@ -454,7 +454,7 @@ pub fn utf8_to_utf16_status(s: &[u8], status: *mut UErrorCode) -> Option<Vec<u16
         }
         return None;
     }
-    let v = ::core::slice::from_raw_parts(ustr, ulen as usize).to_vec();
+    let v = php_zend_helpers::c_slice(ustr, ulen as usize).to_vec();
     _efree(ustr as *mut ::core::ffi::c_void);
     Some(v)
     }
@@ -650,7 +650,7 @@ pub fn enum_to_vec(en: *mut UEnumeration) -> Vec<String> {
         if php_zend_type_core::ptr_is_absent(p.is_null()) || php_zend_type_core::value_is_positive(status) {
             break;
         }
-        let bytes = ::core::slice::from_raw_parts(p as *const u8, len as usize);
+        let bytes = php_zend_helpers::c_slice(p as *const u8, len as usize);
         out.push(String::from_utf8_lossy(bytes).into_owned());
     }
     uenum_close(en);
@@ -702,7 +702,7 @@ pub fn tz_region(id: &str) -> Option<String> {
                 let c = *countries.add(i);
                 let mut st: UErrorCode = U_ZERO_ERROR;
                 let en = ucal_openCountryTimeZones(c, &raw mut st);
-                let cname = std::ffi::CStr::from_ptr(c).to_string_lossy().into_owned();
+                let cname = php_zend_helpers::c_cstr_from_ptr(c).to_string_lossy().into_owned();
                 for zid in enum_to_vec(en) {
                     m.entry(zid).or_insert_with(|| cname.clone());
                 }
@@ -774,7 +774,7 @@ pub fn init_handlers(
     clone_obj: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
 ) {
     unsafe {
-    ::core::ptr::copy_nonoverlapping(&raw const std_object_handlers as *const _, handlers, 1);
+    php_zend_helpers::c_copy_nonoverlapping(&raw const std_object_handlers as *const _, handlers, 1);
     (*handlers).offset = offset;
     (*handlers).free_obj = free_obj;
     if dtor_obj.is_some() {
@@ -876,7 +876,7 @@ pub fn convert_datetimezone_id(
         }
         _ => return None,
     };
-    let id_str = String::from_utf8_lossy(::core::slice::from_raw_parts(
+    let id_str = String::from_utf8_lossy(php_zend_helpers::c_slice(
         id as *const u8,
         id_len,
     ))
@@ -905,7 +905,7 @@ pub fn convert_datetimezone_id(
 pub fn tz_throw_with_location(msg: &[u8], add_info: Option<&[u8]>) {
     unsafe {
     let fn_name = get_active_function_or_method_name();
-    let fn_str = String::from_utf8_lossy(::core::slice::from_raw_parts(
+    let fn_str = String::from_utf8_lossy(php_zend_helpers::c_slice(
         zstr_val(fn_name) as *const u8,
         zstr_len(fn_name),
     ))
@@ -947,7 +947,7 @@ pub fn process_timezone_argument(
         let tzinfo = get_timezone_info() as *const u8;
         let name = *(tzinfo as *const *const ::core::ffi::c_char);
         owned_string = Some(
-            String::from_utf8_lossy(::core::slice::from_raw_parts(
+            String::from_utf8_lossy(php_zend_helpers::c_slice(
                 name as *const u8,
                 libc_strlen(name),
             ))
@@ -991,7 +991,7 @@ pub fn process_timezone_argument(
             if status == SUCCESS {
                 let s = tmp.value.str_0;
                 owned_string = Some(
-                    String::from_utf8_lossy(::core::slice::from_raw_parts(
+                    String::from_utf8_lossy(php_zend_helpers::c_slice(
                         zstr_val(s) as *const u8,
                         zstr_len(s),
                     ))
@@ -1014,7 +1014,7 @@ pub fn process_timezone_argument(
     }
     let id_bytes: Vec<u8> = match &owned_string {
         Some(s) => s.as_bytes().to_vec(),
-        None => ::core::slice::from_raw_parts(
+        None => php_zend_helpers::c_slice(
             zstr_val(timezone_string) as *const u8,
             zstr_len(timezone_string),
         )

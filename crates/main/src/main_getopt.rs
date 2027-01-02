@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memchr, strlen, strncmp};
 use php_zend_helpers::sys::{stderr};
 use php_zend_helpers::sys::{fprintf};
@@ -138,7 +139,7 @@ pub fn php_getopt(
             arg_end.wrapping_sub(arg_start as size_t),
         ) as *const ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_present(pos.is_null()) {
-            arg_end = pos.offset_from((*argv.offset(*optind as isize)).offset(arg_start as isize)
+            arg_end = pos.c_offset_from((*argv.offset(*optind as isize)).offset(arg_start as isize)
                 as *mut ::core::ffi::c_char) as ::core::ffi::c_long as size_t;
             arg_start += 1;
         } else {

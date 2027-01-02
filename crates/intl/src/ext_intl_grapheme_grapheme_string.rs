@@ -4,6 +4,7 @@
 // ext/intl C/C++ as-is). Structure and error paths mirror
 // upstream.
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_intl_grapheme_grapheme_util::grapheme_split_string;
 use crate::ext_intl_grapheme_grapheme_util::grapheme_substr_ascii;
 use crate::ext_intl_grapheme_grapheme_util::grapheme_strrpos_ascii;
@@ -226,7 +227,7 @@ pub fn zif_grapheme_strpos(
             haystack.add(haystack_len),
         );
         if php_zend_type_core::ptr_is_present(found.is_null()) {
-            retval_long(&mut *(return_value), found.offset_from(haystack) as i64);
+            retval_long(&mut *(return_value), found.c_offset_from(haystack) as i64);
             return;
         }
         if grapheme_ascii_check(needle as *const u8, needle_len) >= 0 {
@@ -309,7 +310,7 @@ pub fn zif_grapheme_stripos(
         let found_off = if php_zend_type_core::ptr_is_absent(found.is_null()) {
             -1
         } else {
-            found.offset_from(haystack_dup) as i64
+            found.c_offset_from(haystack_dup) as i64
         };
         _efree(haystack_dup as *mut ::core::ffi::c_void);
         _efree(needle_dup as *mut ::core::ffi::c_void);
@@ -731,7 +732,7 @@ fn strstr_common_handler(
             retval_bool(&mut *(return_value), false);
             return;
         }
-        let found_offset = found.offset_from(haystack) as usize;
+        let found_offset = found.c_offset_from(haystack) as usize;
         if part {
             retval_stringl(return_value, haystack, found_offset);
         } else {
@@ -980,7 +981,7 @@ pub fn zif_grapheme_extract(
             }
         }
     }
-    str_len -= pstr.offset_from(str_) as usize;
+    str_len -= pstr.c_offset_from(str_) as usize;
     if grapheme_ascii_check(
         pstr as *const u8,
         ::core::cmp::min(size as usize + 1, str_len),

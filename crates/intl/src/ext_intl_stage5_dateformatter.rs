@@ -542,7 +542,7 @@ fn datefmt_ctor(
     // pattern
     let mut pattern_u: Vec<u16> = Vec::new();
     if php_zend_type_core::ptr_is_present(pattern_str.is_null()) && php_zend_type_core::value_is_positive(pattern_len) {
-        let bytes = ::core::slice::from_raw_parts(pattern_str as *const u8, pattern_len);
+        let bytes = php_zend_helpers::c_slice(pattern_str as *const u8, pattern_len);
         match utf8_to_utf16_status(bytes, &raw mut (*dfo).err.code) {
             Some(u) => pattern_u = u,
             None => {
@@ -775,7 +775,7 @@ pub fn zif_datefmt_set_pattern(
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
-    let bytes = ::core::slice::from_raw_parts(value as *const u8, value_len);
+    let bytes = php_zend_helpers::c_slice(value as *const u8, value_len);
     let Some(u) = utf8_to_utf16_status(bytes, &raw mut (*dfo).err.code) else {
         check_status(
             dfo_intern(dfo),
@@ -1487,7 +1487,7 @@ pub fn zif_datefmt_format_object(
     let mut status: UErrorCode = U_ZERO_ERROR;
     let df = if pattern {
         let s = (*format).value.str_0;
-        let bytes = ::core::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s));
+        let bytes = php_zend_helpers::c_slice(zstr_val(s) as *const u8, zstr_len(s));
         let u = utf8_to_utf16_status(bytes, &raw mut status).unwrap_or_default();
         let df = udat_open(
             -2,
@@ -1767,7 +1767,7 @@ fn parse_common(
             }
         }
     }
-    let bytes = ::core::slice::from_raw_parts(text as *const u8, text_len);
+    let bytes = php_zend_helpers::c_slice(text as *const u8, text_len);
     if localtime {
         internal_parse_to_localtime(
             dfo,

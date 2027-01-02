@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_encoding_range::lxb_encoding_range_index_gb18030;
 use php_zend_helpers::sys::{memcpy, memset};
 use php_c2rust_lexbor_encoding_single::ext_lexbor_encoding_single::{lxb_encoding_single_index_ibm866, lxb_encoding_single_index_iso_8859_10, lxb_encoding_single_index_iso_8859_13, lxb_encoding_single_index_iso_8859_14, lxb_encoding_single_index_iso_8859_15, lxb_encoding_single_index_iso_8859_16, lxb_encoding_single_index_iso_8859_2, lxb_encoding_single_index_iso_8859_3, lxb_encoding_single_index_iso_8859_4, lxb_encoding_single_index_iso_8859_5, lxb_encoding_single_index_iso_8859_6, lxb_encoding_single_index_iso_8859_7, lxb_encoding_single_index_iso_8859_8, lxb_encoding_single_index_koi8_r, lxb_encoding_single_index_koi8_u, lxb_encoding_single_index_macintosh, lxb_encoding_single_index_windows_1250, lxb_encoding_single_index_windows_1251, lxb_encoding_single_index_windows_1252, lxb_encoding_single_index_windows_1253, lxb_encoding_single_index_windows_1254, lxb_encoding_single_index_windows_1255, lxb_encoding_single_index_windows_1256, lxb_encoding_single_index_windows_1257, lxb_encoding_single_index_windows_1258, lxb_encoding_single_index_windows_874, lxb_encoding_single_index_x_mac_cyrillic};
@@ -5911,7 +5912,7 @@ pub extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_char_t = *data;
     if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
-        if (end.offset_from(p) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
+        if (end.c_offset_from(p) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
             *data = end;
             return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
         }
@@ -5920,7 +5921,7 @@ pub extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     } else if *p as ::core::ffi::c_int & 0xe0 as ::core::ffi::c_int
         == 0xc0 as ::core::ffi::c_int
     {
-        if (end.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+        if (end.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
             *data = end;
             return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
         }
@@ -5937,7 +5938,7 @@ pub extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     } else if *p as ::core::ffi::c_int & 0xf0 as ::core::ffi::c_int
         == 0xe0 as ::core::ffi::c_int
     {
-        if (end.offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
+        if (end.c_offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
             *data = end;
             return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
         }
@@ -5959,7 +5960,7 @@ pub extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     } else if *p as ::core::ffi::c_int & 0xf8 as ::core::ffi::c_int
         == 0xf0 as ::core::ffi::c_int
     {
-        if (end.offset_from(p) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long {
+        if (end.c_offset_from(p) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long {
             *data = end;
             return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
         }
@@ -6006,7 +6007,7 @@ pub fn lxb_encoding_decode_valid_utf_8_single_reverse(
         } else if *p as ::core::ffi::c_int & 0xe0 as ::core::ffi::c_int
             == 0xc0 as ::core::ffi::c_int
         {
-            if ((*end).offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
+            if ((*end).c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
             {
                 *end = p;
                 return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int
@@ -6026,7 +6027,7 @@ pub fn lxb_encoding_decode_valid_utf_8_single_reverse(
         } else if *p as ::core::ffi::c_int & 0xf0 as ::core::ffi::c_int
             == 0xe0 as ::core::ffi::c_int
         {
-            if ((*end).offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long
+            if ((*end).c_offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long
             {
                 *end = p;
                 return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int
@@ -6052,7 +6053,7 @@ pub fn lxb_encoding_decode_valid_utf_8_single_reverse(
         } else if *p as ::core::ffi::c_int & 0xf8 as ::core::ffi::c_int
             == 0xf0 as ::core::ffi::c_int
         {
-            if ((*end).offset_from(p) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long
+            if ((*end).c_offset_from(p) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long
             {
                 *end = p;
                 return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int
@@ -6081,7 +6082,7 @@ pub fn lxb_encoding_decode_valid_utf_8_single_reverse(
                             as ::core::ffi::c_int) as lxb_codepoint_t;
             *end = p;
             return cp;
-        } else if (*end).offset_from(p) as ::core::ffi::c_long
+        } else if (*end).c_offset_from(p) as ::core::ffi::c_long
             >= 4 as ::core::ffi::c_long
         {
             break;

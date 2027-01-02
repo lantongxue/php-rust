@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_css_rule::lxb_css_rule_declaration_list_destroy;
 use crate::ext_lexbor_css_rule::lxb_css_rule_list_destroy;
 use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_at_rule_push;
@@ -480,7 +481,7 @@ pub extern "C" fn lxb_css_syntax_stack_expand(
     let mut p: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
-    cur_len = (*parser).rules.offset_from((*parser).rules_begin) as ::core::ffi::c_long
+    cur_len = (*parser).rules.c_offset_from((*parser).rules_begin) as ::core::ffi::c_long
         as size_t;
     length = cur_len.wrapping_add(count).wrapping_add(1024 as size_t);
     size = length
@@ -584,7 +585,7 @@ pub fn lxb_css_syntax_string_serialize(
                             "non-null function pointer",
                         )(
                         data as *mut lxb_char_t,
-                        p.offset_from(data) as ::core::ffi::c_long as size_t,
+                        p.c_offset_from(data) as ::core::ffi::c_long as size_t,
                         ctx,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -604,7 +605,7 @@ pub fn lxb_css_syntax_string_serialize(
                             "non-null function pointer",
                         )(
                         data as *mut lxb_char_t,
-                        p.offset_from(data) as ::core::ffi::c_long as size_t,
+                        p.c_offset_from(data) as ::core::ffi::c_long as size_t,
                         ctx,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -624,7 +625,7 @@ pub fn lxb_css_syntax_string_serialize(
                             "non-null function pointer",
                         )(
                         data as *mut lxb_char_t,
-                        p.offset_from(data) as ::core::ffi::c_long as size_t,
+                        p.c_offset_from(data) as ::core::ffi::c_long as size_t,
                         ctx,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -686,7 +687,7 @@ pub fn lxb_css_syntax_string_serialize(
                 "non-null function pointer",
             )(
             data as *mut lxb_char_t,
-            p.offset_from(data) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(data) as ::core::ffi::c_long as size_t,
             ctx,
         );
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {

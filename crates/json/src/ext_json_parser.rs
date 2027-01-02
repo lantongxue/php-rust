@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_hash::_zend_fnew_array;
 use php_zend_core::zend_hash::_zend_fnew_array_0;
 use php_zend_core::zend_hash::zend_empty_array;
@@ -1084,7 +1085,7 @@ pub extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> ::core::
             <= yyssp
         {
             let mut yysize: ::core::ffi::c_long =
-                yyssp.offset_from(yyss) as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
+                yyssp.c_offset_from(yyss) as ::core::ffi::c_long + 1 as ::core::ffi::c_long;
             if YYMAXDEPTH as ::core::ffi::c_long <= yystacksize {
                 current_block = 1326330791909148776;
                 break;

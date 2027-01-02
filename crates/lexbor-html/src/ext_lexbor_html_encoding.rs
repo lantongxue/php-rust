@@ -7,6 +7,7 @@
     unused_mut
 )]
 
+use php_zend_helpers::OffsetFromExt as _;
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -120,7 +121,7 @@ fn lxb_html_encoding_tag_end(
     data = memchr(
         data as *const ::core::ffi::c_void,
         '>' as i32,
-        end.offset_from(data) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(data) as ::core::ffi::c_long as size_t,
     ) as *const lxb_char_t;
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return end;
@@ -185,7 +186,7 @@ pub extern "C" fn lxb_html_encoding_determine(
         data = memchr(
             data as *const ::core::ffi::c_void,
             '<' as i32,
-            end.offset_from(data) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(data) as ::core::ffi::c_long as size_t,
         ) as *const lxb_char_t;
         if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -326,7 +327,7 @@ fn lxb_html_encoding_meta(
             if php_zend_type_core::ptr_is_absent(name.is_null()) {
                 break 's_28;
             }
-            len = name_end.offset_from(name) as ::core::ffi::c_long as size_t;
+            len = name_end.c_offset_from(name) as ::core::ffi::c_long as size_t;
             if len < 7 as size_t {
                 continue 's_28;
             }
@@ -337,7 +338,7 @@ fn lxb_html_encoding_meta(
                 }
                 attr = lexbor_array_obj_get(&raw mut (*em).cache, i)
                     as *mut lxb_html_encoding_entry_t;
-                if (*attr).end.offset_from((*attr).name) as ::core::ffi::c_long as size_t
+                if (*attr).end.c_offset_from((*attr).name) as ::core::ffi::c_long as size_t
                     == len
                     && lexbor_str_data_ncasecmp((*attr).name, name, len)
                         as ::core::ffi::c_int != 0
@@ -369,7 +370,7 @@ fn lxb_html_encoding_meta(
             ) {
                 continue;
             }
-            if value_end.offset_from(value) as ::core::ffi::c_long as usize
+            if value_end.c_offset_from(value) as ::core::ffi::c_long as usize
                 == (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
                     .wrapping_sub(1 as usize)
                 && lexbor_str_data_ncasecmp(

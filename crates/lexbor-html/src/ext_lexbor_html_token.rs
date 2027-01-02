@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_dobject_free, lexbor_str_append, lexbor_str_init, lxb_dom_attr_data_by_local_name};
 use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_create;
@@ -233,7 +234,7 @@ pub extern "C" fn lxb_html_token_make_text(
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
     unsafe {
-    let mut len: size_t = (*token).text_end.offset_from((*token).text_start)
+    let mut len: size_t = (*token).text_end.c_offset_from((*token).text_start)
         as ::core::ffi::c_long as size_t;
     lexbor_str_init(str, mraw, len);
     if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
@@ -260,7 +261,7 @@ pub extern "C" fn lxb_html_token_make_text_drop_null(
     let mut c: lxb_char_t = 0;
     let mut data: *const lxb_char_t = (*token).text_start;
     let mut end: *const lxb_char_t = (*token).text_end;
-    let mut len: size_t = (end.offset_from(data) as ::core::ffi::c_long as size_t)
+    let mut len: size_t = (end.c_offset_from(data) as ::core::ffi::c_long as size_t)
         .wrapping_sub((*token).null_count);
     lexbor_str_init(str, mraw, len);
     if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
@@ -293,7 +294,7 @@ pub extern "C" fn lxb_html_token_make_text_replace_null(
     let mut c: lxb_char_t = 0;
     let mut data: *const lxb_char_t = (*token).text_start;
     let mut end: *const lxb_char_t = (*token).text_end;
-    let mut len: size_t = (end.offset_from(data) as ::core::ffi::c_long as size_t)
+    let mut len: size_t = (end.c_offset_from(data) as ::core::ffi::c_long as size_t)
         .wrapping_add((*token).null_count.wrapping_mul(*rep_len as size_t))
         .wrapping_sub((*token).null_count);
     lexbor_str_init(str, mraw, len);
@@ -338,7 +339,7 @@ pub extern "C" fn lxb_html_token_data_skip_ws_begin(
                 (*token).begin = (*token)
                     .begin
                     .wrapping_offset(
-                        data.offset_from((*token).text_start) as ::core::ffi::c_long
+                        data.c_offset_from((*token).text_start) as ::core::ffi::c_long
                             as isize,
                     );
                 (*token).text_start = data;
@@ -349,7 +350,7 @@ pub extern "C" fn lxb_html_token_data_skip_ws_begin(
     }
     (*token).begin = (*token)
         .begin
-        .wrapping_offset(data.offset_from((*token).text_start) as ::core::ffi::c_long as isize);
+        .wrapping_offset(data.c_offset_from((*token).text_start) as ::core::ffi::c_long as isize);
     (*token).text_start = data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }

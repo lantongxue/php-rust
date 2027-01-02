@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_free;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
@@ -1631,7 +1632,7 @@ fn lxb_css_selector_serialize_escape_write(
                 status = cb
                     .expect(
                         "non-null function pointer",
-                    )(begin, p.offset_from(begin) as ::core::ffi::c_long as size_t, ctx);
+                    )(begin, p.c_offset_from(begin) as ::core::ffi::c_long as size_t, ctx);
                 if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     return status;
                 }
@@ -1656,7 +1657,7 @@ fn lxb_css_selector_serialize_escape_write(
         status = cb
             .expect(
                 "non-null function pointer",
-            )(begin, p.offset_from(begin) as ::core::ffi::c_long as size_t, ctx);
+            )(begin, p.c_offset_from(begin) as ::core::ffi::c_long as size_t, ctx);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return status;
         }

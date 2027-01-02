@@ -1018,7 +1018,7 @@ pub fn zim_IntlBreakIterator_getLocale(
             // ICU C++ Locale name for root is "" (ubrk C API
             // returns "root"); measured on oracle.
             if libc_strlen(locale) == 4
-                && ::core::slice::from_raw_parts(locale as *const u8, 4) == b"root"
+                && php_zend_helpers::c_slice(locale as *const u8, 4) == b"root"
             {
                 retval_empty_string(return_value);
             } else {
@@ -1560,7 +1560,7 @@ fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
     let text = (*bio).text.value.str_0;
     let s = zstr_val(text);
     let res = zend_string_alloc((next - cur) as usize, false);
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         s.add(cur as usize),
         zstr_val(res),
         (next - cur) as usize,

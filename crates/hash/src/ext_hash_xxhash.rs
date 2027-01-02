@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_hash_hash::php_hash_unserialize_spec;
 use crate::ext_hash_hash::php_hash_serialize;
 use crate::ext_hash_hash::php_hash_unserialize;
@@ -398,7 +399,7 @@ pub fn PHP_XXH32Update(
         let input: &[u8] = if php_zend_type_core::value_is_zero(len) {
             &[]
         } else {
-            ::core::slice::from_raw_parts(in_0, len)
+            php_zend_helpers::c_slice(in_0, len)
         };
         (*ctx).s.update(input);
     }
@@ -409,7 +410,7 @@ pub fn PHP_XXH32Final(
     mut ctx: *mut PHP_XXH32_CTX,
 ) {
     unsafe {
-    ::core::ptr::copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 4);
+    php_zend_helpers::c_copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 4);
     }
 }
 pub fn PHP_XXH32Copy(
@@ -537,7 +538,7 @@ pub fn PHP_XXH64Update(
         let input: &[u8] = if php_zend_type_core::value_is_zero(len) {
             &[]
         } else {
-            ::core::slice::from_raw_parts(in_0, len)
+            php_zend_helpers::c_slice(in_0, len)
         };
         (*ctx).s.update(input);
     }
@@ -548,7 +549,7 @@ pub fn PHP_XXH64Final(
     mut ctx: *mut PHP_XXH64_CTX,
 ) {
     unsafe {
-    ::core::ptr::copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 8);
+    php_zend_helpers::c_copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 8);
     }
 }
 pub fn PHP_XXH64Copy(
@@ -749,7 +750,7 @@ pub fn PHP_XXH3_64_Final(
     mut ctx: *mut PHP_XXH3_64_CTX,
 ) {
     unsafe {
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         XXH_INLINE_XXH3_64bits_digest(&raw mut (*ctx).s).to_be_bytes().as_ptr(),
         digest,
         8,
@@ -2041,14 +2042,14 @@ fn XXH3_update(
         );
         (*state).bufferedSize = 0 as XXH32_hash_t;
     }
-    if bEnd.offset_from(input) as ::core::ffi::c_long as size_t
+    if bEnd.c_offset_from(input) as ::core::ffi::c_long as size_t
         > (*state)
             .nbStripesPerBlock
             .wrapping_mul(XXH_STRIPE_LEN as size_t)
     {
         let mut nbStripes: size_t = (bEnd
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(input) as ::core::ffi::c_long
+            .c_offset_from(input) as ::core::ffi::c_long
             as size_t)
             .wrapping_div(XXH_STRIPE_LEN as size_t);
         let nbStripesToEnd: size_t = (*state)
@@ -2101,7 +2102,7 @@ fn XXH3_update(
             input.offset(-(XXH_STRIPE_LEN as isize)) as *const ::core::ffi::c_void,
             XXH_STRIPE_LEN as size_t,
         );
-    } else if bEnd.offset_from(input) as ::core::ffi::c_long
+    } else if bEnd.c_offset_from(input) as ::core::ffi::c_long
         > XXH3_INTERNALBUFFER_SIZE as ::core::ffi::c_long
     {
         let limit: *const xxh_u8 = bEnd.offset(-(XXH3_INTERNALBUFFER_SIZE as isize));
@@ -2133,9 +2134,9 @@ fn XXH3_update(
     XXH_memcpy(
         &raw mut (*state).buffer as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         input as *const ::core::ffi::c_void,
-        bEnd.offset_from(input) as ::core::ffi::c_long as size_t,
+        bEnd.c_offset_from(input) as ::core::ffi::c_long as size_t,
     );
-    (*state).bufferedSize = bEnd.offset_from(input) as ::core::ffi::c_long as XXH32_hash_t;
+    (*state).bufferedSize = bEnd.c_offset_from(input) as ::core::ffi::c_long as XXH32_hash_t;
     return XXH_NAMESPACEXXH_OK;
     }
 }

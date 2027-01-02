@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::main_streams::php_stream_locate_url_wrapper;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -596,7 +597,7 @@ pub fn php_check_specific_open_basedir(
         if php_zend_type_core::ptr_is_absent(path_file.is_null()) {
             return -(1 as ::core::ffi::c_int);
         } else {
-            path_len = (path_file.offset_from(&raw mut path_tmp as *mut ::core::ffi::c_char)
+            path_len = (path_file.c_offset_from(&raw mut path_tmp as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 + 1 as ::core::ffi::c_long) as size_t;
             path_tmp[path_len.wrapping_sub(1 as size_t) as usize] =
@@ -800,7 +801,7 @@ pub fn php_fopen_primary_script(
         );
         if php_zend_type_core::ptr_is_present(s.is_null()) {
             let mut user: [::core::ffi::c_char; 32] = [0; 32];
-            length = s.offset_from(path_info.offset(2 as ::core::ffi::c_int as isize))
+            length = s.c_offset_from(path_info.offset(2 as ::core::ffi::c_int as isize))
                 as ::core::ffi::c_long as size_t;
             if length
                 > (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize)
@@ -964,7 +965,7 @@ pub fn php_resolve_path(
         p = p.offset(1);
     }
     if *p as ::core::ffi::c_int == ':' as i32
-        && p.offset_from(filename) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && p.c_offset_from(filename) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
         && *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
     {
@@ -1005,7 +1006,7 @@ pub fn php_resolve_path(
             p = p.offset(1);
         }
         if *p as ::core::ffi::c_int == ':' as i32
-            && p.offset_from(ptr) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+            && p.c_offset_from(ptr) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
             && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
             && *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
         {
@@ -1021,8 +1022,8 @@ pub fn php_resolve_path(
         end = strchr(p, DEFAULT_DIR_SEPARATOR);
         if php_zend_type_core::ptr_is_present(end.is_null()) {
             if filename_length > (MAXPATHLEN - 2 as ::core::ffi::c_int) as size_t
-                || end.offset_from(ptr) as ::core::ffi::c_long > MAXPATHLEN as ::core::ffi::c_long
-                || ((end.offset_from(ptr) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                || end.c_offset_from(ptr) as ::core::ffi::c_long > MAXPATHLEN as ::core::ffi::c_long
+                || ((end.c_offset_from(ptr) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t)
                     .wrapping_add(filename_length)
                     .wrapping_add(1 as size_t)
@@ -1034,13 +1035,13 @@ pub fn php_resolve_path(
                 memcpy(
                     &raw mut trypath as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
                     ptr as *const ::core::ffi::c_void,
-                    end.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                    end.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                 );
-                trypath[end.offset_from(ptr) as ::core::ffi::c_long as usize] =
+                trypath[end.c_offset_from(ptr) as ::core::ffi::c_long as usize] =
                     '/' as i32 as ::core::ffi::c_char;
                 memcpy(
                     (&raw mut trypath as *mut ::core::ffi::c_char)
-                        .offset(end.offset_from(ptr) as ::core::ffi::c_long as isize)
+                        .offset(end.c_offset_from(ptr) as ::core::ffi::c_long as isize)
                         .offset(1 as ::core::ffi::c_int as isize)
                         as *mut ::core::ffi::c_void,
                     filename as *const ::core::ffi::c_void,
@@ -1193,7 +1194,7 @@ pub fn php_resolve_path(
                 p = p.offset(1);
             }
             if *p as ::core::ffi::c_int == ':' as i32
-                && p.offset_from(&raw mut trypath as *mut ::core::ffi::c_char)
+                && p.c_offset_from(&raw mut trypath as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     > 1 as ::core::ffi::c_long
                 && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32

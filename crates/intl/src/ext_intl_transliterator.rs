@@ -748,7 +748,7 @@ pub fn zif_transliterator_transliterate(
     let mut uresult_len: i32;
     loop {
         let mut temp_limit: i32 = if limit == -1 { ustr_len } else { limit as i32 };
-        ::core::ptr::copy_nonoverlapping(ustr, uresult, ustr_len as usize);
+        php_zend_helpers::c_copy_nonoverlapping(ustr, uresult, ustr_len as usize);
         uresult_len = ustr_len;
         utrans_transUChars(
             (*to).handle as *const UTransliterator,
@@ -1162,7 +1162,7 @@ pub fn transliterator_register_Transliterator_class() {
     (*Transliterator_ce_ptr.get()).create_object = Some(transliterator_object_create);
     (*Transliterator_ce_ptr.get()).default_object_handlers =
         (Transliterator_handlers.as_ptr() as *const _) as *const ::core::ffi::c_void;
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
         Transliterator_handlers.as_ptr(),
         1,

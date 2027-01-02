@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_end;
 use php_zend_helpers::sys::{memchr, memcpy};
@@ -1309,7 +1310,7 @@ fn lxb_dom_node_prepare_by_attr(
     prefix_end = memchr(qname as *const ::core::ffi::c_void, ':' as i32, qlen)
         as *const lxb_char_t;
     if php_zend_type_core::ptr_is_present(prefix_end.is_null()) {
-        length = prefix_end.offset_from(qname) as ::core::ffi::c_long as size_t;
+        length = prefix_end.c_offset_from(qname) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::value_is_zero(length) {
             return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
         }
@@ -1351,7 +1352,7 @@ fn lxb_dom_node_prepare_by(
     prefix_end = memchr(qname as *const ::core::ffi::c_void, ':' as i32, qlen)
         as *const lxb_char_t;
     if php_zend_type_core::ptr_is_present(prefix_end.is_null()) {
-        length = prefix_end.offset_from(qname) as ::core::ffi::c_long as size_t;
+        length = prefix_end.c_offset_from(qname) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::value_is_zero(length) {
             return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
         }
@@ -1591,7 +1592,7 @@ fn lxb_dom_node_by_class_name_cb(
             || *data as ::core::ffi::c_int == '\r' as i32
         {
             if pos != data
-                && data.offset_from(pos) as ::core::ffi::c_long as size_t
+                && data.c_offset_from(pos) as ::core::ffi::c_long as size_t
                     == (*cb_ctx).value_length
             {
                 if (*doc).compat_mode as ::core::ffi::c_uint
@@ -1623,7 +1624,7 @@ fn lxb_dom_node_by_class_name_cb(
                     return LEXBOR_ACTION_OK;
                 }
             }
-            if (end.offset_from(data) as ::core::ffi::c_long as size_t)
+            if (end.c_offset_from(data) as ::core::ffi::c_long as size_t)
                 < (*cb_ctx).value_length
             {
                 return LEXBOR_ACTION_OK;
@@ -1632,7 +1633,7 @@ fn lxb_dom_node_by_class_name_cb(
         }
         data = data.offset(1);
     }
-    if end.offset_from(pos) as ::core::ffi::c_long as size_t == (*cb_ctx).value_length {
+    if end.c_offset_from(pos) as ::core::ffi::c_long as size_t == (*cb_ctx).value_length {
         if (*doc).compat_mode as ::core::ffi::c_uint
             == LXB_DOM_DOCUMENT_CMODE_QUIRKS as ::core::ffi::c_int as ::core::ffi::c_uint
         {

@@ -8,6 +8,7 @@
 // dispatch through the resolved toUCallback/fromUCallback
 // method caches, exactly like zend_call_known_fcc upstream.
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 use crate::ext_intl_stage4_common::*;
@@ -245,7 +246,7 @@ fn append_to_unicode_target(
             if lval > 0xFFFF {
                 if check_limits(
                     objval,
-                    (*args).target_limit.offset_from((*args).target) as i64,
+                    (*args).target_limit.c_offset_from((*args).target) as i64,
                     2,
                 ) {
                     *(*args).target = (((lval - 0x10000) >> 10) | 0xD800) as u16;
@@ -257,7 +258,7 @@ fn append_to_unicode_target(
             }
             if check_limits(
                 objval,
-                (*args).target_limit.offset_from((*args).target) as i64,
+                (*args).target_limit.c_offset_from((*args).target) as i64,
                 1,
             ) {
                 *(*args).target = lval as u16;
@@ -270,7 +271,7 @@ fn append_to_unicode_target(
             while i != bytes.len()
                 && check_limits(
                     objval,
-                    (*args).target_limit.offset_from((*args).target) as i64,
+                    (*args).target_limit.c_offset_from((*args).target) as i64,
                     1,
                 )
             {
@@ -367,7 +368,7 @@ fn to_u_callback(
     }; 4];
     retval_long(&mut zargs[0], reason as i64);
     if php_zend_type_core::ptr_is_present((*args).source.is_null()) {
-        let len = (*args).source_limit.offset_from((*args).source) as usize;
+        let len = (*args).source_limit.c_offset_from((*args).source) as usize;
         retval_stringl(&raw mut zargs[1], (*args).source, len);
     } else {
         retval_empty_string(&raw mut zargs[1]);
@@ -405,7 +406,7 @@ fn append_from_unicode_target(
         IS_LONG => {
             if check_limits(
                 objval,
-                (*args).target_limit.offset_from((*args).target) as i64,
+                (*args).target_limit.c_offset_from((*args).target) as i64,
                 1,
             ) {
                 *(*args).target = (*val).value.lval as ::core::ffi::c_char;
@@ -416,10 +417,10 @@ fn append_from_unicode_target(
             let bytes = zstr_bytes((*val).value.str_0);
             if check_limits(
                 objval,
-                (*args).target_limit.offset_from((*args).target) as i64,
+                (*args).target_limit.c_offset_from((*args).target) as i64,
                 bytes.len() as i64,
             ) {
-                ::core::ptr::copy_nonoverlapping(
+                php_zend_helpers::c_copy_nonoverlapping(
                     bytes.as_ptr(),
                     (*args).target as *mut u8,
                     bytes.len(),

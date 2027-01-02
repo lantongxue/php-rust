@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_API::add_assoc_stringl_ex;
 use php_zend_core::zend_alloc::__zend_malloc;
@@ -1017,7 +1018,7 @@ fn php_iconv_output_handler(
                 mimetype = (*sapi_globals.as_ptr()).sapi_headers.mimetype;
             } else {
                 mimetype = (*sapi_globals.as_ptr()).sapi_headers.mimetype;
-                mimetype_len = s.offset_from((*sapi_globals.as_ptr()).sapi_headers.mimetype)
+                mimetype_len = s.c_offset_from((*sapi_globals.as_ptr()).sapi_headers.mimetype)
                     as ::core::ffi::c_long as ::core::ffi::c_int;
             }
         } else if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).sapi_headers.send_default_content_type) {
@@ -1049,7 +1050,7 @@ fn php_iconv_output_handler(
                         strlen(mimetype) as ::core::ffi::c_int
                     },
                     mimetype,
-                    p.offset_from(get_output_encoding()) as ::core::ffi::c_long
+                    p.c_offset_from(get_output_encoding()) as ::core::ffi::c_long
                         as ::core::ffi::c_int,
                     get_output_encoding(),
                 );
@@ -1213,7 +1214,7 @@ fn _php_iconv_appendc(
 }
 fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
     unsafe {
-    return crate::iconv_core::check_ignore(::core::slice::from_raw_parts(
+    return crate::iconv_core::check_ignore(php_zend_helpers::c_slice(
         charset as *const u8,
         strlen(charset),
     ));
@@ -1802,7 +1803,7 @@ fn _php_iconv_strpos(
                 i = 0 as size_t;
                 j = GENERIC_SUPERSET_NBYTES as size_t;
                 lim = ndl_buf_p
-                    .offset_from(&raw mut (*ndl_buf).val as *mut ::core::ffi::c_char)
+                    .c_offset_from(&raw mut (*ndl_buf).val as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as size_t;
                 while j < lim {
                     if memcmp(
@@ -2696,7 +2697,7 @@ fn _php_iconv_mime_decode(
                                 encoded_word,
                                 p1
                                     .offset(1 as ::core::ffi::c_int as isize)
-                                    .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                    .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                 cd_pl,
                             );
                             if err as ::core::ffi::c_uint
@@ -2745,7 +2746,7 @@ fn _php_iconv_mime_decode(
                                     csname,
                                     p1
                                         .offset(1 as ::core::ffi::c_int as isize)
-                                        .offset_from(csname) as ::core::ffi::c_long as size_t,
+                                        .c_offset_from(csname) as ::core::ffi::c_long as size_t,
                                     cd_pl,
                                 );
                                 if err as ::core::ffi::c_uint
@@ -2777,7 +2778,7 @@ fn _php_iconv_mime_decode(
                                         current_block = 3760002206039831082;
                                         break;
                                     } else {
-                                        csname_len = p1.offset_from(csname) as ::core::ffi::c_long
+                                        csname_len = p1.c_offset_from(csname) as ::core::ffi::c_long
                                             as size_t;
                                         if csname_len
                                             > (::core::mem::size_of::<[::core::ffi::c_char; 80]>()
@@ -2790,7 +2791,7 @@ fn _php_iconv_mime_decode(
                                                     encoded_word,
                                                     p1
                                                         .offset(1 as ::core::ffi::c_int as isize)
-                                                        .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                                        .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                                     cd_pl,
                                                 );
                                                 if err as ::core::ffi::c_uint
@@ -2853,7 +2854,7 @@ fn _php_iconv_mime_decode(
                                                         encoded_word,
                                                         p1
                                                             .offset(1 as ::core::ffi::c_int as isize)
-                                                            .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                                            .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                                         cd_pl,
                                                     );
                                                     if err as ::core::ffi::c_uint
@@ -2900,7 +2901,7 @@ fn _php_iconv_mime_decode(
                                         encoded_word,
                                         p1
                                             .offset(1 as ::core::ffi::c_int as isize)
-                                            .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                            .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                         cd_pl,
                                     );
                                     if err as ::core::ffi::c_uint
@@ -2933,7 +2934,7 @@ fn _php_iconv_mime_decode(
                                     encoded_word,
                                     p1
                                         .offset(1 as ::core::ffi::c_int as isize)
-                                        .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                        .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                     cd_pl,
                                 );
                                 if err as ::core::ffi::c_uint
@@ -2962,7 +2963,7 @@ fn _php_iconv_mime_decode(
                     }
                     5 => {
                         if *p1 as ::core::ffi::c_int == '?' as i32 {
-                            encoded_text_len = p1.offset_from(encoded_text)
+                            encoded_text_len = p1.c_offset_from(encoded_text)
                                 as ::core::ffi::c_long as size_t;
                             scan_stat = 6 as ::core::ffi::c_uint;
                         }
@@ -3009,7 +3010,7 @@ fn _php_iconv_mime_decode(
                                     encoded_word,
                                     p1
                                         .offset(1 as ::core::ffi::c_int as isize)
-                                        .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                        .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                     cd_pl,
                                 );
                                 if err as ::core::ffi::c_uint
@@ -3063,7 +3064,7 @@ fn _php_iconv_mime_decode(
                                     _php_iconv_appendl(
                                         pretval,
                                         spaces,
-                                        p1.offset_from(spaces) as ::core::ffi::c_long as size_t,
+                                        p1.c_offset_from(spaces) as ::core::ffi::c_long as size_t,
                                         cd_pl,
                                     );
                                     spaces = ::core::ptr::null::<::core::ffi::c_char>();
@@ -3077,7 +3078,7 @@ fn _php_iconv_mime_decode(
                                     _php_iconv_appendl(
                                         pretval,
                                         spaces,
-                                        p1.offset_from(spaces) as ::core::ffi::c_long as size_t,
+                                        p1.c_offset_from(spaces) as ::core::ffi::c_long as size_t,
                                         cd_pl,
                                     );
                                     spaces = ::core::ptr::null::<::core::ffi::c_char>();
@@ -3148,7 +3149,7 @@ fn _php_iconv_mime_decode(
                                             encoded_word,
                                             p1
                                                 .offset(1 as ::core::ffi::c_int as isize)
-                                                .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                                .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                             cd_pl,
                                         );
                                         if err as ::core::ffi::c_uint
@@ -3199,7 +3200,7 @@ fn _php_iconv_mime_decode(
                                             encoded_word,
                                             p1
                                                 .offset(1 as ::core::ffi::c_int as isize)
-                                                .offset_from(encoded_word) as ::core::ffi::c_long as size_t,
+                                                .c_offset_from(encoded_word) as ::core::ffi::c_long as size_t,
                                             cd_pl,
                                         );
                                         if err as ::core::ffi::c_uint
@@ -3253,7 +3254,7 @@ fn _php_iconv_mime_decode(
                                         err = _php_iconv_appendl(
                                             pretval,
                                             encoded_word,
-                                            p1.offset_from(encoded_word) as ::core::ffi::c_long
+                                            p1.c_offset_from(encoded_word) as ::core::ffi::c_long
                                                 as size_t,
                                             cd_pl,
                                         );
@@ -4082,7 +4083,7 @@ pub fn zif_iconv_mime_decode_headers(
                     header_name = &raw mut (*decoded_header.s).val
                         as *mut ::core::ffi::c_char;
                     header_name_len = p
-                        .offset_from(
+                        .c_offset_from(
                             &raw mut (*decoded_header.s).val as *mut ::core::ffi::c_char,
                         ) as ::core::ffi::c_long as size_t;
                     loop {
@@ -4097,7 +4098,7 @@ pub fn zif_iconv_mime_decode_headers(
                         }
                     }
                     header_value = p;
-                    header_value_len = limit.offset_from(p) as ::core::ffi::c_long
+                    header_value_len = limit.c_offset_from(p) as ::core::ffi::c_long
                         as size_t;
                     break;
                 } else {
@@ -4152,7 +4153,7 @@ pub fn zif_iconv_mime_decode_headers(
             }
             enc_str_len_tmp = enc_str_len_tmp
                 .wrapping_sub(
-                    next_pos.offset_from(enc_str_tmp) as ::core::ffi::c_long as size_t,
+                    next_pos.c_offset_from(enc_str_tmp) as ::core::ffi::c_long as size_t,
                 );
             enc_str_tmp = next_pos as *mut ::core::ffi::c_char;
             smart_str_free(&raw mut decoded_header);
@@ -4266,14 +4267,14 @@ pub fn zif_iconv_set_encoding(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 1
+    if crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 1
     {
         name = zend_string_init(
             b"iconv.input_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"iconv.input_encoding\0" as *const u8 as *const ::core::ffi::c_char),
             false,
         ) as *mut zend_string;
-    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 2
+    } else if crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 2
     {
         name = zend_string_init(
             b"iconv.output_encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4282,7 +4283,7 @@ pub fn zif_iconv_set_encoding(
             ),
             false,
         ) as *mut zend_string;
-    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 3
+    } else if crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 3
     {
         name = zend_string_init(
             b"iconv.internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4321,7 +4322,7 @@ pub fn zif_iconv_get_encoding(
         return;
     }
     if php_zend_type_core::ptr_is_absent(type_0.is_null())
-        || crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 0
+        || crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 0
     {
         let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -4350,7 +4351,7 @@ pub fn zif_iconv_get_encoding(
             b"internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             get_internal_encoding(),
         );
-    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 1
+    } else if crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 1
     {
         let mut _s: *const ::core::ffi::c_char = get_input_encoding();
         let mut __z_0: *mut zval = return_value;
@@ -4361,7 +4362,7 @@ pub fn zif_iconv_get_encoding(
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 2
+    } else if crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 2
     {
         let mut _s_0: *const ::core::ffi::c_char = get_output_encoding();
         let mut __z_1: *mut zval = return_value;
@@ -4372,7 +4373,7 @@ pub fn zif_iconv_get_encoding(
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
-    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 3
+    } else if crate::iconv_core::encoding_kind(php_zend_helpers::c_slice(&raw const (*type_0).val as *const u8, (*type_0).len)) == 3
     {
         let mut _s_1: *const ::core::ffi::c_char = get_internal_encoding();
         let mut __z_2: *mut zval = return_value;
@@ -4883,7 +4884,7 @@ fn php_iconv_stream_filter_append_bucket(
                             }) as *mut ::core::ffi::c_char;
                             pd = new_out_buf
                                 .offset(
-                                    pd.offset_from(out_buf) as ::core::ffi::c_long as isize,
+                                    pd.c_offset_from(out_buf) as ::core::ffi::c_long as isize,
                                 );
                             ocnt = ocnt
                                 .wrapping_add(new_out_buf_size.wrapping_sub(out_buf_size));
@@ -5114,7 +5115,7 @@ fn php_iconv_stream_filter_append_bucket(
                                     }) as *mut ::core::ffi::c_char;
                                     pd = new_out_buf_0
                                         .offset(
-                                            pd.offset_from(out_buf) as ::core::ffi::c_long as isize,
+                                            pd.c_offset_from(out_buf) as ::core::ffi::c_long as isize,
                                         );
                                     ocnt = ocnt
                                         .wrapping_add(
@@ -5301,7 +5302,7 @@ fn php_iconv_stream_filter_factory_create(
     if php_zend_type_core::ptr_is_absent(to_charset.is_null()) {
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
-    from_charset_len = to_charset.offset_from(from_charset) as ::core::ffi::c_long
+    from_charset_len = to_charset.c_offset_from(from_charset) as ::core::ffi::c_long
         as size_t;
     to_charset = to_charset.offset(1);
     to_charset_len = strlen(to_charset);

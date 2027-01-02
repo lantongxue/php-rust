@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_mraw_alloc, lexbor_str_data_ncasecmp, lexbor_str_data_ncasecmp_first, lxb_dom_attr_data_by_id, lxb_dom_attr_local_name_append, lxb_html_token_attr_append, lxb_html_tokenizer_attr_last_duplicate, lxb_html_tokenizer_error_add, lxb_html_tokenizer_state_data_before, lxb_html_tokenizer_validate_close_tag};
 use crate::ext_lexbor_html_token::lxb_html_token_attr_delete;
@@ -644,7 +645,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_name(
                 data_0 = lxb_dom_attr_local_name_append(
                     (*tkz).attrs,
                     (*tkz).start,
-                    (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
+                    (*tkz).pos.c_offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
                 if php_zend_type_core::ptr_is_absent(data_0.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
@@ -673,7 +674,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_name(
                 data_1 = lxb_dom_attr_local_name_append(
                     (*tkz).attrs,
                     (*tkz).start,
-                    (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
+                    (*tkz).pos.c_offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
                 if php_zend_type_core::ptr_is_absent(data_1.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
@@ -728,7 +729,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_name(
                     data_2 = lxb_dom_attr_local_name_append(
                         (*tkz).attrs,
                         (*tkz).start,
-                        (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long
+                        (*tkz).pos.c_offset_from((*tkz).start) as ::core::ffi::c_long
                             as size_t,
                     );
                     if php_zend_type_core::ptr_is_absent(data_2.is_null()) {
@@ -997,7 +998,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_after_name_public(
     pos = lexbor_str_data_ncasecmp_first(
         (*tkz).markup,
         data,
-        end.offset_from(data) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(data) as ::core::ffi::c_long as size_t,
     );
     if php_zend_type_core::ptr_is_absent(pos.is_null()) {
         lxb_html_token_attr_delete(
@@ -1019,7 +1020,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_after_name_public(
     }
     if *pos as ::core::ffi::c_int == '\0' as i32 {
         pos = data
-            .offset(pos.offset_from((*tkz).markup) as ::core::ffi::c_long as isize);
+            .offset(pos.c_offset_from((*tkz).markup) as ::core::ffi::c_long as isize);
         (*(*(*tkz).token).attr_last).name_end = pos;
         attr_data = lxb_dom_attr_data_by_id(
             (*tkz).attrs,
@@ -1053,7 +1054,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_after_name_system(
     pos = lexbor_str_data_ncasecmp_first(
         (*tkz).markup,
         data,
-        end.offset_from(data) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(data) as ::core::ffi::c_long as size_t,
     );
     if php_zend_type_core::ptr_is_absent(pos.is_null()) {
         lxb_html_token_attr_delete(
@@ -1075,7 +1076,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_after_name_system(
     }
     if *pos as ::core::ffi::c_int == '\0' as i32 {
         pos = data
-            .offset(pos.offset_from((*tkz).markup) as ::core::ffi::c_long as isize);
+            .offset(pos.c_offset_from((*tkz).markup) as ::core::ffi::c_long as isize);
         (*(*(*tkz).token).attr_last).name_end = pos;
         attr_data = lxb_dom_attr_data_by_id(
             (*tkz).attrs,
@@ -1367,7 +1368,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_double_quoted(
                     return end;
                 }
                 let mut attr: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -1407,7 +1408,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_double_quoted(
                     return end;
                 }
                 let mut attr_0: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr_0).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr_0).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr_0).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -1504,7 +1505,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_double_quoted(
                         |= LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int;
                     let mut attr_1: *mut lxb_html_token_attr_t = (*(*tkz).token)
                         .attr_last;
-                    (*attr_1).value_size = (*tkz).pos.offset_from((*tkz).start)
+                    (*attr_1).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                         as ::core::ffi::c_long as size_t;
                     (*attr_1).value = lexbor_mraw_alloc(
                         (*tkz).attrs_mraw,
@@ -1598,7 +1599,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_single_quoted(
                     return end;
                 }
                 let mut attr: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -1638,7 +1639,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_single_quoted(
                     return end;
                 }
                 let mut attr_0: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr_0).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr_0).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr_0).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -1735,7 +1736,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_single_quoted(
                         |= LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int;
                     let mut attr_1: *mut lxb_html_token_attr_t = (*(*tkz).token)
                         .attr_last;
-                    (*attr_1).value_size = (*tkz).pos.offset_from((*tkz).start)
+                    (*attr_1).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                         as ::core::ffi::c_long as size_t;
                     (*attr_1).value = lexbor_mraw_alloc(
                         (*tkz).attrs_mraw,
@@ -2341,7 +2342,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_double_quoted(
                     return end;
                 }
                 let mut attr: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -2381,7 +2382,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_double_quoted(
                     return end;
                 }
                 let mut attr_0: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr_0).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr_0).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr_0).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -2478,7 +2479,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_double_quoted(
                         |= LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int;
                     let mut attr_1: *mut lxb_html_token_attr_t = (*(*tkz).token)
                         .attr_last;
-                    (*attr_1).value_size = (*tkz).pos.offset_from((*tkz).start)
+                    (*attr_1).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                         as ::core::ffi::c_long as size_t;
                     (*attr_1).value = lexbor_mraw_alloc(
                         (*tkz).attrs_mraw,
@@ -2572,7 +2573,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_single_quoted(
                     return end;
                 }
                 let mut attr: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -2612,7 +2613,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_single_quoted(
                     return end;
                 }
                 let mut attr_0: *mut lxb_html_token_attr_t = (*(*tkz).token).attr_last;
-                (*attr_0).value_size = (*tkz).pos.offset_from((*tkz).start)
+                (*attr_0).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                     as ::core::ffi::c_long as size_t;
                 (*attr_0).value = lexbor_mraw_alloc(
                     (*tkz).attrs_mraw,
@@ -2709,7 +2710,7 @@ extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_single_quoted(
                         |= LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int;
                     let mut attr_1: *mut lxb_html_token_attr_t = (*(*tkz).token)
                         .attr_last;
-                    (*attr_1).value_size = (*tkz).pos.offset_from((*tkz).start)
+                    (*attr_1).value_size = (*tkz).pos.c_offset_from((*tkz).start)
                         as ::core::ffi::c_long as size_t;
                     (*attr_1).value = lexbor_mraw_alloc(
                         (*tkz).attrs_mraw,

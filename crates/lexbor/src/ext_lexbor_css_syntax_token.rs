@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_free;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_alloc;
@@ -662,7 +663,7 @@ pub fn lxb_css_syntax_token_serialize(
                             "non-null function pointer",
                         )(
                         ptr,
-                        begin.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                        begin.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                         ctx,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -695,7 +696,7 @@ pub fn lxb_css_syntax_token_serialize(
                                 "non-null function pointer",
                             )(
                             ptr,
-                            begin.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                            begin.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                             ctx,
                         );
                         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -723,7 +724,7 @@ pub fn lxb_css_syntax_token_serialize(
                 status = cb
                     .expect(
                         "non-null function pointer",
-                    )(ptr, begin.offset_from(ptr) as ::core::ffi::c_long as size_t, ctx);
+                    )(ptr, begin.c_offset_from(ptr) as ::core::ffi::c_long as size_t, ctx);
                 if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     return status;
                 }

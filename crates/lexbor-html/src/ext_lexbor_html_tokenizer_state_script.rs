@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_str_data_ncasecmp, lxb_html_tokenizer_attr_last_duplicate, lxb_html_tokenizer_error_add, lxb_html_tokenizer_state_data_before, lxb_html_tokenizer_validate_close_tag, lxb_tag_append_lower};
@@ -531,7 +532,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_end_tag_open(
         (*tkz).entity_start = (*tkz)
             .pos
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
+            .c_offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
         (*tkz).temp = data;
         (*tkz).state = Some(
             lxb_html_tokenizer_state_script_data_end_tag_name
@@ -582,7 +583,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -619,7 +620,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -656,7 +657,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -1181,7 +1182,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_escaped_less_than_sign(
         return data.offset(1 as ::core::ffi::c_int as isize);
     }
     if lexbor_str_res_alpha_character[*data as usize] != LEXBOR_STR_RES_SLIP as size_t {
-        (*tkz).entity_start = (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long
+        (*tkz).entity_start = (*tkz).pos.c_offset_from((*tkz).start) as ::core::ffi::c_long
             as uintptr_t;
         (*tkz).state = Some(
             lxb_html_tokenizer_state_script_data_double_escape_start
@@ -1207,7 +1208,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_escaped_end_tag_open(
         (*tkz).entity_start = (*tkz)
             .pos
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
+            .c_offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
         (*tkz).state = Some(
             lxb_html_tokenizer_state_script_data_escaped_end_tag_name
                ,
@@ -1257,7 +1258,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_escaped_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -1294,7 +1295,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_escaped_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -1331,7 +1332,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_escaped_end_tag_name(
                         .offset(2 as ::core::ffi::c_int as isize),
                     (*tkz)
                         .pos
-                        .offset_from(
+                        .c_offset_from(
                             ((*tkz).start.offset((*tkz).entity_start as isize)
                                 as *mut lxb_char_t)
                                 .offset(2 as ::core::ffi::c_int as isize),
@@ -1502,7 +1503,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_double_escape_start(
                 }
                 if (*tkz)
                     .pos
-                    .offset_from(
+                    .c_offset_from(
                         (*tkz).start.offset((*tkz).entity_start as isize)
                             as *mut lxb_char_t,
                     ) as ::core::ffi::c_long == 6 as ::core::ffi::c_long
@@ -1922,7 +1923,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_double_escaped_end_tag_open(
         (*tkz).entity_start = (*tkz)
             .pos
             .offset(1 as ::core::ffi::c_int as isize)
-            .offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
+            .c_offset_from((*tkz).start) as ::core::ffi::c_long as uintptr_t;
         (*tkz).state = Some(
             lxb_html_tokenizer_state_script_data_double_escape_end
                ,
@@ -1959,7 +1960,7 @@ extern "C" fn lxb_html_tokenizer_state_script_data_double_escape_end(
                 }
                 if (*tkz)
                     .pos
-                    .offset_from(
+                    .c_offset_from(
                         (*tkz).start.offset((*tkz).entity_start as isize)
                             as *mut lxb_char_t,
                     ) as ::core::ffi::c_long == 6 as ::core::ffi::c_long

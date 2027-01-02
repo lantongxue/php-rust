@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_ini::zend_alter_ini_entry;
 use php_zend_helpers::sys::{free};
 // Round 519 stage 2: shared Zend-inline equivalents for the
@@ -405,12 +406,12 @@ pub fn php_memnstr(
     if php_zend_type_core::value_is_zero(needle_len) {
         return haystack;
     }
-    let hlen = end.offset_from(haystack) as usize;
+    let hlen = end.c_offset_from(haystack) as usize;
     if needle_len > hlen {
         return ::core::ptr::null();
     }
-    let h = ::core::slice::from_raw_parts(haystack as *const u8, hlen);
-    let n = ::core::slice::from_raw_parts(needle as *const u8, needle_len);
+    let h = php_zend_helpers::c_slice(haystack as *const u8, hlen);
+    let n = php_zend_helpers::c_slice(needle as *const u8, needle_len);
     for i in 0..=(hlen - needle_len) {
         if &h[i..i + needle_len] == n {
             return haystack.add(i);

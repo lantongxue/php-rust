@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::file_globals;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
@@ -1080,7 +1081,7 @@ pub fn php_network_parse_network_address_with_port(
     }
     tmp = _estrndup(
         addr,
-        colon.offset_from(addr) as ::core::ffi::c_long as size_t,
+        colon.c_offset_from(addr) as ::core::ffi::c_long as size_t,
     );
     if inet_pton(
         AF_INET6,

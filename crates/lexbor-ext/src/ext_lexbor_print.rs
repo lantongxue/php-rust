@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memcpy, strlen};
 
 pub type __builtin_va_list = [__va_list_tag; 1];
@@ -35,7 +36,7 @@ pub fn lexbor_vprintf_size(
                 0 => {
                     return size
                         .wrapping_add(
-                            format.offset_from(begin) as ::core::ffi::c_long as size_t,
+                            format.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                         )
                         .wrapping_add(1 as size_t);
                 }
@@ -43,7 +44,7 @@ pub fn lexbor_vprintf_size(
                     cdata = va.next_arg::<*const ::core::ffi::c_char>();
                     size = size
                         .wrapping_add(
-                            (format.offset_from(begin) as ::core::ffi::c_long as size_t)
+                            (format.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                                 .wrapping_add(strlen(cdata)),
                         );
                 }
@@ -51,14 +52,14 @@ pub fn lexbor_vprintf_size(
                     str = va.next_arg::<*mut lexbor_str_t>();
                     size = size
                         .wrapping_add(
-                            (format.offset_from(begin) as ::core::ffi::c_long as size_t)
+                            (format.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                                 .wrapping_add((*str).length),
                         );
                 }
                 37 => {
                     size = size
                         .wrapping_add(
-                            (format.offset_from(begin) as ::core::ffi::c_long
+                            (format.c_offset_from(begin) as ::core::ffi::c_long
                                 + 1 as ::core::ffi::c_long) as size_t,
                         );
                 }
@@ -68,7 +69,7 @@ pub fn lexbor_vprintf_size(
             begin = format.offset(1 as ::core::ffi::c_int as isize);
         } else if c as ::core::ffi::c_int == '\0' as i32 {
             return size
-                .wrapping_add(format.offset_from(begin) as ::core::ffi::c_long as size_t)
+                .wrapping_add(format.c_offset_from(begin) as ::core::ffi::c_long as size_t)
         }
         format = format.offset(1);
     };
@@ -101,10 +102,10 @@ pub fn lexbor_vsprintf(
             c = *format.offset(1 as ::core::ffi::c_int as isize);
             match c as ::core::ffi::c_int {
                 0 => {
-                    size = (format.offset_from(begin) as ::core::ffi::c_long
+                    size = (format.c_offset_from(begin) as ::core::ffi::c_long
                         + 1 as ::core::ffi::c_long) as size_t;
-                    if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
-                        return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+                    if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t) < size {
+                        return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
                     }
                     memcpy(
                         dst as *mut ::core::ffi::c_void,
@@ -115,9 +116,9 @@ pub fn lexbor_vsprintf(
                     break;
                 }
                 115 => {
-                    size = format.offset_from(begin) as ::core::ffi::c_long as size_t;
-                    if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
-                        return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+                    size = format.c_offset_from(begin) as ::core::ffi::c_long as size_t;
+                    if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t) < size {
+                        return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
                     }
                     memcpy(
                         dst as *mut ::core::ffi::c_void,
@@ -127,8 +128,8 @@ pub fn lexbor_vsprintf(
                     dst = dst.offset(size as isize);
                     cdata = va.next_arg::<*const ::core::ffi::c_char>();
                     size = strlen(cdata);
-                    if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
-                        return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+                    if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t) < size {
+                        return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
                     }
                     memcpy(
                         dst as *mut ::core::ffi::c_void,
@@ -138,9 +139,9 @@ pub fn lexbor_vsprintf(
                     dst = dst.offset(size as isize);
                 }
                 83 => {
-                    size = format.offset_from(begin) as ::core::ffi::c_long as size_t;
-                    if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
-                        return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+                    size = format.c_offset_from(begin) as ::core::ffi::c_long as size_t;
+                    if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t) < size {
+                        return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
                     }
                     memcpy(
                         dst as *mut ::core::ffi::c_void,
@@ -149,10 +150,10 @@ pub fn lexbor_vsprintf(
                     );
                     dst = dst.offset(size as isize);
                     str = va.next_arg::<*mut lexbor_str_t>();
-                    if (end.offset_from(dst) as ::core::ffi::c_long as size_t)
+                    if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t)
                         < (*str).length
                     {
-                        return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+                        return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
                     }
                     memcpy(
                         dst as *mut ::core::ffi::c_void,
@@ -162,10 +163,10 @@ pub fn lexbor_vsprintf(
                     dst = dst.offset((*str).length as isize);
                 }
                 37 => {
-                    size = (format.offset_from(begin) as ::core::ffi::c_long
+                    size = (format.c_offset_from(begin) as ::core::ffi::c_long
                         + 1 as ::core::ffi::c_long) as size_t;
-                    if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
-                        return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+                    if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t) < size {
+                        return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
                     }
                     memcpy(
                         dst as *mut ::core::ffi::c_void,
@@ -179,9 +180,9 @@ pub fn lexbor_vsprintf(
             format = format.offset(1);
             begin = format.offset(1 as ::core::ffi::c_int as isize);
         } else if c as ::core::ffi::c_int == '\0' as i32 {
-            size = format.offset_from(begin) as ::core::ffi::c_long as size_t;
-            if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
-                return end.offset_from(dst) as ::core::ffi::c_long as size_t;
+            size = format.c_offset_from(begin) as ::core::ffi::c_long as size_t;
+            if (end.c_offset_from(dst) as ::core::ffi::c_long as size_t) < size {
+                return end.c_offset_from(dst) as ::core::ffi::c_long as size_t;
             }
             memcpy(
                 dst as *mut ::core::ffi::c_void,
@@ -193,9 +194,9 @@ pub fn lexbor_vsprintf(
         }
         format = format.offset(1);
     }
-    if php_zend_type_core::value_is_positive(end.offset_from(dst) as ::core::ffi::c_long) {
+    if php_zend_type_core::value_is_positive(end.c_offset_from(dst) as ::core::ffi::c_long) {
         *dst = '\0' as i32 as lxb_char_t;
     }
-    return dst.offset_from(start) as ::core::ffi::c_long as size_t;
+    return dst.c_offset_from(start) as ::core::ffi::c_long as size_t;
     }
 }

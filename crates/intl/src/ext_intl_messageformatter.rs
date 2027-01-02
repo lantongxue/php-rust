@@ -234,7 +234,7 @@ fn msg_orig_pattern(mfo: *mut msg_object_layout) -> Vec<u8> {
     if php_zend_type_core::ptr_is_absent((*mfo).orig_format.is_null()) {
         return Vec::new();
     }
-    std::slice::from_raw_parts(
+    php_zend_helpers::c_slice(
         (*mfo).orig_format as *const u8,
         (*mfo).orig_format_len as usize,
     )
@@ -247,7 +247,7 @@ fn msg_frozen_tz(mfo: *mut msg_object_layout) -> Option<Vec<u8>> {
         None
     } else {
         let s = (*mfo).arg_types as *mut zend_string;
-        Some(std::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s)).to_vec())
+        Some(php_zend_helpers::c_slice(zstr_val(s) as *const u8, zstr_len(s)).to_vec())
     }
     }
 }
@@ -1085,7 +1085,7 @@ impl Converted {
                 unsafe {
                     let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
                     zend_spprintf(&raw mut msg, 0, b"%.*G\0".as_ptr() as *const ::core::ffi::c_char, 14i32, *v);
-                    let bytes = std::slice::from_raw_parts(msg as *const u8, libc_strlen(msg)).to_vec();
+                    let bytes = php_zend_helpers::c_slice(msg as *const u8, libc_strlen(msg)).to_vec();
                     _efree(msg as *mut ::core::ffi::c_void);
                     bytes
                 }
@@ -1135,7 +1135,7 @@ fn convert_arg(
                 zend_tmp_string_release(tmp);
                 return None;
             }
-            let bytes = std::slice::from_raw_parts(zstr_val(str_val) as *const u8, zstr_len(str_val)).to_vec();
+            let bytes = php_zend_helpers::c_slice(zstr_val(str_val) as *const u8, zstr_len(str_val)).to_vec();
             zend_tmp_string_release(tmp);
             // Validate UTF-8 like intl_convert_utf8_to_utf16.
             let mut ustr: *mut u16 = ::core::ptr::null_mut();
@@ -1307,7 +1307,7 @@ fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
         if php_zend_type_core::ptr_is_absent(s.is_null()) {
             value.to_string().into_bytes()
         } else {
-            let bytes = std::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s)).to_vec();
+            let bytes = php_zend_helpers::c_slice(zstr_val(s) as *const u8, zstr_len(s)).to_vec();
             zend_string_release_ex(s, false);
             bytes
         }
@@ -1516,7 +1516,7 @@ fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bool {
     let name: Vec<u8> = if php_zend_type_core::ptr_is_absent(name_ptr.is_null()) {
         b"UTC".to_vec()
     } else {
-        std::slice::from_raw_parts(name_ptr as *const u8, libc_strlen(name_ptr)).to_vec()
+        php_zend_helpers::c_slice(name_ptr as *const u8, libc_strlen(name_ptr)).to_vec()
     };
     if pattern_has_date_arg(pattern) {
         // timezone_process throws IntlException for a zone ICU
@@ -1614,7 +1614,7 @@ fn msgfmt_do_format(
         } else {
             {
                 let s = key_str;
-                let bytes = std::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s)).to_vec();
+                let bytes = php_zend_helpers::c_slice(zstr_val(s) as *const u8, zstr_len(s)).to_vec();
                 let mut ustr: *mut u16 = ::core::ptr::null_mut();
                 let mut ulen: i32 = 0;
                 let mut status: UErrorCode = U_ZERO_ERROR;
@@ -1667,7 +1667,7 @@ fn msgfmt_do_format(
     }
     let locale_ptr = umsg_getLocale((*mfo).umsgf);
     let locale: Vec<u8> =
-        std::slice::from_raw_parts(locale_ptr as *const u8, libc_strlen(locale_ptr)).to_vec();
+        php_zend_helpers::c_slice(locale_ptr as *const u8, libc_strlen(locale_ptr)).to_vec();
     let (effective, compact) = rewrite_pattern(&pattern, &provided, &locale);
     // Build varargs; string arguments need UTF-16 buffers kept
     // alive until the call completes.
@@ -2288,9 +2288,9 @@ fn msgfmt_do_parse(
     }
     let locale_ptr = umsg_getLocale((*mfo).umsgf);
     let locale: Vec<u8> =
-        std::slice::from_raw_parts(locale_ptr as *const u8, libc_strlen(locale_ptr)).to_vec();
+        php_zend_helpers::c_slice(locale_ptr as *const u8, libc_strlen(locale_ptr)).to_vec();
     let tz = if php_zend_type_core::value_is_nonzero((*mfo).tz_set) { msg_frozen_tz(mfo) } else { None };
-    let source_bytes = std::slice::from_raw_parts(source as *const u8, source_len).to_vec();
+    let source_bytes = php_zend_helpers::c_slice(source as *const u8, source_len).to_vec();
     let ctx = ParseCtx { pattern: &pattern, source: &source_bytes, locale, tz };
     let segs = message_segments(&pattern, (0, pattern.len()));
     let mut results: BTreeMap<u64, ParsedValue> = BTreeMap::new();
@@ -2446,7 +2446,7 @@ pub fn msgformat_register_class() {
     (*ce).create_object = Some(messageformatter_object_create);
     (*ce).default_object_handlers =
         (MESSAGEFORMATTER_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
         MESSAGEFORMATTER_HANDLERS.as_ptr(),
         1,

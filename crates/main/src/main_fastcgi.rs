@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_helpers::sys::{stderr};
 use php_zend_core::zend_hash::zend_hash_destroy;
@@ -949,15 +950,15 @@ pub fn fcgi_listen(
     if php_zend_type_core::ptr_is_present(s.is_null()) {
         port = atoi(s.offset(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_short;
         if php_zend_type_core::value_is_nonzero(port as ::core::ffi::c_int)
-            && (s.offset_from(path) as ::core::ffi::c_long)
+            && (s.c_offset_from(path) as ::core::ffi::c_long)
                 < MAXPATHLEN as ::core::ffi::c_long
         {
             strncpy(
                 &raw mut host as *mut ::core::ffi::c_char,
                 path,
-                s.offset_from(path) as ::core::ffi::c_long as size_t,
+                s.c_offset_from(path) as ::core::ffi::c_long as size_t,
             );
-            host[s.offset_from(path) as ::core::ffi::c_long as usize] = '\0' as i32
+            host[s.c_offset_from(path) as ::core::ffi::c_long as usize] = '\0' as i32
                 as ::core::ffi::c_char;
             tcp = 1 as ::core::ffi::c_int;
         }
@@ -1456,7 +1457,7 @@ fn fcgi_get_params(
             val_len |= *fresh17 as ::core::ffi::c_uint;
         }
         if (name_len.wrapping_add(val_len)
-            > end.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint)
+            > end.c_offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint)
         {
             return 0 as ::core::ffi::c_int;
         }
@@ -1875,7 +1876,7 @@ fn fcgi_read_request(
                 q = (*q).list_next as *mut fcgi_hash_bucket;
             }
         }
-        len = (p.offset_from(&raw mut buf as *mut ::core::ffi::c_uchar)
+        len = (p.c_offset_from(&raw mut buf as *mut ::core::ffi::c_uchar)
             as ::core::ffi::c_long as usize)
             .wrapping_sub(::core::mem::size_of::<fcgi_header>() as usize)
             as ::core::ffi::c_int;
@@ -2218,7 +2219,7 @@ fn close_packet(mut req: *mut fcgi_request) {
     if php_zend_type_core::ptr_is_present((*req).out_hdr.is_null()) {
         let mut len: ::core::ffi::c_int = (*req)
             .out_pos
-            .offset_from(
+            .c_offset_from(
                 ((*req).out_hdr as *mut ::core::ffi::c_uchar)
                     .offset(::core::mem::size_of::<fcgi_header>() as usize as isize),
             ) as ::core::ffi::c_long as ::core::ffi::c_int;
@@ -2246,7 +2247,7 @@ pub extern "C" fn fcgi_flush(
     close_packet(req);
     len = (*req)
         .out_pos
-        .offset_from(&raw mut (*req).out_buf as *mut ::core::ffi::c_uchar)
+        .c_offset_from(&raw mut (*req).out_buf as *mut ::core::ffi::c_uchar)
         as ::core::ffi::c_long as ::core::ffi::c_int;
     if php_zend_type_core::value_is_nonzero(end) {
         let mut rec: *mut fcgi_end_request_rec = (*req).out_pos
@@ -2307,7 +2308,7 @@ pub extern "C" fn fcgi_write(
         .wrapping_sub(
             (*req)
                 .out_pos
-                .offset_from(&raw mut (*req).out_buf as *mut ::core::ffi::c_uchar)
+                .c_offset_from(&raw mut (*req).out_buf as *mut ::core::ffi::c_uchar)
                 as ::core::ffi::c_long as usize,
         ) as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent((*req).out_hdr.is_null()) {

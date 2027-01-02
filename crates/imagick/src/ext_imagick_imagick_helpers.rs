@@ -1270,7 +1270,7 @@ pub fn php_imagick_validate_map(
 ) -> zend_bool {
     unsafe {
     return crate::imagick_core::validate_map(
-        ::core::ffi::CStr::from_ptr(map).to_bytes(),
+        php_zend_helpers::c_cstr_from_ptr(map).to_bytes(),
     );
     }
 }

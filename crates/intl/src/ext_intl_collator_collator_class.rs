@@ -262,7 +262,7 @@ pub fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
     (*Collator_ce_ptr.get()).create_object = Some(collator_object_create);
     (*Collator_ce_ptr.get()).default_object_handlers =
         (COLLATOR_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
         COLLATOR_HANDLERS.as_ptr(),
         1,

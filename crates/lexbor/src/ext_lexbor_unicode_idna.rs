@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_zend_helpers::sys::{memcpy};
@@ -262,7 +263,7 @@ pub fn lxb_unicode_idna_realloc(
     unsafe {
     let mut nlen: size_t = 0;
     let mut tmp: *mut lxb_codepoint_t = ::core::ptr::null_mut::<lxb_codepoint_t>();
-    nlen = (((*buf_end).offset_from(buf) as ::core::ffi::c_long
+    nlen = (((*buf_end).c_offset_from(buf) as ::core::ffi::c_long
         * 4 as ::core::ffi::c_long) as size_t)
         .wrapping_add(len);
     if buf == buffer as *mut lxb_codepoint_t {
@@ -275,7 +276,7 @@ pub fn lxb_unicode_idna_realloc(
         memcpy(
             tmp as *mut ::core::ffi::c_void,
             buf as *const ::core::ffi::c_void,
-            ((*buf_p).offset_from(buf) as ::core::ffi::c_long as size_t)
+            ((*buf_p).c_offset_from(buf) as ::core::ffi::c_long as size_t)
                 .wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
         );
     } else {
@@ -287,7 +288,7 @@ pub fn lxb_unicode_idna_realloc(
             return lexbor_free(buf as *mut ::core::ffi::c_void) as *mut lxb_codepoint_t;
         }
     }
-    *buf_p = tmp.offset((*buf_p).offset_from(buf) as ::core::ffi::c_long as isize);
+    *buf_p = tmp.offset((*buf_p).c_offset_from(buf) as ::core::ffi::c_long as isize);
     *buf_end = tmp.offset(nlen as isize);
     return tmp;
     }
@@ -484,7 +485,7 @@ fn lxb_unicode_idna_processing_body(
             need = lxb_unicode_quick_check_cp(
                 &raw mut (*idna).normalizer,
                 buf,
-                buf_p.offset_from(buf) as ::core::ffi::c_long as size_t,
+                buf_p.c_offset_from(buf) as ::core::ffi::c_long as size_t,
                 true_0 != 0,
             );
             if need {
@@ -495,7 +496,7 @@ fn lxb_unicode_idna_processing_body(
                 status = lxb_unicode_normalize_cp(
                     &raw mut (*idna).normalizer,
                     buf,
-                    buf_p.offset_from(buf) as ::core::ffi::c_long as size_t,
+                    buf_p.c_offset_from(buf) as ::core::ffi::c_long as size_t,
                     Some(
                         lxb_unicode_idna_norm_c_cb
                            ,
@@ -506,7 +507,7 @@ fn lxb_unicode_idna_processing_body(
             } else {
                 status = lxb_unicode_idna_norm_c_cb(
                     buf,
-                    buf_p.offset_from(buf) as ::core::ffi::c_long as size_t,
+                    buf_p.c_offset_from(buf) as ::core::ffi::c_long as size_t,
                     &raw mut context as *mut ::core::ffi::c_void,
                 );
             }
@@ -559,7 +560,7 @@ fn lxb_unicode_idna_norm_c_send(
     unsafe {
     let mut cr: bool = false;
     let mut status: lxb_status_t = 0;
-    if p.offset_from(cps) as ::core::ffi::c_long >= 4 as ::core::ffi::c_long
+    if p.c_offset_from(cps) as ::core::ffi::c_long >= 4 as ::core::ffi::c_long
         && (*cps.offset(0 as ::core::ffi::c_int as isize) == 0x78 as lxb_codepoint_t
             || *cps.offset(0 as ::core::ffi::c_int as isize) == 0x58 as lxb_codepoint_t)
         && (*cps.offset(1 as ::core::ffi::c_int as isize) == 0x6e as lxb_codepoint_t
@@ -570,7 +571,7 @@ fn lxb_unicode_idna_norm_c_send(
         cps = cps.offset(4 as ::core::ffi::c_int as isize);
         status = lxb_punycode_decode_cp(
             cps,
-            p.offset_from(cps) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(cps) as ::core::ffi::c_long as size_t,
             Some(
                 lxb_unicode_idna_punycode_cb
                    ,
@@ -586,7 +587,7 @@ fn lxb_unicode_idna_norm_c_send(
     }
     cr = lxb_unicode_idna_validity_criteria_cp(
         cps,
-        p.offset_from(cps) as ::core::ffi::c_long as size_t,
+        p.c_offset_from(cps) as ::core::ffi::c_long as size_t,
         (*context).flags,
     );
     if !cr {
@@ -598,7 +599,7 @@ fn lxb_unicode_idna_norm_c_send(
             "non-null function pointer",
         )(
         cps,
-        p.offset_from(cps) as ::core::ffi::c_long as size_t,
+        p.c_offset_from(cps) as ::core::ffi::c_long as size_t,
         (*context).context,
         status,
     );
@@ -706,7 +707,7 @@ fn lxb_unicode_idna_to_ascii_body(
         if context.p > context.buf {
             context.p = context.p.offset(-(1 as ::core::ffi::c_int as isize));
         }
-        len = context.p.offset_from(context.buf) as ::core::ffi::c_long as size_t;
+        len = context.p.c_offset_from(context.buf) as ::core::ffi::c_long as size_t;
         status = cb.expect("non-null function pointer")(context.buf, len, ctx);
     }
     if context.buf != &raw mut context.buffer as *mut lxb_char_t {
@@ -750,7 +751,7 @@ fn lxb_unicode_idna_ascii_puny_cb(
     if (*asc).p.offset(length as isize).offset(6 as ::core::ffi::c_int as isize)
         > (*asc).end as *mut lxb_char_t
     {
-        nlen = (((*asc).end.offset_from((*asc).buf) as ::core::ffi::c_long
+        nlen = (((*asc).end.c_offset_from((*asc).buf) as ::core::ffi::c_long
             * 4 as ::core::ffi::c_long) as size_t)
             .wrapping_add(length)
             .wrapping_add(6 as size_t);
@@ -763,7 +764,7 @@ fn lxb_unicode_idna_ascii_puny_cb(
             memcpy(
                 tmp as *mut ::core::ffi::c_void,
                 (*asc).buf as *const ::core::ffi::c_void,
-                (*asc).p.offset_from((*asc).buf) as ::core::ffi::c_long as size_t,
+                (*asc).p.c_offset_from((*asc).buf) as ::core::ffi::c_long as size_t,
             );
         } else {
             tmp = lexbor_realloc((*asc).buf as *mut ::core::ffi::c_void, nlen)
@@ -774,7 +775,7 @@ fn lxb_unicode_idna_ascii_puny_cb(
             }
         }
         (*asc).p = tmp
-            .offset((*asc).p.offset_from((*asc).buf) as ::core::ffi::c_long as isize);
+            .offset((*asc).p.c_offset_from((*asc).buf) as ::core::ffi::c_long as isize);
         (*asc).buf = tmp;
         (*asc).end = tmp.offset(nlen as isize);
     }
@@ -1030,7 +1031,7 @@ fn lxb_unicode_idna_to_unicode_body(
         if context.p > context.buf {
             context.p = context.p.offset(-(1 as ::core::ffi::c_int as isize));
         }
-        len = context.p.offset_from(context.buf) as ::core::ffi::c_long as size_t;
+        len = context.p.c_offset_from(context.buf) as ::core::ffi::c_long as size_t;
         status = cb.expect("non-null function pointer")(context.buf, len, ctx);
     }
     if context.buf != &raw mut context.buffer as *mut lxb_char_t {
@@ -1073,7 +1074,7 @@ fn lxb_unicode_idna_to_unicode_cb(
     if (*asc).p.offset(length as isize).offset(2 as ::core::ffi::c_int as isize)
         > (*asc).end as *mut lxb_char_t
     {
-        nlen = (((*asc).end.offset_from((*asc).buf) as ::core::ffi::c_long
+        nlen = (((*asc).end.c_offset_from((*asc).buf) as ::core::ffi::c_long
             * 4 as ::core::ffi::c_long) as size_t)
             .wrapping_add(length)
             .wrapping_add(2 as size_t);
@@ -1086,7 +1087,7 @@ fn lxb_unicode_idna_to_unicode_cb(
             memcpy(
                 tmp as *mut ::core::ffi::c_void,
                 (*asc).buf as *const ::core::ffi::c_void,
-                (*asc).p.offset_from((*asc).buf) as ::core::ffi::c_long as size_t,
+                (*asc).p.c_offset_from((*asc).buf) as ::core::ffi::c_long as size_t,
             );
         } else {
             tmp = lexbor_realloc((*asc).buf as *mut ::core::ffi::c_void, nlen)
@@ -1097,7 +1098,7 @@ fn lxb_unicode_idna_to_unicode_cb(
             }
         }
         (*asc).p = tmp
-            .offset((*asc).p.offset_from((*asc).buf) as ::core::ffi::c_long as isize);
+            .offset((*asc).p.c_offset_from((*asc).buf) as ::core::ffi::c_long as isize);
         (*asc).buf = tmp;
         (*asc).end = tmp.offset(nlen as isize);
     }

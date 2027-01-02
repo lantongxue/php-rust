@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_session::ext_session_session::ps_globals;
 use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
@@ -835,7 +836,7 @@ fn zend_get_property_info_for_slot(
     let mut table: *mut *mut zend_property_info = (*(*obj).ce).properties_info_table
         as *mut *mut zend_property_info;
     let mut prop_num: intptr_t = slot
-        .offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
+        .c_offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
     if !(*table.offset(prop_num as isize)).is_null() {
         return *table.offset(prop_num as isize)
     } else {
@@ -5114,14 +5115,14 @@ fn igbinary_unserialize_header(
 ) -> ::core::ffi::c_int {
     unsafe {
     let mut version: uint32_t = 0;
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 5 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
             E_WARNING,
             b"igbinary_unserialize_header: expected at least 5 bytes of data, got %u byte(s)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            (*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+            (*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
                 as ::core::ffi::c_uint,
         );
         return 1 as ::core::ffi::c_int;
@@ -5215,7 +5216,7 @@ fn igbinary_unserialize_long(
         || t as ::core::ffi::c_uint
             == igbinary_type_long8n as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5237,7 +5238,7 @@ fn igbinary_unserialize_long(
         || t as ::core::ffi::c_uint
             == igbinary_type_long16n as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5259,7 +5260,7 @@ fn igbinary_unserialize_long(
         || t as ::core::ffi::c_uint
             == igbinary_type_long32n as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5278,7 +5279,7 @@ fn igbinary_unserialize_long(
             1 as ::core::ffi::c_int
         }) as zend_long * tmp32 as zend_long;
     } else {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 8 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5322,7 +5323,7 @@ fn igbinary_unserialize_double(
 ) -> ::core::ffi::c_int {
     unsafe {
     let mut u: C2RustUnnamed_21 = C2RustUnnamed_21 { d: 0. };
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 8 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -5350,7 +5351,7 @@ fn igbinary_unserialize_string(
         || t as ::core::ffi::c_uint
             == igbinary_type_object_id8 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5366,7 +5367,7 @@ fn igbinary_unserialize_string(
         || t as ::core::ffi::c_uint
             == igbinary_type_object_id16 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5382,7 +5383,7 @@ fn igbinary_unserialize_string(
         || t as ::core::ffi::c_uint
             == igbinary_type_object_id32 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5399,7 +5400,7 @@ fn igbinary_unserialize_string(
             b"igbinary_unserialize_string: unknown type '%02x', position %zu\0"
                 as *const u8 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return ::core::ptr::null_mut::<zend_string>();
@@ -5422,7 +5423,7 @@ fn igbinary_unserialize_extremely_long_chararray(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> *mut zend_string {
     unsafe {
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 8 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -5433,7 +5434,7 @@ fn igbinary_unserialize_extremely_long_chararray(
         return ::core::ptr::null_mut::<zend_string>();
     }
     let mut l: size_t = igbinary_unserialize64(igsd) as size_t;
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < l) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -5485,7 +5486,7 @@ fn igbinary_unserialize_chararray(
         || t as ::core::ffi::c_uint
             == igbinary_type_object8 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5501,7 +5502,7 @@ fn igbinary_unserialize_chararray(
         || t as ::core::ffi::c_uint
             == igbinary_type_object16 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5518,7 +5519,7 @@ fn igbinary_unserialize_chararray(
             == igbinary_type_object32 as ::core::ffi::c_int as ::core::ffi::c_uint)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5539,12 +5540,12 @@ fn igbinary_unserialize_chararray(
             b"igbinary_unserialize_chararray: unknown type '%02x', position %zu\0"
                 as *const u8 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < l) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -5602,7 +5603,7 @@ fn igbinary_unserialize_zval_fast(
 ) -> ::core::ffi::c_int {
     unsafe {
     let mut t: igbinary_type = igbinary_type_null;
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return igbinary_unserialize_zval(igsd, z, flags);
@@ -5625,7 +5626,7 @@ fn igbinary_unserialize_zval_fast(
             return 0 as ::core::ffi::c_int;
         }
         6 => {
-            if ((((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+            if ((((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                 as ::core::ffi::c_long as size_t) < 2 as size_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -5639,7 +5640,7 @@ fn igbinary_unserialize_zval_fast(
             return 0 as ::core::ffi::c_int;
         }
         8 => {
-            if ((((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+            if ((((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                 as ::core::ffi::c_long as size_t) < 3 as size_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -5770,7 +5771,7 @@ fn igbinary_unserialize_array(
     if t as ::core::ffi::c_uint
         == igbinary_type_array8 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5962,7 +5963,7 @@ fn igbinary_unserialize_array(
     } else if t as ::core::ffi::c_uint
         == igbinary_type_array16 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5976,7 +5977,7 @@ fn igbinary_unserialize_array(
     } else if t as ::core::ffi::c_uint
         == igbinary_type_array32 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -5993,19 +5994,19 @@ fn igbinary_unserialize_array(
             b"igbinary_unserialize_array: unknown type '%02x', position %zu\0"
                 as *const u8 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return 1 as ::core::ffi::c_int;
     }
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < n as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
             E_WARNING,
             b"igbinary_unserialize_array: data size %zu smaller that requested array length %zu.\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            (*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+            (*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
             n as size_t,
         );
@@ -6203,7 +6204,7 @@ fn igbinary_unserialize_array(
         let mut vp: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key_index: zend_long = 0 as zend_long;
         let mut key_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6215,7 +6216,7 @@ fn igbinary_unserialize_array(
             key_type = igbinary_unserialize8(igsd) as igbinary_type;
             match key_type as ::core::ffi::c_uint {
                 6 => {
-                    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+                    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                         as ::core::ffi::c_long as size_t) < 1 as size_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -6231,7 +6232,7 @@ fn igbinary_unserialize_array(
                     }
                 }
                 8 => {
-                    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+                    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                         as ::core::ffi::c_long as size_t) < 2 as size_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -6292,7 +6293,7 @@ fn igbinary_unserialize_array(
                         b"igbinary_unserialize_array: unknown key type '%02x', position %zu\0"
                             as *const u8 as *const ::core::ffi::c_char,
                         key_type as ::core::ffi::c_uint,
-                        (*igsd).buffer_ptr.offset_from((*igsd).buffer)
+                        (*igsd).buffer_ptr.c_offset_from((*igsd).buffer)
                             as ::core::ffi::c_long as ::core::ffi::c_uint as size_t,
                     );
                     current_block = 11665208075061864656;
@@ -6412,7 +6413,7 @@ fn igbinary_unserialize_object_properties(
     if t as ::core::ffi::c_uint
         == igbinary_type_array8 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6426,7 +6427,7 @@ fn igbinary_unserialize_object_properties(
     } else if t as ::core::ffi::c_uint
         == igbinary_type_array16 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6440,7 +6441,7 @@ fn igbinary_unserialize_object_properties(
     } else if t as ::core::ffi::c_uint
         == igbinary_type_array32 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6457,12 +6458,12 @@ fn igbinary_unserialize_object_properties(
             b"igbinary_unserialize_object_properties: unknown type '%02x', position %zu\0"
                 as *const u8 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return 1 as ::core::ffi::c_int;
     }
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < n as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -6471,7 +6472,7 @@ fn igbinary_unserialize_object_properties(
                 as *const ::core::ffi::c_char,
             b"igbinary_unserialize_object_properties\0" as *const u8
                 as *const ::core::ffi::c_char,
-            (*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+            (*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
             n as size_t,
         );
@@ -6494,7 +6495,7 @@ fn igbinary_unserialize_object_properties(
         let mut vp: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key_type: igbinary_type = igbinary_type_null;
         let mut key_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6550,7 +6551,7 @@ fn igbinary_unserialize_object_properties(
                     b"igbinary_unserialize_object_properties: unknown key type '%02x', position %zu\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     key_type as ::core::ffi::c_uint,
-                    (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+                    (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                         as ::core::ffi::c_uint as size_t,
                 );
                 return 1 as ::core::ffi::c_int;
@@ -6941,7 +6942,7 @@ fn igbinary_unserialize_object_ser(
     if t as ::core::ffi::c_uint
         == igbinary_type_object_ser8 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6955,7 +6956,7 @@ fn igbinary_unserialize_object_ser(
     } else if t as ::core::ffi::c_uint
         == igbinary_type_object_ser16 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6969,7 +6970,7 @@ fn igbinary_unserialize_object_ser(
     } else if t as ::core::ffi::c_uint
         == igbinary_type_object_ser32 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -6986,12 +6987,12 @@ fn igbinary_unserialize_object_ser(
             b"igbinary_unserialize_object_ser: unknown type '%02x', position %zu\0"
                 as *const u8 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return 1 as ::core::ffi::c_int;
     }
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < n) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -7056,7 +7057,7 @@ fn igbinary_unserialize_object_enum_case(
         );
         return 1 as ::core::ffi::c_int;
     }
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -7160,7 +7161,7 @@ fn igbinary_unserialize_invalid_class_name(
         E_WARNING,
         b"igbinary_unserialize_object: invalid class name, position %zu\0" as *const u8
             as *const ::core::ffi::c_char,
-        (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+        (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
             as ::core::ffi::c_uint as size_t,
     );
     zend_string_release(class_name as *mut zend_string);
@@ -7207,7 +7208,7 @@ fn igbinary_unserialize_object(
             b"igbinary_unserialize_object: unknown object type '%02x', position %zu\0"
                 as *const u8 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return 1 as ::core::ffi::c_int;
@@ -7245,7 +7246,7 @@ fn igbinary_unserialize_object(
     >();
     if !(*igsd).allowed_classes.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
-        && ((((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        && ((((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             || *(*igsd).buffer_ptr.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int != igbinary_type_enum_case as ::core::ffi::c_int)
@@ -7376,7 +7377,7 @@ fn igbinary_unserialize_object(
         zend_string_release(class_name as *mut zend_string);
         return 1 as ::core::ffi::c_int;
     }
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -8172,7 +8173,7 @@ fn igbinary_unserialize_object(
                 b"igbinary_unserialize_object: unknown object inner type '%02x', position %zu\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 t as ::core::ffi::c_uint,
-                (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+                (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                     as ::core::ffi::c_uint as size_t,
             );
             r = 1 as ::core::ffi::c_int;
@@ -8202,7 +8203,7 @@ fn igbinary_unserialize_object(
                     b"igbinary_unserialize_object preparing to __wakeup/__unserialize: got reference to non-object somehow (inner type '%02x', position %zu)\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     t as ::core::ffi::c_uint,
-                    (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+                    (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                         as ::core::ffi::c_uint as size_t,
                 );
                 return 1 as ::core::ffi::c_int;
@@ -8214,7 +8215,7 @@ fn igbinary_unserialize_object(
                 b"igbinary_unserialize_object preparing to __wakeup/__unserialize: created non-object somehow (inner type '%02x', position %zu)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 t as ::core::ffi::c_uint,
-                (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+                (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                     as ::core::ffi::c_uint as size_t,
             );
             return 1 as ::core::ffi::c_int;
@@ -8251,7 +8252,7 @@ fn igbinary_unserialize_ref(
         || t as ::core::ffi::c_uint
             == igbinary_type_objref8 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -8267,7 +8268,7 @@ fn igbinary_unserialize_ref(
         || t as ::core::ffi::c_uint
             == igbinary_type_objref16 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 2 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -8283,7 +8284,7 @@ fn igbinary_unserialize_ref(
         || t as ::core::ffi::c_uint
             == igbinary_type_objref32 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+        if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
             as size_t) < 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error(
@@ -8300,7 +8301,7 @@ fn igbinary_unserialize_ref(
             b"igbinary_unserialize_ref: unknown type '%02x', position %zu\0" as *const u8
                 as *const ::core::ffi::c_char,
             t as ::core::ffi::c_uint,
-            (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+            (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                 as ::core::ffi::c_uint as size_t,
         );
         return 1 as ::core::ffi::c_int;
@@ -8856,7 +8857,7 @@ fn igbinary_unserialize_zval(
     let mut tmp_long: zend_long = 0;
     let mut tmp_double: ::core::ffi::c_double = 0.;
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
+    if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
         as size_t) < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_error(
@@ -8870,7 +8871,7 @@ fn igbinary_unserialize_zval(
     let mut type_0: zend_uchar = 0;
     match t as ::core::ffi::c_uint {
         37 => {
-            if ((((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+            if ((((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                 as ::core::ffi::c_long as size_t) < 1 as size_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long == 0
                 && *(*igsd).buffer_ptr.offset(0 as ::core::ffi::c_int as isize)
@@ -8881,7 +8882,7 @@ fn igbinary_unserialize_zval(
                     E_WARNING,
                     b"igbinary_unserialize_zval: unexpected reference to a reference, position %zu\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+                    (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                         as ::core::ffi::c_uint as size_t,
                 );
                 return 1 as ::core::ffi::c_int;
@@ -9150,7 +9151,7 @@ fn igbinary_unserialize_zval(
             }) as uint32_t;
         }
         6 => {
-            if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+            if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                 as ::core::ffi::c_long as size_t) < 1 as size_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
@@ -9166,7 +9167,7 @@ fn igbinary_unserialize_zval(
             (*__z_2).u1.type_info = IS_LONG as uint32_t;
         }
         8 => {
-            if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr)
+            if (((*igsd).buffer_end.c_offset_from((*igsd).buffer_ptr)
                 as ::core::ffi::c_long as size_t) < 2 as size_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
@@ -9224,7 +9225,7 @@ fn igbinary_unserialize_zval(
                 b"igbinary_unserialize_zval: unknown type '%02x', position %zu\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 t as ::core::ffi::c_uint,
-                (*igsd).buffer_ptr.offset_from((*igsd).buffer) as ::core::ffi::c_long
+                (*igsd).buffer_ptr.c_offset_from((*igsd).buffer) as ::core::ffi::c_long
                     as ::core::ffi::c_uint as size_t,
             );
             return 1 as ::core::ffi::c_int;

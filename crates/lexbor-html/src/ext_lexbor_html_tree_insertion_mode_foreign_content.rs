@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_html_tree::lxb_html_tree_adjust_attributes_mathml;
 use crate::ext_lexbor_html_tree::lxb_html_tree_adjust_attributes_svg;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_tokenizer_chars_map;
@@ -730,7 +731,7 @@ fn lxb_html_tree_insertion_mode_foreign_content_text(
         });
         while pos != end {
             if *pos as ::core::ffi::c_int == *rep as ::core::ffi::c_int {
-                if (end.offset_from(pos) as ::core::ffi::c_long)
+                if (end.c_offset_from(pos) as ::core::ffi::c_long)
                     < *rep_len as ::core::ffi::c_long
                 {
                     (*tree).frameset_ok = false_0 != 0;

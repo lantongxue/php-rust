@@ -1172,7 +1172,7 @@ pub fn formatter_register_class() {
     (*ce).create_object = Some(numberformatter_object_create);
     (*ce).default_object_handlers =
         (NUMBERFORMATTER_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
         NUMBERFORMATTER_HANDLERS.as_ptr(),
         1,

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_diyfp::lexbor_cached_power_dec;
 unsafe extern "C" {
 }
@@ -172,7 +173,7 @@ fn lexbor_strtod_read_uint64(
         d = (*fresh0 as ::core::ffi::c_int - '0' as i32) as lxb_char_t;
         value = (10 as uint64_t).wrapping_mul(value).wrapping_add(d as uint64_t);
     }
-    *ndigits = p.offset_from(start) as ::core::ffi::c_long as size_t;
+    *ndigits = p.c_offset_from(start) as ::core::ffi::c_long as size_t;
     return value;
     }
 }
@@ -388,7 +389,7 @@ pub fn lexbor_strtod_internal(
             p = p.offset(1);
         }
     }
-    left = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    left = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     b = start;
     p = b.offset(left as isize).offset(-(1 as ::core::ffi::c_int as isize));
     while p > b {
@@ -397,7 +398,7 @@ pub fn lexbor_strtod_internal(
         }
         p = p.offset(-1);
     }
-    right = (p.offset_from(b) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+    right = (p.c_offset_from(b) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
         as size_t;
     length = right;
     if php_zend_type_core::value_is_zero(length) {

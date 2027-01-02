@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_realloc;
 use php_lexbor_helpers::decl::{lexbor_str_data_casecmp};
@@ -493,9 +494,9 @@ fn lxb_css_syntax_string_realloc(
     mut upto: size_t,
 ) -> lxb_status_t {
     unsafe {
-    let mut len: size_t = (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long
+    let mut len: size_t = (*tkz).pos.c_offset_from((*tkz).start) as ::core::ffi::c_long
         as size_t;
-    let mut size: size_t = ((*tkz).end.offset_from((*tkz).start) as ::core::ffi::c_long
+    let mut size: size_t = ((*tkz).end.c_offset_from((*tkz).start) as ::core::ffi::c_long
         as size_t)
         .wrapping_add(upto);
     let mut tmp: *mut lxb_char_t = lexbor_realloc(
@@ -520,7 +521,7 @@ fn lxb_css_syntax_string_append(
     mut length: size_t,
 ) -> lxb_status_t {
     unsafe {
-    if (*tkz).end.offset_from((*tkz).pos) as ::core::ffi::c_long as size_t <= length {
+    if (*tkz).end.c_offset_from((*tkz).pos) as ::core::ffi::c_long as size_t <= length {
         if lxb_css_syntax_string_realloc(tkz, length.wrapping_add(1024 as size_t))
             != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
         {
@@ -568,7 +569,7 @@ fn lxb_css_syntax_state_string_set(
     *fresh0 = (*tkz).start;
     (*(token as *mut lxb_css_syntax_token_string_t)).length = (*tkz)
         .pos
-        .offset_from((*tkz).start) as ::core::ffi::c_long as size_t;
+        .c_offset_from((*tkz).start) as ::core::ffi::c_long as size_t;
     (*tkz).pos = (*tkz).start;
     return data;
     }
@@ -589,7 +590,7 @@ fn lxb_css_syntax_state_dimension_set(
     *fresh10 = (*tkz).start;
     (*(token as *mut lxb_css_syntax_token_dimension_t)).str_0.length = (*tkz)
         .pos
-        .offset_from((*tkz).start) as ::core::ffi::c_long as size_t;
+        .c_offset_from((*tkz).start) as ::core::ffi::c_long as size_t;
     (*tkz).pos = (*tkz).start;
     return data;
     }
@@ -662,13 +663,13 @@ pub fn lxb_css_syntax_state_comment(
             42 => {
                 data = data.offset(1 as ::core::ffi::c_int as isize);
                 if data >= end {
-                    if data.offset_from(begin) as ::core::ffi::c_long
+                    if data.c_offset_from(begin) as ::core::ffi::c_long
                         > 0 as ::core::ffi::c_long
                     {
                         let mut status: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             begin,
-                            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                         );
                         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                         {
@@ -681,13 +682,13 @@ pub fn lxb_css_syntax_state_comment(
                     if !(*data as ::core::ffi::c_int == 0x2f as ::core::ffi::c_int) {
                         continue;
                     }
-                    if data.offset_from(begin) as ::core::ffi::c_long
+                    if data.c_offset_from(begin) as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long > 0 as ::core::ffi::c_long
                     {
                         let mut status_0: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             begin,
-                            (data.offset_from(begin) as ::core::ffi::c_long
+                            (data.c_offset_from(begin) as ::core::ffi::c_long
                                 - 1 as ::core::ffi::c_long) as size_t,
                         );
                         if status_0
@@ -703,13 +704,13 @@ pub fn lxb_css_syntax_state_comment(
                 }
             }
             13 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long > 0 as ::core::ffi::c_long
                 {
                     let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        (data.offset_from(begin) as ::core::ffi::c_long
+                        (data.c_offset_from(begin) as ::core::ffi::c_long
                             + 1 as ::core::ffi::c_long) as size_t,
                     );
                     if status_1 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -727,13 +728,13 @@ pub fn lxb_css_syntax_state_comment(
                 begin = data.offset(1 as ::core::ffi::c_int as isize);
             }
             12 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long > 0 as ::core::ffi::c_long
                 {
                     let mut status_2: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        (data.offset_from(begin) as ::core::ffi::c_long
+                        (data.c_offset_from(begin) as ::core::ffi::c_long
                             + 1 as ::core::ffi::c_long) as size_t,
                     );
                     if status_2 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -745,13 +746,13 @@ pub fn lxb_css_syntax_state_comment(
                 begin = data.offset(1 as ::core::ffi::c_int as isize);
             }
             0 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status_3: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status_3 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -775,13 +776,13 @@ pub fn lxb_css_syntax_state_comment(
                     let mut _bad: *const lxb_char_t = data;
                     let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                     if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
-                        if _bad.offset_from(begin) as ::core::ffi::c_long
+                        if _bad.c_offset_from(begin) as ::core::ffi::c_long
                             > 0 as ::core::ffi::c_long
                         {
                             let mut status_5: lxb_status_t = lxb_css_syntax_string_append(
                                 tkz,
                                 begin,
-                                _bad.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                _bad.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                             );
                             if status_5
                                 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -812,12 +813,12 @@ pub fn lxb_css_syntax_state_comment(
     }
     match current_block {
         479107131381816815 => {
-            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
+            if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status_7: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
                     begin,
-                    data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                    data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                 );
                 if status_7 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     return ::core::ptr::null::<lxb_char_t>();
@@ -849,13 +850,13 @@ pub fn lxb_css_syntax_state_whitespace(
     loop {
         match *data as ::core::ffi::c_int {
             13 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long > 0 as ::core::ffi::c_long
                 {
                     let mut status: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        (data.offset_from(begin) as ::core::ffi::c_long
+                        (data.c_offset_from(begin) as ::core::ffi::c_long
                             + 1 as ::core::ffi::c_long) as size_t,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -873,13 +874,13 @@ pub fn lxb_css_syntax_state_whitespace(
                 begin = data.offset(1 as ::core::ffi::c_int as isize);
             }
             12 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long > 0 as ::core::ffi::c_long
                 {
                     let mut status_0: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        (data.offset_from(begin) as ::core::ffi::c_long
+                        (data.c_offset_from(begin) as ::core::ffi::c_long
                             + 1 as ::core::ffi::c_long) as size_t,
                     );
                     if status_0 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -901,11 +902,11 @@ pub fn lxb_css_syntax_state_whitespace(
         }
     }
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_WHITESPACE;
-    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
+    if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long) {
         let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
-            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
         );
         if status_1 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return ::core::ptr::null::<lxb_char_t>();
@@ -937,13 +938,13 @@ pub fn lxb_css_syntax_state_string(
         }
         match *data as ::core::ffi::c_int {
             0 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -973,13 +974,13 @@ pub fn lxb_css_syntax_state_string(
                 break;
             }
             92 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status_1 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -1006,13 +1007,13 @@ pub fn lxb_css_syntax_state_string(
                             begin = data.offset(1 as ::core::ffi::c_int as isize);
                         }
                         0 => {
-                            if data.offset_from(begin) as ::core::ffi::c_long
+                            if data.c_offset_from(begin) as ::core::ffi::c_long
                                 > 0 as ::core::ffi::c_long
                             {
                                 let mut status_2: lxb_status_t = lxb_css_syntax_string_append(
                                     tkz,
                                     begin,
-                                    data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                    data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                                 );
                                 if status_2
                                     != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -1066,13 +1067,13 @@ pub fn lxb_css_syntax_state_string(
             }
             _ => {
                 if *data as ::core::ffi::c_int == mark as ::core::ffi::c_int {
-                    if data.offset_from(begin) as ::core::ffi::c_long
+                    if data.c_offset_from(begin) as ::core::ffi::c_long
                         > 0 as ::core::ffi::c_long
                     {
                         let mut status_5: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             begin,
-                            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                         );
                         if status_5
                             != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -1090,13 +1091,13 @@ pub fn lxb_css_syntax_state_string(
                     let mut _bad: *const lxb_char_t = data;
                     let mut cp_0: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                     if cp_0 == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
-                        if _bad.offset_from(begin) as ::core::ffi::c_long
+                        if _bad.c_offset_from(begin) as ::core::ffi::c_long
                             > 0 as ::core::ffi::c_long
                         {
                             let mut status_6: lxb_status_t = lxb_css_syntax_string_append(
                                 tkz,
                                 begin,
-                                _bad.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                _bad.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                             );
                             if status_6
                                 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -1135,11 +1136,11 @@ pub fn lxb_css_syntax_state_string(
         }
         _ => {}
     }
-    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
+    if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long) {
         let mut status_8: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
-            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
         );
         if status_8 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return ::core::ptr::null::<lxb_char_t>();
@@ -1477,7 +1478,7 @@ fn lxb_css_syntax_consume_numeric_set(
     }
     let mut num: ::core::ffi::c_double = lexbor_strtod_internal(
         start,
-        end.offset_from(start) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(start) as ::core::ffi::c_long as size_t,
         exponent,
     );
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_NUMBER;
@@ -1577,7 +1578,7 @@ fn lxb_css_syntax_state_consume_numeric(
                 break;
             }
         }
-        exponent = -(buf_p.offset_from(begin) as ::core::ffi::c_long
+        exponent = -(buf_p.c_offset_from(begin) as ::core::ffi::c_long
             as ::core::ffi::c_int);
         is_float = true_0 != 0;
         if data >= end {
@@ -1684,7 +1685,7 @@ fn lxb_css_syntax_state_consume_numeric(
         begin = lxb_css_syntax_state_consume_ident(tkz, t_str, data, end);
         let ref mut fresh8 = (*(t_str as *mut lxb_css_syntax_token_base_t)).begin;
         *fresh8 = data;
-        (*(t_str as *mut lxb_css_syntax_token_base_t)).length = begin.offset_from(data)
+        (*(t_str as *mut lxb_css_syntax_token_base_t)).length = begin.c_offset_from(data)
             as ::core::ffi::c_long as size_t;
         return begin;
     }
@@ -1748,7 +1749,7 @@ fn lxb_css_syntax_state_consume_numeric_name_start(
         p = lxb_css_syntax_state_consume_ident(tkz, t_str, data, end);
         let ref mut fresh9 = (*(t_str as *mut lxb_css_syntax_token_base_t)).begin;
         *fresh9 = data;
-        (*(t_str as *mut lxb_css_syntax_token_base_t)).length = p.offset_from(data)
+        (*(t_str as *mut lxb_css_syntax_token_base_t)).length = p.c_offset_from(data)
             as ::core::ffi::c_long as size_t;
         return p;
     }
@@ -1774,13 +1775,13 @@ fn lxb_css_syntax_state_consume_ident(
                 == 0 as ::core::ffi::c_int
             {
                 if *data as ::core::ffi::c_int == 0x5c as ::core::ffi::c_int {
-                    if data.offset_from(begin) as ::core::ffi::c_long
+                    if data.c_offset_from(begin) as ::core::ffi::c_long
                         > 0 as ::core::ffi::c_long
                     {
                         let mut status: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             begin,
-                            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                         );
                         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                         {
@@ -1808,13 +1809,13 @@ fn lxb_css_syntax_state_consume_ident(
                     if !(php_zend_type_core::value_is_zero(*data as ::core::ffi::c_int)) {
                         break;
                     }
-                    if data.offset_from(begin) as ::core::ffi::c_long
+                    if data.c_offset_from(begin) as ::core::ffi::c_long
                         > 0 as ::core::ffi::c_long
                     {
                         let mut status_0: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             begin,
-                            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                         );
                         if status_0
                             != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -1843,13 +1844,13 @@ fn lxb_css_syntax_state_consume_ident(
             let mut _bad: *const lxb_char_t = data;
             let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
             if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
-                if _bad.offset_from(begin) as ::core::ffi::c_long
+                if _bad.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status_2: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        _bad.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        _bad.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status_2 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -1876,11 +1877,11 @@ fn lxb_css_syntax_state_consume_ident(
             }
         }
     }
-    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
+    if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long) {
         let mut status_4: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
-            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
         );
         if status_4 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return ::core::ptr::null::<lxb_char_t>();
@@ -2110,13 +2111,13 @@ fn lxb_css_syntax_state_url(
         }
         match *data as ::core::ffi::c_int {
             0 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -2136,13 +2137,13 @@ fn lxb_css_syntax_state_url(
                 begin = data.offset(1 as ::core::ffi::c_int as isize);
             }
             41 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status_1 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -2157,13 +2158,13 @@ fn lxb_css_syntax_state_url(
                 break;
             }
             92 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status_2: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status_2 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -2198,13 +2199,13 @@ fn lxb_css_syntax_state_url(
                 continue;
             }
             9 | 10 | 12 | 13 | 32 => {
-                if data.offset_from(begin) as ::core::ffi::c_long
+                if data.c_offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
                 {
                     let mut status_3: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         begin,
-                        data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                        data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                     );
                     if status_3 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                         return ::core::ptr::null::<lxb_char_t>();
@@ -2243,13 +2244,13 @@ fn lxb_css_syntax_state_url(
                     let mut _bad: *const lxb_char_t = data;
                     let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                     if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
-                        if _bad.offset_from(begin) as ::core::ffi::c_long
+                        if _bad.c_offset_from(begin) as ::core::ffi::c_long
                             > 0 as ::core::ffi::c_long
                         {
                             let mut status_4: lxb_status_t = lxb_css_syntax_string_append(
                                 tkz,
                                 begin,
-                                _bad.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                _bad.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                             );
                             if status_4
                                 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -2286,12 +2287,12 @@ fn lxb_css_syntax_state_url(
     }
     match current_block {
         2472048668343472511 => {
-            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
+            if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status_6: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
                     begin,
-                    data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                    data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                 );
                 if status_6 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     return ::core::ptr::null::<lxb_char_t>();
@@ -2304,12 +2305,12 @@ fn lxb_css_syntax_state_url(
             );
         }
         17109028696649545080 => {
-            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
+            if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status_7: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
                     begin,
-                    data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                    data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                 );
                 if status_7 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     return ::core::ptr::null::<lxb_char_t>();
@@ -2340,12 +2341,12 @@ fn lxb_css_syntax_state_bad_url(
     begin = data;
     while data < end {
         if *data as ::core::ffi::c_int == 0x29 as ::core::ffi::c_int {
-            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
+            if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
                     begin,
-                    data.offset_from(begin) as ::core::ffi::c_long as size_t,
+                    data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                 );
                 if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     return ::core::ptr::null::<lxb_char_t>();
@@ -2367,13 +2368,13 @@ fn lxb_css_syntax_state_bad_url(
                 let mut _bad: *const lxb_char_t = data;
                 let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                 if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
-                    if _bad.offset_from(begin) as ::core::ffi::c_long
+                    if _bad.c_offset_from(begin) as ::core::ffi::c_long
                         > 0 as ::core::ffi::c_long
                     {
                         let mut status_0: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             begin,
-                            _bad.offset_from(begin) as ::core::ffi::c_long as size_t,
+                            _bad.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                         );
                         if status_0
                             != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -2401,11 +2402,11 @@ fn lxb_css_syntax_state_bad_url(
             }
         }
     }
-    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
+    if php_zend_type_core::value_is_positive(data.c_offset_from(begin) as ::core::ffi::c_long) {
         let mut status_2: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
-            data.offset_from(begin) as ::core::ffi::c_long as size_t,
+            data.c_offset_from(begin) as ::core::ffi::c_long as size_t,
         );
         if status_2 != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return ::core::ptr::null::<lxb_char_t>();
@@ -2484,7 +2485,7 @@ fn lxb_css_syntax_state_escaped(
         }
         _ => {}
     }
-    if ((*tkz).end.offset_from((*tkz).pos) as ::core::ffi::c_long)
+    if ((*tkz).end.c_offset_from((*tkz).pos) as ::core::ffi::c_long)
         < 6 as ::core::ffi::c_long
     {
         if lxb_css_syntax_string_realloc(tkz, 1024 as size_t)

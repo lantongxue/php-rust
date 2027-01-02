@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_create;
 use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_destroy;
 use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_init;
@@ -529,7 +530,7 @@ pub fn lxb_css_parser_states_push(
     (*parser).states = (*parser).states.offset(1);
     let mut states: *mut lxb_css_parser_state_t = (*parser).states;
     if states >= (*parser).states_end {
-        cur_length = states.offset_from((*parser).states_begin) as ::core::ffi::c_long
+        cur_length = states.c_offset_from((*parser).states_begin) as ::core::ffi::c_long
             as size_t;
         if (SIZE_MAX as size_t).wrapping_sub(cur_length) < 1024 as size_t {
             current_block = 14007524093928443816;
@@ -597,7 +598,7 @@ pub extern "C" fn lxb_css_parser_types_push(
         lxb_css_syntax_token_type_t,
     >();
     if (*parser).types_pos >= (*parser).types_end {
-        length = (*parser).types_end.offset_from((*parser).types_begin)
+        length = (*parser).types_end.c_offset_from((*parser).types_begin)
             as ::core::ffi::c_long as size_t;
         if (SIZE_MAX as size_t).wrapping_sub(length) < 1024 as size_t {
             return LXB_STATUS_ERROR_OVERFLOW as ::core::ffi::c_int as lxb_status_t;

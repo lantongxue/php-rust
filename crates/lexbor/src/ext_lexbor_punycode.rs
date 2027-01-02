@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_encoding_decode::lxb_encoding_decode_utf_8_length;
 use crate::ext_lexbor_encoding_decode::lxb_encoding_decode_valid_utf_8_single;
 use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_single;
@@ -131,7 +132,7 @@ fn lxb_punycode_encode_realloc(
     mut buffer: *const lxb_char_t,
 ) -> *mut lxb_char_t {
     unsafe {
-    let mut cur_size: size_t = (*end).offset_from(*buf) as ::core::ffi::c_long as size_t;
+    let mut cur_size: size_t = (*end).c_offset_from(*buf) as ::core::ffi::c_long as size_t;
     let mut nsize: size_t = cur_size.wrapping_mul(2 as size_t);
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if *buf == buffer as *mut lxb_char_t {
@@ -163,7 +164,7 @@ fn lxb_punycode_decode_realloc(
     mut buffer: *const lxb_codepoint_t,
 ) -> *mut lxb_codepoint_t {
     unsafe {
-    let mut cur_size: size_t = (*end).offset_from(*buf) as ::core::ffi::c_long as size_t;
+    let mut cur_size: size_t = (*end).c_offset_from(*buf) as ::core::ffi::c_long as size_t;
     let mut nsize: size_t = cur_size.wrapping_mul(2 as size_t);
     let mut tmp: *mut lxb_codepoint_t = ::core::ptr::null_mut::<lxb_codepoint_t>();
     if *buf == buffer as *mut lxb_codepoint_t {
@@ -234,7 +235,7 @@ fn lxb_punycode_encode_body(
     n = LXB_PUNYCODE_INITIAL_N as ::core::ffi::c_int as size_t;
     bias = LXB_PUNYCODE_INITIAL_BIAS as ::core::ffi::c_int as size_t;
     delta = 0 as size_t;
-    b = p.offset_from(buf) as ::core::ffi::c_long as size_t;
+    b = p.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     cps_p = cps.offset(b as isize);
     if cps_p >= cps_end {
         unchanged = true_0 != 0;
@@ -268,7 +269,7 @@ fn lxb_punycode_encode_body(
                     m = cp;
                 }
             }
-            h = (cps_p.offset_from(cps) as ::core::ffi::c_long
+            h = (cps_p.c_offset_from(cps) as ::core::ffi::c_long
                 + 1 as ::core::ffi::c_long) as size_t;
             if (m as size_t).wrapping_sub(n)
                 > (UINT32_MAX as size_t).wrapping_sub(delta).wrapping_div(h)
@@ -349,7 +350,7 @@ fn lxb_punycode_encode_body(
                                     LXB_PUNYCODE_BASE as ::core::ffi::c_int as size_t,
                                 );
                         }
-                        h = cps_p.offset_from(cps) as ::core::ffi::c_long as size_t;
+                        h = cps_p.c_offset_from(cps) as ::core::ffi::c_long as size_t;
                         if p >= end as *mut lxb_char_t {
                             p = lxb_punycode_encode_realloc(
                                 p,
@@ -386,7 +387,7 @@ fn lxb_punycode_encode_body(
                     "non-null function pointer",
                 )(
                 buf,
-                p.offset_from(buf) as ::core::ffi::c_long as size_t,
+                p.c_offset_from(buf) as ::core::ffi::c_long as size_t,
                 ctx,
                 unchanged,
             );
@@ -540,7 +541,7 @@ pub fn lxb_punycode_decode_cp(
             } else {
                 data
             };
-            in_0 = data_p.offset_from(data) as ::core::ffi::c_long as size_t;
+            in_0 = data_p.c_offset_from(data) as ::core::ffi::c_long as size_t;
             's_117: loop {
                 if !(in_0 < length) {
                     current_block = 3689906465960840878;
@@ -614,7 +615,7 @@ pub fn lxb_punycode_decode_cp(
                         }
                     }
                 }
-                h = (p.offset_from(buf) as ::core::ffi::c_long
+                h = (p.c_offset_from(buf) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long) as size_t;
                 bias = lxb_punycode_adapt(i.wrapping_sub(oldi), h, php_zend_type_core::value_is_zero(oldi));
                 if i.wrapping_div(h)
@@ -663,7 +664,7 @@ pub fn lxb_punycode_decode_cp(
                     status = cb
                         .expect(
                             "non-null function pointer",
-                        )(buf, p.offset_from(buf) as ::core::ffi::c_long as size_t, ctx);
+                        )(buf, p.c_offset_from(buf) as ::core::ffi::c_long as size_t, ctx);
                 }
             }
         }

@@ -5,6 +5,7 @@
 // as-is). Structure, grandfathered-tag tables and error paths
 // mirror upstream.
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_intl_stage2_common::*;
 extern "C" { fn zend_alter_ini_entry(name: *mut zend_string, new_value: *mut zend_string, modify_type: ::core::ffi::c_int, stage: ::core::ffi::c_int) -> ::core::ffi::c_int; }
 
@@ -780,7 +781,7 @@ fn append_key_value(
             loc_name.push(b'_');
         }
         let s = (*ele_value).value.str_0;
-        loc_name.extend_from_slice(::core::slice::from_raw_parts(
+        loc_name.extend_from_slice(php_zend_helpers::c_slice(
             zstr_val(s) as *const u8,
             zstr_len(s),
         ));
@@ -811,7 +812,7 @@ fn append_multiple_key_values(
             add_prefix(loc_name, key_name);
             loc_name.push(b'_');
             let s = (*ele_value).value.str_0;
-            loc_name.extend_from_slice(::core::slice::from_raw_parts(
+            loc_name.extend_from_slice(php_zend_helpers::c_slice(
                 zstr_val(s) as *const u8,
                 zstr_len(s),
             ));
@@ -835,7 +836,7 @@ fn append_multiple_key_values(
                 is_first += 1;
                 loc_name.push(b'_');
                 let s = (*data).value.str_0;
-                loc_name.extend_from_slice(::core::slice::from_raw_parts(
+                loc_name.extend_from_slice(php_zend_helpers::c_slice(
                     zstr_val(s) as *const u8,
                     zstr_len(s),
                 ));
@@ -875,7 +876,7 @@ fn append_multiple_key_values(
             is_first += 1;
             loc_name.push(b'_');
             let s = (*ele_value).value.str_0;
-            loc_name.extend_from_slice(::core::slice::from_raw_parts(
+            loc_name.extend_from_slice(php_zend_helpers::c_slice(
                 zstr_val(s) as *const u8,
                 zstr_len(s),
             ));
@@ -1378,7 +1379,7 @@ fn lookup_loc_range(
         }
         let s = (*ele_value).value.str_0;
         // zend_str_has_nul_byte
-        let bytes = ::core::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s));
+        let bytes = php_zend_helpers::c_slice(zstr_val(s) as *const u8, zstr_len(s));
         if bytes.contains(&0) {
             zend_argument_value_error(
                 2,
@@ -1610,9 +1611,9 @@ pub fn zif_locale_accept_from_http(
                 i += 1;
             }
             let len = if php_zend_type_core::ptr_is_present(end.is_null()) {
-                end.offset_from(start) as usize
+                end.c_offset_from(start) as usize
             } else {
-                http_accept_len - start.offset_from(http_accept) as usize
+                http_accept_len - start.c_offset_from(http_accept) as usize
             };
             if len > ULOC_FULLNAME_CAPACITY {
                 intl_error_set(

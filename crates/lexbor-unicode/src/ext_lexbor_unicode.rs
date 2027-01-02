@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_free;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_realloc;
@@ -444,7 +445,7 @@ pub fn lxb_unicode_flush(
                         "non-null function pointer",
                     )(
                     &raw mut buffer as *mut lxb_char_t,
-                    tmp.offset_from(&raw mut buffer as *mut lxb_char_t)
+                    tmp.c_offset_from(&raw mut buffer as *mut lxb_char_t)
                         as ::core::ffi::c_long as size_t,
                     ctx,
                 );
@@ -463,7 +464,7 @@ pub fn lxb_unicode_flush(
                 "non-null function pointer",
             )(
             &raw mut buffer as *mut lxb_char_t,
-            tmp.offset_from(&raw mut buffer as *mut lxb_char_t) as ::core::ffi::c_long
+            tmp.c_offset_from(&raw mut buffer as *mut lxb_char_t) as ::core::ffi::c_long
                 as size_t,
             ctx,
         );
@@ -509,7 +510,7 @@ pub fn lxb_unicode_flush_cp(
                         "non-null function pointer",
                     )(
                     &raw mut buffer as *mut lxb_codepoint_t,
-                    tmp.offset_from(&raw mut buffer as *mut lxb_codepoint_t)
+                    tmp.c_offset_from(&raw mut buffer as *mut lxb_codepoint_t)
                         as ::core::ffi::c_long as size_t,
                     ctx,
                 );
@@ -527,7 +528,7 @@ pub fn lxb_unicode_flush_cp(
                 "non-null function pointer",
             )(
             &raw mut buffer as *mut lxb_codepoint_t,
-            tmp.offset_from(&raw mut buffer as *mut lxb_codepoint_t)
+            tmp.c_offset_from(&raw mut buffer as *mut lxb_codepoint_t)
                 as ::core::ffi::c_long as size_t,
             ctx,
         );
@@ -551,12 +552,12 @@ fn lxb_unicode_check_buf(
     >();
     static buf_length: size_t = 1024 as size_t;
     if (*p).offset(length as isize) >= *end as *mut lxb_unicode_buffer_t {
-        len = (*p).offset_from((*uc).buf) as ::core::ffi::c_long as size_t;
-        new_len = ((*uc).end.offset_from((*uc).buf) as ::core::ffi::c_long as size_t)
+        len = (*p).c_offset_from((*uc).buf) as ::core::ffi::c_long as size_t;
+        new_len = ((*uc).end.c_offset_from((*uc).buf) as ::core::ffi::c_long as size_t)
             .wrapping_add(buf_length)
             .wrapping_add(length);
         starter_len = (if php_zend_type_core::ptr_is_present((*uc).starter.is_null()) {
-            (*uc).starter.offset_from((*uc).buf) as ::core::ffi::c_long
+            (*uc).starter.c_offset_from((*uc).buf) as ::core::ffi::c_long
         } else {
             0 as ::core::ffi::c_long
         }) as size_t;
@@ -760,7 +761,7 @@ fn lxb_unicode_normalize_body(
                             {
                                 (*uc).starter = p;
                                 (*uc).ican = p;
-                                if p.offset_from(buf) as ::core::ffi::c_long as size_t
+                                if p.c_offset_from(buf) as ::core::ffi::c_long as size_t
                                     >= (*uc).flush_cp
                                 {
                                     if !is_cp {
@@ -776,7 +777,7 @@ fn lxb_unicode_normalize_body(
                                     (*buf).cp = (*p).cp;
                                     (*buf).ccc = (*p).ccc;
                                     dp = buf
-                                        .offset(dp.offset_from(p) as ::core::ffi::c_long as isize);
+                                        .offset(dp.c_offset_from(p) as ::core::ffi::c_long as isize);
                                     p = buf;
                                     (*uc).starter = p;
                                     (*uc).ican = p;
@@ -801,7 +802,7 @@ fn lxb_unicode_normalize_body(
                     {
                         if np >= end && !is_last {
                             (*uc).p = p;
-                            (*uc).tmp_lenght = end.offset_from(tp) as ::core::ffi::c_long
+                            (*uc).tmp_lenght = end.c_offset_from(tp) as ::core::ffi::c_long
                                 as uint8_t;
                             memcpy(
                                 &raw mut (*uc).tmp as *mut lxb_char_t

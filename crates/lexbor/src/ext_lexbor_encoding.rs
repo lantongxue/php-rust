@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_lexbor_encoding_res::lxb_encoding_res_shs_entities;
 use php_zend_helpers::sys::{memcpy, memset};
 unsafe extern "C" {
@@ -351,7 +352,7 @@ pub extern "C" fn lxb_encoding_data_by_pre_name(
     entry = lexbor_shs_entry_get_lower_static(
         &raw const lxb_encoding_res_shs_entities as *const lexbor_shs_entry_t,
         name,
-        end.offset_from(name) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(name) as ::core::ffi::c_long as size_t,
     );
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_encoding_data_t>();

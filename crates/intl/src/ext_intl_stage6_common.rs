@@ -595,7 +595,7 @@ pub fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
     if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return Vec::new();
     }
-    ::core::slice::from_raw_parts(s as *const u8, len).to_vec()
+    php_zend_helpers::c_slice(s as *const u8, len).to_vec()
     }
 }
 pub fn zstr_bytes(s: *mut zend_string) -> Vec<u8> {

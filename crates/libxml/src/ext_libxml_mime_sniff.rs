@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -287,7 +288,7 @@ fn collect_a_sequence_of_code_points(
     {
         position = position.offset(1);
     }
-    return position.offset_from(start) as ::core::ffi::c_long as size_t;
+    return position.c_offset_from(start) as ::core::ffi::c_long as size_t;
     }
 }
 fn collect_an_http_quoted_string_with_extract_value(
@@ -297,7 +298,7 @@ fn collect_an_http_quoted_string_with_extract_value(
 ) -> *mut zend_string {
     unsafe {
     let mut value: *mut zend_string = zend_string_alloc(
-        end.offset_from(position) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(position) as ::core::ffi::c_long as size_t,
         false_0 != 0,
     ) as *mut zend_string;
     (*value).len = 0 as size_t;
@@ -357,7 +358,7 @@ fn is_empty_string_or_does_not_solely_contain_http_token_code_points(
 ) -> bool {
     unsafe {
     return crate::libxml_core::is_empty_or_not_solely_http_token(
-        ::core::slice::from_raw_parts(start, len),
+        php_zend_helpers::c_slice(start, len),
     );
     }
 }
@@ -367,7 +368,7 @@ fn solely_contains_http_quoted_string_tokens(
 ) -> bool {
     unsafe {
     return crate::libxml_core::solely_http_quoted_string_tokens(
-        ::core::slice::from_raw_parts(start as *const ::core::ffi::c_uchar, len),
+        php_zend_helpers::c_slice(start as *const ::core::ffi::c_uchar, len),
     );
     }
 }

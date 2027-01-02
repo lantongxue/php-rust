@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -251,7 +252,7 @@ fn php_json_scanner_copy_string(
     mut esc_size: size_t,
 ) {
     unsafe {
-    let mut len: size_t = ((*s).cursor.offset_from((*s).str_start) as ::core::ffi::c_long
+    let mut len: size_t = ((*s).cursor.c_offset_from((*s).str_start) as ::core::ffi::c_long
         as size_t)
         .wrapping_sub(esc_size)
         .wrapping_sub(1 as size_t);
@@ -272,7 +273,7 @@ fn php_json_ucs2_to_int_ex(
     mut start: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     unsafe {
-    let bytes = ::core::slice::from_raw_parts(
+    let bytes = php_zend_helpers::c_slice(
         (*s).cursor.offset(-(start as isize)).offset(-((size - 1) as isize)),
         size as usize,
     );
@@ -1030,7 +1031,7 @@ pub fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
                         } else if yych as ::core::ffi::c_int == '"' as i32 {
                             (*s).cursor = (*s).cursor.offset(1);
                             str = ::core::ptr::null_mut::<zend_string>();
-                            len = ((*s).cursor.offset_from((*s).str_start) as ::core::ffi::c_long
+                            len = ((*s).cursor.c_offset_from((*s).str_start) as ::core::ffi::c_long
                                 - (*s).str_esc as ::core::ffi::c_long
                                 - 1 as ::core::ffi::c_long
                                 + (*s).utf8_invalid_count as ::core::ffi::c_long)
@@ -2115,7 +2116,7 @@ pub fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
             let mut negative: bool = *(*s).token.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int
                 == '-' as i32;
-            let mut digits: size_t = ((*s).cursor.offset_from((*s).token) as ::core::ffi::c_long
+            let mut digits: size_t = ((*s).cursor.c_offset_from((*s).token) as ::core::ffi::c_long
                 - negative as ::core::ffi::c_long) as size_t;
             if digits >= PHP_JSON_INT_MAX_LENGTH as size_t {
                 if digits == PHP_JSON_INT_MAX_LENGTH as size_t {
@@ -2147,7 +2148,7 @@ pub fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
                 let mut __z_0: *mut zval = &raw mut (*s).value;
                 let mut __s: *mut zend_string = zend_string_init(
                     (*s).token as *mut ::core::ffi::c_char,
-                    (*s).cursor.offset_from((*s).token) as ::core::ffi::c_long as size_t,
+                    (*s).cursor.c_offset_from((*s).token) as ::core::ffi::c_long as size_t,
                     false,
                 ) as *mut zend_string;
                 (*__z_0).value.str_0 = __s as *mut zend_string;

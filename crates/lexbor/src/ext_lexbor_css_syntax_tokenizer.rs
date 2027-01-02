@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_create;
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_destroy;
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_init;
@@ -1343,7 +1344,7 @@ pub fn lxb_css_syntax_tokenizer_token(
         }
         (*token).offset = (*tkz).offset as uintptr_t;
         (*(token as *mut lxb_css_syntax_token_base_t)).length = begin
-            .offset_from((*tkz).in_p) as ::core::ffi::c_long as size_t;
+            .c_offset_from((*tkz).in_p) as ::core::ffi::c_long as size_t;
         (*tkz).offset = (*tkz)
             .offset
             .wrapping_add((*(token as *mut lxb_css_syntax_token_base_t)).length);
@@ -1459,7 +1460,7 @@ fn lxb_css_syntax_tokenizer_lookup_important_ch(
     stop_ch: lxb_char_t,
 ) -> bool {
     unsafe {
-    if !(end.offset_from(p) as ::core::ffi::c_long as size_t >= *length_0
+    if !(end.c_offset_from(p) as ::core::ffi::c_long as size_t >= *length_0
         && lexbor_str_data_ncasecmp(
             p,
             &raw const lxb_css_syntax_tokenizer_important as *const lxb_char_t,

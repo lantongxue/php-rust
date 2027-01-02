@@ -7,6 +7,7 @@
     unused_mut
 )]
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_lexbor_helpers::decl::{lexbor_array_obj_push};
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -351,7 +352,7 @@ pub fn lxb_html_tree_error_add(
     (*entry).id = id;
     (*entry).line = (*token).line;
     (*entry).column = (*token).column;
-    (*entry).length = (*token).end.offset_from((*token).begin) as ::core::ffi::c_long
+    (*entry).length = (*token).end.c_offset_from((*token).begin) as ::core::ffi::c_long
         as size_t;
     return entry;
     }
