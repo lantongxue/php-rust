@@ -201,7 +201,7 @@ pub fn php_dom_throw_error(
     mut error_code: dom_exception_code,
     mut strict_error: bool,
 ) {
-    unsafe {
+    {
     let mut error_message: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();

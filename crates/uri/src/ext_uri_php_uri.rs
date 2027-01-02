@@ -8021,7 +8021,7 @@ fn register_class_Uri_WhatWg_InvalidUrlException(
     }
 }
 fn register_class_Uri_WhatWg_UrlValidationErrorType() -> *mut zend_class_entry {
-    unsafe {
+    {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Uri\\WhatWg\\UrlValidationErrorType\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,

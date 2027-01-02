@@ -143,7 +143,7 @@ use php_zend_helpers::mb_convert_buf_add3;
 
 use php_zend_helpers::mb_convert_buf_add4;
 
-static nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
+static nflags_s: [[::core::ffi::c_char; 2]; 10] = {
     [
         { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -181,7 +181,7 @@ static nflags_code_sb: [::core::ffi::c_int; 10] = [
     0x2b09 as ::core::ffi::c_int,
     0x2b03 as ::core::ffi::c_int,
 ];
-static nflags_kddi: [[::core::ffi::c_char; 2]; 6] = unsafe {
+static nflags_kddi: [[::core::ffi::c_char; 2]; 6] = {
     [
         { const __S: &[u8; 2] = b"FR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -191,7 +191,7 @@ static nflags_kddi: [[::core::ffi::c_char; 2]; 6] = unsafe {
         { const __S: &[u8; 2] = b"KR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
-static nflags_sb: [[::core::ffi::c_char; 2]; 10] = unsafe {
+static nflags_sb: [[::core::ffi::c_char; 2]; 10] = {
     [
         { const __S: &[u8; 2] = b"JP"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },

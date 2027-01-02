@@ -6503,7 +6503,7 @@ pub extern "C" fn lxb_css_value_color_serialize(
     }
 }
 fn run_static_initializers() {
-    unsafe {
+    {
     str_lch.set(lexbor_str_t {
         data: b"lch(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

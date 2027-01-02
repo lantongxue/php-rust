@@ -3425,7 +3425,7 @@ pub fn zm_shutdown_xdebug(
     return SUCCESS;
     }
 fn xdebug_init_auto_globals() {
-    unsafe {
+    {
     zend_is_auto_global_str(
         b"_ENV\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

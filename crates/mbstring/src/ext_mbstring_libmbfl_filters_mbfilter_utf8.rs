@@ -1931,7 +1931,7 @@ fn mbfl_filt_conv_wchar_utf8_mobile(
     return 0 as ::core::ffi::c_int;
     }
 }
-static nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
+static nflags_s: [[::core::ffi::c_char; 2]; 10] = {
     [
         { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },

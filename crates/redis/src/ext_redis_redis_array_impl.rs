@@ -3758,7 +3758,7 @@ pub fn ra_move_key(
     mut z_from: *mut zval,
     mut z_to: *mut zval,
 ) {
-    unsafe {
+    {
     let mut res: [::core::ffi::c_long; 2] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_long,
         0,
