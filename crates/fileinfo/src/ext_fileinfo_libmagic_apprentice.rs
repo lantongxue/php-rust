@@ -1528,13 +1528,13 @@ fn apprentice_unmap(mut map: *mut magic_map) {
     }
 }
 fn mlist_alloc() -> *mut mlist {
-    unsafe {
+    {
     let mut mlist: *mut mlist = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<mlist>() as size_t,
     ) as *mut mlist;
-    (*mlist).prev = mlist;
-    (*mlist).next = (*mlist).prev;
+    php_zend_helpers::ptr_mut_c(mlist).prev = mlist;
+    php_zend_helpers::ptr_mut_c(mlist).next = php_zend_helpers::ptr_mut_c(mlist).prev;
     return mlist;
     }
 }
