@@ -69,18 +69,18 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
-extern "C" {
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn file_printable(
+unsafe extern "C" {
+    safe fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    safe fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    safe fn file_printable(
         _: *mut magic_set,
         _: *mut ::core::ffi::c_char,
         _: size_t,
         _: *const ::core::ffi::c_char,
         _: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn file_mdump(_: *mut magic);
+    safe fn file_mdump(_: *mut magic);
     fn file_magwarn(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
     fn file_magerror(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
     fn file_error(
