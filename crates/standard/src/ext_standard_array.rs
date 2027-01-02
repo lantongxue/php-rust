@@ -204,11 +204,11 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 // for the pointer-only uses in this translation).
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn imaxabs(__n: intmax_t) -> intmax_t;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
-    fn php_random_default_algo() -> *const php_random_algo;
-    fn php_random_default_status() -> *mut ::core::ffi::c_void;
+    safe fn php_random_default_algo() -> *const php_random_algo;
+    safe fn php_random_default_status() -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
