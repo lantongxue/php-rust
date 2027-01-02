@@ -6,7 +6,7 @@ pub type _xmlStartTag = php_xml_layout::Xmlstarttag;
 pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
-extern "C" {
+unsafe extern "C" {
     fn xmlStrndup(cur: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
     fn xmlStrncat(
         cur: *mut xmlChar,

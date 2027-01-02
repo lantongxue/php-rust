@@ -80,27 +80,27 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn xdebug_str_free(s: *mut xdebug_str);
+unsafe extern "C" {
+    safe fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_show_fname(
+    safe fn xdebug_show_fname(
         t: xdebug_func,
         flags: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
-    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
-    fn xdebug_lib_register_compiled_variables(fse: *mut function_stack_entry);
-    fn xdebug_is_stack_frame_filtered(
+    safe fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
+    safe fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
+    safe fn xdebug_lib_register_compiled_variables(fse: *mut function_stack_entry);
+    safe fn xdebug_is_stack_frame_filtered(
         filter_type: ::core::ffi::c_int,
         fse: *mut function_stack_entry,
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply_with_argument(
+    safe fn xdebug_hash_apply_with_argument(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
         cb: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
         argument: *mut ::core::ffi::c_void,
     );
-    fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
+    safe fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

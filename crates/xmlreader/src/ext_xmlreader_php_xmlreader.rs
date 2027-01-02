@@ -74,7 +74,7 @@ pub struct _xmlRelaxNG {
 pub struct _xmlRelaxNGParserCtxt {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn xmlParserInputBufferCreateMem(
         mem: *const ::core::ffi::c_char,
         size: ::core::ffi::c_int,

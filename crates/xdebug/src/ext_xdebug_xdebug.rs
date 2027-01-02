@@ -139,9 +139,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
-    fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
+unsafe extern "C" {
+    safe fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
+    safe fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

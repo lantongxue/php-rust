@@ -21,9 +21,9 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_hash_apply(
+unsafe extern "C" {
+    safe fn xdebug_str_free(s: *mut xdebug_str);
+    safe fn xdebug_hash_apply(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
         cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,

@@ -6,7 +6,7 @@ use php_zend_helpers::sys::{if_indextoname, inet_ntop, socket, strcpy};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
-extern "C" {
+unsafe extern "C" {
     fn sendmsg(
         __fd: ::core::ffi::c_int,
         __message: *const msghdr,

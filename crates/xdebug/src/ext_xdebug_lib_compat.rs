@@ -8,7 +8,7 @@ use php_zend_helpers::sys::{free, getpid, malloc, memcpy};
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

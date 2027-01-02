@@ -73,18 +73,18 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
+unsafe extern "C" {
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    fn zend_fetch_class(
+    safe fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
+    safe fn zend_fetch_class(
         class_name: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_get_zval_ptr(
+    safe fn zend_get_zval_ptr(
         opline: *const zend_op,
         op_type: ::core::ffi::c_int,
         node: *const znode_op,

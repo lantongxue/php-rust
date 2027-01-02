@@ -16,17 +16,17 @@ use crate::ext_xdebug_lib_trim::xdebug_trim;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
-extern "C" {
-    fn xdebug_strndup(
+unsafe extern "C" {
+    safe fn xdebug_strndup(
         s: *const ::core::ffi::c_char,
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_path_mapping_ctor(type_0: ::core::ffi::c_int) -> *mut xdebug_path_mapping;
-    fn xdebug_path_mapping_copy(
+    safe fn xdebug_str_new() -> *mut xdebug_str;
+    safe fn xdebug_path_mapping_ctor(type_0: ::core::ffi::c_int) -> *mut xdebug_path_mapping;
+    safe fn xdebug_path_mapping_copy(
         mapping: *mut xdebug_path_mapping,
     ) -> *mut xdebug_path_mapping;
-    fn xdebug_path_map_range_set(
+    safe fn xdebug_path_map_range_set(
         from: *mut xdebug_path_map_range,
         remote_begin: ::core::ffi::c_int,
         remote_end: ::core::ffi::c_int,
@@ -35,14 +35,14 @@ extern "C" {
         local_begin: ::core::ffi::c_int,
         local_end: ::core::ffi::c_int,
     );
-    fn xdebug_hash_extended_find(
+    safe fn xdebug_hash_extended_find(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_add_or_update(
+    safe fn xdebug_hash_add_or_update(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
