@@ -776,7 +776,7 @@ static mysqlnd_api_ext_ht: php_zend_helpers::SyncCell<HashTable> = php_zend_help
     pDestructor: None,
 });
 pub fn mysqlnd_reverse_api_init() {
-    unsafe {
+    {
     _zend_hash_init(
         mysqlnd_api_ext_ht.as_ptr(),
         3 as uint32_t,
@@ -786,7 +786,7 @@ pub fn mysqlnd_reverse_api_init() {
     }
 }
 pub fn mysqlnd_reverse_api_end() {
-    unsafe {
+    {
     zend_hash_destroy(mysqlnd_api_ext_ht.as_ptr());
     }
 }

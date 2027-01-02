@@ -2159,7 +2159,7 @@ static mysqlnd_pam_authentication_plugin: php_zend_helpers::SyncCell<st_mysqlnd_
     }
 });
 pub fn mysqlnd_register_builtin_authentication_plugins() {
-    unsafe {
+    {
     mysqlnd_plugin_register_ex(
         mysqlnd_native_auth_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );

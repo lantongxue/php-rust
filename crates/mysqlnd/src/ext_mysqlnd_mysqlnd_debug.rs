@@ -456,14 +456,14 @@ fn mysqlnd_mysqlnd_debug_open_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut reopen: bool,
 ) -> enum_func_status {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(self_0).file_name.is_null()) {
         return FAIL;
     }
-    (*self_0).stream = _php_stream_open_wrapper_ex(
-        (*self_0).file_name,
+    php_zend_helpers::ptr_mut_c(self_0).stream = _php_stream_open_wrapper_ex(
+        php_zend_helpers::ptr_mut_c(self_0).file_name,
         if php_zend_type_core::value_is_one(reopen as ::core::ffi::c_int)
-            || (*self_0).flags & 64 as ::core::ffi::c_uint != 0
+            || php_zend_helpers::ptr_mut_c(self_0).flags & 64 as ::core::ffi::c_uint != 0
         {
             b"ab\0" as *const u8 as *const ::core::ffi::c_char
         } else {
@@ -473,7 +473,7 @@ fn mysqlnd_mysqlnd_debug_open_pub(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    return (if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
+    return (if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(self_0).stream.is_null()) {
         PASS as ::core::ffi::c_int
     } else {
         FAIL as ::core::ffi::c_int
@@ -1576,7 +1576,7 @@ static mysqlnd_plugin_trace_log_plugin: php_zend_helpers::SyncCell<st_mysqlnd_pl
     }
 });
 pub fn mysqlnd_debug_trace_plugin_register() {
-    unsafe {
+    {
     mysqlnd_plugin_register_ex(
         mysqlnd_plugin_trace_log_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );

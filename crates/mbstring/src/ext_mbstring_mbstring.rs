@@ -2043,7 +2043,7 @@ fn php_mb_parse_encoding_array(
 fn php_mb_zend_encoding_fetcher(
     mut encoding_name: *const ::core::ffi::c_char,
 ) -> *const zend_encoding {
-    unsafe {
+    {
     return mbfl_name2encoding(encoding_name) as *const zend_encoding;
     }
 }
@@ -10278,7 +10278,7 @@ fn mb_guess_encoding(
     mut strict: bool,
     mut order_significant: bool,
 ) -> *const mbfl_encoding {
-    unsafe {
+    {
     return mb_guess_encoding_for_strings(
         &raw mut in_0 as *mut *const ::core::ffi::c_uchar,
         &raw mut in_len,

@@ -213,7 +213,7 @@ static mysqlnd_registered_plugins: php_zend_helpers::SyncCell<HashTable> = php_z
 });
 static mysqlnd_plugins_counter: php_zend_helpers::SyncCell<::core::ffi::c_uint> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_uint);
 pub fn mysqlnd_plugin_subsystem_init() {
-    unsafe {
+    {
     _zend_hash_init(
         mysqlnd_registered_plugins.as_ptr(),
         4 as uint32_t,
@@ -236,7 +236,7 @@ pub fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c_int {
     }
 }
 pub fn mysqlnd_plugin_subsystem_end() {
-    unsafe {
+    {
     zend_hash_apply(
         mysqlnd_registered_plugins.as_ptr(),
         Some(

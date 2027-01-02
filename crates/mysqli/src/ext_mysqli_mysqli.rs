@@ -2563,9 +2563,9 @@ pub fn zm_deactivate_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*mysqli_globals.as_ptr()).error_msg.is_null()) {
-        _efree((*mysqli_globals.as_ptr()).error_msg as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).error_msg.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).error_msg as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
     }
