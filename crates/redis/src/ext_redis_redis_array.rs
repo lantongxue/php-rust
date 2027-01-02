@@ -109,13 +109,13 @@ use crate::ext_redis_redis_array_impl::ra_index_unwatch;
 use crate::ext_redis_redis_array_impl::ra_move_key;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn ra_rehash(
+unsafe extern "C" {
+    safe fn ra_rehash(
         ra: *mut RedisArray,
         z_cb: *mut zend_fcall_info,
         z_cb_cache: *mut zend_fcall_info_cache,
     );
-    fn ra_make_array(
+    safe fn ra_make_array(
         hosts: *mut HashTable,
         z_fun: *mut zval,
         z_dist: *mut zval,
@@ -131,14 +131,14 @@ extern "C" {
         auth: *mut zend_string,
         pass: *mut zend_string,
     ) -> *mut RedisArray;
-    fn ra_load_array(name: *const ::core::ffi::c_char) -> *mut RedisArray;
-    fn ra_is_write_cmd(
+    safe fn ra_load_array(name: *const ::core::ffi::c_char) -> *mut RedisArray;
+    safe fn ra_is_write_cmd(
         ra: *mut RedisArray,
         cmd: *const ::core::ffi::c_char,
         cmd_len: ::core::ffi::c_int,
     ) -> zend_bool;
-    fn ra_find_node_by_name(ra: *mut RedisArray, host: *mut zend_string) -> *mut zval;
-    fn ra_find_node(
+    safe fn ra_find_node_by_name(ra: *mut RedisArray, host: *mut zend_string) -> *mut zval;
+    safe fn ra_find_node(
         ra: *mut RedisArray,
         key: *const ::core::ffi::c_char,
         key_len: ::core::ffi::c_int,
