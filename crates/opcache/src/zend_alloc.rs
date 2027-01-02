@@ -13,7 +13,7 @@ pub(crate) use php_zend_core::zend_alloc::_erealloc;
 pub(crate) use ::core::ffi::c_void;
 pub(crate) use libc::size_t;
 
-extern "C" {
+unsafe extern "C" {
 
 
 

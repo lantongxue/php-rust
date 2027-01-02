@@ -14,7 +14,7 @@ use php_zend_helpers::sys::{close, free, malloc, memcpy, memset, strcmp, strerro
 use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
 use crate::ext_opcache_shared_alloc_shm::zend_alloc_shm_handlers;
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
-extern "C" {
+unsafe extern "C" {
     fn memfd_create(
         __name: *const ::core::ffi::c_char,
         __flags: ::core::ffi::c_uint,

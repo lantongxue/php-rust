@@ -1,7 +1,7 @@
 use php_zend_helpers::sys::{calloc, close, getpid};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{ftruncate, mmap, munmap};
-extern "C" {
+unsafe extern "C" {
     fn shm_open(
         __name: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,

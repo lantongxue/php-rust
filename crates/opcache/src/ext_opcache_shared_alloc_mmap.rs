@@ -4,7 +4,7 @@ use php_zend_helpers::sys::{calloc, strstr};
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{mmap, munmap};
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

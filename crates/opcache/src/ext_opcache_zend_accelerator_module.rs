@@ -61,34 +61,34 @@ use crate::ext_opcache_zend_shared_alloc::smm_shared_globals;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_unlock;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_free_memory;
 use crate::ext_opcache_zend_shared_alloc::zend_accel_get_shared_model;
-extern "C" {
-    fn zend_jit_blacklist_function(op_array: *mut zend_op_array);
+unsafe extern "C" {
+    safe fn zend_jit_blacklist_function(op_array: *mut zend_op_array);
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn validate_timestamp_and_record_ex(
+    safe fn validate_timestamp_and_record_ex(
         persistent_script: *mut zend_persistent_script,
         file_handle: *mut zend_file_handle,
     ) -> zend_result;
-    fn persistent_compile_file(
+    safe fn persistent_compile_file(
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
-    fn display_ini_entries(module: *mut zend_module_entry);
-    fn php_format_date(
+    safe fn display_ini_entries(module: *mut zend_module_entry);
+    safe fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
         ts: time_t,
         localtime_0: bool,
     ) -> *mut zend_string;
-    fn zend_jit_config(
+    safe fn zend_jit_config(
         jit_options: *mut zend_string,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_jit_debug_config(
+    safe fn zend_jit_debug_config(
         old_val: zend_long,
         new_val: zend_long,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_jit_status(ret: *mut zval);
+    safe fn zend_jit_status(ret: *mut zval);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

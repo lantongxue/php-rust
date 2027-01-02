@@ -1,6 +1,6 @@
 use php_zend_helpers::sys::{calloc};
 use php_zend_helpers::sys::{shmat, shmdt};
-extern "C" {
+unsafe extern "C" {
     fn shmctl(
         __shmid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

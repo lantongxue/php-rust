@@ -200,8 +200,8 @@ use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_save_state;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_restore_state;
 use crate::ext_opcache_zend_shared_alloc::zend_accel_in_shm;
-extern "C" {
-    fn zend_file_cache_script_load(
+unsafe extern "C" {
+    safe fn zend_file_cache_script_load(
         file_handle: *mut zend_file_handle,
     ) -> *mut zend_persistent_script;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
@@ -209,47 +209,47 @@ extern "C" {
         __callback: php_zend_layout::OptRustFn3<*mut dl_phdr_info, size_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         __data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn zend_get_page_size() -> size_t;
+    safe fn zend_get_page_size() -> size_t;
     static mut zend_accel_schedule_restart_hook:
         php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
-    fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
-    fn zend_emit_recorded_errors_ex(num_errors: uint32_t, errors: *mut *mut zend_error_info);
-    fn zend_update_class_constant(
+    safe fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
+    safe fn zend_emit_recorded_errors_ex(num_errors: uint32_t, errors: *mut *mut zend_error_info);
+    safe fn zend_update_class_constant(
         c: *mut zend_class_constant,
         name: *const zend_string,
         scope: *mut zend_class_entry,
     ) -> zend_result;
-    fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn php_stream_xport_get_hash() -> *mut HashTable;
-    fn zend_do_link_class(
+    safe fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
+    safe fn php_stream_xport_get_hash() -> *mut HashTable;
+    safe fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
         key: *const zend_string,
     ) -> *mut zend_class_entry;
-    fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
+    safe fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn php_child_init();
-    fn php_request_startup() -> zend_result;
-    fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
-    fn _php_stream_stat_path(
+    safe fn php_child_init();
+    safe fn php_request_startup() -> zend_result;
+    safe fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
+    safe fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
+    safe fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable;
-    fn php_get_stream_filters_hash_global() -> *mut HashTable;
-    fn php_call_shutdown_functions();
-    fn php_free_shutdown_functions();
+    safe fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable;
+    safe fn php_get_stream_filters_hash_global() -> *mut HashTable;
+    safe fn php_call_shutdown_functions();
+    safe fn php_free_shutdown_functions();
     static mut zend_jit_startup_ok: bool;
-    fn zend_jit_check_support() -> ::core::ffi::c_int;
-    fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
-    fn zend_is_auto_global(name: *mut zend_string) -> bool;
+    safe fn zend_jit_check_support() -> ::core::ffi::c_int;
+    safe fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
+    safe fn zend_is_auto_global(name: *mut zend_string) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

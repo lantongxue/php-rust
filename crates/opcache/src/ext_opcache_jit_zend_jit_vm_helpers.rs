@@ -134,23 +134,23 @@ pub const EX_SYMBOL_TABLE_OFFSET: usize = 56;
 // offsetof(zend_executor_globals, vm_stack).
 pub const EG_VM_STACK_OFFSET: usize = 496;
 
-extern "C" {
-    fn zend_clean_and_cache_symbol_table(symbol_table: *mut HashTable);
-    fn zend_free_extra_named_params(extra_named_params: *mut HashTable);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_deprecated_function(fbc: *const zend_function);
-    fn zend_nodiscard_function(fbc: *const zend_function);
-    fn zend_deprecated_constant(c: *const zend_constant, constant_name: *const zend_string);
+unsafe extern "C" {
+    safe fn zend_clean_and_cache_symbol_table(symbol_table: *mut HashTable);
+    safe fn zend_free_extra_named_params(extra_named_params: *mut HashTable);
+    safe fn zval_ptr_dtor(zval_ptr: *mut zval);
+    safe fn zend_deprecated_function(fbc: *const zend_function);
+    safe fn zend_nodiscard_function(fbc: *const zend_function);
+    safe fn zend_deprecated_constant(c: *const zend_constant, constant_name: *const zend_string);
     fn zend_error(level: c_int, format: *const c_char, ...);
     fn zend_throw_error(exception_ce: *mut c_void, format: *const c_char, ...);
-    fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
-    fn _zend_handle_numeric_str_ex(
+    safe fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
+    safe fn _zend_handle_numeric_str_ex(
         key: *const c_char,
         length: usize,
         idx: *mut zend_ulong,
     ) -> bool;
-    fn gc_possible_root(p: *mut c_void);
-    fn rc_dtor_func(p: *mut c_void);
+    safe fn gc_possible_root(p: *mut c_void);
+    safe fn rc_dtor_func(p: *mut c_void);
 }
 
 /// The (execute_data, opline) pair the GCC global
@@ -1605,9 +1605,9 @@ pub const EX_RETURN_VALUE_OFFSET: usize = 16;
 pub const OBJ_CE_OFFSET: usize = 16;
 pub const OBJ_HANDLERS_OFFSET: usize = 24;
 
-extern "C" {
+unsafe extern "C" {
     // Zend/zend_object_handlers.h:256 (ZEND_API).
-    fn zend_get_property_info(
+    safe fn zend_get_property_info(
         ce: *const zend_class_entry,
         member: *mut zend_string,
         silent: c_int,
@@ -1846,7 +1846,7 @@ fn vmh_symtable_find(
     "ret",
     ".size php_rust_call_hybrid_handler, .-php_rust_call_hybrid_handler",
 );
-extern "C" {
+unsafe extern "C" {
     fn php_rust_call_hybrid_handler(
         handler: *const c_void,
         execute_data: *mut zend_execute_data,

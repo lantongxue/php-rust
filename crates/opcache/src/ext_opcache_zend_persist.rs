@@ -70,15 +70,15 @@ pub use ::core::arch::x86::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_stor
 pub use ::core::arch::x86_64::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_storeu_si128};
 #[cfg(target_arch = "x86_64")]
 pub type __m128i_u = __m128i;
-extern "C" {
-    fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
-    fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void;
-    fn zend_jit_op_array(
+unsafe extern "C" {
+    safe fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
+    safe fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void;
+    safe fn zend_jit_op_array(
         op_array: *mut zend_op_array,
         script: *mut zend_script,
     ) -> ::core::ffi::c_int;
-    fn zend_jit_script(script: *mut zend_script) -> ::core::ffi::c_int;
-    fn zend_vm_set_opcode_handler_ex(
+    safe fn zend_jit_script(script: *mut zend_script) -> ::core::ffi::c_int;
+    safe fn zend_vm_set_opcode_handler_ex(
         opcode: *mut zend_op,
         op1_info: uint32_t,
         op2_info: uint32_t,

@@ -7,7 +7,7 @@ use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{asctime, fclose, fflush, fopen, localtime};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{abort, exit, getpid, strcmp};
-extern "C" {
+unsafe extern "C" {
 
 
 

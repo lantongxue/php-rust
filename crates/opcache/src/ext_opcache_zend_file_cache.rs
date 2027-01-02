@@ -71,16 +71,16 @@ use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_init_xlat_table;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_destroy_xlat_table;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_register_xlat_entry;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
-extern "C" {
-    fn zend_get_file_handle_timestamp(
+unsafe extern "C" {
+    safe fn zend_get_file_handle_timestamp(
         file_handle: *mut zend_file_handle,
         size: *mut size_t,
     ) -> accel_time_t;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
+    safe fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn zend_serialize_opcode_handler(op: *mut zend_op);
-    fn zend_deserialize_opcode_handler(op: *mut zend_op);
+    safe fn zend_serialize_opcode_handler(op: *mut zend_op);
+    safe fn zend_deserialize_opcode_handler(op: *mut zend_op);
     fn writev(
         __fd: ::core::ffi::c_int,
         __iovec: *const iovec,
