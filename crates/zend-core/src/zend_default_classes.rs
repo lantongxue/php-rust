@@ -15,7 +15,7 @@ use crate::zend_generators::zend_register_generator_ce;
 use crate::zend_interfaces::zend_register_interfaces;
 use crate::zend_iterators::zend_register_iterator_wrapper;
 use crate::zend_weakrefs::zend_register_weakref_ce;
-extern "C" {
+unsafe extern "C" {
 }
 pub fn zend_register_default_classes() {
     zend_register_interfaces();

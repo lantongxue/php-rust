@@ -4,8 +4,8 @@ use crate::zend_execute::execute_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-    fn fast_registration() -> bool;
+unsafe extern "C" {
+    safe fn fast_registration() -> bool;
 }
 use crate::zend::zend_flf_handlers;
 use crate::zend_execute_API::zend_execute_ex;
@@ -178,30 +178,30 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
-    fn zend_ast_create_znode(node: *const znode) -> *mut zend_ast;
-    fn zend_ast_create_list_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
-    fn zend_ast_create_3(
+unsafe extern "C" {
+    safe fn zend_ast_create_znode(node: *const znode) -> *mut zend_ast;
+    safe fn zend_ast_create_list_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
+    safe fn zend_ast_create_3(
         kind: zend_ast_kind,
         child1: *mut zend_ast,
         child2: *mut zend_ast,
         child3: *mut zend_ast,
     ) -> *mut zend_ast;
-    fn zend_ast_create_2(
+    safe fn zend_ast_create_2(
         kind: zend_ast_kind,
         child1: *mut zend_ast,
         child2: *mut zend_ast,
     ) -> *mut zend_ast;
-    fn zend_ast_create_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
+    safe fn zend_ast_create_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
     static std_object_handlers: zend_object_handlers;
-    fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
-    fn lex_scan(zendlval: *mut zval, elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
-    fn zend_ast_export(
+    safe fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
+    safe fn lex_scan(zendlval: *mut zval, elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
+    safe fn zend_ast_export(
         prefix: *const ::core::ffi::c_char,
         ast: *mut zend_ast,
         suffix: *const ::core::ffi::c_char,
     ) -> *mut zend_string;
-    fn zend_declare_typed_property(
+    safe fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         property: *mut zval,
@@ -209,7 +209,7 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
+    safe fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,
@@ -217,21 +217,21 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_class_constant;
-    fn zend_declare_class_constant_ex(
+    safe fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,
         access_type: ::core::ffi::c_int,
         doc_comment: *mut zend_string,
     ) -> *mut zend_class_constant;
-    fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn zend_get_default_from_internal_arg_info(
+    safe fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
+    safe fn zend_get_default_from_internal_arg_info(
         default_value_zval: *mut zval,
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
-    fn zend_class_redeclaration_error(type_0: ::core::ffi::c_int, old_ce: *mut zend_class_entry);
-    fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
-    fn zend_add_attribute(
+    safe fn zend_class_redeclaration_error(type_0: ::core::ffi::c_int, old_ce: *mut zend_class_entry);
+    safe fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
+    safe fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
         argc: uint32_t,
@@ -239,20 +239,20 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn zend_do_link_class(
+    safe fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
         key: *const zend_string,
     ) -> *mut zend_class_entry;
-    fn zend_try_early_bind(
+    safe fn zend_try_early_bind(
         ce: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         lcname: *mut zend_string,
         delayed_early_binding: *mut zval,
     ) -> *mut zend_class_entry;
-    fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
+    safe fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
 
-    fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
+    safe fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

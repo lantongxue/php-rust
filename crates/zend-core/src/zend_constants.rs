@@ -1,7 +1,7 @@
 use crate::zend_inheritance::zend_visibility_string;
 use crate::zend_object_handlers::zend_check_protected;
-extern "C" {
-    fn fast_registration() -> bool;
+unsafe extern "C" {
+    safe fn fast_registration() -> bool;
 }
 use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
@@ -70,7 +70,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
 
 
 }

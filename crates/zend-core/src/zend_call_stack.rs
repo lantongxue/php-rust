@@ -53,7 +53,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // for the pointer-only uses in this translation).
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
-extern "C" {
+unsafe extern "C" {
     fn gettid() -> __pid_t;
     fn getrlimit(__resource: __rlimit_resource_t, __rlimits: *mut rlimit) -> ::core::ffi::c_int;
     fn pthread_self() -> pthread_t;

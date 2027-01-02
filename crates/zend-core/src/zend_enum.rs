@@ -69,7 +69,7 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;

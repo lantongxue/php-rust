@@ -1,13 +1,13 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-    fn zend_error_zstr_at(orig_type: ::core::ffi::c_int, error_filename: *mut zend_string, error_lineno: uint32_t, message: *mut zend_string);
-    fn add_assoc_double_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, d: ::core::ffi::c_double);
-    fn add_assoc_long_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, n: zend_long);
-    fn zend_wrong_parameter_error(error_code: ::core::ffi::c_int, num: uint32_t, name: *mut ::core::ffi::c_char, expected_type: zend_expected_type, arg: *mut zval);
-    fn zend_wrong_parameter_type_error(num: uint32_t, expected_type: zend_expected_type, arg: *mut zval);
-    fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
+unsafe extern "C" {
+    safe fn zend_error_zstr_at(orig_type: ::core::ffi::c_int, error_filename: *mut zend_string, error_lineno: uint32_t, message: *mut zend_string);
+    safe fn add_assoc_double_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, d: ::core::ffi::c_double);
+    safe fn add_assoc_long_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, n: zend_long);
+    safe fn zend_wrong_parameter_error(error_code: ::core::ffi::c_int, num: uint32_t, name: *mut ::core::ffi::c_char, expected_type: zend_expected_type, arg: *mut zval);
+    safe fn zend_wrong_parameter_type_error(num: uint32_t, expected_type: zend_expected_type, arg: *mut zval);
+    safe fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
 }
 use crate::zend::zend_flf_functions;
 use crate::zend_compile::compiler_globals;
@@ -107,19 +107,19 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
-    fn zend_register_module_ex(
+    safe fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
+    safe fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,
     ) -> *mut zend_module_entry;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn _zend_fnew_array_0() -> *mut HashTable;
-    fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
-    fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
-    fn zend_get_zval_ptr(
+    safe fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
+    safe fn zend_rebuild_symbol_table() -> *mut zend_array;
+    safe fn _zend_fnew_array_0() -> *mut HashTable;
+    safe fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
+    safe fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
+    safe fn zend_get_zval_ptr(
         opline: *const zend_op,
         op_type: ::core::ffi::c_int,
         node: *const znode_op,
