@@ -1260,7 +1260,7 @@ pub extern "C" fn zend_wrong_parameter_error(
     mut expected_type: zend_expected_type,
     mut arg: *mut zval,
 ) {
-    unsafe {
+    {
     // pure-Rust line: dispatch decision in forbid zend_type_core.
     use crate::zend_type_core::WrongParameterDispatch as D;
     match crate::zend_type_core::wrong_parameter_dispatch(error_code) {
