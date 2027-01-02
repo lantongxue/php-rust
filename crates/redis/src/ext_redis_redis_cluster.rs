@@ -1491,7 +1491,7 @@ fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
 }
 #[inline]
 fn redis_cmd_free(mut cmd: *mut RedisCmd) {
-    unsafe {
+    {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
     }
 }
@@ -1559,10 +1559,10 @@ fn cluster_send_rcmd(
     mut c: *mut redisCluster,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
-    unsafe {
+    {
     return cluster_send_command(
         c,
-        (*cmd).slot,
+        php_zend_helpers::ptr_mut_c(cmd).slot,
         redis_cmd_str(cmd),
         redis_cmd_len(cmd) as ::core::ffi::c_int,
     );
