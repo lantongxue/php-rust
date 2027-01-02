@@ -191,7 +191,7 @@ fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
-    unsafe {
+    {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
@@ -205,9 +205,9 @@ fn lxb_html_tree_active_formatting_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lexbor_array_push(
-        (*tree).active_formatting,
+        php_zend_helpers::ptr_mut_c(tree).active_formatting,
         node as *mut ::core::ffi::c_void,
     );
     }
@@ -217,8 +217,8 @@ fn lxb_html_tree_active_formatting_remove(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) {
-    unsafe {
-    lexbor_array_delete((*tree).active_formatting, idx, 1 as size_t);
+    {
+    lexbor_array_delete(php_zend_helpers::ptr_mut_c(tree).active_formatting, idx, 1 as size_t);
     }
 }
 static lxb_html_tree_active_formatting_marker_static: php_zend_helpers::SyncCell<lxb_html_element_t> = php_zend_helpers::SyncCell::new(lxb_html_element {

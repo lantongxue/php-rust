@@ -237,7 +237,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
 pub fn lxb_css_memory_create() -> *mut lxb_css_memory_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_memory_t>() as size_t,

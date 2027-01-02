@@ -145,7 +145,7 @@ pub fn lxb_html_progress_element_interface_create(
 pub extern "C" fn lxb_html_progress_element_interface_destroy(
     mut progress_element: *mut lxb_html_progress_element_t,
 ) -> *mut lxb_html_progress_element_t {
-    unsafe {
+    {
     lxb_dom_node_interface_destroy(progress_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_progress_element_t>();
     }

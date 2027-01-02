@@ -642,7 +642,7 @@ pub extern "C" fn lxb_css_parser_fail(
 pub extern "C" fn lxb_css_parser_unexpected(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
-    unsafe {
+    {
     lxb_css_parser_unexpected_status(parser);
     return true_0 != 0;
     }

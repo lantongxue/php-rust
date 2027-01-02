@@ -83,7 +83,7 @@ use php_lexbor_helpers::lexbor_array_obj_get;
 
 
 pub fn lxb_css_log_create() -> *mut lxb_css_log_t {
-    unsafe {
+    {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lxb_css_log_t>() as size_t)
         as *mut lxb_css_log_t;
     }

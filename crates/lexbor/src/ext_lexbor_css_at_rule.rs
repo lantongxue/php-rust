@@ -795,9 +795,9 @@ pub fn lxb_css_at_rule_convert_to_undef(
 pub fn lxb_css_at_rule__undef_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_at_rule__undef_t>() as size_t,
     );
     }
@@ -908,9 +908,9 @@ pub fn lxb_css_at_rule__undef_serialize(
 pub fn lxb_css_at_rule__custom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_at_rule__custom_t>() as size_t,
     );
     }
@@ -1000,9 +1000,9 @@ pub fn lxb_css_at_rule__custom_serialize(
 pub fn lxb_css_at_rule_media_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_at_rule_media_t>() as size_t,
     );
     }
@@ -1024,9 +1024,9 @@ pub fn lxb_css_at_rule_media_serialize(
 pub fn lxb_css_at_rule_namespace_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_at_rule_namespace_t>() as size_t,
     );
     }
@@ -1048,9 +1048,9 @@ pub fn lxb_css_at_rule_namespace_serialize(
 pub fn lxb_css_at_rule_font_face_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_at_rule_font_face_t>() as size_t,
     );
     }

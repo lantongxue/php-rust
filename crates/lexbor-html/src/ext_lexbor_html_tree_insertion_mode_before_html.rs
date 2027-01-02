@@ -477,7 +477,7 @@ fn lxb_html_tree_insert_node(
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
 ) {
-    unsafe {
+    {
     if ipos as ::core::ffi::c_uint
         == LXB_HTML_TREE_INSERTION_POSITION_BEFORE as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -493,8 +493,8 @@ fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    {
+    return lexbor_array_push(php_zend_helpers::ptr_mut_c(tree).open_elements, node as *mut ::core::ffi::c_void);
     }
 }
 pub fn lxb_html_tree_insertion_mode_before_html(
@@ -589,8 +589,8 @@ fn lxb_html_tree_insertion_mode_before_html_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    match (*token).tag_id {
+    {
+    match php_zend_helpers::ptr_mut_c(token).tag_id {
         97 | 31 | 101 | 32 => {
             return lxb_html_tree_insertion_mode_before_html_anything_else(tree);
         }

@@ -461,7 +461,7 @@ fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
-    unsafe {
+    {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
@@ -475,8 +475,8 @@ fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    {
+    return lexbor_array_push(php_zend_helpers::ptr_mut_c(tree).open_elements, node as *mut ::core::ffi::c_void);
     }
 }
 #[no_mangle]
@@ -630,8 +630,8 @@ fn lxb_html_tree_insertion_mode_after_head_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    match (*token).tag_id {
+    {
+    match php_zend_helpers::ptr_mut_c(token).tag_id {
         181 => return lxb_html_tree_insertion_mode_in_head(tree, token),
         31 | 101 | 32 => {
             return lxb_html_tree_insertion_mode_after_head_anything_else(tree);

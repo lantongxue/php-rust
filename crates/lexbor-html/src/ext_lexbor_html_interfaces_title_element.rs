@@ -122,8 +122,8 @@ fn lxb_dom_document_create_struct(
     mut document: *mut lxb_dom_document_t,
     mut struct_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return lexbor_mraw_calloc((*document).mraw, struct_size);
+    {
+    return lexbor_mraw_calloc(php_zend_helpers::ptr_mut_c(document).mraw, struct_size);
     }
 }
 #[inline]
@@ -131,8 +131,8 @@ fn lxb_dom_document_destroy_struct(
     mut document: *mut lxb_dom_document_t,
     mut structure: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return lexbor_mraw_free((*document).mraw, structure);
+    {
+    return lexbor_mraw_free(php_zend_helpers::ptr_mut_c(document).mraw, structure);
     }
 }
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;

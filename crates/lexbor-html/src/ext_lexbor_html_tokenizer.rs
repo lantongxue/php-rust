@@ -544,7 +544,7 @@ pub static lxb_html_tokenizer_eof: php_zend_helpers::SyncStatic<*const lxb_char_
     as *const ::core::ffi::c_char as *const lxb_char_t);
 #[no_mangle]
 pub extern "C" fn lxb_html_tokenizer_create() -> *mut lxb_html_tokenizer_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_html_tokenizer_t>() as size_t,
@@ -1469,19 +1469,19 @@ pub extern "C" fn lxb_html_tokenizer_attr_last_duplicate(
 pub extern "C" fn lxb_html_tokenizer_validate_close_tag(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
-    unsafe {
-    if !(*(*tkz).token).attr_last.is_null() {
+    {
+    if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(tkz).token).attr_last.is_null() {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
-            (*(*(*tkz).token).attr_last).name_begin,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(tkz).token).attr_last).name_begin,
             LXB_HTML_TOKENIZER_ERROR_ENTAWIAT,
         );
     }
-    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int)
     {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
-            (*(*tkz).token).end,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(tkz).token).end,
             LXB_HTML_TOKENIZER_ERROR_ENTAWITRSO,
         );
     }

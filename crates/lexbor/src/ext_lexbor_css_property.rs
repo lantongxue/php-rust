@@ -6654,9 +6654,9 @@ pub fn lxb_css_property_destroy(
 pub extern "C" fn lxb_css_property__undef_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property__undef_t>() as size_t,
     );
     }
@@ -6695,9 +6695,9 @@ pub fn lxb_css_property__undef_serialize(
 pub fn lxb_css_property__custom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property__custom_t>() as size_t,
     );
     }
@@ -6739,9 +6739,9 @@ pub fn lxb_css_property__custom_serialize(
 pub fn lxb_css_property_display_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_display_t>() as size_t,
     );
     }
@@ -6813,9 +6813,9 @@ pub fn lxb_css_property_display_serialize(
 pub fn lxb_css_property_order_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_order_t>() as size_t,
     );
     }
@@ -6832,7 +6832,7 @@ pub fn lxb_css_property_order_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_integer_type_sr(
         style as *const lxb_css_value_integer_type_t,
         cb,
@@ -6843,9 +6843,9 @@ pub fn lxb_css_property_order_serialize(
 pub fn lxb_css_property_visibility_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_visibility_t>() as size_t,
     );
     }
@@ -6871,9 +6871,9 @@ pub fn lxb_css_property_visibility_serialize(
 pub fn lxb_css_property_width_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_width_t>() as size_t,
     );
     }
@@ -6907,9 +6907,9 @@ pub fn lxb_css_property_width_serialize(
 pub fn lxb_css_property_height_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_height_t>() as size_t,
     );
     }
@@ -6931,9 +6931,9 @@ pub fn lxb_css_property_height_serialize(
 pub fn lxb_css_property_box_sizing_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_box_sizing_t>() as size_t,
     );
     }
@@ -6959,9 +6959,9 @@ pub fn lxb_css_property_box_sizing_serialize(
 pub fn lxb_css_property_min_width_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_min_width_t>() as size_t,
     );
     }
@@ -6983,9 +6983,9 @@ pub fn lxb_css_property_min_width_serialize(
 pub fn lxb_css_property_min_height_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_min_height_t>() as size_t,
     );
     }
@@ -7007,9 +7007,9 @@ pub fn lxb_css_property_min_height_serialize(
 pub fn lxb_css_property_max_width_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_max_width_t>() as size_t,
     );
     }
@@ -7031,9 +7031,9 @@ pub fn lxb_css_property_max_width_serialize(
 pub fn lxb_css_property_max_height_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_max_height_t>() as size_t,
     );
     }
@@ -7055,9 +7055,9 @@ pub fn lxb_css_property_max_height_serialize(
 pub fn lxb_css_property_margin_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_margin_t>() as size_t,
     );
     }
@@ -7123,9 +7123,9 @@ pub fn lxb_css_property_margin_serialize(
 pub fn lxb_css_property_margin_top_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_margin_top_t>() as size_t,
     );
     }
@@ -7142,7 +7142,7 @@ pub fn lxb_css_property_margin_top_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7153,9 +7153,9 @@ pub fn lxb_css_property_margin_top_serialize(
 pub fn lxb_css_property_margin_right_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_margin_right_t>() as size_t,
     );
     }
@@ -7172,7 +7172,7 @@ pub fn lxb_css_property_margin_right_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7183,9 +7183,9 @@ pub fn lxb_css_property_margin_right_serialize(
 pub fn lxb_css_property_margin_bottom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_margin_bottom_t>() as size_t,
     );
     }
@@ -7202,7 +7202,7 @@ pub fn lxb_css_property_margin_bottom_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7213,9 +7213,9 @@ pub fn lxb_css_property_margin_bottom_serialize(
 pub fn lxb_css_property_margin_left_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_margin_left_t>() as size_t,
     );
     }
@@ -7232,7 +7232,7 @@ pub fn lxb_css_property_margin_left_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7243,9 +7243,9 @@ pub fn lxb_css_property_margin_left_serialize(
 pub fn lxb_css_property_padding_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_padding_t>() as size_t,
     );
     }
@@ -7267,9 +7267,9 @@ pub fn lxb_css_property_padding_serialize(
 pub fn lxb_css_property_padding_top_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_padding_top_t>() as size_t,
     );
     }
@@ -7286,7 +7286,7 @@ pub fn lxb_css_property_padding_top_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7297,9 +7297,9 @@ pub fn lxb_css_property_padding_top_serialize(
 pub fn lxb_css_property_padding_right_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_padding_right_t>() as size_t,
     );
     }
@@ -7316,7 +7316,7 @@ pub fn lxb_css_property_padding_right_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7327,9 +7327,9 @@ pub fn lxb_css_property_padding_right_serialize(
 pub fn lxb_css_property_padding_bottom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_padding_bottom_t>() as size_t,
     );
     }
@@ -7346,7 +7346,7 @@ pub fn lxb_css_property_padding_bottom_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7357,9 +7357,9 @@ pub fn lxb_css_property_padding_bottom_serialize(
 pub fn lxb_css_property_padding_left_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_padding_left_t>() as size_t,
     );
     }
@@ -7376,7 +7376,7 @@ pub fn lxb_css_property_padding_left_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         property as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7387,9 +7387,9 @@ pub fn lxb_css_property_padding_left_serialize(
 pub fn lxb_css_property_border_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_t>() as size_t,
     );
     }
@@ -7459,9 +7459,9 @@ pub fn lxb_css_property_border_serialize(
 pub fn lxb_css_property_border_top_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_top_t>() as size_t,
     );
     }
@@ -7483,9 +7483,9 @@ pub fn lxb_css_property_border_top_serialize(
 pub fn lxb_css_property_border_right_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_right_t>() as size_t,
     );
     }
@@ -7507,9 +7507,9 @@ pub fn lxb_css_property_border_right_serialize(
 pub fn lxb_css_property_border_bottom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_bottom_t>() as size_t,
     );
     }
@@ -7531,9 +7531,9 @@ pub fn lxb_css_property_border_bottom_serialize(
 pub fn lxb_css_property_border_left_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_left_t>() as size_t,
     );
     }
@@ -7555,9 +7555,9 @@ pub fn lxb_css_property_border_left_serialize(
 pub fn lxb_css_property_border_top_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_top_color_t>() as size_t,
     );
     }
@@ -7574,16 +7574,16 @@ pub fn lxb_css_property_border_top_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_color_serialize(style as *const lxb_css_value_color_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_border_right_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_right_color_t>() as size_t,
     );
     }
@@ -7600,16 +7600,16 @@ pub fn lxb_css_property_border_right_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_color_serialize(style as *const lxb_css_value_color_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_border_bottom_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_bottom_color_t>() as size_t,
     );
     }
@@ -7626,16 +7626,16 @@ pub fn lxb_css_property_border_bottom_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_color_serialize(style as *const lxb_css_value_color_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_border_left_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_border_left_color_t>() as size_t,
     );
     }
@@ -7652,16 +7652,16 @@ pub fn lxb_css_property_border_left_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_color_serialize(style as *const lxb_css_value_color_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_background_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_background_color_t>() as size_t,
     );
     }
@@ -7678,16 +7678,16 @@ pub fn lxb_css_property_background_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_color_serialize(style as *const lxb_css_value_color_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_color_t>() as size_t,
     );
     }
@@ -7704,7 +7704,7 @@ pub fn lxb_css_property_color_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_color_serialize(
         property as *const lxb_css_value_color_t,
         cb,
@@ -7715,9 +7715,9 @@ pub fn lxb_css_property_color_serialize(
 pub fn lxb_css_property_opacity_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_opacity_t>() as size_t,
     );
     }
@@ -7734,7 +7734,7 @@ pub fn lxb_css_property_opacity_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_number_percentage_sr(
         style as *const lxb_css_value_number_percentage_t,
         cb,
@@ -7745,9 +7745,9 @@ pub fn lxb_css_property_opacity_serialize(
 pub fn lxb_css_property_position_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_position_t>() as size_t,
     );
     }
@@ -7773,9 +7773,9 @@ pub fn lxb_css_property_position_serialize(
 pub fn lxb_css_property_top_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_top_t>() as size_t,
     );
     }
@@ -7792,7 +7792,7 @@ pub fn lxb_css_property_top_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         style as *const lxb_css_value_length_percentage_t,
         cb,
@@ -7803,9 +7803,9 @@ pub fn lxb_css_property_top_serialize(
 pub fn lxb_css_property_right_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_right_t>() as size_t,
     );
     }
@@ -7827,9 +7827,9 @@ pub fn lxb_css_property_right_serialize(
 pub fn lxb_css_property_bottom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_bottom_t>() as size_t,
     );
     }
@@ -7851,9 +7851,9 @@ pub fn lxb_css_property_bottom_serialize(
 pub fn lxb_css_property_left_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_left_t>() as size_t,
     );
     }
@@ -7875,9 +7875,9 @@ pub fn lxb_css_property_left_serialize(
 pub fn lxb_css_property_inset_block_start_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_inset_block_start_t>() as size_t,
     );
     }
@@ -7899,9 +7899,9 @@ pub fn lxb_css_property_inset_block_start_serialize(
 pub fn lxb_css_property_inset_inline_start_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_inset_inline_start_t>() as size_t,
     );
     }
@@ -7923,9 +7923,9 @@ pub fn lxb_css_property_inset_inline_start_serialize(
 pub fn lxb_css_property_inset_block_end_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_inset_block_end_t>() as size_t,
     );
     }
@@ -7947,9 +7947,9 @@ pub fn lxb_css_property_inset_block_end_serialize(
 pub fn lxb_css_property_inset_inline_end_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_inset_inline_end_t>() as size_t,
     );
     }
@@ -7971,9 +7971,9 @@ pub fn lxb_css_property_inset_inline_end_serialize(
 pub fn lxb_css_property_text_transform_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_transform_t>() as size_t,
     );
     }
@@ -8055,9 +8055,9 @@ pub fn lxb_css_property_text_transform_serialize(
 pub fn lxb_css_property_text_align_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_align_t>() as size_t,
     );
     }
@@ -8083,9 +8083,9 @@ pub fn lxb_css_property_text_align_serialize(
 pub fn lxb_css_property_text_align_all_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_align_all_t>() as size_t,
     );
     }
@@ -8111,9 +8111,9 @@ pub fn lxb_css_property_text_align_all_serialize(
 pub fn lxb_css_property_text_align_last_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_align_last_t>() as size_t,
     );
     }
@@ -8139,9 +8139,9 @@ pub fn lxb_css_property_text_align_last_serialize(
 pub fn lxb_css_property_text_justify_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_justify_t>() as size_t,
     );
     }
@@ -8167,9 +8167,9 @@ pub fn lxb_css_property_text_justify_serialize(
 pub fn lxb_css_property_text_indent_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_indent_t>() as size_t,
     );
     }
@@ -8234,9 +8234,9 @@ pub fn lxb_css_property_text_indent_serialize(
 pub fn lxb_css_property_white_space_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_white_space_t>() as size_t,
     );
     }
@@ -8262,9 +8262,9 @@ pub fn lxb_css_property_white_space_serialize(
 pub fn lxb_css_property_tab_size_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_tab_size_t>() as size_t,
     );
     }
@@ -8281,7 +8281,7 @@ pub fn lxb_css_property_tab_size_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_number_length_sr(
         style as *const lxb_css_value_number_length_t,
         cb,
@@ -8292,9 +8292,9 @@ pub fn lxb_css_property_tab_size_serialize(
 pub fn lxb_css_property_word_break_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_word_break_t>() as size_t,
     );
     }
@@ -8320,9 +8320,9 @@ pub fn lxb_css_property_word_break_serialize(
 pub fn lxb_css_property_line_break_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_line_break_t>() as size_t,
     );
     }
@@ -8348,9 +8348,9 @@ pub fn lxb_css_property_line_break_serialize(
 pub fn lxb_css_property_hyphens_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_hyphens_t>() as size_t,
     );
     }
@@ -8376,9 +8376,9 @@ pub fn lxb_css_property_hyphens_serialize(
 pub fn lxb_css_property_overflow_wrap_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_overflow_wrap_t>() as size_t,
     );
     }
@@ -8404,9 +8404,9 @@ pub fn lxb_css_property_overflow_wrap_serialize(
 pub fn lxb_css_property_word_wrap_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_word_wrap_t>() as size_t,
     );
     }
@@ -8432,9 +8432,9 @@ pub fn lxb_css_property_word_wrap_serialize(
 pub fn lxb_css_property_word_spacing_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_word_spacing_t>() as size_t,
     );
     }
@@ -8462,9 +8462,9 @@ pub fn lxb_css_property_word_spacing_serialize(
 pub fn lxb_css_property_letter_spacing_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_letter_spacing_t>() as size_t,
     );
     }
@@ -8492,9 +8492,9 @@ pub fn lxb_css_property_letter_spacing_serialize(
 pub fn lxb_css_property_hanging_punctuation_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_hanging_punctuation_t>() as size_t,
     );
     }
@@ -8575,9 +8575,9 @@ pub fn lxb_css_property_hanging_punctuation_serialize(
 pub fn lxb_css_property_font_family_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_font_family_t>() as size_t,
     );
     }
@@ -8656,9 +8656,9 @@ pub fn lxb_css_property_font_family_serialize(
 pub fn lxb_css_property_font_weight_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_font_weight_t>() as size_t,
     );
     }
@@ -8675,7 +8675,7 @@ pub fn lxb_css_property_font_weight_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_number_type_sr(
         style as *const lxb_css_value_number_type_t,
         cb,
@@ -8686,9 +8686,9 @@ pub fn lxb_css_property_font_weight_serialize(
 pub fn lxb_css_property_font_stretch_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_font_stretch_t>() as size_t,
     );
     }
@@ -8716,9 +8716,9 @@ pub fn lxb_css_property_font_stretch_serialize(
 pub fn lxb_css_property_font_style_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_font_style_t>() as size_t,
     );
     }
@@ -8763,9 +8763,9 @@ pub fn lxb_css_property_font_style_serialize(
 pub fn lxb_css_property_font_size_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_font_size_t>() as size_t,
     );
     }
@@ -8782,7 +8782,7 @@ pub fn lxb_css_property_font_size_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_type_sr(
         style as *const lxb_css_value_length_percentage_type_t,
         cb,
@@ -8793,9 +8793,9 @@ pub fn lxb_css_property_font_size_serialize(
 pub fn lxb_css_property_float_reference_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_float_reference_t>() as size_t,
     );
     }
@@ -8821,9 +8821,9 @@ pub fn lxb_css_property_float_reference_serialize(
 pub fn lxb_css_property_float_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_float_t>() as size_t,
     );
     }
@@ -8880,9 +8880,9 @@ pub fn lxb_css_property_float_serialize(
 pub fn lxb_css_property_clear_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_clear_t>() as size_t,
     );
     }
@@ -8908,9 +8908,9 @@ pub fn lxb_css_property_clear_serialize(
 pub fn lxb_css_property_float_defer_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_float_defer_t>() as size_t,
     );
     }
@@ -8941,9 +8941,9 @@ pub fn lxb_css_property_float_defer_serialize(
 pub fn lxb_css_property_float_offset_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_float_offset_t>() as size_t,
     );
     }
@@ -8960,7 +8960,7 @@ pub fn lxb_css_property_float_offset_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         style as *const lxb_css_value_length_percentage_t,
         cb,
@@ -8971,9 +8971,9 @@ pub fn lxb_css_property_float_offset_serialize(
 pub fn lxb_css_property_wrap_flow_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_wrap_flow_t>() as size_t,
     );
     }
@@ -8999,9 +8999,9 @@ pub fn lxb_css_property_wrap_flow_serialize(
 pub fn lxb_css_property_wrap_through_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_wrap_through_t>() as size_t,
     );
     }
@@ -9027,9 +9027,9 @@ pub fn lxb_css_property_wrap_through_serialize(
 pub fn lxb_css_property_flex_direction_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_direction_t>() as size_t,
     );
     }
@@ -9055,9 +9055,9 @@ pub fn lxb_css_property_flex_direction_serialize(
 pub fn lxb_css_property_flex_wrap_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_wrap_t>() as size_t,
     );
     }
@@ -9083,9 +9083,9 @@ pub fn lxb_css_property_flex_wrap_serialize(
 pub fn lxb_css_property_flex_flow_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_flow_t>() as size_t,
     );
     }
@@ -9141,9 +9141,9 @@ pub fn lxb_css_property_flex_flow_serialize(
 pub fn lxb_css_property_flex_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_t>() as size_t,
     );
     }
@@ -9216,9 +9216,9 @@ pub fn lxb_css_property_flex_serialize(
 pub fn lxb_css_property_flex_grow_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_grow_t>() as size_t,
     );
     }
@@ -9235,7 +9235,7 @@ pub fn lxb_css_property_flex_grow_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_number_type_sr(
         style as *const lxb_css_value_number_type_t,
         cb,
@@ -9246,9 +9246,9 @@ pub fn lxb_css_property_flex_grow_serialize(
 pub fn lxb_css_property_flex_shrink_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_shrink_t>() as size_t,
     );
     }
@@ -9265,7 +9265,7 @@ pub fn lxb_css_property_flex_shrink_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_number_type_sr(
         style as *const lxb_css_value_number_type_t,
         cb,
@@ -9276,9 +9276,9 @@ pub fn lxb_css_property_flex_shrink_serialize(
 pub fn lxb_css_property_flex_basis_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_flex_basis_t>() as size_t,
     );
     }
@@ -9300,9 +9300,9 @@ pub fn lxb_css_property_flex_basis_serialize(
 pub fn lxb_css_property_justify_content_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_justify_content_t>() as size_t,
     );
     }
@@ -9328,9 +9328,9 @@ pub fn lxb_css_property_justify_content_serialize(
 pub fn lxb_css_property_align_items_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_align_items_t>() as size_t,
     );
     }
@@ -9356,9 +9356,9 @@ pub fn lxb_css_property_align_items_serialize(
 pub fn lxb_css_property_align_self_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_align_self_t>() as size_t,
     );
     }
@@ -9384,9 +9384,9 @@ pub fn lxb_css_property_align_self_serialize(
 pub fn lxb_css_property_align_content_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_align_content_t>() as size_t,
     );
     }
@@ -9412,9 +9412,9 @@ pub fn lxb_css_property_align_content_serialize(
 pub fn lxb_css_property_dominant_baseline_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_dominant_baseline_t>() as size_t,
     );
     }
@@ -9440,9 +9440,9 @@ pub fn lxb_css_property_dominant_baseline_serialize(
 pub fn lxb_css_property_vertical_align_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_vertical_align_t>() as size_t,
     );
     }
@@ -9516,9 +9516,9 @@ pub fn lxb_css_property_vertical_align_serialize(
 pub fn lxb_css_property_baseline_source_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_baseline_source_t>() as size_t,
     );
     }
@@ -9544,9 +9544,9 @@ pub fn lxb_css_property_baseline_source_serialize(
 pub fn lxb_css_property_alignment_baseline_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_alignment_baseline_t>() as size_t,
     );
     }
@@ -9572,9 +9572,9 @@ pub fn lxb_css_property_alignment_baseline_serialize(
 pub fn lxb_css_property_baseline_shift_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_baseline_shift_t>() as size_t,
     );
     }
@@ -9591,7 +9591,7 @@ pub fn lxb_css_property_baseline_shift_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_length_percentage_sr(
         style as *const lxb_css_value_length_percentage_t,
         cb,
@@ -9602,9 +9602,9 @@ pub fn lxb_css_property_baseline_shift_serialize(
 pub fn lxb_css_property_line_height_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_line_height_t>() as size_t,
     );
     }
@@ -9621,7 +9621,7 @@ pub fn lxb_css_property_line_height_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_number_length_percentage_type_sr(
         style as *const lxb_css_value_number_length_percentage_t,
         cb,
@@ -9632,9 +9632,9 @@ pub fn lxb_css_property_line_height_serialize(
 pub fn lxb_css_property_z_index_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_z_index_t>() as size_t,
     );
     }
@@ -9651,7 +9651,7 @@ pub fn lxb_css_property_z_index_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_css_value_integer_type_sr(
         style as *const lxb_css_value_integer_type_t,
         cb,
@@ -9662,9 +9662,9 @@ pub fn lxb_css_property_z_index_serialize(
 pub fn lxb_css_property_direction_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_direction_t>() as size_t,
     );
     }
@@ -9690,9 +9690,9 @@ pub fn lxb_css_property_direction_serialize(
 pub fn lxb_css_property_unicode_bidi_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_unicode_bidi_t>() as size_t,
     );
     }
@@ -9718,9 +9718,9 @@ pub fn lxb_css_property_unicode_bidi_serialize(
 pub fn lxb_css_property_writing_mode_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_writing_mode_t>() as size_t,
     );
     }
@@ -9746,9 +9746,9 @@ pub fn lxb_css_property_writing_mode_serialize(
 pub fn lxb_css_property_text_orientation_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_orientation_t>() as size_t,
     );
     }
@@ -9774,9 +9774,9 @@ pub fn lxb_css_property_text_orientation_serialize(
 pub fn lxb_css_property_text_combine_upright_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_combine_upright_t>() as size_t,
     );
     }
@@ -9823,9 +9823,9 @@ pub fn lxb_css_property_text_combine_upright_serialize(
 pub fn lxb_css_property_overflow_x_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_overflow_x_t>() as size_t,
     );
     }
@@ -9851,9 +9851,9 @@ pub fn lxb_css_property_overflow_x_serialize(
 pub fn lxb_css_property_overflow_y_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_overflow_y_t>() as size_t,
     );
     }
@@ -9879,9 +9879,9 @@ pub fn lxb_css_property_overflow_y_serialize(
 pub fn lxb_css_property_overflow_block_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_overflow_block_t>() as size_t,
     );
     }
@@ -9907,9 +9907,9 @@ pub fn lxb_css_property_overflow_block_serialize(
 pub fn lxb_css_property_overflow_inline_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_overflow_inline_t>() as size_t,
     );
     }
@@ -9935,9 +9935,9 @@ pub fn lxb_css_property_overflow_inline_serialize(
 pub fn lxb_css_property_text_overflow_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_overflow_t>() as size_t,
     );
     }
@@ -9963,9 +9963,9 @@ pub fn lxb_css_property_text_overflow_serialize(
 pub fn lxb_css_property_text_decoration_line_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_decoration_line_t>() as size_t,
     );
     }
@@ -10072,9 +10072,9 @@ pub fn lxb_css_property_text_decoration_line_serialize(
 pub fn lxb_css_property_text_decoration_style_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_decoration_style_t>() as size_t,
     );
     }
@@ -10100,9 +10100,9 @@ pub fn lxb_css_property_text_decoration_style_serialize(
 pub fn lxb_css_property_text_decoration_color_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_decoration_color_t>() as size_t,
     );
     }
@@ -10124,9 +10124,9 @@ pub fn lxb_css_property_text_decoration_color_serialize(
 pub fn lxb_css_property_text_decoration_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return lexbor_mraw_calloc(
-        (*memory).mraw,
+        php_zend_helpers::ptr_mut_c(memory).mraw,
         ::core::mem::size_of::<lxb_css_property_text_decoration_t>() as size_t,
     );
     }

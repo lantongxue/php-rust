@@ -576,7 +576,7 @@ fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
-    unsafe {
+    {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
@@ -591,7 +591,7 @@ fn lxb_html_tree_insert_node(
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
 ) {
-    unsafe {
+    {
     if ipos as ::core::ffi::c_uint
         == LXB_HTML_TREE_INSERTION_POSITION_BEFORE as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -607,12 +607,12 @@ fn lxb_html_tree_acknowledge_token_self_closing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) {
-    unsafe {
-    if php_zend_type_core::flags_are_clear((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int)
+    {
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int)
     {
         return;
     }
-    let mut is_void: bool = lxb_html_tag_is_void((*token).tag_id);
+    let mut is_void: bool = lxb_html_tag_is_void(php_zend_helpers::ptr_mut_c(token).tag_id);
     if !is_void {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_NOVOHTELSTTAWITRSO);
     }
@@ -623,25 +623,25 @@ fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    {
+    return lexbor_array_push(php_zend_helpers::ptr_mut_c(tree).open_elements, node as *mut ::core::ffi::c_void);
     }
 }
 #[inline]
 fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
+    {
+    return lexbor_array_pop(php_zend_helpers::ptr_mut_c(tree).open_elements) as *mut lxb_dom_node_t;
     }
 }
 #[inline]
 fn lxb_html_tree_active_formatting_push_marker(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lexbor_array_push(
-        (*tree).active_formatting,
+        php_zend_helpers::ptr_mut_c(tree).active_formatting,
         lxb_html_tree_active_formatting_marker() as *mut ::core::ffi::c_void,
     );
     }

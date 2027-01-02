@@ -2658,7 +2658,7 @@ pub fn lxb_css_property_state__undef(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_failed(parser);
     }
 }

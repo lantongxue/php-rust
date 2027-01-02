@@ -499,9 +499,9 @@ fn lxb_html_tree_begin(
     mut tree: *mut lxb_html_tree_t,
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
-    unsafe {
-    (*tree).document = document;
-    return lxb_html_tokenizer_begin((*tree).tkz_ref);
+    {
+    php_zend_helpers::ptr_mut_c(tree).document = document;
+    return lxb_html_tokenizer_begin(php_zend_helpers::ptr_mut_c(tree).tkz_ref);
     }
 }
 #[inline]
@@ -510,8 +510,8 @@ fn lxb_html_tree_chunk(
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lxb_html_tokenizer_chunk((*tree).tkz_ref, html, size);
+    {
+    return lxb_html_tokenizer_chunk(php_zend_helpers::ptr_mut_c(tree).tkz_ref, html, size);
     }
 }
 #[inline]
@@ -551,8 +551,8 @@ fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    {
+    return lexbor_array_push(php_zend_helpers::ptr_mut_c(tree).open_elements, node as *mut ::core::ffi::c_void);
     }
 }
 #[inline]
@@ -575,7 +575,7 @@ fn lxb_html_tree_template_insertion_push(
 }
 #[no_mangle]
 pub extern "C" fn lxb_html_parser_create() -> *mut lxb_html_parser_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_html_parser_t>() as size_t,

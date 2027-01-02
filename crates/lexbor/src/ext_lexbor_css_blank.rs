@@ -328,7 +328,7 @@ fn lxb_css_blank_list_rules_next(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_success(parser);
     }
 }

@@ -564,8 +564,8 @@ fn lxb_html_tree_mathml_text_integration_point(
 fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
+    {
+    return lexbor_array_pop(php_zend_helpers::ptr_mut_c(tree).open_elements) as *mut lxb_dom_node_t;
     }
 }
 #[inline]
@@ -795,7 +795,7 @@ fn lxb_html_tree_insertion_mode_foreign_content_doctype(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
+    {
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_DOTOFOCOMO);
     return true_0 != 0;
     }

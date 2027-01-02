@@ -189,7 +189,7 @@ pub fn lxb_html_selectedcontent_element_interface_create(
 pub extern "C" fn lxb_html_selectedcontent_element_interface_destroy(
     mut selectedcontent_element: *mut lxb_html_selectedcontent_element_t,
 ) -> *mut lxb_html_selectedcontent_element_t {
-    unsafe {
+    {
     lxb_dom_node_interface_destroy(selectedcontent_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_selectedcontent_element_t>();
     }

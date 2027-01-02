@@ -424,8 +424,8 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
+    {
+    return lexbor_array_pop(php_zend_helpers::ptr_mut_c(tree).open_elements) as *mut lxb_dom_node_t;
     }
 }
 #[no_mangle]

@@ -538,7 +538,7 @@ fn lxb_html_tree_insertion_mode_in_caption_bcht_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
+    {
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNCLTO);
     return true_0 != 0;
     }
@@ -548,7 +548,7 @@ fn lxb_html_tree_insertion_mode_in_caption_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
+    {
     return lxb_html_tree_insertion_mode_in_body(tree, token);
     }
 }

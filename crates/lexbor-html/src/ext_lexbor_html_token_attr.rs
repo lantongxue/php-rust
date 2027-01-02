@@ -38,7 +38,7 @@ use php_zend_helpers::sys::{memset};
 pub fn lxb_html_token_attr_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
-    unsafe {
+    {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_attr_t;
     }
 }
@@ -47,7 +47,7 @@ pub fn lxb_html_token_attr_destroy(
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
-    unsafe {
+    {
     return lexbor_dobject_free(dobj, attr as *mut ::core::ffi::c_void)
         as *mut lxb_html_token_attr_t;
     }

@@ -175,7 +175,7 @@ use php_lexbor_helpers::lxb_html_token_clean;
 pub fn lxb_html_token_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
-    unsafe {
+    {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;
     }
 }

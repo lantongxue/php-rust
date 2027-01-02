@@ -306,7 +306,7 @@ pub fn lxb_css_selectors_state_pseudo_class_function__undef(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_fail(
         parser,
         LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -335,7 +335,7 @@ pub fn lxb_css_selectors_state_pseudo_class_function_dir(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_fail(
         parser,
         LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -380,7 +380,7 @@ pub fn lxb_css_selectors_state_pseudo_class_function_lang(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_fail(
         parser,
         LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -790,8 +790,8 @@ fn lxb_css_selectors_state_pseudo_of_back(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    {
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     return lxb_css_parser_success(parser);
     }
 }

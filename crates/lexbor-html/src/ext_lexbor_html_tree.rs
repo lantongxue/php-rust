@@ -750,7 +750,7 @@ fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
-    unsafe {
+    {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
@@ -765,7 +765,7 @@ fn lxb_html_tree_insert_node(
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
 ) {
-    unsafe {
+    {
     if ipos as ::core::ffi::c_uint
         == LXB_HTML_TREE_INSERTION_POSITION_BEFORE as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -1188,16 +1188,16 @@ fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
+    {
+    return lexbor_array_push(php_zend_helpers::ptr_mut_c(tree).open_elements, node as *mut ::core::ffi::c_void);
     }
 }
 #[inline]
 fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
+    {
+    return lexbor_array_pop(php_zend_helpers::ptr_mut_c(tree).open_elements) as *mut lxb_dom_node_t;
     }
 }
 #[inline]
@@ -1229,8 +1229,8 @@ fn lxb_html_tree_active_formatting_remove(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) {
-    unsafe {
-    lexbor_array_delete((*tree).active_formatting, idx, 1 as size_t);
+    {
+    lexbor_array_delete(php_zend_helpers::ptr_mut_c(tree).active_formatting, idx, 1 as size_t);
     }
 }
 #[inline]
@@ -1249,7 +1249,7 @@ fn lxb_html_tree_template_insertion_current(
     }
 #[no_mangle]
 pub extern "C" fn lxb_html_tree_create() -> *mut lxb_html_tree_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_html_tree_t>() as size_t,
@@ -2095,7 +2095,7 @@ pub extern "C" fn lxb_html_tree_node_delete_deep(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) {
-    unsafe {
+    {
     lxb_dom_node_remove(node);
     }
 }

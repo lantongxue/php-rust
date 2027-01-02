@@ -441,7 +441,7 @@ fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
-    unsafe {
+    {
     return lxb_html_tree_insert_foreign_element(
         tree,
         token,
@@ -525,8 +525,8 @@ fn lxb_html_tree_insertion_mode_before_head_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    match (*token).tag_id {
+    {
+    match php_zend_helpers::ptr_mut_c(token).tag_id {
         97 | 31 | 101 | 32 => {
             return lxb_html_tree_insertion_mode_before_head_anything_else(tree);
         }
