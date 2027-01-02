@@ -1163,10 +1163,10 @@ pub fn zm_shutdown_pdo_pgsql(
     }
 }
 pub fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     let mut buf: [::core::ffi::c_char; 16] = [0; 16];
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"PDO Driver for PostgreSQL\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1175,7 +1175,7 @@ pub fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"PostgreSQL(libpq) Version\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,

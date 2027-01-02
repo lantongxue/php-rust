@@ -7582,44 +7582,44 @@ pub fn zm_startup_dom(
     }
 }
 pub fn zm_info_dom(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"DOM/XML\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"DOM/XML API Version\0" as *const u8 as *const ::core::ffi::c_char,
         DOM_API_VERSION.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"libxml Version\0" as *const u8 as *const ::core::ffi::c_char,
         LIBXML_DOTTED_VERSION.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"HTML Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"XPath Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"XPointer Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Schema Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"RelaxNG Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,

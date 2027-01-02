@@ -718,10 +718,10 @@ pub fn file_default(
     mut ms: *mut magic_set,
     mut nb: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME) {
-        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE)
-            && file_printf(
+    {
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_MIME) {
+        if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_MIME_TYPE)
+            && php_zend_helpers::c_file_printf1(
                 ms,
                 b"application/%s\0" as *const u8 as *const ::core::ffi::c_char,
                 (if php_zend_type_core::value_is_nonzero(nb) {
@@ -735,16 +735,16 @@ pub fn file_default(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_APPLE) {
-        if file_printf(ms, b"UNKNUNKN\0" as *const u8 as *const ::core::ffi::c_char)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_APPLE) {
+        if php_zend_helpers::c_file_printf0(ms, b"UNKNUNKN\0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
         return 1 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_EXTENSION) {
-        if file_printf(ms, b"???\0" as *const u8 as *const ::core::ffi::c_char)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_EXTENSION) {
+        if php_zend_helpers::c_file_printf0(ms, b"???\0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);

@@ -6542,21 +6542,21 @@ fn php_snmp_write_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut lval: zend_long = 0;
     if zval_get_type(newval) as ::core::ffi::c_int == IS_NULL {
-        (*snmp_object).max_oids = 0 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut_c(snmp_object).max_oids = 0 as ::core::ffi::c_int;
         return SUCCESS as ::core::ffi::c_int;
     }
     lval = zval_get_long(newval);
     if php_zend_type_core::value_is_nonpositive(lval) {
-        zend_value_error(
+        php_zend_helpers::c_zend_value_error0(
             b"SNMP::$max_oids must be greater than 0 or null\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    (*snmp_object).max_oids = lval as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(snmp_object).max_oids = lval as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
     }
 }
@@ -6677,15 +6677,15 @@ fn php_snmp_write_oid_output_format(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut lval: zend_long = zval_get_long(newval);
     match lval {
         1 | 2 | 3 | 4 | 5 | 6 => {
-            (*snmp_object).oid_output_format = lval as ::core::ffi::c_int;
+            php_zend_helpers::ptr_mut_c(snmp_object).oid_output_format = lval as ::core::ffi::c_int;
             return SUCCESS as ::core::ffi::c_int;
         }
         _ => {
-            zend_value_error(
+            php_zend_helpers::c_zend_value_error0(
                 b"SNMP output print format must be an SNMP_OID_OUTPUT_* constant\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );

@@ -1491,25 +1491,25 @@ fn php_ldap_is_numerically_indexed_array(
 fn php_ldap_try_get_ldap_value_from_zval(
     mut zv: *mut zval,
 ) -> *mut zend_string {
-    unsafe {
+    {
     match zval_get_type(zv) as ::core::ffi::c_int {
         IS_STRING | IS_LONG | IS_OBJECT => return zval_try_get_string(zv as *mut zval),
         IS_TRUE => {
             return zend_string_init(
                 b"TRUE\0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"TRUE\0" as *const u8 as *const ::core::ffi::c_char),
+                php_zend_helpers::c_strlen(b"TRUE\0" as *const u8 as *const ::core::ffi::c_char),
                 false,
             ) as *mut zend_string;
         }
         IS_FALSE => {
             return zend_string_init(
                 b"FALSE\0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"FALSE\0" as *const u8 as *const ::core::ffi::c_char),
+                php_zend_helpers::c_strlen(b"FALSE\0" as *const u8 as *const ::core::ffi::c_char),
                 false,
             ) as *mut zend_string;
         }
         _ => {
-            zend_type_error(
+            php_zend_helpers::c_zend_type_error1(
                 b"LDAP value must be of type string|int|bool, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
                 zend_zval_value_name(zv),

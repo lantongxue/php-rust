@@ -946,16 +946,16 @@ fn php_dom_xpath_is_callback_name_valid_and_throw(
     mut name_validation: php_dom_xpath_callback_name_validation,
     mut is_array: bool,
 ) -> bool {
-    unsafe {
+    {
     if !php_dom_xpath_is_callback_name_valid(name, name_validation) {
         if is_array {
-            zend_argument_value_error(
+            php_zend_helpers::c_zend_argument_value_error0(
                 1 as uint32_t,
                 b"must be an array containing valid callback names\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         } else {
-            zend_argument_value_error(
+            php_zend_helpers::c_zend_argument_value_error0(
                 2 as uint32_t,
                 b"must be a valid callback name\0" as *const u8
                     as *const ::core::ffi::c_char,

@@ -97,12 +97,12 @@ pub extern "C" fn file_is_tar(
     mut ms: *mut magic_set,
     mut b: *const buffer,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut buf: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
-    let mut nbytes: size_t = (*b).flen;
+    {
+    let mut buf: *const ::core::ffi::c_uchar = php_zend_helpers::ptr_mut_c(b).fbuf as *const ::core::ffi::c_uchar;
+    let mut nbytes: size_t = php_zend_helpers::ptr_mut_c(b).flen;
     let mut tar: ::core::ffi::c_int = 0;
-    let mut mime: ::core::ffi::c_int = (*ms).flags & MAGIC_MIME;
-    if (*ms).flags & (MAGIC_APPLE | MAGIC_EXTENSION) != 0 as ::core::ffi::c_int {
+    let mut mime: ::core::ffi::c_int = php_zend_helpers::ptr_mut_c(ms).flags & MAGIC_MIME;
+    if php_zend_helpers::ptr_mut_c(ms).flags & (MAGIC_APPLE | MAGIC_EXTENSION) != 0 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
     tar = is_tar(buf, nbytes);
@@ -112,14 +112,14 @@ pub extern "C" fn file_is_tar(
     if mime == MAGIC_MIME_ENCODING {
         return 1 as ::core::ffi::c_int;
     }
-    if file_printf(
+    if php_zend_helpers::c_file_printf1(
         ms,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
         (if php_zend_type_core::value_is_nonzero(mime) {
             b"application/x-tar\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             &raw const *(&raw const tartype as *const [::core::ffi::c_char; 32])
-                .offset((tar - 1 as ::core::ffi::c_int) as isize)
+                .wrapping_offset((tar - 1 as ::core::ffi::c_int) as isize)
                 as *const ::core::ffi::c_char
         }),
     ) == -(1 as ::core::ffi::c_int)

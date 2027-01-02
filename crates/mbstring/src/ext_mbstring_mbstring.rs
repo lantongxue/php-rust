@@ -5485,25 +5485,25 @@ fn mb_find_strpos(
     }
 }
 fn handle_strpos_error(mut error: size_t) {
-    unsafe {
+    {
     match error {
         MBFL_ERROR_NOT_FOUND => {}
         MBFL_ERROR_ENCODING => {
-            php_error_docref(
+            php_zend_helpers::c_php_error_docref0(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"Conversion error\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
         MBFL_ERROR_OFFSET => {
-            zend_argument_value_error(
+            php_zend_helpers::c_zend_argument_value_error0(
                 3 as uint32_t,
                 b"must be contained in argument #1 ($haystack)\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         }
         _ => {
-            zend_value_error(
+            php_zend_helpers::c_zend_value_error0(
                 b"mb_strpos(): Unknown error\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }

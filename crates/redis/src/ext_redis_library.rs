@@ -6760,7 +6760,7 @@ pub fn redis_read_vinfo_response(
     mut z_ret: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut kbuf: [::core::ffi::c_char; 256] = [0; 256];
     let mut vbuf: [::core::ffi::c_char; 256] = [0; 256];
     let mut type_0: REDIS_REPLY_TYPE = 0 as REDIS_REPLY_TYPE;
@@ -6776,7 +6776,7 @@ pub fn redis_read_vinfo_response(
         || count % 2 as ::core::ffi::c_longlong != 0 as ::core::ffi::c_longlong
         || zval_get_type(z_ret) as ::core::ffi::c_int != IS_ARRAY
     {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_ERROR,
             b"Internal vinfo handler error\0" as *const u8 as *const ::core::ffi::c_char,
         );

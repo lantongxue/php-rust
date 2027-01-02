@@ -375,11 +375,11 @@ pub(crate) fn zend_safe_addmult(
     mut offset: size_t,
     mut message: *const ::core::ffi::c_char,
 ) -> size_t {
-    unsafe {
+    {
     let mut overflow: bool = false;
     let mut ret: size_t = zend_safe_address(nmemb, size, offset, &mut overflow);
     if overflow {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn4(
             E_ERROR,
             b"Possible integer overflow in %s (%zu * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,

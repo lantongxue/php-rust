@@ -2553,22 +2553,22 @@ pub extern "C" fn pdo_get_long_param(
 }
 #[no_mangle]
 pub extern "C" fn pdo_get_bool_param(mut bval: *mut bool, mut value: *const zval) -> bool {
-    unsafe {
+    {
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_TRUE => {
-            *bval = true_0 != 0;
+            php_zend_helpers::ptr_write_c(bval, true_0 != 0);
             return true_0 != 0;
         }
         IS_FALSE => {
-            *bval = false_0 != 0;
+            php_zend_helpers::ptr_write_c(bval, false_0 != 0);
             return true_0 != 0;
         }
         IS_LONG => {
-            *bval = zend_is_true(value as *const zval);
+            php_zend_helpers::ptr_write_c(bval, zend_is_true(value as *const zval));
             return true_0 != 0;
         }
         IS_STRING | _ => {
-            zend_type_error(
+            php_zend_helpers::c_zend_type_error1(
                 b"Attribute value must be of type bool for selected attribute, %s given\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 zend_zval_value_name(value),

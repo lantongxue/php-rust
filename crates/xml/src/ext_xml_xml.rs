@@ -1226,19 +1226,19 @@ pub fn zm_startup_xml(
     }
 }
 pub fn zm_info_xml(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"XML Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"active\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"XML Namespace Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"active\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"libxml2 Version\0" as *const u8 as *const ::core::ffi::c_char,
         LIBXML_DOTTED_VERSION.as_ptr(),

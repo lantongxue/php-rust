@@ -598,14 +598,14 @@ pub fn zm_shutdown_pdo_odbc(
     }
 }
 pub fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"PDO Driver for ODBC (unixODBC)\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"ODBC Connection Pooling\0" as *const u8 as *const ::core::ffi::c_char,
         if pdo_odbc_pool_on.get() == SQL_CP_OFF as zend_ulong {

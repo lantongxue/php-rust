@@ -1410,14 +1410,14 @@ fn zm_shutdown_pdo_mysql(
     }
 }
 fn zm_info_pdo_mysql(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"PDO Driver for MySQL\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Client API version\0" as *const u8 as *const ::core::ffi::c_char,
         mysqlnd_get_client_info(),

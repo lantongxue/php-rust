@@ -771,15 +771,15 @@ pub fn zm_shutdown_pdo_dblib(
     }
 }
 pub fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"PDO Driver for FreeTDS/Sybase DB-lib\0" as *const u8
             as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Flavour\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_DBLIB_FLAVOUR.as_ptr(),

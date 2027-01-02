@@ -229,13 +229,13 @@ pub fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int 
 pub extern "C" fn fpm_stdio_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
+    {
+    if php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
         php_closelog();
-    } else if (*fpm_globals.as_ptr()).error_log_fd > 0 as ::core::ffi::c_int {
-        close((*fpm_globals.as_ptr()).error_log_fd);
+    } else if php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).error_log_fd > 0 as ::core::ffi::c_int {
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).error_log_fd);
     }
-    (*fpm_globals.as_ptr()).error_log_fd = -(1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).error_log_fd = -(1 as ::core::ffi::c_int);
     zlog_set_fd(-(1 as ::core::ffi::c_int), 0 as zlog_bool);
     return 0 as ::core::ffi::c_int;
     }
@@ -575,29 +575,29 @@ pub extern "C" fn fpm_stdio_parent_use_pipes(
 pub extern "C" fn fpm_stdio_discard_pipes(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
+    {
+    if 0 as ::core::ffi::c_int == php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
-    close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
-    close((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
-    close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
-    close((*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
+    php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
+    php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
     return 0 as ::core::ffi::c_int;
     }
 }
 #[no_mangle]
 pub extern "C" fn fpm_stdio_child_use_pipes(mut child: *mut fpm_child_s) {
-    unsafe {
-    if (*(*(*child).wp).config).catch_workers_output != 0 {
-        dup2((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize], STDOUT_FILENO);
-        dup2((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize], STDERR_FILENO);
-        close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
-        close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
-        close((*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
-        close((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(child).wp).config).catch_workers_output != 0 {
+        php_zend_helpers::c_dup2(php_zend_helpers::ptr_mut_c(fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize], STDOUT_FILENO);
+        php_zend_helpers::c_dup2(php_zend_helpers::ptr_mut_c(fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize], STDERR_FILENO);
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
     } else {
-        dup2(STDOUT_FILENO, STDERR_FILENO);
+        php_zend_helpers::c_dup2(STDOUT_FILENO, STDERR_FILENO);
     };
     }
 }

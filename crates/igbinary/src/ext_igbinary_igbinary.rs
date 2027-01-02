@@ -1272,24 +1272,24 @@ pub fn zm_shutdown_igbinary(
     return SUCCESS;
     }
 pub fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"igbinary support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"igbinary version\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_IGBINARY_VERSION.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"igbinary APCu serializer ABI\0" as *const u8 as *const ::core::ffi::c_char,
         APC_SERIALIZER_ABI.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"igbinary session support\0" as *const u8 as *const ::core::ffi::c_char,
         b"yes\0" as *const u8 as *const ::core::ffi::c_char,

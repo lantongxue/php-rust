@@ -618,7 +618,7 @@ fn SHA256Transform(
     mut state: *mut uint32_t,
     mut block: *const ::core::ffi::c_uchar,
 ) {
-    unsafe {
+    {
     if zend_cpu_supports(ZEND_CPU_FEATURE_SSSE3) != 0
         && zend_cpu_supports(ZEND_CPU_FEATURE_SHA) != 0
     {
@@ -629,11 +629,11 @@ fn SHA256Transform(
     SHA256_Transform_sse2(
         state as *mut uint32_t,
         block as *const uint8_t,
-        (&raw mut tmp32 as *mut uint32_t).offset(0 as ::core::ffi::c_int as isize) as *mut uint32_t,
-        (&raw mut tmp32 as *mut uint32_t).offset(64 as ::core::ffi::c_int as isize)
+        (&raw mut tmp32 as *mut uint32_t).wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut uint32_t,
+        (&raw mut tmp32 as *mut uint32_t).wrapping_offset(64 as ::core::ffi::c_int as isize)
             as *mut uint32_t,
     );
-    explicit_bzero(
+    php_zend_helpers::c_explicit_bzero(
         &raw mut tmp32 as *mut uint32_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<[uint32_t; 72]>() as size_t,
     );

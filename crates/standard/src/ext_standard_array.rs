@@ -1478,32 +1478,32 @@ fn php_array_key_compare_string_locale_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut s1: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut s2: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut buf1: [::core::ffi::c_char; 21] = [0; 21];
     let mut buf2: [::core::ffi::c_char; 21] = [0; 21];
-    if php_zend_type_core::ptr_is_present((*f).key.is_null()) {
-        s1 = &raw mut (*(*f).key).val as *mut ::core::ffi::c_char;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(f).key.is_null()) {
+        s1 = &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(f).key).val as *mut ::core::ffi::c_char;
     } else {
         s1 = zend_print_long_to_buf(
             (&raw mut buf1 as *mut ::core::ffi::c_char)
-                .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
-                .offset(-(1 as ::core::ffi::c_int as isize)),
-            (*f).h as zend_long,
+                .wrapping_offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
+                .wrapping_offset(-(1 as ::core::ffi::c_int as isize)),
+            php_zend_helpers::ptr_mut_c(f).h as zend_long,
         );
     }
-    if php_zend_type_core::ptr_is_present((*s).key.is_null()) {
-        s2 = &raw mut (*(*s).key).val as *mut ::core::ffi::c_char;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(s).key.is_null()) {
+        s2 = &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(s).key).val as *mut ::core::ffi::c_char;
     } else {
         s2 = zend_print_long_to_buf(
             (&raw mut buf2 as *mut ::core::ffi::c_char)
-                .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
-                .offset(-(1 as ::core::ffi::c_int as isize)),
-            (*s).h as zend_long,
+                .wrapping_offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
+                .wrapping_offset(-(1 as ::core::ffi::c_int as isize)),
+            php_zend_helpers::ptr_mut_c(s).h as zend_long,
         );
     }
-    return strcoll(s1, s2);
+    return php_zend_helpers::c_strcoll(s1, s2);
     }
 }
 #[inline(always)]

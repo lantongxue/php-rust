@@ -707,18 +707,18 @@ fn pretty_print(mut text: *const ::core::ffi::c_char) {
     }
 }
 pub fn summary_print(cmd: *const phpdbg_command_t) {
-    unsafe {
+    {
     let mut summary: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    zend_spprintf(
+    php_zend_helpers::c_zend_spprintf3(
         &raw mut summary,
         0 as size_t,
         b"Command: **%s**  Alias: **%c**  **%s**\n\0" as *const u8
             as *const ::core::ffi::c_char,
-        (*cmd).name,
-        (*cmd).alias as ::core::ffi::c_int,
-        (*cmd).tip,
+        php_zend_helpers::ptr_mut_c(cmd).name,
+        php_zend_helpers::ptr_mut_c(cmd).alias as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(cmd).tip,
     );
     pretty_print(summary);
     _efree(summary as *mut ::core::ffi::c_void);

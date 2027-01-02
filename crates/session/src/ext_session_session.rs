@@ -4659,18 +4659,18 @@ fn _php_cache_limiter_public() {
     }
 }
 fn _php_cache_limiter_private_no_expire() {
-    unsafe {
+    {
     let mut buf: [::core::ffi::c_char; 513] = [0; 513];
-    ap_php_snprintf(
+    php_zend_helpers::c_ap_php_snprintf1(
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as size_t,
         b"Cache-Control: private, max-age=%ld\0" as *const u8
             as *const ::core::ffi::c_char,
-        (*ps_globals.as_ptr()).cache_expire * 60 as zend_long,
+        php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).cache_expire * 60 as zend_long,
     );
     sapi_add_header_ex(
         &raw mut buf as *mut ::core::ffi::c_char,
-        strlen(&raw mut buf as *mut ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(&raw mut buf as *mut ::core::ffi::c_char),
         true,
         true,
     );
@@ -4790,7 +4790,7 @@ fn php_session_cache_limiter() -> ::core::ffi::c_int {
     }
 }
 fn php_session_remove_cookie() {
-    unsafe {
+    {
     let mut session_cookie: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4802,11 +4802,11 @@ fn php_session_remove_cookie() {
             response_code: 0,
         },
     };
-    session_cookie_len = zend_spprintf(
+    session_cookie_len = php_zend_helpers::c_zend_spprintf1(
         &raw mut session_cookie,
         0 as size_t,
         b"Set-Cookie: %s=\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
     );
     header_line.line = session_cookie;
     header_line.line_len = session_cookie_len;
@@ -5037,12 +5037,12 @@ fn php_can_change_session_setting(
     mut setting_name: *const ::core::ffi::c_char,
     mut check_cookies: bool,
 ) -> bool {
-    unsafe {
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    {
+    if php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut error_msg: [::core::ffi::c_char; 256] = [0; 256];
-        ap_php_snprintf(
+        php_zend_helpers::c_ap_php_snprintf1(
             &raw mut error_msg as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 256]>() as size_t,
             b"Session %s cannot be changed when a session is active\0" as *const u8
@@ -5055,11 +5055,11 @@ fn php_can_change_session_setting(
         );
         return false_0 != 0;
     }
-    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
-        && (!check_cookies || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int))
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
+        && (!check_cookies || php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int))
     {
         let mut error_msg_0: [::core::ffi::c_char; 256] = [0; 256];
-        ap_php_snprintf(
+        php_zend_helpers::c_ap_php_snprintf1(
             &raw mut error_msg_0 as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 256]>() as size_t,
             b"Session %s cannot be changed after headers have already been sent\0"

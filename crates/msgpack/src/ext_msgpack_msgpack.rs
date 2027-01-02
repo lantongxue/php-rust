@@ -884,29 +884,29 @@ fn zm_shutdown_msgpack(
     return SUCCESS;
     }
 fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"MessagePack Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Session Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"MessagePack APCu Serializer ABI\0" as *const u8 as *const ::core::ffi::c_char,
         APC_SERIALIZER_ABI.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"extension Version\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_MSGPACK_VERSION.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"header Version\0" as *const u8 as *const ::core::ffi::c_char,
         b"3.2.0\0" as *const u8 as *const ::core::ffi::c_char,

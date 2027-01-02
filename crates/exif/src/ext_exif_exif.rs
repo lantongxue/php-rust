@@ -743,19 +743,19 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const MAX_IFD_NESTING_LEVEL: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const MAX_IFD_TAGS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
 pub fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"EXIF Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Supported EXIF Version\0" as *const u8 as *const ::core::ffi::c_char,
         b"0220\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Supported filetypes\0" as *const u8 as *const ::core::ffi::c_char,
         b"JPEG, TIFF\0" as *const u8 as *const ::core::ffi::c_char,
@@ -766,21 +766,21 @@ pub fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        php_info_print_table_row(
+        php_zend_helpers::c_php_info_print_table_row2(
             2 as ::core::ffi::c_int,
             b"Multibyte decoding support using mbstring\0" as *const u8
                 as *const ::core::ffi::c_char,
             b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     } else {
-        php_info_print_table_row(
+        php_zend_helpers::c_php_info_print_table_row2(
             2 as ::core::ffi::c_int,
             b"Multibyte decoding support using mbstring\0" as *const u8
                 as *const ::core::ffi::c_char,
             b"disabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Extended EXIF tag formats\0" as *const u8 as *const ::core::ffi::c_char,
         b"Canon, Casio, Fujifilm, Nikon, Olympus, Samsung, Panasonic, DJI, Sony, Pentax, Minolta, Sigma, Foveon, Kyocera, Ricoh, AGFA, Epson\0"

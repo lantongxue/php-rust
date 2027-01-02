@@ -8814,9 +8814,9 @@ fn zm_globals_dtor_zend_test(
     zend_test_reset_heap(zend_test_globals_0);
     }
 pub fn zm_info_zend_test(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"zend_test extension\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
@@ -20503,13 +20503,13 @@ fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
 fn register_class_ZendTestEnumWithInterface(
     mut class_entry__ZendTestInterface: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    unsafe {
+    {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"ZendTestEnumWithInterface\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
         ::core::ptr::null::<zend_function_entry>(),
     );
-    zend_class_implements(
+    php_zend_helpers::c_zend_class_implements1(
         class_entry,
         1 as ::core::ffi::c_int,
         class_entry__ZendTestInterface,

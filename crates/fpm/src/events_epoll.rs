@@ -154,13 +154,13 @@ fn fpm_event_epoll_init(
     }
 }
 fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*epollfds.as_ptr()).is_null()) {
-        free(epollfds.get() as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(epollfds.as_ptr()).is_null()) {
+        php_zend_helpers::c_free(epollfds.get() as *mut ::core::ffi::c_void);
         epollfds.set(::core::ptr::null_mut::<epoll_event>());
     }
     if epollfd.get() != -(1 as ::core::ffi::c_int) {
-        close(epollfd.get());
+        php_zend_helpers::c_close(epollfd.get());
         epollfd.set(-(1 as ::core::ffi::c_int));
     }
     nepollfds.set(0 as ::core::ffi::c_int);

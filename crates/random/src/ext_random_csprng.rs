@@ -611,7 +611,7 @@ pub fn php_random_int(
     }
 }
 pub fn php_random_csprng_shutdown() {
-    unsafe {
+    {
     let mut fd: ::core::ffi::c_int = zend_atomic_int_exchange(
         random_fd.as_ptr(),
         -(1 as ::core::ffi::c_int),
@@ -624,7 +624,7 @@ pub fn php_random_csprng_shutdown() {
     }
     match current_block_1 {
         792017965103506125 => {
-            close(fd);
+            php_zend_helpers::c_close(fd);
         }
         _ => {}
     };

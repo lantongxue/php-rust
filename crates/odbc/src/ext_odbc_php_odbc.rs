@@ -1876,52 +1876,52 @@ pub fn zm_shutdown_odbc(
     return SUCCESS;
     }
 pub fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"ODBC Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    ap_php_snprintf(
+    php_zend_helpers::c_ap_php_snprintf1(
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        (*odbc_globals.as_ptr()).num_persistent,
+        php_zend_helpers::ptr_mut_c(odbc_globals.as_ptr()).num_persistent,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Active Persistent Links\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,
     );
-    ap_php_snprintf(
+    php_zend_helpers::c_ap_php_snprintf1(
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        (*odbc_globals.as_ptr()).num_links,
+        php_zend_helpers::ptr_mut_c(odbc_globals.as_ptr()).num_links,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Active Links\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"ODBC library\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_ODBC_TYPE.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"ODBC_CFLAGS\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_ODBC_CFLAGS.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"ODBC_LFLAGS\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_ODBC_LFLAGS.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"ODBC_LIBS\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_ODBC_LIBS.as_ptr(),

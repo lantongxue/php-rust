@@ -3524,7 +3524,7 @@ fn mysql_float_to_double(
     mut fp4: ::core::ffi::c_float,
     mut decimals: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     let mut num_buf: [::core::ffi::c_char; 255] = [0; 255];
     if decimals < 0 as ::core::ffi::c_int {
         zend_gcvt(
@@ -3535,7 +3535,7 @@ fn mysql_float_to_double(
             &raw mut num_buf as *mut ::core::ffi::c_char,
         );
     } else {
-        ap_php_snprintf(
+        php_zend_helpers::c_ap_php_snprintf2(
             &raw mut num_buf as *mut ::core::ffi::c_char,
             MAX_CHAR_BUF_LEN as size_t,
             b"%.*F\0" as *const u8 as *const ::core::ffi::c_char,

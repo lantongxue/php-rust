@@ -5346,9 +5346,9 @@ fn zm_shutdown_cgi(
     }
 }
 fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"php-fpm\0" as *const u8 as *const ::core::ffi::c_char,
         b"active\0" as *const u8 as *const ::core::ffi::c_char,

@@ -5269,33 +5269,33 @@ fn zend_throw_incdec_ref_error(
     mut error_prop: *mut zend_property_info,
     mut opline: *const zend_op,
 ) -> zend_long {
-    unsafe {
-    let mut type_str: *mut zend_string = zend_type_to_string((*error_prop).type_0);
+    {
+    let mut type_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(error_prop).type_0);
     if crate::zend_type_core::incdec_is_increment(
-        (*opline).opcode as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(opline).opcode as ::core::ffi::c_int,
     ) {
-        zend_type_error(
+        php_zend_helpers::c_zend_type_error3(
             crate::zend_type_core::incdec_ref_error_literal(
                 true,
             )
             .as_ptr() as *const ::core::ffi::c_char,
-            &raw mut (*(*(*error_prop).ce).name).val as *mut ::core::ffi::c_char,
-            zend_get_unmangled_property_name((*error_prop).name),
-            &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(error_prop).ce).name).val as *mut ::core::ffi::c_char,
+            zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(error_prop).name),
+            &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
         return crate::zend_type_core::incdec_clamp_value(
             true,
         );
     } else {
-        zend_type_error(
+        php_zend_helpers::c_zend_type_error3(
             crate::zend_type_core::incdec_ref_error_literal(
                 false,
             )
             .as_ptr() as *const ::core::ffi::c_char,
-            &raw mut (*(*(*error_prop).ce).name).val as *mut ::core::ffi::c_char,
-            zend_get_unmangled_property_name((*error_prop).name),
-            &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(error_prop).ce).name).val as *mut ::core::ffi::c_char,
+            zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(error_prop).name),
+            &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
         return crate::zend_type_core::incdec_clamp_value(
@@ -5308,33 +5308,33 @@ fn zend_throw_incdec_prop_error(
     mut prop: *mut zend_property_info,
     mut opline: *const zend_op,
 ) -> zend_long {
-    unsafe {
-    let mut type_str: *mut zend_string = zend_type_to_string((*prop).type_0);
+    {
+    let mut type_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop).type_0);
     if crate::zend_type_core::incdec_is_increment(
-        (*opline).opcode as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(opline).opcode as ::core::ffi::c_int,
     ) {
-        zend_type_error(
+        php_zend_helpers::c_zend_type_error3(
             crate::zend_type_core::incdec_prop_error_literal(
                 true,
             )
             .as_ptr() as *const ::core::ffi::c_char,
-            &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
-            zend_get_unmangled_property_name((*prop).name),
-            &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop).ce).name).val as *mut ::core::ffi::c_char,
+            zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop).name),
+            &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
         return crate::zend_type_core::incdec_clamp_value(
             true,
         );
     } else {
-        zend_type_error(
+        php_zend_helpers::c_zend_type_error3(
             crate::zend_type_core::incdec_prop_error_literal(
                 false,
             )
             .as_ptr() as *const ::core::ffi::c_char,
-            &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
-            zend_get_unmangled_property_name((*prop).name),
-            &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop).ce).name).val as *mut ::core::ffi::c_char,
+            zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop).name),
+            &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
         return crate::zend_type_core::incdec_clamp_value(
@@ -9008,19 +9008,19 @@ pub fn zend_throw_ref_type_error_type(
     mut prop2: *const zend_property_info,
     mut zv: *const zval,
 ) {
-    unsafe {
-    let mut type1_str: *mut zend_string = zend_type_to_string((*prop1).type_0);
-    let mut type2_str: *mut zend_string = zend_type_to_string((*prop2).type_0);
-    zend_type_error(
+    {
+    let mut type1_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop1).type_0);
+    let mut type2_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop2).type_0);
+    php_zend_helpers::c_zend_type_error7(
         b"Reference with value of type %s held by property %s::$%s of type %s is not compatible with property %s::$%s of type %s\0"
             as *const u8 as *const ::core::ffi::c_char,
         zend_zval_type_name(zv),
-        &raw mut (*(*(*prop1).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop1).name),
-        &raw mut (*type1_str).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*(*prop2).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop2).name),
-        &raw mut (*type2_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop1).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop1).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type1_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop2).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop2).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type2_str).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(type1_str as *mut zend_string);
     zend_string_release(type2_str as *mut zend_string);
@@ -9048,19 +9048,19 @@ pub fn zend_throw_conflicting_coercion_error(
     mut prop2: *const zend_property_info,
     mut zv: *const zval,
 ) {
-    unsafe {
-    let mut type1_str: *mut zend_string = zend_type_to_string((*prop1).type_0);
-    let mut type2_str: *mut zend_string = zend_type_to_string((*prop2).type_0);
-    zend_type_error(
+    {
+    let mut type1_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop1).type_0);
+    let mut type2_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop2).type_0);
+    php_zend_helpers::c_zend_type_error7(
         b"Cannot assign %s to reference held by property %s::$%s of type %s and property %s::$%s of type %s, as this would result in an inconsistent type conversion\0"
             as *const u8 as *const ::core::ffi::c_char,
         zend_zval_value_name(zv),
-        &raw mut (*(*(*prop1).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop1).name),
-        &raw mut (*type1_str).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*(*prop2).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop2).name),
-        &raw mut (*type2_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop1).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop1).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type1_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop2).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop2).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type2_str).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(type1_str as *mut zend_string);
     zend_string_release(type2_str as *mut zend_string);

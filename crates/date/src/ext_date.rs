@@ -1582,29 +1582,29 @@ pub fn zm_shutdown_date(
     }
 }
 pub fn zm_info_date(mut zend_module: *mut zend_module_entry) {
-    unsafe {
-    let mut tzdb: *const timelib_tzdb = if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+    {
+    let mut tzdb: *const timelib_tzdb = if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(php_date_global_timezone_db.as_ptr()).is_null()) {
         php_date_global_timezone_db.get() as *const timelib_tzdb
     } else {
         timelib_builtin_db()
     };
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"date/time support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"timelib version\0" as *const u8 as *const ::core::ffi::c_char,
         TIMELIB_ASCII_VERSION.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"\"Olson\" Timezone Database Version\0" as *const u8 as *const ::core::ffi::c_char,
-        (*tzdb).version,
+        php_zend_helpers::ptr_mut_c(tzdb).version,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Timezone Database\0" as *const u8 as *const ::core::ffi::c_char,
         if php_zend_type_core::value_is_nonzero(php_date_global_timezone_db_enabled.get()) {
@@ -1613,7 +1613,7 @@ pub fn zm_info_date(mut zend_module: *mut zend_module_entry) {
             b"internal\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Default timezone\0" as *const u8 as *const ::core::ffi::c_char,
         guess_timezone(tzdb),
@@ -5140,7 +5140,7 @@ fn date_object_get_gc(
     }
 use self::date_object_get_gc as date_object_get_gc_timezone;
 fn date_create_tz_offset_str(mut offset: timelib_sll) -> *mut zend_string {
-    unsafe {
+    {
     let mut seconds: ::core::ffi::c_int = (offset % 60 as timelib_sll) as ::core::ffi::c_int;
     let mut format: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if seconds == 0 as ::core::ffi::c_int {
@@ -5148,7 +5148,7 @@ fn date_create_tz_offset_str(mut offset: timelib_sll) -> *mut zend_string {
     } else {
         format = b"%c%02d:%02d:%02d\0" as *const u8 as *const ::core::ffi::c_char;
     }
-    return zend_strpprintf(
+    return php_zend_helpers::c_zend_strpprintf4(
         0 as size_t,
         format,
         if php_zend_type_core::value_is_negative(offset) {
@@ -5156,9 +5156,9 @@ fn date_create_tz_offset_str(mut offset: timelib_sll) -> *mut zend_string {
         } else {
             '+' as i32
         },
-        abs((offset / 3600 as timelib_sll) as ::core::ffi::c_int),
-        abs((offset % 3600 as timelib_sll) as ::core::ffi::c_int / 60 as ::core::ffi::c_int),
-        abs(seconds),
+        php_zend_helpers::c_abs((offset / 3600 as timelib_sll) as ::core::ffi::c_int),
+        php_zend_helpers::c_abs((offset % 3600 as timelib_sll) as ::core::ffi::c_int / 60 as ::core::ffi::c_int),
+        php_zend_helpers::c_abs(seconds),
     );
     }
 }

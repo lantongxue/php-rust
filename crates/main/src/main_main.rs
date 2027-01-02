@@ -5369,11 +5369,11 @@ fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     }
 }
 pub fn zm_info_php_core(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
     // Round 606: php-rust display branding (see
     // ext_standard_info.rs); this row also serves --ri core.
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"PHP Version\0" as *const u8 as *const ::core::ffi::c_char,
         b"8.5.14-dev (php-rust)\0" as *const u8 as *const ::core::ffi::c_char,

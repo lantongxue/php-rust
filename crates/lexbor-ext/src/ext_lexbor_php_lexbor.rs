@@ -314,14 +314,14 @@ fn php_lexbor_free(mut ptr: *mut ::core::ffi::c_void) {
     }
 }
 fn zm_info_lexbor(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Lexbor support\0" as *const u8 as *const ::core::ffi::c_char,
         b"active\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Lexbor version\0" as *const u8 as *const ::core::ffi::c_char,
         b"2.7.0\0" as *const u8 as *const ::core::ffi::c_char,

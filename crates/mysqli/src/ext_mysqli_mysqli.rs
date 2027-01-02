@@ -2571,48 +2571,48 @@ pub fn zm_deactivate_mysqli(
     }
 }
 pub fn zm_info_mysqli(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"MysqlI Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Client API library version\0" as *const u8 as *const ::core::ffi::c_char,
         mysqlnd_get_client_info(),
     );
-    ap_php_snprintf(
+    php_zend_helpers::c_ap_php_snprintf1(
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        (*mysqli_globals.as_ptr()).num_active_persistent,
+        php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).num_active_persistent,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Active Persistent Links\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,
     );
-    ap_php_snprintf(
+    php_zend_helpers::c_ap_php_snprintf1(
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        (*mysqli_globals.as_ptr()).num_inactive_persistent,
+        php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).num_inactive_persistent,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Inactive Persistent Links\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,
     );
-    ap_php_snprintf(
+    php_zend_helpers::c_ap_php_snprintf1(
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        (*mysqli_globals.as_ptr()).num_links,
+        php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).num_links,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Active Links\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,

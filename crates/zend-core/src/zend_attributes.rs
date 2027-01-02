@@ -724,25 +724,25 @@ fn validate_deprecated(
     mut target: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
-    unsafe {
-    match crate::zend_type_core::validate_deprecated_decision(target, (*scope).ce_flags) {
+    {
+    match crate::zend_type_core::validate_deprecated_decision(target, php_zend_helpers::ptr_mut_c(scope).ce_flags) {
         crate::zend_type_core::ValidateDeprecatedDecision::NotClassTarget => {
             return ::core::ptr::null_mut::<zend_string>();
         }
         crate::zend_type_core::ValidateDeprecatedDecision::MarkDeprecated => {
-            (*scope).ce_flags |= crate::zend_type_core::deprecated_ce_flag();
+            php_zend_helpers::ptr_mut_c(scope).ce_flags |= crate::zend_type_core::deprecated_ce_flag();
             return ::core::ptr::null_mut::<zend_string>();
         }
         crate::zend_type_core::ValidateDeprecatedDecision::Reject => {}
     }
     if true {
         let mut type_0: *const ::core::ffi::c_char = zend_get_object_type_case(scope, false_0 != 0);
-        return zend_strpprintf(
+        return php_zend_helpers::c_zend_strpprintf2(
             0 as size_t,
             crate::zend_type_core::validate_deprecated_format().as_ptr()
                 as *const ::core::ffi::c_char,
             type_0,
-            &raw mut (*(*scope).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(scope).name).val as *mut ::core::ffi::c_char,
         );
     }
     ::core::ptr::null_mut::<zend_string>()

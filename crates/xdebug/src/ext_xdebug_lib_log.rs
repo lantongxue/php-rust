@@ -1169,7 +1169,7 @@ pub fn xdebug_print_info() {
     }
 }
 fn xdebug_print_php_section() {
-    unsafe {
+    {
     php_info_print_table_start();
     php_info_print_table_colspan_header(
         2 as ::core::ffi::c_int,
@@ -1180,22 +1180,22 @@ fn xdebug_print_php_section() {
         b"Build Configuration\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Version (Run Time)\0" as *const u8 as *const ::core::ffi::c_char,
-        (*xdebug_globals.as_ptr()).globals.base.php_version_run_time,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.php_version_run_time,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Version (Compile Time)\0" as *const u8 as *const ::core::ffi::c_char,
-        (*xdebug_globals.as_ptr()).globals.base.php_version_compile_time,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.php_version_compile_time,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Debug Build\0" as *const u8 as *const ::core::ffi::c_char,
         b"no\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Thread Safety\0" as *const u8 as *const ::core::ffi::c_char,
         b"disabled\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1205,35 +1205,35 @@ fn xdebug_print_php_section() {
         b"Settings\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Configuration File (php.ini) Path\0" as *const u8
             as *const ::core::ffi::c_char,
         PHP_CONFIG_FILE_PATH.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Loaded Configuration File\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present((*php_ini_opened_path.as_ptr()).is_null()) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(php_ini_opened_path.as_ptr()).is_null()) {
             php_ini_opened_path.get() as *const ::core::ffi::c_char
         } else {
             b"(none)\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Scan this dir for additional .ini files\0" as *const u8
             as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present((*php_ini_scanned_path.as_ptr()).is_null()) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(php_ini_scanned_path.as_ptr()).is_null()) {
             php_ini_scanned_path.get() as *const ::core::ffi::c_char
         } else {
             b"(none)\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Additional .ini files parsed\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present((*php_ini_scanned_files.as_ptr()).is_null()) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(php_ini_scanned_files.as_ptr()).is_null()) {
             php_ini_scanned_files.get() as *const ::core::ffi::c_char
         } else {
             b"(none)\0" as *const u8 as *const ::core::ffi::c_char
