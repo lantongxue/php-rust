@@ -10119,14 +10119,14 @@ fn redis_cmd_cat_expiry(
     mut cmd: *mut RedisCmd,
     mut e: *const redisExpiryOptions,
 ) {
-    unsafe {
-    if (*e).type_0 as ::core::ffi::c_uint
+    {
+    if php_zend_helpers::ptr_mut_c(e).type_0 as ::core::ffi::c_uint
         == REDIS_EXPIRY_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !(*e).keepttl && !(*e).persist
+        && !php_zend_helpers::ptr_mut_c(e).keepttl && !php_zend_helpers::ptr_mut_c(e).persist
     {
         return;
     }
-    if (*e).keepttl {
+    if php_zend_helpers::ptr_mut_c(e).keepttl {
         redis_cmd_cat_str(
             cmd,
             b"KEEPTTL\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10134,7 +10134,7 @@ fn redis_cmd_cat_expiry(
                 .wrapping_sub(1 as size_t),
         );
         return;
-    } else if (*e).persist {
+    } else if php_zend_helpers::ptr_mut_c(e).persist {
         redis_cmd_cat_str(
             cmd,
             b"PERSIST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10142,7 +10142,7 @@ fn redis_cmd_cat_expiry(
                 .wrapping_sub(1 as size_t),
         );
         return;
-    } else if (*e).type_0 as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(e).type_0 as ::core::ffi::c_uint
         == REDIS_EXPIRY_EX as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         redis_cmd_cat_str(
@@ -10151,7 +10151,7 @@ fn redis_cmd_cat_expiry(
             (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if (*e).type_0 as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(e).type_0 as ::core::ffi::c_uint
         == REDIS_EXPIRY_PX as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         redis_cmd_cat_str(
@@ -10160,7 +10160,7 @@ fn redis_cmd_cat_expiry(
             (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if (*e).type_0 as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(e).type_0 as ::core::ffi::c_uint
         == REDIS_EXPIRY_EXAT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         redis_cmd_cat_str(
@@ -10169,7 +10169,7 @@ fn redis_cmd_cat_expiry(
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if (*e).type_0 as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(e).type_0 as ::core::ffi::c_uint
         == REDIS_EXPIRY_PXAT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         redis_cmd_cat_str(
@@ -10179,7 +10179,7 @@ fn redis_cmd_cat_expiry(
                 .wrapping_sub(1 as size_t),
         );
     }
-    redis_cmd_cat_long(cmd, (*e).ttl);
+    redis_cmd_cat_long(cmd, php_zend_helpers::ptr_mut_c(e).ttl);
     }
 }
 fn redis_cmd_cat_eq_clause(
@@ -10187,7 +10187,7 @@ fn redis_cmd_cat_eq_clause(
     mut type_0: redisEqType,
     mut zv: *mut zval,
 ) {
-    unsafe {
+    {
     if type_0 as ::core::ffi::c_uint
         == REDIS_IF_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -21047,9 +21047,9 @@ pub fn append_georadius_opts(
     mut cmd: *mut RedisCmd,
     mut opt: *const geoOptions,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut res: zend_bool = true;
-    if php_zend_type_core::value_is_nonzero((*opt).withcoord) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(opt).withcoord) {
         redis_cmd_cat_str(
             cmd,
             b"WITHCOORD\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21057,7 +21057,7 @@ pub fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if php_zend_type_core::value_is_nonzero((*opt).withdist) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(opt).withdist) {
         redis_cmd_cat_str(
             cmd,
             b"WITHDIST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21065,7 +21065,7 @@ pub fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if php_zend_type_core::value_is_nonzero((*opt).withhash) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(opt).withhash) {
         redis_cmd_cat_str(
             cmd,
             b"WITHHASH\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21073,7 +21073,7 @@ pub fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if (*opt).sort as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(opt).sort as ::core::ffi::c_uint
         == SORT_ASC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         redis_cmd_cat_str(
@@ -21082,7 +21082,7 @@ pub fn append_georadius_opts(
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if (*opt).sort as ::core::ffi::c_uint
+    } else if php_zend_helpers::ptr_mut_c(opt).sort as ::core::ffi::c_uint
         == SORT_DESC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         redis_cmd_cat_str(
@@ -21092,15 +21092,15 @@ pub fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if php_zend_type_core::value_is_nonzero((*opt).count) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(opt).count) {
         redis_cmd_cat_str(
             cmd,
             b"COUNT\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_cat_long(cmd, (*opt).count as zend_long);
-        if (*opt).any {
+        redis_cmd_cat_long(cmd, php_zend_helpers::ptr_mut_c(opt).count as zend_long);
+        if php_zend_helpers::ptr_mut_c(opt).any {
             redis_cmd_cat_str(
                 cmd,
                 b"ANY\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21109,11 +21109,11 @@ pub fn append_georadius_opts(
             );
         }
     }
-    if (*opt).store as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(opt).store as ::core::ffi::c_uint
         != STORE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_zend_type_core::ptr_is_present((*opt).key.is_null())
+        && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(opt).key.is_null())
     {
-        if (*opt).store as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut_c(opt).store as ::core::ffi::c_uint
             == STORE_COORD as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             redis_cmd_cat_str(
@@ -21130,7 +21130,7 @@ pub fn append_georadius_opts(
                     .wrapping_sub(1 as size_t),
             );
         }
-        res = redis_cmd_cat_key_zstr(cmd, (*opt).key);
+        res = redis_cmd_cat_key_zstr(cmd, php_zend_helpers::ptr_mut_c(opt).key);
     }
     return res;
     }

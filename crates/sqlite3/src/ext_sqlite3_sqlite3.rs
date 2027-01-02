@@ -10162,7 +10162,7 @@ static class_SQLite3Result_methods: php_zend_helpers::SyncStatic<[zend_function_
         },
     ]);
 fn register_sqlite3_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"SQLITE3_ASSOC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),

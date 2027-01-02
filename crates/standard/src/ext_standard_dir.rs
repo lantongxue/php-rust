@@ -2161,7 +2161,7 @@ static class_Directory_methods: php_zend_helpers::SyncStatic<[zend_function_entr
         },
     ]);
 fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_string_constant(
         b"DIRECTORY_SEPARATOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),

@@ -3643,15 +3643,15 @@ pub fn zm_deactivate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*spl_autoload_extensions.as_ptr()).is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(spl_autoload_extensions.as_ptr()).is_null()) {
         zend_string_release_ex(
             spl_autoload_extensions.get() as *mut zend_string,
             false,
         );
         spl_autoload_extensions.set(::core::ptr::null_mut::<zend_string>());
     }
-    if php_zend_type_core::ptr_is_present((*spl_autoload_functions.as_ptr()).is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(spl_autoload_functions.as_ptr()).is_null()) {
         zend_hash_destroy(spl_autoload_functions.get());
         if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {

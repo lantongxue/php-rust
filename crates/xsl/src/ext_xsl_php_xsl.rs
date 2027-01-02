@@ -3158,7 +3158,7 @@ static class_XSLTProcessor_methods: php_zend_helpers::SyncStatic<[zend_function_
         },
     ]);
 fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"XSL_CLONE_AUTO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
