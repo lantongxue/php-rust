@@ -8045,7 +8045,7 @@ fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
     old_zend_execute_ex.get().expect("non-null function pointer")(execute_data);
     }
 fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Throwing resource destructor called\0" as *const u8
@@ -8414,9 +8414,9 @@ static dynamic_function_entries: php_zend_helpers::SyncStatic<[zend_function_ent
 fn register_dynamic_function_entries(
     mut module_type: ::core::ffi::c_int,
 ) {
-    unsafe {
-    (*arginfo_zend_test_internal_dnf_arguments.as_ptr())[0 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
-    (*arginfo_zend_test_internal_dnf_arguments.as_ptr())[1 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
+    {
+    php_zend_helpers::ptr_mut_c(arginfo_zend_test_internal_dnf_arguments.as_ptr())[0 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
+    php_zend_helpers::ptr_mut_c(arginfo_zend_test_internal_dnf_arguments.as_ptr())[1 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
     zend_register_functions(
         ::core::ptr::null_mut::<zend_class_entry>(),
         &raw const dynamic_function_entries as *const zend_function_entry,
@@ -9177,7 +9177,7 @@ pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_FILES: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline(always)]
 fn zend_weakrefs_hash_destroy(mut ht: *mut HashTable) {
-    unsafe {
+    {
     zend_weakrefs_hash_clean(ht);
     zend_hash_destroy(ht);
     }
