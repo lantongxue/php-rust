@@ -553,13 +553,13 @@ fn zend_get_gc_buffer_add_ptr(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    if ((*gc_buffer).cur == (*gc_buffer).end) {
+    {
+    if (php_zend_helpers::ptr_mut_c(gc_buffer).cur == php_zend_helpers::ptr_mut_c(gc_buffer).end) {
         zend_get_gc_buffer_grow(gc_buffer);
     }
-    (*(*gc_buffer).cur).value.ptr = ptr;
-    (*(*gc_buffer).cur).u1.type_info = IS_PTR as uint32_t;
-    (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(gc_buffer).cur).value.ptr, ptr);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(gc_buffer).cur).u1.type_info, IS_PTR as uint32_t);
+    php_zend_helpers::ptr_mut_c(gc_buffer).cur = php_zend_helpers::ptr_mut_c(gc_buffer).cur.wrapping_offset(1);
     }
 }
 use php_zend_helpers::zend_get_gc_buffer_use;
@@ -640,10 +640,10 @@ fn zend_weakref_unref_single(
     mut tag: uintptr_t,
     mut object: *mut zend_object,
 ) {
-    unsafe {
+    {
     if tag == ZEND_WEAKREF_TAG_REF as uintptr_t {
         let mut wr: *mut zend_weakref = ptr as *mut zend_weakref;
-        (*wr).referent = ::core::ptr::null_mut::<zend_object>();
+        php_zend_helpers::ptr_mut_c(wr).referent = ::core::ptr::null_mut::<zend_object>();
     } else {
         zend_hash_index_del(ptr as *mut HashTable, zend_object_to_weakref_key(object));
     };

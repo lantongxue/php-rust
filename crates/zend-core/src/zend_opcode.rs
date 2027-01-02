@@ -2473,10 +2473,10 @@ pub fn zend_recalc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
-    unsafe {
-    _efree((*op_array).live_range as *mut ::core::ffi::c_void);
-    (*op_array).live_range = ::core::ptr::null_mut::<zend_live_range>();
-    (*op_array).last_live_range = 0 as ::core::ffi::c_int;
+    {
+    _efree(php_zend_helpers::ptr_mut_c(op_array).live_range as *mut ::core::ffi::c_void);
+    php_zend_helpers::ptr_mut_c(op_array).live_range = ::core::ptr::null_mut::<zend_live_range>();
+    php_zend_helpers::ptr_mut_c(op_array).last_live_range = 0 as ::core::ffi::c_int;
     zend_calc_live_ranges(op_array, needs_live_range);
     }
 }

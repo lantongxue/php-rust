@@ -5376,10 +5376,10 @@ pub fn compare_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut __z: *mut zval = result;
-    (*__z).value.lval = zend_compare(op1, op2) as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, zend_compare(op1, op2) as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     return SUCCESS;
     }
 }

@@ -2054,14 +2054,14 @@ fn donc_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = donc_object_handlers.as_ptr();
-    let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    (*__z).value.lval = l;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut_c(obj).handlers = donc_object_handlers.as_ptr();
+    let mut __z: *mut zval = ((obj as *mut _).properties_table as *mut zval)
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, l);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     return obj;
     }
 }
@@ -2312,14 +2312,14 @@ fn long_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = long_castable_no_operation_object_handlers.as_ptr();
-    let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    (*__z).value.lval = l;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut_c(obj).handlers = long_castable_no_operation_object_handlers.as_ptr();
+    let mut __z: *mut zval = ((obj as *mut _).properties_table as *mut zval)
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, l);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     return obj;
     }
 }
@@ -2709,14 +2709,14 @@ fn vm_interrupt_comparable_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = vm_interrupt_comparable_object_handlers.as_ptr();
-    let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    (*__z).value.lval = l;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut_c(obj).handlers = vm_interrupt_comparable_object_handlers.as_ptr();
+    let mut __z: *mut zval = ((obj as *mut _).properties_table as *mut zval)
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, l);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     return obj;
     }
 }
@@ -2798,10 +2798,10 @@ static dimension_handlers_no_ArrayAccess_object_handlers: php_zend_helpers::Sync
 fn dimension_handlers_no_ArrayAccess_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut object: *mut zend_object = zend_objects_new(ce);
     object_properties_init(object, ce);
-    (*object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
     return object;
     }
 }

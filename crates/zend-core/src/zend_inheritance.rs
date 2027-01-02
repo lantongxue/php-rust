@@ -8123,7 +8123,7 @@ fn add_dependency_obligation(
     mut ce: *mut zend_class_entry,
     mut dependency_ce: *mut zend_class_entry,
 ) {
-    unsafe {
+    {
     let mut obligations: *mut HashTable = get_or_init_obligations_for_class(ce);
     let mut obligation: *mut variance_obligation = (if false {
         if ::core::mem::size_of::<variance_obligation>() as usize <= 8 as usize {
@@ -8194,8 +8194,8 @@ fn add_dependency_obligation(
     } else {
         _emalloc(::core::mem::size_of::<variance_obligation>() as size_t)
     }) as *mut variance_obligation;
-    (*obligation).type_0 = OBLIGATION_DEPENDENCY;
-    (*obligation).c2rust_unnamed.dependency_ce = dependency_ce;
+    php_zend_helpers::ptr_mut_c(obligation).type_0 = OBLIGATION_DEPENDENCY;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.dependency_ce = dependency_ce;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
     }
 }
@@ -8319,7 +8319,7 @@ fn add_property_compatibility_obligation(
     mut parent_prop: *const zend_property_info,
     mut variance: prop_variance,
 ) {
-    unsafe {
+    {
     let mut obligations: *mut HashTable = get_or_init_obligations_for_class(ce);
     let mut obligation: *mut variance_obligation = (if false {
         if ::core::mem::size_of::<variance_obligation>() as usize <= 8 as usize {
@@ -8390,10 +8390,10 @@ fn add_property_compatibility_obligation(
     } else {
         _emalloc(::core::mem::size_of::<variance_obligation>() as size_t)
     }) as *mut variance_obligation;
-    (*obligation).type_0 = OBLIGATION_PROPERTY_COMPATIBILITY;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_0.child_prop = child_prop;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_0.parent_prop = parent_prop;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_0.variance = variance;
+    php_zend_helpers::ptr_mut_c(obligation).type_0 = OBLIGATION_PROPERTY_COMPATIBILITY;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_0.child_prop = child_prop;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_0.parent_prop = parent_prop;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_0.variance = variance;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
     }
 }
@@ -8403,7 +8403,7 @@ fn add_class_constant_compatibility_obligation(
     mut parent_const: *const zend_class_constant,
     mut const_name: *const zend_string,
 ) {
-    unsafe {
+    {
     let mut obligations: *mut HashTable = get_or_init_obligations_for_class(ce);
     let mut obligation: *mut variance_obligation = (if false {
         if ::core::mem::size_of::<variance_obligation>() as usize <= 8 as usize {
@@ -8474,10 +8474,10 @@ fn add_class_constant_compatibility_obligation(
     } else {
         _emalloc(::core::mem::size_of::<variance_obligation>() as size_t)
     }) as *mut variance_obligation;
-    (*obligation).type_0 = OBLIGATION_CLASS_CONSTANT_COMPATIBILITY;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_1.const_name = const_name;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_1.child_const = child_const;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_1.parent_const = parent_const;
+    php_zend_helpers::ptr_mut_c(obligation).type_0 = OBLIGATION_CLASS_CONSTANT_COMPATIBILITY;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_1.const_name = const_name;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_1.child_const = child_const;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_1.parent_const = parent_const;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
     }
 }
@@ -8486,7 +8486,7 @@ fn add_property_hook_obligation(
     mut hooked_prop: *const zend_property_info,
     mut hook_func: *const zend_function,
 ) {
-    unsafe {
+    {
     let mut obligations: *mut HashTable = get_or_init_obligations_for_class(ce);
     let mut obligation: *mut variance_obligation = (if false {
         if ::core::mem::size_of::<variance_obligation>() as usize <= 8 as usize {
@@ -8557,9 +8557,9 @@ fn add_property_hook_obligation(
     } else {
         _emalloc(::core::mem::size_of::<variance_obligation>() as size_t)
     }) as *mut variance_obligation;
-    (*obligation).type_0 = OBLIGATION_PROPERTY_HOOK;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_2.hooked_prop = hooked_prop;
-    (*obligation).c2rust_unnamed.c2rust_unnamed_2.hook_func = hook_func;
+    php_zend_helpers::ptr_mut_c(obligation).type_0 = OBLIGATION_PROPERTY_HOOK;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_2.hooked_prop = hooked_prop;
+    php_zend_helpers::ptr_mut_c(obligation).c2rust_unnamed.c2rust_unnamed_2.hook_func = hook_func;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
     }
 }

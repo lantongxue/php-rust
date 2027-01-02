@@ -657,7 +657,7 @@ pub fn zend_extension_dispatch_message(
 pub fn zend_get_resource_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if last_resource_number.get() < ZEND_MAX_RESERVED_RESOURCES {
         zend_add_system_entropy(
             module_name,
@@ -676,7 +676,7 @@ pub fn zend_get_resource_handle(
 pub fn zend_get_op_array_extension_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let fresh1 = zend_op_array_extension_handles.get();
     zend_op_array_extension_handles.set(zend_op_array_extension_handles.get() + 1);
     let mut handle: ::core::ffi::c_int = fresh1;
@@ -693,7 +693,7 @@ pub fn zend_get_op_array_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut handle: ::core::ffi::c_int = zend_op_array_extension_handles.get();
     zend_op_array_extension_handles.set(zend_op_array_extension_handles.get() + (handles));
     zend_add_system_entropy(
@@ -708,7 +708,7 @@ pub fn zend_get_op_array_extension_handles(
 pub fn zend_get_internal_function_extension_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let fresh2 = zend_internal_function_extension_handles.get();
     zend_internal_function_extension_handles.set(zend_internal_function_extension_handles.get() + 1);
     let mut handle: ::core::ffi::c_int = fresh2;
@@ -725,7 +725,7 @@ pub fn zend_get_internal_function_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut handle: ::core::ffi::c_int = zend_internal_function_extension_handles.get();
     zend_internal_function_extension_handles.set(zend_internal_function_extension_handles.get() + (handles));
     zend_add_system_entropy(

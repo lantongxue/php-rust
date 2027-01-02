@@ -405,8 +405,8 @@ pub const GC_STACK_SEGMENT_SIZE: usize = ((4096 as ::core::ffi::c_int - ZEND_MM_
     .wrapping_sub(2 as usize);
 #[inline(never)]
 fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
-    unsafe {
-    if crate::zend_type_core::ptr_is_absent((*stack).next.is_null()) {
+    {
+    if crate::zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(stack).next.is_null()) {
         let mut segment: *mut gc_stack = (if false {
             if ::core::mem::size_of::<gc_stack>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -476,11 +476,11 @@ fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
         } else {
             _emalloc(::core::mem::size_of::<gc_stack>() as size_t)
         }) as *mut gc_stack;
-        (*segment).prev = stack;
-        (*segment).next = ::core::ptr::null_mut::<gc_stack>();
-        (*stack).next = segment;
+        php_zend_helpers::ptr_mut_c(segment).prev = stack;
+        php_zend_helpers::ptr_mut_c(segment).next = ::core::ptr::null_mut::<gc_stack>();
+        php_zend_helpers::ptr_mut_c(stack).next = segment;
     }
-    return (*stack).next;
+    return php_zend_helpers::ptr_mut_c(stack).next;
     }
 }
 #[inline(always)]
@@ -2701,7 +2701,7 @@ fn gc_call_destructors(
     }
 }
 fn gc_create_destructor_fiber() -> *mut zend_fiber {
-    unsafe {
+    {
     let mut zobj: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2713,10 +2713,10 @@ fn gc_create_destructor_fiber() -> *mut zend_fiber {
     {
         gc_create_destructor_fiber_error();
     }
-    fiber = zobj.value.obj as *mut zend_fiber;
-    (*fiber).fci.size = ::core::mem::size_of::<zend_fcall_info>() as usize as size_t;
-    (*fiber).fci_cache.function_handler = gc_destructor_fiber.as_ptr() as *mut zend_function;
-    (*gc_globals.as_ptr()).dtor_fiber = fiber;
+    fiber = php_zend_helpers::ptr_read(&raw const zobj.value.obj) as *mut zend_fiber;
+    php_zend_helpers::ptr_mut_c(fiber).fci.size = ::core::mem::size_of::<zend_fcall_info>() as usize as size_t;
+    php_zend_helpers::ptr_mut_c(fiber).fci_cache.function_handler = gc_destructor_fiber.as_ptr() as *mut zend_function;
+    php_zend_helpers::ptr_mut_c(gc_globals.as_ptr()).dtor_fiber = fiber;
     if (zend_fiber_start(fiber as *mut _, ::core::ptr::null_mut::<zval>()) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int)
     {

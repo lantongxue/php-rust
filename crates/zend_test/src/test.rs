@@ -6084,10 +6084,10 @@ fn zend_test_reset_track_vars(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) {
-    unsafe {
+    {
     zend_is_auto_global_str(name, name_len);
-    let mut zv: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
-        .offset(track_vars as isize) as *mut zval;
+    let mut zv: *mut zval = ((core_globals.as_ptr() as *mut _).http_globals as *mut zval)
+        .wrapping_offset(track_vars as isize) as *mut zval;
     zval_ptr_dtor_nogc(zv as *mut zval);
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6099,8 +6099,8 @@ fn zend_test_reset_track_vars(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     }
 }
 fn zend_test_publish_track_vars(
@@ -6516,10 +6516,10 @@ fn zif_zend_test_set_local_var(
 fn zend_test_class_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut zend_object = zend_objects_new(class_type);
     object_properties_init(obj, class_type);
-    (*obj).handlers = zend_test_class_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(obj).handlers = zend_test_class_handlers.as_ptr();
     return obj;
     }
 }
