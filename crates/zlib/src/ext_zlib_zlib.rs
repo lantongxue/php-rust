@@ -4995,15 +4995,15 @@ fn php_zlib_output_handler(
     }
 }
 fn php_zlib_output_handler_context_init() -> *mut php_zlib_context {
-    unsafe {
+    {
     let mut ctx: *mut php_zlib_context = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_zlib_context>() as size_t,
     ) as *mut php_zlib_context;
-    (*ctx).Z.zalloc = Some(
+    php_zend_helpers::ptr_mut_c(ctx).Z.zalloc = Some(
         php_zlib_alloc,
     );
-    (*ctx).Z.zfree = Some(php_zlib_free);
+    php_zend_helpers::ptr_mut_c(ctx).Z.zfree = Some(php_zlib_free);
     return ctx;
     }
 }

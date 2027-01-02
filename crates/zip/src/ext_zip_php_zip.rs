@@ -2588,13 +2588,13 @@ fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     }
 }
 fn php_zip_archive_create(mut za: *mut zip) -> *mut php_zip_archive {
-    unsafe {
+    {
     let mut archive: *mut php_zip_archive = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_zip_archive>() as size_t,
     ) as *mut php_zip_archive;
-    (*archive).za = za;
-    (*archive).refcount = 1 as uint32_t;
+    php_zend_helpers::ptr_mut_c(archive).za = za;
+    php_zend_helpers::ptr_mut_c(archive).refcount = 1 as uint32_t;
     return archive;
     }
 }
@@ -2640,11 +2640,11 @@ fn php_zip_object_detach_archive(
     mut ze_obj: *mut ze_zip_object,
     mut released_za: *mut zip,
 ) {
-    unsafe {
-    (*(*ze_obj).archive).za = ::core::ptr::null_mut::<zip>();
-    (*(*ze_obj).archive).close = false_0 != 0;
-    php_zip_archive_release((*ze_obj).archive);
-    (*ze_obj).archive = ::core::ptr::null_mut::<php_zip_archive>();
+    {
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ze_obj).archive).za = ::core::ptr::null_mut::<zip>();
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ze_obj).archive).close = false_0 != 0;
+    php_zip_archive_release(php_zend_helpers::ptr_mut_c(ze_obj).archive);
+    php_zend_helpers::ptr_mut_c(ze_obj).archive = ::core::ptr::null_mut::<php_zip_archive>();
     }
 }
 fn php_zip_object_free_storage(mut object: *mut zend_object) {
