@@ -1307,9 +1307,9 @@ fn spl_object_storage_new_ex(
 fn spl_object_storage_clone(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    new_object = spl_object_storage_new_ex((*old_object).ce as *mut zend_class_entry, old_object);
+    new_object = spl_object_storage_new_ex(php_zend_helpers::ptr_mut_c(old_object).ce as *mut zend_class_entry, old_object);
     zend_objects_clone_members(new_object, old_object);
     return new_object;
     }

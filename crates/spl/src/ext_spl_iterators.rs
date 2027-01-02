@@ -1663,17 +1663,17 @@ fn spl_get_iterator_from_aggregate(
 fn spl_RecursiveIteratorIterator_free_iterators(
     mut object: *mut spl_recursive_it_object,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*object).iterators.is_null()) {
-        while (*object).level >= 0 as ::core::ffi::c_int {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(object).iterators.is_null()) {
+        while php_zend_helpers::ptr_mut_c(object).level >= 0 as ::core::ffi::c_int {
             let mut sub_iter: *mut zend_object_iterator =
-                (*(*object).iterators.offset((*object).level as isize)).iterator;
+                php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(object).iterators.wrapping_offset(php_zend_helpers::ptr_mut_c(object).level as isize)).iterator;
             zend_iterator_dtor(sub_iter as *mut zend_object_iterator);
-            zval_ptr_dtor(&raw mut (*(*object).iterators.offset((*object).level as isize)).zobject);
-            (*object).level -= 1;
+            zval_ptr_dtor(&raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(object).iterators.wrapping_offset(php_zend_helpers::ptr_mut_c(object).level as isize)).zobject);
+            php_zend_helpers::ptr_mut_c(object).level -= 1;
         }
-        _efree((*object).iterators as *mut ::core::ffi::c_void);
-        (*object).iterators = ::core::ptr::null_mut::<spl_sub_iterator>();
+        _efree(php_zend_helpers::ptr_mut_c(object).iterators as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(object).iterators = ::core::ptr::null_mut::<spl_sub_iterator>();
     }
     }
 }

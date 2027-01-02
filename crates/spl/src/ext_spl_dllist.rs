@@ -544,7 +544,7 @@ fn spl_dllist_from_obj(obj: &mut zend_object) -> *mut spl_dllist_object {
         as *mut spl_dllist_object;
 }
 fn spl_ptr_llist_init() -> *mut spl_ptr_llist {
-    unsafe {
+    {
     let mut llist: *mut spl_ptr_llist = (if false {
         if ::core::mem::size_of::<spl_ptr_llist>() as usize <= 8 as usize {
             _emalloc_8()
@@ -614,9 +614,9 @@ fn spl_ptr_llist_init() -> *mut spl_ptr_llist {
     } else {
         _emalloc(::core::mem::size_of::<spl_ptr_llist>() as size_t)
     }) as *mut spl_ptr_llist;
-    (*llist).head = ::core::ptr::null_mut::<spl_ptr_llist_element>();
-    (*llist).tail = ::core::ptr::null_mut::<spl_ptr_llist_element>();
-    (*llist).count = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(llist).head = ::core::ptr::null_mut::<spl_ptr_llist_element>();
+    php_zend_helpers::ptr_mut_c(llist).tail = ::core::ptr::null_mut::<spl_ptr_llist_element>();
+    php_zend_helpers::ptr_mut_c(llist).count = 0 as ::core::ffi::c_int;
     return llist;
     }
 }

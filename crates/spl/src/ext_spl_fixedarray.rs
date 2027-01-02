@@ -1974,11 +1974,11 @@ fn spl_fixedarray_init_non_empty_struct(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
-    unsafe {
-    (*array).size = 0 as zend_long;
-    (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
+    {
+    php_zend_helpers::ptr_mut_c(array).size = 0 as zend_long;
+    php_zend_helpers::ptr_mut_c(array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
     if php_zend_type_core::value_is_nonzero(size) {
-        (*array).elements = (if true {
+        php_zend_helpers::ptr_mut_c(array).elements = (if true {
             _safe_femalloc(
                 size as size_t,
                 ::core::mem::size_of::<zval>() as size_t,
@@ -1991,12 +1991,12 @@ fn spl_fixedarray_init_non_empty_struct(
                 0 as size_t,
             )
         }) as *mut zval;
-        if php_zend_type_core::ptr_is_absent((*array).elements.is_null()) {
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(array).elements.is_null()) {
             return FAILURE;
         }
-        (*array).size = size;
+        php_zend_helpers::ptr_mut_c(array).size = size;
     } else {
-        (*array).elements = ::core::ptr::null_mut::<zval>();
+        php_zend_helpers::ptr_mut_c(array).elements = ::core::ptr::null_mut::<zval>();
     }
     return SUCCESS;
     }

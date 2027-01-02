@@ -262,13 +262,13 @@ pub fn spl_add_traits(
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     let mut trait_0: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut num_traits: uint32_t = 0 as uint32_t;
-    while num_traits < (*pce).num_traits {
+    while num_traits < php_zend_helpers::ptr_mut_c(pce).num_traits {
         trait_0 = zend_fetch_class_by_name(
-            (*(*pce).trait_names.offset(num_traits as isize)).name,
-            (*(*pce).trait_names.offset(num_traits as isize)).lc_name,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(pce).trait_names.wrapping_offset(num_traits as isize)).name,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(pce).trait_names.wrapping_offset(num_traits as isize)).lc_name,
             ZEND_FETCH_CLASS_TRAIT as uint32_t,
         );
         spl_add_class_name(list, trait_0, allow, ce_flags);

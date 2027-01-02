@@ -939,7 +939,7 @@ fn spl_ptr_heap_init(
     mut dtor: spl_ptr_heap_dtor_func,
     mut elem_size: size_t,
 ) -> *mut spl_ptr_heap {
-    unsafe {
+    {
     let mut heap: *mut spl_ptr_heap = (if false {
         if ::core::mem::size_of::<spl_ptr_heap>() as usize <= 8 as usize {
             _emalloc_8()
@@ -1009,14 +1009,14 @@ fn spl_ptr_heap_init(
     } else {
         _emalloc(::core::mem::size_of::<spl_ptr_heap>() as size_t)
     }) as *mut spl_ptr_heap;
-    (*heap).dtor = dtor;
-    (*heap).ctor = ctor;
-    (*heap).cmp = cmp;
-    (*heap).elements = _ecalloc(64 as size_t, elem_size);
-    (*heap).max_size = PTR_HEAP_BLOCK_SIZE as size_t;
-    (*heap).count = 0 as size_t;
-    (*heap).flags = 0 as ::core::ffi::c_int;
-    (*heap).elem_size = elem_size;
+    php_zend_helpers::ptr_mut_c(heap).dtor = dtor;
+    php_zend_helpers::ptr_mut_c(heap).ctor = ctor;
+    php_zend_helpers::ptr_mut_c(heap).cmp = cmp;
+    php_zend_helpers::ptr_mut_c(heap).elements = _ecalloc(64 as size_t, elem_size);
+    php_zend_helpers::ptr_mut_c(heap).max_size = PTR_HEAP_BLOCK_SIZE as size_t;
+    php_zend_helpers::ptr_mut_c(heap).count = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(heap).flags = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(heap).elem_size = elem_size;
     return heap;
     }
 }
@@ -1584,8 +1584,8 @@ fn spl_heap_consistency_validations(
     mut intern: *const spl_heap_object,
     mut write: bool,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::flags_any_set((*(*intern).heap).flags, SPL_HEAP_CORRUPTED) {
+    {
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(intern).heap).flags, SPL_HEAP_CORRUPTED) {
         zend_throw_exception(
             spl_ce_RuntimeException.get(),
             b"Heap is corrupted, heap properties are no longer ensured.\0" as *const u8
@@ -1594,7 +1594,7 @@ fn spl_heap_consistency_validations(
         );
         return FAILURE;
     }
-    if php_zend_type_core::value_is_nonzero(write as ::core::ffi::c_int) && php_zend_type_core::flags_any_set((*(*intern).heap).flags, SPL_HEAP_WRITE_LOCKED) {
+    if php_zend_type_core::value_is_nonzero(write as ::core::ffi::c_int) && php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(intern).heap).flags, SPL_HEAP_WRITE_LOCKED) {
         zend_throw_exception(
             spl_ce_RuntimeException.get(),
             b"Heap cannot be changed when it is already being modified.\0" as *const u8

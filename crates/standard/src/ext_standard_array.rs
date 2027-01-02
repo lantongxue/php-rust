@@ -1130,7 +1130,7 @@ use php_zend_helpers::zend_call_stack_overflowed;
 pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_int;
 #[inline]
 pub(crate) fn php_random_default_engine() -> php_random_algo_with_state {
-    unsafe {
+    {
     let mut raws: php_random_algo_with_state = _php_random_algo_with_state {
         algo: ::core::ptr::null::<php_random_algo>(),
         state: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -6640,7 +6640,7 @@ pub fn zflf_in_array_2(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
-    unsafe {
+    {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     value = arg1;
@@ -6663,7 +6663,7 @@ pub fn zflf_in_array_3(
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
-    unsafe {
+    {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut strict: bool = false;
@@ -22576,7 +22576,7 @@ pub fn zif_array_reduce(
     }
 }
 fn php_is_true(mut zv: *mut zval) -> bool {
-    unsafe {
+    {
     match zval_get_type(zv) as ::core::ffi::c_int {
         IS_TRUE => return php_zend_type_core::value_is_nonzero(true_0),
         IS_FALSE => return php_zend_type_core::value_is_nonzero(false_0),
