@@ -393,8 +393,8 @@ fn php_zlib_alloc(
     mut items: uInt,
     mut size: uInt,
 ) -> voidpf {
-    unsafe {
-    return if (*(opaque as *mut php_zlib_filter_data)).persistent != 0 {
+    {
+    return if php_zend_helpers::ptr_mut_c((opaque as *mut php_zlib_filter_data)).persistent != 0 {
         _safe_malloc(items as size_t, size as size_t, 0 as size_t)
     } else {
         _safe_emalloc(items as size_t, size as size_t, 0 as size_t)

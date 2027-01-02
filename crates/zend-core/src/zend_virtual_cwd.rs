@@ -370,11 +370,11 @@ pub fn virtual_cwd_activate() {
     }
 }
 pub fn virtual_cwd_deactivate() {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*cwd_globals.as_ptr()).cwd.cwd.is_null()) {
-        _efree((*cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void);
-        (*cwd_globals.as_ptr()).cwd.cwd_length = 0 as size_t;
-        (*cwd_globals.as_ptr()).cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd_length = 0 as size_t;
+        php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     }
 }

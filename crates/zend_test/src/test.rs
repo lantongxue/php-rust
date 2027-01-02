@@ -8041,7 +8041,7 @@ fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
     old_zend_execute_ex.get().expect("non-null function pointer")(execute_data);
     }
 fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Throwing resource destructor called\0" as *const u8
@@ -8410,7 +8410,7 @@ static dynamic_function_entries: php_zend_helpers::SyncStatic<[zend_function_ent
 fn register_dynamic_function_entries(
     mut module_type: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     arginfo_zend_test_internal_dnf_arguments[0 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
     arginfo_zend_test_internal_dnf_arguments[1 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
     zend_register_functions(
@@ -9149,14 +9149,14 @@ fn zend_add_property_attribute(
     mut name: *mut zend_string,
     mut argc: uint32_t,
 ) -> *mut zend_attribute {
-    unsafe {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
+    {
+    let mut flags: uint32_t = (if php_zend_helpers::ptr_mut_c(ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
         ZEND_ATTRIBUTE_PERSISTENT
     } else {
         0 as ::core::ffi::c_int
     }) as uint32_t;
     return zend_add_attribute(
-        &raw mut (*info).attributes,
+        (info as *mut _).attributes,
         name,
         argc,
         flags,

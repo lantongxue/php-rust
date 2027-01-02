@@ -4600,12 +4600,12 @@ fn php_zlib_alloc(
     mut items: uInt,
     mut size: uInt,
 ) -> voidpf {
-    unsafe {
+    {
     return _safe_emalloc(items as size_t, size as size_t, 0 as size_t);
     }
 }
 fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
-    unsafe {
+    {
     _efree(address);
     }
 }

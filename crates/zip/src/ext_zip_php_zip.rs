@@ -7465,7 +7465,7 @@ pub fn zm_shutdown_zip(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_hash_destroy(zip_prop_handlers.as_ptr());
     php_unregister_url_stream_wrapper(
         b"zip\0" as *const u8 as *const ::core::ffi::c_char,
