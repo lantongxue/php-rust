@@ -20,7 +20,7 @@ use crate::ext_opcache_jit_ir::*;
 use crate::ext_opcache_jit_ir_cfg::{ir_get_true_false_blocks, ir_skip_empty_target_blocks};
 use crate::ext_opcache_jit_ir_save::{ir_print_func_proto, ir_print_proto};
 
-extern "C" {
+unsafe extern "C" {
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
     static mut stderr: *mut libc::FILE;
 }

@@ -11,7 +11,7 @@
 
 use ::core::ffi::{c_char, c_int, c_uint, c_void};
 
-extern "C" {
+unsafe extern "C" {
     fn snprintf(s: *mut c_char, n: usize, format: *const c_char, ...) -> c_int;
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
     fn setlinebuf(stream: *mut libc::FILE);

@@ -637,11 +637,11 @@ pub struct ir_gdbjit_descriptor {
  * this build, so the descriptor and the registration
  * breakpoint are extern here (ir_gdb.c:507-510) and
  * defined in Zend/zend_gdb.c (src/zend_gdb.rs). */
-extern "C" {
+unsafe extern "C" {
     static mut __jit_debug_descriptor: ir_gdbjit_descriptor;
 }
 
-extern "C" {
+unsafe extern "C" {
     fn atoi(s: *const c_char) -> c_int;
 }
 

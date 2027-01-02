@@ -51,7 +51,7 @@ use php_zend_helpers::sys::{strtod};
 
 pub use crate::ext_opcache_jit_ir_strtab::{ir_ref, ir_strtab};
 
-extern "C" {
+unsafe extern "C" {
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
     fn fputs(s: *const c_char, stream: *mut libc::FILE) -> c_int;
     fn fputc(c: c_int, stream: *mut libc::FILE) -> c_int;

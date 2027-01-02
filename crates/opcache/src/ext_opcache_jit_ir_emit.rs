@@ -209,7 +209,7 @@ use crate::ext_opcache_jit_ir_strtab::ir_strtab_find;
 // expects. The twelve generated-header statics that
 // were externs in rounds 566-568 are real definitions
 // at the end of this file since round 569.
-extern "C" {
+unsafe extern "C" {
     // IR_SNAPSHOT_HANDLER_DCL (ir_php.h:14-18);
 }
 
