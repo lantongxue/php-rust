@@ -789,16 +789,16 @@ pub fn lxb_html_tree_insertion_mode_in_body_skip_new_line(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    (*tree).mode = (*tree).original_mode;
-    if (*token).tag_id != LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
+    {
+    php_zend_helpers::ptr_mut_c(tree).mode = php_zend_helpers::ptr_mut_c(tree).original_mode;
+    if php_zend_helpers::ptr_mut_c(token).tag_id != LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
         return false_0 != 0;
     }
-    (*tree).status = lxb_html_token_data_skip_one_newline_begin(token);
-    if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+    php_zend_helpers::ptr_mut_c(tree).status = lxb_html_token_data_skip_one_newline_begin(token);
+    if php_zend_helpers::ptr_mut_c(tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return lxb_html_tree_process_abort(tree);
     }
-    if (*token).text_start == (*token).text_end {
+    if php_zend_helpers::ptr_mut_c(token).text_start == php_zend_helpers::ptr_mut_c(token).text_end {
         return true_0 != 0;
     }
     return false_0 != 0;
@@ -808,16 +808,16 @@ pub fn lxb_html_tree_insertion_mode_in_body_skip_new_line_textarea(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    (*tree).mode = (*tree).original_mode;
-    if (*token).tag_id != LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
+    {
+    php_zend_helpers::ptr_mut_c(tree).mode = php_zend_helpers::ptr_mut_c(tree).original_mode;
+    if php_zend_helpers::ptr_mut_c(token).tag_id != LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
         return false_0 != 0;
     }
-    (*tree).status = lxb_html_token_data_skip_one_newline_begin(token);
-    if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+    php_zend_helpers::ptr_mut_c(tree).status = lxb_html_token_data_skip_one_newline_begin(token);
+    if php_zend_helpers::ptr_mut_c(tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return lxb_html_tree_process_abort(tree);
     }
-    if (*token).text_start == (*token).text_end {
+    if php_zend_helpers::ptr_mut_c(token).text_start == php_zend_helpers::ptr_mut_c(token).text_end {
         return true_0 != 0;
     }
     return false_0 != 0;
@@ -1052,16 +1052,16 @@ fn lxb_html_tree_insertion_mode_in_body_eof(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    if lexbor_array_obj_length((*tree).template_insertion_modes) != 0 as size_t {
+    {
+    if lexbor_array_obj_length(php_zend_helpers::ptr_mut_c(tree).template_insertion_modes) != 0 as size_t {
         return lxb_html_tree_insertion_mode_in_template(tree, token);
     }
     let mut it_is: bool = lxb_html_tree_check_scope_element(tree);
     if it_is as ::core::ffi::c_int == false_0 {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_BAENOPELISWR);
     }
-    (*tree).status = lxb_html_tree_stop_parsing(tree);
-    if (*tree).status != LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+    php_zend_helpers::ptr_mut_c(tree).status = lxb_html_tree_stop_parsing(tree);
+    if php_zend_helpers::ptr_mut_c(tree).status != LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return lxb_html_tree_process_abort(tree);
     }
     return true_0 != 0;

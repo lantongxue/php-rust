@@ -262,18 +262,18 @@ pub extern "C" fn lxb_css_syntax_token_next(
 pub fn lxb_css_syntax_token_consume(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) {
-    unsafe {
+    {
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
     >();
-    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) {
-        token = (*tkz).first;
-        (*tkz).first = (*token).next;
-        if (*tkz).last == token {
-            (*tkz).last = ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(tkz).first.is_null()) {
+        token = php_zend_helpers::ptr_mut_c(tkz).first;
+        php_zend_helpers::ptr_mut_c(tkz).first = php_zend_helpers::ptr_mut_c(token).next;
+        if php_zend_helpers::ptr_mut_c(tkz).last == token {
+            php_zend_helpers::ptr_mut_c(tkz).last = ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
         }
         lxb_css_syntax_token_string_free(tkz, token);
-        lexbor_dobject_free((*tkz).tokens, token as *mut ::core::ffi::c_void);
+        lexbor_dobject_free(php_zend_helpers::ptr_mut_c(tkz).tokens, token as *mut ::core::ffi::c_void);
     }
     }
 }

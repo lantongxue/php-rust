@@ -2418,11 +2418,11 @@ pub extern "C" fn fcgi_write(
 }
 #[no_mangle]
 pub extern "C" fn fcgi_end(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    if php_zend_type_core::value_is_zero((*req).ended) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut_c(req).ended) {
         ret = fcgi_flush(req, 1 as ::core::ffi::c_int);
-        (*req).ended = 1 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut_c(req).ended = 1 as ::core::ffi::c_int;
     }
     return ret;
     }
@@ -2432,9 +2432,9 @@ pub extern "C" fn fcgi_finish_request(
     mut req: *mut fcgi_request,
     mut force_close: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    if (*req).fd >= 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut_c(req).fd >= 0 as ::core::ffi::c_int {
         ret = fcgi_end(req);
         fcgi_close(req, force_close, 1 as ::core::ffi::c_int);
     }

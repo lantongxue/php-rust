@@ -1199,7 +1199,7 @@ fn lxb_css_state_block_next(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     let mut rule: *mut lxb_css_rule_t = lxb_css_syntax_returned(parser)
         as *mut lxb_css_rule_t;
     let mut list: *mut lxb_css_rule_list_t = ctx as *mut lxb_css_rule_list_t;

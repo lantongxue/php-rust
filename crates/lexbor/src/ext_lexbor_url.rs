@@ -2552,7 +2552,7 @@ pub fn lxb_url_parse_basic(
     mut override_state: lxb_url_state_t,
     mut encoding: lxb_encoding_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut status: lxb_status_t = 0;
     status = lxb_url_parse_basic_h(
         parser,
@@ -2564,8 +2564,8 @@ pub fn lxb_url_parse_basic(
         encoding,
     );
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        if (*parser).url != url {
-            (*parser).url = lxb_url_destroy((*parser).url);
+        if php_zend_helpers::ptr_mut_c(parser).url != url {
+            php_zend_helpers::ptr_mut_c(parser).url = lxb_url_destroy(php_zend_helpers::ptr_mut_c(parser).url);
         }
         return status;
     }
@@ -5417,7 +5417,7 @@ fn lxb_url_scheme_find(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_url_scheme_data_t {
-    unsafe {
+    {
     let mut schm: *const lxb_url_scheme_data_t = ::core::ptr::null::<
         lxb_url_scheme_data_t,
     >();
@@ -5425,16 +5425,16 @@ fn lxb_url_scheme_find(
         + 1 as ::core::ffi::c_int) as size_t;
     while i < lxb_url_scheme_length {
         schm = (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
-            .offset(i as isize) as *const lxb_url_scheme_data_t;
-        if (*schm).name.length == length {
-            if lexbor_str_data_ncasecmp((*schm).name.data, data, length) {
+            .wrapping_offset(i as isize) as *const lxb_url_scheme_data_t;
+        if php_zend_helpers::ptr_mut_c(schm).name.length == length {
+            if lexbor_str_data_ncasecmp(php_zend_helpers::ptr_mut_c(schm).name.data, data, length) {
                 return schm;
             }
         }
         i = i.wrapping_add(1);
     }
     return (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
-        .offset(LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as isize)
+        .wrapping_offset(LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as isize)
         as *const lxb_url_scheme_data_t;
     }
 }

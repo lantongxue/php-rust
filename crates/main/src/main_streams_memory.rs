@@ -491,9 +491,9 @@ fn php_stream_memory_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
-    zend_string_release((*ms).data as *mut zend_string);
+    {
+    let mut ms: *mut php_stream_memory_data = php_zend_helpers::ptr_mut_c(stream).abstract_0 as *mut php_stream_memory_data;
+    zend_string_release(php_zend_helpers::ptr_mut_c(ms).data as *mut zend_string);
     _efree(ms as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
     }

@@ -4462,17 +4462,17 @@ pub fn php_libxml_increment_node_ptr(
 pub fn php_libxml_decrement_node_ptr_ref(
     mut ptr: *mut php_libxml_node_ptr,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    (*ptr).refcount = (*ptr).refcount.wrapping_sub(1);
-    let mut ret_refcount: ::core::ffi::c_uint = (*ptr).refcount;
+    {
+    php_zend_helpers::ptr_mut_c(ptr).refcount = php_zend_helpers::ptr_mut_c(ptr).refcount.wrapping_sub(1);
+    let mut ret_refcount: ::core::ffi::c_uint = php_zend_helpers::ptr_mut_c(ptr).refcount;
     if ret_refcount == 0 as ::core::ffi::c_uint {
-        if php_zend_type_core::ptr_is_present((*ptr).node.is_null()) {
-            (*(*ptr).node)._private = NULL_1;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ptr).node.is_null()) {
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ptr).node)._private = NULL_1;
         }
-        if php_zend_type_core::ptr_is_present((*ptr)._private.is_null()) {
-            let mut object: *mut php_libxml_node_object = (*ptr)._private
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ptr)._private.is_null()) {
+            let mut object: *mut php_libxml_node_object = php_zend_helpers::ptr_mut_c(ptr)._private
                 as *mut php_libxml_node_object;
-            (*object).node = ::core::ptr::null_mut::<php_libxml_node_ptr>();
+            php_zend_helpers::ptr_mut_c(object).node = ::core::ptr::null_mut::<php_libxml_node_ptr>();
         }
         _efree(ptr as *mut ::core::ffi::c_void);
     }

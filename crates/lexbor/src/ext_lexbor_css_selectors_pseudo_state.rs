@@ -287,16 +287,16 @@ fn lxb_css_selectors_state_pseudo_anb_begin(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     lxb_css_selectors_state_pseudo_anb(parser, token, ctx);
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-        (*(*parser).selectors).list_last = ::core::ptr::null_mut::<
+    if php_zend_helpers::ptr_mut_c(parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(parser).selectors).list_last = ::core::ptr::null_mut::<
             lxb_css_selector_list_t,
         >();
         return lxb_css_parser_failed(parser);
     }
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     return lxb_css_parser_success(parser);
     }
 }

@@ -545,10 +545,10 @@ pub fn lxb_css_at_rule_font_face_prelude(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    (*at).prelude_begin = (*token).offset as size_t;
-    if (*token).type_0 as ::core::ffi::c_uint
+    php_zend_helpers::ptr_mut_c(at).prelude_begin = php_zend_helpers::ptr_mut_c(token).offset as size_t;
+    if php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_uint
         != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return lxb_css_parser_failed(parser);

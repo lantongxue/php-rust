@@ -294,7 +294,7 @@ pub fn _php_stream_mmap_unmap_ex(
     mut stream: *mut php_stream,
     mut readden: zend_off_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if _php_stream_seek(stream, readden, 1 as ::core::ffi::c_int) != 0 as ::core::ffi::c_int {
         ret = 0 as ::core::ffi::c_int;

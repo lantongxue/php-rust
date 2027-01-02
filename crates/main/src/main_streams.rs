@@ -3297,29 +3297,29 @@ fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) {
 }
 use self::stream_resource_regular_dtor as stream_resource_persistent_dtor;
 pub fn php_shutdown_stream_hashes() {
-    unsafe {
-    (*file_globals.as_ptr()).user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
-    if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_wrappers.is_null()) {
-        zend_hash_destroy((*file_globals.as_ptr()).stream_wrappers);
-        _efree((*file_globals.as_ptr()).stream_wrappers as *mut ::core::ffi::c_void);
-        (*file_globals.as_ptr()).stream_wrappers = ::core::ptr::null_mut::<HashTable>();
+    {
+    php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_wrappers.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_wrappers);
+        _efree(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_wrappers as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_wrappers = ::core::ptr::null_mut::<HashTable>();
     }
-    if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_filters.is_null()) {
-        zend_hash_destroy((*file_globals.as_ptr()).stream_filters);
-        _efree((*file_globals.as_ptr()).stream_filters as *mut ::core::ffi::c_void);
-        (*file_globals.as_ptr()).stream_filters = ::core::ptr::null_mut::<HashTable>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_filters.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_filters);
+        _efree(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_filters as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).stream_filters = ::core::ptr::null_mut::<HashTable>();
     }
-    if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).wrapper_errors.is_null()) {
-        zend_hash_destroy((*file_globals.as_ptr()).wrapper_errors);
-        _efree((*file_globals.as_ptr()).wrapper_errors as *mut ::core::ffi::c_void);
-        (*file_globals.as_ptr()).wrapper_errors = ::core::ptr::null_mut::<HashTable>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).wrapper_errors.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).wrapper_errors);
+        _efree(php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).wrapper_errors as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(file_globals.as_ptr()).wrapper_errors = ::core::ptr::null_mut::<HashTable>();
     }
     }
 }
 pub fn php_init_stream_wrappers(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     le_stream.set(zend_register_list_destructors_ex(
         Some(stream_resource_regular_dtor),
         None,

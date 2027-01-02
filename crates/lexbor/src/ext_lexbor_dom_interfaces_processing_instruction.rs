@@ -162,14 +162,14 @@ pub extern "C" fn lxb_dom_processing_instruction_interface_clone(
 pub extern "C" fn lxb_dom_processing_instruction_interface_destroy(
     mut processing_instruction: *mut lxb_dom_processing_instruction_t,
 ) -> *mut lxb_dom_processing_instruction_t {
-    unsafe {
+    {
     let mut text: *mut lexbor_mraw_t = ::core::ptr::null_mut::<lexbor_mraw_t>();
     let mut target: lexbor_str_t = lexbor_str_t {
         data: ::core::ptr::null_mut::<lxb_char_t>(),
         length: 0,
     };
-    text = (*(*(processing_instruction as *mut lxb_dom_node_t)).owner_document).text;
-    target = (*processing_instruction).target;
+    text = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c((processing_instruction as *mut lxb_dom_node_t)).owner_document).text;
+    target = php_zend_helpers::ptr_mut_c(processing_instruction).target;
     lxb_dom_character_data_interface_destroy(
         processing_instruction as *mut lxb_dom_character_data_t,
     );

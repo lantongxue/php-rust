@@ -588,8 +588,8 @@ pub fn lxb_css_rule_destroy(
     mut rule: *mut lxb_css_rule_t,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    match (*rule).type_0 as ::core::ffi::c_uint {
+    {
+    match php_zend_helpers::ptr_mut_c(rule).type_0 as ::core::ffi::c_uint {
         2 => {
             return lxb_css_rule_list_destroy(
                 rule as *mut lxb_css_rule_list_t,
@@ -635,8 +635,8 @@ pub fn lxb_css_rule_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*rule).type_0 as ::core::ffi::c_uint {
+    {
+    match php_zend_helpers::ptr_mut_c(rule).type_0 as ::core::ffi::c_uint {
         2 => {
             return lxb_css_rule_list_serialize(rule as *mut lxb_css_rule_list_t, cb, ctx);
         }
@@ -956,16 +956,16 @@ pub extern "C" fn lxb_css_rule_style_destroy(
     mut style: *mut lxb_css_rule_style_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_style_t {
-    unsafe {
-    let mut memory: *mut lxb_css_memory_t = (*(style as *mut lxb_css_rule_t)).memory;
-    lxb_css_selector_list_destroy((*style).selector);
-    lxb_css_rule_declaration_list_destroy((*style).declarations, true_0 != 0);
-    lxb_css_rule_list_destroy((*style).child, true_0 != 0);
-    (*style).selector = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    (*style).declarations = ::core::ptr::null_mut::<lxb_css_rule_declaration_list_t>();
-    (*style).child = ::core::ptr::null_mut::<lxb_css_rule_list_t>();
+    {
+    let mut memory: *mut lxb_css_memory_t = php_zend_helpers::ptr_mut_c((style as *mut lxb_css_rule_t)).memory;
+    lxb_css_selector_list_destroy(php_zend_helpers::ptr_mut_c(style).selector);
+    lxb_css_rule_declaration_list_destroy(php_zend_helpers::ptr_mut_c(style).declarations, true_0 != 0);
+    lxb_css_rule_list_destroy(php_zend_helpers::ptr_mut_c(style).child, true_0 != 0);
+    php_zend_helpers::ptr_mut_c(style).selector = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut_c(style).declarations = ::core::ptr::null_mut::<lxb_css_rule_declaration_list_t>();
+    php_zend_helpers::ptr_mut_c(style).child = ::core::ptr::null_mut::<lxb_css_rule_list_t>();
     if self_destroy {
-        return lexbor_mraw_free((*memory).tree, style as *mut ::core::ffi::c_void)
+        return lexbor_mraw_free(php_zend_helpers::ptr_mut_c(memory).tree, style as *mut ::core::ffi::c_void)
             as *mut lxb_css_rule_style_t;
     }
     return style;

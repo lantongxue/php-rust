@@ -652,23 +652,23 @@ pub static php_output_direct: php_zend_helpers::SyncCell<php_zend_layout::OptRus
     Some(php_output_stderr)
 });
 fn php_output_header() {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*sapi_globals.as_ptr()).headers_sent) {
-        if php_zend_type_core::ptr_is_absent((*output_globals.as_ptr()).output_start_filename.is_null()) {
+    {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).headers_sent) {
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_filename.is_null()) {
             if zend_is_compiling() {
-                (*output_globals.as_ptr()).output_start_filename = zend_get_compiled_filename();
-                (*output_globals.as_ptr()).output_start_lineno = zend_get_compiled_lineno();
+                php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_filename = zend_get_compiled_filename();
+                php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_lineno = zend_get_compiled_lineno();
             } else if zend_is_executing() {
-                (*output_globals.as_ptr()).output_start_filename = zend_get_executed_filename_ex();
-                (*output_globals.as_ptr()).output_start_lineno =
+                php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_filename = zend_get_executed_filename_ex();
+                php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_lineno =
                     zend_get_executed_lineno() as ::core::ffi::c_int;
             }
-            if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).output_start_filename.is_null()) {
-                zend_string_addref((*output_globals.as_ptr()).output_start_filename as *mut zend_string);
+            if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_filename.is_null()) {
+                zend_string_addref(php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).output_start_filename as *mut zend_string);
             }
         }
         if !php_header() {
-            (*output_globals.as_ptr()).flags |= PHP_OUTPUT_DISABLED;
+            php_zend_helpers::ptr_mut_c(output_globals.as_ptr()).flags |= PHP_OUTPUT_DISABLED;
         }
     }
     }
@@ -680,7 +680,7 @@ fn reverse_conflict_dtor(mut zv: *mut zval) {
     }
 }
 pub fn php_output_startup() {
-    unsafe {
+    {
     php_output_init_globals(output_globals.as_ptr());
     _zend_hash_init(
         php_output_handler_aliases.as_ptr(),
@@ -707,7 +707,7 @@ pub fn php_output_startup() {
     }
 }
 pub fn php_output_shutdown() {
-    unsafe {
+    {
     php_output_direct.set(Some(
         php_output_stderr,
     )

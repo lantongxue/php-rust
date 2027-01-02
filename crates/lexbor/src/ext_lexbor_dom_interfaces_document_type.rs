@@ -385,7 +385,7 @@ pub extern "C" fn lxb_dom_document_type_interface_clone(
 pub extern "C" fn lxb_dom_document_type_interface_destroy(
     mut document_type: *mut lxb_dom_document_type_t,
 ) -> *mut lxb_dom_document_type_t {
-    unsafe {
+    {
     let mut text: *mut lexbor_mraw_t = ::core::ptr::null_mut::<lexbor_mraw_t>();
     let mut public_id: lexbor_str_t = lexbor_str_t {
         data: ::core::ptr::null_mut::<lxb_char_t>(),
@@ -395,9 +395,9 @@ pub extern "C" fn lxb_dom_document_type_interface_destroy(
         data: ::core::ptr::null_mut::<lxb_char_t>(),
         length: 0,
     };
-    text = (*(*(document_type as *mut lxb_dom_node_t)).owner_document).text;
-    public_id = (*document_type).public_id;
-    system_id = (*document_type).system_id;
+    text = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c((document_type as *mut lxb_dom_node_t)).owner_document).text;
+    public_id = php_zend_helpers::ptr_mut_c(document_type).public_id;
+    system_id = php_zend_helpers::ptr_mut_c(document_type).system_id;
     lxb_dom_node_interface_destroy(document_type as *mut lxb_dom_node_t);
     lexbor_str_destroy(&raw mut public_id, text, false_0 != 0);
     lexbor_str_destroy(&raw mut system_id, text, false_0 != 0);

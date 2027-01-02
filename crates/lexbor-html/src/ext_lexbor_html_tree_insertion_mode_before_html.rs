@@ -633,19 +633,19 @@ fn lxb_html_tree_insertion_mode_before_html_html(
     mut tree: *mut lxb_html_tree_t,
     mut node_html: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_open_elements_push(tree, node_html);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
     lxb_html_tree_insert_node(
-        (*tree).document as *mut lxb_dom_node_t,
+        php_zend_helpers::ptr_mut_c(tree).document as *mut lxb_dom_node_t,
         node_html,
         LXB_HTML_TREE_INSERTION_POSITION_CHILD,
     );
     lxb_dom_document_attach_element(
-        &raw mut (*(*tree).document).dom_document,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(tree).document).dom_document,
         node_html as *mut lxb_dom_element_t,
     );
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;

@@ -291,7 +291,7 @@ pub fn php_default_post_reader() {
     }
 }
 pub fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
-    unsafe {
+    {
     sapi_register_default_post_reader(Some(
         php_default_post_reader,
     ));

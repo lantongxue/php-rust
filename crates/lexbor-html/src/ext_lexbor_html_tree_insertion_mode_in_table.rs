@@ -994,13 +994,13 @@ pub fn lxb_html_tree_insertion_mode_in_table_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    (*tree).foster_parenting = true_0 != 0;
+    {
+    php_zend_helpers::ptr_mut_c(tree).foster_parenting = true_0 != 0;
     lxb_html_tree_insertion_mode_in_body(tree, token);
-    if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+    if php_zend_helpers::ptr_mut_c(tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return lxb_html_tree_process_abort(tree);
     }
-    (*tree).foster_parenting = false_0 != 0;
+    php_zend_helpers::ptr_mut_c(tree).foster_parenting = false_0 != 0;
     return true_0 != 0;
     }
 }

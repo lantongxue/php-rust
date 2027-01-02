@@ -127,18 +127,18 @@ use php_lexbor_helpers::lxb_dom_document_owner;
 pub fn lxb_dom_character_data_interface_destroy(
     mut character_data: *mut lxb_dom_character_data_t,
 ) -> *mut lxb_dom_character_data_t {
-    unsafe {
+    {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     let mut data: lexbor_str_t = lexbor_str_t {
         data: ::core::ptr::null_mut::<lxb_char_t>(),
         length: 0,
     };
-    data = (*character_data).data;
+    data = php_zend_helpers::ptr_mut_c(character_data).data;
     node = character_data as *mut lxb_dom_node_t;
-    doc = (*node).owner_document;
+    doc = php_zend_helpers::ptr_mut_c(node).owner_document;
     lxb_dom_node_interface_destroy(node);
-    lexbor_str_destroy(&raw mut data, (*doc).text, false_0 != 0);
+    lexbor_str_destroy(&raw mut data, php_zend_helpers::ptr_mut_c(doc).text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
     }
 }
