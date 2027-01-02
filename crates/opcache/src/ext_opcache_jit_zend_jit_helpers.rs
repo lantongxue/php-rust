@@ -394,7 +394,7 @@ fn helpa_instanceof_function(
     instance_ce: *const zend_class_entry,
     ce: *const zend_class_entry,
 ) -> bool {
-    unsafe {
+    {
     instance_ce == ce || instanceof_function_slow(instance_ce, ce)
     }
 }
@@ -1217,7 +1217,7 @@ pub fn zend_jit_symtable_find(
     ht: *mut HashTable,
     str_: *mut zend_string,
 ) -> *mut zval {
-    unsafe {
+    {
     if let Some(idx) = helpa_symtable_numeric_idx(str_) {
         return zend_hash_index_find(ht, idx);
     }
@@ -1318,7 +1318,7 @@ pub fn zend_jit_symtable_lookup_w(
     ht: *mut HashTable,
     str_: *mut zend_string,
 ) -> *mut zval {
-    unsafe {
+    {
     if let Some(idx) = helpa_symtable_numeric_idx(str_) {
         return zend_hash_index_lookup(ht, idx);
     }
@@ -2958,7 +2958,7 @@ fn helpc_zend_string_extend(s: *mut zend_string, len: usize) -> *mut zend_string
 /// zend_string_efree(s) (zend_string.h:407-413),
 /// static inline: efree(s) (asserts debug-only).
 fn helpc_zend_string_efree(s: *mut zend_string) {
-    unsafe {
+    {
     debug_assert!(php_zend_type_core::flags_are_clear(helpc_gc_flags(s as *const c_void), IS_STR_INTERNED));
     debug_assert!(helpc_gc_refcount(s as *const c_void) <= 1);
     _efree(s as *mut c_void);
@@ -4135,7 +4135,7 @@ fn help603a_zval_copy_deref(z: *mut zval, v: *const zval) {
 
 /// zval_ptr_dtor_nogc (zend_variables.h:33-38).
 fn help603a_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
-    unsafe {
+    {
     if help603a_z_refcounted_p(zval_ptr)
         && help603a_gc_delref(help603a_z_ptr_p(zval_ptr)) == 0
     {
@@ -6053,7 +6053,7 @@ fn help603b_gc_check_possible_root(mut ref_: *mut c_void) {
 
 /// gc_check_possible_root_no_ref (zend_gc.h:103-110).
 fn help603b_gc_check_possible_root_no_ref(ref_: *mut c_void) {
-    unsafe {
+    {
     debug_assert!(help603b_gc_type_info(ref_) != HELP603B_GC_REFERENCE);
     if help603b_gc_may_leak(ref_) {
         gc_possible_root(ref_);
@@ -6090,7 +6090,7 @@ fn help603b_gc_dtor_no_ref(p: *mut c_void) {
 fn help603b_get_unmangled_property_name(
     mangled_prop: *const zend_string,
 ) -> *const c_char {
-    unsafe {
+    {
     let mut class_name: *const c_char = ::core::ptr::null();
     let mut prop_name: *const c_char = ::core::ptr::null();
     zend_unmangle_property_name_ex(
@@ -6506,7 +6506,7 @@ pub fn zend_jit_create_typed_ref(
     prop: *mut zend_property_info,
     result: *mut zval,
 ) {
-    unsafe {
+    {
     if z_type_p(val) != IS_REFERENCE {
         help603b_zval_new_ref(val, val);
         zend_ref_add_type_source(
@@ -7022,7 +7022,7 @@ pub fn zend_jit_invalid_array_access(container: *mut zval) {
 /// (2692-2695): zend_nan_coerced_to_type_warning(
 /// _IS_BOOL).
 pub fn zend_jit_nan_coerced_to_type_warning() {
-    unsafe {
+    {
     zend_nan_coerced_to_type_warning(HELP603B_IS_BOOL);
     }
 }
@@ -7812,7 +7812,7 @@ fn help603c_fast_long_decrement(op1: *mut zval) {
 fn help603c_get_unmangled_property_name(
     name: *const zend_string,
 ) -> *const c_char {
-    unsafe {
+    {
     let mut class_name: *const c_char = ::core::ptr::null();
     let mut prop_name: *const c_char = ::core::ptr::null();
     zend_unmangle_property_name_ex(

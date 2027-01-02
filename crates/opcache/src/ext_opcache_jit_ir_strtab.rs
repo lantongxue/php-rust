@@ -69,17 +69,17 @@ const IR_INVALID_IDX: u32 = 0xffffffff;
 // ir_mem_malloc / ir_mem_realloc / ir_mem_free under IR_PHP
 // (ir_php.h:27-30): emalloc / erealloc / efree.
 fn ir_mem_malloc(size: usize) -> *mut c_void {
-    unsafe {
+    {
     crate::zend_alloc::_emalloc(size)
     }
 }
 fn ir_mem_realloc(ptr: *mut c_void, size: usize) -> *mut c_void {
-    unsafe {
+    {
     crate::zend_alloc::_erealloc(ptr, size)
     }
 }
 fn ir_mem_free(ptr: *mut c_void) {
-    unsafe {
+    {
     crate::zend_alloc::_efree(ptr)
     }
 }

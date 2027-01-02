@@ -71,22 +71,22 @@ unsafe impl<const N: usize> Sync for IrPtrTable<N> {}
 
 // ir_mem_* under IR_PHP (ir_php.h:27-30).
 pub fn ir_mem_malloc(size: usize) -> *mut c_void {
-    unsafe {
+    {
     crate::zend_alloc::_emalloc(size)
     }
 }
 pub fn ir_mem_calloc(nmemb: usize, size: usize) -> *mut c_void {
-    unsafe {
+    {
     crate::zend_alloc::_ecalloc(nmemb, size)
     }
 }
 pub fn ir_mem_realloc(ptr: *mut c_void, size: usize) -> *mut c_void {
-    unsafe {
+    {
     crate::zend_alloc::_erealloc(ptr, size)
     }
 }
 pub fn ir_mem_free(ptr: *mut c_void) {
-    unsafe {
+    {
     crate::zend_alloc::_efree(ptr)
     }
 }
