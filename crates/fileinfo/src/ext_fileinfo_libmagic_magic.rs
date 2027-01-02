@@ -876,7 +876,7 @@ pub extern "C" fn magic_buffer(
     mut buf: *const ::core::ffi::c_void,
     mut nb: size_t,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }

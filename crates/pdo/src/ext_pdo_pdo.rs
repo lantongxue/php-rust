@@ -1019,7 +1019,7 @@ pub fn zm_shutdown_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_hash_destroy(pdo_driver_hash.as_ptr());
     zend_hash_destroy(pdo_driver_specific_ce_hash.as_ptr());
     pdo_sqlstate_fini_error_table();

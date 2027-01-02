@@ -140,7 +140,7 @@ fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
 fn transliterator_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     zend_object_std_init(zo_ptr(intern), ce);
     object_properties_init(zo_ptr(intern), ce);

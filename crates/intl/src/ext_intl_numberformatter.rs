@@ -222,7 +222,7 @@ fn numberformatter_object_free(object: *mut ::core::ffi::c_void) {
 fn numberformatter_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     formatter_data_init(intern);
     zend_object_std_init(zo_ptr(intern), ce);

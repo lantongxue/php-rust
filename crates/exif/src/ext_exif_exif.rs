@@ -10147,7 +10147,7 @@ fn exif_read_from_stream(
     mut read_thumbnail: ::core::ffi::c_int,
     mut read_all: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
+    {
     let mut ret: bool = false;
     let mut old_pos: off_t = _php_stream_tell(stream) as off_t;
     if php_zend_type_core::value_is_nonzero(old_pos) {
