@@ -16,12 +16,12 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_binary_protocol;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_text_protocol;
-extern "C" {
+unsafe extern "C" {
 
     static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
-    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
-    fn mysqlnd_handle_local_infile(
+    safe fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
+    safe fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
+    safe fn mysqlnd_handle_local_infile(
         conn: *mut MYSQLND_CONN_DATA,
         filename: *const ::core::ffi::c_char,
         is_warning: *mut bool,

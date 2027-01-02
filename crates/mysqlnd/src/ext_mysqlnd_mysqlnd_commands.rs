@@ -7,7 +7,7 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 use php_zend_helpers::core_api::{php_error_docref};
 
 use php_zend_helpers::sys::{getpid};
-extern "C" {
+unsafe extern "C" {
 
 
 }

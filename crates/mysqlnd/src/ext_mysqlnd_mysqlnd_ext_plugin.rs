@@ -1,7 +1,7 @@
 use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
 use crate::ext_mysqlnd_mysqlnd_vio::mysqlnd_mysqlnd_vio_methods;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_mysqlnd_error_info_methods;
-extern "C" {
+unsafe extern "C" {
     static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods;
     static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods;
     static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods;

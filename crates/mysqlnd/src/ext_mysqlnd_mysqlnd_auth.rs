@@ -9,9 +9,9 @@ use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{strlcpy};
 use php_zend_helpers::sys::{free, malloc, memcpy, strlen};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
-extern "C" {
-    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
-    fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
+unsafe extern "C" {
+    safe fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
+    safe fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

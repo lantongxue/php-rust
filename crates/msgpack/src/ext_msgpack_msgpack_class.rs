@@ -49,7 +49,7 @@ use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_map;
 use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_map_item;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

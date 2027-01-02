@@ -47,8 +47,8 @@ use crate::ext_mysqli_mysqli_api::php_mysqli_init;
 use crate::ext_mysqli_mysqli_exception::php_mysqli_throw_sql_exception;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_error;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_index;
-extern "C" {
-    fn mysqlnd_poll(
+unsafe extern "C" {
+    safe fn mysqlnd_poll(
         r_array: *mut *mut MYSQLND,
         e_array: *mut *mut MYSQLND,
         dont_poll: *mut *mut *mut MYSQLND,
@@ -56,12 +56,12 @@ extern "C" {
         usec: ::core::ffi::c_long,
         desc_num: *mut ::core::ffi::c_int,
     ) -> enum_func_status;
-    fn mysqlnd_connection_init(
+    safe fn mysqlnd_connection_init(
         client_flags: size_t,
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
     ) -> *mut MYSQLND;
-    fn mysqlnd_connection_connect(
+    safe fn mysqlnd_connection_connect(
         conn: *mut MYSQLND,
         host: *const ::core::ffi::c_char,
         user: *const ::core::ffi::c_char,
@@ -74,7 +74,7 @@ extern "C" {
         mysql_flags: ::core::ffi::c_uint,
         client_api_flags: ::core::ffi::c_uint,
     ) -> *mut MYSQLND;
-    fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
+    safe fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

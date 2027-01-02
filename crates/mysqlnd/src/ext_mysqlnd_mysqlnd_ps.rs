@@ -17,21 +17,21 @@ use crate::ext_mysqlnd_mysqlnd_ps_codec::_mysqlnd_init_ps_fetch_subsystem;
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
-extern "C" {
+unsafe extern "C" {
 
-    fn mysqlnd_result_unbuffered_init(
+    safe fn mysqlnd_result_unbuffered_init(
         result: *mut MYSQLND_RES,
         field_count: ::core::ffi::c_uint,
         stmt: *mut MYSQLND_STMT_DATA,
     ) -> *mut MYSQLND_RES_UNBUFFERED;
-    fn mysqlnd_result_buffered_init(
+    safe fn mysqlnd_result_buffered_init(
         result: *mut MYSQLND_RES,
         field_count: ::core::ffi::c_uint,
         stmt: *mut MYSQLND_STMT_DATA,
     ) -> *mut MYSQLND_RES_BUFFERED;
     static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
-    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
+    safe fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
+    safe fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

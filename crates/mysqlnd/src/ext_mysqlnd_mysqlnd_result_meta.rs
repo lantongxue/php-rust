@@ -3,7 +3,7 @@ use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
 use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{free, memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_empty_string;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type size_t = usize;

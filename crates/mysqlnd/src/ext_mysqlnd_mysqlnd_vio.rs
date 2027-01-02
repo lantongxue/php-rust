@@ -25,7 +25,7 @@ use php_c2rust_main::main_streams::php_stream_context_set_option;
 use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -10,7 +10,7 @@ use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{memcpy, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams::_php_stream_opendir;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

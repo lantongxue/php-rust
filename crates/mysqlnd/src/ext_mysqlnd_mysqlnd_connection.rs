@@ -35,7 +35,7 @@ use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_find;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_fill_stats_hash;
-extern "C" {
+unsafe extern "C" {
 
 
 

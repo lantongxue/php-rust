@@ -1,5 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_register_ex;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type size_t = usize;

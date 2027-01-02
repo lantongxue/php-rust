@@ -1,5 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_register_ex;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

@@ -39,13 +39,13 @@ use crate::ext_mysqli_mysqli::php_mysqli_fetch_into_hash;
 use crate::ext_mysqli_mysqli_nonapi::mysqli_common_connect;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_error;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_index;
-extern "C" {
-    fn mysqlnd_connection_init(
+unsafe extern "C" {
+    safe fn mysqlnd_connection_init(
         client_flags: size_t,
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
     ) -> *mut MYSQLND;
-    fn _safe_realloc(
+    safe fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
         size: size_t,

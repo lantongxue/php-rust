@@ -14,8 +14,8 @@ use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_end;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_init;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_subsystem_end;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
-extern "C" {
-    fn mysqlnd_vio_init(
+unsafe extern "C" {
+    safe fn mysqlnd_vio_init(
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
         stats: *mut MYSQLND_STATS,
@@ -26,14 +26,14 @@ extern "C" {
 
 
 
-    fn mysqlnd_protocol_payload_decoder_factory_init(
+    safe fn mysqlnd_protocol_payload_decoder_factory_init(
         conn: *mut MYSQLND_CONN_DATA,
         persistent: bool,
     ) -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY;
-    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
+    safe fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
-    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    fn mysqlnd_pfc_init(
+    safe fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
+    safe fn mysqlnd_pfc_init(
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
         stats: *mut MYSQLND_STATS,
