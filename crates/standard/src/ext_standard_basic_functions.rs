@@ -2797,7 +2797,7 @@ pub extern "C" fn php_basic_early_rinit() {
     }
 }
 pub fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
     zm_info_dl(zend_module);
     zm_info_mail(zend_module);
