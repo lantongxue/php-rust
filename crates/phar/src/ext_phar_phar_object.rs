@@ -167,24 +167,24 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
-extern "C" {
-    fn spl_filesystem_object_get_path(
+unsafe extern "C" {
+    safe fn spl_filesystem_object_get_path(
         intern: *const spl_filesystem_object,
     ) -> *mut zend_string;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_serialize(
+    safe fn php_var_serialize_init() -> php_serialize_data_t;
+    safe fn php_var_serialize_destroy(d: php_serialize_data_t);
+    safe fn php_var_serialize(
         buf: *mut smart_str,
         struc: *mut zval,
         data: *mut php_serialize_data_t,
     );
-    fn php_stream_filter_create(
+    safe fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
     static std_object_handlers: zend_object_handlers;
-    fn _php_stream_stat_path(
+    safe fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,

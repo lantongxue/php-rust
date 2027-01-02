@@ -143,21 +143,21 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn php_ini_builder_unquoted(
+unsafe extern "C" {
+    safe fn php_ini_builder_unquoted(
         b: *mut php_ini_builder,
         name: *const ::core::ffi::c_char,
         name_length: size_t,
         value: *const ::core::ffi::c_char,
         value_length: size_t,
     );
-    fn php_ini_builder_prepend(
+    safe fn php_ini_builder_prepend(
         b: *mut php_ini_builder,
         src: *const ::core::ffi::c_char,
         length: size_t,
     );
-    fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
-    fn phpdbg_watchpoint_segfault_handler(
+    safe fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
+    safe fn phpdbg_watchpoint_segfault_handler(
         info: *mut siginfo_t,
         context: *mut ::core::ffi::c_void,
     ) -> zend_result;
@@ -167,35 +167,35 @@ extern "C" {
         strfmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn phpdbg_interactive(
+    safe fn phpdbg_interactive(
         allow_async_unsafe: bool,
         input: *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn phpdbg_do_stdin(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
-    fn _zend_mm_realloc(
+    safe fn phpdbg_do_stdin(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
+    safe fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
+    safe fn _zend_mm_realloc(
         heap: *mut zend_mm_heap,
         p: *mut ::core::ffi::c_void,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_mm_get_heap() -> *mut zend_mm_heap;
-    fn zend_mm_set_custom_handlers(
+    safe fn zend_mm_get_heap() -> *mut zend_mm_heap;
+    safe fn zend_mm_set_custom_handlers(
         heap: *mut zend_mm_heap,
         _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
         _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
-    fn zend_mm_get_custom_handlers(
+    safe fn zend_mm_get_custom_handlers(
         heap: *mut zend_mm_heap,
         _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
         _free: *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    fn php_request_startup() -> zend_result;
-    fn zend_vm_kind() -> ::core::ffi::c_int;
+    safe fn php_request_startup() -> zend_result;
+    safe fn zend_vm_kind() -> ::core::ffi::c_int;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

@@ -90,46 +90,46 @@ pub struct evp_md_ctx_st {
 pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 pub type evp_md_st = php_zend_layout::EvpMdSt;
 pub type bio_st = php_zend_layout::BioSt;
-extern "C" {
-    fn PHP_SHA512Update(
+unsafe extern "C" {
+    safe fn PHP_SHA512Update(
         _: *mut PHP_SHA512_CTX,
         _: *const ::core::ffi::c_uchar,
         _: size_t,
     );
-    fn PHP_SHA512InitArgs(_: *mut PHP_SHA512_CTX, _: *mut HashTable);
-    fn PHP_SHA512Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA512_CTX);
-    fn PHP_SHA256Update(
+    safe fn PHP_SHA512InitArgs(_: *mut PHP_SHA512_CTX, _: *mut HashTable);
+    safe fn PHP_SHA512Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA512_CTX);
+    safe fn PHP_SHA256Update(
         _: *mut PHP_SHA256_CTX,
         _: *const ::core::ffi::c_uchar,
         _: size_t,
     );
-    fn PHP_SHA256InitArgs(_: *mut PHP_SHA256_CTX, _: *mut HashTable);
-    fn PHP_SHA256Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA256_CTX);
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
-    fn php_stream_filter_create(
+    safe fn PHP_SHA256InitArgs(_: *mut PHP_SHA256_CTX, _: *mut HashTable);
+    safe fn PHP_SHA256Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA256_CTX);
+    safe fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
+    safe fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
+    safe fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
+    safe fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_filter_append(
+    safe fn _php_stream_filter_append(
         chain: *mut php_stream_filter_chain,
         filter: *mut php_stream_filter,
     );
-    fn PHP_MD5Update(
+    safe fn PHP_MD5Update(
         ctx: *mut PHP_MD5_CTX,
         data: *const ::core::ffi::c_void,
         size: size_t,
     );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-    fn _safe_malloc(
+    safe fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    safe fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
+    safe fn _safe_malloc(
         nmemb: size_t,
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn _php_stream_stat_path(
+    safe fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,

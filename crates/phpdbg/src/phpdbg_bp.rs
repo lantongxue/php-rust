@@ -85,19 +85,19 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
+unsafe extern "C" {
     fn phpdbg_print(
         severity: ::core::ffi::c_int,
         fd: ::core::ffi::c_int,
         strfmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn phpdbg_param_tostring(
+    safe fn phpdbg_param_tostring(
         param: *const phpdbg_param_t,
         pointer: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn phpdbg_copy_param(_: *const phpdbg_param_t, _: *mut phpdbg_param_t);
-    fn phpdbg_clear_param(_: *mut phpdbg_param_t);
+    safe fn phpdbg_copy_param(_: *const phpdbg_param_t, _: *mut phpdbg_param_t);
+    safe fn phpdbg_clear_param(_: *mut phpdbg_param_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

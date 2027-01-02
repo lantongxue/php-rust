@@ -4,8 +4,8 @@
 // from the main crate at link time, as in the C build.
 use crate::phpdbg_prompt::phpdbg_prompt_commands;
 use crate::phpdbg_bp::phpdbg_delete_breakpoint;
-extern "C" {
-    fn phpdbg_set_breakpoint_at(param: *const phpdbg_param_t);
+unsafe extern "C" {
+    safe fn phpdbg_set_breakpoint_at(param: *const phpdbg_param_t);
 }
 pub type __int64_t = i64;
 pub type __uint64_t = u64;

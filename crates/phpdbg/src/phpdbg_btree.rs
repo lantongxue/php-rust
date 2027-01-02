@@ -47,7 +47,7 @@ use php_zend_helpers::sys::{fprintf};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint64_t = u64;

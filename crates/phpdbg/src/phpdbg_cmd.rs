@@ -62,16 +62,16 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
-extern "C" {
+unsafe extern "C" {
     fn phpdbg_print(
         severity: ::core::ffi::c_int,
         fd: ::core::ffi::c_int,
         strfmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn phpdbg_do_sh(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_sh(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn asprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __fmt: *const ::core::ffi::c_char,
