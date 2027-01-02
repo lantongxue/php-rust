@@ -1499,7 +1499,7 @@ fn accel_lock_reader_byte(
     mut cmd: ::core::ffi::c_int,
     mut type_0: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
+    {
     let mut lock: flock = flock {
         l_type: 0,
         l_whence: 0,
@@ -1511,7 +1511,7 @@ fn accel_lock_reader_byte(
     lock.l_whence = SEEK_SET as ::core::ffi::c_short;
     lock.l_start = 1 as __off_t;
     lock.l_len = 1 as __off_t;
-    return fcntl(lock_file.get(), cmd, &raw mut lock) != -(1 as ::core::ffi::c_int);
+    return php_zend_helpers::c_fcntl1(lock_file.get(), cmd, &raw mut lock) != -(1 as ::core::ffi::c_int);
     }
 }
 fn accel_reader_enter() -> bool {

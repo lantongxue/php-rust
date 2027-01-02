@@ -3212,14 +3212,14 @@ fn check_cond(
     mut cond: ::core::ffi::c_int,
     mut cont_level: uint32_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut last_cond: ::core::ffi::c_int = 0;
-    last_cond = (*(*ms).c.li.offset(cont_level as isize)).last_cond;
+    last_cond = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ms).c.li.wrapping_offset(cont_level as isize)).last_cond;
     match cond {
         COND_IF => {
             if last_cond != COND_NONE && last_cond != COND_ELIF {
-                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
-                    file_magwarn(
+                if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_CHECK) {
+                    php_zend_helpers::c_file_magwarn0(
                         ms,
                         b"syntax error: `if'\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -3231,8 +3231,8 @@ fn check_cond(
         }
         COND_ELIF => {
             if last_cond != COND_IF && last_cond != COND_ELIF {
-                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
-                    file_magwarn(
+                if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_CHECK) {
+                    php_zend_helpers::c_file_magwarn0(
                         ms,
                         b"syntax error: `elif'\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -3244,8 +3244,8 @@ fn check_cond(
         }
         COND_ELSE => {
             if last_cond != COND_IF && last_cond != COND_ELIF {
-                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
-                    file_magwarn(
+                if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).flags, MAGIC_CHECK) {
+                    php_zend_helpers::c_file_magwarn0(
                         ms,
                         b"syntax error: `else'\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -3260,7 +3260,7 @@ fn check_cond(
         }
         _ => {}
     }
-    (*(*ms).c.li.offset(cont_level as isize)).last_cond = last_cond;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ms).c.li.wrapping_offset(cont_level as isize)).last_cond = last_cond;
     return 0 as ::core::ffi::c_int;
     }
 }

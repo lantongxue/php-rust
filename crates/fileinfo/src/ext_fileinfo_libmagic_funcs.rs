@@ -1098,9 +1098,9 @@ pub extern "C" fn file_reset(
     mut ms: *mut magic_set,
     mut checkloaded: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero(checkloaded) && (*ms).mlist[0 as ::core::ffi::c_int as usize].is_null() {
-        file_error(
+    {
+    if php_zend_type_core::value_is_nonzero(checkloaded) && php_zend_helpers::ptr_mut_c(ms).mlist[0 as ::core::ffi::c_int as usize].is_null() {
+        php_zend_helpers::c_file_error0(
             ms,
             0 as ::core::ffi::c_int,
             b"no magic files loaded\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1108,12 +1108,12 @@ pub extern "C" fn file_reset(
         return -(1 as ::core::ffi::c_int);
     }
     file_clearbuf(ms);
-    if php_zend_type_core::ptr_is_present((*ms).o.pbuf.is_null()) {
-        _efree((*ms).o.pbuf as *mut ::core::ffi::c_void);
-        (*ms).o.pbuf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ms).o.pbuf.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(ms).o.pbuf as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(ms).o.pbuf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    (*ms).event_flags &= !EVENT_HAD_ERR;
-    (*ms).error = -(1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut_c(ms).event_flags &= !EVENT_HAD_ERR;
+    php_zend_helpers::ptr_mut_c(ms).error = -(1 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
     }
 }

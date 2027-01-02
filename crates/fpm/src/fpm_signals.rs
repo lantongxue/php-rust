@@ -86,8 +86,8 @@ pub(crate) fn fd_set_blocked(
     mut fd: ::core::ffi::c_int,
     mut blocked: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut flags: ::core::ffi::c_int = fcntl(fd, F_GETFL);
+    {
+    let mut flags: ::core::ffi::c_int = php_zend_helpers::c_fcntl0(fd, F_GETFL);
     if flags < 0 as ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
@@ -96,7 +96,7 @@ pub(crate) fn fd_set_blocked(
     } else {
         flags |= O_NONBLOCK;
     }
-    return fcntl(fd, F_SETFL, flags);
+    return php_zend_helpers::c_fcntl1(fd, F_SETFL, flags);
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

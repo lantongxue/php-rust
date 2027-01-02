@@ -1885,17 +1885,17 @@ pub fn php_set_sock_blocking(
     mut socketd: php_socket_t,
     mut block: bool,
 ) -> zend_result {
-    unsafe {
+    {
     let mut ret: zend_result = SUCCESS;
     let mut myflag: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut flags: ::core::ffi::c_int = fcntl(socketd as ::core::ffi::c_int, F_GETFL);
+    let mut flags: ::core::ffi::c_int = php_zend_helpers::c_fcntl0(socketd as ::core::ffi::c_int, F_GETFL);
     myflag = O_NONBLOCK;
     if !block {
         flags |= myflag;
     } else {
         flags &= !myflag;
     }
-    if fcntl(socketd as ::core::ffi::c_int, F_SETFL, flags) == -(1 as ::core::ffi::c_int) {
+    if php_zend_helpers::c_fcntl1(socketd as ::core::ffi::c_int, F_SETFL, flags) == -(1 as ::core::ffi::c_int) {
         ret = FAILURE;
     }
     return ret;

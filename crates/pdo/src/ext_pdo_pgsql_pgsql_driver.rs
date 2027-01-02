@@ -2009,19 +2009,19 @@ fn pdo_pgsql_transaction_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
-    unsafe {
-    let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
+    {
+    let mut H: *mut pdo_pgsql_db_handle = php_zend_helpers::ptr_mut_c(dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut ret: bool = true_0 != 0;
-    res = PQexec((*H).server, cmd);
-    if PQresultStatus(res) as ::core::ffi::c_uint
+    res = php_zend_helpers::c_PQexec(php_zend_helpers::ptr_mut_c(H).server, cmd);
+    if php_zend_helpers::c_PQresultStatus(res) as ::core::ffi::c_uint
         != PGRES_COMMAND_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         _pdo_pgsql_error(
             dbh,
             ::core::ptr::null_mut::<pdo_stmt_t>(),
-            PQresultStatus(res) as ::core::ffi::c_int,
-            PQresultErrorField(res, 'C' as i32),
+            php_zend_helpers::c_PQresultStatus(res) as ::core::ffi::c_int,
+            php_zend_helpers::c_PQresultErrorField(res, 'C' as i32),
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"/home/hatch/workspace/php-src/ext/pdo_pgsql/pgsql_driver.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2029,7 +2029,7 @@ fn pdo_pgsql_transaction_cmd(
         );
         ret = false_0 != 0;
     }
-    PQclear(res);
+    php_zend_helpers::c_PQclear(res);
     return ret;
     }
 }

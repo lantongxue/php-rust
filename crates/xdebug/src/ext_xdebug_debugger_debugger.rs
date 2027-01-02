@@ -1928,17 +1928,17 @@ pub fn xdebug_debugger_minit() {
     php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
 }
 pub fn xdebug_debugger_minfo() {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_header(
+    php_zend_helpers::c_php_info_print_table_header2(
         2 as ::core::ffi::c_int,
         b"Debugger\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"IDE Key\0" as *const u8 as *const ::core::ffi::c_char,
-        (*xdebug_globals.as_ptr()).globals.debugger.ide_key,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.debugger.ide_key,
     );
     php_info_print_table_end();
     }

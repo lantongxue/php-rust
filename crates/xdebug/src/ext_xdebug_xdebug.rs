@@ -3634,11 +3634,11 @@ pub fn zm_deactivate_xdebug(
     return SUCCESS;
     }
 pub fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     xdebug_print_info();
     if zend_xdebug_initialised.get() == 0 as ::core::ffi::c_int {
         php_info_print_table_start();
-        php_info_print_table_header(
+        php_zend_helpers::c_php_info_print_table_header1(
             1 as ::core::ffi::c_int,
             b"XDEBUG NOT LOADED AS ZEND EXTENSION\0" as *const u8
                 as *const ::core::ffi::c_char,

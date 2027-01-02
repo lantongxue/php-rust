@@ -9167,45 +9167,45 @@ pub fn zm_deactivate_event(
     return SUCCESS;
 }
 pub fn zm_info_event(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_header(
+    php_zend_helpers::c_php_info_print_table_header2(
         2 as ::core::ffi::c_int,
         b"Event support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_header(
+    php_zend_helpers::c_php_info_print_table_header2(
         2 as ::core::ffi::c_int,
         b"Sockets support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Debug support\0" as *const u8 as *const ::core::ffi::c_char,
         b"disabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Extra functionality support including HTTP, DNS, and RPC\0" as *const u8
             as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"OpenSSL support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Thread safety support\0" as *const u8 as *const ::core::ffi::c_char,
         b"disabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Extension version\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_EVENT_VERSION.as_ptr(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"libevent2 headers version\0" as *const u8 as *const ::core::ffi::c_char,
         LIBEVENT_VERSION.as_ptr(),
