@@ -6180,12 +6180,12 @@ fn zend_binary_assign_op_dim_slow(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
+    {
     if crate::zend_type_core::dim_container_is_string(
         zval_get_type(container) as ::core::ffi::c_int,
     ) {
         if crate::zend_type_core::op2_is_unused(
-            (*opline).op2_type as ::core::ffi::c_int,
+            php_zend_helpers::ptr_mut_c(opline).op2_type as ::core::ffi::c_int,
         ) {
             zend_use_new_element_for_string();
         } else {
@@ -17627,10 +17627,10 @@ fn zend_missing_arg_helper_SPEC(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
-    (*execute_data).opline = opline as *const zend_op;
+    {
+    php_zend_helpers::ptr_mut_c(execute_data).opline = opline as *const zend_op;
     zend_missing_arg_error(execute_data);
-    opline = (*execute_data).opline as *const zend_op;
+    opline = php_zend_helpers::ptr_mut_c(execute_data).opline as *const zend_op;
     return opline;
     }
 }
