@@ -5,7 +5,7 @@ use core::ffi::{c_char, c_int};
 #[path = "natural_compare_core.rs"]
 mod natural_compare_core;
 
-extern "C" {
+unsafe extern "C" {
     fn toupper(c: c_int) -> c_int;
 }
 

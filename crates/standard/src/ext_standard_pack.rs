@@ -23,7 +23,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

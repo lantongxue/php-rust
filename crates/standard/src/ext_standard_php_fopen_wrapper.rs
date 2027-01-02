@@ -54,9 +54,9 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn _php_stream_alloc(
+unsafe extern "C" {
+    safe fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    safe fn _php_stream_alloc(
         ops: *const php_stream_ops,
         abstract_0: *mut ::core::ffi::c_void,
         persistent_id: *const ::core::ffi::c_char,
@@ -69,68 +69,68 @@ extern "C" {
         ...
     );
     static php_stream_socket_ops: php_stream_ops;
-    fn php_stream_mode_from_str(mode: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_stream_filter_create(
+    safe fn php_stream_mode_from_str(mode: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    safe fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_write(
+    safe fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn _php_stream_temp_create_ex(
+    safe fn _php_stream_temp_create_ex(
         mode: ::core::ffi::c_int,
         max_memory_usage: size_t,
         tmpdir: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn _php_stream_temp_create(
+    safe fn _php_stream_temp_create(
         mode: ::core::ffi::c_int,
         max_memory_usage: size_t,
     ) -> *mut php_stream;
-    fn _php_stream_sock_open_from_socket(
+    safe fn _php_stream_sock_open_from_socket(
         socket: php_socket_t,
         persistent_id: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn _php_stream_open_wrapper_ex(
+    safe fn _php_stream_open_wrapper_ex(
         path: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn _php_stream_memory_create(mode: ::core::ffi::c_int) -> *mut php_stream;
-    fn _php_stream_fopen_from_file(
+    safe fn _php_stream_memory_create(mode: ::core::ffi::c_int) -> *mut php_stream;
+    safe fn _php_stream_fopen_from_file(
         file: *mut FILE,
         mode: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn _php_stream_fopen_from_fd(
+    safe fn _php_stream_fopen_from_fd(
         fd: ::core::ffi::c_int,
         mode: *const ::core::ffi::c_char,
         persistent_id: *const ::core::ffi::c_char,
         zero_position: bool,
     ) -> *mut php_stream;
-    fn _php_stream_filter_append(
+    safe fn _php_stream_filter_append(
         chain: *mut php_stream_filter_chain,
         filter: *mut php_stream_filter,
     );
-    fn _php_stream_seek(
+    safe fn _php_stream_seek(
         stream: *mut php_stream,
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
+    safe fn _php_stream_read(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
     fn getdtablesize() -> ::core::ffi::c_int;
-    fn _php_stream_free(
+    safe fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
+    safe fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

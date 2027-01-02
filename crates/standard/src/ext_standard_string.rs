@@ -157,8 +157,8 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 // layout-identical to __m128i (same 16-byte vector).
 pub type __m128i_u = __m128i;
 
-extern "C" {
-    fn php_fgetcsv(
+unsafe extern "C" {
+    safe fn php_fgetcsv(
         stream: *mut php_stream,
         delimiter: ::core::ffi::c_char,
         enclosure: ::core::ffi::c_char,
@@ -166,11 +166,11 @@ extern "C" {
         buf_len: size_t,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut HashTable;
-    fn php_csv_handle_escape_argument(
+    safe fn php_csv_handle_escape_argument(
         escape_str: *const zend_string,
         arg_num: uint32_t,
     ) -> ::core::ffi::c_int;
-    fn zend_flf_parse_arg_str_slow(
+    safe fn zend_flf_parse_arg_str_slow(
         arg: *mut zval,
         dest: *mut *mut zend_string,
         arg_num: uint32_t,

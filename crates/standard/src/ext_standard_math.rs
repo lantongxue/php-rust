@@ -8,7 +8,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn asin(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn atan(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn atan2(__y: ::core::ffi::c_double, __x: ::core::ffi::c_double) -> ::core::ffi::c_double;

@@ -18,14 +18,14 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn getrusage(__who: __rusage_who_t, __usage: *mut rusage) -> ::core::ffi::c_int;
-    fn timelib_get_time_zone_info(
+    safe fn timelib_get_time_zone_info(
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,
     ) -> *mut timelib_time_offset;
-    fn timelib_time_offset_dtor(t: *mut timelib_time_offset);
-    fn get_timezone_info() -> *mut timelib_tzinfo;
+    safe fn timelib_time_offset_dtor(t: *mut timelib_time_offset);
+    safe fn get_timezone_info() -> *mut timelib_tzinfo;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

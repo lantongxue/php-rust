@@ -30,7 +30,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 // for the pointer-only uses in this translation).
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

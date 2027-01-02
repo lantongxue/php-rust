@@ -109,8 +109,8 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    fn AvifInfoGetFeaturesStream(
+unsafe extern "C" {
+    safe fn AvifInfoGetFeaturesStream(
         stream: *mut ::core::ffi::c_void,
         read: read_stream_t,
         skip: skip_stream_t,

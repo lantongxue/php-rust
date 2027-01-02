@@ -39,7 +39,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn link(
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,

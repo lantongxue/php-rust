@@ -129,7 +129,7 @@ pub struct __spawn_action {
     _private: [u8; 0],
 }
 
-extern "C" {
+unsafe extern "C" {
 
     fn posix_spawn(
         __pid: *mut pid_t,
