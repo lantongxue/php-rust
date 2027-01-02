@@ -847,8 +847,8 @@ fn __enumerate_providers_fn(
     file: *const ::core::ffi::c_char,
     mut ud: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    php_info_print_table_row(3 as ::core::ffi::c_int, name, desc, file);
+    {
+    php_zend_helpers::c_php_info_print_table_row3(3 as ::core::ffi::c_int, name, desc, file);
     }
 }
 pub fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {

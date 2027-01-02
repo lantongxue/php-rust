@@ -2645,16 +2645,16 @@ fn gc_remove_nested_data_from_buffer(
     }
 }
 fn gc_create_destructor_fiber_error() -> ! {
-    unsafe {
-    zend_error_noreturn(
+    {
+    php_zend_helpers::c_zend_error_noreturn0(
         E_ERROR,
         b"Unable to create destructor fiber\0" as *const u8 as *const ::core::ffi::c_char,
     );
     }
 }
 fn gc_start_destructor_fiber_error() -> ! {
-    unsafe {
-    zend_error_noreturn(
+    {
+    php_zend_helpers::c_zend_error_noreturn0(
         E_ERROR,
         b"Unable to start destructor fiber\0" as *const u8 as *const ::core::ffi::c_char,
     );

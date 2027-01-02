@@ -1122,13 +1122,13 @@ pub fn xdebug_control_socket_setup() {
     }
 }
 pub fn xdebug_control_socket_teardown() {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
-        close((*xdebug_globals.as_ptr()).globals.base.control_socket_fd);
-        free(
-            (*xdebug_globals.as_ptr()).globals.base.control_socket_path as *mut ::core::ffi::c_void,
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.control_socket_fd);
+        php_zend_helpers::c_free(
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.control_socket_path as *mut ::core::ffi::c_void,
         );
-        (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }

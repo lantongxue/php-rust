@@ -696,13 +696,13 @@ pub fn php_pdo_register_driver_specific_ce(
     mut driver: *const pdo_driver_t,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
-    unsafe {
+    {
     if !zend_hash_str_exists(
         module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_ERROR,
             b"The PDO extension must be loaded first in order to load PDO drivers\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -710,8 +710,8 @@ pub fn php_pdo_register_driver_specific_ce(
     }
     return (if !zend_hash_str_add_ptr(
         pdo_driver_specific_ce_hash.as_ptr(),
-        (*driver).driver_name,
-        (*driver).driver_name_len,
+        php_zend_helpers::ptr_mut_c(driver).driver_name,
+        php_zend_helpers::ptr_mut_c(driver).driver_name_len,
         ce as *mut ::core::ffi::c_void,
     )
     .is_null()

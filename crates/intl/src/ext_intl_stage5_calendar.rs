@@ -406,9 +406,9 @@ fn invalid_field(
     field: i64,
     zpp_pos: u32,
 ) -> bool {
-    unsafe {
+    {
     if php_zend_type_core::value_is_negative(field) || field >= 24 {
-        zend_argument_value_error(
+        php_zend_helpers::c_zend_argument_value_error0(
             arg_pos(execute_data, zpp_pos),
             b"must be a valid field\0".as_ptr() as *const ::core::ffi::c_char,
         );
@@ -418,9 +418,9 @@ fn invalid_field(
     }
 }
 fn invalid_dow(execute_data: *mut zend_execute_data, dow: i64, zpp_pos: u32) -> bool {
-    unsafe {
+    {
     if dow < 1 || dow > 7 {
-        zend_argument_value_error(
+        php_zend_helpers::c_zend_argument_value_error0(
             arg_pos(execute_data, zpp_pos),
             b"must be a valid day of the week\0".as_ptr() as *const ::core::ffi::c_char,
         );
@@ -678,10 +678,10 @@ pub fn zif_intlcal_get_minimum(
 fn cal_noarg_fetch(
     execute_data: *mut zend_execute_data,
 ) -> *mut intl_object_layout {
-    unsafe {
+    {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
-    if zend_parse_method_parameters(
+    if php_zend_helpers::c_zend_parse_method_parameters2(
         num_args(execute_data),
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,

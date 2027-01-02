@@ -694,11 +694,11 @@ fn dom_parse_selector(
 fn dom_check_css_execution_status(
     mut status: lxb_status_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
         && status != LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t)
     {
-        zend_argument_value_error(
+        php_zend_helpers::c_zend_argument_value_error0(
             1 as uint32_t,
             b"contains an unsupported selector\0" as *const u8
                 as *const ::core::ffi::c_char,

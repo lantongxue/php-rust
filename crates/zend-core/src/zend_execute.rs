@@ -2771,28 +2771,28 @@ pub extern "C" fn zend_cannot_pass_by_reference(mut arg_num: uint32_t) {
 }
 #[inline(never)]
 fn zend_throw_auto_init_in_prop_error(mut prop: *const zend_property_info) {
-    unsafe {
-    let mut type_str: *mut zend_string = zend_type_to_string((*prop).type_0);
-    zend_type_error(
+    {
+    let mut type_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop).type_0);
+    php_zend_helpers::c_zend_type_error3(
         b"Cannot auto-initialize an array inside property %s::$%s of type %s\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop).name),
-        &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(type_str as *mut zend_string);
     }
 }
 #[inline(never)]
 fn zend_throw_auto_init_in_ref_error(mut prop: *const zend_property_info) {
-    unsafe {
-    let mut type_str: *mut zend_string = zend_type_to_string((*prop).type_0);
-    zend_type_error(
+    {
+    let mut type_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop).type_0);
+    php_zend_helpers::c_zend_type_error3(
         b"Cannot auto-initialize an array inside a reference held by property %s::$%s of type %s\0"
             as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop).name),
-        &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(type_str as *mut zend_string);
     }
@@ -3055,15 +3055,15 @@ pub fn zend_verify_class_constant_type_error(
     mut name: *const zend_string,
     mut constant: *const zval,
 ) {
-    unsafe {
-    let mut type_str: *mut zend_string = zend_type_to_string((*c).type_0);
-    zend_type_error(
+    {
+    let mut type_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(c).type_0);
+    php_zend_helpers::c_zend_type_error4(
         b"Cannot assign %s to class constant %s::%s of type %s\0" as *const u8
             as *const ::core::ffi::c_char,
         zend_zval_type_name(constant),
-        &raw mut (*(*(*c).ce).name).val as *mut ::core::ffi::c_char,
-        &raw const (*name).val as *const ::core::ffi::c_char,
-        &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(c).ce).name).val as *mut ::core::ffi::c_char,
+        &raw const php_zend_helpers::ptr_mut_c(name).val as *const ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(type_str as *mut zend_string);
     }
@@ -3198,8 +3198,8 @@ pub extern "C" fn zend_readonly_property_indirect_modification_error(
     }
 }
 pub fn zend_invalid_class_constant_type_error(type_0: uint8_t) {
-    unsafe {
-    zend_type_error(
+    {
+    php_zend_helpers::c_zend_type_error1(
         b"Cannot use value of type %s as class constant name\0" as *const u8
             as *const ::core::ffi::c_char,
         zend_get_type_by_const(type_0 as ::core::ffi::c_int),
@@ -9030,15 +9030,15 @@ pub fn zend_throw_ref_type_error_zval(
     mut prop: *const zend_property_info,
     mut zv: *const zval,
 ) {
-    unsafe {
-    let mut type_str: *mut zend_string = zend_type_to_string((*prop).type_0);
-    zend_type_error(
+    {
+    let mut type_str: *mut zend_string = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop).type_0);
+    php_zend_helpers::c_zend_type_error4(
         b"Cannot assign %s to reference held by property %s::$%s of type %s\0" as *const u8
             as *const ::core::ffi::c_char,
         zend_zval_value_name(zv),
-        &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
-        zend_get_unmangled_property_name((*prop).name),
-        &raw mut (*type_str).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop).ce).name).val as *mut ::core::ffi::c_char,
+        zend_get_unmangled_property_name(php_zend_helpers::ptr_mut_c(prop).name),
+        &raw mut php_zend_helpers::ptr_mut_c(type_str).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(type_str as *mut zend_string);
     }

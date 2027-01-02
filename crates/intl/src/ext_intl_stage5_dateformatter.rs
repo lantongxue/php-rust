@@ -651,10 +651,10 @@ pub fn zim_IntlDateFormatter___construct(
 fn noarg_fetch(
     execute_data: *mut zend_execute_data,
 ) -> *mut dateformatter_object_layout {
-    unsafe {
+    {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
-    if zend_parse_method_parameters(
+    if php_zend_helpers::c_zend_parse_method_parameters2(
         num_args(execute_data),
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,

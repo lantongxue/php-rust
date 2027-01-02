@@ -573,8 +573,8 @@ pub fn file_fmtvarint(
     mut us: *const ::core::ffi::c_uchar,
     mut t: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    ap_php_snprintf(
+    {
+    php_zend_helpers::c_ap_php_snprintf1(
         buf,
         blen,
         b"%jd\0" as *const u8 as *const ::core::ffi::c_char,

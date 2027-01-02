@@ -1039,8 +1039,8 @@ fn xdebug_create_socket(
     }
 }
 pub fn xdebug_close_socket(mut socketfd: ::core::ffi::c_int) {
-    unsafe {
-    close(socketfd);
+    {
+    php_zend_helpers::c_close(socketfd);
     }
 }
 fn get_client_discovery_address(

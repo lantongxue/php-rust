@@ -1121,10 +1121,10 @@ pub fn zend_copy_parameters_array(
     }
 }
 pub fn zend_wrong_param_count() {
-    unsafe {
+    {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
-    zend_argument_count_error(
+    php_zend_helpers::c_zend_argument_count_error3(
         crate::zend_type_core::wrong_param_count_format().as_ptr() as *const ::core::ffi::c_char,
         class_name,
         space,
@@ -1471,10 +1471,10 @@ pub fn zend_wrong_callback_or_null_error(
     }
 }
 pub fn zend_unexpected_extra_named_error() {
-    unsafe {
+    {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
-    zend_argument_count_error(
+    php_zend_helpers::c_zend_argument_count_error3(
         crate::zend_type_core::unexpected_extra_named_format().as_ptr() as *const ::core::ffi::c_char,
         class_name,
         space,
@@ -1554,8 +1554,8 @@ pub unsafe extern "C" fn zend_argument_value_error(
 }
 #[no_mangle]
 pub extern "C" fn zend_argument_must_not_be_empty_error(mut arg_num: uint32_t) {
-    unsafe {
-    zend_argument_value_error(
+    {
+    php_zend_helpers::c_zend_argument_value_error0(
         arg_num,
         crate::zend_type_core::must_not_be_empty_format().as_ptr() as *const ::core::ffi::c_char,
     );

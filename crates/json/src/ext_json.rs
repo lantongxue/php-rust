@@ -496,9 +496,9 @@ pub static json_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
     }
 });
 fn zm_info_json(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"json support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,

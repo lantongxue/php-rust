@@ -6931,16 +6931,16 @@ fn emit_trait_constant_enum_case_conflict_error(
     mut trait_constant: *const zend_class_constant,
     mut name: *mut zend_string,
 ) {
-    unsafe {
-    zend_error_noreturn(
+    {
+    php_zend_helpers::c_zend_error_noreturn5(
         E_COMPILE_ERROR,
         b"Cannot use trait %s, because %s::%s conflicts with enum case %s::%s\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*(*trait_constant).ce).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*(*trait_constant).ce).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*name).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(trait_constant).ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(trait_constant).ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(name).val as *mut ::core::ffi::c_char,
     );
     }
 }

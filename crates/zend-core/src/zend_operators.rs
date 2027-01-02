@@ -6449,11 +6449,11 @@ pub fn zend_update_current_locale() {
     }
 }
 pub fn zend_reset_lc_ctype_locale() {
-    unsafe {
-    if setlocale(LC_CTYPE, b"C.UTF-8\0" as *const u8 as *const ::core::ffi::c_char)
+    {
+    if php_zend_helpers::c_setlocale(LC_CTYPE, b"C.UTF-8\0" as *const u8 as *const ::core::ffi::c_char)
         .is_null()
     {
-        setlocale(LC_CTYPE, b"C\0" as *const u8 as *const ::core::ffi::c_char);
+        php_zend_helpers::c_setlocale(LC_CTYPE, b"C\0" as *const u8 as *const ::core::ffi::c_char);
     }
     }
 }

@@ -673,8 +673,8 @@ pub fn file_badread(mut ms: *mut magic_set) {
 pub const FILE_SEPARATOR: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\n- \0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub extern "C" fn file_separator(mut ms: *mut magic_set) -> ::core::ffi::c_int {
-    unsafe {
-    return file_printf(ms, FILE_SEPARATOR.as_ptr());
+    {
+    return php_zend_helpers::c_file_printf0(ms, FILE_SEPARATOR.as_ptr());
     }
 }
 fn trim_separator(mut ms: *mut magic_set) {

@@ -322,13 +322,13 @@ fn apc_persist_compute_offset(
     mut ptr: *mut ::core::ffi::c_void,
     mut ctxt: *mut apc_persist_context_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     '_c2rust_label: {
-        if ptr as uintptr_t >= (*ctxt).alloc as uintptr_t
+        if ptr as uintptr_t >= php_zend_helpers::ptr_mut_c(ctxt).alloc as uintptr_t
             && (ptr as uintptr_t)
-                < ((*ctxt).alloc as uintptr_t).wrapping_add((*ctxt).size as uintptr_t)
+                < (php_zend_helpers::ptr_mut_c(ctxt).alloc as uintptr_t).wrapping_add(php_zend_helpers::ptr_mut_c(ctxt).size as uintptr_t)
         {} else {
-            __assert_fail(
+            php_zend_helpers::c___assert_fail(
                 b"((uintptr_t)ptr >= (uintptr_t)ctxt->alloc) && ((uintptr_t)ptr < ((uintptr_t)ctxt->alloc + (uintptr_t)ctxt->size))\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_persist.c\0"
@@ -339,7 +339,7 @@ fn apc_persist_compute_offset(
             );
         }
     };
-    return (ptr as uintptr_t).wrapping_sub((*ctxt).alloc as uintptr_t)
+    return (ptr as uintptr_t).wrapping_sub(php_zend_helpers::ptr_mut_c(ctxt).alloc as uintptr_t)
         as *mut ::core::ffi::c_void;
     }
 }
@@ -1108,12 +1108,12 @@ fn apc_unpersist_compute_pointer(
     mut off: *mut ::core::ffi::c_void,
     mut ctxt: *mut apc_unpersist_context_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     '_c2rust_label: {
         if (off as uintptr_t)
-            < (*((*ctxt).alloc as *mut apc_cache_entry_t)).mem_size as uintptr_t
+            < php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(ctxt).alloc as *mut apc_cache_entry_t)).mem_size as uintptr_t
         {} else {
-            __assert_fail(
+            php_zend_helpers::c___assert_fail(
                 b"(uintptr_t)off < (uintptr_t)((apc_cache_entry_t *)ctxt->alloc)->mem_size\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_persist.c\0"
@@ -1124,7 +1124,7 @@ fn apc_unpersist_compute_pointer(
             );
         }
     };
-    return ((*ctxt).alloc as uintptr_t).wrapping_add(off as uintptr_t)
+    return (php_zend_helpers::ptr_mut_c(ctxt).alloc as uintptr_t).wrapping_add(off as uintptr_t)
         as *mut ::core::ffi::c_void;
     }
 }

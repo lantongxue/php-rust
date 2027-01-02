@@ -2157,14 +2157,14 @@ pub fn php_mail(
     }
 }
 pub fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     let mut sendmail_path: *mut ::core::ffi::c_char = zend_ini_string_ex(
         b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Path to sendmail\0" as *const u8 as *const ::core::ffi::c_char,
         sendmail_path,

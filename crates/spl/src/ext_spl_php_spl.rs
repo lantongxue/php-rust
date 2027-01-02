@@ -2716,11 +2716,11 @@ pub fn zif_spl_object_id(
     }
 }
 pub fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut zend_string {
-    unsafe {
-    return zend_strpprintf(
+    {
+    return php_zend_helpers::c_zend_strpprintf1(
         32 as size_t,
         b"%016zx0000000000000000\0" as *const u8 as *const ::core::ffi::c_char,
-        (*obj).handle as intptr_t,
+        php_zend_helpers::ptr_mut_c(obj).handle as intptr_t,
     );
     }
 }

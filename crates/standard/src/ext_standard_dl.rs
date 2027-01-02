@@ -832,8 +832,8 @@ pub fn php_dl(
     }
 }
 pub fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
-    unsafe {
-    php_info_print_table_row(
+    {
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"Dynamic Library Support\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_DL_SUPPORT_STATUS.as_ptr(),

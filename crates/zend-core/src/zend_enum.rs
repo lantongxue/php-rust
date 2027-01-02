@@ -1528,13 +1528,13 @@ fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
     }
 }
 fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
-    unsafe {
+    {
     if zend_class_implements_interface(ce, zend_ce_serializable.get()) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn1(
             E_COMPILE_ERROR,
             b"Enum %s cannot implement the Serializable interface\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ce).name).val as *mut ::core::ffi::c_char,
         );
     }
     }
@@ -1548,16 +1548,16 @@ fn zend_implement_unit_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if crate::zend_type_core::flags_any_set((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
+    {
+    if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         return SUCCESS as ::core::ffi::c_int;
     }
-    zend_error_noreturn(
+    php_zend_helpers::c_zend_error_noreturn2(
         E_ERROR,
         b"Non-enum class %s cannot implement interface %s\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*interface).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(class_type).name).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(interface).name).val as *mut ::core::ffi::c_char,
     );
     }
 }
@@ -1565,23 +1565,23 @@ fn zend_implement_backed_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if crate::zend_type_core::flags_are_clear((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
-        zend_error_noreturn(
+    {
+    if crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
+        php_zend_helpers::c_zend_error_noreturn2(
             E_ERROR,
             b"Non-enum class %s cannot implement interface %s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
-            &raw mut (*(*interface).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(class_type).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(interface).name).val as *mut ::core::ffi::c_char,
         );
     }
-    if (*class_type).enum_backing_type == IS_UNDEF as uint32_t {
-        zend_error_noreturn(
+    if php_zend_helpers::ptr_mut_c(class_type).enum_backing_type == IS_UNDEF as uint32_t {
+        php_zend_helpers::c_zend_error_noreturn2(
             E_ERROR,
             b"Non-backed enum %s cannot implement interface %s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
-            &raw mut (*(*interface).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(class_type).name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(interface).name).val as *mut ::core::ffi::c_char,
         );
     }
     return SUCCESS as ::core::ffi::c_int;

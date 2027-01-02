@@ -5789,9 +5789,9 @@ fn zend_ast_is_short_circuited(mut ast: *const zend_ast) -> bool {
     }
 }
 fn zend_assert_not_short_circuited(mut ast: *const zend_ast) {
-    unsafe {
+    {
     if zend_ast_is_short_circuited(ast) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_COMPILE_ERROR,
             b"Cannot take reference of a nullsafe chain\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6943,23 +6943,23 @@ fn zend_verify_list_assign_target(
     mut var_ast: *mut zend_ast,
     mut array_style: zend_ast_attr,
 ) {
-    unsafe {
-    if (*var_ast).kind as ::core::ffi::c_int == ZEND_AST_ARRAY as ::core::ffi::c_int {
-        if (*var_ast).attr as ::core::ffi::c_int == ZEND_ARRAY_SYNTAX_LONG {
-            zend_error_noreturn(
+    {
+    if php_zend_helpers::ptr_mut_c(var_ast).kind as ::core::ffi::c_int == ZEND_AST_ARRAY as ::core::ffi::c_int {
+        if php_zend_helpers::ptr_mut_c(var_ast).attr as ::core::ffi::c_int == ZEND_ARRAY_SYNTAX_LONG {
+            php_zend_helpers::c_zend_error_noreturn0(
                 E_COMPILE_ERROR,
                 b"Cannot assign to array(), use [] instead\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         }
-        if array_style as ::core::ffi::c_int != (*var_ast).attr as ::core::ffi::c_int {
-            zend_error_noreturn(
+        if array_style as ::core::ffi::c_int != php_zend_helpers::ptr_mut_c(var_ast).attr as ::core::ffi::c_int {
+            php_zend_helpers::c_zend_error_noreturn0(
                 E_COMPILE_ERROR,
                 b"Cannot mix [] and list()\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
     } else if !zend_can_write_to_variable(var_ast) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_COMPILE_ERROR,
             b"Assignments can only happen to writable values\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -17155,15 +17155,15 @@ fn zend_compile_prop_group(mut ast: *mut zend_ast) {
     }
 }
 fn zend_check_trait_alias_modifiers(mut attr: uint32_t) {
-    unsafe {
+    {
     if crate::zend_type_core::flags_any_set(attr, ZEND_ACC_STATIC as uint32_t) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_COMPILE_ERROR,
             b"Cannot use \"static\" as method modifier in trait alias\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     } else if crate::zend_type_core::flags_any_set(attr, ZEND_ACC_ABSTRACT as uint32_t) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_COMPILE_ERROR,
             b"Cannot use \"abstract\" as method modifier in trait alias\0" as *const u8
                 as *const ::core::ffi::c_char,

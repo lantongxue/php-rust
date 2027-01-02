@@ -233,10 +233,10 @@ fn ps_files_path_create(
     }
 }
 fn ps_files_close(mut data: *mut ps_files) {
-    unsafe {
-    if (*data).fd != -(1 as ::core::ffi::c_int) {
-        close((*data).fd);
-        (*data).fd = -(1 as ::core::ffi::c_int);
+    {
+    if php_zend_helpers::ptr_mut_c(data).fd != -(1 as ::core::ffi::c_int) {
+        php_zend_helpers::c_close(php_zend_helpers::ptr_mut_c(data).fd);
+        php_zend_helpers::ptr_mut_c(data).fd = -(1 as ::core::ffi::c_int);
     }
     }
 }

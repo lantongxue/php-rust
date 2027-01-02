@@ -759,9 +759,9 @@ use php_zend_helpers::php_hash_bin2hex;
 
 #[inline(always)]
 fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
-    unsafe {
+    {
     if len1 > ZSTR_MAX_LEN || len2 > ZSTR_MAX_LEN.wrapping_sub(len1) {
-        zend_error_noreturn(
+        php_zend_helpers::c_zend_error_noreturn0(
             E_ERROR,
             b"Prefixing overflows the maximum allowed key length\0" as *const u8
                 as *const ::core::ffi::c_char,

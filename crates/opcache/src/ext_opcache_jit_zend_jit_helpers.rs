@@ -6292,9 +6292,9 @@ pub fn zend_throw_auto_init_in_prop_error(
     prop: *mut zend_property_info,
     type_: *const c_char,
 ) {
-    unsafe {
-    let type_str = zend_type_to_string((*prop).type_);
-    zend_type_error(
+    {
+    let type_str = zend_type_to_string(php_zend_helpers::ptr_mut_c(prop).type_);
+    php_zend_helpers::c_zend_type_error4(
         c"Cannot auto-initialize an %s inside property %s::$%s of type %s".as_ptr(),
         type_,
         help603b_prop_ce_name_val(prop),
@@ -6754,9 +6754,9 @@ pub fn zend_jit_throw_inc_ref_error(
     _ref: *mut zend_reference,
     error_prop: *mut zend_property_info,
 ) {
-    unsafe {
-    let type_str = zend_type_to_string((*error_prop).type_);
-    zend_type_error(
+    {
+    let type_str = zend_type_to_string(php_zend_helpers::ptr_mut_c(error_prop).type_);
+    php_zend_helpers::c_zend_type_error3(
         c"Cannot increment a reference held by property %s::$%s of type %s past its maximal value"
             .as_ptr(),
         help603b_prop_ce_name_val(error_prop),
@@ -6773,9 +6773,9 @@ pub fn zend_jit_throw_dec_ref_error(
     _ref: *mut zend_reference,
     error_prop: *mut zend_property_info,
 ) {
-    unsafe {
-    let type_str = zend_type_to_string((*error_prop).type_);
-    zend_type_error(
+    {
+    let type_str = zend_type_to_string(php_zend_helpers::ptr_mut_c(error_prop).type_);
+    php_zend_helpers::c_zend_type_error3(
         c"Cannot decrement a reference held by property %s::$%s of type %s past its minimal value"
             .as_ptr(),
         help603b_prop_ce_name_val(error_prop),

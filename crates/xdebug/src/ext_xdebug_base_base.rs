@@ -2220,8 +2220,8 @@ fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
 fn create_key_for_fiber(
     mut fiber: *mut zend_fiber_context,
 ) -> *mut zend_string {
-    unsafe {
-    return zend_strpprintf(
+    {
+    return php_zend_helpers::c_zend_strpprintf1(
         0 as size_t,
         b"{fiber:%0lX}\0" as *const u8 as *const ::core::ffi::c_char,
         fiber as uintptr_t,

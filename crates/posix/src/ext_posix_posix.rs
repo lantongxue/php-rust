@@ -769,9 +769,9 @@ pub static posix_globals: php_zend_helpers::SyncCell<zend_posix_globals> = php_z
     last_error: 0,
 });
 fn zm_info_posix(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     php_info_print_table_start();
-    php_info_print_table_row(
+    php_zend_helpers::c_php_info_print_table_row2(
         2 as ::core::ffi::c_int,
         b"POSIX support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
