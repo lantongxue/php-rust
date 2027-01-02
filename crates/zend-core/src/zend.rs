@@ -3075,7 +3075,7 @@ fn zend_error_va_list(
     mut format: *const ::core::ffi::c_char,
     mut args: ::core::ffi::VaList,
 ) {
-    unsafe {
+    {
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, args);
     zend_error_zstr_at(orig_type, error_filename, error_lineno, message);
     zend_string_release(message as *mut zend_string);

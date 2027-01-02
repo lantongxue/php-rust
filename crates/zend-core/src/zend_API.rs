@@ -710,14 +710,14 @@ pub const ZEND_WRONG_PROPERTY_INFO: *mut _zend_property_info =
     -(1 as ::core::ffi::c_int) as intptr_t as *mut _zend_property_info;
 #[inline(always)]
 pub fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    unsafe {
+    {
     if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
-    if crate::zend_type_core::ptr_is_absent((*object).properties.is_null()) {
+    if crate::zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
-    return (*object).properties;
+    return php_zend_helpers::ptr_mut_c(object).properties;
     }
 }
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
@@ -1593,8 +1593,8 @@ pub extern "C" fn zend_class_redeclaration_error(
     mut type_0: ::core::ffi::c_int,
     mut old_ce: *mut zend_class_entry,
 ) {
-    unsafe {
-    zend_class_redeclaration_error_ex(type_0, (*old_ce).name, old_ce);
+    {
+    zend_class_redeclaration_error_ex(type_0, php_zend_helpers::ptr_mut_c(old_ce).name, old_ce);
     }
 }
 pub fn zend_parse_arg_class(
@@ -5054,7 +5054,7 @@ pub fn zend_collect_module_handlers() {
     }
 }
 pub fn zend_startup_modules() {
-    unsafe {
+    {
     zend_hash_sort_ex(
         module_registry.as_ptr(),
         Some(
@@ -6916,7 +6916,7 @@ pub fn zend_register_internal_class_ex(
     mut class_entry: *mut zend_class_entry,
     mut parent_ce: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    unsafe {
+    {
     return zend_register_internal_class_with_flags(class_entry, parent_ce, 0 as uint32_t);
     }
 }
@@ -6974,9 +6974,9 @@ pub unsafe extern "C" fn zend_class_implements(
 pub fn zend_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    unsafe {
+    {
     if fast_registration() {
-        let existing = fast_existing_class((*orig_class_entry).name);
+        let existing = fast_existing_class(php_zend_helpers::ptr_mut_c(orig_class_entry).name);
         if !existing.is_null() {
             return existing;
         }
@@ -6987,9 +6987,9 @@ pub fn zend_register_internal_class(
 pub fn zend_register_internal_interface(
     mut orig_class_entry: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    unsafe {
+    {
     if fast_registration() {
-        let existing = fast_existing_class((*orig_class_entry).name);
+        let existing = fast_existing_class(php_zend_helpers::ptr_mut_c(orig_class_entry).name);
         if !existing.is_null() {
             return existing;
         }
@@ -8993,7 +8993,7 @@ pub extern "C" fn zend_is_callable(
     mut check_flags: uint32_t,
     mut callable_name: *mut *mut zend_string,
 ) -> bool {
-    unsafe {
+    {
     return zend_is_callable_ex(
         callable,
         ::core::ptr::null_mut::<zend_object>(),
@@ -9750,7 +9750,7 @@ pub fn zend_declare_property_ex(
     mut access_type: ::core::ffi::c_int,
     mut doc_comment: *mut zend_string,
 ) {
-    unsafe {
+    {
     if fast_registration() {
         return;
     }
@@ -10164,13 +10164,13 @@ pub fn zend_update_property_null(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    tmp.u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut tmp.u1.type_info, IS_NULL as uint32_t);
     zend_update_property(scope, object, name, name_length, &raw mut tmp);
     }
 }
@@ -10204,13 +10204,13 @@ pub fn zend_update_property_bool(
     mut name_length: size_t,
     mut value: zend_long,
 ) {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    tmp.u1.type_info = (if crate::zend_type_core::value_is_nonzero(value) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut tmp.u1.type_info, (if crate::zend_type_core::value_is_nonzero(value) { IS_TRUE } else { IS_FALSE }) as uint32_t);
     zend_update_property(scope, object, name, name_length, &raw mut tmp);
     }
 }

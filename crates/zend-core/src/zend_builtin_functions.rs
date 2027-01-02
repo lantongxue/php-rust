@@ -5944,9 +5944,9 @@ fn add_zendext_info(
     mut ext: *mut zend_extension,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut name_array: *mut zval = arg as *mut zval;
-    add_next_index_string(name_array as *mut zval, (*ext).name);
+    add_next_index_string(name_array as *mut zval, php_zend_helpers::ptr_mut_c(ext).name);
     }
 }
 pub fn zif_get_loaded_extensions(

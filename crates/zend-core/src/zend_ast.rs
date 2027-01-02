@@ -870,9 +870,9 @@ pub(crate) fn zend_ast_create_ex_2(
     mut child1: *mut zend_ast,
     mut child2: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
+    {
     let mut ast: *mut zend_ast = zend_ast_create_2(kind, child1, child2);
-    (*ast).attr = attr;
+    php_zend_helpers::ptr_mut_c(ast).attr = attr;
     return ast;
     }
 }
@@ -3447,10 +3447,10 @@ pub fn zend_ast_destroy(mut ast: *mut zend_ast) {
 }
 #[no_mangle]
 pub extern "C" fn zend_ast_ref_destroy(mut ast: *mut zend_ast_ref) {
-    unsafe {
+    {
     zend_ast_destroy(
         (ast as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize)
+            .wrapping_offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize)
             as *mut zend_ast,
     );
     _efree(ast as *mut ::core::ffi::c_void);

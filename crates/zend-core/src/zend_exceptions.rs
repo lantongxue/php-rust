@@ -1241,7 +1241,7 @@ pub fn zim_Exception___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         crate::zend_type_core::exception_clone_literal().as_ptr() as *const ::core::ffi::c_char,

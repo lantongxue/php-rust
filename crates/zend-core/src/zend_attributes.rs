@@ -2502,7 +2502,7 @@ pub fn zend_register_attribute_ce() {
     }
 }
 pub fn zend_attributes_shutdown() {
-    unsafe {
+    {
     zend_hash_destroy(internal_attributes.as_ptr());
     }
 }
