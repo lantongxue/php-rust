@@ -122,7 +122,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
 
 }
