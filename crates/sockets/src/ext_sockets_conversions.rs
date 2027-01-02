@@ -3226,7 +3226,7 @@ pub extern "C" fn to_zval_read_in6_pktinfo(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -3237,8 +3237,8 @@ pub extern "C" fn to_zval_read_in6_pktinfo(
         _zend_new_array(2 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     to_zval_read_aggregation(
         data,
         zv,
@@ -3325,7 +3325,7 @@ pub extern "C" fn to_zval_read_ucred(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if 3 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -3336,8 +3336,8 @@ pub extern "C" fn to_zval_read_ucred(
         _zend_new_array(3 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     to_zval_read_aggregation(
         data,
         zv,

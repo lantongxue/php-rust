@@ -987,10 +987,10 @@ fn spl_array_object_new(
     );
     }
 fn spl_array_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
-    unsafe {
+    {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     new_object = spl_array_object_new_ex(
-        (*old_object).ce as *mut zend_class_entry,
+        php_zend_helpers::ptr_mut_c(old_object).ce as *mut zend_class_entry,
         old_object,
         1 as ::core::ffi::c_int,
     );
@@ -3536,7 +3536,7 @@ fn spl_array_next_ex(
     mut intern: *mut spl_array_object,
     mut aht: *mut HashTable,
 ) -> zend_result {
-    unsafe {
+    {
     let mut pos_ptr: *mut uint32_t = spl_array_get_pos_ptr(aht, intern);
     zend_hash_move_forward_ex(aht, pos_ptr as *mut HashPosition);
     if spl_array_is_object(intern) {

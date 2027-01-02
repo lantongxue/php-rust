@@ -1298,12 +1298,12 @@ pub fn zm_deactivate_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*sockets_globals.as_ptr()).strerror_buf.is_null()) {
-        _efree((*sockets_globals.as_ptr()).strerror_buf as *mut ::core::ffi::c_void);
-        (*sockets_globals.as_ptr()).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(sockets_globals.as_ptr()).strerror_buf.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(sockets_globals.as_ptr()).strerror_buf as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(sockets_globals.as_ptr()).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    (*sockets_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(sockets_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     return SUCCESS;
     }
 }

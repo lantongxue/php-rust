@@ -1422,11 +1422,11 @@ fn soap_url_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*obj).handle as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(obj).handle as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
@@ -13409,14 +13409,14 @@ fn type_to_string(
     }
 }
 fn delete_argv(mut class: *mut _soap_class) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*class).argc) {
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(class).argc) {
         let mut i: uint32_t = 0 as uint32_t;
-        while i < (*class).argc {
-            zval_ptr_dtor((*class).argv.offset(i as isize) as *mut zval);
+        while i < php_zend_helpers::ptr_mut_c(class).argc {
+            zval_ptr_dtor(php_zend_helpers::ptr_mut_c(class).argv.wrapping_offset(i as isize) as *mut zval);
             i = i.wrapping_add(1);
         }
-        _efree((*class).argv as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(class).argv as *mut ::core::ffi::c_void);
     }
     }
 }

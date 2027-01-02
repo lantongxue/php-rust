@@ -565,7 +565,7 @@ pub fn zm_startup_sodium_password_hash(
 fn register_sodium_pwhash_symbols(
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     zend_register_string_constant(
         b"PASSWORD_ARGON2I\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)

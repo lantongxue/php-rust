@@ -10127,14 +10127,14 @@ pub fn encode_reset_ns() {
     }
 }
 pub fn encode_finish() {
-    unsafe {
-    (*soap_globals.as_ptr()).cur_uniq_ns = 0 as ::core::ffi::c_int;
-    (*soap_globals.as_ptr()).cur_uniq_ref = 0 as ::core::ffi::c_int;
-    (*soap_globals.as_ptr()).decode_depth = 0 as ::core::ffi::c_uint;
-    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
-        zend_hash_destroy((*soap_globals.as_ptr()).ref_map);
-        _efree((*soap_globals.as_ptr()).ref_map as *mut ::core::ffi::c_void);
-        (*soap_globals.as_ptr()).ref_map = ::core::ptr::null_mut::<HashTable>();
+    {
+    php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).cur_uniq_ns = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).cur_uniq_ref = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).decode_depth = 0 as ::core::ffi::c_uint;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).ref_map.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).ref_map);
+        _efree(php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).ref_map as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(soap_globals.as_ptr()).ref_map = ::core::ptr::null_mut::<HashTable>();
     }
     }
 }
