@@ -18,6 +18,7 @@
 use php_c2rust as _;
 
 fn main() {
+    php_c2rust::register_zend_test_provider();
     // Real php_module_startup path (see main_sapi.rs): MINIT
     // Once guards that exist for the harness's per-request
     // re-MINIT must not skip re-initialisation, and the ext

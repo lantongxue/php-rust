@@ -87,6 +87,7 @@ php-c2rust-intl = { path = "crates/intl" }
 # (547k lines) for the same build-cell reason.
 php-c2rust-date = { path = "crates/date" }
 php-c2rust-standard = { path = "crates/standard" }
+php-c2rust-zend-test = { path = "crates/zend_test" } # pure-Rust line round 219: zend_test provider (root above sapi, avoids sapi cycle)
 # Round 525: phpredis (PECL redis) in its own crate (see
 # crates/redis/src/lib.rs), opt-level 0 like the intl split.
 php-c2rust-redis = { path = "crates/redis" }

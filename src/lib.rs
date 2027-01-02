@@ -259,3 +259,13 @@ pub use php_c2rust_opcache::ext_opcache_jit_ir_gdb; // pure-Rust line: crates/op
 pub use php_c2rust_opcache::ext_opcache_jit_zend_jit_ir; // pure-Rust line: crates/opcache
 pub use php_c2rust_opcache::ext_opcache_jit_zend_jit_vm_helpers; // pure-Rust line: crates/opcache
 pub use php_c2rust_opcache::ext_opcache_jit_zend_jit_helpers; // pure-Rust line: crates/opcache
+
+/// Pure-Rust dl integration (round 219): register the statically
+/// linked zend_test module provider. Registration lives in the root
+/// crate because zend_test depends on php-sapi, so sapi cannot
+/// depend back on zend_test; every SAPI bin calls this first.
+pub fn register_zend_test_provider() {
+    php_c2rust_standard::ext_standard_dl::register_zend_test_provider(
+        zend_test::test::get_module,
+    );
+}

@@ -12,7 +12,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-unsafe extern "C" {
+extern "C" {
 }
 pub type zend_object_unset_dimension_t = php_zend_layout::NominalObjectUnsetDimension;
 pub type zval = php_zend_layout::NominalZval;
@@ -343,15 +343,15 @@ fn zend_parse_arg_number(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
     {
-        php_zend_helpers::ptr_write_c(dest, arg);
+        *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
     {
-        php_zend_helpers::ptr_write_c(dest, ::core::ptr::null_mut::<zval>());
+        *dest = ::core::ptr::null_mut::<zval>();
     } else {
         return zend_parse_arg_number_slow(arg, dest, arg_num)
     }
@@ -2054,14 +2054,14 @@ fn donc_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
-    {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    php_zend_helpers::ptr_mut_c(obj).handlers = donc_object_handlers.as_ptr();
-    let mut __z: *mut zval = ((obj as *mut _).properties_table as *mut zval)
-        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, l);
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
+    (*obj).handlers = donc_object_handlers.as_ptr();
+    let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
+        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    (*__z).value.lval = l;
+    (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
     }
 }
@@ -2312,14 +2312,14 @@ fn long_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
-    {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    php_zend_helpers::ptr_mut_c(obj).handlers = long_castable_no_operation_object_handlers.as_ptr();
-    let mut __z: *mut zval = ((obj as *mut _).properties_table as *mut zval)
-        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, l);
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
+    (*obj).handlers = long_castable_no_operation_object_handlers.as_ptr();
+    let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
+        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    (*__z).value.lval = l;
+    (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
     }
 }
@@ -2333,12 +2333,13 @@ fn long_castable_no_operation_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_LONG {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval = (&raw mut php_zend_helpers::ptr_mut(obj).properties_table as *mut zval)
             .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
-        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_ref(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_ref(_z2).u1.type_info;
         php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
         php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -2347,7 +2348,8 @@ fn long_castable_no_operation_cast_object(
         return SUCCESS;
     }
     return FAILURE;
-    }
+        }
+}
 use self::zim_DoOperationNoCast___construct as zim_LongCastableNoOperations___construct;
 static float_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -2405,12 +2407,13 @@ fn float_castable_no_operation_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_DOUBLE {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval = (&raw mut php_zend_helpers::ptr_mut(obj).properties_table as *mut zval)
             .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
-        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_ref(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_ref(_z2).u1.type_info;
         php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
         php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -2419,7 +2422,8 @@ fn float_castable_no_operation_cast_object(
         return SUCCESS;
     }
     return FAILURE;
-    }
+        }
+}
 fn zim_FloatCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2572,12 +2576,13 @@ fn numeric_castable_no_operation_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == _IS_NUMBER {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval = (&raw mut php_zend_helpers::ptr_mut(obj).properties_table as *mut zval)
             .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
-        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_ref(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_ref(_z2).u1.type_info;
         php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
         php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -2586,7 +2591,8 @@ fn numeric_castable_no_operation_cast_object(
         return SUCCESS;
     }
     return FAILURE;
-    }
+        }
+}
 fn zim_NumericCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2709,14 +2715,14 @@ fn vm_interrupt_comparable_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
-    {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    php_zend_helpers::ptr_mut_c(obj).handlers = vm_interrupt_comparable_object_handlers.as_ptr();
-    let mut __z: *mut zval = ((obj as *mut _).properties_table as *mut zval)
-        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, l);
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
+    (*obj).handlers = vm_interrupt_comparable_object_handlers.as_ptr();
+    let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
+        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    (*__z).value.lval = l;
+    (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
     }
 }
@@ -2798,10 +2804,10 @@ static dimension_handlers_no_ArrayAccess_object_handlers: php_zend_helpers::Sync
 fn dimension_handlers_no_ArrayAccess_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    {
+    unsafe {
     let mut object: *mut zend_object = zend_objects_new(ce);
     object_properties_init(object, ce);
-    php_zend_helpers::ptr_mut_c(object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
+    (*object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
     return object;
     }
 }
@@ -2810,6 +2816,7 @@ fn dimension_common_helper(
     mut offset: *mut zval,
     mut prop_access_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     php_zend_helpers::ptr_mut((&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
         .wrapping_offset(prop_access_type as isize))
         .u1
@@ -2823,15 +2830,16 @@ fn dimension_common_helper(
         let mut _z1: *mut zval = (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
             .wrapping_offset(7 as ::core::ffi::c_int as isize) as *mut zval;
         let mut _z2: *const zval = offset;
-        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
-        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_ref(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_ref(_z2).u1.type_info;
         php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
         php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(php_zend_helpers::ptr_mut(_gc).gc);
+            zend_gc_addref(&mut php_zend_helpers::ptr_mut(_gc).gc);
         }
     }
-    }
+        }
+}
 fn dimension_handlers_no_ArrayAccess_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,

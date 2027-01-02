@@ -73,10 +73,10 @@ use php_zend_helpers::sys::{__sigsetjmp, memset, strlen};
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
+pub type _zend_mm_heap = php_zend_core::zend_alloc::_zend_mm_heap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
-unsafe extern "C" {
+extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -466,7 +466,7 @@ fn zend_test_fiber_switch_to(
     } else {
         transfer.value.u1.type_info = IS_NULL as uint32_t;
     }
-    zend_fiber_switch_context(&raw mut transfer);
+    zend_fiber_switch_context(&raw mut transfer as *mut _);
     if (php_zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int))
     {
         _zend_bailout(
@@ -485,7 +485,7 @@ fn zend_test_fiber_resume(
 ) -> zend_fiber_transfer {
     unsafe {
     let mut previous: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
-    (*fiber).caller = (*executor_globals.as_ptr()).current_fiber_context;
+    (*fiber).caller = (*executor_globals.as_ptr()).current_fiber_context as *mut _;
     (*zend_test_globals.as_ptr()).active_fiber = fiber;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_switch_to(
         (*fiber).previous,
@@ -502,7 +502,7 @@ fn zend_test_fiber_suspend(
 ) -> zend_fiber_transfer {
     unsafe {
     let mut caller: *mut zend_fiber_context = (*fiber).caller;
-    (*fiber).previous = (*executor_globals.as_ptr()).current_fiber_context;
+    (*fiber).previous = (*executor_globals.as_ptr()).current_fiber_context as *mut _;
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
     return zend_test_fiber_switch_to(caller, value, false_0 != 0);
     }
@@ -550,8 +550,8 @@ fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
         (*execute_data).func = &raw const zend_pass_function as *mut zend_function;
         (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
         (*executor_globals.as_ptr()).jit_trace_num = 0 as uint32_t;
-        (*executor_globals.as_ptr()).stack_base = zend_fiber_stack_base((*fiber).context.stack);
-        (*executor_globals.as_ptr()).stack_limit = zend_fiber_stack_limit((*fiber).context.stack);
+        (*executor_globals.as_ptr()).stack_base = zend_fiber_stack_base((*fiber).context.stack as *mut _);
+        (*executor_globals.as_ptr()).stack_limit = zend_fiber_stack_limit((*fiber).context.stack as *mut _);
         (*fiber).fci.retval = &raw mut retval;
         zend_call_function(&raw mut (*fiber).fci, &raw mut (*fiber).fci_cache);
         zval_ptr_dtor(&raw mut (*fiber).result);
@@ -603,12 +603,9 @@ fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
     if php_zend_type_core::ptr_is_present((*fiber).target.is_null()) {
         let mut target: *mut zend_fiber_context = &raw mut (*(*fiber).target).context;
         zend_fiber_init_context(
-            target,
+            target as *mut _,
             zend_test_fiber_class.get() as *mut ::core::ffi::c_void,
-            Some(
-                zend_test_fiber_execute
-                   ,
-            ),
+            Some(|t: *mut _| zend_test_fiber_execute(t as *mut _)),
             (*executor_globals.as_ptr()).fiber_stack_size,
         );
         (*transfer).context = target;
@@ -962,12 +959,9 @@ fn zim__ZendTestFiber_start(
     (*fiber).fci.param_count = param_count;
     (*fiber).fci.named_params = named_params as *mut HashTable;
     zend_fiber_init_context(
-        &raw mut (*fiber).context,
+        &raw mut (*fiber).context as *mut _,
         zend_test_fiber_class.get() as *mut ::core::ffi::c_void,
-        Some(
-            zend_test_fiber_execute
-               ,
-        ),
+        Some(|t: *mut _| zend_test_fiber_execute(t as *mut _)),
         (*executor_globals.as_ptr()).fiber_stack_size,
     );
     (*fiber).previous = &raw mut (*fiber).context;
@@ -1279,7 +1273,7 @@ pub fn zend_test_fiber_init() {
            ,
     );
     php_zend_helpers::ptr_mut(zend_test_fiber_class.get()).default_object_handlers = zend_test_fiber_handlers.as_ptr();
-    zend_test_fiber_handlers.set(std_object_handlers);
+    zend_test_fiber_handlers.set(*std_object_handlers);
     php_zend_helpers::ptr_mut(zend_test_fiber_handlers.as_ptr()).dtor_obj = Some(
         zend_test_fiber_object_destroy,
     );

@@ -28,7 +28,7 @@ use crate::test::zend_test_globals;
 use php_zend_helpers::sys::{printf};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
+pub type _zend_mm_heap = php_zend_core::zend_alloc::_zend_mm_heap;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 pub type size_t = usize;

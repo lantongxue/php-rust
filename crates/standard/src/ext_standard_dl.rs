@@ -504,6 +504,34 @@ pub static DL_TEST_PROVIDER: php_zend_helpers::SyncCell<Option<fn() -> *mut zend
 pub fn register_dl_test_provider(f: fn() -> *mut zend_module_entry) {
     DL_TEST_PROVIDER.set(Some(f));
 }
+pub static ZEND_TEST_PROVIDER: php_zend_helpers::SyncCell<Option<fn() -> *mut zend_module_entry>> =
+    php_zend_helpers::SyncCell::new(None);
+pub fn register_zend_test_provider(f: fn() -> *mut zend_module_entry) {
+    ZEND_TEST_PROVIDER.set(Some(f));
+}
+pub fn php_dl_provider_name(filename: *const ::core::ffi::c_char) -> Option<&'static [u8]> {
+    unsafe {
+        let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
+        let base = match raw.iter().rposition(|b| *b == b'/') {
+            Some(i) => &raw[i + 1..],
+            None => raw,
+        };
+        let mut name: &[u8] = base;
+        for suffix in [&b".so"[..], &b".dll"[..]] {
+            if name.ends_with(suffix) {
+                name = &name[..name.len() - suffix.len()];
+            }
+        }
+        if name.starts_with(b"php_") {
+            name = &name[4..];
+        }
+        match name {
+            b"dl_test" => Some(b"dl_test"),
+            b"zend_test" => Some(b"zend_test"),
+            _ => None,
+        }
+    }
+}
 pub fn php_dl_is_dl_test(filename: *const ::core::ffi::c_char) -> bool {
     unsafe {
         let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
@@ -603,10 +631,18 @@ pub extern "C" fn php_load_extension(
         _efree(libpath as *mut ::core::ffi::c_void);
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_dl_is_dl_test(filename) {
-        if let Some(provider) = DL_TEST_PROVIDER.get() {
-            module_entry = provider();
+    match php_dl_provider_name(filename) {
+        Some(b"dl_test") => {
+            if let Some(provider) = DL_TEST_PROVIDER.get() {
+                module_entry = provider();
+            }
         }
+        Some(b"zend_test") => {
+            if let Some(provider) = ZEND_TEST_PROVIDER.get() {
+                module_entry = provider();
+            }
+        }
+        _ => {}
     }
     if module_entry.is_null() {
     handle = php_load_shlib(libpath, &raw mut err1);

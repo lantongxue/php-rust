@@ -125,8 +125,6 @@ use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_optimizer::zend_optimizer_register_pass;
 use php_zend_core::zend_object_handlers::zend_std_get_method;
 use php_zend_core::zend_object_handlers::zend_std_get_static_method;
-use php_zend_core::zend_va_list::as_va_list;
-use php_zend_core::zend_va_list::from_va_list;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::OnUpdateStr;
@@ -245,11 +243,11 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
+pub type _zend_mm_heap = php_zend_core::zend_alloc::_zend_mm_heap;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
-unsafe extern "C" {
+extern "C" {
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -1243,16 +1241,20 @@ fn pass1(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     {
     php_printf(b"pass1\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
     }
 }
 fn pass2(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     {
     php_printf(b"pass2\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
     }
 }
 fn zif_zend_test_deprecated(
@@ -4793,7 +4795,7 @@ fn zif_zend_test_zend_call_stack_get(
     (*return_value).u1.type_info = IS_NULL as uint32_t;
     }
 }
-pub static zend_call_stack_use_all_fun: php_zend_helpers::SyncStatic<php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, zend_long>> = php_zend_helpers::SyncStatic(None);
+pub static zend_call_stack_use_all_fun: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, zend_long>> = php_zend_helpers::SyncCell::new(None);
 fn zend_call_stack_use_all(
     mut limit: *mut ::core::ffi::c_void,
 ) -> zend_long {
@@ -4801,7 +4803,7 @@ fn zend_call_stack_use_all(
         return 1 as zend_long;
     }
     return 1 as zend_long
-        + zend_call_stack_use_all_fun.expect("non-null function pointer")(limit);
+        + zend_call_stack_use_all_fun.get().expect("non-null function pointer")(limit);
     }
 fn zif_zend_test_zend_call_stack_use_all(
     mut execute_data: *mut zend_execute_data,
@@ -4822,7 +4824,7 @@ fn zif_zend_test_zend_call_stack_use_all(
         return;
     }
     ::core::ptr::write_volatile(
-        &mut *zend_call_stack_use_all_fun
+        &mut *zend_call_stack_use_all_fun.as_ptr()
             as *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, zend_long>,
         Some(
             zend_call_stack_use_all
@@ -5049,7 +5051,7 @@ fn zif_zend_test_uri_parser(
         }
         return;
     }
-    let mut parser: *const php_uri_parser = php_uri_get_parser(parser_name);
+    let mut parser: *const php_uri_parser = php_uri_get_parser(parser_name) as *const _;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         zend_argument_value_error(
             1 as uint32_t,
@@ -5507,10 +5509,12 @@ fn zif_zend_test_raise_and_throw(
     }
 }
 fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
+    unsafe {
     return php_zend_type_core::ptr_is_present(execute_data.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(execute_data).func.is_null())
         && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(execute_data).opline.is_null());
-    }
+        }
+}
 pub fn zend_test_custom_malloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -6084,10 +6088,10 @@ fn zend_test_reset_track_vars(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) {
-    {
+    unsafe {
     zend_is_auto_global_str(name, name_len);
-    let mut zv: *mut zval = ((core_globals.as_ptr() as *mut _).http_globals as *mut zval)
-        .wrapping_offset(track_vars as isize) as *mut zval;
+    let mut zv: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
+        .offset(track_vars as isize) as *mut zval;
     zval_ptr_dtor_nogc(zv as *mut zval);
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6099,8 +6103,8 @@ fn zend_test_reset_track_vars(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = zv;
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
-    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
+    (*__z).value.arr = __arr as *mut zend_array;
+    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
 }
 fn zend_test_publish_track_vars(
@@ -6124,7 +6128,7 @@ fn zend_test_read_post(
     mut buffer: *mut ::core::ffi::c_char,
     mut count_bytes: size_t,
 ) -> size_t {
-    {
+    unsafe {
     let mut read_bytes: ssize_t = _php_stream_read(
         zend_test_post_stream.get(),
         buffer,
@@ -6516,10 +6520,10 @@ fn zif_zend_test_set_local_var(
 fn zend_test_class_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(class_type);
     object_properties_init(obj, class_type);
-    php_zend_helpers::ptr_mut_c(obj).handlers = zend_test_class_handlers.as_ptr();
+    (*obj).handlers = zend_test_class_handlers.as_ptr();
     return obj;
     }
 }
@@ -8041,7 +8045,7 @@ fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
     old_zend_execute_ex.get().expect("non-null function pointer")(execute_data);
     }
 fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
-    {
+    unsafe {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Throwing resource destructor called\0" as *const u8
@@ -8254,7 +8258,7 @@ fn register_ZendTestClass_dnf_property(mut ce: *mut zend_class_entry) {
     );
     }
 }
-static arginfo_zend_test_internal_dnf_arguments: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic({
+static arginfo_zend_test_internal_dnf_arguments: php_zend_helpers::SyncCell<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncCell::new({
     [
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
@@ -8357,7 +8361,7 @@ fn zend_test_internal_dnf_arguments(
                 != 0;
     if !type_matches {
         let mut ty: *mut zend_string = zend_type_to_string(
-            arginfo_zend_test_internal_dnf_arguments[1 as ::core::ffi::c_int as usize]
+            (*arginfo_zend_test_internal_dnf_arguments.as_ptr())[1 as ::core::ffi::c_int as usize]
                 .type_0,
         );
         zend_argument_type_error(
@@ -8385,7 +8389,7 @@ static dynamic_function_entries: php_zend_helpers::SyncStatic<[zend_function_ent
                 zend_test_internal_dnf_arguments
                    ,
             ),
-            arg_info: &raw const arginfo_zend_test_internal_dnf_arguments.0
+            arg_info: arginfo_zend_test_internal_dnf_arguments.as_ptr() as *const _
                 as *mut zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -8410,9 +8414,9 @@ static dynamic_function_entries: php_zend_helpers::SyncStatic<[zend_function_ent
 fn register_dynamic_function_entries(
     mut module_type: ::core::ffi::c_int,
 ) {
-    {
-    arginfo_zend_test_internal_dnf_arguments[0 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
-    arginfo_zend_test_internal_dnf_arguments[1 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
+    unsafe {
+    (*arginfo_zend_test_internal_dnf_arguments.as_ptr())[0 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
+    (*arginfo_zend_test_internal_dnf_arguments.as_ptr())[1 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
     zend_register_functions(
         ::core::ptr::null_mut::<zend_class_entry>(),
         &raw const dynamic_function_entries as *const zend_function_entry,
@@ -8688,7 +8692,7 @@ pub fn zm_activate_zend_test(
     _zend_hash_init(
         (*zend_test_globals.as_ptr()).global_weakmap,
         8 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(|p: *mut zval| zval_ptr_dtor(p)),
         false,
     );
     (*zend_test_globals.as_ptr()).observer_nesting_depth = 0 as ::core::ffi::c_int;
@@ -9149,14 +9153,14 @@ fn zend_add_property_attribute(
     mut name: *mut zend_string,
     mut argc: uint32_t,
 ) -> *mut zend_attribute {
-    {
-    let mut flags: uint32_t = (if php_zend_helpers::ptr_mut_c(ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
+    unsafe {
+    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
         ZEND_ATTRIBUTE_PERSISTENT
     } else {
         0 as ::core::ffi::c_int
     }) as uint32_t;
     return zend_add_attribute(
-        (info as *mut _).attributes,
+        &raw mut (*info).attributes,
         name,
         argc,
         flags,
@@ -9173,7 +9177,7 @@ pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_FILES: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline(always)]
 fn zend_weakrefs_hash_destroy(mut ht: *mut HashTable) {
-    {
+    unsafe {
     zend_weakrefs_hash_clean(ht);
     zend_hash_destroy(ht);
     }

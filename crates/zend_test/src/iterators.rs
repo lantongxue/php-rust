@@ -8,7 +8,7 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-unsafe extern "C" {
+extern "C" {
 }
 pub type zval = php_zend_layout::NominalZval;
 pub type _zval_struct = php_zend_layout::NominalZval;

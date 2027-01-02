@@ -281,6 +281,7 @@ impl Scan {
 }
 
 fn main() -> ExitCode {
+    php_c2rust::register_zend_test_provider();
     let rc = main_inner();
     // Round 549: shared-module MSHUTDOWN at process exit
     // (C php_module_shutdown), after output printing.
