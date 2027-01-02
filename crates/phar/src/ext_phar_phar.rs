@@ -1948,14 +1948,14 @@ pub fn phar_parse_metadata_lazy(
     mut zip_metadata_len: uint32_t,
     mut persistent: bool,
 ) {
-    unsafe {
+    {
     phar_metadata_tracker_free(tracker, persistent);
     if php_zend_type_core::value_is_nonzero(zip_metadata_len) {
-        (*tracker).str_0 = zend_string_init(
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(tracker).str_0, zend_string_init(
             buffer,
             zip_metadata_len as size_t,
             persistent,
-        ) as *mut zend_string;
+        ) as *mut zend_string);
     }
     }
 }

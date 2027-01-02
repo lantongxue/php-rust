@@ -313,7 +313,7 @@ pub fn add_assoc_string(
     key: *const ::core::ffi::c_char,
     str_: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     let klen = libc_strlen(key);
     let slen = libc_strlen(str_);
     add_assoc_str_ex(arg, key, klen, zend_string_init(str_, slen, false));

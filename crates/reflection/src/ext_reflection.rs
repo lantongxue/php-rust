@@ -4387,7 +4387,7 @@ fn reflection_property_factory_str(
     mut prop: *mut zend_property_info,
     mut object: *mut zval,
 ) {
-    unsafe {
+    {
     let mut name: *mut zend_string =
         zend_string_init(name_str, name_len, false) as *mut zend_string;
     reflection_property_factory(ce, name, prop, object);
