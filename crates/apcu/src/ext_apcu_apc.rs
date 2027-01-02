@@ -477,7 +477,7 @@ pub fn apc_get_serializers() -> *mut apc_serializer_t {
 pub fn apc_find_serializer(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut apc_serializer_t {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_int = 0;
     let mut serializer: *mut apc_serializer_t = ::core::ptr::null_mut::<
         apc_serializer_t,
@@ -485,9 +485,9 @@ pub fn apc_find_serializer(
     i = 0 as ::core::ffi::c_int;
     while i < APC_MAX_SERIALIZERS {
         serializer = (apc_serializers.as_ptr() as *mut apc_serializer_t)
-            .offset(i as isize) as *mut apc_serializer_t;
-        if php_zend_type_core::ptr_is_present((*serializer).name.is_null())
-            && strcmp((*serializer).name, name) == 0 as ::core::ffi::c_int
+            .wrapping_offset(i as isize) as *mut apc_serializer_t;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(serializer).name.is_null())
+            && php_zend_helpers::c_strcmp(php_zend_helpers::ptr_mut_c(serializer).name, name) == 0 as ::core::ffi::c_int
         {
             return serializer;
         }

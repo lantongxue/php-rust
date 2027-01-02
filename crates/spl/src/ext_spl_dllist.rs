@@ -2641,58 +2641,58 @@ pub fn zm_startup_spl_dllist(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     spl_ce_SplDoublyLinkedList.set(register_class_SplDoublyLinkedList(
         zend_ce_iterator.get(),
         zend_ce_countable.get(),
         zend_ce_arrayaccess.get(),
         zend_ce_serializable.get(),
     ));
-    (*spl_ce_SplDoublyLinkedList.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplDoublyLinkedList.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,
     )
        ;
-    (*spl_ce_SplDoublyLinkedList.get()).default_object_handlers =
+    php_zend_helpers::ptr_mut_c(spl_ce_SplDoublyLinkedList.get()).default_object_handlers =
         spl_handler_SplDoublyLinkedList.as_ptr();
-    (*spl_ce_SplDoublyLinkedList.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplDoublyLinkedList.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )
        ;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         spl_handler_SplDoublyLinkedList.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*spl_handler_SplDoublyLinkedList.as_ptr()).offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*spl_handler_SplDoublyLinkedList.as_ptr()).clone_obj =
+    php_zend_helpers::ptr_mut_c(spl_handler_SplDoublyLinkedList.as_ptr()).offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(spl_handler_SplDoublyLinkedList.as_ptr()).clone_obj =
         Some(spl_dllist_object_clone);
-    (*spl_handler_SplDoublyLinkedList.as_ptr()).count_elements = Some(
+    php_zend_helpers::ptr_mut_c(spl_handler_SplDoublyLinkedList.as_ptr()).count_elements = Some(
         spl_dllist_object_count_elements
            ,
     );
-    (*spl_handler_SplDoublyLinkedList.as_ptr()).get_gc = Some(
+    php_zend_helpers::ptr_mut_c(spl_handler_SplDoublyLinkedList.as_ptr()).get_gc = Some(
         spl_dllist_object_get_gc
            ,
     );
-    (*spl_handler_SplDoublyLinkedList.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(spl_handler_SplDoublyLinkedList.as_ptr()).free_obj =
         Some(spl_dllist_object_free_storage);
     spl_ce_SplQueue.set(register_class_SplQueue(spl_ce_SplDoublyLinkedList.get()));
-    (*spl_ce_SplQueue.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplQueue.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,
     )
        ;
-    (*spl_ce_SplQueue.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplQueue.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )
        ;
     spl_ce_SplStack.set(register_class_SplStack(spl_ce_SplDoublyLinkedList.get()));
-    (*spl_ce_SplStack.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplStack.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,
     )
        ;
-    (*spl_ce_SplStack.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplStack.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )

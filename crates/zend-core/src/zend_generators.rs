@@ -2690,33 +2690,33 @@ fn zend_generator_get_iterator(
     }
 }
 pub fn zend_register_generator_ce() {
-    unsafe {
+    {
     zend_ce_generator.set(register_class_Generator(zend_ce_iterator.get()));
-    (*zend_ce_generator.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(zend_ce_generator.get()).c2rust_unnamed_0.create_object = Some(
         zend_generator_create,
     )
        ;
-    (*zend_ce_generator.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(zend_ce_generator.get()).get_iterator = Some(
         zend_generator_get_iterator
            ,
     )
        ;
-    (*zend_ce_generator.get()).default_object_handlers = zend_generator_handlers.as_ptr();
-    memcpy(
+    php_zend_helpers::ptr_mut_c(zend_ce_generator.get()).default_object_handlers = zend_generator_handlers.as_ptr();
+    php_zend_helpers::c_memcpy(
         zend_generator_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*zend_generator_handlers.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(zend_generator_handlers.as_ptr()).free_obj =
         Some(zend_generator_free_storage);
-    (*zend_generator_handlers.as_ptr()).dtor_obj =
+    php_zend_helpers::ptr_mut_c(zend_generator_handlers.as_ptr()).dtor_obj =
         Some(zend_generator_dtor_storage);
-    (*zend_generator_handlers.as_ptr()).get_gc = Some(
+    php_zend_helpers::ptr_mut_c(zend_generator_handlers.as_ptr()).get_gc = Some(
         zend_generator_get_gc
            ,
     );
-    (*zend_generator_handlers.as_ptr()).clone_obj = None;
-    (*zend_generator_handlers.as_ptr()).get_constructor = Some(
+    php_zend_helpers::ptr_mut_c(zend_generator_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(zend_generator_handlers.as_ptr()).get_constructor = Some(
         zend_generator_get_constructor
            ,
     );

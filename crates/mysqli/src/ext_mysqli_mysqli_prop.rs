@@ -817,14 +817,14 @@ fn link_client_info_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
+    {
     let mut _s: *const ::core::ffi::c_char =
         b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+        zend_string_init(_s, php_zend_helpers::c_strlen(_s), false) as *mut zend_string;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     return SUCCESS;
     }
 }
@@ -843,16 +843,16 @@ fn link_connect_error_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*mysqli_globals.as_ptr()).error_msg.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = (*mysqli_globals.as_ptr()).error_msg;
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).error_msg.is_null()) {
+        let mut _s: *const ::core::ffi::c_char = php_zend_helpers::ptr_mut_c(mysqli_globals.as_ptr()).error_msg;
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
-        (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+            zend_string_init(_s, php_zend_helpers::c_strlen(_s), false) as *mut zend_string;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     } else {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, IS_NULL as uint32_t);
     }
     return SUCCESS;
     }

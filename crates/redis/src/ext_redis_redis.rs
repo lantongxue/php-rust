@@ -2130,17 +2130,17 @@ fn redis_random_hex_bytes(
     }
 }
 fn redis_init_object_handlers() {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         redis_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*redis_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*redis_object_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(redis_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(redis_object_handlers.as_ptr()).free_obj = Some(
         free_redis_object,
     );
-    (*redis_object_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(redis_object_handlers.as_ptr()).clone_obj = None;
     }
 }
 static redis_bless_scan_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
@@ -2479,28 +2479,28 @@ fn redis_bless_scan_get_gc(
     return php_zend_helpers::ptr_mut(object).properties;
     }
 fn redis_bless_scan_register() {
-    unsafe {
+    {
     redis_bless_scan_ce.set(register_class_RedisBlessScanIterator(zend_ce_iterator.get()));
     redis_class_deny_serialization(redis_bless_scan_ce.get());
-    (*redis_bless_scan_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(redis_bless_scan_ce.get()).c2rust_unnamed_0.create_object = Some(
         redis_bless_scan_create
            ,
     );
-    memcpy(
+    php_zend_helpers::c_memcpy(
         redis_bless_scan_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*redis_bless_scan_handlers.as_ptr()).offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*redis_bless_scan_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(redis_bless_scan_handlers.as_ptr()).offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(redis_bless_scan_handlers.as_ptr()).free_obj = Some(
         redis_bless_scan_free,
     );
-    (*redis_bless_scan_handlers.as_ptr()).clone_obj = None;
-    (*redis_bless_scan_handlers.as_ptr()).get_constructor = Some(
+    php_zend_helpers::ptr_mut_c(redis_bless_scan_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(redis_bless_scan_handlers.as_ptr()).get_constructor = Some(
         redis_bless_scan_get_constructor
            ,
     );
-    (*redis_bless_scan_handlers.as_ptr()).get_gc = Some(
+    php_zend_helpers::ptr_mut_c(redis_bless_scan_handlers.as_ptr()).get_gc = Some(
         redis_bless_scan_get_gc
            ,
     );

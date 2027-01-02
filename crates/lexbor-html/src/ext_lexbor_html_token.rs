@@ -375,25 +375,25 @@ pub extern "C" fn lxb_html_token_data_split_ws_begin(
     mut token: *mut lxb_html_token_t,
     mut ws_token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
-    unsafe {
-    *ws_token = *token;
+    {
+    php_zend_helpers::ptr_write_c(ws_token, php_zend_helpers::ptr_read(token));
     let mut status: lxb_status_t = lxb_html_token_data_skip_ws_begin(token);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if (*token).text_start == (*token).text_end {
+    if php_zend_helpers::ptr_mut_c(token).text_start == php_zend_helpers::ptr_mut_c(token).text_end {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    if (*token).text_start == (*ws_token).text_start {
-        memset(
+    if php_zend_helpers::ptr_mut_c(token).text_start == php_zend_helpers::ptr_mut_c(ws_token).text_start {
+        php_zend_helpers::c_memset(
             ws_token as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<lxb_html_token_t>() as size_t,
         );
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    (*ws_token).end = (*token).begin;
-    (*ws_token).text_end = (*token).text_start;
+    php_zend_helpers::ptr_mut_c(ws_token).end = php_zend_helpers::ptr_mut_c(token).begin;
+    php_zend_helpers::ptr_mut_c(ws_token).text_end = php_zend_helpers::ptr_mut_c(token).text_start;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }

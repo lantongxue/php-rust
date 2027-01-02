@@ -5128,12 +5128,12 @@ fn accelerator_remove_cb(
     mut element1: *mut zend_extension,
     mut element2: *mut zend_extension,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if strcmp((*element1).name, ACCELERATOR_PRODUCT_NAME.as_ptr()) == 0 {
-        (*element1).startup = None;
-        (*element1).activate = None;
-        (*element1).deactivate = None;
-        (*element1).op_array_handler = None;
+    {
+    if php_zend_helpers::c_strcmp(php_zend_helpers::ptr_mut_c(element1).name, ACCELERATOR_PRODUCT_NAME.as_ptr()) == 0 {
+        php_zend_helpers::ptr_mut_c(element1).startup = None;
+        php_zend_helpers::ptr_mut_c(element1).activate = None;
+        php_zend_helpers::ptr_mut_c(element1).deactivate = None;
+        php_zend_helpers::ptr_mut_c(element1).op_array_handler = None;
     }
     return 0 as ::core::ffi::c_int;
     }

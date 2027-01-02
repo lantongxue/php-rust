@@ -531,10 +531,10 @@ pub fn zm_startup_sodium_password_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut argon2i: *mut zend_string = zend_string_init(
         b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"argon2i\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"argon2i\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
     if !php_password_algo_find(argon2i).is_null() {

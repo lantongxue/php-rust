@@ -2621,11 +2621,11 @@ fn php_add_var_hash(
 }
 #[inline]
 fn php_var_serialize_long(mut buf: *mut smart_str, mut val: zend_long) {
-    unsafe {
+    {
     // pure-Rust line: i:<digits>; formatting in forbid var_core.
     let (out, out_len) = crate::var_core::serialize_long(val);
     let mut res: *mut ::core::ffi::c_char = smart_str_extend(buf, out_len as size_t);
-    memcpy(
+    php_zend_helpers::c_memcpy(
         res as *mut ::core::ffi::c_void,
         out.as_ptr() as *const ::core::ffi::c_void,
         out_len as size_t,

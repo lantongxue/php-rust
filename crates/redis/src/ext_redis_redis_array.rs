@@ -675,17 +675,17 @@ pub fn free_redis_array_object(mut object: *mut zend_object) {
     }
 }
 fn redis_array_init_object_handlers() {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         redis_array_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*redis_array_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*redis_array_object_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(redis_array_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(redis_array_object_handlers.as_ptr()).free_obj = Some(
         free_redis_array_object,
     );
-    (*redis_array_object_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(redis_array_object_handlers.as_ptr()).clone_obj = None;
     }
 }
 pub fn create_redis_array_object(

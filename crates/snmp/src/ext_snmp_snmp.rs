@@ -6412,7 +6412,7 @@ fn php_snmp_read_info(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6428,35 +6428,35 @@ fn php_snmp_read_info(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = retval;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if php_zend_type_core::ptr_is_absent((*snmp_object).session.is_null()) {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(snmp_object).session.is_null()) {
         return SUCCESS as ::core::ffi::c_int;
     }
     let mut __z_0: *mut zval = &raw mut val;
     let mut __s: *mut zend_string = zend_string_init(
-        (*(*snmp_object).session).peername,
-        strlen((*(*snmp_object).session).peername),
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(snmp_object).session).peername,
+        php_zend_helpers::c_strlen(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(snmp_object).session).peername),
         false,
     ) as *mut zend_string;
-    (*__z_0).value.str_0 = __s as *mut zend_string;
-    (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_0).u1.type_info, IS_STRING_EX as uint32_t);
     add_assoc_zval(
         retval,
         b"hostname\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut val,
     );
     let mut __z_1: *mut zval = &raw mut val;
-    (*__z_1).value.lval = (*(*snmp_object).session).timeout as zend_long;
-    (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_1).value.lval, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(snmp_object).session).timeout as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_1).u1.type_info, IS_LONG as uint32_t);
     add_assoc_zval(
         retval,
         b"timeout\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut val,
     );
     let mut __z_2: *mut zval = &raw mut val;
-    (*__z_2).value.lval = (*(*snmp_object).session).retries as zend_long;
-    (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_2).value.lval, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(snmp_object).session).retries as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z_2).u1.type_info, IS_LONG as uint32_t);
     add_assoc_zval(
         retval,
         b"retries\0" as *const u8 as *const ::core::ffi::c_char,

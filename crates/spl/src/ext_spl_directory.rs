@@ -6309,45 +6309,45 @@ pub fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     spl_ce_SplFileInfo.set(register_class_SplFileInfo(zend_ce_stringable.get()));
-    (*spl_ce_SplFileInfo.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplFileInfo.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
-    (*spl_ce_SplFileInfo.get()).default_object_handlers = spl_filesystem_object_handlers.as_ptr();
-    memcpy(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplFileInfo.get()).default_object_handlers = spl_filesystem_object_handlers.as_ptr();
+    php_zend_helpers::c_memcpy(
         spl_filesystem_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*spl_filesystem_object_handlers.as_ptr()).offset = 4224 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*spl_filesystem_object_handlers.as_ptr()).clone_obj = Some(
+    php_zend_helpers::ptr_mut_c(spl_filesystem_object_handlers.as_ptr()).offset = 4224 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(spl_filesystem_object_handlers.as_ptr()).clone_obj = Some(
         spl_filesystem_object_clone,
     );
-    (*spl_filesystem_object_handlers.as_ptr()).dtor_obj =
+    php_zend_helpers::ptr_mut_c(spl_filesystem_object_handlers.as_ptr()).dtor_obj =
         Some(spl_filesystem_object_destroy_object);
-    (*spl_filesystem_object_handlers.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(spl_filesystem_object_handlers.as_ptr()).free_obj =
         Some(spl_filesystem_object_free_storage);
     spl_ce_DirectoryIterator.set(register_class_DirectoryIterator(spl_ce_SplFileInfo.get(), spl_ce_SeekableIterator.get()));
-    (*spl_ce_DirectoryIterator.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_DirectoryIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
-    (*spl_ce_DirectoryIterator.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_DirectoryIterator.get()).get_iterator = Some(
         spl_filesystem_dir_get_iterator
            ,
     )
        ;
     spl_ce_FilesystemIterator.set(register_class_FilesystemIterator(spl_ce_DirectoryIterator.get()));
-    (*spl_ce_FilesystemIterator.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_FilesystemIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
-    (*spl_ce_FilesystemIterator.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_FilesystemIterator.get()).get_iterator = Some(
         spl_filesystem_tree_get_iterator
            ,
     )
@@ -6356,43 +6356,43 @@ pub fn zm_startup_spl_directory(
         spl_ce_FilesystemIterator.get(),
         spl_ce_RecursiveIterator.get(),
     ));
-    (*spl_ce_RecursiveDirectoryIterator.get())
+    php_zend_helpers::ptr_mut_c(spl_ce_RecursiveDirectoryIterator.get())
         .c2rust_unnamed_0
         .create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         spl_filesystem_object_check_handlers.as_ptr() as *mut ::core::ffi::c_void,
         spl_filesystem_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*spl_filesystem_object_check_handlers.as_ptr()).clone_obj = None;
-    (*spl_filesystem_object_check_handlers.as_ptr()).get_method = Some(
+    php_zend_helpers::ptr_mut_c(spl_filesystem_object_check_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(spl_filesystem_object_check_handlers.as_ptr()).get_method = Some(
         spl_filesystem_object_get_method_check
            ,
     );
     spl_ce_GlobIterator.set(register_class_GlobIterator(spl_ce_FilesystemIterator.get(), zend_ce_countable.get()));
-    (*spl_ce_GlobIterator.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_GlobIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
-    (*spl_ce_GlobIterator.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(spl_ce_GlobIterator.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
     spl_ce_SplFileObject.set(register_class_SplFileObject(
         spl_ce_SplFileInfo.get(),
         spl_ce_RecursiveIterator.get(),
         spl_ce_SeekableIterator.get(),
     ));
-    (*spl_ce_SplFileObject.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
-    (*spl_ce_SplFileObject.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplFileObject.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(spl_ce_SplFileObject.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )
        ;
     spl_ce_SplTempFileObject.set(register_class_SplTempFileObject(spl_ce_SplFileObject.get()));
-    (*spl_ce_SplTempFileObject.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplTempFileObject.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,
     )

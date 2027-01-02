@@ -222,13 +222,13 @@ fn driver_client_info_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
+    {
     let mut _s: *const ::core::ffi::c_char = mysqlnd_get_client_info() as *mut ::core::ffi::c_char;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+        zend_string_init(_s, php_zend_helpers::c_strlen(_s), false) as *mut zend_string;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     return SUCCESS;
     }
 }

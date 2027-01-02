@@ -6609,34 +6609,34 @@ pub extern "C" fn append_user_shutdown_function(
 pub fn php_get_highlight_struct(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {
-    unsafe {
-    (*syntax_highlighter_ini).highlight_comment = zend_ini_string_ex(
+    {
+    php_zend_helpers::ptr_mut_c(syntax_highlighter_ini).highlight_comment = zend_ini_string_ex(
         b"highlight.comment\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"highlight.comment\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"highlight.comment\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
-    (*syntax_highlighter_ini).highlight_default = zend_ini_string_ex(
+    php_zend_helpers::ptr_mut_c(syntax_highlighter_ini).highlight_default = zend_ini_string_ex(
         b"highlight.default\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"highlight.default\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"highlight.default\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
-    (*syntax_highlighter_ini).highlight_html = zend_ini_string_ex(
+    php_zend_helpers::ptr_mut_c(syntax_highlighter_ini).highlight_html = zend_ini_string_ex(
         b"highlight.html\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"highlight.html\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"highlight.html\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
-    (*syntax_highlighter_ini).highlight_keyword = zend_ini_string_ex(
+    php_zend_helpers::ptr_mut_c(syntax_highlighter_ini).highlight_keyword = zend_ini_string_ex(
         b"highlight.keyword\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"highlight.keyword\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"highlight.keyword\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
-    (*syntax_highlighter_ini).highlight_string = zend_ini_string_ex(
+    php_zend_helpers::ptr_mut_c(syntax_highlighter_ini).highlight_string = zend_ini_string_ex(
         b"highlight.string\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"highlight.string\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"highlight.string\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );

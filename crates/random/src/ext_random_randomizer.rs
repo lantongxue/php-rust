@@ -420,25 +420,25 @@ fn randomizer_common_init(
     mut randomizer: *mut php_random_randomizer,
     mut engine_object: *mut zend_object,
 ) {
-    unsafe {
-    if (*(*engine_object).ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
+    {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(engine_object).ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         let mut engine: *mut php_random_engine = php_random_engine_from_obj(engine_object);
-        (*randomizer).engine = (*engine).engine;
+        php_zend_helpers::ptr_mut_c(randomizer).engine = php_zend_helpers::ptr_mut_c(engine).engine;
     } else {
         let mut state: *mut php_random_status_state_user =
             php_random_status_alloc(&raw const php_random_algo_user, false_0 != 0)
                 as *mut php_random_status_state_user;
-        (*randomizer).engine = _php_random_algo_with_state {
+        php_zend_helpers::ptr_mut_c(randomizer).engine = _php_random_algo_with_state {
             algo: &raw const php_random_algo_user,
             state: state as *mut ::core::ffi::c_void,
         };
-        (*state).object = engine_object;
-        (*state).generate_method = zend_hash_str_find_ptr(
-            &raw mut (*(*engine_object).ce).function_table,
+        php_zend_helpers::ptr_mut_c(state).object = engine_object;
+        php_zend_helpers::ptr_mut_c(state).generate_method = zend_hash_str_find_ptr(
+            &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(engine_object).ce).function_table,
             b"generate\0" as *const u8 as *const ::core::ffi::c_char,
-            strlen(b"generate\0" as *const u8 as *const ::core::ffi::c_char),
+            php_zend_helpers::c_strlen(b"generate\0" as *const u8 as *const ::core::ffi::c_char),
         ) as *mut zend_function;
-        (*randomizer).is_userland_algo = true_0 != 0;
+        php_zend_helpers::ptr_mut_c(randomizer).is_userland_algo = true_0 != 0;
     };
     }
 }

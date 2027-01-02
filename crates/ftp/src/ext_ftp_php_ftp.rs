@@ -920,26 +920,26 @@ pub fn zm_startup_ftp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_ftp_ce.set(register_class_FTP_Connection());
-    (*php_ftp_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(php_ftp_ce.get()).c2rust_unnamed_0.create_object = Some(
         ftp_object_create
            ,
     );
-    memcpy(
+    php_zend_helpers::c_memcpy(
         ftp_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*ftp_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*ftp_object_handlers.as_ptr()).get_constructor = Some(
+    php_zend_helpers::ptr_mut_c(ftp_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(ftp_object_handlers.as_ptr()).get_constructor = Some(
         ftp_object_get_constructor
            ,
     );
-    (*ftp_object_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(ftp_object_handlers.as_ptr()).free_obj = Some(
         ftp_object_destroy,
     );
-    (*ftp_object_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(ftp_object_handlers.as_ptr()).clone_obj = None;
     register_ftp_symbols(module_number);
     return SUCCESS;
     }

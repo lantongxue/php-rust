@@ -361,14 +361,14 @@ pub fn zend_signal(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
 ) {
-    unsafe {
+    {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 { sa_handler: None },
         sa_mask: __sigset_t { __val: [0; 16] },
         sa_flags: 0,
         sa_restorer: None,
     };
-    memset(
+    php_zend_helpers::c_memset(
         &raw mut sa as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<sigaction>() as size_t,

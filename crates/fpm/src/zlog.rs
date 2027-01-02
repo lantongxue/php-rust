@@ -184,15 +184,15 @@ fn zlog_truncate_buf(
     mut buf_size: size_t,
     mut space_left: size_t,
 ) -> size_t {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         buf
-            .offset(buf_size as isize)
-            .offset(
+            .wrapping_offset(buf_size as isize)
+            .wrapping_offset(
                 -(::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize as isize),
             )
-            .offset(1 as ::core::ffi::c_int as isize)
-            .offset(-(space_left as isize)) as *mut ::core::ffi::c_void,
+            .wrapping_offset(1 as ::core::ffi::c_int as isize)
+            .wrapping_offset(-(space_left as isize)) as *mut ::core::ffi::c_void,
         b"...\0" as *const u8 as *const ::core::ffi::c_char
             as *const ::core::ffi::c_void,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)

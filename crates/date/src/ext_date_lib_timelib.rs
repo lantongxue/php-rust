@@ -102,18 +102,18 @@ pub extern "C" fn timelib_time_compare(
     }
 #[no_mangle]
 pub extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut timelib_time {
-    unsafe {
+    {
     let mut tmp: *mut timelib_time = timelib_time_ctor();
-    memcpy(
+    php_zend_helpers::c_memcpy(
         tmp as *mut ::core::ffi::c_void,
         orig as *const ::core::ffi::c_void,
         ::core::mem::size_of::<timelib_time>() as size_t,
     );
-    if php_zend_type_core::ptr_is_present((*orig).tz_abbr.is_null()) {
-        (*tmp).tz_abbr = _estrdup((*orig).tz_abbr);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(orig).tz_abbr.is_null()) {
+        php_zend_helpers::ptr_mut_c(tmp).tz_abbr = _estrdup(php_zend_helpers::ptr_mut_c(orig).tz_abbr);
     }
-    if php_zend_type_core::ptr_is_present((*orig).tz_info.is_null()) {
-        (*tmp).tz_info = (*orig).tz_info;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(orig).tz_info.is_null()) {
+        php_zend_helpers::ptr_mut_c(tmp).tz_info = php_zend_helpers::ptr_mut_c(orig).tz_info;
     }
     return tmp;
     }

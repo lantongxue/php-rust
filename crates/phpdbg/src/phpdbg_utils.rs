@@ -884,14 +884,14 @@ static elements: php_zend_helpers::SyncStatic<[phpdbg_element_t; 4]> = php_zend_
 pub fn phpdbg_resolve_path(
     mut path: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     let mut resolved_name: [::core::ffi::c_char; 4096] = [0; 4096];
     if expand_filepath(path, &raw mut resolved_name as *mut ::core::ffi::c_char)
         .is_null()
     {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    return strdup(&raw mut resolved_name as *mut ::core::ffi::c_char);
+    return php_zend_helpers::c_strdup(&raw mut resolved_name as *mut ::core::ffi::c_char);
     }
 }
 pub fn phpdbg_current_file() -> *const ::core::ffi::c_char {

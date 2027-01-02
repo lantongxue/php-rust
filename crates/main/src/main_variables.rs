@@ -742,16 +742,16 @@ fn php_is_forbidden_variable_name(
     mut mangled_name_len: size_t,
     mut pre_mangled_name: *const ::core::ffi::c_char,
 ) -> bool {
-    unsafe {
+    {
     if mangled_name_len
         >= (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize).wrapping_sub(1 as usize)
-        && strncmp(
+        && php_zend_helpers::c_strncmp(
             mangled_name,
             b"__Host-\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) == 0 as ::core::ffi::c_int
-        && strncmp(
+        && php_zend_helpers::c_strncmp(
             pre_mangled_name,
             b"__Host-\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -762,13 +762,13 @@ fn php_is_forbidden_variable_name(
     }
     if mangled_name_len
         >= (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize).wrapping_sub(1 as usize)
-        && strncmp(
+        && php_zend_helpers::c_strncmp(
             mangled_name,
             b"__Secure-\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) == 0 as ::core::ffi::c_int
-        && strncmp(
+        && php_zend_helpers::c_strncmp(
             pre_mangled_name,
             b"__Secure-\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)

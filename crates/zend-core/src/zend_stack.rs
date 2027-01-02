@@ -22,24 +22,24 @@ pub fn zend_stack_push(
     mut stack: *mut zend_stack,
     mut element: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*stack).top >= (*stack).max {
-        (*stack).max += STACK_BLOCK_SIZE;
-        (*stack).elements = _safe_erealloc(
-            (*stack).elements,
-            (*stack).size as size_t,
-            (*stack).max as size_t,
+    {
+    if php_zend_helpers::ptr_mut_c(stack).top >= php_zend_helpers::ptr_mut_c(stack).max {
+        php_zend_helpers::ptr_mut_c(stack).max += STACK_BLOCK_SIZE;
+        php_zend_helpers::ptr_mut_c(stack).elements = _safe_erealloc(
+            php_zend_helpers::ptr_mut_c(stack).elements,
+            php_zend_helpers::ptr_mut_c(stack).size as size_t,
+            php_zend_helpers::ptr_mut_c(stack).max as size_t,
             0 as size_t,
         );
     }
-    memcpy(
-        ((*stack).elements as *mut ::core::ffi::c_char)
-            .offset(((*stack).size * (*stack).top) as isize) as *mut ::core::ffi::c_void,
+    php_zend_helpers::c_memcpy(
+        (php_zend_helpers::ptr_mut_c(stack).elements as *mut ::core::ffi::c_char)
+            .wrapping_offset((php_zend_helpers::ptr_mut_c(stack).size * php_zend_helpers::ptr_mut_c(stack).top) as isize) as *mut ::core::ffi::c_void,
         element,
-        (*stack).size as size_t,
+        php_zend_helpers::ptr_mut_c(stack).size as size_t,
     );
-    let fresh0 = (*stack).top;
-    (*stack).top = (*stack).top + 1;
+    let fresh0 = php_zend_helpers::ptr_mut_c(stack).top;
+    php_zend_helpers::ptr_mut_c(stack).top = php_zend_helpers::ptr_mut_c(stack).top + 1;
     return fresh0;
     }
 }

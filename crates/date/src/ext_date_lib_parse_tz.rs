@@ -3984,22 +3984,22 @@ pub fn timelib_same_timezone(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*one).zone_type != (*two).zone_type {
+    {
+    if php_zend_helpers::ptr_mut_c(one).zone_type != php_zend_helpers::ptr_mut_c(two).zone_type {
         return 0 as ::core::ffi::c_int;
     }
-    if (*one).zone_type == TIMELIB_ZONETYPE_ABBR as ::core::ffi::c_uint
-        || (*one).zone_type == TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(one).zone_type == TIMELIB_ZONETYPE_ABBR as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut_c(one).zone_type == TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint
     {
-        if (*one).z + (*one).dst * 3600 as ::core::ffi::c_int
-            == (*two).z + (*two).dst * 3600 as ::core::ffi::c_int
+        if php_zend_helpers::ptr_mut_c(one).z + php_zend_helpers::ptr_mut_c(one).dst * 3600 as ::core::ffi::c_int
+            == php_zend_helpers::ptr_mut_c(two).z + php_zend_helpers::ptr_mut_c(two).dst * 3600 as ::core::ffi::c_int
         {
             return 1 as ::core::ffi::c_int;
         }
         return 0 as ::core::ffi::c_int;
     }
-    if (*one).zone_type == TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint
-        && strcmp((*(*one).tz_info).name, (*(*two).tz_info).name) == 0 as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut_c(one).zone_type == TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint
+        && php_zend_helpers::c_strcmp(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(one).tz_info).name, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(two).tz_info).name) == 0 as ::core::ffi::c_int
     {
         return 1 as ::core::ffi::c_int;
     }

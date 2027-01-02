@@ -1981,24 +1981,24 @@ fn lxb_url_str_copy(
     mut dst: *mut lexbor_str_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*src).data.is_null()) {
-        *dst = *src;
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(src).data.is_null()) {
+        php_zend_helpers::ptr_write_c(dst, php_zend_helpers::ptr_read(src));
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    if php_zend_type_core::ptr_is_present((*dst).data.is_null()) {
-        if (*dst).length >= (*src).length {
-            memcpy(
-                (*dst).data as *mut ::core::ffi::c_void,
-                (*src).data as *const ::core::ffi::c_void,
-                (*src).length.wrapping_add(1 as size_t),
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dst).data.is_null()) {
+        if php_zend_helpers::ptr_mut_c(dst).length >= php_zend_helpers::ptr_mut_c(src).length {
+            php_zend_helpers::c_memcpy(
+                php_zend_helpers::ptr_mut_c(dst).data as *mut ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut_c(src).data as *const ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut_c(src).length.wrapping_add(1 as size_t),
             );
             return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
         }
         lexbor_str_destroy(dst, dst_mraw, false_0 != 0);
     }
-    lexbor_str_init_append(dst, dst_mraw, (*src).data, (*src).length);
-    return (if php_zend_type_core::ptr_is_present((*dst).data.is_null()) {
+    lexbor_str_init_append(dst, dst_mraw, php_zend_helpers::ptr_mut_c(src).data, php_zend_helpers::ptr_mut_c(src).length);
+    return (if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dst).data.is_null()) {
         LXB_STATUS_OK as ::core::ffi::c_int
     } else {
         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -2057,21 +2057,21 @@ fn lxb_url_scheme_is_equal(
     mut first: *const lxb_url_scheme_t,
     mut second: *const lxb_url_scheme_t,
 ) -> bool {
-    unsafe {
-    if (*first).type_0 as ::core::ffi::c_uint != (*second).type_0 as ::core::ffi::c_uint
+    {
+    if php_zend_helpers::ptr_mut_c(first).type_0 as ::core::ffi::c_uint != php_zend_helpers::ptr_mut_c(second).type_0 as ::core::ffi::c_uint
     {
         return false_0 != 0;
     }
-    if (*first).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(first).type_0 as ::core::ffi::c_uint
         == LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (*first).name.length != (*second).name.length {
+        if php_zend_helpers::ptr_mut_c(first).name.length != php_zend_helpers::ptr_mut_c(second).name.length {
             return false_0 != 0;
         }
-        return memcmp(
-            (*first).name.data as *const ::core::ffi::c_void,
-            (*second).name.data as *const ::core::ffi::c_void,
-            (*first).name.length,
+        return php_zend_helpers::c_memcmp(
+            php_zend_helpers::ptr_mut_c(first).name.data as *const ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut_c(second).name.data as *const ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut_c(first).name.length,
         ) == 0 as ::core::ffi::c_int;
     }
     return true_0 != 0;

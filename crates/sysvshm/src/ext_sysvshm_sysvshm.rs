@@ -998,24 +998,24 @@ fn php_remove_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut shm_varpos: size_t,
 ) {
-    unsafe {
+    {
     let mut chunk_ptr: *mut sysvshm_chunk = ::core::ptr::null_mut::<sysvshm_chunk>();
     let mut next_chunk_ptr: *mut sysvshm_chunk = ::core::ptr::null_mut::<
         sysvshm_chunk,
     >();
-    chunk_ptr = (ptr as *mut ::core::ffi::c_char).offset(shm_varpos as isize)
+    chunk_ptr = (ptr as *mut ::core::ffi::c_char).wrapping_offset(shm_varpos as isize)
         as *mut sysvshm_chunk;
     next_chunk_ptr = (ptr as *mut ::core::ffi::c_char)
-        .offset(shm_varpos as isize)
-        .offset((*chunk_ptr).next as isize) as *mut sysvshm_chunk;
-    let mut memcpy_len: size_t = (*ptr)
+        .wrapping_offset(shm_varpos as isize)
+        .wrapping_offset(php_zend_helpers::ptr_mut_c(chunk_ptr).next as isize) as *mut sysvshm_chunk;
+    let mut memcpy_len: size_t = php_zend_helpers::ptr_mut_c(ptr)
         .end
         .wrapping_sub(shm_varpos)
-        .wrapping_sub((*chunk_ptr).next);
-    (*ptr).free = (*ptr).free.wrapping_add((*chunk_ptr).next);
-    (*ptr).end = (*ptr).end.wrapping_sub((*chunk_ptr).next);
+        .wrapping_sub(php_zend_helpers::ptr_mut_c(chunk_ptr).next);
+    php_zend_helpers::ptr_mut_c(ptr).free = php_zend_helpers::ptr_mut_c(ptr).free.wrapping_add(php_zend_helpers::ptr_mut_c(chunk_ptr).next);
+    php_zend_helpers::ptr_mut_c(ptr).end = php_zend_helpers::ptr_mut_c(ptr).end.wrapping_sub(php_zend_helpers::ptr_mut_c(chunk_ptr).next);
     if php_zend_type_core::value_is_positive(memcpy_len) {
-        memmove(
+        php_zend_helpers::c_memmove(
             chunk_ptr as *mut ::core::ffi::c_void,
             next_chunk_ptr as *const ::core::ffi::c_void,
             memcpy_len,

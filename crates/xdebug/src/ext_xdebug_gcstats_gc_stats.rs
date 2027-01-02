@@ -646,8 +646,8 @@ pub fn zif_xdebug_get_gcstats_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
+    {
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
         let mut _s: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .gc_stats
@@ -655,14 +655,14 @@ pub fn zif_xdebug_get_gcstats_filename(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             _s,
-            strlen(_s),
+            php_zend_helpers::c_strlen(_s),
             false,
         ) as *mut zend_string;
-        (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
         return;
     } else {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(return_value).u1.type_info, IS_FALSE as uint32_t);
         return;
     };
     }

@@ -586,23 +586,23 @@ pub fn zm_startup_finfo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     finfo_class_entry.set(register_class_finfo());
-    (*finfo_class_entry.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(finfo_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         finfo_objects_new
            ,
     );
-    (*finfo_class_entry.get()).default_object_handlers = finfo_object_handlers.as_ptr();
-    memcpy(
+    php_zend_helpers::ptr_mut_c(finfo_class_entry.get()).default_object_handlers = finfo_object_handlers.as_ptr();
+    php_zend_helpers::c_memcpy(
         finfo_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*finfo_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*finfo_object_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(finfo_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(finfo_object_handlers.as_ptr()).free_obj = Some(
         finfo_objects_free,
     );
-    (*finfo_object_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(finfo_object_handlers.as_ptr()).clone_obj = None;
     register_fileinfo_symbols(module_number);
     return SUCCESS;
     }

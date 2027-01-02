@@ -3229,23 +3229,23 @@ pub fn zm_startup_xmlwriter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         xmlwriter_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*xmlwriter_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*xmlwriter_object_handlers.as_ptr()).dtor_obj = Some(
+    php_zend_helpers::ptr_mut_c(xmlwriter_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(xmlwriter_object_handlers.as_ptr()).dtor_obj = Some(
         xmlwriter_object_dtor,
     );
-    (*xmlwriter_object_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(xmlwriter_object_handlers.as_ptr()).clone_obj = None;
     xmlwriter_class_entry_ce.set(register_class_XMLWriter());
-    (*xmlwriter_class_entry_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(xmlwriter_class_entry_ce.get()).c2rust_unnamed_0.create_object = Some(
         xmlwriter_object_new
            ,
     );
-    (*xmlwriter_class_entry_ce.get()).default_object_handlers = xmlwriter_object_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(xmlwriter_class_entry_ce.get()).default_object_handlers = xmlwriter_object_handlers.as_ptr();
     return SUCCESS;
     }
 }

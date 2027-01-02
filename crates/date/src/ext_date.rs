@@ -5408,26 +5408,26 @@ fn date_timezone_object_to_hash(
     mut tzobj: *mut php_timezone_obj,
     mut props: *mut HashTable,
 ) {
-    unsafe {
+    {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut zv;
-    (*__z).value.lval = (*tzobj).type_0 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(tzobj).type_0 as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     zend_hash_str_update(
         props,
         b"timezone_type\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"timezone_type\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"timezone_type\0" as *const u8 as *const ::core::ffi::c_char),
         &raw mut zv,
     );
     php_timezone_to_string(tzobj, &raw mut zv);
     zend_hash_str_update(
         props,
         b"timezone\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"timezone\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"timezone\0" as *const u8 as *const ::core::ffi::c_char),
         &raw mut zv,
     );
     }
@@ -14491,20 +14491,20 @@ pub fn zim_DatePeriod_createFromISO8601String(
     }
 }
 fn date_period_reset(mut period_obj: *mut php_period_obj) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*period_obj).start.is_null()) {
-        timelib_time_dtor((*period_obj).start);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(period_obj).start.is_null()) {
+        timelib_time_dtor(php_zend_helpers::ptr_mut_c(period_obj).start);
     }
-    if php_zend_type_core::ptr_is_present((*period_obj).current.is_null()) {
-        timelib_time_dtor((*period_obj).current);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(period_obj).current.is_null()) {
+        timelib_time_dtor(php_zend_helpers::ptr_mut_c(period_obj).current);
     }
-    if php_zend_type_core::ptr_is_present((*period_obj).end.is_null()) {
-        timelib_time_dtor((*period_obj).end);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(period_obj).end.is_null()) {
+        timelib_time_dtor(php_zend_helpers::ptr_mut_c(period_obj).end);
     }
-    if php_zend_type_core::ptr_is_present((*period_obj).interval.is_null()) {
-        timelib_rel_time_dtor((*period_obj).interval);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(period_obj).interval.is_null()) {
+        timelib_rel_time_dtor(php_zend_helpers::ptr_mut_c(period_obj).interval);
     }
-    memset(
+    php_zend_helpers::c_memset(
         period_obj as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         48 as size_t,

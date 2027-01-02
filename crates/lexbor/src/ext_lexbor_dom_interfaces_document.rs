@@ -632,15 +632,15 @@ pub extern "C" fn lxb_dom_document_create_element(
     mut lname_len: size_t,
     mut reserved_for_opt: *mut ::core::ffi::c_void,
 ) -> *mut lxb_dom_element_t {
-    unsafe {
+    {
     let mut ns_link: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut ns_len: size_t = 0;
-    if (*document).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut_c(document).type_0 as ::core::ffi::c_uint
         == LXB_DOM_DOCUMENT_DTYPE_HTML as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         ns_link = b"http://www.w3.org/1999/xhtml\0" as *const u8
             as *const ::core::ffi::c_char as *const lxb_char_t;
-        ns_len = strlen(ns_link as *const ::core::ffi::c_char);
+        ns_len = php_zend_helpers::c_strlen(ns_link as *const ::core::ffi::c_char);
     } else {
         ns_link = ::core::ptr::null::<lxb_char_t>();
         ns_len = 0 as size_t;

@@ -1918,17 +1918,17 @@ pub fn cluster_process_kw_cmd(
     }
 }
 fn redis_cluster_init_object_handlers() {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         RedisCluster_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*RedisCluster_handlers.as_ptr()).offset = 148888 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*RedisCluster_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(RedisCluster_handlers.as_ptr()).offset = 148888 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(RedisCluster_handlers.as_ptr()).free_obj = Some(
         free_cluster_context,
     );
-    (*RedisCluster_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(RedisCluster_handlers.as_ptr()).clone_obj = None;
     }
 }
 pub fn zm_startup_redis_cluster(

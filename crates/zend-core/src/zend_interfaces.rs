@@ -1924,9 +1924,9 @@ pub fn zim_InternalIterator_rewind(
     }
 }
 pub fn zend_register_interfaces() {
-    unsafe {
+    {
     zend_ce_traversable.set(register_class_Traversable());
-    (*zend_ce_traversable.get())
+    php_zend_helpers::ptr_mut_c(zend_ce_traversable.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_traversable
@@ -1934,7 +1934,7 @@ pub fn zend_register_interfaces() {
     )
        ;
     zend_ce_aggregate.set(register_class_IteratorAggregate(zend_ce_traversable.get()));
-    (*zend_ce_aggregate.get())
+    php_zend_helpers::ptr_mut_c(zend_ce_aggregate.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_aggregate
@@ -1942,7 +1942,7 @@ pub fn zend_register_interfaces() {
     )
        ;
     zend_ce_iterator.set(register_class_Iterator(zend_ce_traversable.get()));
-    (*zend_ce_iterator.get())
+    php_zend_helpers::ptr_mut_c(zend_ce_iterator.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_iterator
@@ -1950,7 +1950,7 @@ pub fn zend_register_interfaces() {
     )
        ;
     zend_ce_serializable.set(register_class_Serializable());
-    (*zend_ce_serializable.get())
+    php_zend_helpers::ptr_mut_c(zend_ce_serializable.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_serializable
@@ -1958,7 +1958,7 @@ pub fn zend_register_interfaces() {
     )
        ;
     zend_ce_arrayaccess.set(register_class_ArrayAccess());
-    (*zend_ce_arrayaccess.get())
+    php_zend_helpers::ptr_mut_c(zend_ce_arrayaccess.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_arrayaccess
@@ -1968,19 +1968,19 @@ pub fn zend_register_interfaces() {
     zend_ce_countable.set(register_class_Countable());
     zend_ce_stringable.set(register_class_Stringable());
     zend_ce_internal_iterator.set(register_class_InternalIterator(zend_ce_iterator.get()));
-    (*zend_ce_internal_iterator.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(zend_ce_internal_iterator.get()).c2rust_unnamed_0.create_object = Some(
         zend_internal_iterator_create
            ,
     )
        ;
-    (*zend_ce_internal_iterator.get()).default_object_handlers = zend_internal_iterator_handlers.as_ptr();
-    memcpy(
+    php_zend_helpers::ptr_mut_c(zend_ce_internal_iterator.get()).default_object_handlers = zend_internal_iterator_handlers.as_ptr();
+    php_zend_helpers::c_memcpy(
         zend_internal_iterator_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*zend_internal_iterator_handlers.as_ptr()).clone_obj = None;
-    (*zend_internal_iterator_handlers.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(zend_internal_iterator_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(zend_internal_iterator_handlers.as_ptr()).free_obj =
         Some(zend_internal_iterator_free);
     }
 }

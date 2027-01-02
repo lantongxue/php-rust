@@ -2443,7 +2443,7 @@ pub fn zend_internal_attribute_get(
     }
 }
 pub fn zend_register_attribute_ce() {
-    unsafe {
+    {
     let mut attr: *mut zend_internal_attribute = ::core::ptr::null_mut::<zend_internal_attribute>();
     _zend_hash_init(
         internal_attributes.as_ptr(),
@@ -2453,7 +2453,7 @@ pub fn zend_register_attribute_ce() {
     );
     zend_ce_attribute.set(register_class_Attribute());
     attr = zend_mark_internal_attribute(zend_ce_attribute.get());
-    (*attr).validator = Some(
+    php_zend_helpers::ptr_mut_c(attr).validator = Some(
         validate_attribute
            ,
     )
@@ -2462,37 +2462,37 @@ pub fn zend_register_attribute_ce() {
     zend_mark_internal_attribute(zend_ce_return_type_will_change_attribute.get());
     zend_ce_allow_dynamic_properties.set(register_class_AllowDynamicProperties());
     attr = zend_mark_internal_attribute(zend_ce_allow_dynamic_properties.get());
-    (*attr).validator = Some(
+    php_zend_helpers::ptr_mut_c(attr).validator = Some(
         validate_allow_dynamic_properties
            ,
     )
        ;
     zend_ce_sensitive_parameter.set(register_class_SensitiveParameter());
     zend_mark_internal_attribute(zend_ce_sensitive_parameter.get());
-    memcpy(
+    php_zend_helpers::c_memcpy(
         attributes_object_handlers_sensitive_parameter_value.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*attributes_object_handlers_sensitive_parameter_value.as_ptr()).get_properties_for = Some(
+    php_zend_helpers::ptr_mut_c(attributes_object_handlers_sensitive_parameter_value.as_ptr()).get_properties_for = Some(
         attributes_sensitive_parameter_value_get_properties_for
            ,
     );
     zend_ce_sensitive_parameter_value.set(register_class_SensitiveParameterValue());
-    (*zend_ce_sensitive_parameter_value.get()).default_object_handlers =
+    php_zend_helpers::ptr_mut_c(zend_ce_sensitive_parameter_value.get()).default_object_handlers =
         attributes_object_handlers_sensitive_parameter_value.as_ptr();
     zend_ce_override.set(register_class_Override());
     zend_mark_internal_attribute(zend_ce_override.get());
     zend_ce_deprecated.set(register_class_Deprecated());
     attr = zend_mark_internal_attribute(zend_ce_deprecated.get());
-    (*attr).validator = Some(
+    php_zend_helpers::ptr_mut_c(attr).validator = Some(
         validate_deprecated
            ,
     )
        ;
     zend_ce_nodiscard.set(register_class_NoDiscard());
     attr = zend_mark_internal_attribute(zend_ce_nodiscard.get());
-    (*attr).validator = Some(
+    php_zend_helpers::ptr_mut_c(attr).validator = Some(
         validate_nodiscard
            ,
     )

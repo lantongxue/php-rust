@@ -1516,7 +1516,7 @@ pub fn zm_activate_uri_parser_whatwg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut status: lxb_status_t = 0;
     status = lexbor_mraw_init(lexbor_mraw.as_ptr(), lexbor_mraw_byte_size);
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
@@ -1529,19 +1529,19 @@ pub fn zm_activate_uri_parser_whatwg(
         }
     }
     lxb_unicode_idna_destroy(lexbor_idna.as_ptr(), false_0 != 0);
-    memset(
+    php_zend_helpers::c_memset(
         lexbor_idna.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lxb_unicode_idna_t>() as size_t,
     );
     lxb_url_parser_destroy(lexbor_parser.as_ptr(), false_0 != 0);
-    memset(
+    php_zend_helpers::c_memset(
         lexbor_parser.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lxb_url_parser_t>() as size_t,
     );
     lexbor_mraw_destroy(lexbor_mraw.as_ptr(), false_0 != 0);
-    memset(
+    php_zend_helpers::c_memset(
         lexbor_mraw.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lexbor_mraw_t>() as size_t,
@@ -1550,21 +1550,21 @@ pub fn zm_activate_uri_parser_whatwg(
     }
 }
 pub fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_result {
-    unsafe {
+    {
     lxb_unicode_idna_destroy(lexbor_idna.as_ptr(), false_0 != 0);
-    memset(
+    php_zend_helpers::c_memset(
         lexbor_idna.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lxb_unicode_idna_t>() as size_t,
     );
     lxb_url_parser_destroy(lexbor_parser.as_ptr(), false_0 != 0);
-    memset(
+    php_zend_helpers::c_memset(
         lexbor_parser.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lxb_url_parser_t>() as size_t,
     );
     lexbor_mraw_destroy(lexbor_mraw.as_ptr(), false_0 != 0);
-    memset(
+    php_zend_helpers::c_memset(
         lexbor_mraw.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lexbor_mraw_t>() as size_t,

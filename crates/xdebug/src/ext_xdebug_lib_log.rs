@@ -2227,7 +2227,7 @@ fn info_extension_flags_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if 1 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2238,23 +2238,23 @@ fn info_extension_flags_set(
         _zend_new_array(1 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = return_value;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_next_index_stringl(
         return_value,
         b"compression\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"compression\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"compression\0" as *const u8 as *const ::core::ffi::c_char),
     );
     add_next_index_stringl(
         return_value,
         b"control-socket\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"control-socket\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"control-socket\0" as *const u8 as *const ::core::ffi::c_char),
     );
-    if (*xdebug_globals.as_ptr()).globals.base.working_tsc_clock == 1 as ::core::ffi::c_uint {
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.working_tsc_clock == 1 as ::core::ffi::c_uint {
         add_next_index_stringl(
             return_value,
             b"tsc\0" as *const u8 as *const ::core::ffi::c_char,
-            strlen(b"tsc\0" as *const u8 as *const ::core::ffi::c_char),
+            php_zend_helpers::c_strlen(b"tsc\0" as *const u8 as *const ::core::ffi::c_char),
         );
     }
     }
@@ -2366,33 +2366,33 @@ pub fn zif_xdebug_info(
     }
 }
 pub fn xdebug_open_log() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.library.log_file = ::core::ptr::null_mut::<FILE>();
-    (*xdebug_globals.as_ptr()).globals.library.log_opened_message_sent = 0 as ::core::ffi::c_int
+    {
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.log_file = ::core::ptr::null_mut::<FILE>();
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.log_opened_message_sent = 0 as ::core::ffi::c_int
         != 0;
-    (*xdebug_globals.as_ptr()).globals.library.log_open_timestring = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.log_open_timestring = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).settings.library.log.is_null())
-        && strlen((*xdebug_globals.as_ptr()).settings.library.log) != 0
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.library.log.is_null())
+        && php_zend_helpers::c_strlen(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.library.log) != 0
     {
-        (*xdebug_globals.as_ptr()).globals.library.log_file = xdebug_fopen(
-            (*xdebug_globals.as_ptr()).settings.library.log,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.log_file = xdebug_fopen(
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.library.log,
             b"a\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         );
     }
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.log_file.is_null()) {
-        (*xdebug_globals.as_ptr()).globals.library.log_open_timestring = xdebug_nanotime_to_chars(
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.log_file.is_null()) {
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.log_open_timestring = xdebug_nanotime_to_chars(
             xdebug_get_nanotime(),
             6 as ::core::ffi::c_uchar,
         );
-    } else if strlen((*xdebug_globals.as_ptr()).settings.library.log) != 0 {
+    } else if php_zend_helpers::c_strlen(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.library.log) != 0 {
         xdebug_log_diagnose_permissions(
             XLOG_CHAN_LOGFILE,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            (*xdebug_globals.as_ptr()).settings.library.log,
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.library.log,
         );
     }
     }

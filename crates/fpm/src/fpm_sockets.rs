@@ -290,18 +290,18 @@ fn fpm_array_item_remove(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    if (n as size_t) < (*a).used.wrapping_sub(1 as size_t) {
+    if (n as size_t) < php_zend_helpers::ptr_mut_c(a).used.wrapping_sub(1 as size_t) {
         let mut last: *mut ::core::ffi::c_void = fpm_array_item(
             a,
-            (*a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint,
+            php_zend_helpers::ptr_mut_c(a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint,
         );
         let mut to_remove: *mut ::core::ffi::c_void = fpm_array_item(a, n);
-        memcpy(to_remove, last, (*a).sz);
+        php_zend_helpers::c_memcpy(to_remove, last, php_zend_helpers::ptr_mut_c(a).sz);
         ret = n as ::core::ffi::c_int;
     }
-    (*a).used = (*a).used.wrapping_sub(1);
+    php_zend_helpers::ptr_mut_c(a).used = php_zend_helpers::ptr_mut_c(a).used.wrapping_sub(1);
     return ret;
     }
 }

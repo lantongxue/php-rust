@@ -4401,21 +4401,21 @@ pub fn zm_startup_hash(
 /// each time, while the hashtable + algo registration in
 /// zm_startup_hash runs Once.
 pub fn hash_register_classes() {
-    unsafe {
+    {
     php_hashcontext_ce.set(register_class_HashContext());
-    (*php_hashcontext_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(php_hashcontext_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_hashcontext_create,
     )
        ;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         php_hashcontext_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*php_hashcontext_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*php_hashcontext_handlers.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(php_hashcontext_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(php_hashcontext_handlers.as_ptr()).free_obj =
         Some(php_hashcontext_free);
-    (*php_hashcontext_handlers.as_ptr()).clone_obj =
+    php_zend_helpers::ptr_mut_c(php_hashcontext_handlers.as_ptr()).clone_obj =
         Some(php_hashcontext_clone);
     }
 }

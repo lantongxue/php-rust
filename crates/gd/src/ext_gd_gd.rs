@@ -1596,26 +1596,26 @@ fn php_gd_font_object_get_constructor(
     }
 }
 fn php_gd_font_minit_helper() {
-    unsafe {
+    {
     gd_font_ce.set(register_class_GdFont());
-    (*gd_font_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(gd_font_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_gd_font_object_create
            ,
     );
-    memcpy(
+    php_zend_helpers::c_memcpy(
         php_gd_font_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*php_gd_font_object_handlers.as_ptr()).clone_obj = None;
-    (*php_gd_font_object_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(php_gd_font_object_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut_c(php_gd_font_object_handlers.as_ptr()).free_obj = Some(
         php_gd_font_object_free,
     );
-    (*php_gd_font_object_handlers.as_ptr()).get_constructor = Some(
+    php_zend_helpers::ptr_mut_c(php_gd_font_object_handlers.as_ptr()).get_constructor = Some(
         php_gd_font_object_get_constructor
            ,
     );
-    (*php_gd_font_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(php_gd_font_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     }
 }
 pub static gd_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({

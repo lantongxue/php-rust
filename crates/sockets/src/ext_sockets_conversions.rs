@@ -1263,16 +1263,16 @@ pub extern "C" fn to_zval_read_int(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: ::core::ffi::c_int = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = ival as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, ival as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn to_zval_read_net_uint16(
@@ -1280,16 +1280,16 @@ extern "C" fn to_zval_read_net_uint16(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: uint16_t = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint16_t>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = __bswap_16(ival as __uint16_t) as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, __bswap_16(ival as __uint16_t) as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn to_zval_read_sa_family(
@@ -1297,16 +1297,16 @@ extern "C" fn to_zval_read_sa_family(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: sa_family_t = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<sa_family_t>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = ival as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, ival as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn to_zval_read_unsigned(
@@ -1314,16 +1314,16 @@ extern "C" fn to_zval_read_unsigned(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: ::core::ffi::c_uint = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<::core::ffi::c_uint>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = ival as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, ival as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn to_zval_read_uint32(
@@ -1331,16 +1331,16 @@ extern "C" fn to_zval_read_uint32(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: uint32_t = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = ival as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, ival as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn to_zval_read_pid_t(
@@ -1348,16 +1348,16 @@ extern "C" fn to_zval_read_pid_t(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: pid_t = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<pid_t>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = ival as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, ival as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn to_zval_read_uid_t(
@@ -1365,16 +1365,16 @@ extern "C" fn to_zval_read_uid_t(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    unsafe {
+    {
     let mut ival: uid_t = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uid_t>() as size_t,
     );
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = ival as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, ival as zend_long);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     }
 }
 extern "C" fn from_zval_write_sin_addr(

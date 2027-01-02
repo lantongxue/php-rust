@@ -29382,23 +29382,23 @@ fn redis_cmd_cat_xclaim_options(
     mut cmd: *mut RedisCmd,
     mut opt: *const xclaimOptions,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*opt).idle.type_0.is_null())
-        && (*opt).idle.time != -(1 as ::core::ffi::c_int) as int64_t
     {
-        redis_cmd_cat_str(cmd, (*opt).idle.type_0, strlen((*opt).idle.type_0));
-        redis_cmd_cat_u64(cmd, (*opt).idle.time as uint64_t);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(opt).idle.type_0.is_null())
+        && php_zend_helpers::ptr_mut_c(opt).idle.time != -(1 as ::core::ffi::c_int) as int64_t
+    {
+        redis_cmd_cat_str(cmd, php_zend_helpers::ptr_mut_c(opt).idle.type_0, php_zend_helpers::c_strlen(php_zend_helpers::ptr_mut_c(opt).idle.type_0));
+        redis_cmd_cat_u64(cmd, php_zend_helpers::ptr_mut_c(opt).idle.time as uint64_t);
     }
-    if (*opt).retrycount != -(1 as ::core::ffi::c_int) as zend_long {
+    if php_zend_helpers::ptr_mut_c(opt).retrycount != -(1 as ::core::ffi::c_int) as zend_long {
         redis_cmd_cat_str(
             cmd,
             b"RETRYCOUNT\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_cat_long(cmd, (*opt).retrycount);
+        redis_cmd_cat_long(cmd, php_zend_helpers::ptr_mut_c(opt).retrycount);
     }
-    if php_zend_type_core::value_is_nonzero((*opt).force) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(opt).force) {
         redis_cmd_cat_str(
             cmd,
             b"FORCE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -29406,7 +29406,7 @@ fn redis_cmd_cat_xclaim_options(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if php_zend_type_core::value_is_nonzero((*opt).justid) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(opt).justid) {
         redis_cmd_cat_str(
             cmd,
             b"JUSTID\0" as *const u8 as *const ::core::ffi::c_char,

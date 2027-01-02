@@ -666,11 +666,11 @@ pub fn phpdbg_compile_stackframe(
     }
 }
 pub fn phpdbg_print_cur_frame_info() {
-    unsafe {
+    {
     let mut file_chr: *const ::core::ffi::c_char = zend_get_executed_filename();
     let mut file: *mut zend_string = zend_string_init(
         file_chr,
-        strlen(file_chr),
+        php_zend_helpers::c_strlen(file_chr),
         false,
     ) as *mut zend_string;
     phpdbg_list_file(

@@ -949,21 +949,21 @@ pub fn lxb_encoding_encode_iso_2022_jp(
 pub extern "C" fn lxb_encoding_encode_iso_2022_jp_eof(
     mut ctx: *mut lxb_encoding_encode_t,
 ) -> lxb_status_t {
-    unsafe {
-    if (*ctx).state
+    {
+    if php_zend_helpers::ptr_mut_c(ctx).state
         != LXB_ENCODING_ENCODE_2022_JP_ASCII as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (*ctx).buffer_used.wrapping_add(3 as size_t) > (*ctx).buffer_length {
+        if php_zend_helpers::ptr_mut_c(ctx).buffer_used.wrapping_add(3 as size_t) > php_zend_helpers::ptr_mut_c(ctx).buffer_length {
             return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
         }
-        memcpy(
-            (*ctx).buffer_out.offset((*ctx).buffer_used as isize) as *mut lxb_char_t
+        php_zend_helpers::c_memcpy(
+            php_zend_helpers::ptr_mut_c(ctx).buffer_out.wrapping_offset(php_zend_helpers::ptr_mut_c(ctx).buffer_used as isize) as *mut lxb_char_t
                 as *mut ::core::ffi::c_void,
             b"\x1B(B\0" as *const u8 as *const ::core::ffi::c_char
                 as *const ::core::ffi::c_void,
             3 as size_t,
         );
-        (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(3 as size_t);
+        php_zend_helpers::ptr_mut_c(ctx).buffer_used = php_zend_helpers::ptr_mut_c(ctx).buffer_used.wrapping_add(3 as size_t);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }

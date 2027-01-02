@@ -3669,41 +3669,41 @@ pub fn zm_startup_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_uri_ce_rfc3986_uri.set(register_class_Uri_Rfc3986_Uri());
-    (*php_uri_ce_rfc3986_uri.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(php_uri_ce_rfc3986_uri.get()).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_rfc3986
            ,
     )
        ;
-    (*php_uri_ce_rfc3986_uri.get()).default_object_handlers = object_handlers_rfc3986_uri.as_ptr();
-    memcpy(
+    php_zend_helpers::ptr_mut_c(php_uri_ce_rfc3986_uri.get()).default_object_handlers = object_handlers_rfc3986_uri.as_ptr();
+    php_zend_helpers::c_memcpy(
         object_handlers_rfc3986_uri.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*object_handlers_rfc3986_uri.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*object_handlers_rfc3986_uri.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(object_handlers_rfc3986_uri.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(object_handlers_rfc3986_uri.as_ptr()).free_obj =
         Some(php_uri_object_handler_free);
-    (*object_handlers_rfc3986_uri.as_ptr()).clone_obj = Some(
+    php_zend_helpers::ptr_mut_c(object_handlers_rfc3986_uri.as_ptr()).clone_obj = Some(
         php_uri_object_handler_clone,
     );
     php_uri_ce_whatwg_url.set(register_class_Uri_WhatWg_Url());
-    (*php_uri_ce_whatwg_url.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(php_uri_ce_whatwg_url.get()).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_whatwg
            ,
     )
        ;
-    (*php_uri_ce_whatwg_url.get()).default_object_handlers = object_handlers_whatwg_uri.as_ptr();
-    memcpy(
+    php_zend_helpers::ptr_mut_c(php_uri_ce_whatwg_url.get()).default_object_handlers = object_handlers_whatwg_uri.as_ptr();
+    php_zend_helpers::c_memcpy(
         object_handlers_whatwg_uri.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*object_handlers_whatwg_uri.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*object_handlers_whatwg_uri.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(object_handlers_whatwg_uri.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(object_handlers_whatwg_uri.as_ptr()).free_obj =
         Some(php_uri_object_handler_free);
-    (*object_handlers_whatwg_uri.as_ptr()).clone_obj = Some(
+    php_zend_helpers::ptr_mut_c(object_handlers_whatwg_uri.as_ptr()).clone_obj = Some(
         php_uri_object_handler_clone,
     );
     php_uri_ce_comparison_mode.set(register_class_Uri_UriComparisonMode());

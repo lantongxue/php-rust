@@ -3368,84 +3368,84 @@ pub fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator.get(), zend_ce_countable.get()));
-    (*spl_ce_SplHeap.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplHeap.get()).default_object_handlers = spl_handler_SplHeap.as_ptr();
-    (*spl_ce_SplHeap.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplHeap.get()).default_object_handlers = spl_handler_SplHeap.as_ptr();
+    php_zend_helpers::ptr_mut_c(spl_ce_SplHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
        ;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         spl_handler_SplHeap.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*spl_handler_SplHeap.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*spl_handler_SplHeap.as_ptr()).clone_obj =
+    php_zend_helpers::ptr_mut_c(spl_handler_SplHeap.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(spl_handler_SplHeap.as_ptr()).clone_obj =
         Some(spl_heap_object_clone);
-    (*spl_handler_SplHeap.as_ptr()).count_elements = Some(
+    php_zend_helpers::ptr_mut_c(spl_handler_SplHeap.as_ptr()).count_elements = Some(
         spl_heap_object_count_elements
            ,
     );
-    (*spl_handler_SplHeap.as_ptr()).get_gc = Some(
+    php_zend_helpers::ptr_mut_c(spl_handler_SplHeap.as_ptr()).get_gc = Some(
         spl_heap_object_get_gc
            ,
     );
-    (*spl_handler_SplHeap.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(spl_handler_SplHeap.as_ptr()).free_obj =
         Some(spl_heap_object_free_storage);
     spl_ce_SplMinHeap.set(register_class_SplMinHeap(spl_ce_SplHeap.get()));
-    (*spl_ce_SplMinHeap.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplMinHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplMinHeap.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplMinHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
        ;
     spl_ce_SplMaxHeap.set(register_class_SplMaxHeap(spl_ce_SplHeap.get()));
-    (*spl_ce_SplMaxHeap.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplMaxHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplMaxHeap.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplMaxHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
        ;
     spl_ce_SplPriorityQueue.set(register_class_SplPriorityQueue(zend_ce_iterator.get(), zend_ce_countable.get()));
-    (*spl_ce_SplPriorityQueue.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplPriorityQueue.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplPriorityQueue.get()).default_object_handlers = spl_handler_SplPriorityQueue.as_ptr();
-    (*spl_ce_SplPriorityQueue.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut_c(spl_ce_SplPriorityQueue.get()).default_object_handlers = spl_handler_SplPriorityQueue.as_ptr();
+    php_zend_helpers::ptr_mut_c(spl_ce_SplPriorityQueue.get()).get_iterator = Some(
         spl_pqueue_get_iterator
            ,
     )
        ;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         spl_handler_SplPriorityQueue.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*spl_handler_SplPriorityQueue.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    (*spl_handler_SplPriorityQueue.as_ptr()).clone_obj =
+    php_zend_helpers::ptr_mut_c(spl_handler_SplPriorityQueue.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(spl_handler_SplPriorityQueue.as_ptr()).clone_obj =
         Some(spl_heap_object_clone);
-    (*spl_handler_SplPriorityQueue.as_ptr()).count_elements = Some(
+    php_zend_helpers::ptr_mut_c(spl_handler_SplPriorityQueue.as_ptr()).count_elements = Some(
         spl_heap_object_count_elements
            ,
     );
-    (*spl_handler_SplPriorityQueue.as_ptr()).get_gc = Some(
+    php_zend_helpers::ptr_mut_c(spl_handler_SplPriorityQueue.as_ptr()).get_gc = Some(
         spl_pqueue_object_get_gc
            ,
     );
-    (*spl_handler_SplPriorityQueue.as_ptr()).free_obj =
+    php_zend_helpers::ptr_mut_c(spl_handler_SplPriorityQueue.as_ptr()).free_obj =
         Some(spl_heap_object_free_storage);
     return SUCCESS;
     }
