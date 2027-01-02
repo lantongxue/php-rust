@@ -378,9 +378,9 @@ pub fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 pub fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    unsafe {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
+    {
+    return if crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(s).h) {
+        php_zend_helpers::ptr_mut_c(s).h
     } else {
         zend_string_hash_func(s)
     };
@@ -3580,9 +3580,9 @@ pub extern "C" fn _zend_fnew_array_0() -> *mut HashTable {
     }
 }
 pub fn zend_new_array_singleton() -> *mut HashTable {
-    unsafe {
+    {
     let mut ht: *mut HashTable = _zend_new_array_0();
-    (*ht).nTableSize = 1 as uint32_t;
+    php_zend_helpers::ptr_mut_c(ht).nTableSize = 1 as uint32_t;
     return ht;
     }
 }
@@ -6428,13 +6428,13 @@ pub fn zend_hash_index_add_empty_element(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
 ) -> *mut zval {
-    unsafe {
+    {
     let mut dummy: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    dummy.u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut dummy.u1.type_info, IS_NULL as uint32_t);
     return zend_hash_index_add(ht, h, &raw mut dummy);
     }
 }
@@ -6442,13 +6442,13 @@ pub fn zend_hash_add_empty_element(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> *mut zval {
-    unsafe {
+    {
     let mut dummy: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    dummy.u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut dummy.u1.type_info, IS_NULL as uint32_t);
     return zend_hash_add(ht, key, &raw mut dummy);
     }
 }

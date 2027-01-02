@@ -1971,9 +1971,9 @@ fn zend_generator_ensure_initialized(mut generator: *mut zend_generator) {
 }
 #[inline]
 fn zend_generator_rewind(mut generator: *mut zend_generator) {
-    unsafe {
+    {
     zend_generator_ensure_initialized(generator);
-    if crate::zend_type_core::flags_are_clear((*generator).flags as ::core::ffi::c_int, ZEND_GENERATOR_AT_FIRST_YIELD as ::core::ffi::c_int)
+    if crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(generator).flags as ::core::ffi::c_int, ZEND_GENERATOR_AT_FIRST_YIELD as ::core::ffi::c_int)
     {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),

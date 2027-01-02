@@ -2126,7 +2126,7 @@ pub fn zend_active_function_ex(
 }
 #[no_mangle]
 pub extern "C" fn get_active_function_or_method_name() -> *mut zend_string {
-    unsafe {
+    {
     return get_function_or_method_name(zend_active_function());
     }
 }
@@ -2166,7 +2166,7 @@ pub extern "C" fn get_function_or_method_name(
 pub fn get_active_function_arg_name(
     mut arg_num: uint32_t,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
+    {
     if !zend_is_executing() {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -3706,7 +3706,7 @@ pub extern "C" fn zend_lookup_class_ex(
 }
 #[no_mangle]
 pub extern "C" fn zend_lookup_class(mut name: *mut zend_string) -> *mut zend_class_entry {
-    unsafe {
+    {
     return zend_lookup_class_ex(name, ::core::ptr::null_mut::<zend_string>(), 0 as uint32_t);
     }
 }
