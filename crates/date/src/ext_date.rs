@@ -2744,15 +2744,15 @@ pub extern "C" fn php_format_date_obj(
     mut format_len: size_t,
     mut date_obj: *const php_date_obj,
 ) -> *mut zend_string {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*date_obj).time.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(date_obj).time.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return date_format(
         format,
         format_len,
-        (*date_obj).time,
-        (*(*date_obj).time).is_localtime != 0,
+        php_zend_helpers::ptr_mut_c(date_obj).time,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(date_obj).time).is_localtime != 0,
     );
     }
 }

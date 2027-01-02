@@ -295,8 +295,8 @@ pub fn PHP_CRC32Copy(
     mut orig_context: *const PHP_CRC32_CTX,
     mut copy_context: *mut PHP_CRC32_CTX,
 ) -> zend_result {
-    unsafe {
-    (*copy_context).state = (*orig_context).state;
+    {
+    php_zend_helpers::ptr_mut_c(copy_context).state = php_zend_helpers::ptr_mut_c(orig_context).state;
     return SUCCESS;
     }
 }

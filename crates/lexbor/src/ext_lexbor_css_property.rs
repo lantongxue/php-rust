@@ -6862,10 +6862,10 @@ pub fn lxb_css_property_visibility_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut vb: *const lxb_css_property_visibility_t = style
         as *const lxb_css_property_visibility_t;
-    return lxb_css_value_serialize((*vb).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(vb).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_width_create(
@@ -6950,10 +6950,10 @@ pub fn lxb_css_property_box_sizing_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut bsize: *const lxb_css_property_box_sizing_t = property
         as *const lxb_css_property_box_sizing_t;
-    return lxb_css_value_serialize((*bsize).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(bsize).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_min_width_create(
@@ -7764,10 +7764,10 @@ pub fn lxb_css_property_position_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut position: *const lxb_css_property_position_t = style
         as *const lxb_css_property_position_t;
-    return lxb_css_value_serialize((*position).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(position).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_top_create(
@@ -8074,10 +8074,10 @@ pub fn lxb_css_property_text_align_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ta: *const lxb_css_property_text_align_t = style
         as *const lxb_css_property_text_align_t;
-    return lxb_css_value_serialize((*ta).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ta).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_align_all_create(
@@ -8102,10 +8102,10 @@ pub fn lxb_css_property_text_align_all_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut taa: *const lxb_css_property_text_align_all_t = style
         as *const lxb_css_property_text_align_all_t;
-    return lxb_css_value_serialize((*taa).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(taa).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_align_last_create(
@@ -8130,10 +8130,10 @@ pub fn lxb_css_property_text_align_last_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut tal: *const lxb_css_property_text_align_last_t = style
         as *const lxb_css_property_text_align_last_t;
-    return lxb_css_value_serialize((*tal).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(tal).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_justify_create(
@@ -8158,10 +8158,10 @@ pub fn lxb_css_property_text_justify_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut tj: *const lxb_css_property_text_justify_t = style
         as *const lxb_css_property_text_justify_t;
-    return lxb_css_value_serialize((*tj).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(tj).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_indent_create(
@@ -8253,10 +8253,10 @@ pub fn lxb_css_property_white_space_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ws: *const lxb_css_property_white_space_t = style
         as *const lxb_css_property_white_space_t;
-    return lxb_css_value_serialize((*ws).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ws).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_tab_size_create(
@@ -8311,10 +8311,10 @@ pub fn lxb_css_property_word_break_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut wb: *const lxb_css_property_word_break_t = style
         as *const lxb_css_property_word_break_t;
-    return lxb_css_value_serialize((*wb).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(wb).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_line_break_create(
@@ -8339,10 +8339,10 @@ pub fn lxb_css_property_line_break_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut lb: *const lxb_css_property_line_break_t = style
         as *const lxb_css_property_line_break_t;
-    return lxb_css_value_serialize((*lb).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(lb).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_hyphens_create(
@@ -8367,10 +8367,10 @@ pub fn lxb_css_property_hyphens_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut hpns: *const lxb_css_property_hyphens_t = style
         as *const lxb_css_property_hyphens_t;
-    return lxb_css_value_serialize((*hpns).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(hpns).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_overflow_wrap_create(
@@ -8395,10 +8395,10 @@ pub fn lxb_css_property_overflow_wrap_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ow: *const lxb_css_property_overflow_wrap_t = style
         as *const lxb_css_property_overflow_wrap_t;
-    return lxb_css_value_serialize((*ow).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ow).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_word_wrap_create(
@@ -8423,10 +8423,10 @@ pub fn lxb_css_property_word_wrap_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ww: *const lxb_css_property_word_wrap_t = style
         as *const lxb_css_property_word_wrap_t;
-    return lxb_css_value_serialize((*ww).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ww).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_word_spacing_create(
@@ -8812,10 +8812,10 @@ pub fn lxb_css_property_float_reference_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut fr: *const lxb_css_property_float_reference_t = style
         as *const lxb_css_property_float_reference_t;
-    return lxb_css_value_serialize((*fr).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(fr).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_float_create(
@@ -8899,10 +8899,10 @@ pub fn lxb_css_property_clear_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut cls: *const lxb_css_property_clear_t = style
         as *const lxb_css_property_clear_t;
-    return lxb_css_value_serialize((*cls).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(cls).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_float_defer_create(
@@ -8990,10 +8990,10 @@ pub fn lxb_css_property_wrap_flow_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut wf: *const lxb_css_property_wrap_flow_t = style
         as *const lxb_css_property_wrap_flow_t;
-    return lxb_css_value_serialize((*wf).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(wf).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_wrap_through_create(
@@ -9018,10 +9018,10 @@ pub fn lxb_css_property_wrap_through_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut wt: *const lxb_css_property_wrap_through_t = style
         as *const lxb_css_property_wrap_through_t;
-    return lxb_css_value_serialize((*wt).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(wt).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_flex_direction_create(
@@ -9046,10 +9046,10 @@ pub fn lxb_css_property_flex_direction_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut fd: *const lxb_css_property_flex_direction_t = style
         as *const lxb_css_property_flex_direction_t;
-    return lxb_css_value_serialize((*fd).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(fd).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_flex_wrap_create(
@@ -9074,10 +9074,10 @@ pub fn lxb_css_property_flex_wrap_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut fw: *const lxb_css_property_flex_wrap_t = style
         as *const lxb_css_property_flex_wrap_t;
-    return lxb_css_value_serialize((*fw).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(fw).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_flex_flow_create(
@@ -9319,10 +9319,10 @@ pub fn lxb_css_property_justify_content_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut jc: *const lxb_css_property_justify_content_t = style
         as *const lxb_css_property_justify_content_t;
-    return lxb_css_value_serialize((*jc).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(jc).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_align_items_create(
@@ -9347,10 +9347,10 @@ pub fn lxb_css_property_align_items_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ai: *const lxb_css_property_align_items_t = style
         as *const lxb_css_property_align_items_t;
-    return lxb_css_value_serialize((*ai).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ai).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_align_self_create(
@@ -9375,10 +9375,10 @@ pub fn lxb_css_property_align_self_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut as_0: *const lxb_css_property_align_self_t = style
         as *const lxb_css_property_align_self_t;
-    return lxb_css_value_serialize((*as_0).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(as_0).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_align_content_create(
@@ -9403,10 +9403,10 @@ pub fn lxb_css_property_align_content_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ac: *const lxb_css_property_align_content_t = style
         as *const lxb_css_property_align_content_t;
-    return lxb_css_value_serialize((*ac).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ac).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_dominant_baseline_create(
@@ -9431,10 +9431,10 @@ pub fn lxb_css_property_dominant_baseline_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut db: *const lxb_css_property_dominant_baseline_t = style
         as *const lxb_css_property_dominant_baseline_t;
-    return lxb_css_value_serialize((*db).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(db).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_vertical_align_create(
@@ -9535,10 +9535,10 @@ pub fn lxb_css_property_baseline_source_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut bs: *const lxb_css_property_baseline_source_t = style
         as *const lxb_css_property_baseline_source_t;
-    return lxb_css_value_serialize((*bs).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(bs).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_alignment_baseline_create(
@@ -9563,10 +9563,10 @@ pub fn lxb_css_property_alignment_baseline_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ab: *const lxb_css_property_alignment_baseline_t = style
         as *const lxb_css_property_alignment_baseline_t;
-    return lxb_css_value_serialize((*ab).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ab).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_baseline_shift_create(
@@ -9681,10 +9681,10 @@ pub fn lxb_css_property_direction_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut dr: *const lxb_css_property_direction_t = style
         as *const lxb_css_property_direction_t;
-    return lxb_css_value_serialize((*dr).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(dr).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_unicode_bidi_create(
@@ -9709,10 +9709,10 @@ pub fn lxb_css_property_unicode_bidi_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ub: *const lxb_css_property_unicode_bidi_t = style
         as *const lxb_css_property_unicode_bidi_t;
-    return lxb_css_value_serialize((*ub).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ub).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_writing_mode_create(
@@ -9737,10 +9737,10 @@ pub fn lxb_css_property_writing_mode_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut wm: *const lxb_css_property_writing_mode_t = style
         as *const lxb_css_property_writing_mode_t;
-    return lxb_css_value_serialize((*wm).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(wm).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_orientation_create(
@@ -9765,10 +9765,10 @@ pub fn lxb_css_property_text_orientation_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut to: *const lxb_css_property_text_orientation_t = style
         as *const lxb_css_property_text_orientation_t;
-    return lxb_css_value_serialize((*to).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(to).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_combine_upright_create(
@@ -9842,10 +9842,10 @@ pub fn lxb_css_property_overflow_x_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ox: *const lxb_css_property_overflow_x_t = style
         as *const lxb_css_property_overflow_x_t;
-    return lxb_css_value_serialize((*ox).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ox).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_overflow_y_create(
@@ -9870,10 +9870,10 @@ pub fn lxb_css_property_overflow_y_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut oy: *const lxb_css_property_overflow_y_t = style
         as *const lxb_css_property_overflow_y_t;
-    return lxb_css_value_serialize((*oy).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(oy).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_overflow_block_create(
@@ -9898,10 +9898,10 @@ pub fn lxb_css_property_overflow_block_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ob: *const lxb_css_property_overflow_block_t = style
         as *const lxb_css_property_overflow_block_t;
-    return lxb_css_value_serialize((*ob).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ob).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_overflow_inline_create(
@@ -9926,10 +9926,10 @@ pub fn lxb_css_property_overflow_inline_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut oi: *const lxb_css_property_overflow_inline_t = style
         as *const lxb_css_property_overflow_inline_t;
-    return lxb_css_value_serialize((*oi).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(oi).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_overflow_create(
@@ -9954,10 +9954,10 @@ pub fn lxb_css_property_text_overflow_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut to: *const lxb_css_property_text_overflow_t = style
         as *const lxb_css_property_text_overflow_t;
-    return lxb_css_value_serialize((*to).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(to).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_decoration_line_create(
@@ -10091,10 +10091,10 @@ pub fn lxb_css_property_text_decoration_style_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut tds: *const lxb_css_property_text_decoration_style_t = style
         as *const lxb_css_property_text_decoration_style_t;
-    return lxb_css_value_serialize((*tds).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(tds).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_decoration_color_create(

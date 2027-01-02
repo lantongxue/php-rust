@@ -1013,10 +1013,10 @@ pub fn zend_quick_get_constant_impl(
         opline: *const zend_op,
         ptr: *mut c_void,
     ) {
-        unsafe {
+        {
         let slot = (ex_read_ptr(execute_data, EX_RUN_TIME_CACHE_OFFSET) as *mut u8)
-            .add((*opline).extended_value as usize) as *mut *mut c_void;
-        *slot = ptr;
+            .wrapping_add(php_zend_helpers::ptr_mut_c(opline).extended_value as usize) as *mut *mut c_void;
+        php_zend_helpers::ptr_write_c(slot, ptr);
             }
     }
 

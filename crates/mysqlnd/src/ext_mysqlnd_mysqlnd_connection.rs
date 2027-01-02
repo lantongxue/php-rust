@@ -3039,9 +3039,9 @@ fn mysqlnd_mysqlnd_conn_data_get_server_version_pub(
 fn mysqlnd_mysqlnd_conn_data_more_results_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> bool {
-    unsafe {
+    {
     DBG_ENTER(b"mysqlnd_conn_data::more_results\0" as *const u8 as *const ::core::ffi::c_char);
-    return if (*(*conn).upsert_status).server_status & 8 as ::core::ffi::c_uint != 0 {
+    return if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(conn).upsert_status).server_status & 8 as ::core::ffi::c_uint != 0 {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -3639,12 +3639,12 @@ fn mysqlnd_mysqlnd_conn_data_get_connection_stats_pub(
     conn: *const MYSQLND_CONN_DATA,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     DBG_ENTER(
         b"mysqlnd_conn_data::get_connection_stats\0" as *const u8 as *const ::core::ffi::c_char,
     );
     mysqlnd_fill_stats_hash(
-        (*conn).stats,
+        php_zend_helpers::ptr_mut_c(conn).stats,
         &raw const mysqlnd_stats_values_names as *const MYSQLND_STRING,
         return_value,
     );

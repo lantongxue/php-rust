@@ -1833,11 +1833,11 @@ fn lxb_selectors_next_list(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
-    if (*(*(*entry).selector).list).next.is_null() {
+    {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(entry).selector).list).next.is_null() {
         return lxb_selectors_exit(selectors);
     }
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut_c(selectors).state = Some(
         lxb_selectors_state_find
            ,
     );
@@ -1848,11 +1848,11 @@ fn lxb_selectors_next_list_forward(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
-    if (*(*(*entry).selector).list).next.is_null() {
+    {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(entry).selector).list).next.is_null() {
         return lxb_selectors_exit(selectors);
     }
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut_c(selectors).state = Some(
         lxb_selectors_state_find_forward
            ,
     );

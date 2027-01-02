@@ -428,9 +428,9 @@ pub fn lxb_css_at_rule_namespace_prelude_end(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    (*at).prelude_end = (*token).offset as size_t;
+    php_zend_helpers::ptr_mut_c(at).prelude_end = php_zend_helpers::ptr_mut_c(token).offset as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
@@ -495,9 +495,9 @@ pub fn lxb_css_at_rule_media_prelude_end(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    (*at).prelude_end = (*token).offset as size_t;
+    php_zend_helpers::ptr_mut_c(at).prelude_end = php_zend_helpers::ptr_mut_c(token).offset as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
@@ -562,9 +562,9 @@ pub fn lxb_css_at_rule_font_face_prelude_end(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    (*at).prelude_end = (*token).offset as size_t;
+    php_zend_helpers::ptr_mut_c(at).prelude_end = php_zend_helpers::ptr_mut_c(token).offset as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }

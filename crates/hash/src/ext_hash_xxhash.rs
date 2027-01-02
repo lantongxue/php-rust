@@ -417,8 +417,8 @@ pub fn PHP_XXH32Copy(
     mut orig_context: *const PHP_XXH32_CTX,
     mut copy_context: *mut PHP_XXH32_CTX,
 ) -> zend_result {
-    unsafe {
-    (*copy_context).s = (*orig_context).s;
+    {
+    php_zend_helpers::ptr_mut_c(copy_context).s = php_zend_helpers::ptr_mut_c(orig_context).s;
     return SUCCESS;
     }
 }
@@ -556,8 +556,8 @@ pub fn PHP_XXH64Copy(
     mut orig_context: *const PHP_XXH64_CTX,
     mut copy_context: *mut PHP_XXH64_CTX,
 ) -> zend_result {
-    unsafe {
-    (*copy_context).s = (*orig_context).s;
+    {
+    php_zend_helpers::ptr_mut_c(copy_context).s = php_zend_helpers::ptr_mut_c(orig_context).s;
     return SUCCESS;
     }
 }
@@ -761,8 +761,8 @@ pub fn PHP_XXH3_64_Copy(
     mut orig_context: *const PHP_XXH3_64_CTX,
     mut copy_context: *mut PHP_XXH3_64_CTX,
 ) -> zend_result {
-    unsafe {
-    (*copy_context).s = (*orig_context).s;
+    {
+    php_zend_helpers::ptr_mut_c(copy_context).s = php_zend_helpers::ptr_mut_c(orig_context).s;
     return SUCCESS;
     }
 }
@@ -884,8 +884,8 @@ pub fn PHP_XXH3_128_Copy(
     mut orig_context: *const PHP_XXH3_128_CTX,
     mut copy_context: *mut PHP_XXH3_128_CTX,
 ) -> zend_result {
-    unsafe {
-    (*copy_context).s = (*orig_context).s;
+    {
+    php_zend_helpers::ptr_mut_c(copy_context).s = php_zend_helpers::ptr_mut_c(orig_context).s;
     return SUCCESS;
     }
 }

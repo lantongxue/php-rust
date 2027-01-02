@@ -322,9 +322,9 @@ use php_dom_helpers::php_dom_follow_spec_intern;
 pub fn php_dom_get_namednodemap_length(
     mut obj: *mut dom_object,
 ) -> zend_long {
-    unsafe {
-    let mut objmap: *mut dom_nnodemap_object = (*obj).ptr as *mut dom_nnodemap_object;
-    return (*(*objmap).handler)
+    {
+    let mut objmap: *mut dom_nnodemap_object = php_zend_helpers::ptr_mut_c(obj).ptr as *mut dom_nnodemap_object;
+    return php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(objmap).handler)
         .length
         .expect("non-null function pointer")(objmap as *mut dom_nnodemap_object);
     }

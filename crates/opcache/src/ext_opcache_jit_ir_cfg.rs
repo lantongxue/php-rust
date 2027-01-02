@@ -1590,12 +1590,12 @@ struct ir_chain {
 }
 
 extern "C" fn ir_edge_info_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
-    unsafe {
+    {
     let e1 = b1 as *const ir_edge_info;
     let e2 = b2 as *const ir_edge_info;
 
-    if (*e1).freq != (*e2).freq {
-        return if (*e1).freq < (*e2).freq { 1 } else { -1 };
+    if php_zend_helpers::ptr_mut_c(e1).freq != php_zend_helpers::ptr_mut_c(e2).freq {
+        return if php_zend_helpers::ptr_mut_c(e1).freq < php_zend_helpers::ptr_mut_c(e2).freq { 1 } else { -1 };
     }
     /* In case of equal frequencies, try to avoid penalization of one of the "equal" paths by
      * preferring the first RPO successor (in conditional branches) and the last RPO predecessor
@@ -1604,10 +1604,10 @@ extern "C" fn ir_edge_info_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
      * See "Static Basic Block Reordering Heuristics for Implicit Control Flow in Baseline JITs"
      * Polito Guillermo, Ducasse Stephane, and Tesone Pablo (2021)
      */
-    if (*e1).from != (*e2).from {
-        (*e2).from as c_int - (*e1).from as c_int
+    if php_zend_helpers::ptr_mut_c(e1).from != php_zend_helpers::ptr_mut_c(e2).from {
+        php_zend_helpers::ptr_mut_c(e2).from as c_int - php_zend_helpers::ptr_mut_c(e1).from as c_int
     } else {
-        (*e1).to as c_int - (*e2).to as c_int
+        php_zend_helpers::ptr_mut_c(e1).to as c_int - php_zend_helpers::ptr_mut_c(e2).to as c_int
     }
     }
 }

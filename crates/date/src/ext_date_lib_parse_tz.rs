@@ -2573,9 +2573,9 @@ pub fn timelib_timezone_identifiers_list(
     mut tzdb: *const timelib_tzdb,
     mut count: *mut ::core::ffi::c_int,
 ) -> *const timelib_tzdb_index_entry {
-    unsafe {
-    *count = (*tzdb).index_size;
-    return (*tzdb).index;
+    {
+    php_zend_helpers::ptr_write_c(count, php_zend_helpers::ptr_mut_c(tzdb).index_size);
+    return php_zend_helpers::ptr_mut_c(tzdb).index;
     }
 }
 pub fn timelib_timezone_id_is_valid(

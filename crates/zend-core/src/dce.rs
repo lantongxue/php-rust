@@ -604,11 +604,11 @@ fn is_bad_mod(
     mut use_0: ::core::ffi::c_int,
     mut def: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
+    {
     if def < 0 as ::core::ffi::c_int {
         return true;
     }
-    if crate::zend_type_core::flags_any_set((*(*ssa).var_info.wrapping_offset(use_0 as isize)).type_0, MAY_BE_REF as uint32_t) {
+    if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_offset(use_0 as isize)).type_0, MAY_BE_REF as uint32_t) {
         return true;
     }
     return false;

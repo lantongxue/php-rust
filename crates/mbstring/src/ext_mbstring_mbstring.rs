@@ -2057,9 +2057,9 @@ fn php_mb_zend_encoding_name_getter(
 fn php_mb_zend_encoding_lexer_compatibility_checker(
     mut _encoding: *const zend_encoding,
 ) -> bool {
-    unsafe {
+    {
     let mut encoding: *const mbfl_encoding = _encoding as *const mbfl_encoding;
-    return php_zend_type_core::flags_are_clear((*encoding).flag, MBFL_ENCTYPE_GL_UNSAFE as ::core::ffi::c_uint);
+    return php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(encoding).flag, MBFL_ENCTYPE_GL_UNSAFE as ::core::ffi::c_uint);
     }
 }
 fn php_mb_zend_encoding_detector(

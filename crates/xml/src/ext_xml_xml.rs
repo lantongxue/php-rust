@@ -1489,12 +1489,12 @@ fn xml_set_handler(
     parser_handler: *mut zend_fcall_info_cache,
     fn_0: *const zend_fcall_info_cache,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*parser_handler).function_handler.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(parser_handler).function_handler.is_null()) {
         zend_fcc_dtor(parser_handler);
-        (*parser_handler).function_handler = ::core::ptr::null_mut::<zend_function>();
+        php_zend_helpers::ptr_mut_c(parser_handler).function_handler = ::core::ptr::null_mut::<zend_function>();
     }
-    if php_zend_type_core::ptr_is_present((*fn_0).function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(fn_0).function_handler.is_null()) {
         zend_fcc_dup(parser_handler, fn_0);
     }
     }

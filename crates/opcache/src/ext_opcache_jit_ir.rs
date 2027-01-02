@@ -1033,11 +1033,11 @@ pub fn ir_op_flags_of(op: u8) -> u32 {
 
 /// ir_operands_count (ir_private.h:975-985, always-inline).
 pub fn ir_operands_count(_ctx: *const ir_ctx, insn: *const ir_insn) -> ir_ref {
-    unsafe {
-    let flags = ir_op_flags_of((*insn).op);
+    {
+    let flags = ir_op_flags_of(php_zend_helpers::ptr_mut_c(insn).op);
     let mut n = (flags & IR_OP_FLAG_OPERANDS_MASK) >> IR_OP_FLAG_OPERANDS_SHIFT;
     if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_VAR_INPUTS) {
-        n = (*insn).inputs_count as u32;
+        n = php_zend_helpers::ptr_mut_c(insn).inputs_count as u32;
     }
     n as ir_ref
     }
@@ -1045,11 +1045,11 @@ pub fn ir_operands_count(_ctx: *const ir_ctx, insn: *const ir_insn) -> ir_ref {
 
 /// ir_input_edges_count (ir_private.h:987-996).
 pub fn ir_input_edges_count(_ctx: *const ir_ctx, insn: *const ir_insn) -> ir_ref {
-    unsafe {
-    let flags = ir_op_flags_of((*insn).op);
+    {
+    let flags = ir_op_flags_of(php_zend_helpers::ptr_mut_c(insn).op);
     let mut n = flags & IR_OP_FLAG_EDGES_MASK;
     if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_VAR_INPUTS) {
-        n = (*insn).inputs_count as u32;
+        n = php_zend_helpers::ptr_mut_c(insn).inputs_count as u32;
     }
     n as ir_ref
     }

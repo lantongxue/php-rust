@@ -939,12 +939,12 @@ fn dom_prefix_found_in_ns_prefix_map(
 fn dom_get_attribute_value(
     mut attr: *const xmlAttr,
 ) -> *const xmlChar {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*attr).children.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(attr).children.is_null()) {
         return b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
-    return if !(*(*attr).children).content.is_null() {
-        (*(*attr).children).content
+    return if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(attr).children).content.is_null() {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(attr).children).content
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar
     };

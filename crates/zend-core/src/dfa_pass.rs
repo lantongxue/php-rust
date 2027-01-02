@@ -953,11 +953,11 @@ fn safe_instanceof(
     mut ce1: *const zend_class_entry,
     mut ce2: *const zend_class_entry,
 ) -> bool {
-    unsafe {
+    {
     if ce1 == ce2 {
         return true;
     }
-    if crate::zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
+    if crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         return false;
     }
     return instanceof_function(ce1, ce2);

@@ -369,9 +369,9 @@ fn dominates(
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    while (*blocks.wrapping_offset(b as isize)).level > (*blocks.wrapping_offset(a as isize)).level {
-        b = (*blocks.wrapping_offset(b as isize)).idom;
+    {
+    while php_zend_helpers::ptr_mut_c(blocks.wrapping_offset(b as isize)).level > php_zend_helpers::ptr_mut_c(blocks.wrapping_offset(a as isize)).level {
+        b = php_zend_helpers::ptr_mut_c(blocks.wrapping_offset(b as isize)).idom;
     }
     return a == b;
     }

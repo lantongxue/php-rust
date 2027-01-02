@@ -1544,9 +1544,9 @@ pub fn xdebug_qm_assign_handler(
 pub fn xdebug_assign_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
-        (*(*execute_data).opline).extended_value,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
     }
@@ -1554,9 +1554,9 @@ pub fn xdebug_assign_op_handler(
 pub fn xdebug_assign_dim_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
-        (*(*execute_data).opline).extended_value,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
     }
@@ -1564,9 +1564,9 @@ pub fn xdebug_assign_dim_op_handler(
 pub fn xdebug_assign_obj_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
-        (*(*execute_data).opline).extended_value,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
     }
@@ -1574,9 +1574,9 @@ pub fn xdebug_assign_obj_op_handler(
 pub fn xdebug_assign_static_prop_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
-        (*(*execute_data).opline).extended_value,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
     }

@@ -93,6 +93,12 @@ pub fn ptr_read<T: Copy>(p: *const T) -> T {
 pub fn ptr_write<T>(p: *mut T, v: T) {
     unsafe { *p = v }
 }
+pub fn ptr_mut_c<'a, T>(p: *const T) -> &'a mut T {
+    unsafe { &mut *(p as *mut T) }
+}
+pub fn ptr_write_c<T>(p: *const T, v: T) {
+    unsafe { *(p as *mut T) = v }
+}
 pub fn zeroed<T>() -> T {
     unsafe { ::core::mem::zeroed() }
 }

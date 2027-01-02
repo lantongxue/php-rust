@@ -44,10 +44,10 @@ pub fn zend_stack_push(
     }
 }
 pub fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if (*stack).top > 0 as ::core::ffi::c_int {
-        return ((*stack).elements as *mut ::core::ffi::c_char)
-            .offset(((*stack).size * ((*stack).top - 1 as ::core::ffi::c_int)) as isize)
+    {
+    if php_zend_helpers::ptr_mut_c(stack).top > 0 as ::core::ffi::c_int {
+        return (php_zend_helpers::ptr_mut_c(stack).elements as *mut ::core::ffi::c_char)
+            .wrapping_offset((php_zend_helpers::ptr_mut_c(stack).size * (php_zend_helpers::ptr_mut_c(stack).top - 1 as ::core::ffi::c_int)) as isize)
             as *mut ::core::ffi::c_void;
     } else {
         return NULL;

@@ -4814,9 +4814,9 @@ fn scdf_is_edge_feasible(
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    let mut edge: uint32_t = scdf_edge(&raw const (*(*scdf).ssa).cfg, from, to);
-    return zend_bitset_in((*scdf).feasible_edges, edge);
+    {
+    let mut edge: uint32_t = scdf_edge(&raw const php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(scdf).ssa).cfg, from, to);
+    return zend_bitset_in(php_zend_helpers::ptr_mut_c(scdf).feasible_edges, edge);
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

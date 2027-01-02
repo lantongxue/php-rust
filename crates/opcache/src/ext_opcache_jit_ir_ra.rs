@@ -3058,13 +3058,13 @@ struct ir_coalesce_block {
 /// ir_block_cmp (ir_ra.c:1757-1773). Note: equal blocks
 /// compare as 1, as in C.
 extern "C" fn ir_block_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
-    unsafe {
+    {
     let d1 = b1 as *const ir_coalesce_block;
     let d2 = b2 as *const ir_coalesce_block;
-    if (*d1).loop_depth > (*d2).loop_depth {
+    if php_zend_helpers::ptr_mut_c(d1).loop_depth > php_zend_helpers::ptr_mut_c(d2).loop_depth {
         -1
-    } else if (*d1).loop_depth == (*d2).loop_depth {
-        if (*d1).b < (*d2).b {
+    } else if php_zend_helpers::ptr_mut_c(d1).loop_depth == php_zend_helpers::ptr_mut_c(d2).loop_depth {
+        if php_zend_helpers::ptr_mut_c(d1).b < php_zend_helpers::ptr_mut_c(d2).b {
             -1
         } else {
             1

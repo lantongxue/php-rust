@@ -4858,11 +4858,11 @@ fn zend_ffi_get_class_name(
 fn zend_ffi_cdata_get_class_name(
     mut zobj: *const zend_object,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut cdata: *const zend_ffi_cdata = zobj as *mut zend_ffi_cdata;
     return zend_ffi_get_class_name(
-        (*(*zobj).ce).name,
-        ((*cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(zobj).ce).name,
+        (php_zend_helpers::ptr_mut_c(cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type,
     );
     }
@@ -5989,11 +5989,11 @@ fn zend_ffi_is_same_type(
 fn zend_ffi_ctype_get_class_name(
     mut zobj: *const zend_object,
 ) -> *mut zend_string {
-    unsafe {
+    {
     let mut ctype: *mut zend_ffi_ctype = zobj as *mut zend_ffi_ctype;
     return zend_ffi_get_class_name(
-        (*(*zobj).ce).name,
-        ((*ctype).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(zobj).ce).name,
+        (php_zend_helpers::ptr_mut_c(ctype).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type,
     );
     }
@@ -9990,14 +9990,14 @@ fn zend_ffi_same_tags(
     mut old: *const zend_ffi_tag,
     mut tag: *const zend_ffi_tag,
 ) -> bool {
-    unsafe {
-    if (*old).kind as ::core::ffi::c_uint != (*tag).kind as ::core::ffi::c_uint {
+    {
+    if php_zend_helpers::ptr_mut_c(old).kind as ::core::ffi::c_uint != php_zend_helpers::ptr_mut_c(tag).kind as ::core::ffi::c_uint {
         return false;
     }
     return zend_ffi_same_types(
-        ((*old).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
+        (php_zend_helpers::ptr_mut_c(old).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type,
-        ((*tag).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
+        (php_zend_helpers::ptr_mut_c(tag).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type,
     );
     }

@@ -106,8 +106,8 @@ pub fn phpdbg_do_break_at(
 pub fn phpdbg_do_break_del(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    phpdbg_delete_breakpoint((*param).num as zend_ulong);
+    {
+    phpdbg_delete_breakpoint(php_zend_helpers::ptr_mut_c(param).num as zend_ulong);
     return SUCCESS as ::core::ffi::c_int;
     }
 }

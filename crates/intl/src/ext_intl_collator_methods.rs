@@ -1273,9 +1273,9 @@ fn collator_cmp_sort_keys(
     p1: *const ::core::ffi::c_void,
     p2: *const ::core::ffi::c_void,
 ) -> i32 {
-    unsafe {
-    let key1 = (*(p1 as *const CollatorSortKeyIndex)).key;
-    let key2 = (*(p2 as *const CollatorSortKeyIndex)).key;
+    {
+    let key1 = php_zend_helpers::ptr_mut_c((p1 as *const CollatorSortKeyIndex)).key;
+    let key2 = php_zend_helpers::ptr_mut_c((p2 as *const CollatorSortKeyIndex)).key;
     libc_strcmp(key1, key2)
     }
 }

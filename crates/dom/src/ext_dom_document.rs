@@ -1219,15 +1219,15 @@ pub fn dom_document_strict_error_checking_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*doc_prop).stricterror as ::core::ffi::c_int) {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(doc_prop).stricterror as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }
@@ -1247,15 +1247,15 @@ pub fn dom_document_format_output_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*doc_prop).formatoutput as ::core::ffi::c_int) {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(doc_prop).formatoutput as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }
@@ -1275,15 +1275,15 @@ pub fn dom_document_validate_on_parse_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*doc_prop).validateonparse as ::core::ffi::c_int) {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(doc_prop).validateonparse as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }
@@ -1303,16 +1303,16 @@ pub fn dom_document_resolve_externals_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*doc_prop).resolveexternals as ::core::ffi::c_int)
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(doc_prop).resolveexternals as ::core::ffi::c_int)
     {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }
@@ -1332,17 +1332,17 @@ pub fn dom_document_preserve_whitespace_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if (*doc_prop).preservewhitespace as ::core::ffi::c_int
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_helpers::ptr_mut_c(doc_prop).preservewhitespace as ::core::ffi::c_int
         != 0
     {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }
@@ -1362,15 +1362,15 @@ pub fn dom_document_recover_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*doc_prop).recover as ::core::ffi::c_int) {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(doc_prop).recover as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }
@@ -1390,17 +1390,17 @@ pub fn dom_document_substitute_entities_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
-        (*obj).document,
+        php_zend_helpers::ptr_mut_c(obj).document,
     );
-    (*retval).u1.type_info = (if (*doc_prop).substituteentities as ::core::ffi::c_int
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, (if php_zend_helpers::ptr_mut_c(doc_prop).substituteentities as ::core::ffi::c_int
         != 0
     {
         IS_TRUE
     } else {
         IS_FALSE
-    }) as uint32_t;
+    }) as uint32_t);
     return SUCCESS;
     }
 }

@@ -556,12 +556,12 @@ fn ir_is_dead_load_ex(
     flags: u32,
     insn: *const ir_insn,
 ) -> bool {
-    unsafe {
+    {
     if flags & (IR_OP_FLAG_MEM | IR_OP_FLAG_MEM_MASK)
         == (IR_OP_FLAG_MEM | IR_OP_FLAG_MEM_LOAD)
     {
         return use_count(ctx, ref_) == 1;
-    } else if (*insn).op == IR_ALLOCA || (*insn).op == IR_BLOCK_BEGIN {
+    } else if php_zend_helpers::ptr_mut_c(insn).op == IR_ALLOCA || php_zend_helpers::ptr_mut_c(insn).op == IR_BLOCK_BEGIN {
         return use_count(ctx, ref_) == 1;
     }
     false

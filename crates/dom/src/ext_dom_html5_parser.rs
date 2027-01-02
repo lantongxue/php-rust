@@ -934,11 +934,11 @@ fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if idx >= (*array).length {
+    {
+    if idx >= php_zend_helpers::ptr_mut_c(array).length {
         return NULL;
     }
-    return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
+    return php_zend_helpers::ptr_mut_c(array).list.wrapping_offset(idx.wrapping_mul(php_zend_helpers::ptr_mut_c(array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
     }
 }

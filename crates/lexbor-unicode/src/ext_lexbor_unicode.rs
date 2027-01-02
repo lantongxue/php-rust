@@ -1311,11 +1311,11 @@ pub fn lxb_unicode_normalization_entry(
 pub fn lxb_unicode_normalization_entry_by_cp(
     mut cp: lxb_codepoint_t,
 ) -> *const lxb_unicode_normalization_entry_t {
-    unsafe {
+    {
     let mut entry: *const lxb_unicode_entry_t = lxb_unicode_entry(cp);
     return (&raw const lxb_unicode_normalization_entries
         as *const lxb_unicode_normalization_entry_t)
-        .offset((*entry).normalization as isize)
+        .wrapping_offset(php_zend_helpers::ptr_mut_c(entry).normalization as isize)
         as *const lxb_unicode_normalization_entry_t;
     }
 }

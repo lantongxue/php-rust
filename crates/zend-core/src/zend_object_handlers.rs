@@ -1596,15 +1596,15 @@ pub fn zend_check_property_access(
 pub extern "C" fn zend_asymmetric_property_has_set_access(
     mut prop_info: *const zend_property_info,
 ) -> bool {
-    unsafe {
+    {
     let mut scope: *const zend_class_entry = get_fake_or_executed_scope();
-    if (*prop_info).ce == scope as *mut zend_class_entry {
+    if php_zend_helpers::ptr_mut_c(prop_info).ce == scope as *mut zend_class_entry {
         return true_0 != 0;
     }
-    return ((*prop_info).flags
+    return (php_zend_helpers::ptr_mut_c(prop_info).flags
         & ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t
         != 0
-        && is_protected_compatible_scope((*(*prop_info).prototype).ce, scope) != 0);
+        && is_protected_compatible_scope(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(prop_info).prototype).ce, scope) != 0);
     }
 }
 fn zend_property_guard_dtor(mut el: *mut zval) {

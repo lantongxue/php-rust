@@ -1236,12 +1236,12 @@ pub fn php_hash_serialize(
     mut magic: *mut zend_long,
     mut zv: *mut zval,
 ) -> hash_spec_result {
-    unsafe {
-    if (*(*hash).ops).serialize_spec.is_null() {
+    {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(hash).ops).serialize_spec.is_null() {
         return HASH_SPEC_FAILURE;
     }
-    *magic = PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long;
-    return php_hash_serialize_spec(hash, zv, (*(*hash).ops).serialize_spec);
+    php_zend_helpers::ptr_write_c(magic, PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long);
+    return php_hash_serialize_spec(hash, zv, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(hash).ops).serialize_spec);
     }
 }
 #[no_mangle]
@@ -1250,11 +1250,11 @@ pub fn php_hash_unserialize(
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
-    unsafe {
-    if !(*(*hash).ops).serialize_spec.is_null()
+    {
+    if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(hash).ops).serialize_spec.is_null()
         && magic == PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long
     {
-        return php_hash_unserialize_spec(hash, zv, (*(*hash).ops).serialize_spec);
+        return php_hash_unserialize_spec(hash, zv, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(hash).ops).serialize_spec);
     }
     return HASH_SPEC_FAILURE;
     }
