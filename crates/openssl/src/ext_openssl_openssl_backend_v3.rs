@@ -2195,7 +2195,7 @@ fn php_openssl_copy_curve_25519_448_params(
     mut assoc_name: *const ::core::ffi::c_char,
     mut pkey: *mut EVP_PKEY,
 ) {
-    unsafe {
+    {
     let mut ary: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2211,8 +2211,8 @@ fn php_openssl_copy_curve_25519_448_params(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut ary;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_assoc_zval(return_value, assoc_name, &raw mut ary);
     php_openssl_copy_octet_string_param(
         &raw mut ary,

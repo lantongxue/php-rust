@@ -2817,7 +2817,7 @@ fn odbc_stmt_get_column_meta(
     mut colno: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2828,8 +2828,8 @@ fn odbc_stmt_get_column_meta(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = return_value;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     add_assoc_long(
         return_value,
         b"pdo_type\0" as *const u8 as *const ::core::ffi::c_char,

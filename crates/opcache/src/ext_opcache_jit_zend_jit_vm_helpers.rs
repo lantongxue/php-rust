@@ -478,7 +478,7 @@ pub fn zend_jit_leave_top_func_helper_impl(
     _opline: *const zend_op,
     call_info: u32,
 ) -> VmRegs {
-    unsafe {
+    {
     if call_info & (ZEND_CALL_HAS_SYMBOL_TABLE | ZEND_CALL_FREE_EXTRA_ARGS) != 0 {
         if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_SYMBOL_TABLE) {
             zend_clean_and_cache_symbol_table(

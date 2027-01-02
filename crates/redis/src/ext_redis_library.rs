@@ -9347,24 +9347,24 @@ pub extern "C" fn redis_sock_connect(
 pub extern "C" fn redis_sock_reconnect(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_int = 0;
-    let mut max_retries: ::core::ffi::c_int = (*redis_sock).max_retries;
+    let mut max_retries: ::core::ffi::c_int = php_zend_helpers::ptr_mut_c(redis_sock).max_retries;
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     redis_sock_clear_err(redis_sock);
-    (*redis_sock).max_retries = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(redis_sock).max_retries = 0 as ::core::ffi::c_int;
     ret = redis_sock_connect_impl(redis_sock, true);
     if ret == SUCCESS as ::core::ffi::c_int {
         ret = redis_sock_server_open(redis_sock);
     }
-    (*redis_sock).max_retries = max_retries;
+    php_zend_helpers::ptr_mut_c(redis_sock).max_retries = max_retries;
     if ret != SUCCESS as ::core::ffi::c_int {
         redis_sock_disconnect(
             redis_sock,
             1 as ::core::ffi::c_int,
             1 as ::core::ffi::c_int,
         );
-        (*redis_sock).status = REDIS_SOCK_STATUS_FAILED;
+        php_zend_helpers::ptr_mut_c(redis_sock).status = REDIS_SOCK_STATUS_FAILED;
     }
     return ret;
     }
@@ -10315,7 +10315,7 @@ pub extern "C" fn redis_sock_write(
     mut cmd: *const ::core::ffi::c_char,
     mut sz: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if redis_check_eof(
         redis_sock,
         false,
@@ -10328,7 +10328,7 @@ pub extern "C" fn redis_sock_write(
         return sz as ::core::ffi::c_int;
     }
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
-    (*redis_sock).status = REDIS_SOCK_STATUS_FAILED;
+    php_zend_helpers::ptr_mut_c(redis_sock).status = REDIS_SOCK_STATUS_FAILED;
     return -(1 as ::core::ffi::c_int);
     }
 }
@@ -11435,13 +11435,13 @@ pub extern "C" fn redis_pack(
     mut val: *mut *mut ::core::ffi::c_char,
     mut val_len: *mut size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut tmplen: size_t = 0;
     let mut tmpfree: ::core::ffi::c_int = 0;
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (php_zend_type_core::value_is_nonzero((*redis_sock).pack_ignore_numbers as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(redis_sock).pack_ignore_numbers as ::core::ffi::c_int)
         && (zval_get_type(z) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
             || zval_get_type(z) as ::core::ffi::c_int == 5 as ::core::ffi::c_int))
     {
@@ -12763,7 +12763,7 @@ fn redis_array_init_reply(
     mut z: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if (if count > 0 as ::core::ffi::c_longlong {
             (if count < 1024 as ::core::ffi::c_longlong {
@@ -12803,8 +12803,8 @@ fn redis_array_init_reply(
         ) as *mut zend_array
     };
     let mut __z: *mut zval = z;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     }
 }
 #[inline]

@@ -2092,17 +2092,17 @@ fn phar_set_pharfp(
 pub fn phar_open_archive_fp(
     mut phar: *mut phar_archive_data,
 ) -> zend_result {
-    unsafe {
+    {
     if !phar_get_pharfp(phar).is_null() {
         return SUCCESS;
     }
-    if php_check_open_basedir((*phar).fname) != 0 {
+    if php_check_open_basedir(php_zend_helpers::ptr_mut_c(phar).fname) != 0 {
         return FAILURE;
     }
     phar_set_pharfp(
         phar,
         _php_stream_open_wrapper_ex(
-            (*phar).fname,
+            php_zend_helpers::ptr_mut_c(phar).fname,
             b"rb\0" as *const u8 as *const ::core::ffi::c_char,
             0x2 as ::core::ffi::c_int | 0x10 as ::core::ffi::c_int
                 | 0 as ::core::ffi::c_int,

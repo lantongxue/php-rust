@@ -3901,29 +3901,29 @@ fn pdo_pgsql_set_attr(
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> bool {
-    unsafe {
+    {
     let mut bval: bool = false;
-    let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
+    let mut H: *mut pdo_pgsql_db_handle = php_zend_helpers::ptr_mut_c(dbh).driver_data as *mut pdo_pgsql_db_handle;
     match attr {
         20 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
                 return false_0 != 0;
             }
-            (*H).emulate_prepares = bval;
+            php_zend_helpers::ptr_mut_c(H).emulate_prepares = bval;
             return true_0 != 0;
         }
         1000 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
                 return false_0 != 0;
             }
-            (*H).disable_prepares = bval;
+            php_zend_helpers::ptr_mut_c(H).disable_prepares = bval;
             return true_0 != 0;
         }
         1 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
                 return false_0 != 0;
             }
-            (*H).default_fetching_laziness = !bval;
+            php_zend_helpers::ptr_mut_c(H).default_fetching_laziness = !bval;
             return true_0 != 0;
         }
         _ => return false_0 != 0,

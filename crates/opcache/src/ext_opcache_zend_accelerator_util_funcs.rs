@@ -1114,20 +1114,20 @@ pub fn zend_accel_finalize_delayed_early_binding_list(
 pub fn zend_accel_free_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*persistent_script).num_early_bindings) {
+    {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(persistent_script).num_early_bindings) {
         let mut i: uint32_t = 0 as uint32_t;
-        while i < (*persistent_script).num_early_bindings {
+        while i < php_zend_helpers::ptr_mut_c(persistent_script).num_early_bindings {
             let mut early_binding: *mut zend_early_binding =
-                (*persistent_script).early_bindings.offset(i as isize) as *mut zend_early_binding;
-            zend_string_release((*early_binding).lcname as *mut zend_string);
-            zend_string_release((*early_binding).rtd_key as *mut zend_string);
-            zend_string_release((*early_binding).lc_parent_name as *mut zend_string);
+                php_zend_helpers::ptr_mut_c(persistent_script).early_bindings.wrapping_offset(i as isize) as *mut zend_early_binding;
+            zend_string_release(php_zend_helpers::ptr_mut_c(early_binding).lcname as *mut zend_string);
+            zend_string_release(php_zend_helpers::ptr_mut_c(early_binding).rtd_key as *mut zend_string);
+            zend_string_release(php_zend_helpers::ptr_mut_c(early_binding).lc_parent_name as *mut zend_string);
             i = i.wrapping_add(1);
         }
-        _efree((*persistent_script).early_bindings as *mut ::core::ffi::c_void);
-        (*persistent_script).early_bindings = ::core::ptr::null_mut::<zend_early_binding>();
-        (*persistent_script).num_early_bindings = 0 as uint32_t;
+        _efree(php_zend_helpers::ptr_mut_c(persistent_script).early_bindings as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(persistent_script).early_bindings = ::core::ptr::null_mut::<zend_early_binding>();
+        php_zend_helpers::ptr_mut_c(persistent_script).num_early_bindings = 0 as uint32_t;
     }
     }
 }

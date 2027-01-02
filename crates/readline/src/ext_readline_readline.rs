@@ -1214,7 +1214,7 @@ pub fn zif_readline_completion_function(
     }
 }
 extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_char) {
-    unsafe {
+    {
     let mut params: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1225,9 +1225,9 @@ extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_char) {
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    dummy.u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut dummy.u1.type_info, IS_NULL as uint32_t);
     _readline_string_zval(
-        (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize)
+        (&raw mut params as *mut zval).wrapping_offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
         the_line,
     );
@@ -1240,7 +1240,7 @@ extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_char) {
         ::core::ptr::null_mut::<HashTable>(),
     );
     zval_ptr_dtor(
-        (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize)
+        (&raw mut params as *mut zval).wrapping_offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
     zval_ptr_dtor(&raw mut dummy);

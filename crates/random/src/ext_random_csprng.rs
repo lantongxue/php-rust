@@ -494,7 +494,7 @@ pub extern "C" fn php_random_bytes(
     mut size: size_t,
     mut should_throw: bool,
 ) -> zend_result {
-    unsafe {
+    {
     let mut errstr: [::core::ffi::c_char; 128] = [0; 128];
     let mut result: zend_result = php_random_bytes_ex(
         bytes,

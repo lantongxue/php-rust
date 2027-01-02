@@ -632,18 +632,18 @@ pub fn zm_deactivate_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.oserrstr.is_null()) {
-        _efree((*dblib_globals.as_ptr()).err.oserrstr as *mut ::core::ffi::c_void);
-        (*dblib_globals.as_ptr()).err.oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.oserrstr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.oserrstr as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.dberrstr.is_null()) {
-        _efree((*dblib_globals.as_ptr()).err.dberrstr as *mut ::core::ffi::c_void);
-        (*dblib_globals.as_ptr()).err.dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.dberrstr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.dberrstr as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.lastmsg.is_null()) {
-        _efree((*dblib_globals.as_ptr()).err.lastmsg as *mut ::core::ffi::c_void);
-        (*dblib_globals.as_ptr()).err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.lastmsg.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.lastmsg as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(dblib_globals.as_ptr()).err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
     }

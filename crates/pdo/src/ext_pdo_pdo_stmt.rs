@@ -6336,11 +6336,11 @@ fn pdo_row_get_property_ptr_ptr(
     }
 }
 fn pdo_row_free_storage(mut std: *mut zend_object) {
-    unsafe {
+    {
     let mut row: *mut pdo_row_t = php_pdo_row_fetch_object(std);
-    if php_zend_type_core::ptr_is_present((*row).stmt.is_null()) {
-        (*(*row).stmt).lazy_object_ref = ::core::ptr::null_mut::<zend_object>();
-        zend_object_release(&raw mut (*(*row).stmt).std);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(row).stmt.is_null()) {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(row).stmt).lazy_object_ref = ::core::ptr::null_mut::<zend_object>();
+        zend_object_release(&raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(row).stmt).std);
     }
     zend_object_std_dtor(std);
     }

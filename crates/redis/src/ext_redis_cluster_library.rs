@@ -729,7 +729,7 @@ pub(crate) fn redis_array_init_reply(
     mut z: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if (if count > 0 as ::core::ffi::c_longlong {
             (if count < 1024 as ::core::ffi::c_longlong {
@@ -769,8 +769,8 @@ pub(crate) fn redis_array_init_reply(
         ) as *mut zend_array
     };
     let mut __z: *mut zval = z;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
     }
 }
 #[inline]
@@ -1354,7 +1354,7 @@ pub extern "C" fn cluster_send_exec(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let retval: ::core::ffi::c_int = cluster_send_slot(
         c,
         slot,
@@ -1363,7 +1363,7 @@ pub extern "C" fn cluster_send_exec(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
         TYPE_MULTIBULK,
     ) as ::core::ffi::c_int;
-    (*c).multi_len[(*(*c).master[slot as usize]).slot as usize] = (if (*c).reply_len
+    php_zend_helpers::ptr_mut_c(c).multi_len[php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(c).master[slot as usize]).slot as usize] = (if php_zend_helpers::ptr_mut_c(c).reply_len
         > 0 as ::core::ffi::c_longlong
     {
         1 as ::core::ffi::c_int
@@ -1405,7 +1405,7 @@ fn cluster_dist_free_ht(mut p: *mut zval) {
     }
 }
 pub fn cluster_dist_create() -> *mut HashTable {
-    unsafe {
+    {
     let mut ret: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     ret = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -2125,10 +2125,10 @@ pub fn cluster_node_add_slave(
     mut master: *mut redisClusterNode,
     mut slave: *mut redisClusterNode,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut index: zend_ulong = 0;
-    if php_zend_type_core::ptr_is_absent((*master).slaves.is_null()) {
-        (*master).slaves = (if false {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(master).slaves.is_null()) {
+        php_zend_helpers::ptr_mut_c(master).slaves = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2200,17 +2200,17 @@ pub fn cluster_node_add_slave(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            (*master).slaves,
+            php_zend_helpers::ptr_mut_c(master).slaves,
             0 as uint32_t,
             Some(ht_free_slave),
             false,
         );
         index = 1 as zend_ulong;
     } else {
-        index = (*(*master).slaves).nNextFreeElement as zend_ulong;
+        index = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(master).slaves).nNextFreeElement as zend_ulong;
     }
     return (zend_hash_index_update_ptr(
-        (*master).slaves,
+        php_zend_helpers::ptr_mut_c(master).slaves,
         index,
         slave as *mut ::core::ffi::c_void,
     ) != NULL_2) as ::core::ffi::c_int;

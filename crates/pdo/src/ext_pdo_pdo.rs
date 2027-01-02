@@ -671,7 +671,7 @@ pub fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_result {
 }
 #[no_mangle]
 pub extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver_t) {
-    unsafe {
+    {
     if !zend_hash_str_exists(
         module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -681,13 +681,13 @@ pub extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver_t) {
     }
     zend_hash_str_del(
         pdo_driver_specific_ce_hash.as_ptr(),
-        (*driver).driver_name,
-        (*driver).driver_name_len,
+        php_zend_helpers::ptr_mut_c(driver).driver_name,
+        php_zend_helpers::ptr_mut_c(driver).driver_name_len,
     );
     zend_hash_str_del(
         pdo_driver_hash.as_ptr(),
-        (*driver).driver_name,
-        (*driver).driver_name_len,
+        php_zend_helpers::ptr_mut_c(driver).driver_name,
+        php_zend_helpers::ptr_mut_c(driver).driver_name_len,
     );
     }
 }
@@ -989,7 +989,7 @@ pub fn zm_startup_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     pdo_sqlstate_init_error_table();
     _zend_hash_init(
         pdo_driver_hash.as_ptr(),
