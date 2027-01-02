@@ -1933,6 +1933,8 @@ fn restore_registration_snapshot() -> bool {
 
 pub fn request_startup() {
     unsafe {
+    // Pure-rust r218: dl_test temporary-module provider (dl assess-12).
+    php_c2rust_standard::ext_standard_dl::register_dl_test_provider(dl_test::get_module);
     // Round 605: the harness re-runs the MINIT region every
     // request; C runs MINIT under permanent interned storage
     // and switches to request storage at RINIT. A preload

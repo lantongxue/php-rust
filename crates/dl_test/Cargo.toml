@@ -13,7 +13,7 @@ license = "PHP-3.01"
 # dl_test.so into extension_dir for dl()/extension= loading.
 [lib]
 name = "dl_test"
-crate-type = ["cdylib"]
+crate-type = ["rlib"]  # pure-rust r218: provider-registered temporary module, no cdylib/dlopen (new definition)
 path = "src/lib.rs"
 
 [dependencies]

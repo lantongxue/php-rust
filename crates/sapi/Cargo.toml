@@ -85,3 +85,4 @@ php-c2rust-xmlwriter = { path = "../xmlwriter" } # pure-Rust line round 200
 php-c2rust-xsl = { path = "../xsl" } # pure-Rust line round 200
 php-c2rust-zip = { path = "../zip" } # pure-Rust line round 200
 php-c2rust-zlib = { path = "../zlib" } # pure-Rust line round 200
+php-c2rust-dl-test = { path = "../dl_test" } # pure-rust r218 dl_test temporary provider

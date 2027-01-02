@@ -75,6 +75,7 @@ use php_c2rust_xsl::ext_xsl_php_xsl::xsl_module_entry;
 use php_c2rust_zip::ext_zip_php_zip::zip_module_entry;
 
 pub fn php_register_internal_extensions() -> c_int {
+    php_c2rust_standard::ext_standard_dl::register_dl_test_provider(dl_test::get_module);
     unsafe {
     static mut BUILTIN: [*mut c_void; 67] = [
         date_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_date_ptr

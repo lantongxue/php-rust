@@ -491,6 +491,38 @@ pub fn php_static_module_name(
     None
     }
 }
+
+// Pure-Rust dl integration (round 218, dl assess-12 decision 1):
+// dl_test temporary-module simulation. The sapi crate (above every
+// extension crate) registers a provider returning the statically
+// linked dl_test module entry; php_load_extension then registers it
+// through the same temporary-module tail as a dlopen'ed library,
+// instead of dlopen. Request shutdown unregisters temporary modules
+// through the existing machinery.
+pub static DL_TEST_PROVIDER: php_zend_helpers::SyncCell<Option<fn() -> *mut zend_module_entry>> =
+    php_zend_helpers::SyncCell::new(None);
+pub fn register_dl_test_provider(f: fn() -> *mut zend_module_entry) {
+    DL_TEST_PROVIDER.set(Some(f));
+}
+pub fn php_dl_is_dl_test(filename: *const ::core::ffi::c_char) -> bool {
+    unsafe {
+        let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
+        let base = match raw.iter().rposition(|b| *b == b'/') {
+            Some(i) => &raw[i + 1..],
+            None => raw,
+        };
+        let mut name: &[u8] = base;
+        for suffix in [&b".so"[..], &b".dll"[..]] {
+            if name.ends_with(suffix) {
+                name = &name[..name.len() - suffix.len()];
+            }
+        }
+        if name.starts_with(b"php_") {
+            name = &name[4..];
+        }
+        name == b"dl_test"
+    }
+}
 #[no_mangle]
 pub extern "C" fn php_load_extension(
     mut filename: *const ::core::ffi::c_char,
@@ -571,6 +603,12 @@ pub extern "C" fn php_load_extension(
         _efree(libpath as *mut ::core::ffi::c_void);
         return FAILURE as ::core::ffi::c_int;
     }
+    if php_dl_is_dl_test(filename) {
+        if let Some(provider) = DL_TEST_PROVIDER.get() {
+            module_entry = provider();
+        }
+    }
+    if module_entry.is_null() {
     handle = php_load_shlib(libpath, &raw mut err1);
     if php_zend_type_core::ptr_is_absent(handle.is_null()) {
         let mut orig_libpath: *mut ::core::ffi::c_char = libpath;
@@ -643,7 +681,7 @@ pub extern "C" fn php_load_extension(
             )
             .is_null()
         {
-            dlclose(handle);
+            if !handle.is_null() { dlclose(handle); }
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 error_type,
@@ -653,7 +691,7 @@ pub extern "C" fn php_load_extension(
             );
             return FAILURE as ::core::ffi::c_int;
         }
-        dlclose(handle);
+        if !handle.is_null() { dlclose(handle); }
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             error_type,
@@ -664,6 +702,7 @@ pub extern "C" fn php_load_extension(
         return FAILURE as ::core::ffi::c_int;
     }
     module_entry = get_module.expect("non-null function pointer")();
+    }
     if zend_hash_str_exists(
         module_registry.as_ptr(),
         (*module_entry).name,
@@ -674,7 +713,7 @@ pub extern "C" fn php_load_extension(
             b"Module \"%s\" is already loaded\0" as *const u8 as *const ::core::ffi::c_char,
             (*module_entry).name,
         );
-        dlclose(handle);
+        if !handle.is_null() { dlclose(handle); }
         return FAILURE as ::core::ffi::c_int;
     }
     if (*module_entry).zend_api != ZEND_MODULE_API_NO as ::core::ffi::c_uint {
@@ -687,7 +726,7 @@ pub extern "C" fn php_load_extension(
             (*module_entry).zend_api,
             ZEND_MODULE_API_NO,
         );
-        dlclose(handle);
+        if !handle.is_null() { dlclose(handle); }
         return FAILURE as ::core::ffi::c_int;
     }
     if strcmp(
@@ -704,12 +743,12 @@ pub extern "C" fn php_load_extension(
             (*module_entry).build_id,
             b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        dlclose(handle);
+        if !handle.is_null() { dlclose(handle); }
         return FAILURE as ::core::ffi::c_int;
     }
     module_entry = zend_register_module_ex(module_entry, type_0);
     if php_zend_type_core::ptr_is_absent(module_entry.is_null()) {
-        dlclose(handle);
+        if !handle.is_null() { dlclose(handle); }
         return FAILURE as ::core::ffi::c_int;
     }
     (*module_entry).handle = handle;
@@ -717,7 +756,7 @@ pub extern "C" fn php_load_extension(
         && zend_startup_module_ex(module_entry) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
     {
-        dlclose(handle);
+        if !handle.is_null() { dlclose(handle); }
         return FAILURE as ::core::ffi::c_int;
     }
     if (type_0 == MODULE_TEMPORARY || php_zend_type_core::value_is_nonzero(start_now))
@@ -735,7 +774,7 @@ pub extern "C" fn php_load_extension(
                 b"Unable to initialize module '%s'\0" as *const u8 as *const ::core::ffi::c_char,
                 (*module_entry).name,
             );
-            dlclose(handle);
+            if !handle.is_null() { dlclose(handle); }
             return FAILURE as ::core::ffi::c_int;
         }
     }
