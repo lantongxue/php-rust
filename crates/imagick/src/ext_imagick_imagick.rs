@@ -592,7 +592,7 @@ pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
 pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _MagickWand = php_zend_layout::Magickwand;
-extern "C" {
+unsafe extern "C" {
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;
     fn NewMagickWand() -> *mut MagickWand;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
