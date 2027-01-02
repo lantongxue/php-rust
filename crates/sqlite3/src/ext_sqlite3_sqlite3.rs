@@ -129,7 +129,7 @@ use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{__sigsetjmp, sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
-extern "C" {
+unsafe extern "C" {
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;
     fn sqlite3_close(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;

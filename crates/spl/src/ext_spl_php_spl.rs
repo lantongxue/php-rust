@@ -197,8 +197,8 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    fn php_stream_open_for_zend_ex(
+unsafe extern "C" {
+    safe fn php_stream_open_for_zend_ex(
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
     ) -> zend_result;

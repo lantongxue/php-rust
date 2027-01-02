@@ -118,16 +118,16 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
-    fn var_replace(var_hash: *mut php_unserialize_data_t, ozval: *mut zval, nzval: *mut zval);
-    fn var_push_dtor(var_hash: *mut php_unserialize_data_t, val: *mut zval);
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_serialize(buf: *mut smart_str, struc: *mut zval, data: *mut php_serialize_data_t);
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn php_var_unserialize(
+unsafe extern "C" {
+    safe fn var_replace(var_hash: *mut php_unserialize_data_t, ozval: *mut zval, nzval: *mut zval);
+    safe fn var_push_dtor(var_hash: *mut php_unserialize_data_t, val: *mut zval);
+    safe fn php_var_serialize_init() -> php_serialize_data_t;
+    safe fn php_var_serialize_destroy(d: php_serialize_data_t);
+    safe fn php_var_serialize(buf: *mut smart_str, struc: *mut zval, data: *mut php_serialize_data_t);
+    safe fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    safe fn php_var_unserialize_init() -> php_unserialize_data_t;
+    safe fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    safe fn php_var_unserialize(
         rval: *mut zval,
         p: *mut *const ::core::ffi::c_uchar,
         max: *const ::core::ffi::c_uchar,
