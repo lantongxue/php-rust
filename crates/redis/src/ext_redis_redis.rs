@@ -1054,7 +1054,7 @@ fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    unsafe {
+    {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
@@ -2178,9 +2178,9 @@ fn redis_bless_scan_throw(
     mut scan: *const redisBlessScan,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
-        if php_zend_type_core::value_is_nonzero((*scan).cluster as ::core::ffi::c_int) {
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(scan).cluster as ::core::ffi::c_int) {
             redis_cluster_exception_ce.get()
         } else {
             redis_exception_ce.get()
@@ -3544,7 +3544,7 @@ fn pipeline_enqueue_cmd(
     mut redis_sock: *mut RedisSock,
     mut cmd: *mut RedisCmd,
 ) {
-    unsafe {
+    {
     pipeline_enqueue_cmd_strl(
         redis_sock,
         redis_cmd_str(cmd),
@@ -3584,7 +3584,7 @@ fn redis_process_request(
     mut redis_sock: *mut RedisSock,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return redis_process_request_strl(
         redis_sock,
         redis_cmd_str(cmd),
@@ -12119,7 +12119,7 @@ fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
 }
 #[inline]
 fn redis_cmd_free(mut cmd: *mut RedisCmd) {
-    unsafe {
+    {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
     }
 }

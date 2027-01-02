@@ -453,7 +453,7 @@ use php_zend_helpers::zend_string_equals;
 fn redis_hash_fetch_ops(
     mut zstr: *mut zend_string,
 ) -> *const php_hash_ops {
-    unsafe {
+    {
     return php_hash_fetch_ops(zstr);
     }
 }
