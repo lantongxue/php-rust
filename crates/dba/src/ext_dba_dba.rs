@@ -1455,11 +1455,11 @@ fn dba_connection_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*obj).handle as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(obj).handle as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
@@ -5156,7 +5156,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 16]
         },
     ]);
 fn register_dba_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"DBA_LMDB_USE_SUB_DIR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)

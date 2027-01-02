@@ -530,7 +530,7 @@ pub fn zflf_dl_test_frameless_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
 ) {
-    unsafe {
+    {
     let mut value: zend_long = 0;
     if !zend_parse_arg_long_ex(
         arg1,
@@ -543,8 +543,8 @@ pub fn zflf_dl_test_frameless_1(
         zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_LONG, arg1);
     } else {
         let mut __z: *mut zval = return_value;
-        (*__z).value.lval = value;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, value);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     };
     }
 }

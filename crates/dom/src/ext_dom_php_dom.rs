@@ -3205,18 +3205,18 @@ fn dom_objects_store_clone_obj(
 fn dom_modern_element_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut clone: *mut zend_object = dom_objects_store_clone_obj(zobject);
     let mut intern: *mut dom_object = php_dom_obj_from_obj(clone);
     let mut class_list: *mut zval = dom_element_class_list_zval(intern);
     if !(zval_get_type(class_list) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(class_list as *mut zval);
-        (*class_list).u1.type_info = IS_UNDEF as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(class_list).u1.type_info, IS_UNDEF as uint32_t);
     }
     let mut children: *mut zval = dom_parent_node_children(intern);
     if !(zval_get_type(children) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(children as *mut zval);
-        (*children).u1.type_info = IS_UNDEF as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(children).u1.type_info, IS_UNDEF as uint32_t);
     }
     return clone;
     }
@@ -3224,13 +3224,13 @@ fn dom_modern_element_clone_obj(
 fn dom_clone_obj_unset_children_property(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut clone: *mut zend_object = dom_objects_store_clone_obj(zobject);
     let mut intern: *mut dom_object = php_dom_obj_from_obj(clone);
     let mut children: *mut zval = dom_parent_node_children(intern);
     if !(zval_get_type(children) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(children as *mut zval);
-        (*children).u1.type_info = IS_UNDEF as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(children).u1.type_info, IS_UNDEF as uint32_t);
     }
     return clone;
     }

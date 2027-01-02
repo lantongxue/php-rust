@@ -619,9 +619,9 @@ pub fn php_dom_add_templated_content(
     mut template_node: *const xmlNode,
     mut fragment: xmlNodePtr,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
-        (*private_data).template_fragments = (if false {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(private_data).template_fragments.is_null()) {
+        php_zend_helpers::ptr_mut_c(private_data).template_fragments = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -693,15 +693,15 @@ pub fn php_dom_add_templated_content(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            (*private_data).template_fragments,
+            php_zend_helpers::ptr_mut_c(private_data).template_fragments,
             0 as uint32_t,
             None,
             false,
         );
-        zend_hash_real_init_mixed((*private_data).template_fragments);
+        zend_hash_real_init_mixed(php_zend_helpers::ptr_mut_c(private_data).template_fragments);
     }
     zend_hash_index_add_new_ptr(
-        (*private_data).template_fragments,
+        php_zend_helpers::ptr_mut_c(private_data).template_fragments,
         dom_mangle_pointer_for_key(template_node as *const ::core::ffi::c_void)
             as zend_ulong,
         fragment as *mut ::core::ffi::c_void,

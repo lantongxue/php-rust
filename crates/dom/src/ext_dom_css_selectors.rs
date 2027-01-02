@@ -594,7 +594,7 @@ pub fn dom_query_selector_find_array_callback(
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut qsa_ctx: *mut dom_query_selector_all_ctx = ctx
         as *mut dom_query_selector_all_ctx;
     let mut object: zval = _zval_struct {
@@ -602,8 +602,8 @@ pub fn dom_query_selector_find_array_callback(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    php_dom_create_object(node as xmlNodePtr, &raw mut object, (*qsa_ctx).intern);
-    zend_hash_next_index_insert_new((*qsa_ctx).list, &raw mut object);
+    php_dom_create_object(node as xmlNodePtr, &raw mut object, php_zend_helpers::ptr_mut_c(qsa_ctx).intern);
+    zend_hash_next_index_insert_new(php_zend_helpers::ptr_mut_c(qsa_ctx).list, &raw mut object);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }

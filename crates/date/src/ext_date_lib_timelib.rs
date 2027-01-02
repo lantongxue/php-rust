@@ -222,22 +222,22 @@ pub extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offset) {
 
 #[no_mangle]
 pub extern "C" fn timelib_error_container_dtor(mut errors: *mut timelib_error_container) {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
-    while i < (*errors).warning_count {
+    while i < php_zend_helpers::ptr_mut_c(errors).warning_count {
         _efree(
-            (*(*errors).warning_messages.offset(i as isize)).message as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(errors).warning_messages.wrapping_offset(i as isize)).message as *mut ::core::ffi::c_void,
         );
         i += 1;
     }
-    _efree((*errors).warning_messages as *mut ::core::ffi::c_void);
+    _efree(php_zend_helpers::ptr_mut_c(errors).warning_messages as *mut ::core::ffi::c_void);
     i = 0 as ::core::ffi::c_int;
-    while i < (*errors).error_count {
-        _efree((*(*errors).error_messages.offset(i as isize)).message as *mut ::core::ffi::c_void);
+    while i < php_zend_helpers::ptr_mut_c(errors).error_count {
+        _efree(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(errors).error_messages.wrapping_offset(i as isize)).message as *mut ::core::ffi::c_void);
         i += 1;
     }
-    _efree((*errors).error_messages as *mut ::core::ffi::c_void);
+    _efree(php_zend_helpers::ptr_mut_c(errors).error_messages as *mut ::core::ffi::c_void);
     _efree(errors as *mut ::core::ffi::c_void);
     }
 }

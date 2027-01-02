@@ -235,16 +235,16 @@ pub extern "C" fn timelib_set_timezone_from_offset(
     mut t: *mut timelib_time,
     mut utc_offset: timelib_sll,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
-        _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(t).tz_abbr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(t).tz_abbr as *mut ::core::ffi::c_void);
     }
-    (*t).tz_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*t).z = utc_offset as ::core::ffi::c_int;
-    (*t).have_zone = 1 as ::core::ffi::c_uint;
-    (*t).zone_type = TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint;
-    (*t).dst = 0 as ::core::ffi::c_int;
-    (*t).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
+    php_zend_helpers::ptr_mut_c(t).tz_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(t).z = utc_offset as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(t).have_zone = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(t).zone_type = TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(t).dst = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(t).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
     }
 }
 #[no_mangle]
@@ -252,16 +252,16 @@ pub extern "C" fn timelib_set_timezone_from_abbr(
     mut t: *mut timelib_time,
     mut abbr_info: timelib_abbr_info,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
-        _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(t).tz_abbr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(t).tz_abbr as *mut ::core::ffi::c_void);
     }
-    (*t).tz_abbr = _estrdup(abbr_info.abbr);
-    (*t).z = abbr_info.utc_offset as ::core::ffi::c_int;
-    (*t).have_zone = 1 as ::core::ffi::c_uint;
-    (*t).zone_type = TIMELIB_ZONETYPE_ABBR as ::core::ffi::c_uint;
-    (*t).dst = abbr_info.dst;
-    (*t).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
+    php_zend_helpers::ptr_mut_c(t).tz_abbr = _estrdup(abbr_info.abbr);
+    php_zend_helpers::ptr_mut_c(t).z = abbr_info.utc_offset as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(t).have_zone = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(t).zone_type = TIMELIB_ZONETYPE_ABBR as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(t).dst = abbr_info.dst;
+    php_zend_helpers::ptr_mut_c(t).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
     }
 }
 #[no_mangle]
@@ -269,19 +269,19 @@ pub extern "C" fn timelib_set_timezone(
     mut t: *mut timelib_time,
     mut tz: *mut timelib_tzinfo,
 ) {
-    unsafe {
+    {
     let mut gmt_offset: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
-    gmt_offset = timelib_get_time_zone_info((*t).sse, tz);
-    (*t).z = (*gmt_offset).offset as ::core::ffi::c_int;
-    (*t).dst = (*gmt_offset).is_dst as ::core::ffi::c_int;
-    (*t).tz_info = tz;
-    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
-        _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
+    gmt_offset = timelib_get_time_zone_info(php_zend_helpers::ptr_mut_c(t).sse, tz);
+    php_zend_helpers::ptr_mut_c(t).z = php_zend_helpers::ptr_mut_c(gmt_offset).offset as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(t).dst = php_zend_helpers::ptr_mut_c(gmt_offset).is_dst as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(t).tz_info = tz;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(t).tz_abbr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(t).tz_abbr as *mut ::core::ffi::c_void);
     }
-    (*t).tz_abbr = _estrdup((*gmt_offset).abbr);
+    php_zend_helpers::ptr_mut_c(t).tz_abbr = _estrdup(php_zend_helpers::ptr_mut_c(gmt_offset).abbr);
     timelib_time_offset_dtor(gmt_offset);
-    (*t).have_zone = 1 as ::core::ffi::c_uint;
-    (*t).zone_type = TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(t).have_zone = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(t).zone_type = TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint;
     }
 }
 

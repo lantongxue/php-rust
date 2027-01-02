@@ -1027,17 +1027,17 @@ fn lxb_selectors_state_entry_create_forward(
     mut root: *mut lxb_selectors_entry_t,
     mut node: *const xmlNode,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
+    {
     let mut entry: *mut lxb_selectors_entry_t = ::core::ptr::null_mut::<
         lxb_selectors_entry_t,
     >();
-    selector = (*selector).next;
-    entry = lexbor_dobject_calloc((*selectors).objs) as *mut lxb_selectors_entry_t;
-    (*entry).combinator = (*selector).combinator;
-    (*entry).selector = selector;
-    (*entry).node = node;
-    (*entry).prev = root;
-    (*root).next = entry;
+    selector = php_zend_helpers::ptr_mut_c(selector).next;
+    entry = lexbor_dobject_calloc(php_zend_helpers::ptr_mut_c(selectors).objs) as *mut lxb_selectors_entry_t;
+    php_zend_helpers::ptr_mut_c(entry).combinator = php_zend_helpers::ptr_mut_c(selector).combinator;
+    php_zend_helpers::ptr_mut_c(entry).selector = selector;
+    php_zend_helpers::ptr_mut_c(entry).node = node;
+    php_zend_helpers::ptr_mut_c(entry).prev = root;
+    php_zend_helpers::ptr_mut_c(root).next = entry;
     return entry;
     }
 }
