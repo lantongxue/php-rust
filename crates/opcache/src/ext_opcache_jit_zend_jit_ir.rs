@@ -609,14 +609,14 @@ pub fn rc_may_be_n(info: u32) -> bool {
 
 pub type zend_vm_opcode_handler_t = php_zend_layout::OptRustFn1<*mut c_void, *mut c_void>;
 
-extern "C" {
+unsafe extern "C" {
     // zend_shared_alloc.h (SHM_PROTECT /
     // SHM_UNPROTECT, ZendAccelerator.h:357-370).
-    fn zend_accel_shared_protect(protected: bool);
+    safe fn zend_accel_shared_protect(protected: bool);
     // sizeof(zend_accel_globals) == 440
     // (probed), only protect_memory@54 is read.
     static mut accel_globals: [u8; 440];
-    fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
+    safe fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
     /// executor_globals (zend_compile.c); EG(exception) is
     /// at measured offset 960.
     pub static mut executor_globals: [u8; 2008];
@@ -1898,11 +1898,11 @@ pub fn zend_jit_exit_point_by_addr(addr: *const c_void) -> u32 {
 // _ir_* functions, ir_END_list assigns back,
 // ir_MERGE_WITH_EMPTY_FALSE is END + IF_FALSE + MERGE_2.
 
-extern "C" {
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zend_objects_store_del(obj: *mut c_void);
-    fn rc_dtor_func(p: *mut c_void);
-    fn gc_possible_root(p: *mut c_void);
+unsafe extern "C" {
+    safe fn zend_array_destroy(ht: *mut HashTable);
+    safe fn zend_objects_store_del(obj: *mut c_void);
+    safe fn rc_dtor_func(p: *mut c_void);
+    safe fn gc_possible_root(p: *mut c_void);
 }
 
 // zend_jit_array_free real body: round 603
@@ -3401,21 +3401,21 @@ pub struct zend_op_trace_info {
     pub _pad: [u8; 32 - 25],
 }
 
-extern "C" {
-    fn zend_get_opcode_handler_func(opline: *const zend_op) -> *const c_void;
-    fn zend_timeout();
+unsafe extern "C" {
+    safe fn zend_get_opcode_handler_func(opline: *const zend_op) -> *const c_void;
+    safe fn zend_timeout();
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut c_void, ()>;
     fn zend_throw_error();
-    fn zend_cannot_pass_by_reference();
+    safe fn zend_cannot_pass_by_reference();
     static mut zend_func_info_rid: c_int;
-    fn _zend_new_array_0() -> *mut c_void;
-    fn _zend_hash_init(
+    safe fn _zend_new_array_0() -> *mut c_void;
+    safe fn _zend_hash_init(
         ht: *mut HashTable,
         n_size: u32,
         p_destructor: *const c_void,
         persistent: bool,
     );
-    fn zend_hash_destroy(ht: *mut HashTable);
+    safe fn zend_hash_destroy(ht: *mut HashTable);
     static mut stderr: *mut libc::FILE;
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
 }
@@ -3453,7 +3453,7 @@ macro_rules! jit_deferred_abort {
 // vm_helpers bodies (round 601 module); builders
 // below only take their addresses as IR constants,
 // upstream zero-argument GCC-global-regs ABI.
-extern "C" {
+unsafe extern "C" {
     fn zend_jit_deprecated_helper() -> bool;
     fn zend_jit_nodiscard_helper() -> bool;
     fn zend_jit_deprecated_nodiscard_helper() -> bool;
@@ -5122,8 +5122,8 @@ pub const ZEND_DECLARE_ATTRIBUTED_CONST: u8 = 210;
 // EG(uninitialized_zval) offset (measured offsetof = 0)
 pub const EG_UNINITIALIZED_ZVAL_OFFSET: usize = 0;
 
-extern "C" {
-    fn execute_ex(execute_data: *mut c_void);
+unsafe extern "C" {
+    safe fn execute_ex(execute_data: *mut c_void);
     static mut zend_touch_vm_stack_data: php_zend_layout::OptRustFn1<*mut c_void, ()>;
 }
 
@@ -6952,15 +6952,15 @@ pub const EG_CURRENT_OBSERVED_FRAME_OFFSET: usize = 536;
 // offsetof(zend_reference, val) == 8 (measured).
 pub const ZEND_REFERENCE_VAL_OFFSET: usize = 8;
 
-extern "C" {
+unsafe extern "C" {
     /// compiler_globals (zend_compile.c);
     /// CG(map_ptr_base) is at measured offset 512,
     /// sizeof(zend_compiler_globals) == 616.
     static mut compiler_globals: [u8; 616];
     static mut zend_observer_fcall_op_array_extension: c_int;
     static mut zend_observer_fcall_internal_function_extension: c_int;
-    fn increment_function();
-    fn decrement_function();
+    safe fn increment_function();
+    safe fn decrement_function();
 }
 
 // zend_jit_helpers.c bodies land with the helpers
@@ -7842,11 +7842,11 @@ pub fn zend_jit_inc_dec(
 // debug_assert!, ZEND_UNREACHABLE() to unreachable!().
 
 
-extern "C" {
-    fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn div_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+unsafe extern "C" {
+    safe fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn div_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
 }
 
 
@@ -8864,15 +8864,15 @@ pub fn zend_long_is_power_of_two(x: zend_long) -> bool {
     php_zend_type_core::value_is_positive(x) && x & (x - 1) == 0
 }
 
-extern "C" {
-    fn bitwise_or_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn bitwise_and_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn bitwise_xor_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn shift_left_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn shift_right_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn mod_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
-    fn get_binary_op(opcode: c_int) -> binary_op_type;
+unsafe extern "C" {
+    safe fn bitwise_or_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn bitwise_and_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn bitwise_xor_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn shift_left_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn shift_right_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn mod_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn get_binary_op(opcode: c_int) -> binary_op_type;
 }
 
 // zend_jit_helpers.c bodies land with the helpers
@@ -9858,9 +9858,9 @@ pub const ZEND_JMPNZ_EX: u8 = 47;
 pub const ZEND_CASE: u8 = 48;
 pub const ZEND_CASE_STRICT: u8 = 196;
 
-extern "C" {
-    fn zend_compare(op1: *mut zval, op2: *mut zval) -> c_int;
-    fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
+unsafe extern "C" {
+    safe fn zend_compare(op1: *mut zval, op2: *mut zval) -> c_int;
+    safe fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
 }
 
 // zend_jit_helpers.c bodies land with the helpers
@@ -11930,8 +11930,8 @@ pub const HASH_TABLE_N_NUM_OF_ELEMENTS_OFFSET: usize = 28;
 // (layout-derived, see header note; probe-check).
 pub const OP_ARRAY_RESERVED_OFFSET: usize = 208;
 
-extern "C" {
-    fn zend_is_true(op: *const zval) -> bool;
+unsafe extern "C" {
+    safe fn zend_is_true(op: *const zval) -> bool;
 }
 
 // zend_jit_helpers.c / zend_jit_vm_helpers.c bodies
@@ -14472,9 +14472,9 @@ pub struct zend_call_info {
     pub arg_info: [zend_send_arg_info; 1],
 }
 
-extern "C" {
+unsafe extern "C" {
     // zend_inference.h:237 (ZEND_API, bool return).
-    fn zend_may_throw(
+    safe fn zend_may_throw(
         opline: *const zend_op,
         ssa_op: *const zend_ssa_op,
         op_array: *const zend_op_array,
@@ -15078,9 +15078,9 @@ pub struct zend_class_entry {
     pub function_table: HashTable,
 }
 
-extern "C" {
-    pub fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn instanceof_function_slow(
+unsafe extern "C" {
+    pub safe fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
+    safe fn instanceof_function_slow(
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;
@@ -16460,7 +16460,7 @@ pub const SSA_VAR_INFO_IS_INSTANCEOF_BIT: u8 = 1 << 1;
 /// `zend_call_info` opaque view (zend_call_graph.h:
 /// 30): sizeof 72 (measured). Only its pointer is
 /// used here (NULL from zend_jit_init_closure_call).
-extern "C" {
+unsafe extern "C" {
     /// zend_ce_closure (zend_closures.h:36);
     /// zend_class_entry* read at JIT-compile time.
     static mut zend_ce_closure: *mut c_void;
@@ -17445,7 +17445,7 @@ pub const TRACE_FRAME_MASK_LAST_SEND_BY_VAL: u32 = 0x0000_0004;
 // (layout-derived, see header note; probe-check).
 pub const ZEND_ARG_INFO_SIZE: usize = 32;
 
-extern "C" {
+unsafe extern "C" {
     // zend_handle_undef_args(zend_execute_data *call)
     // -> zend_result;
 }
@@ -17834,25 +17834,25 @@ pub struct zend_class_name {
     pub lc_name: *mut zend_string,
 }
 
-extern "C" {
-    fn zend_lookup_class_ex(
+unsafe extern "C" {
+    safe fn zend_lookup_class_ex(
         name: *mut zend_string,
         lcname: *mut zend_string,
         flags: u32,
     ) -> *mut zend_class_entry;
-    fn zend_fetch_class_by_name(
+    safe fn zend_fetch_class_by_name(
         class_name: *mut zend_string,
         lcname: *mut zend_string,
         fetch_type: u32,
     ) -> *mut zend_class_entry;
-    fn add_assoc_bool_ex(arg: *mut zval, key: *const c_char, key_len: usize, b: bool);
-    fn add_assoc_long_ex(
+    safe fn add_assoc_bool_ex(arg: *mut zval, key: *const c_char, key_len: usize, b: bool);
+    safe fn add_assoc_long_ex(
         arg: *mut zval,
         key: *const c_char,
         key_len: usize,
         n: zend_long,
     );
-    fn add_assoc_zval_ex(
+    safe fn add_assoc_zval_ex(
         arg: *mut zval,
         key: *const c_char,
         key_len: usize,
@@ -18190,17 +18190,17 @@ pub struct zend_arg_info {
     pub _opaque: [u64; 4],
 }
 
-extern "C" {
-    fn zend_fcall_interrupt(execute_data: *mut c_void);
-    fn zend_free_extra_named_params(ht: *mut c_void);
-    fn zend_missing_arg_error(execute_data: *const c_void);
-    fn zval_update_constant_ex(
+unsafe extern "C" {
+    safe fn zend_fcall_interrupt(execute_data: *mut c_void);
+    safe fn zend_free_extra_named_params(ht: *mut c_void);
+    safe fn zend_missing_arg_error(execute_data: *const c_void);
+    safe fn zval_update_constant_ex(
         pp: *mut zval,
         scope: *mut zend_class_entry,
     ) -> c_int;
-    fn zend_free_compiled_variables(execute_data: *mut c_void);
-    fn zend_array_type_info(zv: *const zval) -> u32;
-    fn zend_get_func_info(
+    safe fn zend_free_compiled_variables(execute_data: *mut c_void);
+    safe fn zend_array_type_info(zv: *const zval) -> u32;
+    safe fn zend_get_func_info(
         call_info: *const zend_call_info,
         ssa: *const zend_ssa,
         ce: *mut *mut zend_class_entry,
@@ -21724,26 +21724,26 @@ pub const ZEND_STRING_LEN_OFFSET: usize = 16;
 pub const ZEND_STRING_VAL_OFFSET: usize = 24;
 pub const ZVAL_U2_FE_ITER_IDX_OFFSET: usize = 12;
 
-extern "C" {
+unsafe extern "C" {
     static mut zend_write:
         php_zend_layout::OptRustFn2<*const c_char, usize, usize>;
-    fn zend_hash_find_known_hash(
+    safe fn zend_hash_find_known_hash(
         ht: *const HashTable,
         key: *const zend_string,
     ) -> *mut zval;
-    fn zend_hash_lookup(
+    safe fn zend_hash_lookup(
         ht: *mut HashTable,
         key: *mut zend_string,
     ) -> *mut zval;
-    pub fn zend_hash_index_find(
+    pub safe fn zend_hash_index_find(
         ht: *mut HashTable,
         h: zend_ulong,
     ) -> *mut zval;
-    fn _zend_hash_index_find(
+    safe fn _zend_hash_index_find(
         ht: *mut HashTable,
         h: zend_ulong,
     ) -> *mut zval;
-    fn zend_hash_iterator_del(idx: u32);
+    safe fn zend_hash_iterator_del(idx: u32);
 }
 
 /// zend_hash_num_elements(&*(zend_hash.h:336-338)):
@@ -23958,12 +23958,12 @@ pub const MAY_HAVE_DTOR: u32 = MAY_BE_OBJECT
     | MAY_BE_ARRAY_OF_RESOURCE;
 pub const SSA_VAR_INFO_AVOID_REFCOUNTING_BIT: u8 = 1 << 5;
 
-extern "C" {
-    fn zend_hash_next_index_insert(
+unsafe extern "C" {
+    safe fn zend_hash_next_index_insert(
         ht: *mut HashTable,
         p_data: *mut zval,
     ) -> *mut zval;
-    fn zend_array_element_type(
+    safe fn zend_array_element_type(
         t1: u32,
         op_type: u8,
         write: c_int,
@@ -26667,14 +26667,14 @@ pub struct zend_property_info {
     pub hooks: *mut *mut zend_function,
 }
 
-extern "C" {
-    fn zend_asymmetric_property_has_set_access(
+unsafe extern "C" {
+    safe fn zend_asymmetric_property_has_set_access(
         prop_info: *const zend_property_info,
     ) -> bool;
-    fn zend_readonly_property_indirect_modification_error(
+    safe fn zend_readonly_property_indirect_modification_error(
         info: *const zend_property_info,
     );
-    fn zend_asymmetric_visibility_property_modification_error(
+    safe fn zend_asymmetric_visibility_property_modification_error(
         prop_info: *const zend_property_info,
         operation: *const c_char,
     );
@@ -31605,7 +31605,7 @@ pub const PROP_INFO_TYPE_TYPE_MASK_OFFSET: usize = 48;
 
 use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ht_is_packed as ht_is_packed;
 
-extern "C" {
+unsafe extern "C" {
     // zend_fetch_static_property (zend_execute.h:513,
     // ZEND_FASTCALL);
 }
@@ -33118,9 +33118,9 @@ pub struct zend_arena {
     pub prev: *mut zend_arena,
 }
 
-extern "C" {
+unsafe extern "C" {
     // zend_compile.h:996 (ZEND_API, bool return).
-    fn zend_is_smart_branch(opline: *const zend_op) -> bool;
+    safe fn zend_is_smart_branch(opline: *const zend_op) -> bool;
     // zend_errors.h (noreturn, printf-style).
     fn zend_error_noreturn(level: c_int, format: *const c_char, ...) -> !;
 }
@@ -34718,7 +34718,7 @@ pub const ZEND_JIT_REG_ALLOC_GLOBAL: u32 = 1 << 1;
 pub const TRACE_REC_OP1_TYPE_OFFSET: usize = 1;
 pub const TRACE_REC_OP2_TYPE_OFFSET: usize = 2;
 
-extern "C" {
+unsafe extern "C" {
     // Zend/zend_frameless_function.h:117-118.
     static mut zend_flf_handlers: *mut *mut c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
@@ -36321,11 +36321,11 @@ pub struct zend_accel_shared_globals {
     pub _pad2: [u8; 224 - 184],
 }
 
-extern "C" {
+unsafe extern "C" {
     // zend_smart_str.h:27,29 (ZEND_FASTCALL is a no-op
     // on x86_64 SysV).
-    fn smart_str_ferealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
-    fn smart_str_frealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
+    safe fn smart_str_ferealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
+    safe fn smart_str_frealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
 }
 
 // Pointer-table wrapper for the static const char *[]
@@ -37174,28 +37174,28 @@ pub struct zend_jit_func_info_list {
 // until then, exactly as upstream.
 pub static zend_jit_dirty_func_infos: php_zend_helpers::SyncCell<*mut zend_jit_func_info_list> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-extern "C" {
+unsafe extern "C" {
     // zend_call_graph.h (ZEND_API).
-    fn zend_analyze_calls(
+    safe fn zend_analyze_calls(
         arena: *mut *mut zend_arena,
         script: *mut zend_script,
         build_flags: u32,
         op_array: *mut zend_op_array,
         func_info: *mut zend_func_info,
     );
-    fn zend_build_call_map(
+    safe fn zend_build_call_map(
         arena: *mut *mut zend_arena,
         info: *mut zend_func_info,
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
     // zend_inference.h:230 (ZEND_API).
-    fn zend_init_func_return_info(
+    safe fn zend_init_func_return_info(
         op_array: *const zend_op_array,
         script: *const zend_script,
         ret: *mut zend_ssa_var_info,
     );
     // zend_dump.h:36 (ZEND_API).
-    fn zend_dump_op_array(
+    safe fn zend_dump_op_array(
         op_array: *const zend_op_array,
         dump_flags: u32,
         msg: *const c_char,
@@ -37523,22 +37523,22 @@ pub fn zend_jit_build_cfg(
     cfg: *mut zend_cfg,
 ) -> c_int {
     unsafe {
-    extern "C" {
-        fn zend_build_cfg(
+    unsafe extern "C" {
+        safe fn zend_build_cfg(
             arena: *mut *mut zend_arena,
             op_array: *const zend_op_array,
             build_flags: u32,
             cfg: *mut zend_cfg,
         );
-        fn zend_cfg_build_predecessors(
+        safe fn zend_cfg_build_predecessors(
             arena: *mut *mut zend_arena,
             cfg: *mut zend_cfg,
         );
-        fn zend_cfg_compute_dominators_tree(
+        safe fn zend_cfg_compute_dominators_tree(
             op_array: *const zend_op_array,
             cfg: *mut zend_cfg,
         );
-        fn zend_cfg_identify_loops(
+        safe fn zend_cfg_identify_loops(
             op_array: *const zend_op_array,
             cfg: *mut zend_cfg,
         );
@@ -37911,9 +37911,9 @@ pub fn zend_bitset_intersection(set1: zend_bitset, set2: zend_bitset, len: u32) 
     }
 }
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_dfg.h:47 (ZEND_API).
-    fn zend_dfg_add_use_def_op(
+    safe fn zend_dfg_add_use_def_op(
         op_array: *const zend_op_array,
         opline: *const zend_op,
         build_flags: u32,
@@ -38645,10 +38645,10 @@ pub static _nop_opcode: php_zend_helpers::SyncStatic<zend_op> = php_zend_helpers
     result_type: 0,
 });
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_inference.h:226; real
     // definition in src/zend_inference.rs.
-    fn zend_inference_propagate_range(
+    safe fn zend_inference_propagate_range(
         op_array: *const zend_op_array,
         ssa: *const zend_ssa,
         opline: *const zend_op,
@@ -39544,10 +39544,10 @@ pub const ZEND_FETCH_GLOBAL: u32 = 1 << 1;
 pub const ZEND_FETCH_LOCAL: u32 = 1 << 2;
 pub const ZEND_FETCH_GLOBAL_LOCK: u32 = 1 << 3;
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_ssa.h:149 (ZEND_API);
     // definition in src/zend_ssa.rs.
-    fn zend_ssa_rename_op(
+    safe fn zend_ssa_rename_op(
         op_array: *const zend_op_array,
         opline: *const zend_op,
         k: u32,
@@ -39558,7 +39558,7 @@ extern "C" {
     ) -> c_int;
     // Zend/Optimizer/zend_inference.h:228 (ZEND_API);
     // definition in src/zend_inference.rs.
-    fn zend_fetch_arg_info_type(
+    safe fn zend_fetch_arg_info_type(
         script: *const zend_script,
         arg_info: *const zend_arg_info,
         pce: *mut *mut zend_class_entry,
@@ -39652,10 +39652,10 @@ macro_rules! add_op_guard {
 pub const ZEND_JIT_DEBUG_TRACE_TSSA: zend_long = 1 << 19;
 pub const FAILURE: c_int = -1;
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_inference.h:239-241
     // (ZEND_API; body in src/zend_inference.rs).
-    fn zend_update_type_info(
+    safe fn zend_update_type_info(
         op_array: *const zend_op_array,
         ssa: *mut zend_ssa,
         script: *const zend_script,
@@ -42807,10 +42807,10 @@ pub const ZEND_JIT_DEBUG_REG_ALLOC: zend_long = 1 << 2;
 // offsetof(zend_basic_block, level)
 pub const BB_LEVEL_OFFSET: usize = 40;
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_dump.h:44 (ZEND_API);
     // definition in src/zend_dump.rs.
-    fn zend_dump_var(
+    safe fn zend_dump_var(
         op_array: *const zend_op_array,
         var_type: u8,
         var_num: u32,
@@ -45223,10 +45223,10 @@ pub fn zend_jit_trace_update_condition_ranges(
 // a signed pointer difference used as an
 // ssa_opcodes index.
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_inference.h:236
     // (ZEND_API; body in src/zend_inference.rs).
-    fn zend_may_throw_ex(
+    safe fn zend_may_throw_ex(
         opline: *const zend_op,
         ssa_op: *const zend_ssa_op,
         op_array: *const zend_op_array,
@@ -46291,7 +46291,7 @@ pub struct jit_jmp_buf_tag {
 }
 pub type jit_sigjmp_buf = [jit_jmp_buf_tag; 1];
 
-extern "C" {
+unsafe extern "C" {
     // glibc __sigsetjmp (SETJMP in zend_try,
     // zend.h:270-286; savemask 0 as in
     // zend_alloc.rs:7049).
@@ -46300,7 +46300,7 @@ extern "C" {
         __savemask: c_int,
     ) -> c_int;
     // _zend_bailout (zend.h:268); never returns.
-    fn _zend_bailout(
+    safe fn _zend_bailout(
         filename: *const c_char,
         lineno: u32,
     ) -> !;
@@ -57324,14 +57324,14 @@ pub struct zend_persistent_script {
     pub class_table: HashTable,
 }
 
-extern "C" {
+unsafe extern "C" {
     // zend_shared_alloc.h:179-180.
     // ZendAccelerator.h:321 (ZCG, non-ZTS);
     // zend_jit.h:158-159; bodies zend_jit.c:
     // 3618/3653 land with that chunk (see
     // header).
     // Optimizer/zend_dump.h:37,43 (ZEND_API).
-    fn zend_dump_op(
+    safe fn zend_dump_op(
         op_array: *const zend_op_array,
         b: *const zend_basic_block,
         opline: *const zend_op,
@@ -57339,7 +57339,7 @@ extern "C" {
         ssa: *const zend_ssa,
         ssa_op: *const zend_ssa_op,
     );
-    fn zend_dump_ssa_var(
+    safe fn zend_dump_ssa_var(
         op_array: *const zend_op_array,
         ssa: *const zend_ssa,
         ssa_var_num: c_int,
@@ -57348,7 +57348,7 @@ extern "C" {
         dump_flags: u32,
     );
     // zend_API.h:522 (ZEND_API).
-    fn zend_get_type_by_const(type_: c_int) -> *const c_char;
+    safe fn zend_get_type_by_const(type_: c_int) -> *const c_char;
 }
 
 // SHM_UNPROTECT() / SHM_PROTECT()
@@ -68702,14 +68702,14 @@ pub struct zend_call_graph {
     pub func_infos: *mut zend_func_info,
 }
 
-extern "C" {
+unsafe extern "C" {
     // Optimizer/zend_call_graph.h (ZEND_API).
-    fn zend_build_call_graph(
+    safe fn zend_build_call_graph(
         arena: *mut *mut zend_arena,
         script: *mut zend_script,
         call_graph: *mut zend_call_graph,
     );
-    fn zend_analyze_call_graph(
+    safe fn zend_analyze_call_graph(
         arena: *mut *mut zend_arena,
         script: *mut zend_script,
         call_graph: *mut zend_call_graph,
@@ -68718,7 +68718,7 @@ extern "C" {
     fn zend_error(level: c_int, format: *const c_char, ...);
     // zend_operators.h:513 (ZEND_FASTCALL: no-op on
     // x86_64 SysV).
-    fn zend_binary_strcasecmp(
+    safe fn zend_binary_strcasecmp(
         s1: *const c_char,
         len1: usize,
         s2: *const c_char,
@@ -69997,7 +69997,7 @@ pub const ACCEL_SHARED_PRELOAD_SCRIPT_OFFSET: usize = 136;
 pub const ACCEL_SHARED_SAVED_SCRIPTS_OFFSET: usize = 144;
 pub const ACCEL_SHARED_JIT_DIRTY_FUNC_INFOS_OFFSET: usize = 160;
 
-extern "C" {
+unsafe extern "C" {
     // zend_execute.h:34 (definition in
     // zend_execute_API.rs). execute_ex, the
     // comparison target, is already declared in
@@ -70009,18 +70009,18 @@ extern "C" {
     // zend_execute.h:503; user_opcode_handler_t
     // declared as *const c_void (only the NULL
     // test is used).
-    fn zend_get_user_opcode_handler(
+    safe fn zend_get_user_opcode_handler(
         opcode: u8,
     ) -> *const c_void;
     // zend.h:297.
-    fn zend_get_page_size() -> usize;
+    safe fn zend_get_page_size() -> usize;
     // zend_vm.h:34-35.
-    fn zend_get_halt_op() -> *const zend_op;
-    fn zend_get_interrupt_op() -> *const zend_op;
+    safe fn zend_get_halt_op() -> *const zend_op;
+    safe fn zend_get_interrupt_op() -> *const zend_op;
     // sys/mman.h (HAVE_MPROTECT branch).
     // Optimizer/zend_optimizer.h:102-103
     // (definition in zend_optimizer.rs).
-    fn zend_foreach_op_array(
+    safe fn zend_foreach_op_array(
         script: *mut zend_script,
         func: Option<
             unsafe extern "C" fn(
@@ -70695,16 +70695,16 @@ pub struct zend_constant {
     pub _pad: [u8; 40 - 16],
 }
 
-extern "C" {
+unsafe extern "C" {
     // Zend/Optimizer/zend_ssa.h:147-148 (ZEND_API).
-    fn zend_build_ssa(
+    safe fn zend_build_ssa(
         arena: *mut *mut zend_arena,
         script: *const zend_script,
         op_array: *const zend_op_array,
         build_flags: u32,
         ssa: *mut zend_ssa,
     ) -> c_int;
-    fn zend_ssa_compute_use_def_chains(
+    safe fn zend_ssa_compute_use_def_chains(
         arena: *mut *mut zend_arena,
         op_array: *const zend_op_array,
         ssa: *mut zend_ssa,
@@ -70712,12 +70712,12 @@ extern "C" {
     // Zend/Optimizer/zend_inference.h:220-222
     // (ZEND_API; the upstream arena parameter of
     // zend_ssa_inference is spelled "raena").
-    fn zend_ssa_find_false_dependencies(
+    safe fn zend_ssa_find_false_dependencies(
         op_array: *const zend_op_array,
         ssa: *mut zend_ssa,
     );
-    fn zend_ssa_find_sccs(op_array: *const zend_op_array, ssa: *mut zend_ssa);
-    fn zend_ssa_inference(
+    safe fn zend_ssa_find_sccs(op_array: *const zend_op_array, ssa: *mut zend_ssa);
+    safe fn zend_ssa_inference(
         arena: *mut *mut zend_arena,
         op_array: *const zend_op_array,
         script: *const zend_script,
