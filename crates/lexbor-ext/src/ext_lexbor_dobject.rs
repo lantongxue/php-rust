@@ -65,7 +65,7 @@ use php_lexbor_helpers::lexbor_array_length;
 
 
 pub fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_dobject_t>() as size_t,

@@ -448,7 +448,7 @@ pub fn zim_IntlCalendar___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut(),
         b"An object of this type cannot be created with the new operator\0".as_ptr()
@@ -2560,7 +2560,7 @@ pub fn zif_intlgregcal_create_instance(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
+    {
     object_init_ex(return_value, GregorianCalendar_ce_ptr.get());
     greg_constructor_body(execute_data, return_value, false);
     }

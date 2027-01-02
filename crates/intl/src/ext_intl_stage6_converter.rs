@@ -49,7 +49,7 @@ fn conv_err(obj: *mut converter_layout) -> *mut intl_error_layout {
 
 /// php_converter_throw_failure
 fn throw_failure(obj: *mut converter_layout, error: UErrorCode, msg: &[u8]) {
-    unsafe {
+    {
     let c = cstring(msg);
     intl_errors_set(conv_err(obj), error, c.as_ptr() as *const ::core::ffi::c_char);
     }
@@ -317,12 +317,12 @@ fn call_callback(
     retval: *mut zval,
     zargs: *mut zval,
 ) {
-    unsafe {
+    {
     // zend_call_known_fcc inline -> zend_call_known_function
     zend_call_known_function(
-        (*cache).function_handler,
-        (*cache).object,
-        (*cache).called_scope,
+        php_zend_helpers::ptr_mut_c(cache).function_handler,
+        php_zend_helpers::ptr_mut_c(cache).object,
+        php_zend_helpers::ptr_mut_c(cache).called_scope,
         retval,
         4,
         zargs,

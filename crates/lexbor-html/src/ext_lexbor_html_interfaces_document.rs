@@ -598,7 +598,7 @@ pub extern "C" fn lxb_html_document_interface_destroy(
 }
 #[no_mangle]
 pub extern "C" fn lxb_html_document_create() -> *mut lxb_html_document_t {
-    unsafe {
+    {
     return lxb_html_document_interface_create(
         ::core::ptr::null_mut::<lxb_html_document_t>(),
     );
@@ -619,7 +619,7 @@ pub fn lxb_html_document_clean(
 pub extern "C" fn lxb_html_document_destroy(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_document_t {
-    unsafe {
+    {
     return lxb_html_document_interface_destroy(document);
     }
 }
@@ -654,9 +654,9 @@ pub extern "C" fn lxb_html_document_parse_chunk(
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_html_parse_chunk_process(
-        (*document).dom_document.parser as *mut lxb_html_parser_t,
+        php_zend_helpers::ptr_mut_c(document).dom_document.parser as *mut lxb_html_parser_t,
         html,
         size,
     );
@@ -666,9 +666,9 @@ pub extern "C" fn lxb_html_document_parse_chunk(
 pub extern "C" fn lxb_html_document_parse_chunk_end(
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_html_parse_chunk_end(
-        (*document).dom_document.parser as *mut lxb_html_parser_t,
+        php_zend_helpers::ptr_mut_c(document).dom_document.parser as *mut lxb_html_parser_t,
     );
     }
 }
@@ -735,9 +735,9 @@ pub extern "C" fn lxb_html_document_parse_fragment_chunk(
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_html_parse_fragment_chunk_process(
-        (*document).dom_document.parser as *mut lxb_html_parser_t,
+        php_zend_helpers::ptr_mut_c(document).dom_document.parser as *mut lxb_html_parser_t,
         html,
         size,
     );
@@ -747,9 +747,9 @@ pub extern "C" fn lxb_html_document_parse_fragment_chunk(
 pub extern "C" fn lxb_html_document_parse_fragment_chunk_end(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
+    {
     return lxb_html_parse_fragment_chunk_end(
-        (*document).dom_document.parser as *mut lxb_html_parser_t,
+        php_zend_helpers::ptr_mut_c(document).dom_document.parser as *mut lxb_html_parser_t,
     );
     }
 }

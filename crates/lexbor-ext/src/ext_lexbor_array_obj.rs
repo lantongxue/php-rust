@@ -55,7 +55,7 @@ fn lexbor_array_obj_last(
     }
 #[no_mangle]
 pub extern "C" fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_array_obj_t>() as size_t,

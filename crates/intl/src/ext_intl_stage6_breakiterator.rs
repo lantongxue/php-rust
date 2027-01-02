@@ -604,7 +604,7 @@ pub fn zim_IntlBreakIterator___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut(),
         b"An object of this type cannot be created with the new operator\0".as_ptr()

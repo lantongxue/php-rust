@@ -810,7 +810,7 @@ pub fn zim_IntlChar_forDigit(
 }
 
 fn retval_version(return_value: *mut zval, version: [u8; 4]) {
-    unsafe {
+    {
     array_init(return_value);
     for v in version {
         add_next_index_long(return_value, v as i64);

@@ -131,8 +131,8 @@ fn transliterator_object_destroy(to: *mut intl_object_layout) {
     }
 }
 fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
-    unsafe {
-    let to = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    {
+    let to = (object as *mut u8).wrapping_sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(to));
     transliterator_object_destroy(to);
     }
@@ -838,7 +838,7 @@ pub fn zim_Transliterator___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut(),
         b"An object of this type cannot be created with the new operator.\0".as_ptr()

@@ -1399,7 +1399,7 @@ pub fn zend_object_store_ctor_failed(obj: *mut ::core::ffi::c_void) {
 /// try_convert_to_string is a static inline upstream wrapping
 /// _try_convert_to_string.
 pub fn try_convert_to_string(zv: *mut zval) -> bool {
-    unsafe {
+    {
     _try_convert_to_string(zv)
     }
 }
@@ -1517,7 +1517,7 @@ pub fn instanceof_ce(
     instance_ce: *mut zend_class_entry,
     ce: *mut zend_class_entry,
 ) -> bool {
-    unsafe {
+    {
     instance_ce == ce || instanceof_function_slow(instance_ce, ce)
     }
 }

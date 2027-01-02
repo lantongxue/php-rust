@@ -53,7 +53,7 @@ fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     };
 }
 pub fn lexbor_mem_create() -> *mut lexbor_mem_t {
-    unsafe {
+    {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mem_t>() as size_t)
         as *mut lexbor_mem_t;
     }

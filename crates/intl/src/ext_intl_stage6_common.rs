@@ -290,7 +290,7 @@ pub fn safe_femalloc(
     offset: usize,
     fallible: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     if fallible {
         _safe_femalloc(nmemb, size, offset)
     } else {
@@ -455,7 +455,7 @@ pub fn register_subclass(
 }
 
 pub fn declare_string_const(ce: *mut zend_class_entry, name: &[u8], value: &[u8]) {
-    unsafe {
+    {
     let s = interned(value);
     let mut const_value = zval {
         value: zend_value { str_0: s },

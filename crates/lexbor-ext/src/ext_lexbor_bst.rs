@@ -51,7 +51,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub fn lexbor_bst_create() -> *mut lexbor_bst_t {
-    unsafe {
+    {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_bst_t>() as size_t)
         as *mut lexbor_bst_t;
     }

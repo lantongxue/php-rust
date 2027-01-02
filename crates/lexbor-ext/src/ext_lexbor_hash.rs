@@ -165,9 +165,9 @@ pub static lexbor_hash_search_lower: php_zend_helpers::SyncStatic<*const lexbor_
 fn lexbor_hash_table_create(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut *mut lexbor_hash_entry_t {
-    unsafe {
+    {
     return lexbor_calloc(
-        (*hash).table_size,
+        php_zend_helpers::ptr_mut_c(hash).table_size,
         ::core::mem::size_of::<*mut lexbor_hash_entry_t>() as size_t,
     ) as *mut *mut lexbor_hash_entry_t;
     }
@@ -187,9 +187,9 @@ fn lexbor_hash_table_clean(mut hash: *mut lexbor_hash_t) {
 fn lexbor_hash_table_destroy(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut *mut lexbor_hash_entry_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*hash).table.is_null()) {
-        return lexbor_free((*hash).table as *mut ::core::ffi::c_void)
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(hash).table.is_null()) {
+        return lexbor_free(php_zend_helpers::ptr_mut_c(hash).table as *mut ::core::ffi::c_void)
             as *mut *mut lexbor_hash_entry_t;
     }
     return ::core::ptr::null_mut::<*mut lexbor_hash_entry_t>();
@@ -219,7 +219,7 @@ fn _lexbor_hash_entry_create(
     }
 }
 pub fn lexbor_hash_create() -> *mut lexbor_hash_t {
-    unsafe {
+    {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_hash_t>() as size_t)
         as *mut lexbor_hash_t;
     }

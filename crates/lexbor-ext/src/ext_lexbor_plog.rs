@@ -39,7 +39,7 @@ use crate::ext_lexbor_array_obj::lexbor_array_obj_clean;
 
 #[inline]
 fn lexbor_plog_create() -> *mut lexbor_plog_t {
-    unsafe {
+    {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)
         as *mut lexbor_plog_t;
     }

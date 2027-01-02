@@ -145,7 +145,7 @@ pub fn lxb_html_d_list_element_interface_create(
 pub extern "C" fn lxb_html_d_list_element_interface_destroy(
     mut d_list_element: *mut lxb_html_d_list_element_t,
 ) -> *mut lxb_html_d_list_element_t {
-    unsafe {
+    {
     lxb_dom_node_interface_destroy(d_list_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_d_list_element_t>();
     }
