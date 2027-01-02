@@ -3062,9 +3062,9 @@ pub fn zend_enum_get_case_cstr(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut c: *mut zend_class_constant =
-        zend_hash_str_find_ptr(zend_class_constants_table(ce), name, strlen(name))
+        zend_hash_str_find_ptr(zend_class_constants_table(ce), name, php_zend_helpers::c_strlen(name))
             as *mut zend_class_constant;
     return zend_enum_case_from_class_constant(c);
     }

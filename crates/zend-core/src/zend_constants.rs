@@ -813,7 +813,7 @@ pub fn zend_register_string_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
-    unsafe {
+    {
     if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
@@ -821,7 +821,7 @@ pub fn zend_register_string_constant(
         name,
         name_len,
         strval,
-        strlen(strval),
+        php_zend_helpers::c_strlen(strval),
         flags,
         module_number,
     );

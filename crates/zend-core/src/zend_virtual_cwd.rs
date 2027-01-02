@@ -288,83 +288,83 @@ pub fn virtual_cwd_shutdown() {
     }
 }
 pub fn virtual_cwd_activate() {
-    unsafe {
-    if crate::zend_type_core::ptr_is_absent((*cwd_globals.as_ptr()).cwd.cwd.is_null()) {
-        (*cwd_globals.as_ptr()).cwd.cwd_length = (*main_cwd_state.as_ptr()).cwd_length;
-        (*cwd_globals.as_ptr()).cwd.cwd = (if false {
-            if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
+    {
+    if crate::zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd.is_null()) {
+        php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd_length = php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length;
+        php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd = (if false {
+            if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
                 _emalloc_16()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 24 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 24 as size_t {
                 _emalloc_24()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 32 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 32 as size_t {
                 _emalloc_32()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 40 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 40 as size_t {
                 _emalloc_40()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 48 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 48 as size_t {
                 _emalloc_48()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 56 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 56 as size_t {
                 _emalloc_56()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 64 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 64 as size_t {
                 _emalloc_64()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 80 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 80 as size_t {
                 _emalloc_80()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 96 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 96 as size_t {
                 _emalloc_96()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 112 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 112 as size_t {
                 _emalloc_112()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 128 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 128 as size_t {
                 _emalloc_128()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 160 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 160 as size_t {
                 _emalloc_160()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 192 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 192 as size_t {
                 _emalloc_192()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 224 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 224 as size_t {
                 _emalloc_224()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 256 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 256 as size_t {
                 _emalloc_256()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 320 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 320 as size_t {
                 _emalloc_320()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 384 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 384 as size_t {
                 _emalloc_384()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 448 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 448 as size_t {
                 _emalloc_448()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 512 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 512 as size_t {
                 _emalloc_512()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 640 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 640 as size_t {
                 _emalloc_640()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 768 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 768 as size_t {
                 _emalloc_768()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 896 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 896 as size_t {
                 _emalloc_896()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1024 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1024 as size_t {
                 _emalloc_1024()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1280 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1280 as size_t {
                 _emalloc_1280()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1536 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1536 as size_t {
                 _emalloc_1536()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1792 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1792 as size_t {
                 _emalloc_1792()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2048 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2048 as size_t {
                 _emalloc_2048()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2560 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2560 as size_t {
                 _emalloc_2560()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 3072 as size_t {
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 3072 as size_t {
                 _emalloc_3072()
-            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE
+            } else if php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE
             {
-                _emalloc_large((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
+                _emalloc_large(php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
             } else {
-                _emalloc_huge((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
+                _emalloc_huge(php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
             }
         } else {
-            _emalloc((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
+            _emalloc(php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
         }) as *mut ::core::ffi::c_char;
-        memcpy(
-            (*cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void,
-            (*main_cwd_state.as_ptr()).cwd as *const ::core::ffi::c_void,
-            (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t),
+        php_zend_helpers::c_memcpy(
+            php_zend_helpers::ptr_mut_c(cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd as *const ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut_c(main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t),
         );
     }
     }

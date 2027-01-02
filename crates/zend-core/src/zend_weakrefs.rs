@@ -524,8 +524,8 @@ fn add_assoc_object(
     mut key: *const ::core::ffi::c_char,
     mut obj: *mut zend_object,
 ) {
-    unsafe {
-    add_assoc_object_ex(arg, key, strlen(key), obj);
+    {
+    add_assoc_object_ex(arg, key, php_zend_helpers::c_strlen(key), obj);
     }
 }
 use php_zend_helpers::add_assoc_zval;

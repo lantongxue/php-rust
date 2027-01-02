@@ -865,10 +865,10 @@ fn zend_register_class_alias(
     mut name: *const ::core::ffi::c_char,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
-    unsafe {
+    {
     return zend_register_class_alias_ex(
         name,
-        strlen(name),
+        php_zend_helpers::c_strlen(name),
         ce,
         true,
     );
@@ -8798,8 +8798,8 @@ pub fn zm_deactivate_zend_test(
 fn zm_globals_ctor_zend_test(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         zend_test_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_zend_test_globals>() as size_t,
