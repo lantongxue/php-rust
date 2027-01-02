@@ -4148,7 +4148,7 @@ fn help603a_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
 /// GC_TRY_DELREF is delref unless GC_IMMUTABLE
 /// (IS_STR_INTERNED bit, 1<<6) is set in GC_FLAGS.
 fn help603a_separate_array(zv: *mut zval) {
-    unsafe {
+    {
     let arr = help603a_z_ptr_p(zv) as *mut HashTable;
     if help603a_gc_refcount(arr as *const c_void) > 1 {
         let dup = zend_array_dup(arr);

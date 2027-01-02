@@ -1197,11 +1197,11 @@ fn odbc_connection_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*obj).handle as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(obj).handle as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);

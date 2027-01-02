@@ -928,35 +928,35 @@ fn zend_ptr_stack_push(
     mut stack: *mut zend_ptr_stack,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    if (*stack).top + 1 as ::core::ffi::c_int > (*stack).max {
+    {
+    if php_zend_helpers::ptr_mut_c(stack).top + 1 as ::core::ffi::c_int > php_zend_helpers::ptr_mut_c(stack).max {
         loop {
-            (*stack).max += PTR_STACK_BLOCK_SIZE;
-            if !((*stack).top + 1 as ::core::ffi::c_int > (*stack).max) {
+            php_zend_helpers::ptr_mut_c(stack).max += PTR_STACK_BLOCK_SIZE;
+            if !(php_zend_helpers::ptr_mut_c(stack).top + 1 as ::core::ffi::c_int > php_zend_helpers::ptr_mut_c(stack).max) {
                 break;
             }
         }
-        (*stack).elements = (if php_zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
+        php_zend_helpers::ptr_mut_c(stack).elements = (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(stack).persistent as ::core::ffi::c_int) {
             _safe_realloc(
-                (*stack).elements as *mut ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut_c(stack).elements as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
-                (*stack).max as size_t,
+                php_zend_helpers::ptr_mut_c(stack).max as size_t,
                 0 as size_t,
             )
         } else {
             _safe_erealloc(
-                (*stack).elements as *mut ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut_c(stack).elements as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
-                (*stack).max as size_t,
+                php_zend_helpers::ptr_mut_c(stack).max as size_t,
                 0 as size_t,
             )
         }) as *mut *mut ::core::ffi::c_void;
-        (*stack).top_element = (*stack).elements.offset((*stack).top as isize);
+        php_zend_helpers::ptr_mut_c(stack).top_element = php_zend_helpers::ptr_mut_c(stack).elements.wrapping_offset(php_zend_helpers::ptr_mut_c(stack).top as isize);
     }
-    (*stack).top += 1;
-    let fresh2 = (*stack).top_element;
-    (*stack).top_element = (*stack).top_element.offset(1);
-    *fresh2 = ptr;
+    php_zend_helpers::ptr_mut_c(stack).top += 1;
+    let fresh2 = php_zend_helpers::ptr_mut_c(stack).top_element;
+    php_zend_helpers::ptr_mut_c(stack).top_element = php_zend_helpers::ptr_mut_c(stack).top_element.wrapping_offset(1);
+    php_zend_helpers::ptr_write_c(fresh2, ptr);
     }
 }
 use php_zend_helpers::zend_string_forget_hash_val;

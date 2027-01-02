@@ -156,8 +156,8 @@ pub fn mbfl_memory_device_init(
     mut initsz: size_t,
     mut allocsz: size_t,
 ) {
-    unsafe {
-    (*device).buffer = (if php_zend_type_core::value_is_positive(initsz) {
+    {
+    php_zend_helpers::ptr_mut_c(device).buffer = (if php_zend_type_core::value_is_positive(initsz) {
         if false {
             if initsz <= 8 as size_t {
                 _emalloc_8()
@@ -230,9 +230,9 @@ pub fn mbfl_memory_device_init(
     } else {
         NULL
     }) as *mut ::core::ffi::c_uchar;
-    (*device).length = initsz;
-    (*device).pos = 0 as size_t;
-    (*device).allocsz = if allocsz > 64 as size_t {
+    php_zend_helpers::ptr_mut_c(device).length = initsz;
+    php_zend_helpers::ptr_mut_c(device).pos = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(device).allocsz = if allocsz > 64 as size_t {
         allocsz
     } else {
         64 as size_t
@@ -241,13 +241,13 @@ pub fn mbfl_memory_device_init(
 }
 
 pub fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
-        _efree((*device).buffer as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(device).buffer.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(device).buffer as *mut ::core::ffi::c_void);
     }
-    (*device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    (*device).pos = 0 as size_t;
-    (*device).length = (*device).pos;
+    php_zend_helpers::ptr_mut_c(device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
+    php_zend_helpers::ptr_mut_c(device).pos = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(device).length = php_zend_helpers::ptr_mut_c(device).pos;
     }
 }
 
