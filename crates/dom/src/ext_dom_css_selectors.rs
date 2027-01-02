@@ -713,7 +713,7 @@ fn dom_selector_cleanup(
     mut selectors: *mut lxb_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    unsafe {
+    {
     lxb_css_selector_list_destroy_memory(list);
     lxb_selectors_destroy(selectors);
     lxb_css_parser_destroy(parser, false_0 != 0);

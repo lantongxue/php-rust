@@ -576,7 +576,7 @@ pub fn dba_info_flatfile(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return _estrdup(flatfile_version());
     }
 }

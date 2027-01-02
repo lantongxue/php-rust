@@ -1235,10 +1235,10 @@ pub fn dom_document_strict_error_checking_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).stricterror = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).stricterror = zend_is_true(newval);
     }
     return SUCCESS;
     }
@@ -1263,10 +1263,10 @@ pub fn dom_document_format_output_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).formatoutput = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).formatoutput = zend_is_true(newval);
     }
     return SUCCESS;
     }
@@ -1291,10 +1291,10 @@ pub fn dom_document_validate_on_parse_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).validateonparse = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).validateonparse = zend_is_true(newval);
     }
     return SUCCESS;
     }
@@ -1320,10 +1320,10 @@ pub fn dom_document_resolve_externals_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).resolveexternals = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).resolveexternals = zend_is_true(newval);
     }
     return SUCCESS;
     }
@@ -1350,10 +1350,10 @@ pub fn dom_document_preserve_whitespace_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).preservewhitespace = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).preservewhitespace = zend_is_true(newval);
     }
     return SUCCESS;
     }
@@ -1378,10 +1378,10 @@ pub fn dom_document_recover_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).recover = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).recover = zend_is_true(newval);
     }
     return SUCCESS;
     }
@@ -1408,10 +1408,10 @@ pub fn dom_document_substitute_entities_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
-        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
-        (*doc_prop).substituteentities = zend_is_true(newval);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).document.is_null()) {
+        let mut doc_prop: dom_doc_propsptr = dom_get_doc_props(php_zend_helpers::ptr_mut_c(obj).document);
+        php_zend_helpers::ptr_mut_c(doc_prop).substituteentities = zend_is_true(newval);
     }
     return SUCCESS;
     }

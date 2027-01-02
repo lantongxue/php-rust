@@ -185,7 +185,7 @@ pub fn php_dom_throw_error_with_message(
     mut error_message: *const ::core::ffi::c_char,
     mut strict_error: bool,
 ) {
-    unsafe {
+    {
     if strict_error {
         zend_throw_exception(
             dom_domexception_class_entry.get(),

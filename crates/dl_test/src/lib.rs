@@ -1385,7 +1385,7 @@ static class_DlTestSuperClass_methods: php_zend_helpers::SyncStatic<[zend_functi
         },
     ]);
 fn register_dl_test_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"DL_TEST_CONST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)

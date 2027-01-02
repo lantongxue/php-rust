@@ -1009,7 +1009,7 @@ pub fn dba_info_lmdb(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return _estrdup(
         b"LMDB 0.9.31: (July 10, 2023)\0" as *const u8 as *const ::core::ffi::c_char,
     );

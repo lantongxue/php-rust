@@ -2185,7 +2185,7 @@ pub fn dba_info_db4(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return _estrdup(
         b"Berkeley DB 5.3.28: (September  9, 2013)\0" as *const u8
             as *const ::core::ffi::c_char,

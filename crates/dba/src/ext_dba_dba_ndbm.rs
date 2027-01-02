@@ -458,7 +458,7 @@ pub fn dba_info_ndbm(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return _estrdup(b"NDBM\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }

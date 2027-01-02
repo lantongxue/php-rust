@@ -324,9 +324,9 @@ pub fn dba_open_inifile(
     }
 }
 pub fn dba_close_inifile(mut info: *mut dba_info) {
-    unsafe {
-    let mut dba: *mut inifile = (*info).dbf as *mut inifile;
-    inifile_free(dba, (*info).flags & DBA_PERSISTENT);
+    {
+    let mut dba: *mut inifile = php_zend_helpers::ptr_mut_c(info).dbf as *mut inifile;
+    inifile_free(dba, php_zend_helpers::ptr_mut_c(info).flags & DBA_PERSISTENT);
     }
 }
 #[no_mangle]
@@ -537,7 +537,7 @@ pub fn dba_info_inifile(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return _estrdup(inifile_version());
     }
 }
