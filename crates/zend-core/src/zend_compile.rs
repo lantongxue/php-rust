@@ -2189,7 +2189,7 @@ pub fn zend_oparray_context_begin(
     (*compiler_globals.as_ptr()).context.try_catch_offset = -(1 as ::core::ffi::c_int) as uint32_t;
     (*compiler_globals.as_ptr()).context.current_brk_cont = -(1 as ::core::ffi::c_int);
     (*compiler_globals.as_ptr()).context.last_brk_cont = 0 as ::core::ffi::c_int;
-    compiler_globals.get()
+    (*compiler_globals.as_ptr())
         .context
         .has_assigned_to_http_response_header = false_0 != 0;
     (*compiler_globals.as_ptr()).context.brk_cont_array = ::core::ptr::null_mut::<zend_brk_cont_element>();
@@ -6347,7 +6347,7 @@ fn zend_try_compile_cv(
                         as *const u8 as *const ::core::ffi::c_char,
                 );
             } else if type_0 == BP_VAR_W as uint32_t {
-                compiler_globals.get()
+                (*compiler_globals.as_ptr())
                     .context
                     .has_assigned_to_http_response_header = true_0 != 0;
             }
@@ -15182,7 +15182,7 @@ fn zend_compile_params(
             (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) {
-            compiler_globals.get()
+            (*compiler_globals.as_ptr())
                 .context
                 .has_assigned_to_http_response_header = true_0 != 0;
         }
