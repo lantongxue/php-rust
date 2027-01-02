@@ -2,7 +2,7 @@ use crate::zend_execute_API::zend_call_known_function;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
+unsafe extern "C" {
 
 }
 use crate::zend_compile::compiler_globals;
@@ -72,7 +72,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;

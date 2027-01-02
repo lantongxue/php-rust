@@ -13,7 +13,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;
