@@ -11,7 +11,7 @@ use ::core::ffi::{c_char, c_int, c_uint};
 
 use crate::ext_opcache_jit_ir::*;
 
-extern "C" {
+unsafe extern "C" {
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
 }
 

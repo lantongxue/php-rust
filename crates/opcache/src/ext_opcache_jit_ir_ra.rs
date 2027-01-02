@@ -40,7 +40,7 @@ use php_zend_helpers::sys::{exit};
 
 use crate::ext_opcache_jit_ir::*;
 
-extern "C" {
+unsafe extern "C" {
     fn fprintf(stream: *mut c_void, format: *const c_char, ...) -> c_int;
     fn qsort(
         base: *mut c_void,
