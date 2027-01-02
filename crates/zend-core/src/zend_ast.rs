@@ -1459,9 +1459,9 @@ pub fn zend_ast_create_concat_op(
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
-    if (*op0).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
-        && (*op1).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
+    {
+    if php_zend_helpers::ptr_mut_c(op0).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut_c(op1).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
     {
         let mut zv0: *mut zval = zend_ast_get_zval(op0) as *mut zval;
         let mut zv1: *mut zval = zend_ast_get_zval(op1) as *mut zval;

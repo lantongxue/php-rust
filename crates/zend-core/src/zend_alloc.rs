@@ -4903,11 +4903,11 @@ pub fn zend_strndup(
 }
 #[no_mangle]
 pub extern "C" fn _femalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut __was_fallible: bool = (*(*alloc_globals.as_ptr()).mm_heap).fallible;
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
+    {
+    let mut __was_fallible: bool = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
     let mut __result: *mut ::core::ffi::c_void = _emalloc(size);
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
     return __result;
     }
 }
@@ -4928,11 +4928,11 @@ pub fn _ferealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut __was_fallible: bool = (*(*alloc_globals.as_ptr()).mm_heap).fallible;
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
+    {
+    let mut __was_fallible: bool = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
     let mut __result: *mut ::core::ffi::c_void = _erealloc(ptr, size);
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
     return __result;
     }
 }
@@ -4953,11 +4953,11 @@ pub extern "C" fn _safe_femalloc(
     mut size: size_t,
     mut offset: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut __was_fallible: bool = (*(*alloc_globals.as_ptr()).mm_heap).fallible;
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
+    {
+    let mut __was_fallible: bool = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
     let mut __result: *mut ::core::ffi::c_void = _safe_emalloc(nmemb, size, offset);
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
     return __result;
     }
 }
@@ -4968,16 +4968,16 @@ pub extern "C" fn _safe_ferealloc(
     mut size: size_t,
     mut offset: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut __was_fallible: bool = (*(*alloc_globals.as_ptr()).mm_heap).fallible;
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
+    {
+    let mut __was_fallible: bool = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
     let mut __result: *mut ::core::ffi::c_void = _safe_erealloc(
         ptr,
         nmemb,
         size,
         offset,
     );
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
     return __result;
     }
 }

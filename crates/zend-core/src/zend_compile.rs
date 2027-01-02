@@ -3324,7 +3324,7 @@ pub fn zend_add_class_modifier(
     mut flags: uint32_t,
     mut new_flag: uint32_t,
 ) -> uint32_t {
-    unsafe {
+    {
     let mut new_flags: uint32_t = flags | new_flag;
     if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
         && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
@@ -3375,7 +3375,7 @@ pub fn zend_add_anonymous_class_modifier(
     mut flags: uint32_t,
     mut new_flag: uint32_t,
 ) -> uint32_t {
-    unsafe {
+    {
     let mut new_flags: uint32_t = flags | new_flag;
     if crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t) {
         zend_throw_exception(
@@ -3414,7 +3414,7 @@ pub fn zend_add_member_modifier(
     mut new_flag: uint32_t,
     mut target: zend_modifier_target,
 ) -> uint32_t {
-    unsafe {
+    {
     let mut new_flags: uint32_t = flags | new_flag;
     if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_PPP_MASK as uint32_t) && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_PPP_MASK as uint32_t) {
         zend_throw_exception(
@@ -6572,7 +6572,7 @@ fn zend_emit_assign_znode(
     mut var_ast: *mut zend_ast,
     mut value_node: *mut znode,
 ) {
-    unsafe {
+    {
     let mut dummy_node: znode = _znode {
         op_type: 0,
         flag: 0,
@@ -7536,7 +7536,7 @@ fn zend_emit_assign_ref_znode(
     mut var_ast: *mut zend_ast,
     mut value_node: *mut znode,
 ) {
-    unsafe {
+    {
     let mut dummy_node: znode = _znode {
         op_type: 0,
         flag: 0,
