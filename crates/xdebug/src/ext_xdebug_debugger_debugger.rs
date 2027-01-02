@@ -2097,20 +2097,20 @@ pub fn xdebug_debugger_post_deactivate() {
 pub fn xdebug_debugger_get_breakable_lines_from_oparray(
     mut opa: *mut zend_op_array,
 ) -> *mut xdebug_set {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_int = 0;
     let mut tmp: *mut xdebug_set = ::core::ptr::null_mut::<xdebug_set>();
     tmp = xdebug_set_create(
-        ((*opa).line_end as ::core::ffi::c_uint).wrapping_add(1 as ::core::ffi::c_uint),
+        (php_zend_helpers::ptr_mut_c(opa).line_end as ::core::ffi::c_uint).wrapping_add(1 as ::core::ffi::c_uint),
     );
     i = 0 as ::core::ffi::c_int;
-    while (i as uint32_t) < (*opa).last {
-        if (*(*opa).opcodes.offset(i as isize)).opcode as ::core::ffi::c_int
+    while (i as uint32_t) < php_zend_helpers::ptr_mut_c(opa).last {
+        if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(opa).opcodes.wrapping_offset(i as isize)).opcode as ::core::ffi::c_int
             == ZEND_EXT_STMT
         {
             xdebug_set_add(
                 tmp,
-                (*(*opa).opcodes.offset(i as isize)).lineno as ::core::ffi::c_uint,
+                php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(opa).opcodes.wrapping_offset(i as isize)).lineno as ::core::ffi::c_uint,
             );
         }
         i += 1;

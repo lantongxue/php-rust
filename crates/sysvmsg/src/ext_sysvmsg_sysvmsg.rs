@@ -2599,7 +2599,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 8]>
         },
     ]);
 fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"MSG_IPC_NOWAIT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)

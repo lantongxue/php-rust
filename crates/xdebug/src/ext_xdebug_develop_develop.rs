@@ -417,7 +417,7 @@ pub fn xdebug_develop_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     xdebug_set_opcode_handler(
         ZEND_BEGIN_SILENCE,
         Some(

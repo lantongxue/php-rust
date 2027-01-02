@@ -2277,7 +2277,7 @@ pub fn zif_xdebug_get_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2288,13 +2288,13 @@ pub fn zif_xdebug_get_code_coverage(
         _zend_new_array(0 as uint32_t) as *mut zend_array
     };
     let mut __z: *mut zval = return_value;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info.is_null() {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_info.is_null() {
         return;
     }
     xdebug_hash_apply(
-        (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_info,
         return_value as *mut ::core::ffi::c_void,
         Some(
             add_file
@@ -3214,7 +3214,7 @@ pub fn xdebug_coverage_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"XDEBUG_CC_UNUSED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)

@@ -1037,7 +1037,7 @@ fn OnUpdateGCEnabled(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut val: bool = false;
     val = zend_ini_parse_bool(new_value);
     gc_enable(val);
@@ -3221,7 +3221,7 @@ pub extern "C" fn zend_error_zstr(
     mut type_0: ::core::ffi::c_int,
     mut message: *mut zend_string,
 ) {
-    unsafe {
+    {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lineno: uint32_t = 0;
     get_filename_lineno(type_0, &raw mut filename, &raw mut lineno);

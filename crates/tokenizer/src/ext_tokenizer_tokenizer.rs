@@ -715,7 +715,7 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 #[inline(always)]
 fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
-    unsafe {
+    {
     let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
@@ -785,14 +785,14 @@ fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     } else {
         _emalloc(size)
     }) as *mut zend_arena;
-    (*arena).ptr = (arena as *mut ::core::ffi::c_char)
-        .offset(
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(arena).ptr, (arena as *mut ::core::ffi::c_char)
+        .wrapping_offset(
             ((::core::mem::size_of::<zend_arena>() as usize)
                 .wrapping_add(ZEND_MM_ALIGNMENT)
                 .wrapping_sub(1 as usize) & ZEND_MM_ALIGNMENT_MASK) as isize,
-        );
-    (*arena).end = (arena as *mut ::core::ffi::c_char).offset(size as isize);
-    (*arena).prev = ::core::ptr::null_mut::<zend_arena>();
+        ));
+    php_zend_helpers::ptr_mut_c(arena).end = (arena as *mut ::core::ffi::c_char).wrapping_offset(size as isize);
+    php_zend_helpers::ptr_mut_c(arena).prev = ::core::ptr::null_mut::<zend_arena>();
     return arena;
     }
 }

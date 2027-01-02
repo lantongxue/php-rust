@@ -892,17 +892,17 @@ fn zend_parse_arg_number(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
+    {
     // pure-Rust line: fast dispatch in forbid zend_type_core.
     match crate::zend_type_core::parse_arg_number_decision(
         zval_get_type(arg) as ::core::ffi::c_int,
         check_null,
     ) {
         crate::zend_type_core::ParseScalarDecision::Direct => {
-            *dest = arg;
+            php_zend_helpers::ptr_write_c(dest, arg);
         }
         crate::zend_type_core::ParseScalarDecision::Null => {
-            *dest = ::core::ptr::null_mut::<zval>();
+            php_zend_helpers::ptr_write_c(dest, ::core::ptr::null_mut::<zval>());
         }
         _ => {
             return zend_parse_arg_number_slow(arg, dest, arg_num);
@@ -4629,15 +4629,15 @@ pub fn add_property_resource_ex(
     mut key_len: size_t,
     mut r: *mut zend_resource,
 ) {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.res = r;
-    (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.res, r);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_RESOURCE_EX as uint32_t);
     add_property_zval_ex(arg, key, key_len, &raw mut tmp);
     zval_ptr_dtor(&raw mut tmp);
     }
@@ -10055,7 +10055,7 @@ pub fn zend_declare_class_constant_long(
     mut name_length: size_t,
     mut value: zend_long,
 ) {
-    unsafe {
+    {
     if fast_registration() {
         return;
     }
@@ -10065,8 +10065,8 @@ pub fn zend_declare_class_constant_long(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut constant;
-    (*__z).value.lval = value;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, value);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     zend_declare_class_constant(ce, name, name_length, &raw mut constant);
     }
 }
@@ -10221,15 +10221,15 @@ pub fn zend_update_property_long(
     mut name_length: size_t,
     mut value: zend_long,
 ) {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.lval = value;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, value);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
     zend_update_property(scope, object, name, name_length, &raw mut tmp);
     }
 }

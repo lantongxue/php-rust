@@ -1582,7 +1582,7 @@ fn ct_eval_assign_dim(
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
-    unsafe {
+    {
     match zval_get_type(result) as ::core::ffi::c_int {
         IS_NULL | IS_FALSE => {
             let mut __arr: *mut zend_array = if false {
@@ -1595,8 +1595,8 @@ fn ct_eval_assign_dim(
                 _zend_new_array(0 as uint32_t) as *mut zend_array
             };
             let mut __z: *mut zval = result;
-            (*__z).value.arr = __arr as *mut zend_array;
-            (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+            php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.arr, __arr as *mut zend_array);
+            php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_ARRAY_EX as uint32_t);
         }
         IS_ARRAY | 253 => {}
         IS_STRING => return FAILURE,

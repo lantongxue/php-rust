@@ -405,10 +405,10 @@ fn incomplete_class_get_method(
 fn php_create_incomplete_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     object = zend_objects_new(class_type);
-    (*object).handlers = php_incomplete_object_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(object).handlers = php_incomplete_object_handlers.as_ptr();
     object_properties_init(object, class_type);
     return object;
     }

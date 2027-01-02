@@ -2024,13 +2024,13 @@ fn xdebug_execute_internal_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
     fse = xdebug_vector_element_get(
-        (*xdebug_globals.as_ptr()).globals.base.stack,
-        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.stack,
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
@@ -2041,15 +2041,15 @@ fn xdebug_execute_internal_end(
     {
         xdebug_profiler_execute_internal_end(fse);
     }
-    if (*fse).soap_error_cb.is_some() {
-        zend_error_cb.set((*fse).soap_error_cb);
+    if php_zend_helpers::ptr_mut_c(fse).soap_error_cb.is_some() {
+        zend_error_cb.set(php_zend_helpers::ptr_mut_c(fse).soap_error_cb);
     }
     if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
-    }) != 0 && php_zend_type_core::value_is_nonzero((*fse).function_call_traced as ::core::ffi::c_int)
+    }) != 0 && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(fse).function_call_traced as ::core::ffi::c_int)
     {
         xdebug_tracing_execute_internal_end(fse, return_value);
     }
@@ -2066,8 +2066,8 @@ fn xdebug_execute_internal_end(
             return_value,
         );
     }
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
-        xdebug_vector_pop((*xdebug_globals.as_ptr()).globals.base.stack);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
+        xdebug_vector_pop(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.stack);
     }
     }
 }

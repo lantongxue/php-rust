@@ -540,12 +540,12 @@ fn php_stream_input_seek(
     mut whence: ::core::ffi::c_int,
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut input: *mut php_stream_input_t = (*stream).abstract_0 as *mut php_stream_input_t;
-    if php_zend_type_core::ptr_is_present((*input).body.is_null()) {
-        let mut sought: ::core::ffi::c_int = _php_stream_seek((*input).body, offset, whence);
-        (*input).position = (*(*input).body).position;
-        *newoffset = (*input).position;
+    {
+    let mut input: *mut php_stream_input_t = php_zend_helpers::ptr_mut_c(stream).abstract_0 as *mut php_stream_input_t;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(input).body.is_null()) {
+        let mut sought: ::core::ffi::c_int = _php_stream_seek(php_zend_helpers::ptr_mut_c(input).body, offset, whence);
+        php_zend_helpers::ptr_mut_c(input).position = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(input).body).position;
+        php_zend_helpers::ptr_write_c(newoffset, php_zend_helpers::ptr_mut_c(input).position);
         return sought;
     }
     return -(1 as ::core::ffi::c_int);

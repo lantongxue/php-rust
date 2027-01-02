@@ -1945,7 +1945,7 @@ pub fn xdebug_tracing_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"XDEBUG_TRACE_APPEND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)

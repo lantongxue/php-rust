@@ -1084,7 +1084,7 @@ fn php_next_marker(
     }
 }
 fn php_skip_variable(mut stream: *mut php_stream) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut length: zend_off_t = php_read2(stream) as ::core::ffi::c_uint as zend_off_t;
     if length < 2 as zend_off_t {
         return 0 as ::core::ffi::c_int;
@@ -1857,7 +1857,7 @@ fn php_get_wbmp(
     }
 }
 fn php_handle_wbmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    unsafe {
+    {
     let mut result: *mut php_gfxinfo =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
     if php_get_wbmp(stream, &raw mut result, 0 as ::core::ffi::c_int) == 0 {

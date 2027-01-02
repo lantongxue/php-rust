@@ -587,46 +587,46 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub fn php_url_free(mut theurl: *mut php_url) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*theurl).scheme.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).scheme.is_null()) {
         zend_string_release_ex(
-            (*theurl).scheme as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).scheme as *mut zend_string,
             false,
         );
     }
-    if php_zend_type_core::ptr_is_present((*theurl).user.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).user.is_null()) {
         zend_string_release_ex(
-            (*theurl).user as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).user as *mut zend_string,
             false,
         );
     }
-    if php_zend_type_core::ptr_is_present((*theurl).pass.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).pass.is_null()) {
         zend_string_release_ex(
-            (*theurl).pass as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).pass as *mut zend_string,
             false,
         );
     }
-    if php_zend_type_core::ptr_is_present((*theurl).host.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).host.is_null()) {
         zend_string_release_ex(
-            (*theurl).host as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).host as *mut zend_string,
             false,
         );
     }
-    if php_zend_type_core::ptr_is_present((*theurl).path.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).path.is_null()) {
         zend_string_release_ex(
-            (*theurl).path as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).path as *mut zend_string,
             false,
         );
     }
-    if php_zend_type_core::ptr_is_present((*theurl).query.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).query.is_null()) {
         zend_string_release_ex(
-            (*theurl).query as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).query as *mut zend_string,
             false,
         );
     }
-    if php_zend_type_core::ptr_is_present((*theurl).fragment.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(theurl).fragment.is_null()) {
         zend_string_release_ex(
-            (*theurl).fragment as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(theurl).fragment as *mut zend_string,
             false,
         );
     }

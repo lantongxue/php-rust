@@ -1581,16 +1581,16 @@ fn php_ftp_dirstream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut data: *mut php_ftp_dirstream_data = (*stream).abstract_0 as *mut php_ftp_dirstream_data;
-    if php_zend_type_core::ptr_is_present((*data).controlstream.is_null()) {
-        _php_stream_free((*data).controlstream, PHP_STREAM_FREE_CLOSE);
-        (*data).controlstream = ::core::ptr::null_mut::<php_stream>();
+    {
+    let mut data: *mut php_ftp_dirstream_data = php_zend_helpers::ptr_mut_c(stream).abstract_0 as *mut php_ftp_dirstream_data;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(data).controlstream.is_null()) {
+        _php_stream_free(php_zend_helpers::ptr_mut_c(data).controlstream, PHP_STREAM_FREE_CLOSE);
+        php_zend_helpers::ptr_mut_c(data).controlstream = ::core::ptr::null_mut::<php_stream>();
     }
-    _php_stream_free((*data).datastream, PHP_STREAM_FREE_CLOSE);
-    (*data).datastream = ::core::ptr::null_mut::<php_stream>();
+    _php_stream_free(php_zend_helpers::ptr_mut_c(data).datastream, PHP_STREAM_FREE_CLOSE);
+    php_zend_helpers::ptr_mut_c(data).datastream = ::core::ptr::null_mut::<php_stream>();
     _efree(data as *mut ::core::ffi::c_void);
-    (*stream).abstract_0 = NULL_0;
+    php_zend_helpers::ptr_mut_c(stream).abstract_0 = NULL_0;
     return 0 as ::core::ffi::c_int;
     }
 }

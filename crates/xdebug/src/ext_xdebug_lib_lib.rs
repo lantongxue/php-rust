@@ -587,17 +587,17 @@ pub fn xdebug_library_rinit() {
     }
 }
 pub fn xdebug_library_post_deactivate() {
-    unsafe {
-    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.library.headers, NULL_0);
-    (*xdebug_globals.as_ptr()).globals.library.headers = ::core::ptr::null_mut::<xdebug_llist>();
-    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.library.trait_location_map);
+    {
+    xdebug_llist_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.headers, NULL_0);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.headers = ::core::ptr::null_mut::<xdebug_llist>();
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.trait_location_map);
     xdebug_close_log();
-    xdebug_str_free((*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer);
-    (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer = ::core::ptr::null_mut::<
+    xdebug_str_free(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.diagnosis_buffer);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.diagnosis_buffer = ::core::ptr::null_mut::<
         xdebug_str,
     >();
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.path_mapping_information.is_null()) {
-        xdebug_path_maps_dtor((*xdebug_globals.as_ptr()).globals.library.path_mapping_information);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.path_mapping_information.is_null()) {
+        xdebug_path_maps_dtor(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.path_mapping_information);
     }
     }
 }

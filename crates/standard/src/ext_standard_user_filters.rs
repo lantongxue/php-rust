@@ -2375,7 +2375,7 @@ static class_php_user_filter_methods: php_zend_helpers::SyncStatic<[zend_functio
         },
     ]);
 fn register_user_filters_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"PSFS_PASS_ON\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
