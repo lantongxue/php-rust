@@ -25,7 +25,7 @@ use crate::ext_readline_readline_cli::zm_shutdown_cli_readline;
 use crate::ext_readline_readline_cli::zm_info_cli_readline;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn rl_callback_handler_install(
         _: *const ::core::ffi::c_char,
         _: Option<rl_vcpfunc_t>,

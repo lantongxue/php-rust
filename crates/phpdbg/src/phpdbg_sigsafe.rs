@@ -17,9 +17,9 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
-    fn zend_mm_startup_ex(
+unsafe extern "C" {
+    safe fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
+    safe fn zend_mm_startup_ex(
         handlers: *const zend_mm_handlers,
         data: *mut ::core::ffi::c_void,
         data_size: size_t,

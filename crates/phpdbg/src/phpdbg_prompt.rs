@@ -149,21 +149,21 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn php_stream_open_for_zend_ex(
+unsafe extern "C" {
+    safe fn php_stream_open_for_zend_ex(
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
     ) -> zend_result;
-    fn phpdbg_stack_free(stack: *mut phpdbg_param_t);
-    fn phpdbg_stack_execute(
+    safe fn phpdbg_stack_free(stack: *mut phpdbg_param_t);
+    safe fn phpdbg_stack_execute(
         stack: *mut phpdbg_param_t,
         allow_async_unsafe: bool,
     ) -> ::core::ffi::c_int;
-    fn phpdbg_set_breakpoint_symbol(
+    safe fn phpdbg_set_breakpoint_symbol(
         func_name: *const ::core::ffi::c_char,
         func_name_len: size_t,
     );
-    fn phpdbg_set_breakpoint_opcode(
+    safe fn phpdbg_set_breakpoint_opcode(
         opname: *const ::core::ffi::c_char,
         opname_len: size_t,
     );
@@ -173,47 +173,47 @@ extern "C" {
         strfmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn phpdbg_list_watchpoints();
-    fn phpdbg_list_function_byname(_: *const ::core::ffi::c_char, _: size_t);
+    safe fn phpdbg_list_watchpoints();
+    safe fn phpdbg_list_function_byname(_: *const ::core::ffi::c_char, _: size_t);
     static phpdbg_help_commands: [phpdbg_command_t; 0];
-    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn phpdbg_free_err_buf();
-    fn phpdbg_do_print_stack(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_print_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_print_func(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_parse(
+    safe fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
+    safe fn phpdbg_free_err_buf();
+    safe fn phpdbg_do_print_stack(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_print_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_print_func(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_parse(
         stack: *mut phpdbg_param_t,
         input: *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn phpdbg_do_list_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_list_lines(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_list_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    safe fn phpdbg_do_list_lines(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
 
-    fn phpdbg_destroy_input(input: *mut *mut ::core::ffi::c_char);
-    fn phpdbg_create_var_watchpoint(
+    safe fn phpdbg_destroy_input(input: *mut *mut ::core::ffi::c_char);
+    safe fn phpdbg_create_var_watchpoint(
         input: *mut ::core::ffi::c_char,
         len: size_t,
     ) -> ::core::ffi::c_int;
-    fn phpdbg_clear_breakpoints();
-    fn phpdbg_activate_err_buf(active: bool);
+    safe fn phpdbg_clear_breakpoints();
+    safe fn phpdbg_activate_err_buf(active: bool);
     fn asprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_register_module_ex(
+    safe fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,
     ) -> *mut zend_module_entry;
-    fn zend_startup_module_ex(module: *mut zend_module_entry) -> zend_result;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn zend_eval_stringl(
+    safe fn zend_startup_module_ex(module: *mut zend_module_entry) -> zend_result;
+    safe fn zend_rebuild_symbol_table() -> *mut zend_array;
+    safe fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
+    safe fn zend_eval_stringl(
         str: *const ::core::ffi::c_char,
         str_len: size_t,
         retval_ptr: *mut zval,
         string_name: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn zend_vm_call_opcode_handler(ex: *mut zend_execute_data) -> ::core::ffi::c_int;
+    safe fn zend_vm_call_opcode_handler(ex: *mut zend_execute_data) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

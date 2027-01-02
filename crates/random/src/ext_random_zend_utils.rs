@@ -16,15 +16,15 @@ use crate::ext_random_engine_xoshiro256starstar::php_random_algo_xoshiro256stars
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn php_random_xoshiro256starstar_seed256(
+unsafe extern "C" {
+    safe fn php_random_xoshiro256starstar_seed256(
         state: *mut php_random_status_state_xoshiro256starstar,
         s0: uint64_t,
         s1: uint64_t,
         s2: uint64_t,
         s3: uint64_t,
     );
-    fn php_random_generate_fallback_seed_ex(state: *mut php_random_fallback_seed_state)
+    safe fn php_random_generate_fallback_seed_ex(state: *mut php_random_fallback_seed_state)
         -> uint64_t;
 
 }

@@ -1,5 +1,5 @@
 use php_c2rust_random::ext_random_random::php_mt_rand_range;
-extern "C" {
+unsafe extern "C" {
 }
 pub type __int64_t = i64;
 pub type __uint64_t = u64;

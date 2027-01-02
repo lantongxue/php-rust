@@ -19,7 +19,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
-extern "C" {
+unsafe extern "C" {
     fn vasprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __f: *const ::core::ffi::c_char,

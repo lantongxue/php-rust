@@ -81,7 +81,7 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
+unsafe extern "C" {
     static phpdbg_prompt_commands: [phpdbg_command_t; 0];
     fn phpdbg_print(
         severity: ::core::ffi::c_int,
@@ -90,9 +90,9 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
-    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn phpdbg_btree_next(pos: *mut phpdbg_btree_position) -> *mut phpdbg_btree_result;
-    fn phpdbg_btree_find_between(
+    safe fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
+    safe fn phpdbg_btree_next(pos: *mut phpdbg_btree_position) -> *mut phpdbg_btree_result;
+    safe fn phpdbg_btree_find_between(
         tree: *mut phpdbg_btree,
         lower_idx: zend_ulong,
         higher_idx: zend_ulong,

@@ -134,31 +134,31 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
-extern "C" {
-    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_serialize(
+unsafe extern "C" {
+    safe fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
+    safe fn php_var_serialize_init() -> php_serialize_data_t;
+    safe fn php_var_serialize_destroy(d: php_serialize_data_t);
+    safe fn php_var_serialize(
         buf: *mut smart_str,
         struc: *mut zval,
         data: *mut php_serialize_data_t,
     );
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn php_var_unserialize(
+    safe fn php_var_unserialize_init() -> php_unserialize_data_t;
+    safe fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    safe fn php_var_unserialize(
         rval: *mut zval,
         p: *mut *const ::core::ffi::c_uchar,
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
-    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
-    fn redis_cmd_create(
+    safe fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
+    safe fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
+    safe fn redis_cmd_create(
         redis_sock: *mut RedisSock,
         kw: *const ::core::ffi::c_char,
         kwlen: size_t,
     ) -> *mut RedisCmd;
-    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
+    safe fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -183,7 +183,7 @@ extern "C" {
     ) -> ::core::ffi::c_ulonglong;
     fn ZSTD_compressBound(srcSize: size_t) -> size_t;
     fn ZSTD_isError(code: size_t) -> ::core::ffi::c_uint;
-    fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
+    safe fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     // Round 623: HAVE_REDIS_IGBINARY / HAVE_REDIS_MSGPACK (library.c
     // includes igbinary/igbinary.h and msgpack/php_msgpack.h);
 }
