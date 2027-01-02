@@ -34807,14 +34807,14 @@ pub fn zend_ssa_next_use(
     var: c_int,
     use_: c_int,
 ) -> c_int {
-    unsafe {
-    let ssa_op = ssa_op.add(use_ as usize);
-    if (*ssa_op).op1_use == var {
-        (*ssa_op).op1_use_chain
-    } else if (*ssa_op).op2_use == var {
-        (*ssa_op).op2_use_chain
+    {
+    let ssa_op = ssa_op.wrapping_add(use_ as usize);
+    if php_zend_helpers::ptr_mut_c(ssa_op).op1_use == var {
+        php_zend_helpers::ptr_mut_c(ssa_op).op1_use_chain
+    } else if php_zend_helpers::ptr_mut_c(ssa_op).op2_use == var {
+        php_zend_helpers::ptr_mut_c(ssa_op).op2_use_chain
     } else {
-        (*ssa_op).res_use_chain
+        php_zend_helpers::ptr_mut_c(ssa_op).res_use_chain
     }
     }
 }

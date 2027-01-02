@@ -2422,9 +2422,9 @@ pub fn dom_get_doc_props(
 pub fn dom_get_doc_props_read_only(
     mut document: *const php_libxml_ref_obj,
 ) -> *const libxml_doc_props {
-    unsafe {
-    if php_zend_type_core::ptr_is_present(document.is_null()) && php_zend_type_core::ptr_is_present((*document).doc_props.is_null()) {
-        return (*document).doc_props
+    {
+    if php_zend_type_core::ptr_is_present(document.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(document).doc_props.is_null()) {
+        return php_zend_helpers::ptr_mut_c(document).doc_props
     } else {
         return &raw const default_doc_props as *const _
     };

@@ -19,9 +19,9 @@ pub fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
 pub fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    unsafe {
+    {
     return php_zend_type_core::ptr_is_present(document.is_null())
-        && (*document).class_type() as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut_c(document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
     }
 }
