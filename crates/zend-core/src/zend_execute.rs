@@ -1311,7 +1311,7 @@ fn zend_fast_equal_strings(
 }
 #[inline(always)]
 fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
-    unsafe {
+    {
     if zval_get_type(op1) as ::core::ffi::c_int != zval_get_type(op2) as ::core::ffi::c_int {
         return crate::zend_type_core::c_bool_is_true(0);
     } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_TRUE {
@@ -1325,7 +1325,7 @@ fn fast_is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> bool {
-    unsafe {
+    {
     // pure-Rust line: shortcut decision in forbid zend-type-core.
     use crate::zend_type_core::NotIdenticalDecision;
     match crate::zend_type_core::not_identical_fast_decision(
@@ -3983,7 +3983,7 @@ pub fn zend_verify_never_error(mut zf: *const zend_function) {
     }
 }
 fn zend_verify_missing_return_type(mut zf: *const zend_function) {
-    unsafe {
+    {
     zend_verify_return_error(zf, ::core::ptr::null::<zval>());
     }
 }
