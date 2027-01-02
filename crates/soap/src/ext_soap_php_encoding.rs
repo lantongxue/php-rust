@@ -91,39 +91,39 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _tlinfo = php_zend_layout::TlinfoV2;
 pub type _ttinfo = php_zend_layout::TtinfoV2;
-extern "C" {
-    fn php_format_date_obj(
+unsafe extern "C" {
+    safe fn php_format_date_obj(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
         date_obj: *const php_date_obj,
     ) -> *mut zend_string;
-    fn php_date_get_interface_ce() -> *mut zend_class_entry;
-    fn get_node_ex(
+    safe fn php_date_get_interface_ce() -> *mut zend_class_entry;
+    safe fn get_node_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlNodePtr;
-    fn get_encoder_from_prefix(
+    safe fn get_encoder_from_prefix(
         sdl: sdlPtr,
         data: xmlNodePtr,
         type_0: *const xmlChar,
     ) -> encodePtr;
-    fn get_encoder_ex(
+    safe fn get_encoder_ex(
         sdl: sdlPtr,
         nscat: *const ::core::ffi::c_char,
         len: size_t,
     ) -> encodePtr;
-    fn get_encoder(
+    safe fn get_encoder(
         sdl: sdlPtr,
         ns: *const ::core::ffi::c_char,
         type_0: *const ::core::ffi::c_char,
     ) -> encodePtr;
-    fn get_attribute_ex(
+    safe fn get_attribute_ex(
         node: xmlAttrPtr,
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn instanceof_function_slow(
+    safe fn instanceof_function_slow(
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;

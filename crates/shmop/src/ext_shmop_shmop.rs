@@ -5,7 +5,7 @@ use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
-extern "C" {
+unsafe extern "C" {
     fn shmctl(
         __shmid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

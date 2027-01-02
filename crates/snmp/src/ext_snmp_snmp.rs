@@ -92,7 +92,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
+unsafe extern "C" {
     fn snmp_add_null_var(
         pdu: *mut netsnmp_pdu,
         name: *const oid,

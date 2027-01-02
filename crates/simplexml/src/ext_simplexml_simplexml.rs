@@ -99,7 +99,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-extern "C" {
+unsafe extern "C" {
     fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;
     fn xmlNewNs(
         node: xmlNodePtr,

@@ -140,52 +140,52 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
-extern "C" {
-    fn register_user_shutdown_function(
+unsafe extern "C" {
+    safe fn register_user_shutdown_function(
         function_name: *const ::core::ffi::c_char,
         function_len: size_t,
         shutdown_function_entry: *mut php_shutdown_function_entry,
     ) -> bool;
-    fn php_var_unserialize_set_incomplete_classes_only(
+    safe fn php_var_unserialize_set_incomplete_classes_only(
         d: php_unserialize_data_t,
         incomplete_classes_only: bool,
     );
-    fn php_var_serialize_set_incomplete_classes_only(
+    safe fn php_var_serialize_set_incomplete_classes_only(
         d: php_serialize_data_t,
         incomplete_classes_only: bool,
     );
-    fn append_user_shutdown_function(
+    safe fn append_user_shutdown_function(
         shutdown_function_entry: *mut php_shutdown_function_entry,
     ) -> bool;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_serialize(
+    safe fn php_var_serialize_init() -> php_serialize_data_t;
+    safe fn php_var_serialize_destroy(d: php_serialize_data_t);
+    safe fn php_var_serialize(
         buf: *mut smart_str,
         struc: *mut zval,
         data: *mut php_serialize_data_t,
     );
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn php_var_unserialize(
+    safe fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    safe fn php_var_unserialize_init() -> php_unserialize_data_t;
+    safe fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    safe fn php_var_unserialize(
         rval: *mut zval,
         p: *mut *const ::core::ffi::c_uchar,
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    fn zend_parse_arg_long_slow(
+    safe fn zend_parse_arg_long_slow(
         arg: *const zval,
         dest: *mut zend_long,
         arg_num: uint32_t,
     ) -> bool;
-    fn php_random_generate_fallback_seed() -> uint64_t;
-    fn php_format_date(
+    safe fn php_random_generate_fallback_seed() -> uint64_t;
+    safe fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
         ts: time_t,
         localtime: bool,
     ) -> *mut zend_string;
-    fn zend_add_attribute(
+    safe fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
         argc: uint32_t,
