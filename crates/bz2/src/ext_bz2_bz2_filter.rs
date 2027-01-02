@@ -418,8 +418,8 @@ fn php_bz2_alloc(
     mut items: ::core::ffi::c_int,
     mut size: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return if (*(opaque as *mut php_bz2_filter_data)).persistent != 0 {
+    {
+    return if php_zend_helpers::ptr_mut_c((opaque as *mut php_bz2_filter_data)).persistent != 0 {
         _safe_malloc(items as size_t, size as size_t, 0 as size_t)
     } else {
         _safe_emalloc(items as size_t, size as size_t, 0 as size_t)

@@ -3311,9 +3311,9 @@ fn curl_free_post(mut post: *mut *mut ::core::ffi::c_void) {
     }
 }
 fn curl_free_cb_arg(mut cb_arg_p: *mut *mut ::core::ffi::c_void) {
-    unsafe {
-    let mut cb_arg: *mut mime_data_cb_arg = *cb_arg_p as *mut mime_data_cb_arg;
-    zend_string_release((*cb_arg).filename as *mut zend_string);
+    {
+    let mut cb_arg: *mut mime_data_cb_arg = php_zend_helpers::ptr_read(cb_arg_p) as *mut mime_data_cb_arg;
+    zend_string_release(php_zend_helpers::ptr_mut_c(cb_arg).filename as *mut zend_string);
     _efree(cb_arg as *mut ::core::ffi::c_void);
     }
 }
@@ -4273,11 +4273,11 @@ fn seek_cb(
     }
 }
 fn free_cb(mut arg: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     let mut cb_arg: *mut mime_data_cb_arg = arg as *mut mime_data_cb_arg;
-    if php_zend_type_core::ptr_is_present((*cb_arg).stream.is_null()) {
-        _php_stream_free((*cb_arg).stream, PHP_STREAM_FREE_CLOSE);
-        (*cb_arg).stream = ::core::ptr::null_mut::<php_stream>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(cb_arg).stream.is_null()) {
+        _php_stream_free(php_zend_helpers::ptr_mut_c(cb_arg).stream, PHP_STREAM_FREE_CLOSE);
+        php_zend_helpers::ptr_mut_c(cb_arg).stream = ::core::ptr::null_mut::<php_stream>();
     }
     }
 }

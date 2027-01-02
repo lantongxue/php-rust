@@ -901,7 +901,7 @@ pub fn zif_curl_multi_add_handle(
 pub fn _php_curl_multi_cleanup_list(
     mut data: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut z_ch: *mut zval = data as *mut zval;
     zval_ptr_dtor(z_ch as *mut zval);
     }

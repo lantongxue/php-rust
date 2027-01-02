@@ -798,14 +798,14 @@ pub const ZEND_PROPERTY_NOT_EMPTY: ::core::ffi::c_int = ZEND_ISEMPTY;
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline(always)]
 fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    unsafe {
+    {
     if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
-    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
-    return (*object).properties;
+    return php_zend_helpers::ptr_mut_c(object).properties;
     }
 }
 
@@ -1456,11 +1456,11 @@ pub fn zm_deactivate_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).timezone.is_null()) {
-        _efree((*date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).timezone.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
     }
-    (*date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return SUCCESS;
     }
 }
@@ -5844,7 +5844,7 @@ pub fn php_date_instantiate(
     mut pce: *mut zend_class_entry,
     mut object: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     object_init_ex(object, pce);
     return object;
     }

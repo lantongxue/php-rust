@@ -529,8 +529,8 @@ fn free_entry(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
 ) {
-    unsafe {
-    apc_sma_free((*cache).sma, entry as *mut ::core::ffi::c_void);
+    {
+    apc_sma_free(php_zend_helpers::ptr_mut_c(cache).sma, entry as *mut ::core::ffi::c_void);
     }
 }
 #[inline]

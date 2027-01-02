@@ -263,7 +263,7 @@ fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
     }
 }
 fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
-    unsafe {
+    {
     _efree(ts as *mut ::core::ffi::c_void);
     }
 }

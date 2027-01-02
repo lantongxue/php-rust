@@ -571,7 +571,7 @@ pub fn zif_curl_file_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     object_init_ex(return_value, curl_CURLFile_class.get());
     curlfile_ctor(execute_data, return_value);
     }

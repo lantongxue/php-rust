@@ -57,7 +57,7 @@ pub const SECS_PER_HOUR: ::core::ffi::c_int = 3600 as ::core::ffi::c_int;
 
 #[no_mangle]
 pub extern "C" fn timelib_time_ctor() -> *mut timelib_time {
-    unsafe {
+    {
     let mut t: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     t = _ecalloc(
         1 as size_t,
@@ -120,7 +120,7 @@ pub extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut timeli
 }
 #[no_mangle]
 pub extern "C" fn timelib_rel_time_ctor() -> *mut timelib_rel_time {
-    unsafe {
+    {
     let mut t: *mut timelib_rel_time = ::core::ptr::null_mut::<timelib_rel_time>();
     t = _ecalloc(
         1 as size_t,
@@ -197,7 +197,7 @@ pub fn timelib_time_tz_abbr_update(
 }
 #[no_mangle]
 pub extern "C" fn timelib_time_offset_ctor() -> *mut timelib_time_offset {
-    unsafe {
+    {
     let mut t: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
     t = _ecalloc(
         1 as size_t,
