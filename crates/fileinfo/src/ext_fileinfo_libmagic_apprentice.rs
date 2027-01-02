@@ -1548,9 +1548,9 @@ fn mlist_free_all(mut ms: *mut magic_set) {
     }
     }
 fn mlist_free_one(mut ml: *mut mlist) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ml).map.is_null()) {
-        apprentice_unmap((*ml).map as *mut magic_map);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ml).map.is_null()) {
+        apprentice_unmap(php_zend_helpers::ptr_mut_c(ml).map as *mut magic_map);
     }
     _efree(ml as *mut ::core::ffi::c_void);
     }
