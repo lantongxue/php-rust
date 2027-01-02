@@ -132,7 +132,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
-extern "C" {
+unsafe extern "C" {
     static std_object_handlers: zend_object_handlers;
 
 
@@ -37405,7 +37405,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Faithful translations of ext/reflection/php_reflection.c; deviations
 // from C are noted in the fixup header (fixup-ext_reflection.py).
 // ---------------------------------------------------------------------------
-extern "C" {
+unsafe extern "C" {
 }
 
 #[inline]

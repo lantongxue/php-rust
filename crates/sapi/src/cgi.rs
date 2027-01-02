@@ -1577,7 +1577,7 @@ pub fn zif_apache_request_headers_cgi(
         );
         return;
     }
-    extern "C" {
+    unsafe extern "C" {
     }
     let mut env = environ;
     while crate::zend_type_core::ptr_is_present(env.is_null()) && crate::zend_type_core::ptr_is_present((*env).is_null()) {

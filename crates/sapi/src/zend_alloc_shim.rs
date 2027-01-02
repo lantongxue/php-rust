@@ -28,7 +28,7 @@ use php_zend_core::zend_execute_API::zend_call_function;
 // imports the same linker symbol with the types this file uses
 // (sapi_run_header_callback builds its fci with zend_API types
 // because zend_fcall_info_init lives there).
-extern "C" {
+unsafe extern "C" {
 
 }
 

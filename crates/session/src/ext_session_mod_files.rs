@@ -13,7 +13,7 @@ use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
 use crate::ext_session_session::php_session_valid_key_ex;
 pub type __dirstream = php_zend_layout::Dirstream;
-extern "C" {
+unsafe extern "C" {
     fn pread(
         __fd: ::core::ffi::c_int,
         __buf: *mut ::core::ffi::c_void,

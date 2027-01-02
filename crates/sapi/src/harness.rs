@@ -59,7 +59,7 @@ use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 // ea:: types, not zend.rs's). zend_objects_store_mark_destructed is
 // likewise declared here with ea::_zend_objects_store, the way
 // main_main.rs declares it with its own copy.
-extern "C" {
+unsafe extern "C" {
 }
 
 // Round 18: request_tail() runs at most once per request. The
