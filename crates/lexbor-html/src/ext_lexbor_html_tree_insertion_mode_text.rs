@@ -11,15 +11,15 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
-    fn lxb_html_tree_parse_error(
+unsafe extern "C" {
+    safe fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
+    safe fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
+    safe fn lxb_html_tree_parse_error(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
-    fn lxb_html_tree_insert_character(
+    safe fn lxb_html_tree_insert_character(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         ret_node: *mut *mut lxb_dom_node_t,

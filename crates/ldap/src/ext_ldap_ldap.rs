@@ -112,7 +112,7 @@ pub struct ldapmsg {
 pub struct ldap {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     static mut ber_pvt_opt_on: ::core::ffi::c_char;
     fn ber_scanf(
         ber: *mut BerElement,

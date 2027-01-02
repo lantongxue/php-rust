@@ -15,26 +15,26 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElementV2;
-extern "C" {
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
-    fn lxb_html_tree_parse_error(
+unsafe extern "C" {
+    safe fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
+    safe fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
+    safe fn lxb_html_tree_parse_error(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
 
 
-    fn lxb_html_tree_insert_foreign_element(
+    safe fn lxb_html_tree_insert_foreign_element(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         ns: lxb_ns_id_t,
         only_add_stack: bool,
     ) -> *mut lxb_html_element_t;
-    fn lxb_html_tree_element_in_scope_tbody_thead_tfoot(
+    safe fn lxb_html_tree_element_in_scope_tbody_thead_tfoot(
         tree: *mut lxb_html_tree_t,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_html_tree_element_in_scope(
+    safe fn lxb_html_tree_element_in_scope(
         tree: *mut lxb_html_tree_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,

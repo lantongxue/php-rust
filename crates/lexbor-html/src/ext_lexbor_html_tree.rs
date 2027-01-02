@@ -35,125 +35,125 @@ pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lxb_ns_prefix_append(
+unsafe extern "C" {
+    safe fn lxb_ns_prefix_append(
         hash: *mut lexbor_hash_t,
         prefix: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_ns_prefix_data_t;
-    fn lxb_dom_node_remove_wo_events(node: *mut lxb_dom_node_t);
-    fn lxb_dom_node_remove(node: *mut lxb_dom_node_t);
-    fn lxb_dom_node_insert_child_wo_events(
+    safe fn lxb_dom_node_remove_wo_events(node: *mut lxb_dom_node_t);
+    safe fn lxb_dom_node_remove(node: *mut lxb_dom_node_t);
+    safe fn lxb_dom_node_insert_child_wo_events(
         to: *mut lxb_dom_node_t,
         node: *mut lxb_dom_node_t,
     );
-    fn lxb_dom_node_insert_before_wo_events(
+    safe fn lxb_dom_node_insert_before_wo_events(
         to: *mut lxb_dom_node_t,
         node: *mut lxb_dom_node_t,
     );
-    fn lxb_dom_element_attr_is_exist(
+    safe fn lxb_dom_element_attr_is_exist(
         element: *mut lxb_dom_element_t,
         qualified_name: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_element_attr_by_local_name_data(
+    safe fn lxb_dom_element_attr_by_local_name_data(
         element: *mut lxb_dom_element_t,
         data: *const lxb_dom_attr_data_t,
     ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_element_attr_append(
+    safe fn lxb_dom_element_attr_append(
         element: *mut lxb_dom_element_t,
         attr: *mut lxb_dom_attr_t,
     ) -> lxb_status_t;
-    fn lxb_dom_document_type_interface_destroy(
+    safe fn lxb_dom_document_type_interface_destroy(
         document_type: *mut lxb_dom_document_type_t,
     ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_attr_set_value_wo_copy(
+    safe fn lxb_dom_attr_set_value_wo_copy(
         attr: *mut lxb_dom_attr_t,
         value: *mut lxb_char_t,
         value_len: size_t,
     ) -> lxb_status_t;
-    fn lxb_dom_attr_qualified_name_append(
+    safe fn lxb_dom_attr_qualified_name_append(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_dom_attr_data_t;
-    fn lxb_dom_attr_local_name_append(
+    safe fn lxb_dom_attr_local_name_append(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_dom_attr_data_t;
-    fn lxb_dom_attr_interface_create(
+    safe fn lxb_dom_attr_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_data_by_id(
+    safe fn lxb_dom_attr_data_by_id(
         hash: *mut lexbor_hash_t,
         attr_id: lxb_dom_attr_id_t,
     ) -> *const lxb_dom_attr_data_t;
-    fn lxb_dom_attr_clone_name_value(
+    safe fn lxb_dom_attr_clone_name_value(
         attr_from: *mut lxb_dom_attr_t,
         attr_to: *mut lxb_dom_attr_t,
     ) -> lxb_status_t;
-    fn lexbor_str_init(
+    safe fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
+    safe fn lexbor_str_destroy(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         destroy_obj: bool,
     ) -> *mut lexbor_str_t;
-    fn lexbor_str_data_cmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    fn lexbor_str_append(
+    safe fn lexbor_str_data_cmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
+    safe fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
+    safe fn lexbor_str_append(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_array_push(
+    safe fn lexbor_array_push(
         array: *mut lexbor_array_t,
         value: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_init(
+    safe fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
+    safe fn lexbor_array_obj_init(
         array: *mut lexbor_array_obj_t,
         size: size_t,
         struct_size: size_t,
     ) -> lxb_status_t;
-    fn lexbor_array_obj_destroy(
+    safe fn lexbor_array_obj_destroy(
         array: *mut lexbor_array_obj_t,
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
-    fn lxb_html_tree_open_elements_remove_by_node(
+    safe fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
+    safe fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
+    safe fn lxb_html_tree_open_elements_remove_by_node(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
     );
-    fn lxb_html_tree_open_elements_pop_until_tag_id(
+    safe fn lxb_html_tree_open_elements_pop_until_tag_id(
         tree: *mut lxb_html_tree_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,
         exclude: bool,
     );
-    fn lxb_html_tree_open_elements_pop_until_node(
+    safe fn lxb_html_tree_open_elements_pop_until_node(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
         exclude: bool,
     );
-    fn lxb_html_tree_open_elements_find_reverse(
+    safe fn lxb_html_tree_open_elements_find_reverse(
         tree: *mut lxb_html_tree_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,
         return_index: *mut size_t,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_html_tree_open_elements_find_by_node_reverse(
+    safe fn lxb_html_tree_open_elements_find_by_node_reverse(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
         return_pos: *mut size_t,
     ) -> bool;
-    fn lxb_html_tree_open_elements_find_by_node(
+    safe fn lxb_html_tree_open_elements_find_by_node(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
         return_pos: *mut size_t,
@@ -169,46 +169,46 @@ extern "C" {
 
 
 
-    fn lxb_html_tree_insertion_mode_foreign_content(
+    safe fn lxb_html_tree_insertion_mode_foreign_content(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
     ) -> bool;
 
 
-    fn lxb_html_tree_active_formatting_remove_by_node(
+    safe fn lxb_html_tree_active_formatting_remove_by_node(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
     );
-    fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t;
-    fn lxb_html_tree_active_formatting_find_by_node_reverse(
+    safe fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t;
+    safe fn lxb_html_tree_active_formatting_find_by_node_reverse(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
         return_pos: *mut size_t,
     ) -> bool;
-    fn lxb_html_tokenizer_unref(
+    safe fn lxb_html_tokenizer_unref(
         tkz: *mut lxb_html_tokenizer_t,
     ) -> *mut lxb_html_tokenizer_t;
 
 
-    fn lxb_html_tokenizer_ref(
+    safe fn lxb_html_tokenizer_ref(
         tkz: *mut lxb_html_tokenizer_t,
     ) -> *mut lxb_html_tokenizer_t;
-    fn lxb_html_token_make_text(
+    safe fn lxb_html_token_make_text(
         token: *mut lxb_html_token_t,
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
     ) -> lxb_status_t;
-    fn lxb_html_token_doctype_parse(
+    safe fn lxb_html_token_doctype_parse(
         token: *mut lxb_html_token_t,
         doc_type: *mut lxb_dom_document_type_t,
     ) -> lxb_status_t;
-    fn lxb_html_tag_is_category(
+    safe fn lxb_html_tag_is_category(
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,
         cat: lxb_html_tag_category_t,
     ) -> bool;
 
-    fn lxb_html_interface_create(
+    safe fn lxb_html_interface_create(
         document: *mut lxb_html_document_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,

@@ -8,507 +8,507 @@
 )]
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-extern "C" {
-    fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
-    fn lxb_dom_text_interface_create(
+unsafe extern "C" {
+    safe fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
+    safe fn lxb_dom_text_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_text_t;
-    fn lxb_dom_text_interface_clone(
+    safe fn lxb_dom_text_interface_clone(
         document: *mut lxb_dom_document_t,
         text: *const lxb_dom_text_t,
     ) -> *mut lxb_dom_text_t;
-    fn lxb_dom_processing_instruction_interface_destroy(
+    safe fn lxb_dom_processing_instruction_interface_destroy(
         processing_instruction: *mut lxb_dom_processing_instruction_t,
     ) -> *mut lxb_dom_processing_instruction_t;
-    fn lxb_dom_processing_instruction_interface_clone(
+    safe fn lxb_dom_processing_instruction_interface_clone(
         document: *mut lxb_dom_document_t,
         processing_instruction: *const lxb_dom_processing_instruction_t,
     ) -> *mut lxb_dom_processing_instruction_t;
-    fn lxb_dom_node_interface_clone(
+    safe fn lxb_dom_node_interface_clone(
         document: *mut lxb_dom_document_t,
         node: *const lxb_dom_node_t,
         is_attr: bool,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_element_interface_destroy(
+    safe fn lxb_dom_element_interface_destroy(
         element: *mut lxb_dom_element_t,
     ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_interface_create(
+    safe fn lxb_dom_element_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_interface_copy(
+    safe fn lxb_dom_element_interface_copy(
         dst: *mut lxb_dom_element_t,
         src: *const lxb_dom_element_t,
     ) -> lxb_status_t;
-    fn lxb_dom_document_type_interface_destroy(
+    safe fn lxb_dom_document_type_interface_destroy(
         document_type: *mut lxb_dom_document_type_t,
     ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_type_interface_create(
+    safe fn lxb_dom_document_type_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_type_interface_clone(
+    safe fn lxb_dom_document_type_interface_clone(
         document: *mut lxb_dom_document_t,
         dtype: *const lxb_dom_document_type_t,
     ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_interface_destroy(
+    safe fn lxb_dom_document_interface_destroy(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_interface_create(
+    safe fn lxb_dom_document_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_interface_clone(
+    safe fn lxb_dom_document_interface_clone(
         document: *mut lxb_dom_document_t,
         doc: *const lxb_dom_document_t,
     ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_fragment_interface_destroy(
+    safe fn lxb_dom_document_fragment_interface_destroy(
         document_fragment: *mut lxb_dom_document_fragment_t,
     ) -> *mut lxb_dom_document_fragment_t;
-    fn lxb_dom_comment_interface_destroy(
+    safe fn lxb_dom_comment_interface_destroy(
         comment: *mut lxb_dom_comment_t,
     ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_comment_interface_create(
+    safe fn lxb_dom_comment_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_comment_interface_clone(
+    safe fn lxb_dom_comment_interface_clone(
         document: *mut lxb_dom_document_t,
         text: *const lxb_dom_comment_t,
     ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_cdata_section_interface_destroy(
+    safe fn lxb_dom_cdata_section_interface_destroy(
         cdata_section: *mut lxb_dom_cdata_section_t,
     ) -> *mut lxb_dom_cdata_section_t;
-    fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
-    fn lxb_html_video_element_interface_destroy(
+    safe fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
+    safe fn lxb_html_video_element_interface_destroy(
         video_element: *mut lxb_html_video_element_t,
     ) -> *mut lxb_html_video_element_t;
     fn lxb_html_video_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_video_element_t;
-    fn lxb_html_unknown_element_interface_destroy(
+    safe fn lxb_html_unknown_element_interface_destroy(
         unknown_element: *mut lxb_html_unknown_element_t,
     ) -> *mut lxb_html_unknown_element_t;
     fn lxb_html_unknown_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_unknown_element_t;
-    fn lxb_html_u_list_element_interface_destroy(
+    safe fn lxb_html_u_list_element_interface_destroy(
         u_list_element: *mut lxb_html_u_list_element_t,
     ) -> *mut lxb_html_u_list_element_t;
     fn lxb_html_u_list_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_u_list_element_t;
-    fn lxb_html_track_element_interface_destroy(
+    safe fn lxb_html_track_element_interface_destroy(
         track_element: *mut lxb_html_track_element_t,
     ) -> *mut lxb_html_track_element_t;
     fn lxb_html_track_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_track_element_t;
-    fn lxb_html_title_element_interface_destroy(
+    safe fn lxb_html_title_element_interface_destroy(
         title_element: *mut lxb_html_title_element_t,
     ) -> *mut lxb_html_title_element_t;
     fn lxb_html_title_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_title_element_t;
-    fn lxb_html_time_element_interface_destroy(
+    safe fn lxb_html_time_element_interface_destroy(
         time_element: *mut lxb_html_time_element_t,
     ) -> *mut lxb_html_time_element_t;
     fn lxb_html_time_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_time_element_t;
-    fn lxb_html_text_area_element_interface_destroy(
+    safe fn lxb_html_text_area_element_interface_destroy(
         text_area_element: *mut lxb_html_text_area_element_t,
     ) -> *mut lxb_html_text_area_element_t;
     fn lxb_html_text_area_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_text_area_element_t;
-    fn lxb_html_template_element_interface_destroy(
+    safe fn lxb_html_template_element_interface_destroy(
         template_element: *mut lxb_html_template_element_t,
     ) -> *mut lxb_html_template_element_t;
     fn lxb_html_template_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_template_element_t;
-    fn lxb_html_table_section_element_interface_destroy(
+    safe fn lxb_html_table_section_element_interface_destroy(
         table_section_element: *mut lxb_html_table_section_element_t,
     ) -> *mut lxb_html_table_section_element_t;
     fn lxb_html_table_section_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_table_section_element_t;
-    fn lxb_html_table_row_element_interface_destroy(
+    safe fn lxb_html_table_row_element_interface_destroy(
         table_row_element: *mut lxb_html_table_row_element_t,
     ) -> *mut lxb_html_table_row_element_t;
     fn lxb_html_table_row_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_table_row_element_t;
-    fn lxb_html_table_element_interface_destroy(
+    safe fn lxb_html_table_element_interface_destroy(
         table_element: *mut lxb_html_table_element_t,
     ) -> *mut lxb_html_table_element_t;
     fn lxb_html_table_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_table_element_t;
-    fn lxb_html_table_col_element_interface_destroy(
+    safe fn lxb_html_table_col_element_interface_destroy(
         table_col_element: *mut lxb_html_table_col_element_t,
     ) -> *mut lxb_html_table_col_element_t;
     fn lxb_html_table_col_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_table_col_element_t;
-    fn lxb_html_table_cell_element_interface_destroy(
+    safe fn lxb_html_table_cell_element_interface_destroy(
         table_cell_element: *mut lxb_html_table_cell_element_t,
     ) -> *mut lxb_html_table_cell_element_t;
     fn lxb_html_table_cell_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_table_cell_element_t;
-    fn lxb_html_table_caption_element_interface_destroy(
+    safe fn lxb_html_table_caption_element_interface_destroy(
         table_caption_element: *mut lxb_html_table_caption_element_t,
     ) -> *mut lxb_html_table_caption_element_t;
     fn lxb_html_table_caption_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_table_caption_element_t;
-    fn lxb_html_style_element_interface_destroy(
+    safe fn lxb_html_style_element_interface_destroy(
         style_element: *mut lxb_html_style_element_t,
     ) -> *mut lxb_html_style_element_t;
     fn lxb_html_style_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_style_element_t;
-    fn lxb_html_span_element_interface_destroy(
+    safe fn lxb_html_span_element_interface_destroy(
         span_element: *mut lxb_html_span_element_t,
     ) -> *mut lxb_html_span_element_t;
     fn lxb_html_span_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_span_element_t;
-    fn lxb_html_source_element_interface_destroy(
+    safe fn lxb_html_source_element_interface_destroy(
         source_element: *mut lxb_html_source_element_t,
     ) -> *mut lxb_html_source_element_t;
     fn lxb_html_source_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_source_element_t;
-    fn lxb_html_slot_element_interface_destroy(
+    safe fn lxb_html_slot_element_interface_destroy(
         slot_element: *mut lxb_html_slot_element_t,
     ) -> *mut lxb_html_slot_element_t;
     fn lxb_html_slot_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_slot_element_t;
-    fn lxb_html_selectedcontent_element_interface_destroy(
+    safe fn lxb_html_selectedcontent_element_interface_destroy(
         selectedcontent_element: *mut lxb_html_selectedcontent_element_t,
     ) -> *mut lxb_html_selectedcontent_element_t;
     fn lxb_html_selectedcontent_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_selectedcontent_element_t;
-    fn lxb_html_select_element_interface_destroy(
+    safe fn lxb_html_select_element_interface_destroy(
         select_element: *mut lxb_html_select_element_t,
     ) -> *mut lxb_html_select_element_t;
     fn lxb_html_select_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_select_element_t;
-    fn lxb_html_search_element_interface_destroy(
+    safe fn lxb_html_search_element_interface_destroy(
         search_element: *mut lxb_html_search_element_t,
     ) -> *mut lxb_html_search_element_t;
     fn lxb_html_search_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_search_element_t;
-    fn lxb_html_script_element_interface_destroy(
+    safe fn lxb_html_script_element_interface_destroy(
         script_element: *mut lxb_html_script_element_t,
     ) -> *mut lxb_html_script_element_t;
     fn lxb_html_script_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_script_element_t;
-    fn lxb_html_quote_element_interface_destroy(
+    safe fn lxb_html_quote_element_interface_destroy(
         quote_element: *mut lxb_html_quote_element_t,
     ) -> *mut lxb_html_quote_element_t;
     fn lxb_html_quote_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_quote_element_t;
-    fn lxb_html_progress_element_interface_destroy(
+    safe fn lxb_html_progress_element_interface_destroy(
         progress_element: *mut lxb_html_progress_element_t,
     ) -> *mut lxb_html_progress_element_t;
     fn lxb_html_progress_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_progress_element_t;
-    fn lxb_html_pre_element_interface_destroy(
+    safe fn lxb_html_pre_element_interface_destroy(
         pre_element: *mut lxb_html_pre_element_t,
     ) -> *mut lxb_html_pre_element_t;
     fn lxb_html_pre_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_pre_element_t;
-    fn lxb_html_picture_element_interface_destroy(
+    safe fn lxb_html_picture_element_interface_destroy(
         picture_element: *mut lxb_html_picture_element_t,
     ) -> *mut lxb_html_picture_element_t;
     fn lxb_html_picture_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_picture_element_t;
-    fn lxb_html_param_element_interface_destroy(
+    safe fn lxb_html_param_element_interface_destroy(
         param_element: *mut lxb_html_param_element_t,
     ) -> *mut lxb_html_param_element_t;
     fn lxb_html_param_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_param_element_t;
-    fn lxb_html_paragraph_element_interface_destroy(
+    safe fn lxb_html_paragraph_element_interface_destroy(
         paragraph_element: *mut lxb_html_paragraph_element_t,
     ) -> *mut lxb_html_paragraph_element_t;
     fn lxb_html_paragraph_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_paragraph_element_t;
-    fn lxb_html_output_element_interface_destroy(
+    safe fn lxb_html_output_element_interface_destroy(
         output_element: *mut lxb_html_output_element_t,
     ) -> *mut lxb_html_output_element_t;
     fn lxb_html_output_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_output_element_t;
-    fn lxb_html_option_element_interface_destroy(
+    safe fn lxb_html_option_element_interface_destroy(
         option_element: *mut lxb_html_option_element_t,
     ) -> *mut lxb_html_option_element_t;
     fn lxb_html_option_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_option_element_t;
-    fn lxb_html_opt_group_element_interface_destroy(
+    safe fn lxb_html_opt_group_element_interface_destroy(
         opt_group_element: *mut lxb_html_opt_group_element_t,
     ) -> *mut lxb_html_opt_group_element_t;
     fn lxb_html_opt_group_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_opt_group_element_t;
-    fn lxb_html_object_element_interface_destroy(
+    safe fn lxb_html_object_element_interface_destroy(
         object_element: *mut lxb_html_object_element_t,
     ) -> *mut lxb_html_object_element_t;
     fn lxb_html_object_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_object_element_t;
-    fn lxb_html_o_list_element_interface_destroy(
+    safe fn lxb_html_o_list_element_interface_destroy(
         o_list_element: *mut lxb_html_o_list_element_t,
     ) -> *mut lxb_html_o_list_element_t;
     fn lxb_html_o_list_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_o_list_element_t;
-    fn lxb_html_mod_element_interface_destroy(
+    safe fn lxb_html_mod_element_interface_destroy(
         mod_element: *mut lxb_html_mod_element_t,
     ) -> *mut lxb_html_mod_element_t;
     fn lxb_html_mod_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_mod_element_t;
-    fn lxb_html_meter_element_interface_destroy(
+    safe fn lxb_html_meter_element_interface_destroy(
         meter_element: *mut lxb_html_meter_element_t,
     ) -> *mut lxb_html_meter_element_t;
     fn lxb_html_meter_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_meter_element_t;
-    fn lxb_html_meta_element_interface_destroy(
+    safe fn lxb_html_meta_element_interface_destroy(
         meta_element: *mut lxb_html_meta_element_t,
     ) -> *mut lxb_html_meta_element_t;
     fn lxb_html_meta_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_meta_element_t;
-    fn lxb_html_menu_element_interface_destroy(
+    safe fn lxb_html_menu_element_interface_destroy(
         menu_element: *mut lxb_html_menu_element_t,
     ) -> *mut lxb_html_menu_element_t;
     fn lxb_html_menu_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_menu_element_t;
-    fn lxb_html_marquee_element_interface_destroy(
+    safe fn lxb_html_marquee_element_interface_destroy(
         marquee_element: *mut lxb_html_marquee_element_t,
     ) -> *mut lxb_html_marquee_element_t;
     fn lxb_html_marquee_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_marquee_element_t;
-    fn lxb_html_map_element_interface_destroy(
+    safe fn lxb_html_map_element_interface_destroy(
         map_element: *mut lxb_html_map_element_t,
     ) -> *mut lxb_html_map_element_t;
     fn lxb_html_map_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_map_element_t;
-    fn lxb_html_link_element_interface_destroy(
+    safe fn lxb_html_link_element_interface_destroy(
         link_element: *mut lxb_html_link_element_t,
     ) -> *mut lxb_html_link_element_t;
     fn lxb_html_link_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_link_element_t;
-    fn lxb_html_li_element_interface_destroy(
+    safe fn lxb_html_li_element_interface_destroy(
         li_element: *mut lxb_html_li_element_t,
     ) -> *mut lxb_html_li_element_t;
     fn lxb_html_li_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_li_element_t;
-    fn lxb_html_legend_element_interface_destroy(
+    safe fn lxb_html_legend_element_interface_destroy(
         legend_element: *mut lxb_html_legend_element_t,
     ) -> *mut lxb_html_legend_element_t;
     fn lxb_html_legend_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_legend_element_t;
-    fn lxb_html_label_element_interface_destroy(
+    safe fn lxb_html_label_element_interface_destroy(
         label_element: *mut lxb_html_label_element_t,
     ) -> *mut lxb_html_label_element_t;
     fn lxb_html_label_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_label_element_t;
-    fn lxb_html_input_element_interface_destroy(
+    safe fn lxb_html_input_element_interface_destroy(
         input_element: *mut lxb_html_input_element_t,
     ) -> *mut lxb_html_input_element_t;
     fn lxb_html_input_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_input_element_t;
-    fn lxb_html_image_element_interface_destroy(
+    safe fn lxb_html_image_element_interface_destroy(
         image_element: *mut lxb_html_image_element_t,
     ) -> *mut lxb_html_image_element_t;
     fn lxb_html_image_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_image_element_t;
-    fn lxb_html_iframe_element_interface_destroy(
+    safe fn lxb_html_iframe_element_interface_destroy(
         iframe_element: *mut lxb_html_iframe_element_t,
     ) -> *mut lxb_html_iframe_element_t;
     fn lxb_html_iframe_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_iframe_element_t;
-    fn lxb_html_html_element_interface_destroy(
+    safe fn lxb_html_html_element_interface_destroy(
         html_element: *mut lxb_html_html_element_t,
     ) -> *mut lxb_html_html_element_t;
     fn lxb_html_html_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_html_element_t;
-    fn lxb_html_hr_element_interface_destroy(
+    safe fn lxb_html_hr_element_interface_destroy(
         hr_element: *mut lxb_html_hr_element_t,
     ) -> *mut lxb_html_hr_element_t;
     fn lxb_html_hr_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_hr_element_t;
-    fn lxb_html_heading_element_interface_destroy(
+    safe fn lxb_html_heading_element_interface_destroy(
         heading_element: *mut lxb_html_heading_element_t,
     ) -> *mut lxb_html_heading_element_t;
     fn lxb_html_heading_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_heading_element_t;
-    fn lxb_html_head_element_interface_destroy(
+    safe fn lxb_html_head_element_interface_destroy(
         head_element: *mut lxb_html_head_element_t,
     ) -> *mut lxb_html_head_element_t;
     fn lxb_html_head_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_head_element_t;
-    fn lxb_html_frame_set_element_interface_destroy(
+    safe fn lxb_html_frame_set_element_interface_destroy(
         frame_set_element: *mut lxb_html_frame_set_element_t,
     ) -> *mut lxb_html_frame_set_element_t;
     fn lxb_html_frame_set_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_frame_set_element_t;
-    fn lxb_html_frame_element_interface_destroy(
+    safe fn lxb_html_frame_element_interface_destroy(
         frame_element: *mut lxb_html_frame_element_t,
     ) -> *mut lxb_html_frame_element_t;
     fn lxb_html_frame_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_frame_element_t;
-    fn lxb_html_form_element_interface_destroy(
+    safe fn lxb_html_form_element_interface_destroy(
         form_element: *mut lxb_html_form_element_t,
     ) -> *mut lxb_html_form_element_t;
     fn lxb_html_form_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_form_element_t;
-    fn lxb_html_font_element_interface_destroy(
+    safe fn lxb_html_font_element_interface_destroy(
         font_element: *mut lxb_html_font_element_t,
     ) -> *mut lxb_html_font_element_t;
     fn lxb_html_font_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_font_element_t;
-    fn lxb_html_field_set_element_interface_destroy(
+    safe fn lxb_html_field_set_element_interface_destroy(
         field_set_element: *mut lxb_html_field_set_element_t,
     ) -> *mut lxb_html_field_set_element_t;
     fn lxb_html_field_set_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_field_set_element_t;
-    fn lxb_html_embed_element_interface_destroy(
+    safe fn lxb_html_embed_element_interface_destroy(
         embed_element: *mut lxb_html_embed_element_t,
     ) -> *mut lxb_html_embed_element_t;
     fn lxb_html_embed_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_embed_element_t;
-    fn lxb_html_element_interface_destroy(
+    safe fn lxb_html_element_interface_destroy(
         element: *mut lxb_html_element_t,
     ) -> *mut lxb_html_element_t;
     fn lxb_html_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_element_t;
-    fn lxb_html_document_interface_destroy(
+    safe fn lxb_html_document_interface_destroy(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_document_t;
-    fn lxb_html_document_interface_create(
+    safe fn lxb_html_document_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_document_t;
-    fn lxb_html_div_element_interface_destroy(
+    safe fn lxb_html_div_element_interface_destroy(
         div_element: *mut lxb_html_div_element_t,
     ) -> *mut lxb_html_div_element_t;
     fn lxb_html_div_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_div_element_t;
-    fn lxb_html_directory_element_interface_destroy(
+    safe fn lxb_html_directory_element_interface_destroy(
         directory_element: *mut lxb_html_directory_element_t,
     ) -> *mut lxb_html_directory_element_t;
     fn lxb_html_directory_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_directory_element_t;
-    fn lxb_html_dialog_element_interface_destroy(
+    safe fn lxb_html_dialog_element_interface_destroy(
         dialog_element: *mut lxb_html_dialog_element_t,
     ) -> *mut lxb_html_dialog_element_t;
     fn lxb_html_dialog_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_dialog_element_t;
-    fn lxb_html_details_element_interface_destroy(
+    safe fn lxb_html_details_element_interface_destroy(
         details_element: *mut lxb_html_details_element_t,
     ) -> *mut lxb_html_details_element_t;
     fn lxb_html_details_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_details_element_t;
-    fn lxb_html_data_list_element_interface_destroy(
+    safe fn lxb_html_data_list_element_interface_destroy(
         data_list_element: *mut lxb_html_data_list_element_t,
     ) -> *mut lxb_html_data_list_element_t;
     fn lxb_html_data_list_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_data_list_element_t;
-    fn lxb_html_data_element_interface_destroy(
+    safe fn lxb_html_data_element_interface_destroy(
         data_element: *mut lxb_html_data_element_t,
     ) -> *mut lxb_html_data_element_t;
     fn lxb_html_data_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_data_element_t;
-    fn lxb_html_d_list_element_interface_destroy(
+    safe fn lxb_html_d_list_element_interface_destroy(
         d_list_element: *mut lxb_html_d_list_element_t,
     ) -> *mut lxb_html_d_list_element_t;
     fn lxb_html_d_list_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_d_list_element_t;
-    fn lxb_html_canvas_element_interface_destroy(
+    safe fn lxb_html_canvas_element_interface_destroy(
         canvas_element: *mut lxb_html_canvas_element_t,
     ) -> *mut lxb_html_canvas_element_t;
     fn lxb_html_canvas_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_canvas_element_t;
-    fn lxb_html_button_element_interface_destroy(
+    safe fn lxb_html_button_element_interface_destroy(
         button_element: *mut lxb_html_button_element_t,
     ) -> *mut lxb_html_button_element_t;
     fn lxb_html_button_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_button_element_t;
-    fn lxb_html_br_element_interface_destroy(
+    safe fn lxb_html_br_element_interface_destroy(
         br_element: *mut lxb_html_br_element_t,
     ) -> *mut lxb_html_br_element_t;
     fn lxb_html_br_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_br_element_t;
-    fn lxb_html_body_element_interface_destroy(
+    safe fn lxb_html_body_element_interface_destroy(
         body_element: *mut lxb_html_body_element_t,
     ) -> *mut lxb_html_body_element_t;
     fn lxb_html_body_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_body_element_t;
-    fn lxb_html_base_element_interface_destroy(
+    safe fn lxb_html_base_element_interface_destroy(
         base_element: *mut lxb_html_base_element_t,
     ) -> *mut lxb_html_base_element_t;
     fn lxb_html_base_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_base_element_t;
-    fn lxb_html_audio_element_interface_destroy(
+    safe fn lxb_html_audio_element_interface_destroy(
         audio_element: *mut lxb_html_audio_element_t,
     ) -> *mut lxb_html_audio_element_t;
     fn lxb_html_audio_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_audio_element_t;
-    fn lxb_html_area_element_interface_destroy(
+    safe fn lxb_html_area_element_interface_destroy(
         area_element: *mut lxb_html_area_element_t,
     ) -> *mut lxb_html_area_element_t;
     fn lxb_html_area_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_area_element_t;
-    fn lxb_html_anchor_element_interface_destroy(
+    safe fn lxb_html_anchor_element_interface_destroy(
         anchor_element: *mut lxb_html_anchor_element_t,
     ) -> *mut lxb_html_anchor_element_t;
     fn lxb_html_anchor_element_interface_create(

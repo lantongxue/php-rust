@@ -32,28 +32,28 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_array_obj_init(
+unsafe extern "C" {
+    safe fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    safe fn lexbor_array_obj_init(
         array: *mut lexbor_array_obj_t,
         size: size_t,
         struct_size: size_t,
     ) -> lxb_status_t;
-    fn lexbor_array_obj_destroy(
+    safe fn lexbor_array_obj_destroy(
         array: *mut lexbor_array_obj_t,
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
+    safe fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
 
 
 
 
-    fn lxb_html_tokenizer_state_data_before(
+    safe fn lxb_html_tokenizer_state_data_before(
         tkz: *mut lxb_html_tokenizer_t,
         data: *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_error_add(
+    safe fn lxb_html_tokenizer_error_add(
         parse_errors: *mut lexbor_array_obj_t,
         pos: *const lxb_char_t,
         id: lxb_html_tokenizer_error_id_t,

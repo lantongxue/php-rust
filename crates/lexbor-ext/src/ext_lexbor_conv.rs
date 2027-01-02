@@ -1,6 +1,6 @@
 use crate::ext_lexbor_strtod::lexbor_strtod_internal;
 use crate::ext_lexbor_dtoa::lexbor_dtoa;
-extern "C" {
+unsafe extern "C" {
 }
 pub type __uint32_t = u32;
 pub type __int64_t = i64;

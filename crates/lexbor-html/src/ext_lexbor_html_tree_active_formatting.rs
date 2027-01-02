@@ -12,22 +12,22 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lxb_dom_element_compare(
+unsafe extern "C" {
+    safe fn lxb_dom_element_compare(
         first: *mut lxb_dom_element_t,
         second: *mut lxb_dom_element_t,
     ) -> bool;
-    fn lexbor_array_push(
+    safe fn lexbor_array_push(
         array: *mut lexbor_array_t,
         value: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
-    fn lxb_html_tree_open_elements_find_by_node_reverse(
+    safe fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
+    safe fn lxb_html_tree_open_elements_find_by_node_reverse(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
         return_pos: *mut size_t,
     ) -> bool;
-    fn lxb_html_tree_insert_foreign_element(
+    safe fn lxb_html_tree_insert_foreign_element(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         ns: lxb_ns_id_t,
