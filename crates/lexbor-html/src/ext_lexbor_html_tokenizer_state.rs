@@ -81935,21 +81935,21 @@ extern "C" fn lxb_html_tokenizer_state_char_ref_hexademical_start(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    if lexbor_str_res_map_hex[*data as usize] as ::core::ffi::c_int
+    {
+    if lexbor_str_res_map_hex[php_zend_helpers::ptr_read(data) as usize] as ::core::ffi::c_int
         != LEXBOR_STR_RES_SLIP
     {
-        (*tkz).state = Some(
+        php_zend_helpers::ptr_mut_c(tkz).state = Some(
             lxb_html_tokenizer_state_char_ref_hexademical
                ,
         );
     } else {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
             data,
             LXB_HTML_TOKENIZER_ERROR_ABOFDIINNUCHRE,
         );
-        (*tkz).state = (*tkz).state_return;
+        php_zend_helpers::ptr_mut_c(tkz).state = php_zend_helpers::ptr_mut_c(tkz).state_return;
     }
     return data;
     }
@@ -81959,21 +81959,21 @@ extern "C" fn lxb_html_tokenizer_state_char_ref_decimal_start(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    if lexbor_str_res_map_num[*data as usize] as ::core::ffi::c_int
+    {
+    if lexbor_str_res_map_num[php_zend_helpers::ptr_read(data) as usize] as ::core::ffi::c_int
         != LEXBOR_STR_RES_SLIP
     {
-        (*tkz).state = Some(
+        php_zend_helpers::ptr_mut_c(tkz).state = Some(
             lxb_html_tokenizer_state_char_ref_decimal
                ,
         );
     } else {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
             data,
             LXB_HTML_TOKENIZER_ERROR_ABOFDIINNUCHRE,
         );
-        (*tkz).state = (*tkz).state_return;
+        php_zend_helpers::ptr_mut_c(tkz).state = php_zend_helpers::ptr_mut_c(tkz).state_return;
     }
     return data;
     }
