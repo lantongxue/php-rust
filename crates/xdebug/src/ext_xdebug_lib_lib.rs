@@ -1338,7 +1338,7 @@ pub extern "C" fn xdebug_get_stack_frame(
 fn xdebug_used_var_hash_from_llist_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut var_name: *mut xdebug_str = data as *mut xdebug_str;
     xdebug_str_free(var_name);
     }
@@ -1542,16 +1542,16 @@ pub fn xdebug_register_with_opcode_multi_handler(
     }
 }
 pub fn xdebug_unset_opcode_handler(mut opcode: ::core::ffi::c_int) {
-    unsafe {
+    {
     if xdebug_set_in_ex(
-        (*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
         opcode as ::core::ffi::c_uint,
         1 as ::core::ffi::c_int,
     ) != 0
     {
         zend_set_user_opcode_handler(
             opcode as uint8_t,
-            (*xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize],
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize],
         );
     }
     }
@@ -1692,7 +1692,7 @@ fn xdebug_declared_var_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut s: *mut xdebug_str = elem as *mut xdebug_str;
     xdebug_str_free(s);
     }

@@ -522,9 +522,9 @@ fn dump_rule_info(
     }
 }
 fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
-    unsafe {
+    {
     xdebug_hash_apply(
-        (*map_info).remote_to_local_map,
+        php_zend_helpers::ptr_mut_c(map_info).remote_to_local_map,
         NULL,
         Some(
             dump_rule_info
@@ -532,7 +532,7 @@ fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
         ),
     );
     xdebug_hash_apply(
-        (*map_info).local_to_remote_map,
+        php_zend_helpers::ptr_mut_c(map_info).local_to_remote_map,
         NULL,
         Some(
             dump_rule_info

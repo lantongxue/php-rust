@@ -525,9 +525,9 @@ fn php_stream_input_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    _efree((*stream).abstract_0);
-    (*stream).abstract_0 = NULL;
+    {
+    _efree(php_zend_helpers::ptr_mut_c(stream).abstract_0);
+    php_zend_helpers::ptr_mut_c(stream).abstract_0 = NULL;
     return 0 as ::core::ffi::c_int;
     }
 }

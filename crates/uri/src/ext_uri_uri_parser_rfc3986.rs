@@ -407,7 +407,7 @@ fn php_uri_parser_rfc3986_memory_manager_malloc(
     mut memory_manager: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         _femalloc(size)
     } else if false {
@@ -486,7 +486,7 @@ fn php_uri_parser_rfc3986_memory_manager_calloc(
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         _fecalloc(nmemb, size)
     } else {
@@ -499,7 +499,7 @@ fn php_uri_parser_rfc3986_memory_manager_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         _safe_ferealloc(ptr, 1 as size_t, size, 0 as size_t)
     } else {
@@ -513,7 +513,7 @@ fn php_uri_parser_rfc3986_memory_manager_reallocarray(
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if true {
         _safe_ferealloc(ptr, nmemb, size, 0 as size_t)
     } else {
@@ -525,7 +525,7 @@ fn php_uri_parser_rfc3986_memory_manager_destroy(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     _efree(ptr);
     }
 }
@@ -1349,13 +1349,13 @@ fn php_uri_parser_rfc3986_fragment_write(
     }
 }
 fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
-    unsafe {
+    {
     let mut uriparser_uris: *mut php_uri_parser_rfc3986_uris = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_uri_parser_rfc3986_uris>() as size_t,
     )
         as *mut php_uri_parser_rfc3986_uris;
-    (*uriparser_uris).normalized_uri_initialized = false_0 != 0;
+    php_zend_helpers::ptr_mut_c(uriparser_uris).normalized_uri_initialized = false_0 != 0;
     return uriparser_uris;
     }
 }

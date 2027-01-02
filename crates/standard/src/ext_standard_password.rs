@@ -1218,7 +1218,7 @@ pub fn zm_shutdown_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_hash_destroy(php_password_algos.as_ptr());
     return SUCCESS;
     }
@@ -2013,7 +2013,7 @@ fn php_random_bytes_throw(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    unsafe {
+    {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(true_0));
     }
 }

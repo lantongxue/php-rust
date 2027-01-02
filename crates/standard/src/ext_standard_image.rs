@@ -3084,7 +3084,7 @@ pub fn zm_startup_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     _zend_hash_init(
         php_image_handlers.as_ptr(),
         4 as uint32_t,
@@ -3098,7 +3098,7 @@ pub fn zm_shutdown_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_hash_destroy(php_image_handlers.as_ptr());
     return SUCCESS;
     }
@@ -3134,7 +3134,7 @@ pub fn php_image_register_handler(
 pub fn php_image_unregister_handler(
     mut image_type: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     return zend_hash_index_del(php_image_handlers.as_ptr(), image_type as zend_ulong);
     }
 }

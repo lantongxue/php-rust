@@ -472,9 +472,9 @@ pub extern "C" fn xdebug_path_map_range_set(
 pub fn xdebug_path_map_range_dtor(
     mut range: *mut xdebug_path_map_range,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*range).local_path.is_null()) {
-        xdebug_str_free((*range).local_path);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(range).local_path.is_null()) {
+        xdebug_str_free(php_zend_helpers::ptr_mut_c(range).local_path);
     }
     }
 }

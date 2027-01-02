@@ -3459,7 +3459,7 @@ pub fn zm_shutdown_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_hash_destroy(xmlreader_prop_handlers.as_ptr());
     return SUCCESS;
     }

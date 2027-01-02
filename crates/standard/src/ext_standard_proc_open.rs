@@ -1033,7 +1033,7 @@ fn php_array_to_envp(mut environment: *const HashTable) -> php_process_env {
     }
 }
 fn _php_free_envp(mut env: php_process_env) {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_present(env.envarray.is_null()) {
         _efree(env.envarray as *mut ::core::ffi::c_void);
     }

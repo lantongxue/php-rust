@@ -1673,9 +1673,9 @@ fn php_uri_parser_whatwg_parse(
 fn php_uri_parser_whatwg_clone(
     mut uri: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    return lxb_url_clone((*lexbor_parser.as_ptr()).mraw, lexbor_uri) as *mut ::core::ffi::c_void;
+    return lxb_url_clone(php_zend_helpers::ptr_mut_c(lexbor_parser.as_ptr()).mraw, lexbor_uri) as *mut ::core::ffi::c_void;
     }
 }
 fn php_uri_parser_whatwg_to_string(
@@ -1728,7 +1728,7 @@ fn php_uri_parser_whatwg_to_string(
     }
 }
 fn php_uri_parser_whatwg_destroy(mut uri: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     let mut lexbor_uri: *mut lxb_url_t = uri as *mut lxb_url_t;
     lxb_url_destroy(lexbor_uri);
     }

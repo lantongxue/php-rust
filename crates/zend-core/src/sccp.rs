@@ -750,10 +750,10 @@ fn scp_dump_value(mut zv: *mut zval) {
     }
 }
 fn empty_partial_array(mut zv: *mut zval) {
-    unsafe {
-    (*zv).u1.type_info = (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
-        | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
-    (*zv).value.arr = (if false {
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(zv).u1.type_info, (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
+        | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(zv).value.arr, (if false {
         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
@@ -761,7 +761,7 @@ fn empty_partial_array(mut zv: *mut zval) {
         }
     } else {
         _zend_new_array(8 as uint32_t)
-    }) as *mut zend_array;
+    }) as *mut zend_array);
     }
 }
 fn dup_partial_array(mut dst: *mut zval, mut src: *const zval) {
@@ -772,10 +772,10 @@ fn dup_partial_array(mut dst: *mut zval, mut src: *const zval) {
     }
 }
 fn empty_partial_object(mut zv: *mut zval) {
-    unsafe {
-    (*zv).u1.type_info = (PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
-        | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
-    (*zv).value.arr = (if false {
+    {
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(zv).u1.type_info, (PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
+        | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(zv).value.arr, (if false {
         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
@@ -783,7 +783,7 @@ fn empty_partial_object(mut zv: *mut zval) {
         }
     } else {
         _zend_new_array(8 as uint32_t)
-    }) as *mut zend_array;
+    }) as *mut zend_array);
     }
 }
 fn dup_partial_object(mut dst: *mut zval, mut src: *const zval) {

@@ -762,7 +762,7 @@ pub fn xdebug_get_zval_with_opline(
     mut node_type: ::core::ffi::c_int,
     mut node: *const znode_op,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_get_zval_ptr(opline, node_type, node, zdata);
     }
 }

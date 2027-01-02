@@ -1088,7 +1088,7 @@ pub fn zm_globals_ctor_xml(mut xml_globals_0: *mut zend_xml_globals) {
         as *const ::core::ffi::c_char as *mut XML_Char;
     }
 fn php_xml_malloc_wrapper(mut sz: size_t) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return if false {
         if sz <= 8 as size_t {
             _emalloc_8()
@@ -1164,7 +1164,7 @@ fn php_xml_realloc_wrapper(
     mut ptr: *mut ::core::ffi::c_void,
     mut sz: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return _erealloc(ptr, sz);
     }
 }

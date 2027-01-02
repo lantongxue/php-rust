@@ -4452,7 +4452,7 @@ static class_PhpToken_methods: php_zend_helpers::SyncStatic<[zend_function_entry
         },
     ]);
 fn register_tokenizer_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"TOKEN_PARSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)

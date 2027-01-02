@@ -1320,7 +1320,7 @@ fn php_tidy_realloc(
     }
 }
 fn php_tidy_free(mut buf: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     _efree(buf);
     }
 }

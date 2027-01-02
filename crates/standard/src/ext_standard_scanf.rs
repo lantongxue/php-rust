@@ -338,10 +338,10 @@ fn CharInSet(
     }
 }
 fn ReleaseCharSet(mut cset: *mut CharSet) {
-    unsafe {
-    _efree((*cset).chars as *mut ::core::ffi::c_void);
-    if php_zend_type_core::ptr_is_present((*cset).ranges.is_null()) {
-        _efree((*cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
+    {
+    _efree(php_zend_helpers::ptr_mut_c(cset).chars as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(cset).ranges.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
     }
 }

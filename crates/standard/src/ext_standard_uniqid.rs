@@ -274,7 +274,7 @@ fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    unsafe {
+    {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
