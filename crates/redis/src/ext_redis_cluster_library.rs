@@ -709,7 +709,7 @@ use php_zend_helpers::redis_strncmp;
 
 #[inline]
 pub(crate) fn redis_cmd_free(mut cmd: *mut RedisCmd) {
-    unsafe {
+    {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
     }
 }
@@ -1487,7 +1487,7 @@ pub fn cluster_dist_create() -> *mut HashTable {
     }
 }
 pub fn cluster_dist_free(mut ht: *mut HashTable) {
-    unsafe {
+    {
     zend_hash_destroy(ht);
     _efree(ht as *mut ::core::ffi::c_void);
     }
@@ -1799,26 +1799,26 @@ pub extern "C" fn cluster_multi_add(
     mut data: *const ::core::ffi::c_char,
     mut data_len: ::core::ffi::c_int,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*mc).cmd.is_null()) {
-        (*mc).cmd = redis_cmd_create(
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(mc).cmd.is_null()) {
+        php_zend_helpers::ptr_mut_c(mc).cmd = redis_cmd_create(
             ::core::ptr::null_mut::<RedisSock>(),
-            (*mc).kw,
-            (*mc).kw_len as size_t,
+            php_zend_helpers::ptr_mut_c(mc).kw,
+            php_zend_helpers::ptr_mut_c(mc).kw_len as size_t,
         );
     }
-    (*mc).argc += 1;
-    redis_cmd_cat_str((*mc).cmd, data, data_len as size_t);
+    php_zend_helpers::ptr_mut_c(mc).argc += 1;
+    redis_cmd_cat_str(php_zend_helpers::ptr_mut_c(mc).cmd, data, data_len as size_t);
     }
 }
 #[no_mangle]
 pub extern "C" fn cluster_multi_fini(mut mc: *mut clusterMultiCmd) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*mc).cmd.is_null()) {
-        (*mc).cmd = redis_cmd_create(
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(mc).cmd.is_null()) {
+        php_zend_helpers::ptr_mut_c(mc).cmd = redis_cmd_create(
             ::core::ptr::null_mut::<RedisSock>(),
-            (*mc).kw,
-            (*mc).kw_len as size_t,
+            php_zend_helpers::ptr_mut_c(mc).kw,
+            php_zend_helpers::ptr_mut_c(mc).kw_len as size_t,
         );
     }
     }

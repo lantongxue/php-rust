@@ -786,7 +786,7 @@ fn redis_string_concat2(
 fn redis_hash_fetch_ops(
     mut zstr: *mut zend_string,
 ) -> *const php_hash_ops {
-    unsafe {
+    {
     return php_hash_fetch_ops(zstr);
     }
 }
@@ -5223,7 +5223,7 @@ fn redis_mbulk_reply_zipped(
     }
 }
 fn geosearch_cast_double(mut zv: *mut zval) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_ARRAY {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -11878,7 +11878,7 @@ pub extern "C" fn redis_sock_gets(
     }
 }
 pub fn redis_reply_depth_exceeded(mut redis_sock: *mut RedisSock) {
-    unsafe {
+    {
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     zend_throw_exception(
         redis_exception_ce.get(),
@@ -12870,7 +12870,7 @@ fn redis_sock_write_raw(
 }
 #[inline]
 fn redis_cmd_free(mut cmd: *mut RedisCmd) {
-    unsafe {
+    {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
     }
 }
