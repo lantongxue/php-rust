@@ -29,7 +29,7 @@ pub struct tds_dblib_loginrec {
     _private: [u8; 0],
 }
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
-extern "C" {
+unsafe extern "C" {
     fn dbcancel(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbcanquery(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbclose(dbproc: *mut DBPROCESS);

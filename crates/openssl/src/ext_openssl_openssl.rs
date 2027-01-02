@@ -216,42 +216,42 @@ pub struct ASN1_ITEM_st {
 }
 pub type bignum_st = php_zend_layout::BignumSt;
 pub type ssl_st = php_zend_layout::SslSt;
-extern "C" {
-    fn php_openssl_smime_read_cms(
+unsafe extern "C" {
+    safe fn php_openssl_smime_read_cms(
         bio: *mut BIO,
         bcont: *mut *mut BIO,
     ) -> *mut CMS_ContentInfo;
-    fn php_openssl_pkey_from_zval(
+    safe fn php_openssl_pkey_from_zval(
         val: *mut zval,
         public_key: ::core::ffi::c_int,
         passphrase: *mut ::core::ffi::c_char,
         passphrase_len: size_t,
         arg_num: uint32_t,
     ) -> *mut EVP_PKEY;
-    fn php_openssl_pem_read_bio_pkcs7(in_0: *mut BIO) -> *mut PKCS7;
-    fn php_openssl_pem_read_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
-    fn php_openssl_parse_config(
+    safe fn php_openssl_pem_read_bio_pkcs7(in_0: *mut BIO) -> *mut PKCS7;
+    safe fn php_openssl_pem_read_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
+    safe fn php_openssl_parse_config(
         req: *mut php_x509_request,
         optional_args: *mut zval,
     ) -> ::core::ffi::c_int;
-    fn php_openssl_generate_private_key(req: *mut php_x509_request) -> *mut EVP_PKEY;
-    fn php_openssl_dispose_config(req: *mut php_x509_request);
-    fn php_openssl_d2i_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
-    fn php_openssl_csr_make(
+    safe fn php_openssl_generate_private_key(req: *mut php_x509_request) -> *mut EVP_PKEY;
+    safe fn php_openssl_dispose_config(req: *mut php_x509_request);
+    safe fn php_openssl_d2i_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
+    safe fn php_openssl_csr_make(
         req: *mut php_x509_request,
         csr: *mut X509_REQ,
         dn: *mut zval,
         attribs: *mut zval,
     ) -> zend_result;
-    fn php_openssl_bio_new_file(
+    safe fn php_openssl_bio_new_file(
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,
         arg_num: uint32_t,
         mode: *const ::core::ffi::c_char,
     ) -> *mut BIO;
-    fn php_openssl_backend_init_libctx(ctx: *mut php_openssl_libctx);
-    fn php_openssl_backend_destroy_libctx(ctx: *mut php_openssl_libctx);
-    fn openssl_x509v3_subjectAltName(
+    safe fn php_openssl_backend_init_libctx(ctx: *mut php_openssl_libctx);
+    safe fn php_openssl_backend_destroy_libctx(ctx: *mut php_openssl_libctx);
+    safe fn openssl_x509v3_subjectAltName(
         bio: *mut BIO,
         extension: *mut PHP_OPENSSL_X509_EXTENSION,
     ) -> ::core::ffi::c_int;

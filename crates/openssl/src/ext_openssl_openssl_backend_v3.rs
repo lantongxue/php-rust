@@ -74,7 +74,7 @@ pub struct stack_st_PKCS7_RECIP_INFO {
 pub struct CMS_ContentInfo_st {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn ASN1_OBJECT_free(a: *mut ASN1_OBJECT);
     fn X509_REQ_free(a: *mut X509_REQ);
     fn X509_REQ_new_ex(

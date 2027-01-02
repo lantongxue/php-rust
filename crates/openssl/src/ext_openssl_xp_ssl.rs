@@ -118,7 +118,7 @@ pub type ssl_method_st = php_zend_layout::SslMethodSt;
 pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     static php_stream_socket_ops: php_stream_ops;
     fn X509_verify_cert_error_string(
         n: ::core::ffi::c_long,

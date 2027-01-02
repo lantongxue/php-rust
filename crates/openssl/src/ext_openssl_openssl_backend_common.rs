@@ -145,9 +145,9 @@ pub struct X509_extension_st {
 pub struct stack_st_X509_INFO {
     _private: [u8; 0],
 }
-extern "C" {
-    fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
-    fn php_openssl_nconf_new() -> *mut CONF;
+unsafe extern "C" {
+    safe fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
+    safe fn php_openssl_nconf_new() -> *mut CONF;
     fn ASN1_STRING_length(x: *const ASN1_STRING) -> ::core::ffi::c_int;
     fn ASN1_STRING_type(x: *const ASN1_STRING) -> ::core::ffi::c_int;
     fn ASN1_STRING_get0_data(x: *const ASN1_STRING) -> *const ::core::ffi::c_uchar;

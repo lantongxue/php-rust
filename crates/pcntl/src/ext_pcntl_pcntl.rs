@@ -80,14 +80,14 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
-extern "C" {
-    fn php_signal4(
+unsafe extern "C" {
+    safe fn php_signal4(
         signo: ::core::ffi::c_int,
         func: Option<Sigfunc>,
         restart: ::core::ffi::c_int,
         mask_all: ::core::ffi::c_int,
     ) -> Option<Sigfunc>;
-    fn php_signal(
+    safe fn php_signal(
         signo: ::core::ffi::c_int,
         func: Option<Sigfunc>,
         restart: ::core::ffi::c_int,

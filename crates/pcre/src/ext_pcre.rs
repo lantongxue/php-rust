@@ -26,9 +26,9 @@ pub struct pcre2_real_jit_stack_8 { _private: [u8; 0] }
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn display_ini_entries(module: *mut zend_module_entry);
+    safe fn display_ini_entries(module: *mut zend_module_entry);
 
 
     #[link_name = "pcre2_compile_context_create_8"]

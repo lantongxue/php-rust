@@ -1,6 +1,6 @@
 use php_zend_core::zend_signal::zend_sigaction;
 use php_zend_helpers::sys::{sigemptyset};
-extern "C" {
+unsafe extern "C" {
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
 }
 pub type __uint32_t = u32;
