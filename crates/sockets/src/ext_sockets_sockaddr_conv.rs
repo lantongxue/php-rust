@@ -9,7 +9,7 @@ use crate::ext_sockets_multicast::php_string_to_if_index;
 use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type size_t = usize;

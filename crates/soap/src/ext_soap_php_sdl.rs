@@ -60,18 +60,18 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
-extern "C" {
-    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
+unsafe extern "C" {
+    safe fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
 
 
-    fn schema_pass2(ctx: *mut sdlCtx);
-    fn node_is_equal_ex(
+    safe fn schema_pass2(ctx: *mut sdlCtx);
+    safe fn node_is_equal_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
+    safe fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
+    safe fn php_le_stream_context() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -17,7 +17,7 @@ pub type _xmlStartTag = php_xml_layout::Xmlstarttag;
 pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
-extern "C" {
+unsafe extern "C" {
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlFreeDoc(cur: xmlDocPtr);
     fn xmlUnlinkNode(cur: xmlNodePtr);

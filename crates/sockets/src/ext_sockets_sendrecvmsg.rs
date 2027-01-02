@@ -24,8 +24,8 @@ pub struct _ser_context {
 pub struct _res_context {
     _private: [u8; 0],
 }
-extern "C" {
-    fn to_zval_run_conversions(
+unsafe extern "C" {
+    safe fn to_zval_run_conversions(
         structure: *const ::core::ffi::c_char,
         reader: Option<to_zval_read_field>,
         top_name: *const ::core::ffi::c_char,
@@ -33,63 +33,63 @@ extern "C" {
         err: *mut err_s,
         zv: *mut zval,
     ) -> *mut zval;
-    fn to_zval_read_ucred(
+    safe fn to_zval_read_ucred(
         data: *const ::core::ffi::c_char,
         zv: *mut zval,
         ctx: *mut res_context,
     );
-    fn to_zval_read_msghdr(
+    safe fn to_zval_read_msghdr(
         msghdr_c: *const ::core::ffi::c_char,
         zv: *mut zval,
         ctx: *mut res_context,
     );
-    fn to_zval_read_int(
+    safe fn to_zval_read_int(
         data: *const ::core::ffi::c_char,
         zv: *mut zval,
         ctx: *mut res_context,
     );
-    fn to_zval_read_in6_pktinfo(
+    safe fn to_zval_read_in6_pktinfo(
         data: *const ::core::ffi::c_char,
         zv: *mut zval,
         ctx: *mut res_context,
     );
-    fn to_zval_read_fd_array(
+    safe fn to_zval_read_fd_array(
         data: *const ::core::ffi::c_char,
         zv: *mut zval,
         ctx: *mut res_context,
     );
-    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn from_zval_write_ucred(
+    safe fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    safe fn from_zval_write_ucred(
         container: *const zval,
         ucred_c: *mut ::core::ffi::c_char,
         ctx: *mut ser_context,
     );
-    fn from_zval_write_msghdr_send(
+    safe fn from_zval_write_msghdr_send(
         container: *const zval,
         msghdr_c: *mut ::core::ffi::c_char,
         ctx: *mut ser_context,
     );
-    fn from_zval_write_msghdr_recv(
+    safe fn from_zval_write_msghdr_recv(
         container: *const zval,
         msghdr_c: *mut ::core::ffi::c_char,
         ctx: *mut ser_context,
     );
-    fn from_zval_write_int(
+    safe fn from_zval_write_int(
         arr_value: *const zval,
         field: *mut ::core::ffi::c_char,
         ctx: *mut ser_context,
     );
-    fn from_zval_write_in6_pktinfo(
+    safe fn from_zval_write_in6_pktinfo(
         container: *const zval,
         in6_pktinfo_c: *mut ::core::ffi::c_char,
         ctx: *mut ser_context,
     );
-    fn from_zval_write_fd_array(
+    safe fn from_zval_write_fd_array(
         arr: *const zval,
         int_arr: *mut ::core::ffi::c_char,
         ctx: *mut ser_context,
     );
-    fn from_zval_run_conversions(
+    safe fn from_zval_run_conversions(
         container: *const zval,
         sock: *mut php_socket,
         writer: Option<from_zval_write_field>,
@@ -98,9 +98,9 @@ extern "C" {
         allocations: *mut *mut zend_llist,
         err: *mut err_s,
     ) -> *mut ::core::ffi::c_void;
-    fn err_msg_dispose(err: *mut err_s);
+    safe fn err_msg_dispose(err: *mut err_s);
     static empty_key_value_list: [key_value; 0];
-    fn calculate_scm_rights_space(arr: *const zval, ctx: *mut ser_context) -> size_t;
+    safe fn calculate_scm_rights_space(arr: *const zval, ctx: *mut ser_context) -> size_t;
     fn sendmsg(
         __fd: ::core::ffi::c_int,
         __message: *const msghdr,

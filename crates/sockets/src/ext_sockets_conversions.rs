@@ -72,13 +72,13 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn php_set_inet6_addr(
+unsafe extern "C" {
+    safe fn php_set_inet6_addr(
         sin6: *mut sockaddr_in6,
         string: *mut zend_string,
         php_sock: *mut php_socket,
     ) -> ::core::ffi::c_int;
-    fn get_ancillary_reg_entry(
+    safe fn get_ancillary_reg_entry(
         cmsg_level: ::core::ffi::c_int,
         msg_type: ::core::ffi::c_int,
     ) -> *mut ancillary_reg_entry;

@@ -59,24 +59,24 @@ use crate::ext_soap_php_xml::node_is_equal_ex_one_of;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-extern "C" {
-    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    fn sdl_set_uri_credentials(ctx: *mut sdlCtx, uri: *mut ::core::ffi::c_char);
-    fn sdl_restore_uri_credentials(ctx: *mut sdlCtx);
+unsafe extern "C" {
+    safe fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
+    safe fn sdl_set_uri_credentials(ctx: *mut sdlCtx, uri: *mut ::core::ffi::c_char);
+    safe fn sdl_restore_uri_credentials(ctx: *mut sdlCtx);
 
 
-    fn get_node_ex(
+    safe fn get_node_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlNodePtr;
-    fn get_encoder(
+    safe fn get_encoder(
         sdl: sdlPtr,
         ns: *const ::core::ffi::c_char,
         type_0: *const ::core::ffi::c_char,
     ) -> encodePtr;
-    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
-    fn get_attribute_ex(
+    safe fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
+    safe fn get_attribute_ex(
         node: xmlAttrPtr,
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
