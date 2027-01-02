@@ -652,7 +652,7 @@ fn spl_heap_elem_copy(
     }
 }
 fn spl_ptr_heap_zval_dtor(mut elem: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     zval_ptr_dtor(elem as *mut zval);
     }
 }
@@ -1362,9 +1362,9 @@ fn spl_heap_object_new(
     );
     }
 fn spl_heap_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
-    unsafe {
+    {
     let mut new_object: *mut zend_object = spl_heap_object_new_ex(
-        (*old_object).ce as *mut zend_class_entry,
+        php_zend_helpers::ptr_mut_c(old_object).ce as *mut zend_class_entry,
         old_object,
         1 as ::core::ffi::c_int,
     );

@@ -1104,7 +1104,7 @@ fn fast_equal_check_string(mut op1: *mut zval, mut op2: *mut zval) -> bool {
 }
 #[inline(always)]
 fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
-    unsafe {
+    {
     if zval_get_type(op1) as ::core::ffi::c_int != zval_get_type(op2) as ::core::ffi::c_int {
         return false;
     } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_TRUE {
@@ -4662,7 +4662,7 @@ fn php_data_compare(
     mut f: *const ::core::ffi::c_void,
     mut s: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return zend_compare(f as *mut zval, s as *mut zval);
     }
 }

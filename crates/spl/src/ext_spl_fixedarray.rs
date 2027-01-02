@@ -2306,9 +2306,9 @@ fn spl_fixedarray_new(mut class_type: *mut zend_class_entry) -> *mut zend_object
 fn spl_fixedarray_object_clone(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut new_object: *mut zend_object = spl_fixedarray_object_new_ex(
-        (*old_object).ce as *mut zend_class_entry,
+        php_zend_helpers::ptr_mut_c(old_object).ce as *mut zend_class_entry,
         old_object,
         true,
     );

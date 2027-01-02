@@ -5218,7 +5218,7 @@ pub fn zim_SQLite3Result___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         zend_ce_exception.get(),
         b"SQLite3Result cannot be directly instantiated\0" as *const u8

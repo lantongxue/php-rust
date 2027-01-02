@@ -787,11 +787,11 @@ pub fn php_dl(
     mut return_value: *mut zval,
     mut start_now: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     if php_load_extension(file, type_0, start_now) == FAILURE as ::core::ffi::c_int {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(return_value).u1.type_info, IS_FALSE as uint32_t);
     } else {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(return_value).u1.type_info, IS_TRUE as uint32_t);
     };
     }
 }

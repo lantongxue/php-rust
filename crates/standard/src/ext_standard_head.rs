@@ -719,9 +719,9 @@ pub fn zif_header_remove(
 }
 #[no_mangle]
 pub extern "C" fn php_header() -> bool {
-    unsafe {
+    {
     if sapi_send_headers() == FAILURE as ::core::ffi::c_int
-        || php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.headers_only as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).request_info.headers_only as ::core::ffi::c_int)
     {
         return php_zend_type_core::value_is_nonzero(false_0);
     } else {

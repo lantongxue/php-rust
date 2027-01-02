@@ -958,7 +958,7 @@ pub fn zm_deactivate_assert(
     }
 }
 pub fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
-    unsafe {
+    {
     display_ini_entries(zend_module);
     }
 }
