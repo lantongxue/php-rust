@@ -238,7 +238,7 @@ unsafe extern "C" {
     safe fn timelib_add_wall(t: *mut timelib_time, interval: *mut timelib_rel_time)
         -> *mut timelib_time;
     safe fn timelib_add(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
-    fn round(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
+    safe fn round(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     safe fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
     safe fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     safe fn zend_parse_arg_number_slow(arg: *mut zval, dest: *mut *mut zval, arg_num: uint32_t) -> bool;

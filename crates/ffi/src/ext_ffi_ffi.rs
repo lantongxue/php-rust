@@ -113,7 +113,7 @@ unsafe extern "C" {
         len: size_t,
         dcl: *mut zend_ffi_dcl,
     ) -> zend_result;
-    fn strtoull(
+    safe fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
