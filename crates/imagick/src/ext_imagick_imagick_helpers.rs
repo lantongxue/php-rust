@@ -2137,15 +2137,15 @@ pub fn php_imagick_replace_pixelwand(
     mut obj: *mut php_imagickpixel_object,
     mut new_wand: *mut PixelWand,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*obj).pixel_wand.is_null())
-        && (*obj).initialized_via_iterator as ::core::ffi::c_int
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).pixel_wand.is_null())
+        && php_zend_helpers::ptr_mut_c(obj).initialized_via_iterator as ::core::ffi::c_int
             != 1 as ::core::ffi::c_int
     {
-        (*obj).pixel_wand = DestroyPixelWand((*obj).pixel_wand);
-        (*obj).pixel_wand = new_wand;
+        php_zend_helpers::ptr_mut_c(obj).pixel_wand = php_zend_helpers::c_DestroyPixelWand(php_zend_helpers::ptr_mut_c(obj).pixel_wand);
+        php_zend_helpers::ptr_mut_c(obj).pixel_wand = new_wand;
     } else {
-        (*obj).pixel_wand = new_wand;
+        php_zend_helpers::ptr_mut_c(obj).pixel_wand = new_wand;
     };
     }
 }
