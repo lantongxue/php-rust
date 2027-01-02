@@ -53,7 +53,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
-extern "C" {
+unsafe extern "C" {
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

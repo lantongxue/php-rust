@@ -63,20 +63,20 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
-    fn zend_unfinished_execution_gc_ex(
+unsafe extern "C" {
+    safe fn zend_unfinished_execution_gc_ex(
         execute_data: *mut zend_execute_data,
         call: *mut zend_execute_data,
         gc_buffer: *mut zend_get_gc_buffer,
         suspended_by_yield: bool,
     ) -> *mut HashTable;
-    fn zend_cleanup_unfinished_execution(
+    safe fn zend_cleanup_unfinished_execution(
         execute_data: *mut zend_execute_data,
         op_num: uint32_t,
         catch_op_num: uint32_t,
     );
     static std_object_handlers: zend_object_handlers;
-    fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
+    safe fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

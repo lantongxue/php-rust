@@ -39,15 +39,15 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 
-extern "C" {
-    fn zend_unfinished_execution_gc_ex(
+unsafe extern "C" {
+    safe fn zend_unfinished_execution_gc_ex(
         execute_data: *mut zend_execute_data,
         call: *mut zend_execute_data,
         gc_buffer: *mut zend_get_gc_buffer,
         suspended_by_yield: bool,
     ) -> *mut HashTable;
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_page_size() -> size_t;
+    safe fn zend_get_page_size() -> size_t;
     static mut executor_globals: zend_executor_globals;
     fn make_fcontext(
         sp: *mut ::core::ffi::c_void,

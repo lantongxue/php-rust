@@ -141,36 +141,36 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
-    fn zend_vm_stack_copy_call_frame(
+unsafe extern "C" {
+    safe fn zend_vm_stack_copy_call_frame(
         call: *mut zend_execute_data,
         passed_args: uint32_t,
         additional_args: uint32_t,
     ) -> *mut zend_execute_data;
-    fn zend_init_func_execute_data(
+    safe fn zend_init_func_execute_data(
         execute_data: *mut zend_execute_data,
         op_array: *mut zend_op_array,
         return_value: *mut zval,
     );
-    fn zend_handle_named_arg(
+    safe fn zend_handle_named_arg(
         call_ptr: *mut *mut zend_execute_data,
         arg_name: *mut zend_string,
         arg_num_ptr: *mut uint32_t,
         cache_slot: *mut *mut ::core::ffi::c_void,
     ) -> *mut zval;
     fn _exit(__status: ::core::ffi::c_int) -> !;
-    fn zend_vspprintf(
+    safe fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn zend_get_compiled_filename() -> *mut zend_string;
-    fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_is_compiling() -> bool;
-    fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
+    safe fn zend_get_compiled_filename() -> *mut zend_string;
+    safe fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
+    safe fn zend_is_compiling() -> bool;
+    safe fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
+    safe fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
+    safe fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
     fn setitimer(
         __which: __itimer_which_t,
         __new: *const itimerval,
