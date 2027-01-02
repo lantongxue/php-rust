@@ -762,9 +762,9 @@ pub fn ps_delete_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
-    unsafe {
+    {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut data: *mut ps_files = *mod_data as *mut ps_files;
+    let mut data: *mut ps_files = php_zend_helpers::ptr_read(mod_data) as *mut ps_files;
     if ps_files_path_create(
             &raw mut buf as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
@@ -775,11 +775,11 @@ pub fn ps_delete_files(
     {
         return FAILURE;
     }
-    if (*data).fd != -(1 as ::core::ffi::c_int) {
+    if php_zend_helpers::ptr_mut_c(data).fd != -(1 as ::core::ffi::c_int) {
         ps_files_close(data);
-        if unlink(&raw mut buf as *mut ::core::ffi::c_char) == -(1 as ::core::ffi::c_int)
+        if php_zend_helpers::c_unlink(&raw mut buf as *mut ::core::ffi::c_char) == -(1 as ::core::ffi::c_int)
         {
-            if access(&raw mut buf as *mut ::core::ffi::c_char, 0 as ::core::ffi::c_int)
+            if php_zend_helpers::c_access(&raw mut buf as *mut ::core::ffi::c_char, 0 as ::core::ffi::c_int)
                 == 0
             {
                 return FAILURE;

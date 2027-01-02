@@ -8708,88 +8708,88 @@ pub fn zm_deactivate_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    zend_weakrefs_hash_destroy((*zend_test_globals.as_ptr()).global_weakmap);
+    {
+    zend_weakrefs_hash_destroy(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap);
     if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-            _efree_8((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_8(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-            _efree_16((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_16(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-            _efree_24((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_24(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-            _efree_32((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_32(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-            _efree_40((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_40(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-            _efree_48((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_48(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-            _efree_56((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_56(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-            _efree_64((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_64(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-            _efree_80((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_80(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-            _efree_96((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_96(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-            _efree_112((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_112(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-            _efree_128((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_128(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-            _efree_160((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_160(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-            _efree_192((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_192(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-            _efree_224((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_224(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-            _efree_256((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_256(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-            _efree_320((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_320(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-            _efree_384((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_384(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-            _efree_448((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_448(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-            _efree_512((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_512(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-            _efree_640((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_640(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-            _efree_768((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_768(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-            _efree_896((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_896(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-            _efree_1024((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1024(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-            _efree_1280((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1280(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-            _efree_1536((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1536(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-            _efree_1792((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1792(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-            _efree_2048((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_2048(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-            _efree_2560((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_2560(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-            _efree_3072((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+            _efree_3072(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE
         {
             _efree_large(
-                (*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
         } else {
             _efree_huge(
-                (*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
         }
     } else {
-        _efree((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*zend_test_globals.as_ptr()).zend_test_heap.is_null()) {
-        free((*zend_test_globals.as_ptr()).zend_test_heap as *mut ::core::ffi::c_void);
-        (*zend_test_globals.as_ptr()).zend_test_heap = ::core::ptr::null_mut::<zend_mm_heap>();
-        zend_mm_set_heap((*zend_test_globals.as_ptr()).zend_orig_heap);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).zend_test_heap.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).zend_test_heap as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).zend_test_heap = ::core::ptr::null_mut::<zend_mm_heap>();
+        zend_mm_set_heap(php_zend_helpers::ptr_mut_c(zend_test_globals.as_ptr()).zend_orig_heap);
     }
     zend_test_mm_custom_handlers_rshutdown();
     return SUCCESS;

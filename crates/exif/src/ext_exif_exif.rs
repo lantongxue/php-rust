@@ -1055,11 +1055,11 @@ pub fn zm_shutdown_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    if php_zend_type_core::ptr_is_present((*exif_globals.as_ptr()).tag_table_cache.is_null()) {
-        zend_hash_destroy((*exif_globals.as_ptr()).tag_table_cache);
-        free((*exif_globals.as_ptr()).tag_table_cache as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(exif_globals.as_ptr()).tag_table_cache.is_null()) {
+        zend_hash_destroy(php_zend_helpers::ptr_mut_c(exif_globals.as_ptr()).tag_table_cache);
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(exif_globals.as_ptr()).tag_table_cache as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
     }

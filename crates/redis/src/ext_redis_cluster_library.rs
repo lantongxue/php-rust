@@ -2998,23 +2998,23 @@ pub fn cluster_cache_create(
     }
 }
 fn cluster_free_cached_master(mut cm: *mut redisCachedMaster) {
-    unsafe {
+    {
     let mut i: size_t = 0;
     i = 0 as size_t;
-    while i < (*cm).slaves {
-        zend_string_release((*(*cm).slave.offset(i as isize)).addr as *mut zend_string);
+    while i < php_zend_helpers::ptr_mut_c(cm).slaves {
+        zend_string_release(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(cm).slave.wrapping_offset(i as isize)).addr as *mut zend_string);
         i = i.wrapping_add(1);
     }
-    zend_string_release((*cm).host.addr as *mut zend_string);
+    zend_string_release(php_zend_helpers::ptr_mut_c(cm).host.addr as *mut zend_string);
     if true {
-        free((*cm).slave as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(cm).slave as *mut ::core::ffi::c_void);
     } else {
-        _efree((*cm).slave as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(cm).slave as *mut ::core::ffi::c_void);
     };
     if true {
-        free((*cm).slot as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(cm).slot as *mut ::core::ffi::c_void);
     } else {
-        _efree((*cm).slot as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(cm).slot as *mut ::core::ffi::c_void);
     };
     }
 }
@@ -3046,23 +3046,23 @@ fn cached_master_clone(
     }
 }
 pub fn cluster_cache_free(mut rcc: *mut redisCachedCluster) {
-    unsafe {
+    {
     let mut i: size_t = 0;
     i = 0 as size_t;
-    while i < (*rcc).count {
+    while i < php_zend_helpers::ptr_mut_c(rcc).count {
         cluster_free_cached_master(
-            (*rcc).master.offset(i as isize) as *mut redisCachedMaster,
+            php_zend_helpers::ptr_mut_c(rcc).master.wrapping_offset(i as isize) as *mut redisCachedMaster,
         );
         i = i.wrapping_add(1);
     }
-    zend_string_release((*rcc).hash as *mut zend_string);
+    zend_string_release(php_zend_helpers::ptr_mut_c(rcc).hash as *mut zend_string);
     if true {
-        free((*rcc).master as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(rcc).master as *mut ::core::ffi::c_void);
     } else {
-        _efree((*rcc).master as *mut ::core::ffi::c_void);
+        _efree(php_zend_helpers::ptr_mut_c(rcc).master as *mut ::core::ffi::c_void);
     };
     if true {
-        free(rcc as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(rcc as *mut ::core::ffi::c_void);
     } else {
         _efree(rcc as *mut ::core::ffi::c_void);
     };

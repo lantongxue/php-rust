@@ -213,7 +213,7 @@ pub fn php_random_gammasection_closed_open(
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max <= min || hi < 1 as uint64_t) {
@@ -221,7 +221,7 @@ pub fn php_random_gammasection_closed_open(
     }
     let mut k: uint64_t =
         (1 as uint64_t).wrapping_add(php_random_range64(engine, hi.wrapping_sub(1 as uint64_t)));
-    if fabs(min) <= fabs(max) {
+    if php_zend_helpers::c_fabs(min) <= php_zend_helpers::c_fabs(max) {
         if k == hi {
             return min;
         } else {
@@ -247,14 +247,14 @@ pub fn php_random_gammasection_closed_closed(
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max < min) {
         return ::core::f32::NAN as ::core::ffi::c_double;
     }
     let mut k: uint64_t = php_random_range64(engine, hi);
-    if fabs(min) <= fabs(max) {
+    if php_zend_helpers::c_fabs(min) <= php_zend_helpers::c_fabs(max) {
         if k == hi {
             return min;
         } else {
@@ -278,14 +278,14 @@ pub fn php_random_gammasection_open_closed(
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max <= min || hi < 1 as uint64_t) {
         return ::core::f32::NAN as ::core::ffi::c_double;
     }
     let mut k: uint64_t = php_random_range64(engine, hi.wrapping_sub(1 as uint64_t));
-    if fabs(min) <= fabs(max) {
+    if php_zend_helpers::c_fabs(min) <= php_zend_helpers::c_fabs(max) {
         let mut k_hi: ::core::ffi::c_double = 0.;
         let mut k_lo: ::core::ffi::c_double = 0.;
         splitint64(k, &raw mut k_hi, &raw mut k_lo);
@@ -309,7 +309,7 @@ pub fn php_random_gammasection_open_open(
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max <= min || hi < 2 as uint64_t) {
@@ -317,7 +317,7 @@ pub fn php_random_gammasection_open_open(
     }
     let mut k: uint64_t =
         (1 as uint64_t).wrapping_add(php_random_range64(engine, hi.wrapping_sub(2 as uint64_t)));
-    if fabs(min) <= fabs(max) {
+    if php_zend_helpers::c_fabs(min) <= php_zend_helpers::c_fabs(max) {
         let mut k_hi: ::core::ffi::c_double = 0.;
         let mut k_lo: ::core::ffi::c_double = 0.;
         splitint64(k, &raw mut k_hi, &raw mut k_lo);

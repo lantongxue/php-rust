@@ -823,18 +823,18 @@ pub fn php_stream_bucket_make_writeable(
 }
 
 pub fn php_stream_bucket_delref(mut bucket: *mut php_stream_bucket) {
-    unsafe {
-    (*bucket).refcount -= 1;
-    if (*bucket).refcount == 0 as ::core::ffi::c_int {
-        if (*bucket).own_buf {
-            if php_zend_type_core::value_is_nonzero((*bucket).is_persistent as ::core::ffi::c_int) {
-                free((*bucket).buf as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::ptr_mut_c(bucket).refcount -= 1;
+    if php_zend_helpers::ptr_mut_c(bucket).refcount == 0 as ::core::ffi::c_int {
+        if php_zend_helpers::ptr_mut_c(bucket).own_buf {
+            if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(bucket).is_persistent as ::core::ffi::c_int) {
+                php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(bucket).buf as *mut ::core::ffi::c_void);
             } else {
-                _efree((*bucket).buf as *mut ::core::ffi::c_void);
+                _efree(php_zend_helpers::ptr_mut_c(bucket).buf as *mut ::core::ffi::c_void);
             };
         }
-        if php_zend_type_core::value_is_nonzero((*bucket).is_persistent as ::core::ffi::c_int) {
-            free(bucket as *mut ::core::ffi::c_void);
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(bucket).is_persistent as ::core::ffi::c_int) {
+            php_zend_helpers::c_free(bucket as *mut ::core::ffi::c_void);
         } else {
             _efree(bucket as *mut ::core::ffi::c_void);
         };

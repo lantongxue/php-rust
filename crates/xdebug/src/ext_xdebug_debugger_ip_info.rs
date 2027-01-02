@@ -253,11 +253,11 @@ fn get_gateway_and_iface(
     }
 }
 pub fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     let mut addr: in_addr_t = 0 as in_addr_t;
     let mut iface: [::core::ffi::c_char; 16] = [0; 16];
     let mut addrbuf: [::core::ffi::c_char; 46] = [0; 46];
-    memset(
+    php_zend_helpers::c_memset(
         &raw mut iface as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
@@ -265,8 +265,8 @@ pub fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
     if get_gateway_and_iface(&raw mut addr, &raw mut iface as *mut ::core::ffi::c_char)
         != 0
     {
-        return strdup(
-            inet_ntop(
+        return php_zend_helpers::c_strdup(
+            php_zend_helpers::c_inet_ntop(
                 AF_INET,
                 &raw mut addr as *const ::core::ffi::c_void,
                 &raw mut addrbuf as *mut ::core::ffi::c_char,

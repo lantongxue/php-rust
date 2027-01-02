@@ -5305,16 +5305,16 @@ fn accel_globals_ctor(mut accel_globals_0: *mut zend_accel_globals) {
     }
 }
 fn accel_globals_dtor(mut accel_globals_0: *mut zend_accel_globals) {
-    unsafe {
-    zend_string_free((*accel_globals_0).key as *mut zend_string);
-    if !(*accel_globals_0)
+    {
+    zend_string_free(php_zend_helpers::ptr_mut_c(accel_globals_0).key as *mut zend_string);
+    if !php_zend_helpers::ptr_mut_c(accel_globals_0)
         .preloaded_internal_run_time_cache
         .is_null()
     {
         if true {
-            free((*accel_globals_0).preloaded_internal_run_time_cache);
+            php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(accel_globals_0).preloaded_internal_run_time_cache);
         } else {
-            _efree((*accel_globals_0).preloaded_internal_run_time_cache);
+            _efree(php_zend_helpers::ptr_mut_c(accel_globals_0).preloaded_internal_run_time_cache);
         };
     }
     }

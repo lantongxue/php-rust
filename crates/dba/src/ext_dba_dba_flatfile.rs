@@ -393,13 +393,13 @@ pub fn dba_open_flatfile(
     }
 }
 pub fn dba_close_flatfile(mut info: *mut dba_info) {
-    unsafe {
-    let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
-    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
-        _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
+    {
+    let mut dba: *mut flatfile = php_zend_helpers::ptr_mut_c(info).dbf as *mut flatfile;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
-    if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
-        free(dba as *mut ::core::ffi::c_void);
+    if php_zend_helpers::ptr_mut_c(info).flags & 0x20 as ::core::ffi::c_int != 0 {
+        php_zend_helpers::c_free(dba as *mut ::core::ffi::c_void);
     } else {
         _efree(dba as *mut ::core::ffi::c_void);
     };

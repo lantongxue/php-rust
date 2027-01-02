@@ -42,15 +42,15 @@ fn xdebug_vector_alloc(
     mut element_size: size_t,
     mut dtor: xdebug_vector_dtor,
 ) -> *mut xdebug_vector {
-    unsafe {
+    {
     let mut tmp: *mut xdebug_vector = ::core::ptr::null_mut::<xdebug_vector>();
-    tmp = malloc(::core::mem::size_of::<xdebug_vector>() as size_t)
+    tmp = php_zend_helpers::c_malloc(::core::mem::size_of::<xdebug_vector>() as size_t)
         as *mut xdebug_vector;
-    (*tmp).capacity = 0 as size_t;
-    (*tmp).count = 0 as size_t;
-    (*tmp).data = NULL;
-    (*tmp).dtor = dtor;
-    (*tmp).element_size = element_size;
+    php_zend_helpers::ptr_mut_c(tmp).capacity = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(tmp).count = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(tmp).data = NULL;
+    php_zend_helpers::ptr_mut_c(tmp).dtor = dtor;
+    php_zend_helpers::ptr_mut_c(tmp).element_size = element_size;
     return tmp;
     }
 }
@@ -416,19 +416,19 @@ pub fn local_to_remote(
     }
 }
 pub fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
-    unsafe {
-    let mut tmp: *mut xdebug_path_maps = calloc(
+    {
+    let mut tmp: *mut xdebug_path_maps = php_zend_helpers::c_calloc(
         1 as size_t,
         ::core::mem::size_of::<xdebug_path_maps>() as size_t,
     ) as *mut xdebug_path_maps;
-    (*tmp).remote_to_local_map = xdebug_hash_alloc(
+    php_zend_helpers::ptr_mut_c(tmp).remote_to_local_map = xdebug_hash_alloc(
         128 as ::core::ffi::c_int,
         Some(
             xdebug_path_mapping_dtor
                ,
         ),
     );
-    (*tmp).local_to_remote_map = xdebug_hash_alloc(
+    php_zend_helpers::ptr_mut_c(tmp).local_to_remote_map = xdebug_hash_alloc(
         128 as ::core::ffi::c_int,
         Some(
             xdebug_path_mapping_dtor

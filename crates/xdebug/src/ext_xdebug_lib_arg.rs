@@ -6,11 +6,11 @@ pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub fn xdebug_arg_ctor() -> *mut xdebug_arg {
-    unsafe {
-    let mut tmp: *mut xdebug_arg = malloc(::core::mem::size_of::<xdebug_arg>() as size_t)
+    {
+    let mut tmp: *mut xdebug_arg = php_zend_helpers::c_malloc(::core::mem::size_of::<xdebug_arg>() as size_t)
         as *mut xdebug_arg;
-    (*tmp).args = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
-    (*tmp).c = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(tmp).args = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(tmp).c = 0 as ::core::ffi::c_int;
     return tmp;
     }
 }

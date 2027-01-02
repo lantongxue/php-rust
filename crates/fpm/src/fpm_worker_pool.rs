@@ -78,24 +78,24 @@ pub fn fpm_worker_pool_free_limit_extensions(
 }
 #[no_mangle]
 pub extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*wp).config.is_null()) {
-        free((*wp).config as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(wp).config.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(wp).config as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*wp).user.is_null()) {
-        free((*wp).user as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(wp).user.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(wp).user as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*wp).set_user.is_null()) {
-        free((*wp).set_user as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(wp).set_user.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(wp).set_user as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*wp).home.is_null()) {
-        free((*wp).home as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(wp).home.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(wp).home as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*wp).limit_extensions.is_null()) {
-        fpm_worker_pool_free_limit_extensions((*wp).limit_extensions);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(wp).limit_extensions.is_null()) {
+        fpm_worker_pool_free_limit_extensions(php_zend_helpers::ptr_mut_c(wp).limit_extensions);
     }
     fpm_unix_free_socket_permissions(wp);
-    free(wp as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(wp as *mut ::core::ffi::c_void);
     }
 }
 fn fpm_worker_pool_cleanup(

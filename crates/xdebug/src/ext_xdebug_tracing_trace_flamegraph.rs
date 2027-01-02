@@ -294,14 +294,14 @@ use crate::ext_xdebug_coverage_branch_info::xdebug_vector_element_get as xdebug_
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST: ::core::ffi::c_int = 16;
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM: ::core::ffi::c_int = 32;
 fn fg_function_ctor() -> *mut flamegraph_function {
-    unsafe {
+    {
     let mut ret: *mut flamegraph_function = ::core::ptr::null_mut::<
         flamegraph_function,
     >();
-    ret = malloc(::core::mem::size_of::<flamegraph_function>() as size_t)
+    ret = php_zend_helpers::c_malloc(::core::mem::size_of::<flamegraph_function>() as size_t)
         as *mut flamegraph_function;
-    (*ret).value = 0 as ::core::ffi::c_int;
-    (*ret).prefix = ::core::ptr::null_mut::<xdebug_str>();
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(ret).value, 0 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut_c(ret).prefix = ::core::ptr::null_mut::<xdebug_str>();
     return ret;
     }
 }

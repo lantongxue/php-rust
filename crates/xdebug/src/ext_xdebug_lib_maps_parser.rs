@@ -188,13 +188,13 @@ fn state_set_error(
     mut error_code: ::core::ffi::c_int,
     mut error_message: *const ::core::ffi::c_char,
 ) {
-    unsafe {
-    (*state).error_code = error_code;
-    (*state).error_line = (*state).current_line_no as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_present((*state).error_message.is_null()) {
-        free((*state).error_message as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::ptr_mut_c(state).error_code = error_code;
+    php_zend_helpers::ptr_mut_c(state).error_line = php_zend_helpers::ptr_mut_c(state).current_line_no as ::core::ffi::c_int;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(state).error_message.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(state).error_message as *mut ::core::ffi::c_void);
     }
-    (*state).error_message = strdup(error_message);
+    php_zend_helpers::ptr_mut_c(state).error_message = php_zend_helpers::c_strdup(error_message);
     }
 }
 fn state_get_error_code(state: &path_maps_parser_state) -> ::core::ffi::c_int {
@@ -282,13 +282,13 @@ fn state_set_remote_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
-    unsafe {
+    {
     let mut trimmed_prefix: *mut ::core::ffi::c_char = xdebug_trim(prefix);
     if !is_valid_prefix(state, trimmed_prefix) {
-        free(trimmed_prefix as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(trimmed_prefix as *mut ::core::ffi::c_void);
         return false_0 != 0;
     }
-    (*state).current_remote_prefix = trimmed_prefix;
+    php_zend_helpers::ptr_mut_c(state).current_remote_prefix = trimmed_prefix;
     return true_0 != 0;
     }
 }
@@ -296,13 +296,13 @@ fn state_set_local_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
-    unsafe {
+    {
     let mut trimmed_prefix: *mut ::core::ffi::c_char = xdebug_trim(prefix);
     if !is_valid_prefix(state, trimmed_prefix) {
-        free(trimmed_prefix as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(trimmed_prefix as *mut ::core::ffi::c_void);
         return false_0 != 0;
     }
-    (*state).current_local_prefix = trimmed_prefix;
+    php_zend_helpers::ptr_mut_c(state).current_local_prefix = trimmed_prefix;
     return true_0 != 0;
     }
 }

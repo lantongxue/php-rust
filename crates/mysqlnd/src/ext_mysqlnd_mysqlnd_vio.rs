@@ -1089,12 +1089,12 @@ use php_zend_helpers::DBG_ERR_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 fn mysqlnd_set_sock_no_delay(mut stream: *mut php_stream) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut socketd: ::core::ffi::c_int =
-        (*((*stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     let mut flag: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    let mut result: ::core::ffi::c_int = setsockopt(
+    let mut result: ::core::ffi::c_int = php_zend_helpers::c_setsockopt(
         socketd,
         IPPROTO_TCP as ::core::ffi::c_int,
         TCP_NODELAY,
@@ -1109,12 +1109,12 @@ fn mysqlnd_set_sock_no_delay(mut stream: *mut php_stream) -> ::core::ffi::c_int 
     }
 }
 fn mysqlnd_set_sock_keepalive(mut stream: *mut php_stream) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut socketd: ::core::ffi::c_int =
-        (*((*stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     let mut flag: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    let mut result: ::core::ffi::c_int = setsockopt(
+    let mut result: ::core::ffi::c_int = php_zend_helpers::c_setsockopt(
         socketd,
         SOL_SOCKET,
         SO_KEEPALIVE,

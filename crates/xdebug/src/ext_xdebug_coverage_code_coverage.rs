@@ -732,40 +732,40 @@ pub fn xdebug_coverage_file_ctor(
     }
 }
 fn xdebug_coverage_file_dtor(mut data: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     let mut file: *mut xdebug_coverage_file = data as *mut xdebug_coverage_file;
-    xdebug_hash_destroy((*file).lines);
-    xdebug_hash_destroy((*file).functions);
-    zend_string_release((*file).name as *mut zend_string);
-    free(file as *mut ::core::ffi::c_void);
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(file).lines);
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(file).functions);
+    zend_string_release(php_zend_helpers::ptr_mut_c(file).name as *mut zend_string);
+    php_zend_helpers::c_free(file as *mut ::core::ffi::c_void);
     }
 }
 #[no_mangle]
 pub extern "C" fn xdebug_coverage_function_ctor(
     mut function_name: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_coverage_function {
-    unsafe {
+    {
     let mut function: *mut xdebug_coverage_function = ::core::ptr::null_mut::<
         xdebug_coverage_function,
     >();
-    function = malloc(::core::mem::size_of::<xdebug_coverage_function>() as size_t)
+    function = php_zend_helpers::c_malloc(::core::mem::size_of::<xdebug_coverage_function>() as size_t)
         as *mut xdebug_coverage_function;
-    (*function).name = strdup(function_name);
-    (*function).branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
+    php_zend_helpers::ptr_mut_c(function).name = php_zend_helpers::c_strdup(function_name);
+    php_zend_helpers::ptr_mut_c(function).branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
     return function;
     }
 }
 pub fn xdebug_coverage_function_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut function: *mut xdebug_coverage_function = data
         as *mut xdebug_coverage_function;
-    if !(*function).branch_info.is_null() {
-        xdebug_branch_info_free((*function).branch_info);
+    if !php_zend_helpers::ptr_mut_c(function).branch_info.is_null() {
+        xdebug_branch_info_free(php_zend_helpers::ptr_mut_c(function).branch_info);
     }
-    free((*function).name as *mut ::core::ffi::c_void);
-    free(function as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(function).name as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(function as *mut ::core::ffi::c_void);
     }
 }
 fn xdebug_func_format(
@@ -3295,43 +3295,43 @@ pub fn xdebug_coverage_rinit() {
     }
 }
 pub fn xdebug_coverage_post_deactivate() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active = false;
-    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info);
-    (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info = ::core::ptr::null_mut::<
+    {
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active = false;
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_info);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.code_coverage_info = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.coverage.visited_branches);
-    (*xdebug_globals.as_ptr()).globals.coverage.visited_branches = ::core::ptr::null_mut::<
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.visited_branches);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.visited_branches = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.coverage.fiber_path_info_stacks);
-    (*xdebug_globals.as_ptr()).globals.coverage.fiber_path_info_stacks = ::core::ptr::null_mut::<
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.fiber_path_info_stacks);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.fiber_path_info_stacks = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    if !(*xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr.is_null() {
-        free(
-            (*xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr.is_null() {
+        php_zend_helpers::c_free(
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr
                 as *mut ::core::ffi::c_void,
         );
-        (*xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr = ::core::ptr::null_mut::<
             ::core::ffi::c_int,
         >();
-        (*xdebug_globals.as_ptr()).globals.coverage.branches.size = 0 as ::core::ffi::c_uint;
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.branches.size = 0 as ::core::ffi::c_uint;
     }
-    if !(*xdebug_globals.as_ptr()).globals.coverage.previous_filename.is_null() {
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.previous_filename.is_null() {
         zend_string_release(
-            (*xdebug_globals.as_ptr()).globals.coverage.previous_filename as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.previous_filename as *mut zend_string,
         );
-        (*xdebug_globals.as_ptr()).globals.coverage.previous_filename = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.previous_filename = ::core::ptr::null_mut::<
             zend_string,
         >();
     }
-    if !(*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename.is_null() {
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename.is_null() {
         zend_string_release(
-            (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename as *mut zend_string,
         );
-        (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename = ::core::ptr::null_mut::<
             zend_string,
         >();
     }

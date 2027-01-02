@@ -14,9 +14,9 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub fn xdebug_llist_alloc(
     mut dtor: xdebug_llist_dtor,
 ) -> *mut xdebug_llist {
-    unsafe {
+    {
     let mut l: *mut xdebug_llist = ::core::ptr::null_mut::<xdebug_llist>();
-    l = malloc(::core::mem::size_of::<xdebug_llist>() as size_t) as *mut xdebug_llist;
+    l = php_zend_helpers::c_malloc(::core::mem::size_of::<xdebug_llist>() as size_t) as *mut xdebug_llist;
     xdebug_llist_init(l, dtor);
     return l;
     }

@@ -2706,21 +2706,21 @@ fn php_convert_filter_ctor(
     mut filtername: *const ::core::ffi::c_char,
     mut persistent: bool,
 ) -> zend_result {
-    unsafe {
-    (*inst).persistent = persistent;
-    (*inst).filtername = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+    {
+    php_zend_helpers::ptr_mut_c(inst).persistent = persistent;
+    php_zend_helpers::ptr_mut_c(inst).filtername = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_strdup(filtername)
     } else {
         _estrdup(filtername)
     };
-    (*inst).stub_len = 0 as size_t;
-    (*inst).cd = php_conv_open(conv_mode, conv_opts, persistent);
-    if php_zend_type_core::ptr_is_absent((*inst).cd.is_null()) {
-        if php_zend_type_core::ptr_is_present((*inst).filtername.is_null()) {
+    php_zend_helpers::ptr_mut_c(inst).stub_len = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(inst).cd = php_conv_open(conv_mode, conv_opts, persistent);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(inst).cd.is_null()) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(inst).filtername.is_null()) {
             if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-                free((*inst).filtername as *mut ::core::ffi::c_void);
+                php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(inst).filtername as *mut ::core::ffi::c_void);
             } else {
-                _efree((*inst).filtername as *mut ::core::ffi::c_void);
+                _efree(php_zend_helpers::ptr_mut_c(inst).filtername as *mut ::core::ffi::c_void);
             };
         }
         return FAILURE;
@@ -3614,11 +3614,11 @@ fn consumed_filter_create(
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
-    unsafe {
+    {
     let mut fops: *const php_stream_filter_ops = ::core::ptr::null::<php_stream_filter_ops>();
     let mut data: *mut php_consumed_filter_data =
         ::core::ptr::null_mut::<php_consumed_filter_data>();
-    if strcasecmp(
+    if php_zend_helpers::c_strcasecmp(
         filtername,
         b"consumed\0" as *const u8 as *const ::core::ffi::c_char,
     ) != 0
@@ -3636,9 +3636,9 @@ fn consumed_filter_create(
             ::core::mem::size_of::<php_consumed_filter_data>() as size_t,
         )
     }) as *mut php_consumed_filter_data;
-    (*data).persistent = php_zend_type_core::value_is_nonzero(persistent);
-    (*data).consumed = 0 as size_t;
-    (*data).offset = !(0 as ::core::ffi::c_int) as zend_off_t;
+    php_zend_helpers::ptr_mut_c(data).persistent = php_zend_type_core::value_is_nonzero(persistent);
+    php_zend_helpers::ptr_mut_c(data).consumed = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(data).offset = !(0 as ::core::ffi::c_int) as zend_off_t;
     fops = &raw const consumed_filter_ops as *const _;
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
     }
@@ -3723,10 +3723,10 @@ fn chunked_filter_create(
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
-    unsafe {
+    {
     let mut fops: *const php_stream_filter_ops = ::core::ptr::null::<php_stream_filter_ops>();
     let mut data: *mut php_chunked_filter_data = ::core::ptr::null_mut::<php_chunked_filter_data>();
-    if strcasecmp(
+    if php_zend_helpers::c_strcasecmp(
         filtername,
         b"dechunk\0" as *const u8 as *const ::core::ffi::c_char,
     ) != 0
@@ -3744,9 +3744,9 @@ fn chunked_filter_create(
             ::core::mem::size_of::<php_chunked_filter_data>() as size_t,
         )
     }) as *mut php_chunked_filter_data;
-    (*data).state = CHUNK_SIZE_START;
-    (*data).chunk_size = 0 as size_t;
-    (*data).persistent = php_zend_type_core::value_is_nonzero(persistent);
+    php_zend_helpers::ptr_mut_c(data).state = CHUNK_SIZE_START;
+    php_zend_helpers::ptr_mut_c(data).chunk_size = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(data).persistent = php_zend_type_core::value_is_nonzero(persistent);
     fops = &raw const chunked_filter_ops as *const _;
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
     }

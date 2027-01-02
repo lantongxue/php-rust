@@ -1450,17 +1450,17 @@ pub fn php_imagick_check_font(
 pub fn php_imagick_file_access_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> php_imagick_rw_result_t {
-    unsafe {
-    if strlen(filename) >= MAXPATHLEN as size_t {
+    {
+    if php_zend_helpers::c_strlen(filename) >= MAXPATHLEN as size_t {
         return IMAGICK_RW_FILENAME_TOO_LONG;
     }
     if php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int) != 0 {
         return IMAGICK_RW_OPEN_BASEDIR_ERROR;
     }
-    if access(filename, 0 as ::core::ffi::c_int) != 0 as ::core::ffi::c_int {
+    if php_zend_helpers::c_access(filename, 0 as ::core::ffi::c_int) != 0 as ::core::ffi::c_int {
         return IMAGICK_RW_PATH_DOES_NOT_EXIST;
     }
-    if access(filename, 4 as ::core::ffi::c_int) != 0 as ::core::ffi::c_int {
+    if php_zend_helpers::c_access(filename, 4 as ::core::ffi::c_int) != 0 as ::core::ffi::c_int {
         return IMAGICK_RW_PERMISSION_DENIED;
     }
     return IMAGICK_RW_OK;

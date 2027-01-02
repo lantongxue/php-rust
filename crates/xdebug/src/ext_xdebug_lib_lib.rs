@@ -1458,15 +1458,15 @@ pub fn xdebug_set_opcode_handler(
     mut opcode: ::core::ffi::c_int,
     mut handler: user_opcode_handler_t,
 ) {
-    unsafe {
+    {
     if xdebug_isset_opcode_handler(opcode) != 0 {
-        abort();
+        php_zend_helpers::c_abort();
     }
-    (*xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize] = zend_get_user_opcode_handler(
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize] = zend_get_user_opcode_handler(
         opcode as uint8_t,
     );
     xdebug_set_add(
-        (*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
         opcode as ::core::ffi::c_uint,
     );
     zend_set_user_opcode_handler(opcode as uint8_t, handler);
@@ -1494,15 +1494,15 @@ fn xdebug_opcode_multi_handler(
 pub fn xdebug_set_opcode_multi_handler(
     mut opcode: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     if xdebug_isset_opcode_handler(opcode) != 0 {
-        abort();
+        php_zend_helpers::c_abort();
     }
-    (*xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize] = zend_get_user_opcode_handler(
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize] = zend_get_user_opcode_handler(
         opcode as uint8_t,
     );
     xdebug_set_add(
-        (*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
         opcode as ::core::ffi::c_uint,
     );
     zend_set_user_opcode_handler(
@@ -1518,27 +1518,27 @@ pub fn xdebug_register_with_opcode_multi_handler(
     mut opcode: ::core::ffi::c_int,
     mut handler: user_opcode_handler_t,
 ) {
-    unsafe {
+    {
     let mut ptr: *mut xdebug_multi_opcode_handler_t = ::core::ptr::null_mut::<
         xdebug_multi_opcode_handler_t,
     >();
-    let mut tmp: *mut xdebug_multi_opcode_handler_t = malloc(
+    let mut tmp: *mut xdebug_multi_opcode_handler_t = php_zend_helpers::c_malloc(
         ::core::mem::size_of::<xdebug_multi_opcode_handler_t>() as size_t,
     ) as *mut xdebug_multi_opcode_handler_t;
-    (*tmp).handler = handler;
-    (*tmp).next = ::core::ptr::null_mut::<xdebug_multi_opcode_handler_t>();
+    php_zend_helpers::ptr_mut_c(tmp).handler = handler;
+    php_zend_helpers::ptr_mut_c(tmp).next = ::core::ptr::null_mut::<xdebug_multi_opcode_handler_t>();
     if xdebug_isset_opcode_handler(opcode) == 0 {
-        abort();
+        php_zend_helpers::c_abort();
     }
-    if (*xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[opcode as usize].is_null() {
-        (*xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[opcode as usize] = tmp;
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[opcode as usize].is_null() {
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[opcode as usize] = tmp;
         return;
     }
-    ptr = (*xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[opcode as usize];
-    while php_zend_type_core::ptr_is_present((*ptr).next.is_null()) {
-        ptr = (*ptr).next;
+    ptr = php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[opcode as usize];
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ptr).next.is_null()) {
+        ptr = php_zend_helpers::ptr_mut_c(ptr).next;
     }
-    (*ptr).next = tmp;
+    php_zend_helpers::ptr_mut_c(ptr).next = tmp;
     }
 }
 pub fn xdebug_unset_opcode_handler(mut opcode: ::core::ffi::c_int) {

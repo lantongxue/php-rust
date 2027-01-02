@@ -574,15 +574,15 @@ pub fn xdebug_profile_call_entry_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut ce: *mut xdebug_call_entry = elem as *mut xdebug_call_entry;
-    if !(*ce).function.is_null() {
-        zend_string_release((*ce).function as *mut zend_string);
+    if !php_zend_helpers::ptr_mut_c(ce).function.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut_c(ce).function as *mut zend_string);
     }
-    if !(*ce).filename.is_null() {
-        zend_string_release((*ce).filename as *mut zend_string);
+    if !php_zend_helpers::ptr_mut_c(ce).filename.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut_c(ce).filename as *mut zend_string);
     }
-    free(ce as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(ce as *mut ::core::ffi::c_void);
     }
 }
 fn profiler_write_header(

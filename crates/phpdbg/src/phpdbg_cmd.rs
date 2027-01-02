@@ -813,15 +813,15 @@ pub extern "C" fn phpdbg_stack_push(
 }
 #[no_mangle]
 pub extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
-    unsafe {
-    let mut stack: *mut phpdbg_param_t = calloc(
+    {
+    let mut stack: *mut phpdbg_param_t = php_zend_helpers::c_calloc(
         1 as size_t,
         ::core::mem::size_of::<phpdbg_param_t>() as size_t,
     ) as *mut phpdbg_param_t;
-    (*stack).type_0 = STACK_PARAM;
-    (*stack).next = (*param).next;
-    (*param).next = stack;
-    (*stack).top = (*param).top;
+    php_zend_helpers::ptr_mut_c(stack).type_0 = STACK_PARAM;
+    php_zend_helpers::ptr_mut_c(stack).next = php_zend_helpers::ptr_mut_c(param).next;
+    php_zend_helpers::ptr_mut_c(param).next = stack;
+    php_zend_helpers::ptr_mut_c(stack).top = php_zend_helpers::ptr_mut_c(param).top;
     }
 }
 pub fn phpdbg_stack_verify(

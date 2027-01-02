@@ -53,23 +53,23 @@ pub fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info {
     }
 }
 pub fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
-    unsafe {
-    if !(*brk_info).classname.is_null() {
-        free((*brk_info).classname as *mut ::core::ffi::c_void);
+    {
+    if !php_zend_helpers::ptr_mut_c(brk_info).classname.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(brk_info).classname as *mut ::core::ffi::c_void);
     }
-    if !(*brk_info).functionname.is_null() {
-        free((*brk_info).functionname as *mut ::core::ffi::c_void);
+    if !php_zend_helpers::ptr_mut_c(brk_info).functionname.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(brk_info).functionname as *mut ::core::ffi::c_void);
     }
-    if !(*brk_info).filename.is_null() {
-        zend_string_release((*brk_info).filename as *mut zend_string);
+    if !php_zend_helpers::ptr_mut_c(brk_info).filename.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut_c(brk_info).filename as *mut zend_string);
     }
-    if !(*brk_info).exceptionname.is_null() {
-        free((*brk_info).exceptionname as *mut ::core::ffi::c_void);
+    if !php_zend_helpers::ptr_mut_c(brk_info).exceptionname.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(brk_info).exceptionname as *mut ::core::ffi::c_void);
     }
-    if !(*brk_info).condition.is_null() {
-        free((*brk_info).condition as *mut ::core::ffi::c_void);
+    if !php_zend_helpers::ptr_mut_c(brk_info).condition.is_null() {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(brk_info).condition as *mut ::core::ffi::c_void);
     }
-    free(brk_info as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(brk_info as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {

@@ -673,15 +673,15 @@ fn xdebug_vector_alloc(
     mut element_size: size_t,
     mut dtor: xdebug_vector_dtor,
 ) -> *mut xdebug_vector {
-    unsafe {
+    {
     let mut tmp: *mut xdebug_vector = ::core::ptr::null_mut::<xdebug_vector>();
-    tmp = malloc(::core::mem::size_of::<xdebug_vector>() as size_t)
+    tmp = php_zend_helpers::c_malloc(::core::mem::size_of::<xdebug_vector>() as size_t)
         as *mut xdebug_vector;
-    (*tmp).capacity = 0 as size_t;
-    (*tmp).count = 0 as size_t;
-    (*tmp).data = NULL_0;
-    (*tmp).dtor = dtor;
-    (*tmp).element_size = element_size;
+    php_zend_helpers::ptr_mut_c(tmp).capacity = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(tmp).count = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(tmp).data = NULL_0;
+    php_zend_helpers::ptr_mut_c(tmp).dtor = dtor;
+    php_zend_helpers::ptr_mut_c(tmp).element_size = element_size;
     return tmp;
     }
 }
@@ -2517,34 +2517,34 @@ pub fn xdebug_base_rinit() {
     }
 }
 pub fn xdebug_base_post_deactivate() {
-    unsafe {
-    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.base.fiber_stacks);
-    (*xdebug_globals.as_ptr()).globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
-    (*xdebug_globals.as_ptr()).globals.base.stack = ::core::ptr::null_mut::<xdebug_vector>();
-    (*xdebug_globals.as_ptr()).globals.base.in_debug_info = false;
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.last_eval_statement.is_null()) {
+    {
+    xdebug_hash_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.fiber_stacks);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.stack = ::core::ptr::null_mut::<xdebug_vector>();
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.in_debug_info = false;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.last_eval_statement.is_null()) {
         zend_string_release(
-            (*xdebug_globals.as_ptr()).globals.base.last_eval_statement as *mut zend_string,
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.last_eval_statement as *mut zend_string,
         );
-        (*xdebug_globals.as_ptr()).globals.base.last_eval_statement = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.last_eval_statement = ::core::ptr::null_mut::<
             zend_string,
         >();
     }
-    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.last_exception_trace.is_null()) {
-        free(
-            (*xdebug_globals.as_ptr()).globals.base.last_exception_trace as *mut ::core::ffi::c_void,
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.last_exception_trace.is_null()) {
+        php_zend_helpers::c_free(
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.last_exception_trace as *mut ::core::ffi::c_void,
         );
-        (*xdebug_globals.as_ptr()).globals.base.last_exception_trace = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.last_exception_trace = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.base.filters_code_coverage, NULL_1);
-    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.base.filters_stack, NULL_1);
-    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.base.filters_tracing, NULL_1);
-    (*xdebug_globals.as_ptr()).globals.base.filters_tracing = ::core::ptr::null_mut::<
+    xdebug_llist_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.filters_code_coverage, NULL_1);
+    xdebug_llist_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.filters_stack, NULL_1);
+    xdebug_llist_destroy(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.filters_tracing, NULL_1);
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.filters_tracing = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
-    (*xdebug_globals.as_ptr()).globals.base.filters_code_coverage = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.base.filters_code_coverage = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
     xdebug_control_socket_teardown();

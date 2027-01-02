@@ -366,21 +366,21 @@ pub const XDEBUG_BRANCH_MAX_OUTS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub extern "C" fn xdebug_branch_info_create(
     mut size: ::core::ffi::c_uint,
 ) -> *mut xdebug_branch_info {
-    unsafe {
+    {
     let mut tmp: *mut xdebug_branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
-    tmp = calloc(1 as size_t, ::core::mem::size_of::<xdebug_branch_info>() as size_t)
+    tmp = php_zend_helpers::c_calloc(1 as size_t, ::core::mem::size_of::<xdebug_branch_info>() as size_t)
         as *mut xdebug_branch_info;
-    (*tmp).size = size;
-    (*tmp).branches = calloc(
+    php_zend_helpers::ptr_mut_c(tmp).size = size;
+    php_zend_helpers::ptr_mut_c(tmp).branches = php_zend_helpers::c_calloc(
         size as size_t,
         ::core::mem::size_of::<xdebug_branch>() as size_t,
     ) as *mut xdebug_branch;
-    (*tmp).entry_points = xdebug_set_create(size);
-    (*tmp).starts = xdebug_set_create(size);
-    (*tmp).ends = xdebug_set_create(size);
-    (*tmp).path_info.paths_count = 0 as ::core::ffi::c_uint;
-    (*tmp).path_info.paths_size = 0 as ::core::ffi::c_uint;
-    (*tmp).path_info.paths = ::core::ptr::null_mut::<*mut xdebug_path>();
+    php_zend_helpers::ptr_mut_c(tmp).entry_points = xdebug_set_create(size);
+    php_zend_helpers::ptr_mut_c(tmp).starts = xdebug_set_create(size);
+    php_zend_helpers::ptr_mut_c(tmp).ends = xdebug_set_create(size);
+    php_zend_helpers::ptr_mut_c(tmp).path_info.paths_count = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tmp).path_info.paths_size = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tmp).path_info.paths = ::core::ptr::null_mut::<*mut xdebug_path>();
     return tmp;
     }
 }
@@ -729,14 +729,14 @@ fn xdebug_branch_find_path(
     }
 }
 pub fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
-    unsafe {
+    {
     let mut tmp: *mut xdebug_path_info = ::core::ptr::null_mut::<xdebug_path_info>();
-    tmp = malloc(::core::mem::size_of::<xdebug_path_info>() as size_t)
+    tmp = php_zend_helpers::c_malloc(::core::mem::size_of::<xdebug_path_info>() as size_t)
         as *mut xdebug_path_info;
-    (*tmp).paths_count = 0 as ::core::ffi::c_uint;
-    (*tmp).paths_size = 0 as ::core::ffi::c_uint;
-    (*tmp).paths = ::core::ptr::null_mut::<*mut xdebug_path>();
-    (*tmp).path_hash = ::core::ptr::null_mut::<xdebug_hash>();
+    php_zend_helpers::ptr_mut_c(tmp).paths_count = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tmp).paths_size = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(tmp).paths = ::core::ptr::null_mut::<*mut xdebug_path>();
+    php_zend_helpers::ptr_mut_c(tmp).path_hash = ::core::ptr::null_mut::<xdebug_hash>();
     return tmp;
     }
 }

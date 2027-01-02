@@ -1583,14 +1583,14 @@ pub fn php_init_config() {
     }
 }
 pub fn php_shutdown_config() {
-    unsafe {
+    {
     zend_hash_destroy(configuration_hash.as_ptr());
-    if php_zend_type_core::ptr_is_present((*php_ini_opened_path.as_ptr()).is_null()) {
-        free(php_ini_opened_path.get() as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(php_ini_opened_path.as_ptr()).is_null()) {
+        php_zend_helpers::c_free(php_ini_opened_path.get() as *mut ::core::ffi::c_void);
         php_ini_opened_path.set(::core::ptr::null_mut::<::core::ffi::c_char>());
     }
-    if php_zend_type_core::ptr_is_present((*php_ini_scanned_files.as_ptr()).is_null()) {
-        free(php_ini_scanned_files.get() as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(php_ini_scanned_files.as_ptr()).is_null()) {
+        php_zend_helpers::c_free(php_ini_scanned_files.get() as *mut ::core::ffi::c_void);
         php_ini_scanned_files.set(::core::ptr::null_mut::<::core::ffi::c_char>());
     }
     }

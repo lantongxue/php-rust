@@ -649,23 +649,23 @@ pub fn lexbor_cached_power_bin(
     mut exp: ::core::ffi::c_int,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
-    unsafe {
+    {
     let mut k: ::core::ffi::c_int = 0;
     let mut index: ::core::ffi::c_uint = 0;
     let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
-    k = ceil(
+    k = php_zend_helpers::c_ceil(
         (-(61 as ::core::ffi::c_int) - exp) as ::core::ffi::c_double
             * LEXBOR_DIYFP_D_1_LOG2_10,
     ) as ::core::ffi::c_int + LEXBOR_DECIMAL_EXPONENT_OFF - 1 as ::core::ffi::c_int;
     index = ((k >> 3 as ::core::ffi::c_int) as ::core::ffi::c_uint)
         .wrapping_add(1 as ::core::ffi::c_uint);
     cp = (&raw const lexbor_cached_powers.0 as *const lexbor_diyfp_cpe_t)
-        .offset(index as isize) as *const lexbor_diyfp_cpe_t;
-    *dec_exp = -(LEXBOR_DECIMAL_EXPONENT_MIN
-        + (index << 3 as ::core::ffi::c_int) as ::core::ffi::c_int);
+        .wrapping_offset(index as isize) as *const lexbor_diyfp_cpe_t;
+    php_zend_helpers::ptr_write_c(dec_exp, -(LEXBOR_DECIMAL_EXPONENT_MIN
+        + (index << 3 as ::core::ffi::c_int) as ::core::ffi::c_int));
     return lexbor_diyfp_t {
-        significand: (*cp).significand,
-        exp: (*cp).bin_exp as ::core::ffi::c_int,
+        significand: php_zend_helpers::ptr_mut_c(cp).significand,
+        exp: php_zend_helpers::ptr_mut_c(cp).bin_exp as ::core::ffi::c_int,
     };
     }
 }

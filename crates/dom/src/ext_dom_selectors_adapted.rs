@@ -3012,16 +3012,16 @@ fn lxb_selectors_anb_calc(
     mut anb: *const lxb_css_selector_anb_of_t,
     mut index: size_t,
 ) -> bool {
-    unsafe {
+    {
     let mut num: ::core::ffi::c_double = 0.;
-    if (*anb).anb.a == 0 as ::core::ffi::c_long {
-        if (*anb).anb.b >= 0 as ::core::ffi::c_long && (*anb).anb.b as size_t == index {
+    if php_zend_helpers::ptr_mut_c(anb).anb.a == 0 as ::core::ffi::c_long {
+        if php_zend_helpers::ptr_mut_c(anb).anb.b >= 0 as ::core::ffi::c_long && php_zend_helpers::ptr_mut_c(anb).anb.b as size_t == index {
             return true_0 != 0;
         }
     } else {
-        num = (index as ::core::ffi::c_double - (*anb).anb.b as ::core::ffi::c_double)
-            / (*anb).anb.a as ::core::ffi::c_double;
-        if num >= 0.0f64 && num - trunc(num) == 0.0f64 {
+        num = (index as ::core::ffi::c_double - php_zend_helpers::ptr_mut_c(anb).anb.b as ::core::ffi::c_double)
+            / php_zend_helpers::ptr_mut_c(anb).anb.a as ::core::ffi::c_double;
+        if num >= 0.0f64 && num - php_zend_helpers::c_trunc(num) == 0.0f64 {
             return true_0 != 0;
         }
     }

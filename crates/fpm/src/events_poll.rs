@@ -121,13 +121,13 @@ fn fpm_event_poll_init(
     }
 }
 fn fpm_event_poll_clean() -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*pollfds.as_ptr()).is_null()) {
-        free(pollfds.get() as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(pollfds.as_ptr()).is_null()) {
+        php_zend_helpers::c_free(pollfds.get() as *mut ::core::ffi::c_void);
         pollfds.set(::core::ptr::null_mut::<pollfd>());
     }
-    if php_zend_type_core::ptr_is_present((*active_pollfds.as_ptr()).is_null()) {
-        free(active_pollfds.get() as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(active_pollfds.as_ptr()).is_null()) {
+        php_zend_helpers::c_free(active_pollfds.get() as *mut ::core::ffi::c_void);
         active_pollfds.set(::core::ptr::null_mut::<pollfd>());
     }
     npollfds.set(0 as ::core::ffi::c_int);

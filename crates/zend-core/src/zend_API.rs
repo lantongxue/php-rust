@@ -5071,10 +5071,10 @@ pub fn zend_startup_modules() {
     }
 }
 pub fn zend_destroy_modules() {
-    unsafe {
-    free(class_cleanup_handlers.get() as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(class_cleanup_handlers.get() as *mut ::core::ffi::c_void);
     class_cleanup_handlers.set(::core::ptr::null_mut::<*mut zend_class_entry>());
-    free(module_request_startup_handlers.get() as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(module_request_startup_handlers.get() as *mut ::core::ffi::c_void);
     module_request_startup_handlers.set(::core::ptr::null_mut::<*mut zend_module_entry>());
     zend_hash_graceful_reverse_destroy(module_registry.as_ptr());
     }

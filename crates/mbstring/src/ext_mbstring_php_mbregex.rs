@@ -746,7 +746,7 @@ fn _php_mb_regex_globals_ctor(
     }
 }
 pub fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
-    unsafe {
+    {
     let mut pglobals: *mut zend_mb_regex_globals = (if true {
         __zend_malloc(::core::mem::size_of::<zend_mb_regex_globals>() as size_t)
     } else if false {
@@ -821,7 +821,7 @@ pub fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
     }) as *mut zend_mb_regex_globals;
     if SUCCESS as ::core::ffi::c_int != _php_mb_regex_globals_ctor(pglobals) {
         if true {
-            free(pglobals as *mut ::core::ffi::c_void);
+            php_zend_helpers::c_free(pglobals as *mut ::core::ffi::c_void);
         } else {
             _efree(pglobals as *mut ::core::ffi::c_void);
         };

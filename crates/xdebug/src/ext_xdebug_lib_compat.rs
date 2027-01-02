@@ -744,14 +744,14 @@ pub fn xdebug_base64_decode(
     mut data_len: size_t,
     mut new_len: *mut size_t,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
+    {
     let mut ok: bool = false;
-    let mut retval: *mut ::core::ffi::c_uchar = malloc(
+    let mut retval: *mut ::core::ffi::c_uchar = php_zend_helpers::c_malloc(
         data_len.wrapping_add(1 as size_t),
     ) as *mut ::core::ffi::c_uchar;
     ok = xdebug_base64_decode_impl(data, data_len, retval, new_len, true_0 != 0);
     if !ok {
-        free(retval as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(retval as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
     return retval;

@@ -1432,17 +1432,17 @@ pub fn zlog_stream_finish(mut stream: *mut zlog_stream) -> zlog_bool {
     }
 }
 pub fn zlog_stream_destroy(mut stream: *mut zlog_stream) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
-        free((*stream).buf.data as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(stream).buf.data.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(stream).buf.data as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*stream).msg_prefix.is_null()) {
-        free((*stream).msg_prefix as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(stream).msg_prefix.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(stream).msg_prefix as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
-        free((*stream).msg_suffix as *mut ::core::ffi::c_void);
-    } else if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
-        free((*stream).msg_final_suffix as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(stream).msg_suffix.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(stream).msg_suffix as *mut ::core::ffi::c_void);
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(stream).msg_final_suffix.is_null()) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(stream).msg_final_suffix as *mut ::core::ffi::c_void);
     }
     }
 }

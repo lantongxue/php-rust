@@ -337,12 +337,12 @@ fn fpm_array_push(
 }
 #[inline]
 fn fpm_array_free(mut a: *mut fpm_array_s) {
-    unsafe {
-    free((*a).data);
-    (*a).data = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    (*a).sz = 0 as size_t;
-    (*a).allocated = 0 as size_t;
-    (*a).used = (*a).allocated;
+    {
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(a).data);
+    php_zend_helpers::ptr_mut_c(a).data = ::core::ptr::null_mut::<::core::ffi::c_void>();
+    php_zend_helpers::ptr_mut_c(a).sz = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(a).allocated = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(a).used = php_zend_helpers::ptr_mut_c(a).allocated;
     }
 }
 pub const FPM_SCOREBOARD_ACTION_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

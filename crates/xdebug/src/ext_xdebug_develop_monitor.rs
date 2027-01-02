@@ -387,12 +387,12 @@ pub fn xdebug_monitored_function_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let mut mfe: *mut xdebug_monitored_function_entry = elem
         as *mut xdebug_monitored_function_entry;
-    free((*mfe).func_name as *mut ::core::ffi::c_void);
-    zend_string_release((*mfe).filename as *mut zend_string);
-    free(mfe as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(mfe).func_name as *mut ::core::ffi::c_void);
+    zend_string_release(php_zend_helpers::ptr_mut_c(mfe).filename as *mut zend_string);
+    php_zend_helpers::c_free(mfe as *mut ::core::ffi::c_void);
     }
 }
 pub fn xdebug_function_monitor_record(
@@ -412,28 +412,28 @@ pub fn xdebug_function_monitor_record(
     }
 #[no_mangle]
 pub extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_entry) {
-    unsafe {
+    {
     let mut func_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     let mut func_name_len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut dummy: *mut ::core::ffi::c_void = NULL;
-    if !(*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions {
+    if !php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.develop.do_monitor_functions {
         return;
     }
-    func_name = xdebug_show_fname((*fse).function, XDEBUG_SHOW_FNAME_DEFAULT);
-    func_name_len = strlen(func_name) as ::core::ffi::c_int;
+    func_name = xdebug_show_fname(php_zend_helpers::ptr_mut_c(fse).function, XDEBUG_SHOW_FNAME_DEFAULT);
+    func_name_len = php_zend_helpers::c_strlen(func_name) as ::core::ffi::c_int;
     if xdebug_hash_extended_find(
-        (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor,
+        php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.develop.functions_to_monitor,
         func_name,
         func_name_len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
         &raw mut dummy as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void,
     ) != 0
     {
-        xdebug_function_monitor_record(func_name, (*fse).filename, (*fse).lineno);
+        xdebug_function_monitor_record(func_name, php_zend_helpers::ptr_mut_c(fse).filename, php_zend_helpers::ptr_mut_c(fse).lineno);
     }
-    free(func_name as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(func_name as *mut ::core::ffi::c_void);
     }
 }
 pub fn zif_xdebug_start_function_monitor(

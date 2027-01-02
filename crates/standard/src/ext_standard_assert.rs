@@ -933,14 +933,14 @@ pub fn zm_shutdown_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*assert_globals.as_ptr()).cb.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(assert_globals.as_ptr()).cb.is_null()) {
         if true {
-            free((*assert_globals.as_ptr()).cb as *mut ::core::ffi::c_void);
+            php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(assert_globals.as_ptr()).cb as *mut ::core::ffi::c_void);
         } else {
-            _efree((*assert_globals.as_ptr()).cb as *mut ::core::ffi::c_void);
+            _efree(php_zend_helpers::ptr_mut_c(assert_globals.as_ptr()).cb as *mut ::core::ffi::c_void);
         };
-        (*assert_globals.as_ptr()).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        php_zend_helpers::ptr_mut_c(assert_globals.as_ptr()).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
     }

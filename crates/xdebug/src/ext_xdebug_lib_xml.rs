@@ -52,7 +52,7 @@ fn xdebug_xml_return_text_node(
     mut node: *mut xdebug_xml_text_node,
     mut output: *mut xdebug_str,
 ) {
-    unsafe {
+    {
     xdebug_str_addl(
         output,
         b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char,
@@ -60,14 +60,14 @@ fn xdebug_xml_return_text_node(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
-    if php_zend_type_core::value_is_nonzero((*node).encode) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(node).encode) {
         let mut new_len: size_t = 0 as size_t;
         let mut encoded_text: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
             ::core::ffi::c_uchar,
         >();
         encoded_text = xdebug_base64_encode(
-            (*node).text as *mut ::core::ffi::c_uchar,
-            (*node).text_len as size_t,
+            php_zend_helpers::ptr_mut_c(node).text as *mut ::core::ffi::c_uchar,
+            php_zend_helpers::ptr_mut_c(node).text_len as size_t,
             &raw mut new_len,
         );
         xdebug_str_add(
@@ -75,9 +75,9 @@ fn xdebug_xml_return_text_node(
             encoded_text as *mut ::core::ffi::c_char,
             0 as ::core::ffi::c_int,
         );
-        free(encoded_text as *mut ::core::ffi::c_void);
+        php_zend_helpers::c_free(encoded_text as *mut ::core::ffi::c_void);
     } else {
-        xdebug_str_add(output, (*node).text, 0 as ::core::ffi::c_int);
+        xdebug_str_add(output, php_zend_helpers::ptr_mut_c(node).text, 0 as ::core::ffi::c_int);
     }
     xdebug_str_addl(
         output,
@@ -145,16 +145,16 @@ pub extern "C" fn xdebug_xml_node_init_ex(
     mut tag: *const ::core::ffi::c_char,
     mut free_tag: ::core::ffi::c_int,
 ) -> *mut xdebug_xml_node {
-    unsafe {
-    let mut xml: *mut xdebug_xml_node = malloc(
+    {
+    let mut xml: *mut xdebug_xml_node = php_zend_helpers::c_malloc(
         ::core::mem::size_of::<xdebug_xml_node>() as size_t,
     ) as *mut xdebug_xml_node;
-    (*xml).tag = tag as *mut ::core::ffi::c_char;
-    (*xml).text = ::core::ptr::null_mut::<_xdebug_xml_text_node>();
-    (*xml).child = ::core::ptr::null_mut::<_xdebug_xml_node>();
-    (*xml).attribute = ::core::ptr::null_mut::<_xdebug_xml_attribute>();
-    (*xml).next = ::core::ptr::null_mut::<_xdebug_xml_node>();
-    (*xml).free_tag = free_tag;
+    php_zend_helpers::ptr_mut_c(xml).tag = tag as *mut ::core::ffi::c_char;
+    php_zend_helpers::ptr_mut_c(xml).text = ::core::ptr::null_mut::<_xdebug_xml_text_node>();
+    php_zend_helpers::ptr_mut_c(xml).child = ::core::ptr::null_mut::<_xdebug_xml_node>();
+    php_zend_helpers::ptr_mut_c(xml).attribute = ::core::ptr::null_mut::<_xdebug_xml_attribute>();
+    php_zend_helpers::ptr_mut_c(xml).next = ::core::ptr::null_mut::<_xdebug_xml_node>();
+    php_zend_helpers::ptr_mut_c(xml).free_tag = free_tag;
     return xml;
     }
 }
@@ -251,23 +251,23 @@ pub extern "C" fn xdebug_xml_add_text_ex(
     mut free_text: ::core::ffi::c_int,
     mut encode: ::core::ffi::c_int,
 ) {
-    unsafe {
-    let mut node: *mut xdebug_xml_text_node = malloc(
+    {
+    let mut node: *mut xdebug_xml_text_node = php_zend_helpers::c_malloc(
         ::core::mem::size_of::<xdebug_xml_text_node>() as size_t,
     ) as *mut xdebug_xml_text_node;
-    (*node).free_value = free_text;
-    (*node).encode = encode;
-    if php_zend_type_core::ptr_is_present((*xml).text.is_null()) {
-        xdebug_xml_text_node_dtor((*xml).text as *mut xdebug_xml_text_node);
+    php_zend_helpers::ptr_mut_c(node).free_value = free_text;
+    php_zend_helpers::ptr_mut_c(node).encode = encode;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xml).text.is_null()) {
+        xdebug_xml_text_node_dtor(php_zend_helpers::ptr_mut_c(xml).text as *mut xdebug_xml_text_node);
     }
-    (*node).text = text;
-    (*node).text_len = length;
-    (*xml).text = node as *mut _xdebug_xml_text_node;
+    php_zend_helpers::ptr_mut_c(node).text = text;
+    php_zend_helpers::ptr_mut_c(node).text_len = length;
+    php_zend_helpers::ptr_mut_c(xml).text = node as *mut _xdebug_xml_text_node;
     if php_zend_type_core::value_is_zero(encode)
-        && !strstr((*node).text, b"]]>\0" as *const u8 as *const ::core::ffi::c_char)
+        && !php_zend_helpers::c_strstr(php_zend_helpers::ptr_mut_c(node).text, b"]]>\0" as *const u8 as *const ::core::ffi::c_char)
             .is_null()
     {
-        (*node).encode = 1 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut_c(node).encode = 1 as ::core::ffi::c_int;
     }
     }
 }
@@ -285,23 +285,23 @@ fn xdebug_xml_attribute_dtor(mut attr: *mut xdebug_xml_attribute) {
 }
 #[no_mangle]
 pub extern "C" fn xdebug_xml_node_dtor(mut xml: *mut xdebug_xml_node) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*xml).next.is_null()) {
-        xdebug_xml_node_dtor((*xml).next as *mut xdebug_xml_node);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xml).next.is_null()) {
+        xdebug_xml_node_dtor(php_zend_helpers::ptr_mut_c(xml).next as *mut xdebug_xml_node);
     }
-    if php_zend_type_core::ptr_is_present((*xml).child.is_null()) {
-        xdebug_xml_node_dtor((*xml).child as *mut xdebug_xml_node);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xml).child.is_null()) {
+        xdebug_xml_node_dtor(php_zend_helpers::ptr_mut_c(xml).child as *mut xdebug_xml_node);
     }
-    if php_zend_type_core::ptr_is_present((*xml).attribute.is_null()) {
-        xdebug_xml_attribute_dtor((*xml).attribute as *mut xdebug_xml_attribute);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xml).attribute.is_null()) {
+        xdebug_xml_attribute_dtor(php_zend_helpers::ptr_mut_c(xml).attribute as *mut xdebug_xml_attribute);
     }
-    if php_zend_type_core::value_is_nonzero((*xml).free_tag) {
-        free((*xml).tag as *mut ::core::ffi::c_void);
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(xml).free_tag) {
+        php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(xml).tag as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*xml).text.is_null()) {
-        xdebug_xml_text_node_dtor((*xml).text as *mut xdebug_xml_text_node);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(xml).text.is_null()) {
+        xdebug_xml_text_node_dtor(php_zend_helpers::ptr_mut_c(xml).text as *mut xdebug_xml_text_node);
     }
-    free(xml as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(xml as *mut ::core::ffi::c_void);
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

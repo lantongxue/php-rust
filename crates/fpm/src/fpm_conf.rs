@@ -3150,16 +3150,16 @@ fn fpm_conf_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    free((*fpm_global_config.as_ptr()).pid_file as *mut ::core::ffi::c_void);
-    free((*fpm_global_config.as_ptr()).error_log as *mut ::core::ffi::c_void);
-    free((*fpm_global_config.as_ptr()).events_mechanism as *mut ::core::ffi::c_void);
-    (*fpm_global_config.as_ptr()).pid_file = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*fpm_global_config.as_ptr()).error_log = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*fpm_global_config.as_ptr()).log_limit = ZLOG_DEFAULT_LIMIT;
-    free((*fpm_global_config.as_ptr()).syslog_ident as *mut ::core::ffi::c_void);
-    (*fpm_global_config.as_ptr()).syslog_ident = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    free((*fpm_globals.as_ptr()).config as *mut ::core::ffi::c_void);
+    {
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).pid_file as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).error_log as *mut ::core::ffi::c_void);
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).events_mechanism as *mut ::core::ffi::c_void);
+    php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).pid_file = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).error_log = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).log_limit = ZLOG_DEFAULT_LIMIT;
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).syslog_ident as *mut ::core::ffi::c_void);
+    php_zend_helpers::ptr_mut_c(fpm_global_config.as_ptr()).syslog_ident = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::c_free(php_zend_helpers::ptr_mut_c(fpm_globals.as_ptr()).config as *mut ::core::ffi::c_void);
     }
 }
 fn fpm_conf_ini_parser_include(
