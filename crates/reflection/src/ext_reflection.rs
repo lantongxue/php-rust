@@ -11465,11 +11465,11 @@ fn _addproperty(
     mut ht: *mut HashTable,
     mut filter: ::core::ffi::c_long,
 ) {
-    unsafe {
-    if php_zend_type_core::flags_any_set((*pptr).flags, ZEND_ACC_PRIVATE as uint32_t) && (*pptr).ce != ce {
+    {
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(pptr).flags, ZEND_ACC_PRIVATE as uint32_t) && php_zend_helpers::ptr_mut_c(pptr).ce != ce {
         return;
     }
-    if (*pptr).flags as ::core::ffi::c_long & filter != 0 {
+    if php_zend_helpers::ptr_mut_c(pptr).flags as ::core::ffi::c_long & filter != 0 {
         let mut property: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },

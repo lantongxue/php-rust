@@ -12409,7 +12409,7 @@ static class_SessionHandler_methods: php_zend_helpers::SyncStatic<[zend_function
         },
     ]);
 fn register_session_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"PHP_SESSION_DISABLED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)

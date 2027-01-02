@@ -632,16 +632,16 @@ pub fn ps_open_files(
 pub fn ps_close_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
-    unsafe {
-    let mut data: *mut ps_files = *mod_data as *mut ps_files;
+    {
+    let mut data: *mut ps_files = php_zend_helpers::ptr_read(mod_data) as *mut ps_files;
     ps_files_close(data);
-    if php_zend_type_core::ptr_is_present((*data).last_key.is_null()) {
-        zend_string_release_ex((*data).last_key as *mut zend_string, false_0 != 0);
-        (*data).last_key = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(data).last_key.is_null()) {
+        zend_string_release_ex(php_zend_helpers::ptr_mut_c(data).last_key as *mut zend_string, false_0 != 0);
+        php_zend_helpers::ptr_mut_c(data).last_key = ::core::ptr::null_mut::<zend_string>();
     }
-    zend_string_release_ex((*data).basedir as *mut zend_string, false_0 != 0);
+    zend_string_release_ex(php_zend_helpers::ptr_mut_c(data).basedir as *mut zend_string, false_0 != 0);
     _efree(data as *mut ::core::ffi::c_void);
-    *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
+    php_zend_helpers::ptr_write_c(mod_data, ::core::ptr::null_mut::<::core::ffi::c_void>());
     return SUCCESS;
     }
 }

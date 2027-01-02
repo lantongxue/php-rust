@@ -137,18 +137,18 @@ fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
 /// `sapi_update_response_code` (main/SAPI.c:590): no-op if the code did
 /// not change; else free the status line and set the new code.
 fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
-    unsafe {
+    {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
-    if (*sg).sapi_headers.http_response_code == ncode {
+    if php_zend_helpers::ptr_mut_c(sg).sapi_headers.http_response_code == ncode {
         return;
     }
-    if crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null()) {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(sg).sapi_headers.http_status_line.is_null()) {
         crate::zend_alloc::_efree(
-            (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut_c(sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
         );
-        (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
+        php_zend_helpers::ptr_mut_c(sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
     }
-    (*sg).sapi_headers.http_response_code = ncode;
+    php_zend_helpers::ptr_mut_c(sg).sapi_headers.http_response_code = ncode;
     }
 }
 
@@ -374,13 +374,13 @@ pub extern "C" fn sapi_add_header_ex(
     duplicate: bool,
     replace: bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     // Faithful port of main/SAPI.c sapi_add_header_ex (SAPI.c:644-659),
     // landed in round 488 for ext/zlib's ob_gzhandler (it sends the
     // Content-Encoding header through here; the generated abort-stub
     // killed every output-compression test).
     let mut ctr: crate::ext_standard_head::sapi_header_line =
-        std::mem::zeroed();
+        php_zend_helpers::zeroed();
     ctr.line = header_line;
     ctr.line_len = header_line_len;
     let r = sapi_header_op(
