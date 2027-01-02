@@ -470,14 +470,8 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_token_clean;
 
-#[inline]
-fn lxb_html_tokenizer_status_set(tkz: &mut lxb_html_tokenizer_t, mut status: lxb_status_t) {
-    tkz.status = status;
-}
-#[inline]
-fn lxb_html_tokenizer_tags(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_hash_t {
-    return tkz.tags;
-}
+
+
 #[inline]
 fn lxb_html_tokenizer_callback_token_done_set(
     tkz: &mut lxb_html_tokenizer_t,
@@ -487,10 +481,7 @@ fn lxb_html_tokenizer_callback_token_done_set(
     (*tkz).callback_token_done = php_zend_helpers::transmute_const(call_func);
     (*tkz).callback_token_ctx = (ctx as *mut ::core::ffi::c_void);
 }
-#[inline]
-fn lxb_html_tokenizer_callback_token_done_ctx(tkz: &lxb_html_tokenizer_t) -> *mut ::core::ffi::c_void {
-    return tkz.callback_token_ctx;
-}
+
 #[inline]
 fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
     tkz.state = php_zend_helpers::transmute_const(state);
@@ -507,25 +498,8 @@ fn lxb_html_tokenizer_tree(tkz: &lxb_html_tokenizer_t) -> *mut lxb_html_tree_t {
 fn lxb_html_tokenizer_tree_set(tkz: &mut lxb_html_tokenizer_t, mut tree: *mut lxb_html_tree_t) {
     tkz.tree = tree;
 }
-#[inline]
-fn lxb_html_tokenizer_mraw(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_mraw_t {
-    return tkz.mraw;
-}
-#[inline]
-fn lxb_html_tokenizer_input_validation_set(
-    tkz: &mut lxb_html_tokenizer_t,
-    mut enabled: bool,
-) {
-    if enabled {
-        (*tkz).opt
-            |= LXB_HTML_TOKENIZER_OPT_VALIDATE_INPUT as ::core::ffi::c_int
-                as lxb_html_tokenizer_opt_t;
-    } else {
-        (*tkz).opt
-            &= !(LXB_HTML_TOKENIZER_OPT_VALIDATE_INPUT as ::core::ffi::c_int)
-                as lxb_html_tokenizer_opt_t;
-    };
-}
+
+
 #[inline]
 fn lxb_html_tokenizer_keep_duplicate_set(
     tkz: &mut lxb_html_tokenizer_t,

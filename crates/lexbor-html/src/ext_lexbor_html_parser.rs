@@ -523,14 +523,8 @@ fn lxb_html_tree_end(mut tree: *mut lxb_html_tree_t) -> lxb_status_t {
     return lxb_html_tokenizer_end((*tree).tkz_ref);
     }
 }
-#[inline]
-fn lxb_html_tree_scripting(tree: &lxb_html_tree_t) -> bool {
-    return tree.scripting;
-}
-#[inline]
-fn lxb_html_tree_scripting_set(tree: &mut lxb_html_tree_t, mut scripting: bool) {
-    tree.scripting = scripting;
-}
+
+
 #[inline]
 fn lxb_html_tree_attach_document(tree: &mut lxb_html_tree_t, mut doc: *mut lxb_html_document_t) {
     tree.document = doc;
@@ -543,10 +537,7 @@ fn lxb_html_parser_tokenizer(parser: &lxb_html_parser_t) -> *mut lxb_html_tokeni
 fn lxb_html_parser_tree(parser: &lxb_html_parser_t) -> *mut lxb_html_tree_t {
     return parser.tree;
 }
-#[inline]
-fn lxb_html_parser_status(parser: &lxb_html_parser_t) -> lxb_status_t {
-    return parser.status;
-}
+
 #[inline]
 fn lxb_html_parser_state(
     parser: &mut lxb_html_parser_t,

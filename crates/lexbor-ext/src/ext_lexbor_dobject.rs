@@ -62,10 +62,7 @@ fn lexbor_mem_align(mut size: size_t) -> size_t {
 }
 use php_lexbor_helpers::lexbor_array_length;
 
-#[inline]
-fn lexbor_dobject_allocated(dobject: &lexbor_dobject_t) -> size_t {
-    return dobject.allocated;
-}
+
 
 pub fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
     unsafe {

@@ -230,18 +230,7 @@ fn read_32bit_header(
     *tzf = (*tzf).offset(::core::mem::size_of::<[uint32_t; 6]>() as usize as isize);
     }
 }
-fn detect_slim_file(tz: &mut timelib_tzinfo) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_zero((*tz)._bit32.ttisgmtcnt)
-        && php_zend_type_core::value_is_zero((*tz)._bit32.ttisstdcnt)
-        && php_zend_type_core::value_is_zero((*tz)._bit32.leapcnt)
-        && php_zend_type_core::value_is_zero((*tz)._bit32.timecnt)
-        && php_zend_type_core::value_is_one((*tz)._bit32.typecnt)
-        && php_zend_type_core::value_is_one((*tz)._bit32.charcnt)
-    {
-        return 1 as ::core::ffi::c_int;
-    }
-    return 0 as ::core::ffi::c_int;
-}
+
 fn read_64bit_transitions(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,

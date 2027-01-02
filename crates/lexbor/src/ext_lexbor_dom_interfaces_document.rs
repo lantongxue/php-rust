@@ -393,18 +393,9 @@ fn lxb_dom_document_destroy_struct(
 use php_lexbor_helpers::lxb_dom_document_create_text;
 
 
-#[inline]
-fn lxb_dom_document_element(document: &lxb_dom_document_t) -> *mut lxb_dom_element_t {
-    return document.element;
-}
-#[inline]
-fn lxb_dom_document_scripting(document: &lxb_dom_document_t) -> bool {
-    return document.scripting;
-}
-#[inline]
-fn lxb_dom_document_scripting_set(document: &mut lxb_dom_document_t, mut scripting: bool) {
-    document.scripting = scripting;
-}
+
+
+
 static lxb_dom_document_node_cbs: php_zend_helpers::SyncStatic<lxb_dom_document_node_cb_t> = php_zend_helpers::SyncStatic(lxb_dom_document_node_cb_t {
     insert: None,
     remove: None,

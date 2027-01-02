@@ -29,20 +29,11 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: size_t = size_t::MAX;
 use php_lexbor_helpers::lexbor_mraw_data_size;
 
-#[inline]
-fn lexbor_str_data(str: &lexbor_str_t) -> *mut lxb_char_t {
-    return str.data;
-}
-#[inline]
-fn lexbor_str_length(str: &lexbor_str_t) -> size_t {
-    return str.length;
-}
+
+
 use php_lexbor_helpers::lexbor_str_size;
 
-#[inline]
-fn lexbor_str_data_set(str: &mut lexbor_str_t, mut data: *mut lxb_char_t) {
-    str.data = data;
-}
+
 
 pub static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"\xEF\xBF\xBD\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
 pub static lexbor_str_res_map_num: [lxb_char_t; 256] = [

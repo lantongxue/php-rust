@@ -4760,10 +4760,7 @@ pub const PHP_ROUND_CEILING: ::core::ffi::c_int = 5;
 pub const PHP_ROUND_FLOOR: ::core::ffi::c_int = 6;
 pub const PHP_ROUND_TOWARD_ZERO: ::core::ffi::c_int = 7;
 pub const PHP_ROUND_AWAY_FROM_ZERO: ::core::ffi::c_int = 8;
-#[inline(always)]
-fn zend_ulong_nlz(mut num: zend_ulong) -> ::core::ffi::c_int {
-    return num.leading_zeros() as i32;
-}
+
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

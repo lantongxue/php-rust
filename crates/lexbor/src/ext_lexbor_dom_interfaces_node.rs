@@ -557,34 +557,13 @@ fn lxb_dom_collection_append(
     return lexbor_array_push(&raw mut (*col).array, value);
     }
 }
-#[inline]
-fn lxb_dom_node_tag_id(node: &mut lxb_dom_node_t) -> lxb_tag_id_t {
-    return (*node).local_name as lxb_tag_id_t;
-}
-#[inline]
-fn lxb_dom_node_next(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
-    return node.next;
-}
-#[inline]
-fn lxb_dom_node_prev(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
-    return node.prev;
-}
-#[inline]
-fn lxb_dom_node_parent(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
-    return node.parent;
-}
-#[inline]
-fn lxb_dom_node_first_child(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
-    return node.first_child;
-}
-#[inline]
-fn lxb_dom_node_last_child(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
-    return node.last_child;
-}
-#[inline]
-fn lxb_dom_node_type(node: &lxb_dom_node_t) -> lxb_dom_node_type_t {
-    return node.type_0;
-}
+
+
+
+
+
+
+
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
 fn lexbor_hash_entry_str(

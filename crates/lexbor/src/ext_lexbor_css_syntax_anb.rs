@@ -276,14 +276,7 @@ fn lxb_css_parser_buffer_set(
 
 
 
-fn lxb_css_syntax_anb_end(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut failed: bool,
-) -> lxb_status_t {
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 
 pub fn lxb_css_syntax_anb_handler(
     mut parser: *mut lxb_css_parser_t,

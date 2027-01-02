@@ -468,14 +468,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline]
-fn lxb_html_document_head_element(document: &lxb_html_document_t) -> *mut lxb_html_head_element_t {
-    return document.head;
-}
-#[inline]
-fn lxb_html_document_body_element(document: &lxb_html_document_t) -> *mut lxb_html_body_element_t {
-    return document.body;
-}
+
+
 #[inline]
 fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
@@ -502,14 +496,8 @@ fn lxb_html_document_mraw(
     return php_zend_helpers::ptr_mut((document as *mut lxb_dom_document_t)).mraw;
     }
 
-#[inline]
-fn lxb_html_document_opt_set(document: &mut lxb_html_document_t, mut opt: lxb_html_document_opt_t) {
-    document.opt = opt;
-}
-#[inline]
-fn lxb_html_document_opt(document: &lxb_html_document_t) -> lxb_html_document_opt_t {
-    return document.opt;
-}
+
+
 
 
 

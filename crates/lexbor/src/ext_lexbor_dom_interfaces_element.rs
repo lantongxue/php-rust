@@ -506,46 +506,14 @@ use php_lexbor_helpers::lxb_dom_attr_value;
 
 
 
-#[inline]
-fn lxb_dom_element_is_custom(
-    element: &mut lxb_dom_element_t,
-) -> bool {
-    return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
-            as ::core::ffi::c_uint != 0;
-}
-#[inline]
-fn lxb_dom_element_custom_is_defined(
-    element: &mut lxb_dom_element_t,
-) -> bool {
-    return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
-            as ::core::ffi::c_uint != 0
-        || (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_UNCUSTOMIZED as ::core::ffi::c_int
-                as ::core::ffi::c_uint != 0;
-}
-#[inline]
-fn lxb_dom_element_first_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
-    return element.first_attr;
-}
-#[inline]
-fn lxb_dom_element_next_attribute(attr: &lxb_dom_attr_t) -> *mut lxb_dom_attr_t {
-    return attr.next;
-}
-#[inline]
-fn lxb_dom_element_prev_attribute(attr: &lxb_dom_attr_t) -> *mut lxb_dom_attr_t {
-    return attr.prev;
-}
-#[inline]
-fn lxb_dom_element_last_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
-    return element.last_attr;
-}
-#[inline]
-fn lxb_dom_element_id_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
-    return element.attr_id;
-}
-#[inline]
-fn lxb_dom_element_class_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
-    return element.attr_class;
-}
+
+
+
+
+
+
+
+
 #[no_mangle]
 pub extern "C" fn lxb_dom_element_interface_create(
     mut document: *mut lxb_dom_document_t,

@@ -34,10 +34,7 @@ use php_zend_helpers::sys::{memmove, memset};
 
 use php_lexbor_helpers::lexbor_array_length;
 
-#[inline]
-fn lexbor_array_size(array: &lexbor_array_t) -> size_t {
-    return array.size;
-}
+
 pub fn lexbor_array_create() -> *mut lexbor_array_t {
     unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_array_t>() as size_t)

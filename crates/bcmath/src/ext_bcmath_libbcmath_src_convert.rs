@@ -282,14 +282,7 @@ static LUT: [::core::ffi::c_uchar; 100] = [
     (9 as ::core::ffi::c_int | (9 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
         as ::core::ffi::c_uchar,
 ];
-#[inline]
-fn bc_expand_lut(
-    mut c: ::core::ffi::c_uchar,
-) -> ::core::ffi::c_ushort {
-    return (c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int
-        | (c as ::core::ffi::c_int & 0xf0 as ::core::ffi::c_int)
-            << 4 as ::core::ffi::c_int) as ::core::ffi::c_ushort;
-}
+
 #[no_mangle]
 pub extern "C" fn bc_write_bcd_representation(
     mut value: uint32_t,

@@ -77,12 +77,7 @@ fn lxb_html_encoding_meta_entry(
         as *mut lxb_html_encoding_entry_t;
     }
 
-#[inline]
-fn lxb_html_encoding_meta_result(
-    em: &mut lxb_html_encoding_t,
-) -> *mut lexbor_array_obj_t {
-    return &raw mut (*em).result;
-}
+
 
 #[inline]
 fn lxb_html_encoding_skip_spaces(

@@ -2257,12 +2257,7 @@ fn php_output_handler_default_func(
     php_output_context_pass(output_context);
     return SUCCESS;
     }
-fn php_output_handler_devnull_func(
-    mut handler_context: *mut *mut ::core::ffi::c_void,
-    mut output_context: *mut php_output_context,
-) -> zend_result {
-    return SUCCESS;
-}
+
 pub fn zif_ob_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

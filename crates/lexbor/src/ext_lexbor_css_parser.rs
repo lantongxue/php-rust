@@ -244,26 +244,11 @@ fn lxb_css_syntax_tokenizer_buffer_set(
     (*tkz).in_p = (data as *const lxb_char_t);
     (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
-#[inline]
-fn lxb_css_parser_status(parser: &lxb_css_parser_t) -> lxb_status_t {
-    return parser.status;
-}
-#[inline]
-fn lxb_css_parser_memory(parser: &lxb_css_parser_t) -> *mut lxb_css_memory_t {
-    return parser.memory;
-}
-#[inline]
-fn lxb_css_parser_memory_set(parser: &mut lxb_css_parser_t, mut memory: *mut lxb_css_memory_t) {
-    parser.memory = memory;
-}
-#[inline]
-fn lxb_css_parser_selectors(parser: &lxb_css_parser_t) -> *mut lxb_css_selectors_t {
-    return parser.selectors;
-}
-#[inline]
-fn lxb_css_parser_selectors_set(parser: &mut lxb_css_parser_t, mut selectors: *mut lxb_css_selectors_t) {
-    parser.selectors = selectors;
-}
+
+
+
+
+
 #[inline]
 fn lxb_css_parser_is_running(
     parser: &mut lxb_css_parser_t,
@@ -271,13 +256,7 @@ fn lxb_css_parser_is_running(
     return (*parser).stage as ::core::ffi::c_uint
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-#[inline]
-fn lxb_css_parser_status_is_unexpected_data(
-    parser: &mut lxb_css_parser_t,
-) -> bool {
-    return (*parser).status
-        == LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
-}
+
 #[inline]
 fn lxb_css_parser_failed_set(
     mut parser: *mut lxb_css_parser_t,
@@ -372,27 +351,15 @@ fn lxb_css_parser_states_set_back(
     return true_0 != 0;
     }
 }
-#[inline]
-fn lxb_css_parser_states_clean(parser: &mut lxb_css_parser_t) {
-    (*parser).states = (*parser).states_begin;
-}
+
 #[inline]
 fn lxb_css_parser_states_current(parser: &lxb_css_parser_t) -> *mut lxb_css_parser_state_t {
     return parser.states;
 }
 
-#[inline]
-fn lxb_css_parser_states_up(parser: &mut lxb_css_parser_t) {
-    (*parser).states = (*parser).states.wrapping_offset(1);
-}
-#[inline]
-fn lxb_css_parser_states_down(parser: &mut lxb_css_parser_t) {
-    (*parser).states = (*parser).states.wrapping_offset(-1);
-}
-#[inline]
-fn lxb_css_parser_log(parser: &lxb_css_parser_t) -> *mut lxb_css_log_t {
-    return parser.log;
-}
+
+
+
 #[inline]
 fn lxb_css_parser_token_end(
     parser: &mut lxb_css_parser_t,

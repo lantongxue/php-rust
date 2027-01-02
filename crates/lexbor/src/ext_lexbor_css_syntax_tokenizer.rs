@@ -177,10 +177,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-fn lxb_css_syntax_tokenizer_status(tkz: &lxb_css_syntax_tokenizer_t) -> lxb_status_t {
-    return tkz.status;
-}
+
 static lxb_css_syntax_state_res_map: php_zend_helpers::SyncStatic<[lxb_css_syntax_tokenizer_state_f; 256]> = php_zend_helpers::SyncStatic({
     [
         Some(

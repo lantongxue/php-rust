@@ -250,10 +250,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[inline]
-fn lexbor_hash_mraw(hash: &lexbor_hash_t) -> *mut lexbor_mraw_t {
-    return hash.mraw;
-}
+
 use php_lexbor_helpers::decl::{lexbor_hash_insert, lexbor_hash_search, lexbor_shs_entry_get_lower_static, lexbor_shs_entry_get_static};
 use php_lexbor_helpers::lexbor_hash_entry_str;
 

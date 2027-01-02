@@ -240,16 +240,8 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 
 
 
-#[inline]
-fn lxb_css_syntax_token_type_name(
-    token: &lxb_css_syntax_token_t,
-) -> *const lxb_char_t {
-    return lxb_css_syntax_token_type_name_by_id((*token).type_0);
-}
-#[inline]
-fn lxb_css_syntax_token_type(token: &lxb_css_syntax_token_t) -> lxb_css_syntax_token_type_t {
-    return token.type_0;
-}
+
+
 
 #[no_mangle]
 pub extern "C" fn lxb_css_syntax_token(
@@ -384,124 +376,7 @@ pub fn lxb_css_syntax_token_string_free(
     }
     }
 }
-pub fn lxb_css_syntax_token_type_name_by_id(
-    mut type_0: lxb_css_syntax_token_type_t,
-) -> *const lxb_char_t {
-    match type_0 as ::core::ffi::c_uint {
-        1 => {
-            return b"ident\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        2 => {
-            return b"function\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        3 => {
-            return b"at-keyword\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        4 => {
-            return b"hash\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        5 => {
-            return b"string\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        6 => {
-            return b"bad-string\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        7 => {
-            return b"url\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
-        }
-        8 => {
-            return b"bad-url\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        12 => {
-            return b"delim\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        13 => {
-            return b"unicode-range\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        14 => {
-            return b"number\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        15 => {
-            return b"percentage\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        11 => {
-            return b"dimension\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        10 => {
-            return b"whitespace\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        16 => {
-            return b"CDO\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
-        }
-        17 => {
-            return b"CDC\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
-        }
-        18 => {
-            return b"colon\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        19 => {
-            return b"semicolon\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        20 => {
-            return b"comma\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        21 => {
-            return b"left-square-bracket\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        22 => {
-            return b"right-square-bracket\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        23 => {
-            return b"left-parenthesis\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        24 => {
-            return b"right-parenthesis\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        25 => {
-            return b"left-curly-bracket\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        26 => {
-            return b"right-curly-bracket\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        9 => {
-            return b"comment\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        27 => {
-            return b"end-of-file\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-        28 => {
-            return b"end\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
-        }
-        _ => {
-            return b"undefined\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut lxb_char_t;
-        }
-    };
-}
+
 
 pub fn lxb_css_syntax_token_serialize(
     mut token: *const lxb_css_syntax_token_t,

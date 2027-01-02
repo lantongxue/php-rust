@@ -374,15 +374,7 @@ use php_zend_helpers::zend_hash_find_ptr;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 static registered_zend_ini_directives: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
-#[inline]
-fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int == ' ' as i32
-        || c as ::core::ffi::c_int == '\t' as i32
-        || c as ::core::ffi::c_int == '\n' as i32
-        || c as ::core::ffi::c_int == '\r' as i32
-        || c as ::core::ffi::c_int == '\u{b}' as i32
-        || c as ::core::ffi::c_int == '\u{c}' as i32;
-}
+
 fn zend_remove_ini_entries(
     mut el: *mut zval,
     mut arg: *mut ::core::ffi::c_void,

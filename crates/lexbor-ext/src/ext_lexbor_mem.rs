@@ -39,10 +39,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SIZE_MAX: size_t = size_t::MAX;
 
 
-#[inline]
-fn lexbor_mem_chunk_length(mem: &lexbor_mem_t) -> size_t {
-    return mem.chunk_length;
-}
+
 use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_malloc};
 use php_lexbor_helpers::lexbor_mem_align;
 use php_zend_helpers::sys::{memset};

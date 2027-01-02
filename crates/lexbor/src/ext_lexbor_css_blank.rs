@@ -332,14 +332,7 @@ fn lxb_css_blank_list_rules_next(
     return lxb_css_parser_success(parser);
     }
 }
-fn lxb_css_blank_list_rules_end(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut failed: bool,
-) -> lxb_status_t {
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 fn lxb_css_blank_at_rule_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

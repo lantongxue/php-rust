@@ -37,14 +37,8 @@ use php_zend_helpers::sys::{memmove, memset};
 
 use php_lexbor_helpers::lexbor_array_obj_length;
 
-#[inline]
-fn lexbor_array_obj_size(array: &lexbor_array_obj_t) -> size_t {
-    return array.size;
-}
-#[inline]
-fn lexbor_array_obj_struct_size(array: &lexbor_array_obj_t) -> size_t {
-    return array.struct_size;
-}
+
+
 #[inline]
 fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,

@@ -152,20 +152,8 @@ fn lxb_encoding_encode_finish(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
-#[inline]
-fn lxb_encoding_encode_buf(encode: &lxb_encoding_encode_t) -> *mut lxb_char_t {
-    return encode.buffer_out;
-}
-#[inline]
-fn lxb_encoding_encode_buf_set(
-    encode: &mut lxb_encoding_encode_t,
-    buffer_out: &mut lxb_char_t,
-    mut buffer_length: size_t,
-) {
-    (*encode).buffer_out = (buffer_out as *mut lxb_char_t);
-    (*encode).buffer_length = buffer_length;
-    (*encode).buffer_used = 0 as size_t;
-}
+
+
 #[inline]
 fn lxb_encoding_encode_buf_used_set(encode: &mut lxb_encoding_encode_t, mut buffer_used: size_t) {
     encode.buffer_used = buffer_used;
@@ -260,20 +248,8 @@ fn lxb_encoding_decode_finish(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
-#[inline]
-fn lxb_encoding_decode_buf(decode: &lxb_encoding_decode_t) -> *mut lxb_codepoint_t {
-    return decode.buffer_out;
-}
-#[inline]
-fn lxb_encoding_decode_buf_set(
-    decode: &mut lxb_encoding_decode_t,
-    buffer_out: &mut lxb_codepoint_t,
-    mut buffer_length: size_t,
-) {
-    (*decode).buffer_out = (buffer_out as *mut lxb_codepoint_t);
-    (*decode).buffer_length = buffer_length;
-    (*decode).buffer_used = 0 as size_t;
-}
+
+
 #[inline]
 fn lxb_encoding_decode_buf_used_set(decode: &mut lxb_encoding_decode_t, mut buffer_used: size_t) {
     decode.buffer_used = buffer_used;
@@ -335,10 +311,7 @@ fn lxb_encoding_decode_init_single(
 
 
 
-#[inline]
-fn lxb_encoding_data_encoding(data: &lxb_encoding_data_t) -> lxb_encoding_t {
-    return data.encoding;
-}
+
 #[no_mangle]
 pub extern "C" fn lxb_encoding_data_by_pre_name(
     mut name: *const lxb_char_t,

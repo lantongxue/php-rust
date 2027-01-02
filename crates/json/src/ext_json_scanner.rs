@@ -265,9 +265,7 @@ fn php_json_scanner_copy_string(
     }
     }
 }
-fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
-    return crate::json_core::hex_to_int(code);
-}
+
 fn php_json_ucs2_to_int_ex(
     mut s: *mut php_json_scanner,
     mut size: ::core::ffi::c_int,
