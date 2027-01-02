@@ -37579,22 +37579,22 @@ fn zend_arena_release(
     arena_ptr: *mut *mut zend_arena,
     checkpoint: *mut c_void,
 ) {
-    unsafe {
-    let mut arena = *arena_ptr;
+    {
+    let mut arena = php_zend_helpers::ptr_read(arena_ptr);
 
-    while (checkpoint as usize) > ((*arena).end as usize)
+    while (checkpoint as usize) > (php_zend_helpers::ptr_mut_c(arena).end as usize)
         || (checkpoint as usize) <= (arena as usize)
     {
-        let prev = (*arena).prev;
+        let prev = php_zend_helpers::ptr_mut_c(arena).prev;
         _efree(arena as *mut c_void);
-        *arena_ptr = prev;
+        php_zend_helpers::ptr_write_c(arena_ptr, prev);
         arena = prev;
     }
     debug_assert!(
         (checkpoint as usize) > (arena as usize)
-            && (checkpoint as usize) <= ((*arena).end as usize)
+            && (checkpoint as usize) <= (php_zend_helpers::ptr_mut_c(arena).end as usize)
     );
-    (*arena).ptr = checkpoint as *mut c_char;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(arena).ptr, checkpoint as *mut c_char);
     }
 }
 
