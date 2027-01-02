@@ -1677,8 +1677,8 @@ fn set_proc_descriptor_to_pty(
 fn make_descriptor_cloexec(
     mut fd: php_file_descriptor_t,
 ) -> php_file_descriptor_t {
-    unsafe {
-    fcntl(fd as ::core::ffi::c_int, F_SETFD, FD_CLOEXEC);
+    {
+    php_zend_helpers::c_fcntl1(fd as ::core::ffi::c_int, F_SETFD, FD_CLOEXEC);
     return fd;
     }
 }

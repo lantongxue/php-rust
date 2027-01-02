@@ -676,6 +676,368 @@ pub fn c_dcngettext<P0, P1, P2>(p0: *const P0, p1: *const P1, p2: *const P2, p3:
 pub fn c_zend_alter_ini_entry<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int, p3: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext2::zend_alter_ini_entry(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2, p3) } }
 pub fn c_zend_verify_property_type<P0, P1>(p0: *const P0, p1: *const P1, p2: bool) -> bool { unsafe { sys_ext2::zend_verify_property_type(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
 
+
+/// Variadic wrappers round 224 + regenerated pruned wrappers.
+mod sys_var2 {
+    unsafe extern "C" {
+    pub fn curl_easy_setopt(h: *mut ::core::ffi::c_void, o: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
+    pub fn zend_argument_value_error(a: u32, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_value_error(f: *const ::core::ffi::c_char, ...);
+    pub fn zend_error_noreturn(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, ...) -> !;
+    pub fn zend_argument_type_error(a: u32, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_spprintf(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, ...) -> usize;
+    pub fn ap_php_snprintf(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    pub fn zend_argument_error(ce: *mut ::core::ffi::c_void, a: u32, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_type_error(f: *const ::core::ffi::c_char, ...);
+    pub fn zend_strpprintf(n: usize, f: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_void;
+    pub fn php_info_print_table_row(n: ::core::ffi::c_int, ...);
+    pub fn zend_class_implements(ce: *mut ::core::ffi::c_void, n: ::core::ffi::c_int, ...);
+    pub fn xdebug_str_add_fmt(xs: *mut ::core::ffi::c_void, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_parse_method_parameters(n: u32, this_: *mut ::core::ffi::c_void, spec: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    pub fn zend_throw_exception_ex(ce: *mut ::core::ffi::c_void, code: i64, f: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_void;
+    pub fn zend_accel_error(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_error_unchecked(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_argument_count_error(f: *const ::core::ffi::c_char, ...);
+    pub fn file_printf(ms: *mut ::core::ffi::c_void, f: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    pub fn php_stream_wrapper_log_error(w: *const ::core::ffi::c_void, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_error_at(l: ::core::ffi::c_int, file: *mut ::core::ffi::c_void, line: u32, f: *const ::core::ffi::c_char, ...);
+    pub fn fcntl(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
+    pub fn open(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
+    pub fn sscanf(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    pub fn ioctl(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, ...) -> ::core::ffi::c_int;
+    pub fn file_error(ms: *mut ::core::ffi::c_void, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    pub fn file_magwarn(ms: *mut ::core::ffi::c_void, f: *const ::core::ffi::c_char, ...);
+    pub fn file_magerror(ms: *mut ::core::ffi::c_void, f: *const ::core::ffi::c_char, ...);
+    pub fn php_info_print_table_header(n: ::core::ffi::c_int, ...);
+    pub fn zend_strpprintf_unchecked(n: usize, f: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_void;
+    pub fn sqlite3_mprintf(f: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
+    pub fn syslog(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, ...);
+    pub fn zend_undefined_method(ce: *const ::core::ffi::c_void, m: *const ::core::ffi::c_void);
+    pub fn __errno_location() -> *mut ::core::ffi::c_int;
+    pub fn __ctype_b_loc() -> *mut *const u16;
+    pub fn atoi(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    pub fn atol(s: *const ::core::ffi::c_char) -> ::core::ffi::c_long;
+    pub fn strrchr(s: *const ::core::ffi::c_char, c: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn read(fd: ::core::ffi::c_int, b: *mut ::core::ffi::c_void, n: usize) -> isize;
+    pub fn write(fd: ::core::ffi::c_int, b: *const ::core::ffi::c_void, n: usize) -> isize;
+    pub fn fopen(p: *const ::core::ffi::c_char, m: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_void;
+    pub fn strtok_r(s: *mut ::core::ffi::c_char, d: *const ::core::ffi::c_char, save: *mut *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn strlcpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char, n: usize) -> usize;
+    pub fn siglongjmp(env: *mut ::core::ffi::c_void, v: ::core::ffi::c_int) -> !;
+    pub fn __sigsetjmp(env: *mut ::core::ffi::c_void, save: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn xmlAddChild(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlNewDocNode(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void, p3: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlStrdup(p0: *mut ::core::ffi::c_void) -> *mut u8;
+    pub fn xmlDocGetRootElement(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlValidateName(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlStrlen(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlFreeDoc(p0: *mut ::core::ffi::c_void);
+    pub fn xmlSearchNs(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlNewNs(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn MagickRelinquishMemory(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQresultStatus(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQexec(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQstatus(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQgetResult(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQfreemem(p0: *mut ::core::ffi::c_void);
+    pub fn EVP_PKEY_free(p0: *mut ::core::ffi::c_void);
+    pub fn BIO_free(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn X509_free(p0: *mut ::core::ffi::c_void);
+    pub fn randombytes_buf(b: *mut ::core::ffi::c_void, n: usize);
+    pub fn ldap_err2string(e: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    }
+}
+pub fn c_zend_argument_value_error1<T0>(a: u32, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_argument_value_error(a, f, a0) } }
+pub fn c_zend_argument_value_error2<T0, T1>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1) } }
+pub fn c_zend_argument_value_error3<T0, T1, T2>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1, a2) } }
+pub fn c_zend_argument_value_error4<T0, T1, T2, T3>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1, a2, a3) } }
+pub fn c_zend_argument_value_error5<T0, T1, T2, T3, T4>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_argument_value_error6<T0, T1, T2, T3, T4, T5>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_argument_value_error7<T0, T1, T2, T3, T4, T5, T6>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_argument_value_error8<T0, T1, T2, T3, T4, T5, T6, T7>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_argument_value_error(a, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_value_error1<T0>(f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_value_error(f, a0) } }
+pub fn c_zend_value_error2<T0, T1>(f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_value_error(f, a0, a1) } }
+pub fn c_zend_value_error3<T0, T1, T2>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_value_error(f, a0, a1, a2) } }
+pub fn c_zend_value_error4<T0, T1, T2, T3>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_value_error(f, a0, a1, a2, a3) } }
+pub fn c_zend_value_error5<T0, T1, T2, T3, T4>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_value_error(f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_value_error6<T0, T1, T2, T3, T4, T5>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_value_error(f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_value_error7<T0, T1, T2, T3, T4, T5, T6>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_value_error(f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_value_error8<T0, T1, T2, T3, T4, T5, T6, T7>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_value_error(f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_error_noreturn3<T0, T1, T2>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ! { unsafe { sys_var2::zend_error_noreturn(l, f, a0, a1, a2) } }
+pub fn c_zend_error_noreturn6<T0, T1, T2, T3, T4, T5>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ! { unsafe { sys_var2::zend_error_noreturn(l, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_error_noreturn7<T0, T1, T2, T3, T4, T5, T6>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ! { unsafe { sys_var2::zend_error_noreturn(l, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_error_noreturn8<T0, T1, T2, T3, T4, T5, T6, T7>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ! { unsafe { sys_var2::zend_error_noreturn(l, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_argument_type_error0(a: u32, f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_argument_type_error(a, f) } }
+pub fn c_zend_argument_type_error1<T0>(a: u32, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_argument_type_error(a, f, a0) } }
+pub fn c_zend_argument_type_error2<T0, T1>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1) } }
+pub fn c_zend_argument_type_error3<T0, T1, T2>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1, a2) } }
+pub fn c_zend_argument_type_error4<T0, T1, T2, T3>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1, a2, a3) } }
+pub fn c_zend_argument_type_error5<T0, T1, T2, T3, T4>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_argument_type_error6<T0, T1, T2, T3, T4, T5>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_argument_type_error7<T0, T1, T2, T3, T4, T5, T6>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_argument_type_error8<T0, T1, T2, T3, T4, T5, T6, T7>(a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_argument_type_error(a, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_spprintf0(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f) } }
+pub fn c_zend_spprintf2<T0, T1>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f, a0, a1) } }
+pub fn c_zend_spprintf4<T0, T1, T2, T3>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f, a0, a1, a2, a3) } }
+pub fn c_zend_spprintf5<T0, T1, T2, T3, T4>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_spprintf6<T0, T1, T2, T3, T4, T5>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_spprintf7<T0, T1, T2, T3, T4, T5, T6>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_spprintf8<T0, T1, T2, T3, T4, T5, T6, T7>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> usize { unsafe { sys_var2::zend_spprintf(b, n, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_ap_php_snprintf0(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f) } }
+pub fn c_ap_php_snprintf3<T0, T1, T2>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f, a0, a1, a2) } }
+pub fn c_ap_php_snprintf4<T0, T1, T2, T3>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f, a0, a1, a2, a3) } }
+pub fn c_ap_php_snprintf5<T0, T1, T2, T3, T4>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f, a0, a1, a2, a3, a4) } }
+pub fn c_ap_php_snprintf6<T0, T1, T2, T3, T4, T5>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_ap_php_snprintf7<T0, T1, T2, T3, T4, T5, T6>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_ap_php_snprintf8<T0, T1, T2, T3, T4, T5, T6, T7>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::ap_php_snprintf(b, n, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_argument_error0<C>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f) } }
+pub fn c_zend_argument_error1<C, T0>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0) } }
+pub fn c_zend_argument_error2<C, T0, T1>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1) } }
+pub fn c_zend_argument_error3<C, T0, T1, T2>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1, a2) } }
+pub fn c_zend_argument_error4<C, T0, T1, T2, T3>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1, a2, a3) } }
+pub fn c_zend_argument_error5<C, T0, T1, T2, T3, T4>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_argument_error6<C, T0, T1, T2, T3, T4, T5>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_argument_error7<C, T0, T1, T2, T3, T4, T5, T6>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_argument_error8<C, T0, T1, T2, T3, T4, T5, T6, T7>(ce: *mut C, a: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_argument_error(ce as *mut ::core::ffi::c_void, a, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_type_error0(f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_type_error(f) } }
+pub fn c_zend_type_error2<T0, T1>(f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_type_error(f, a0, a1) } }
+pub fn c_zend_type_error5<T0, T1, T2, T3, T4>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_type_error(f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_type_error6<T0, T1, T2, T3, T4, T5>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_type_error(f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_type_error8<T0, T1, T2, T3, T4, T5, T6, T7>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_type_error(f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_strpprintf0<R>(n: usize, f: *const ::core::ffi::c_char) -> *mut R { unsafe { sys_var2::zend_strpprintf(n, f) as *mut R } }
+pub fn c_zend_strpprintf3<R, T0, T1, T2>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> *mut R { unsafe { sys_var2::zend_strpprintf(n, f, a0, a1, a2) as *mut R } }
+pub fn c_zend_strpprintf5<R, T0, T1, T2, T3, T4>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> *mut R { unsafe { sys_var2::zend_strpprintf(n, f, a0, a1, a2, a3, a4) as *mut R } }
+pub fn c_zend_strpprintf6<R, T0, T1, T2, T3, T4, T5>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> *mut R { unsafe { sys_var2::zend_strpprintf(n, f, a0, a1, a2, a3, a4, a5) as *mut R } }
+pub fn c_zend_strpprintf7<R, T0, T1, T2, T3, T4, T5, T6>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> *mut R { unsafe { sys_var2::zend_strpprintf(n, f, a0, a1, a2, a3, a4, a5, a6) as *mut R } }
+pub fn c_zend_strpprintf8<R, T0, T1, T2, T3, T4, T5, T6, T7>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> *mut R { unsafe { sys_var2::zend_strpprintf(n, f, a0, a1, a2, a3, a4, a5, a6, a7) as *mut R } }
+pub fn c_php_info_print_table_row0(n: ::core::ffi::c_int) { unsafe { sys_var2::php_info_print_table_row(n) } }
+pub fn c_php_info_print_table_row1<T0>(n: ::core::ffi::c_int, a0: T0) { unsafe { sys_var2::php_info_print_table_row(n, a0) } }
+pub fn c_php_info_print_table_row4<T0, T1, T2, T3>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::php_info_print_table_row(n, a0, a1, a2, a3) } }
+pub fn c_php_info_print_table_row5<T0, T1, T2, T3, T4>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::php_info_print_table_row(n, a0, a1, a2, a3, a4) } }
+pub fn c_php_info_print_table_row6<T0, T1, T2, T3, T4, T5>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::php_info_print_table_row(n, a0, a1, a2, a3, a4, a5) } }
+pub fn c_php_info_print_table_row7<T0, T1, T2, T3, T4, T5, T6>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::php_info_print_table_row(n, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_php_info_print_table_row8<T0, T1, T2, T3, T4, T5, T6, T7>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::php_info_print_table_row(n, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_class_implements0<C>(ce: *mut C, n: ::core::ffi::c_int) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n) } }
+pub fn c_zend_class_implements2<C, T0, T1>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1) } }
+pub fn c_zend_class_implements3<C, T0, T1, T2>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1, a2) } }
+pub fn c_zend_class_implements4<C, T0, T1, T2, T3>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1, a2, a3) } }
+pub fn c_zend_class_implements5<C, T0, T1, T2, T3, T4>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1, a2, a3, a4) } }
+pub fn c_zend_class_implements6<C, T0, T1, T2, T3, T4, T5>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_class_implements7<C, T0, T1, T2, T3, T4, T5, T6>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_class_implements8<C, T0, T1, T2, T3, T4, T5, T6, T7>(ce: *mut C, n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_class_implements(ce as *mut ::core::ffi::c_void, n, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_xdebug_str_add_fmt0<C>(xs: *mut C, f: *const ::core::ffi::c_char) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f) } }
+pub fn c_xdebug_str_add_fmt1<C, T0>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0) } }
+pub fn c_xdebug_str_add_fmt2<C, T0, T1>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1) } }
+pub fn c_xdebug_str_add_fmt3<C, T0, T1, T2>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1, a2) } }
+pub fn c_xdebug_str_add_fmt4<C, T0, T1, T2, T3>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1, a2, a3) } }
+pub fn c_xdebug_str_add_fmt5<C, T0, T1, T2, T3, T4>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4) } }
+pub fn c_xdebug_str_add_fmt6<C, T0, T1, T2, T3, T4, T5>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_xdebug_str_add_fmt7<C, T0, T1, T2, T3, T4, T5, T6>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_xdebug_str_add_fmt8<C, T0, T1, T2, T3, T4, T5, T6, T7>(xs: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::xdebug_str_add_fmt(xs as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_parse_method_parameters0<Z>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec) } }
+pub fn c_zend_parse_method_parameters1<Z, T0>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0) } }
+pub fn c_zend_parse_method_parameters3<Z, T0, T1, T2>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0, a1, a2) } }
+pub fn c_zend_parse_method_parameters4<Z, T0, T1, T2, T3>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0, a1, a2, a3) } }
+pub fn c_zend_parse_method_parameters5<Z, T0, T1, T2, T3, T4>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0, a1, a2, a3, a4) } }
+pub fn c_zend_parse_method_parameters6<Z, T0, T1, T2, T3, T4, T5>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_parse_method_parameters7<Z, T0, T1, T2, T3, T4, T5, T6>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_parse_method_parameters8<Z, T0, T1, T2, T3, T4, T5, T6, T7>(n: u32, this_: *mut Z, spec: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::zend_parse_method_parameters(n, this_ as *mut ::core::ffi::c_void, spec, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_throw_exception_ex0<C, R>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f) as *mut R } }
+pub fn c_zend_throw_exception_ex1<C, R, T0>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0) as *mut R } }
+pub fn c_zend_throw_exception_ex2<C, R, T0, T1>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1) as *mut R } }
+pub fn c_zend_throw_exception_ex3<C, R, T0, T1, T2>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1, a2) as *mut R } }
+pub fn c_zend_throw_exception_ex4<C, R, T0, T1, T2, T3>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1, a2, a3) as *mut R } }
+pub fn c_zend_throw_exception_ex5<C, R, T0, T1, T2, T3, T4>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1, a2, a3, a4) as *mut R } }
+pub fn c_zend_throw_exception_ex6<C, R, T0, T1, T2, T3, T4, T5>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1, a2, a3, a4, a5) as *mut R } }
+pub fn c_zend_throw_exception_ex7<C, R, T0, T1, T2, T3, T4, T5, T6>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1, a2, a3, a4, a5, a6) as *mut R } }
+pub fn c_zend_throw_exception_ex8<C, R, T0, T1, T2, T3, T4, T5, T6, T7>(ce: *mut C, code: i64, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> *mut R { unsafe { sys_var2::zend_throw_exception_ex(ce as *mut ::core::ffi::c_void, code, f, a0, a1, a2, a3, a4, a5, a6, a7) as *mut R } }
+pub fn c_zend_accel_error0(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_accel_error(l, f) } }
+pub fn c_zend_accel_error1<T0>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_accel_error(l, f, a0) } }
+pub fn c_zend_accel_error2<T0, T1>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1) } }
+pub fn c_zend_accel_error3<T0, T1, T2>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1, a2) } }
+pub fn c_zend_accel_error4<T0, T1, T2, T3>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1, a2, a3) } }
+pub fn c_zend_accel_error5<T0, T1, T2, T3, T4>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_accel_error6<T0, T1, T2, T3, T4, T5>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_accel_error7<T0, T1, T2, T3, T4, T5, T6>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_accel_error8<T0, T1, T2, T3, T4, T5, T6, T7>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_accel_error(l, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_error_unchecked0(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_error_unchecked(l, f) } }
+pub fn c_zend_error_unchecked1<T0>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_error_unchecked(l, f, a0) } }
+pub fn c_zend_error_unchecked2<T0, T1>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1) } }
+pub fn c_zend_error_unchecked3<T0, T1, T2>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1, a2) } }
+pub fn c_zend_error_unchecked4<T0, T1, T2, T3>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1, a2, a3) } }
+pub fn c_zend_error_unchecked5<T0, T1, T2, T3, T4>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_error_unchecked6<T0, T1, T2, T3, T4, T5>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_error_unchecked7<T0, T1, T2, T3, T4, T5, T6>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_error_unchecked8<T0, T1, T2, T3, T4, T5, T6, T7>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_error_unchecked(l, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_argument_count_error0(f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_argument_count_error(f) } }
+pub fn c_zend_argument_count_error1<T0>(f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_argument_count_error(f, a0) } }
+pub fn c_zend_argument_count_error2<T0, T1>(f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_argument_count_error(f, a0, a1) } }
+pub fn c_zend_argument_count_error4<T0, T1, T2, T3>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_argument_count_error(f, a0, a1, a2, a3) } }
+pub fn c_zend_argument_count_error5<T0, T1, T2, T3, T4>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_argument_count_error(f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_argument_count_error6<T0, T1, T2, T3, T4, T5>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_argument_count_error(f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_argument_count_error7<T0, T1, T2, T3, T4, T5, T6>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_argument_count_error(f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_argument_count_error8<T0, T1, T2, T3, T4, T5, T6, T7>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_argument_count_error(f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_file_printf2<C, T0, T1>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1) } }
+pub fn c_file_printf3<C, T0, T1, T2>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1, a2) } }
+pub fn c_file_printf4<C, T0, T1, T2, T3>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3) } }
+pub fn c_file_printf5<C, T0, T1, T2, T3, T4>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4) } }
+pub fn c_file_printf6<C, T0, T1, T2, T3, T4, T5>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_file_printf7<C, T0, T1, T2, T3, T4, T5, T6>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_file_printf8<C, T0, T1, T2, T3, T4, T5, T6, T7>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::file_printf(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_php_stream_wrapper_log_error0<C>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f) } }
+pub fn c_php_stream_wrapper_log_error1<C, T0>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0) } }
+pub fn c_php_stream_wrapper_log_error2<C, T0, T1>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1) } }
+pub fn c_php_stream_wrapper_log_error3<C, T0, T1, T2>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1, a2) } }
+pub fn c_php_stream_wrapper_log_error4<C, T0, T1, T2, T3>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1, a2, a3) } }
+pub fn c_php_stream_wrapper_log_error5<C, T0, T1, T2, T3, T4>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1, a2, a3, a4) } }
+pub fn c_php_stream_wrapper_log_error6<C, T0, T1, T2, T3, T4, T5>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_php_stream_wrapper_log_error7<C, T0, T1, T2, T3, T4, T5, T6>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_php_stream_wrapper_log_error8<C, T0, T1, T2, T3, T4, T5, T6, T7>(w: *const C, o: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::php_stream_wrapper_log_error(w as *const ::core::ffi::c_void, o, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_error_at0<S>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f) } }
+pub fn c_zend_error_at1<S, T0>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0) } }
+pub fn c_zend_error_at2<S, T0, T1>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1) } }
+pub fn c_zend_error_at3<S, T0, T1, T2>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1, a2) } }
+pub fn c_zend_error_at4<S, T0, T1, T2, T3>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1, a2, a3) } }
+pub fn c_zend_error_at5<S, T0, T1, T2, T3, T4>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1, a2, a3, a4) } }
+pub fn c_zend_error_at6<S, T0, T1, T2, T3, T4, T5>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_zend_error_at7<S, T0, T1, T2, T3, T4, T5, T6>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_zend_error_at8<S, T0, T1, T2, T3, T4, T5, T6, T7>(l: ::core::ffi::c_int, file: *mut S, line: u32, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::zend_error_at(l, file as *mut ::core::ffi::c_void, line, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_fcntl0(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd) } }
+pub fn c_fcntl1<T0>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0) } }
+pub fn c_fcntl2<T0, T1>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1) } }
+pub fn c_fcntl3<T0, T1, T2>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1, a2) } }
+pub fn c_fcntl4<T0, T1, T2, T3>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1, a2, a3) } }
+pub fn c_fcntl5<T0, T1, T2, T3, T4>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1, a2, a3, a4) } }
+pub fn c_fcntl6<T0, T1, T2, T3, T4, T5>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1, a2, a3, a4, a5) } }
+pub fn c_fcntl7<T0, T1, T2, T3, T4, T5, T6>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_fcntl8<T0, T1, T2, T3, T4, T5, T6, T7>(fd: ::core::ffi::c_int, cmd: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::fcntl(fd, cmd, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_open0(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl) } }
+pub fn c_open1<T0>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0) } }
+pub fn c_open2<T0, T1>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1) } }
+pub fn c_open3<T0, T1, T2>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1, a2) } }
+pub fn c_open4<T0, T1, T2, T3>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1, a2, a3) } }
+pub fn c_open5<T0, T1, T2, T3, T4>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1, a2, a3, a4) } }
+pub fn c_open6<T0, T1, T2, T3, T4, T5>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1, a2, a3, a4, a5) } }
+pub fn c_open7<T0, T1, T2, T3, T4, T5, T6>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_open8<T0, T1, T2, T3, T4, T5, T6, T7>(p: *const ::core::ffi::c_char, fl: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::open(p, fl, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_sscanf0(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f) } }
+pub fn c_sscanf1<T0>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0) } }
+pub fn c_sscanf2<T0, T1>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1) } }
+pub fn c_sscanf3<T0, T1, T2>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1, a2) } }
+pub fn c_sscanf4<T0, T1, T2, T3>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1, a2, a3) } }
+pub fn c_sscanf5<T0, T1, T2, T3, T4>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1, a2, a3, a4) } }
+pub fn c_sscanf6<T0, T1, T2, T3, T4, T5>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_sscanf7<T0, T1, T2, T3, T4, T5, T6>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_sscanf8<T0, T1, T2, T3, T4, T5, T6, T7>(s: *const ::core::ffi::c_char, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::sscanf(s, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_ioctl0(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req) } }
+pub fn c_ioctl1<T0>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0) } }
+pub fn c_ioctl2<T0, T1>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1) } }
+pub fn c_ioctl3<T0, T1, T2>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1, a2) } }
+pub fn c_ioctl4<T0, T1, T2, T3>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1, a2, a3) } }
+pub fn c_ioctl5<T0, T1, T2, T3, T4>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1, a2, a3, a4) } }
+pub fn c_ioctl6<T0, T1, T2, T3, T4, T5>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1, a2, a3, a4, a5) } }
+pub fn c_ioctl7<T0, T1, T2, T3, T4, T5, T6>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_ioctl8<T0, T1, T2, T3, T4, T5, T6, T7>(fd: ::core::ffi::c_int, req: ::core::ffi::c_ulong, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::ioctl(fd, req, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_file_error0<C>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f) } }
+pub fn c_file_error1<C, T0>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0) } }
+pub fn c_file_error2<C, T0, T1>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1) } }
+pub fn c_file_error3<C, T0, T1, T2>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1, a2) } }
+pub fn c_file_error4<C, T0, T1, T2, T3>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1, a2, a3) } }
+pub fn c_file_error5<C, T0, T1, T2, T3, T4>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1, a2, a3, a4) } }
+pub fn c_file_error6<C, T0, T1, T2, T3, T4, T5>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_file_error7<C, T0, T1, T2, T3, T4, T5, T6>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_file_error8<C, T0, T1, T2, T3, T4, T5, T6, T7>(ms: *mut C, e: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> ::core::ffi::c_int { unsafe { sys_var2::file_error(ms as *mut ::core::ffi::c_void, e, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_file_magwarn0<C>(ms: *mut C, f: *const ::core::ffi::c_char) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f) } }
+pub fn c_file_magwarn1<C, T0>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0) } }
+pub fn c_file_magwarn2<C, T0, T1>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1) } }
+pub fn c_file_magwarn3<C, T0, T1, T2>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1, a2) } }
+pub fn c_file_magwarn4<C, T0, T1, T2, T3>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3) } }
+pub fn c_file_magwarn5<C, T0, T1, T2, T3, T4>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4) } }
+pub fn c_file_magwarn6<C, T0, T1, T2, T3, T4, T5>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_file_magwarn7<C, T0, T1, T2, T3, T4, T5, T6>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_file_magwarn8<C, T0, T1, T2, T3, T4, T5, T6, T7>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::file_magwarn(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_file_magerror0<C>(ms: *mut C, f: *const ::core::ffi::c_char) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f) } }
+pub fn c_file_magerror1<C, T0>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0) } }
+pub fn c_file_magerror2<C, T0, T1>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1) } }
+pub fn c_file_magerror3<C, T0, T1, T2>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1, a2) } }
+pub fn c_file_magerror4<C, T0, T1, T2, T3>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3) } }
+pub fn c_file_magerror5<C, T0, T1, T2, T3, T4>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4) } }
+pub fn c_file_magerror6<C, T0, T1, T2, T3, T4, T5>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_file_magerror7<C, T0, T1, T2, T3, T4, T5, T6>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_file_magerror8<C, T0, T1, T2, T3, T4, T5, T6, T7>(ms: *mut C, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::file_magerror(ms as *mut ::core::ffi::c_void, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_php_info_print_table_header0(n: ::core::ffi::c_int) { unsafe { sys_var2::php_info_print_table_header(n) } }
+pub fn c_php_info_print_table_header1<T0>(n: ::core::ffi::c_int, a0: T0) { unsafe { sys_var2::php_info_print_table_header(n, a0) } }
+pub fn c_php_info_print_table_header2<T0, T1>(n: ::core::ffi::c_int, a0: T0, a1: T1) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1) } }
+pub fn c_php_info_print_table_header3<T0, T1, T2>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1, a2) } }
+pub fn c_php_info_print_table_header4<T0, T1, T2, T3>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1, a2, a3) } }
+pub fn c_php_info_print_table_header5<T0, T1, T2, T3, T4>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1, a2, a3, a4) } }
+pub fn c_php_info_print_table_header6<T0, T1, T2, T3, T4, T5>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1, a2, a3, a4, a5) } }
+pub fn c_php_info_print_table_header7<T0, T1, T2, T3, T4, T5, T6>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_php_info_print_table_header8<T0, T1, T2, T3, T4, T5, T6, T7>(n: ::core::ffi::c_int, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::php_info_print_table_header(n, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_strpprintf_unchecked0<R>(n: usize, f: *const ::core::ffi::c_char) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f) as *mut R } }
+pub fn c_zend_strpprintf_unchecked1<R, T0>(n: usize, f: *const ::core::ffi::c_char, a0: T0) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0) as *mut R } }
+pub fn c_zend_strpprintf_unchecked2<R, T0, T1>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1) as *mut R } }
+pub fn c_zend_strpprintf_unchecked3<R, T0, T1, T2>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1, a2) as *mut R } }
+pub fn c_zend_strpprintf_unchecked4<R, T0, T1, T2, T3>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1, a2, a3) as *mut R } }
+pub fn c_zend_strpprintf_unchecked5<R, T0, T1, T2, T3, T4>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1, a2, a3, a4) as *mut R } }
+pub fn c_zend_strpprintf_unchecked6<R, T0, T1, T2, T3, T4, T5>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1, a2, a3, a4, a5) as *mut R } }
+pub fn c_zend_strpprintf_unchecked7<R, T0, T1, T2, T3, T4, T5, T6>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1, a2, a3, a4, a5, a6) as *mut R } }
+pub fn c_zend_strpprintf_unchecked8<R, T0, T1, T2, T3, T4, T5, T6, T7>(n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> *mut R { unsafe { sys_var2::zend_strpprintf_unchecked(n, f, a0, a1, a2, a3, a4, a5, a6, a7) as *mut R } }
+pub fn c_sqlite3_mprintf0(f: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f) } }
+pub fn c_sqlite3_mprintf1<T0>(f: *const ::core::ffi::c_char, a0: T0) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0) } }
+pub fn c_sqlite3_mprintf2<T0, T1>(f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1) } }
+pub fn c_sqlite3_mprintf3<T0, T1, T2>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1, a2) } }
+pub fn c_sqlite3_mprintf4<T0, T1, T2, T3>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1, a2, a3) } }
+pub fn c_sqlite3_mprintf5<T0, T1, T2, T3, T4>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1, a2, a3, a4) } }
+pub fn c_sqlite3_mprintf6<T0, T1, T2, T3, T4, T5>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_sqlite3_mprintf7<T0, T1, T2, T3, T4, T5, T6>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_sqlite3_mprintf8<T0, T1, T2, T3, T4, T5, T6, T7>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) -> *mut ::core::ffi::c_char { unsafe { sys_var2::sqlite3_mprintf(f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_syslog0(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char) { unsafe { sys_var2::syslog(pri, f) } }
+pub fn c_syslog1<T0>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var2::syslog(pri, f, a0) } }
+pub fn c_syslog2<T0, T1>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var2::syslog(pri, f, a0, a1) } }
+pub fn c_syslog3<T0, T1, T2>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var2::syslog(pri, f, a0, a1, a2) } }
+pub fn c_syslog4<T0, T1, T2, T3>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var2::syslog(pri, f, a0, a1, a2, a3) } }
+pub fn c_syslog5<T0, T1, T2, T3, T4>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) { unsafe { sys_var2::syslog(pri, f, a0, a1, a2, a3, a4) } }
+pub fn c_syslog6<T0, T1, T2, T3, T4, T5>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5) { unsafe { sys_var2::syslog(pri, f, a0, a1, a2, a3, a4, a5) } }
+pub fn c_syslog7<T0, T1, T2, T3, T4, T5, T6>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var2::syslog(pri, f, a0, a1, a2, a3, a4, a5, a6) } }
+pub fn c_syslog8<T0, T1, T2, T3, T4, T5, T6, T7>(pri: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6, a7: T7) { unsafe { sys_var2::syslog(pri, f, a0, a1, a2, a3, a4, a5, a6, a7) } }
+pub fn c_zend_undefined_method<C, S>(ce: *const C, m: *const S) { unsafe { sys_var2::zend_undefined_method(ce as *const ::core::ffi::c_void, m as *const ::core::ffi::c_void) } }
+pub fn c___errno_location() -> *mut ::core::ffi::c_int { unsafe { sys_var2::__errno_location() } }
+pub fn c___ctype_b_loc() -> *mut *const u16 { unsafe { sys_var2::__ctype_b_loc() } }
+pub fn c_atoi(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_var2::atoi(s) } }
+pub fn c_atol(s: *const ::core::ffi::c_char) -> ::core::ffi::c_long { unsafe { sys_var2::atol(s) } }
+pub fn c_strrchr(s: *const ::core::ffi::c_char, c: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_var2::strrchr(s, c) } }
+pub fn c_read(fd: ::core::ffi::c_int, b: *mut ::core::ffi::c_void, n: usize) -> isize { unsafe { sys_var2::read(fd, b, n) } }
+pub fn c_write(fd: ::core::ffi::c_int, b: *const ::core::ffi::c_void, n: usize) -> isize { unsafe { sys_var2::write(fd, b, n) } }
+pub fn c_fopen<R>(p: *const ::core::ffi::c_char, m: *const ::core::ffi::c_char) -> *mut R { unsafe { sys_var2::fopen(p, m) as *mut R } }
+pub fn c_strtok_r(s: *mut ::core::ffi::c_char, d: *const ::core::ffi::c_char, save: *mut *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_var2::strtok_r(s, d, save) } }
+pub fn c_strlcpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char, n: usize) -> usize { unsafe { sys_var2::strlcpy(d, s, n) } }
+pub fn c_siglongjmp<C>(env: *mut C, v: ::core::ffi::c_int) -> ! { unsafe { sys_var2::siglongjmp(env as *mut ::core::ffi::c_void, v) } }
+pub fn c___sigsetjmp<C>(env: *mut C, save: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_var2::__sigsetjmp(env as *mut ::core::ffi::c_void, save) } }
+pub fn c_xmlAddChild<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_var2::xmlAddChild(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlNewDocNode<P0, P1, P2, P3, R>(p0: *const P0, p1: *const P1, p2: *const P2, p3: *const P3) -> *mut R { unsafe { sys_var2::xmlNewDocNode(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void, p3 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlStrdup<P0>(p0: *const P0) -> *mut u8 { unsafe { sys_var2::xmlStrdup(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlDocGetRootElement<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_var2::xmlDocGetRootElement(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlValidateName<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_var2::xmlValidateName(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlStrlen<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_var2::xmlStrlen(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlFreeDoc<P0>(p0: *const P0) { unsafe { sys_var2::xmlFreeDoc(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlSearchNs<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2) -> *mut R { unsafe { sys_var2::xmlSearchNs(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlNewNs<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2) -> *mut R { unsafe { sys_var2::xmlNewNs(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_MagickRelinquishMemory<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_var2::MagickRelinquishMemory(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQresultStatus<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_var2::PQresultStatus(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQexec<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_var2::PQexec(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQstatus<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_var2::PQstatus(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQgetResult<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_var2::PQgetResult(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQfreemem<P0>(p0: *const P0) { unsafe { sys_var2::PQfreemem(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_EVP_PKEY_free<P0>(p0: *const P0) { unsafe { sys_var2::EVP_PKEY_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_BIO_free<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_var2::BIO_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_X509_free<P0>(p0: *const P0) { unsafe { sys_var2::X509_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_randombytes_buf(b: *mut ::core::ffi::c_void, n: usize) { unsafe { sys_var2::randombytes_buf(b, n) } }
+pub fn c_ldap_err2string(e: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_var2::ldap_err2string(e) } }
+pub fn c_curl_easy_setopt0<H>(h: *mut H, o: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_var2::curl_easy_setopt(h as *mut ::core::ffi::c_void, o) } }
+pub fn c_curl_easy_setopt1<H, T0>(h: *mut H, o: ::core::ffi::c_int, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var2::curl_easy_setopt(h as *mut ::core::ffi::c_void, o, a0) } }
+pub fn c_curl_easy_setopt2<H, T0, T1>(h: *mut H, o: ::core::ffi::c_int, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var2::curl_easy_setopt(h as *mut ::core::ffi::c_void, o, a0, a1) } }
+
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).
 /// Quarantined here so call sites in static initializers stay

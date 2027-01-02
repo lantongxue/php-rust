@@ -1297,16 +1297,16 @@ fn dom_create_attribute(
     mut name: *const ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
 ) -> xmlNodePtr {
-    unsafe {
-    if xmlStrEqual(
+    {
+    if php_zend_helpers::c_xmlStrEqual(
         name as *mut xmlChar,
         b"xmlns\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0
     {
-        return xmlNewNs(nodep, value as *mut xmlChar, ::core::ptr::null::<xmlChar>())
+        return php_zend_helpers::c_xmlNewNs(nodep, value as *mut xmlChar, ::core::ptr::null::<xmlChar>())
             as xmlNodePtr
     } else {
-        return xmlSetProp(nodep, name as *mut xmlChar, value as *mut xmlChar)
+        return php_zend_helpers::c_xmlSetProp(nodep, name as *mut xmlChar, value as *mut xmlChar)
             as xmlNodePtr
     };
     }
