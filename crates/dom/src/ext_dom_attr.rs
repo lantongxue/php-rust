@@ -396,14 +396,14 @@ pub fn dom_attr_value_will_change(
     mut obj: *mut dom_object,
     mut attrp: xmlAttrPtr,
 ) {
-    unsafe {
-    if (*attrp).atype as ::core::ffi::c_uint
+    {
+    if php_zend_helpers::ptr_mut_c(attrp).atype as ::core::ffi::c_uint
         == XML_ATTRIBUTE_ID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        xmlRemoveID((*attrp).doc as xmlDocPtr, attrp);
-        (*attrp).atype = XML_ATTRIBUTE_ID;
+        php_zend_helpers::c_xmlRemoveID(php_zend_helpers::ptr_mut_c(attrp).doc as xmlDocPtr, attrp);
+        php_zend_helpers::ptr_mut_c(attrp).atype = XML_ATTRIBUTE_ID;
     }
-    dom_mark_ids_modified((*obj).document);
+    dom_mark_ids_modified(php_zend_helpers::ptr_mut_c(obj).document);
     }
 }
 pub fn dom_attr_value_read(

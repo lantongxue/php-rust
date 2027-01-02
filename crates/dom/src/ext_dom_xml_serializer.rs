@@ -1197,18 +1197,18 @@ fn dom_xml_output_qname(
     mut out: xmlOutputBufferPtr,
     mut qname: *const dom_qname_pair,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*qname).prefix.is_null()) {
-        if (xmlOutputBufferWriteString(
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(qname).prefix.is_null()) {
+        if (php_zend_helpers::c_xmlOutputBufferWriteString(
             out,
-            (*qname).prefix as *const ::core::ffi::c_char,
+            php_zend_helpers::ptr_mut_c(qname).prefix as *const ::core::ffi::c_char,
         ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
-        if (xmlOutputBufferWrite(
+        if (php_zend_helpers::c_xmlOutputBufferWrite(
             out,
-            strlen(b":\0" as *const u8 as *const ::core::ffi::c_char)
+            php_zend_helpers::c_strlen(b":\0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             b":\0" as *const u8 as *const ::core::ffi::c_char,
         ) < 0 as ::core::ffi::c_int)
@@ -1216,7 +1216,7 @@ fn dom_xml_output_qname(
             return -(1 as ::core::ffi::c_int);
         }
     }
-    return xmlOutputBufferWriteString(out, (*qname).name as *const ::core::ffi::c_char);
+    return php_zend_helpers::c_xmlOutputBufferWriteString(out, php_zend_helpers::ptr_mut_c(qname).name as *const ::core::ffi::c_char);
     }
 }
 fn dom_xml_common_text_serialization(
@@ -1644,28 +1644,28 @@ fn dom_xml_serialize_cdata_section_node(
     mut out: xmlOutputBufferPtr,
     mut cdata: xmlNodePtr,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (xmlOutputBufferWrite(
+    {
+    if (php_zend_helpers::c_xmlOutputBufferWrite(
         out,
-        strlen(b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char)
+        php_zend_helpers::c_strlen(b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char)
             as ::core::ffi::c_int,
         b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char,
     ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::ptr_is_present((*cdata).content.is_null()) {
-        if (xmlOutputBufferWriteString(
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(cdata).content.is_null()) {
+        if (php_zend_helpers::c_xmlOutputBufferWriteString(
             out,
-            (*cdata).content as *const ::core::ffi::c_char,
+            php_zend_helpers::ptr_mut_c(cdata).content as *const ::core::ffi::c_char,
         ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    return xmlOutputBufferWrite(
+    return php_zend_helpers::c_xmlOutputBufferWrite(
         out,
-        strlen(b"]]>\0" as *const u8 as *const ::core::ffi::c_char)
+        php_zend_helpers::c_strlen(b"]]>\0" as *const u8 as *const ::core::ffi::c_char)
             as ::core::ffi::c_int,
         b"]]>\0" as *const u8 as *const ::core::ffi::c_char,
     );

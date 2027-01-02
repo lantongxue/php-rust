@@ -1999,9 +1999,9 @@ fn pdo_pgsql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
     }
 }
 fn pgsql_handle_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
-    let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    return PQtransactionStatus((*H).server) as ::core::ffi::c_uint
+    {
+    let mut H: *mut pdo_pgsql_db_handle = php_zend_helpers::ptr_mut_c(dbh).driver_data as *mut pdo_pgsql_db_handle;
+    return php_zend_helpers::c_PQtransactionStatus(php_zend_helpers::ptr_mut_c(H).server) as ::core::ffi::c_uint
         > PQTRANS_IDLE as ::core::ffi::c_int as ::core::ffi::c_uint;
     }
 }

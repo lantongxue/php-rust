@@ -603,8 +603,8 @@ use php_zend_helpers::atoll;
 fn atof(
     mut __nptr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
-    unsafe {
-    return strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
+    {
+    return php_zend_helpers::c_strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
     }
 }
 pub const POLLIN: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

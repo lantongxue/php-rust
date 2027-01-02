@@ -315,18 +315,18 @@ fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
     }
 }
 fn php_event_get_event_base(mut e: *mut event) -> *mut event_base {
-    unsafe {
-    return event_get_base(e);
+    {
+    return php_zend_helpers::c_event_get_base(e);
     }
 }
 #[inline(always)]
 fn event_break_cleanup(mut data: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     let mut e: *mut php_event_t = data as *mut php_event_t;
-    if (*e).event.is_null() {
+    if php_zend_helpers::ptr_mut_c(e).event.is_null() {
         return;
     }
-    event_del((*e).event);
+    php_zend_helpers::c_event_del(php_zend_helpers::ptr_mut_c(e).event);
     }
 }
 #[inline(always)]

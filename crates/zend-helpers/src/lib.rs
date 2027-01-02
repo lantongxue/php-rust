@@ -307,6 +307,7 @@ pub fn c_zend_value_error0(f: *const ::core::ffi::c_char) { unsafe { sys_var::ze
 pub fn c_zend_error_noreturn0(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char) -> ! { unsafe { sys_var::zend_error_noreturn(l, f) } }
 pub fn c_zend_error_noreturn1<T0>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0) -> ! { unsafe { sys_var::zend_error_noreturn(l, f, a0) } }
 pub fn c_zend_error_noreturn2<T0, T1>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> ! { unsafe { sys_var::zend_error_noreturn(l, f, a0, a1) } }
+pub fn c_zend_error_noreturn3<T0, T1, T2>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) -> ! { unsafe { sys_var::zend_error_noreturn(l, f, a0, a1, a2) } }
 pub fn c_zend_error_noreturn4<T0, T1, T2, T3>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) -> ! { unsafe { sys_var::zend_error_noreturn(l, f, a0, a1, a2, a3) } }
 pub fn c_zend_error_noreturn5<T0, T1, T2, T3, T4>(l: ::core::ffi::c_int, f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4) -> ! { unsafe { sys_var::zend_error_noreturn(l, f, a0, a1, a2, a3, a4) } }
 pub fn c_zend_spprintf1<T0>(b: *mut *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0) -> usize { unsafe { sys_var::zend_spprintf(b, n, f, a0) } }
@@ -314,6 +315,7 @@ pub fn c_zend_spprintf3<T0, T1, T2>(b: *mut *mut ::core::ffi::c_char, n: usize, 
 pub fn c_ap_php_snprintf1<T0>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0) -> ::core::ffi::c_int { unsafe { sys_var::ap_php_snprintf(b, n, f, a0) } }
 pub fn c_ap_php_snprintf2<T0, T1>(b: *mut ::core::ffi::c_char, n: usize, f: *const ::core::ffi::c_char, a0: T0, a1: T1) -> ::core::ffi::c_int { unsafe { sys_var::ap_php_snprintf(b, n, f, a0, a1) } }
 pub fn c_zend_type_error1<T0>(f: *const ::core::ffi::c_char, a0: T0) { unsafe { sys_var::zend_type_error(f, a0) } }
+pub fn c_zend_type_error2<T0, T1>(f: *const ::core::ffi::c_char, a0: T0, a1: T1) { unsafe { sys_var::zend_type_error(f, a0, a1) } }
 pub fn c_zend_type_error3<T0, T1, T2>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2) { unsafe { sys_var::zend_type_error(f, a0, a1, a2) } }
 pub fn c_zend_type_error4<T0, T1, T2, T3>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3) { unsafe { sys_var::zend_type_error(f, a0, a1, a2, a3) } }
 pub fn c_zend_type_error7<T0, T1, T2, T3, T4, T5, T6>(f: *const ::core::ffi::c_char, a0: T0, a1: T1, a2: T2, a3: T3, a4: T4, a5: T5, a6: T6) { unsafe { sys_var::zend_type_error(f, a0, a1, a2, a3, a4, a5, a6) } }
@@ -582,6 +584,361 @@ pub fn c_write(fd: ::core::ffi::c_int, b: *const ::core::ffi::c_void, n: usize) 
 pub fn c_xmlNewNs<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2) -> *mut R { unsafe { sys_var2::xmlNewNs(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) as *mut R } }
 pub fn c_PQresultStatus<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_var2::PQresultStatus(p0 as *mut ::core::ffi::c_void) } }
 pub fn c_PQexec<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_var2::PQexec(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+
+
+/// System-library isolation wrappers round 225: odbc/sqlite/event/gd/
+/// sodium/xml/openssl/pgsql/imagick/libc3/icu/gmp second tier.
+mod sys_ext3 {
+    unsafe extern "C" {
+    pub fn SQLSetConnectAttr(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void, p3: *mut ::core::ffi::c_void) -> ::core::ffi::c_short;
+    pub fn SQLFreeHandle(p0: ::core::ffi::c_int, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_short;
+    pub fn SQLFreeStmt(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_short;
+    pub fn SQLDisconnect(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_short;
+    pub fn sqlite3_free(p0: *mut ::core::ffi::c_void);
+    pub fn sqlite3_exec(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void, p3: *mut ::core::ffi::c_void, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_libversion() -> *mut ::core::ffi::c_char;
+    pub fn sqlite3_prepare_v2(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int, p3: *mut ::core::ffi::c_void, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_step(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_finalize(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_column_text(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> *mut u8;
+    pub fn sqlite3_column_int(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn sqlite3_bind_text(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void, p3: ::core::ffi::c_int, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_open(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_close(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_changes(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_last_insert_rowid(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_long;
+    pub fn sqlite3_column_count(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_column_name(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn sqlite3_column_type(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn sqlite3_column_bytes(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn sqlite3_column_blob(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn sqlite3_column_double(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> f64;
+    pub fn sqlite3_column_int64(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_long;
+    pub fn sqlite3_bind_int(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn sqlite3_bind_null(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn sqlite3_bind_blob(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void, p3: ::core::ffi::c_int, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sqlite3_bind_double(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: f64) -> ::core::ffi::c_int;
+    pub fn sqlite3_bind_int64(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_long) -> ::core::ffi::c_int;
+    pub fn event_base_new() -> *mut ::core::ffi::c_void;
+    pub fn event_base_free(p0: *mut ::core::ffi::c_void);
+    pub fn event_free(p0: *mut ::core::ffi::c_void);
+    pub fn event_add(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn event_del(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn event_base_dispatch(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn event_base_loopbreak(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn bufferevent_free(p0: *mut ::core::ffi::c_void);
+    pub fn bufferevent_enable(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn bufferevent_disable(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn bufferevent_get_input(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn bufferevent_get_output(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn evbuffer_get_length(p0: *mut ::core::ffi::c_void) -> usize;
+    pub fn evbuffer_drain(p0: *mut ::core::ffi::c_void, p1: usize) -> ::core::ffi::c_int;
+    pub fn evbuffer_add(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: usize) -> ::core::ffi::c_int;
+    pub fn event_get_base(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn evconnlistener_free(p0: *mut ::core::ffi::c_void);
+    pub fn event_base_gettimeofday_cached(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn gdImageDestroy(p0: *mut ::core::ffi::c_void);
+    pub fn gdImageCreateTrueColor(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn gdImageCreate(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn gdImageColorAllocate(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn gdImageSetPixel(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: ::core::ffi::c_int);
+    pub fn gdImageGetPixel(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn gdFree(p0: *mut ::core::ffi::c_void);
+    pub fn gdImagePng(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void);
+    pub fn gdImageJpeg(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int);
+    pub fn sodium_init() -> ::core::ffi::c_int;
+    pub fn sodium_memzero(p0: *mut ::core::ffi::c_void, p1: usize);
+    pub fn sodium_memcmp(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: usize) -> ::core::ffi::c_int;
+    pub fn randombytes_random() -> ::core::ffi::c_int;
+    pub fn crypto_generichash(p0: *mut ::core::ffi::c_void, p1: usize, p2: *mut ::core::ffi::c_void, p3: usize, p4: *mut ::core::ffi::c_void, p5: usize) -> ::core::ffi::c_int;
+    pub fn crypto_secretbox_easy(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: usize, p3: *mut ::core::ffi::c_void, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn crypto_secretbox_open_easy(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: usize, p3: *mut ::core::ffi::c_void, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlCharEncCloseFunc(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlOutputBufferWriteString(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlNodeSetName(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void);
+    pub fn xmlNewDocTextLen(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn xmlRemoveID(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlNewDocText(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlNewTextLen(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn xmlNewCDataBlock(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void, p3: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn xmlUTF8Strlen(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn xmlNewDoc(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn xmlFreeURI(p0: *mut ::core::ffi::c_void);
+    pub fn xmlBufferContent(p0: *mut ::core::ffi::c_void) -> *mut u8;
+    pub fn xmlBufferCreate() -> *mut ::core::ffi::c_void;
+    pub fn xmlBufferFree(p0: *mut ::core::ffi::c_void);
+    pub fn xmlSetTreeDoc(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void);
+    pub fn xmlXPathFreeObject(p0: *mut ::core::ffi::c_void);
+    pub fn SSL_shutdown(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn SSL_new(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn SSL_free(p0: *mut ::core::ffi::c_void);
+    pub fn X509_REQ_free(p0: *mut ::core::ffi::c_void);
+    pub fn CMS_ContentInfo_free(p0: *mut ::core::ffi::c_void);
+    pub fn PEM_write_bio_X509(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn ASN1_STRING_length(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn ASN1_STRING_get0_data(p0: *mut ::core::ffi::c_void) -> *mut u8;
+    pub fn BN_free(p0: *mut ::core::ffi::c_void);
+    pub fn CRYPTO_free(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int);
+    pub fn SSL_set_ex_data(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn EVP_PKEY_new() -> *mut ::core::ffi::c_void;
+    pub fn X509_new() -> *mut ::core::ffi::c_void;
+    pub fn BIO_read(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn BIO_write(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn RAND_bytes(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn PQnfields(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQescapeIdentifier(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: usize) -> *mut ::core::ffi::c_char;
+    pub fn PQgetisnull(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn PQtransactionStatus(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQputCopyData(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn PQputCopyEnd(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn PQgetCopyData(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn PQfinish(p0: *mut ::core::ffi::c_void);
+    pub fn PQconnectdb(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PQescapeLiteral(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: usize) -> *mut ::core::ffi::c_char;
+    pub fn PQfname(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn PQftype(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn PQgetlength(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn MagickSetImageFilename(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> bool;
+    pub fn MagickGetImageWidth(p0: *mut ::core::ffi::c_void) -> usize;
+    pub fn MagickGetImageHeight(p0: *mut ::core::ffi::c_void) -> usize;
+    pub fn NewPixelIterator(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn PixelSetColor(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> bool;
+    pub fn MagickGetImageFormat(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_char;
+    pub fn DestroyMagickWand(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn ClearMagickWand(p0: *mut ::core::ffi::c_void);
+    pub fn MagickReadImage(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> bool;
+    pub fn strcspn(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> usize;
+    pub fn strspn(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> usize;
+    pub fn fgets(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn listen(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn usleep(p0: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn getuid() -> ::core::ffi::c_int;
+    pub fn geteuid() -> ::core::ffi::c_int;
+    pub fn select(p0: ::core::ffi::c_int, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void, p3: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn getsockname(p0: ::core::ffi::c_int, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn getpeername(p0: ::core::ffi::c_int, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn shutdown(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn fork() -> ::core::ffi::c_int;
+    pub fn chmod(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn mktime(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_long;
+    pub fn fdopen(p0: ::core::ffi::c_int, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn stpcpy(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_char;
+    pub fn strtok(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_char;
+    pub fn rand() -> ::core::ffi::c_int;
+    pub fn log2(p0: f64) -> f64;
+    pub fn acos(p0: f64) -> f64;
+    pub fn llabs(p0: ::core::ffi::c_long) -> ::core::ffi::c_long;
+    pub fn iconv(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void, p3: *mut ::core::ffi::c_void) -> usize;
+    pub fn iconv_open(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn iconv_close(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn sigprocmask(p0: ::core::ffi::c_int, p1: *mut ::core::ffi::c_void, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn strtod(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> f64;
+    pub fn deflateEnd(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn inflate(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn shmctl(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn msgctl(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn socketpair(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn getpwnam(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    pub fn madvise(p0: *mut ::core::ffi::c_void, p1: usize, p2: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    pub fn lo_read(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void, p3: usize) -> ::core::ffi::c_int;
+    pub fn tidySaveBuffer(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn zip_close(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn zip_stat(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int, p3: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn onig_region_free(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int);
+    pub fn ldap_set_option(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn ldap_result(p0: *mut ::core::ffi::c_void, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: *mut ::core::ffi::c_void, p4: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn curl_version_info(p0: ::core::ffi::c_int) -> *mut ::core::ffi::c_void;
+    pub fn curl_easy_strerror(p0: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn curl_multi_init() -> *mut ::core::ffi::c_void;
+    pub fn curl_multi_remove_handle(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn curl_share_init() -> *mut ::core::ffi::c_void;
+    pub fn curl_share_cleanup(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn pthread_rwlock_unlock(p0: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    #[link_name = "udat_getCalendar_74"]
+    pub fn udat_getCalendar(p0: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    #[link_name = "u_isspace_74"]
+    pub fn u_isspace(p0: ::core::ffi::c_int) -> bool;
+    #[link_name = "ucal_setTimeZone_74"]
+    pub fn ucal_setTimeZone(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void, p2: ::core::ffi::c_int, p3: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn __gmpz_cmp_ui(p0: *mut ::core::ffi::c_void, p1: usize) -> ::core::ffi::c_int;
+    pub fn __gmpz_set(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void);
+    pub fn __gmpz_jacobi(p0: *mut ::core::ffi::c_void, p1: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
+    pub fn __gmpz_init(p0: *mut ::core::ffi::c_void);
+    pub fn __gmpz_clear(p0: *mut ::core::ffi::c_void);
+    }
+}
+pub fn c_SQLSetConnectAttr<P0, P2, P3>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2, p3: *const P3) -> ::core::ffi::c_short { unsafe { sys_ext3::SQLSetConnectAttr(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void, p3 as *mut ::core::ffi::c_void) } }
+pub fn c_SQLFreeHandle<P1>(p0: ::core::ffi::c_int, p1: *const P1) -> ::core::ffi::c_short { unsafe { sys_ext3::SQLFreeHandle(p0, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_SQLFreeStmt<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_short { unsafe { sys_ext3::SQLFreeStmt(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_SQLDisconnect<P0>(p0: *const P0) -> ::core::ffi::c_short { unsafe { sys_ext3::SQLDisconnect(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_free<P0>(p0: *const P0) { unsafe { sys_ext3::sqlite3_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_exec<P0, P1, P2, P3, P4>(p0: *const P0, p1: *const P1, p2: *const P2, p3: *const P3, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_exec(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void, p3 as *mut ::core::ffi::c_void, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_libversion() -> *mut ::core::ffi::c_char { unsafe { sys_ext3::sqlite3_libversion() } }
+pub fn c_sqlite3_prepare_v2<P0, P1, P3, P4>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int, p3: *const P3, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_prepare_v2(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2, p3 as *mut ::core::ffi::c_void, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_step<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_step(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_finalize<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_finalize(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_column_text<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> *mut u8 { unsafe { sys_ext3::sqlite3_column_text(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_column_int<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_column_int(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_bind_text<P0, P2, P4>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2, p3: ::core::ffi::c_int, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_bind_text(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void, p3, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_open<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_open(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_close<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_close(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_changes<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_changes(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_last_insert_rowid<P0>(p0: *const P0) -> ::core::ffi::c_long { unsafe { sys_ext3::sqlite3_last_insert_rowid(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_column_count<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_column_count(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_column_name<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::sqlite3_column_name(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_column_type<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_column_type(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_column_bytes<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_column_bytes(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_column_blob<P0, R>(p0: *const P0, p1: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::sqlite3_column_blob(p0 as *mut ::core::ffi::c_void, p1) as *mut R } }
+pub fn c_sqlite3_column_double<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> f64 { unsafe { sys_ext3::sqlite3_column_double(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_column_int64<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_long { unsafe { sys_ext3::sqlite3_column_int64(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_bind_int<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_bind_int(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_sqlite3_bind_null<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_bind_null(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sqlite3_bind_blob<P0, P2, P4>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2, p3: ::core::ffi::c_int, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_bind_blob(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void, p3, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_sqlite3_bind_double<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: f64) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_bind_double(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_sqlite3_bind_int64<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_long) -> ::core::ffi::c_int { unsafe { sys_ext3::sqlite3_bind_int64(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_event_base_new<R>() -> *mut R { unsafe { sys_ext3::event_base_new() as *mut R } }
+pub fn c_event_base_free<P0>(p0: *const P0) { unsafe { sys_ext3::event_base_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_event_free<P0>(p0: *const P0) { unsafe { sys_ext3::event_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_event_add<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::event_add(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_event_del<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::event_del(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_event_base_dispatch<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::event_base_dispatch(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_event_base_loopbreak<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::event_base_loopbreak(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_bufferevent_free<P0>(p0: *const P0) { unsafe { sys_ext3::bufferevent_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_bufferevent_enable<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::bufferevent_enable(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_bufferevent_disable<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::bufferevent_disable(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_bufferevent_get_input<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::bufferevent_get_input(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_bufferevent_get_output<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::bufferevent_get_output(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_evbuffer_get_length<P0>(p0: *const P0) -> usize { unsafe { sys_ext3::evbuffer_get_length(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_evbuffer_drain<P0>(p0: *const P0, p1: usize) -> ::core::ffi::c_int { unsafe { sys_ext3::evbuffer_drain(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_evbuffer_add<P0, P1>(p0: *const P0, p1: *const P1, p2: usize) -> ::core::ffi::c_int { unsafe { sys_ext3::evbuffer_add(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_event_get_base<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::event_get_base(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_evconnlistener_free<P0>(p0: *const P0) { unsafe { sys_ext3::evconnlistener_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_event_base_gettimeofday_cached<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::event_base_gettimeofday_cached(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_gdImageDestroy<P0>(p0: *const P0) { unsafe { sys_ext3::gdImageDestroy(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_gdImageCreateTrueColor<R>(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::gdImageCreateTrueColor(p0, p1) as *mut R } }
+pub fn c_gdImageCreate<R>(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::gdImageCreate(p0, p1) as *mut R } }
+pub fn c_gdImageColorAllocate<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::gdImageColorAllocate(p0 as *mut ::core::ffi::c_void, p1, p2, p3) } }
+pub fn c_gdImageSetPixel<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: ::core::ffi::c_int) { unsafe { sys_ext3::gdImageSetPixel(p0 as *mut ::core::ffi::c_void, p1, p2, p3) } }
+pub fn c_gdImageGetPixel<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::gdImageGetPixel(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_gdFree<P0>(p0: *const P0) { unsafe { sys_ext3::gdFree(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_gdImagePng<P0, P1>(p0: *const P0, p1: *const P1) { unsafe { sys_ext3::gdImagePng(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_gdImageJpeg<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) { unsafe { sys_ext3::gdImageJpeg(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_sodium_init() -> ::core::ffi::c_int { unsafe { sys_ext3::sodium_init() } }
+pub fn c_sodium_memzero<P0>(p0: *const P0, p1: usize) { unsafe { sys_ext3::sodium_memzero(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_sodium_memcmp<P0, P1>(p0: *const P0, p1: *const P1, p2: usize) -> ::core::ffi::c_int { unsafe { sys_ext3::sodium_memcmp(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_randombytes_random() -> ::core::ffi::c_int { unsafe { sys_ext3::randombytes_random() } }
+pub fn c_crypto_generichash<P0, P2, P4>(p0: *const P0, p1: usize, p2: *const P2, p3: usize, p4: *const P4, p5: usize) -> ::core::ffi::c_int { unsafe { sys_ext3::crypto_generichash(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void, p3, p4 as *mut ::core::ffi::c_void, p5) } }
+pub fn c_crypto_secretbox_easy<P0, P1, P3, P4>(p0: *const P0, p1: *const P1, p2: usize, p3: *const P3, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::crypto_secretbox_easy(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2, p3 as *mut ::core::ffi::c_void, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_crypto_secretbox_open_easy<P0, P1, P3, P4>(p0: *const P0, p1: *const P1, p2: usize, p3: *const P3, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::crypto_secretbox_open_easy(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2, p3 as *mut ::core::ffi::c_void, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlCharEncCloseFunc<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::xmlCharEncCloseFunc(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlOutputBufferWriteString<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::xmlOutputBufferWriteString(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlNodeSetName<P0, P1>(p0: *const P0, p1: *const P1) { unsafe { sys_ext3::xmlNodeSetName(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlNewDocTextLen<P0, P1, R>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::xmlNewDocTextLen(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) as *mut R } }
+pub fn c_xmlRemoveID<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::xmlRemoveID(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlNewDocText<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_ext3::xmlNewDocText(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlNewTextLen<P0, R>(p0: *const P0, p1: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::xmlNewTextLen(p0 as *mut ::core::ffi::c_void, p1) as *mut R } }
+pub fn c_xmlNewCDataBlock<P0, P1, P2, R>(p0: *const P0, p1: *const P1, p2: *const P2, p3: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::xmlNewCDataBlock(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void, p3) as *mut R } }
+pub fn c_xmlUTF8Strlen<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::xmlUTF8Strlen(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlNewDoc<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::xmlNewDoc(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_xmlFreeURI<P0>(p0: *const P0) { unsafe { sys_ext3::xmlFreeURI(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlBufferContent<P0>(p0: *const P0) -> *mut u8 { unsafe { sys_ext3::xmlBufferContent(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlBufferCreate<R>() -> *mut R { unsafe { sys_ext3::xmlBufferCreate() as *mut R } }
+pub fn c_xmlBufferFree<P0>(p0: *const P0) { unsafe { sys_ext3::xmlBufferFree(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlSetTreeDoc<P0, P1>(p0: *const P0, p1: *const P1) { unsafe { sys_ext3::xmlSetTreeDoc(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_xmlXPathFreeObject<P0>(p0: *const P0) { unsafe { sys_ext3::xmlXPathFreeObject(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_SSL_shutdown<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::SSL_shutdown(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_SSL_new<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::SSL_new(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_SSL_free<P0>(p0: *const P0) { unsafe { sys_ext3::SSL_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_X509_REQ_free<P0>(p0: *const P0) { unsafe { sys_ext3::X509_REQ_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_CMS_ContentInfo_free<P0>(p0: *const P0) { unsafe { sys_ext3::CMS_ContentInfo_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PEM_write_bio_X509<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::PEM_write_bio_X509(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_ASN1_STRING_length<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::ASN1_STRING_length(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_ASN1_STRING_get0_data<P0>(p0: *const P0) -> *mut u8 { unsafe { sys_ext3::ASN1_STRING_get0_data(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_BN_free<P0>(p0: *const P0) { unsafe { sys_ext3::BN_free(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_CRYPTO_free<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) { unsafe { sys_ext3::CRYPTO_free(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_SSL_set_ex_data<P0, P2>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::SSL_set_ex_data(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_EVP_PKEY_new<R>() -> *mut R { unsafe { sys_ext3::EVP_PKEY_new() as *mut R } }
+pub fn c_X509_new<R>() -> *mut R { unsafe { sys_ext3::X509_new() as *mut R } }
+pub fn c_BIO_read<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::BIO_read(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_BIO_write<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::BIO_write(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_RAND_bytes<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::RAND_bytes(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_PQnfields<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::PQnfields(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQescapeIdentifier<P0, P1>(p0: *const P0, p1: *const P1, p2: usize) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::PQescapeIdentifier(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_PQgetisnull<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::PQgetisnull(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_PQtransactionStatus<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::PQtransactionStatus(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQputCopyData<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::PQputCopyData(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_PQputCopyEnd<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::PQputCopyEnd(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_PQgetCopyData<P0, P1>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::PQgetCopyData(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_PQfinish<P0>(p0: *const P0) { unsafe { sys_ext3::PQfinish(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_PQconnectdb<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::PQconnectdb(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PQescapeLiteral<P0, P1>(p0: *const P0, p1: *const P1, p2: usize) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::PQescapeLiteral(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2) } }
+pub fn c_PQfname<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::PQfname(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_PQftype<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::PQftype(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_PQgetlength<P0>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::PQgetlength(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_MagickSetImageFilename<P0, P1>(p0: *const P0, p1: *const P1) -> bool { unsafe { sys_ext3::MagickSetImageFilename(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_MagickGetImageWidth<P0>(p0: *const P0) -> usize { unsafe { sys_ext3::MagickGetImageWidth(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_MagickGetImageHeight<P0>(p0: *const P0) -> usize { unsafe { sys_ext3::MagickGetImageHeight(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_NewPixelIterator<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::NewPixelIterator(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_PixelSetColor<P0, P1>(p0: *const P0, p1: *const P1) -> bool { unsafe { sys_ext3::PixelSetColor(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_MagickGetImageFormat<P0>(p0: *const P0) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::MagickGetImageFormat(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_DestroyMagickWand<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::DestroyMagickWand(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_ClearMagickWand<P0>(p0: *const P0) { unsafe { sys_ext3::ClearMagickWand(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_MagickReadImage<P0, P1>(p0: *const P0, p1: *const P1) -> bool { unsafe { sys_ext3::MagickReadImage(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_strcspn<P0, P1>(p0: *const P0, p1: *const P1) -> usize { unsafe { sys_ext3::strcspn(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_strspn<P0, P1>(p0: *const P0, p1: *const P1) -> usize { unsafe { sys_ext3::strspn(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_fgets<P0, P2, R>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2) -> *mut R { unsafe { sys_ext3::fgets(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_listen(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::listen(p0, p1) } }
+pub fn c_usleep(p0: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::usleep(p0) } }
+pub fn c_getuid() -> ::core::ffi::c_int { unsafe { sys_ext3::getuid() } }
+pub fn c_geteuid() -> ::core::ffi::c_int { unsafe { sys_ext3::geteuid() } }
+pub fn c_select<P1, P2, P3>(p0: ::core::ffi::c_int, p1: *const P1, p2: *const P2, p3: *const P3) -> ::core::ffi::c_int { unsafe { sys_ext3::select(p0, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void, p3 as *mut ::core::ffi::c_void) } }
+pub fn c_getsockname<P1, P2>(p0: ::core::ffi::c_int, p1: *const P1, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::getsockname(p0, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_getpeername<P1, P2>(p0: ::core::ffi::c_int, p1: *const P1, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::getpeername(p0, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_shutdown(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::shutdown(p0, p1) } }
+pub fn c_fork() -> ::core::ffi::c_int { unsafe { sys_ext3::fork() } }
+pub fn c_chmod<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::chmod(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_mktime<P0>(p0: *const P0) -> ::core::ffi::c_long { unsafe { sys_ext3::mktime(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_fdopen<P1, R>(p0: ::core::ffi::c_int, p1: *const P1) -> *mut R { unsafe { sys_ext3::fdopen(p0, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_stpcpy<P0, P1>(p0: *const P0, p1: *const P1) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::stpcpy(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_strtok<P0, P1>(p0: *const P0, p1: *const P1) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::strtok(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_rand() -> ::core::ffi::c_int { unsafe { sys_ext3::rand() } }
+pub fn c_log2(p0: f64) -> f64 { unsafe { sys_ext3::log2(p0) } }
+pub fn c_acos(p0: f64) -> f64 { unsafe { sys_ext3::acos(p0) } }
+pub fn c_llabs(p0: ::core::ffi::c_long) -> ::core::ffi::c_long { unsafe { sys_ext3::llabs(p0) } }
+pub fn c_iconv<P0, P1, P2, P3>(p0: *const P0, p1: *const P1, p2: *const P2, p3: *const P3) -> usize { unsafe { sys_ext3::iconv(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void, p3 as *mut ::core::ffi::c_void) } }
+pub fn c_iconv_open<P0, P1, R>(p0: *const P0, p1: *const P1) -> *mut R { unsafe { sys_ext3::iconv_open(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_iconv_close<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::iconv_close(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_sigprocmask<P1, P2>(p0: ::core::ffi::c_int, p1: *const P1, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::sigprocmask(p0, p1 as *mut ::core::ffi::c_void, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_strtod<P0, P1>(p0: *const P0, p1: *const P1) -> f64 { unsafe { sys_ext3::strtod(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_deflateEnd<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::deflateEnd(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_inflate<P0>(p0: *const P0, p1: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::inflate(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_shmctl<P2>(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::shmctl(p0, p1, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_msgctl<P2>(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::msgctl(p0, p1, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_socketpair<P3>(p0: ::core::ffi::c_int, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: *const P3) -> ::core::ffi::c_int { unsafe { sys_ext3::socketpair(p0, p1, p2, p3 as *mut ::core::ffi::c_void) } }
+pub fn c_getpwnam<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::getpwnam(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_madvise<P0>(p0: *const P0, p1: usize, p2: ::core::ffi::c_int) -> ::core::ffi::c_int { unsafe { sys_ext3::madvise(p0 as *mut ::core::ffi::c_void, p1, p2) } }
+pub fn c_lo_read<P0, P2>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2, p3: usize) -> ::core::ffi::c_int { unsafe { sys_ext3::lo_read(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void, p3) } }
+pub fn c_tidySaveBuffer<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::tidySaveBuffer(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_zip_close<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::zip_close(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_zip_stat<P0, P1, P3>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int, p3: *const P3) -> ::core::ffi::c_int { unsafe { sys_ext3::zip_stat(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2, p3 as *mut ::core::ffi::c_void) } }
+pub fn c_onig_region_free<P0>(p0: *const P0, p1: ::core::ffi::c_int) { unsafe { sys_ext3::onig_region_free(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c_ldap_set_option<P0, P2>(p0: *const P0, p1: ::core::ffi::c_int, p2: *const P2) -> ::core::ffi::c_int { unsafe { sys_ext3::ldap_set_option(p0 as *mut ::core::ffi::c_void, p1, p2 as *mut ::core::ffi::c_void) } }
+pub fn c_ldap_result<P0, P3, P4>(p0: *const P0, p1: ::core::ffi::c_int, p2: ::core::ffi::c_int, p3: *const P3, p4: *const P4) -> ::core::ffi::c_int { unsafe { sys_ext3::ldap_result(p0 as *mut ::core::ffi::c_void, p1, p2, p3 as *mut ::core::ffi::c_void, p4 as *mut ::core::ffi::c_void) } }
+pub fn c_curl_version_info<R>(p0: ::core::ffi::c_int) -> *mut R { unsafe { sys_ext3::curl_version_info(p0) as *mut R } }
+pub fn c_curl_easy_strerror(p0: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_ext3::curl_easy_strerror(p0) } }
+pub fn c_curl_multi_init<R>() -> *mut R { unsafe { sys_ext3::curl_multi_init() as *mut R } }
+pub fn c_curl_multi_remove_handle<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::curl_multi_remove_handle(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c_curl_share_init<R>() -> *mut R { unsafe { sys_ext3::curl_share_init() as *mut R } }
+pub fn c_curl_share_cleanup<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::curl_share_cleanup(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_pthread_rwlock_unlock<P0>(p0: *const P0) -> ::core::ffi::c_int { unsafe { sys_ext3::pthread_rwlock_unlock(p0 as *mut ::core::ffi::c_void) } }
+pub fn c_udat_getCalendar<P0, R>(p0: *const P0) -> *mut R { unsafe { sys_ext3::udat_getCalendar(p0 as *mut ::core::ffi::c_void) as *mut R } }
+pub fn c_u_isspace(p0: ::core::ffi::c_int) -> bool { unsafe { sys_ext3::u_isspace(p0) } }
+pub fn c_ucal_setTimeZone<P0, P1, P3>(p0: *const P0, p1: *const P1, p2: ::core::ffi::c_int, p3: *const P3) -> ::core::ffi::c_int { unsafe { sys_ext3::ucal_setTimeZone(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void, p2, p3 as *mut ::core::ffi::c_void) } }
+pub fn c___gmpz_cmp_ui<P0>(p0: *const P0, p1: usize) -> ::core::ffi::c_int { unsafe { sys_ext3::__gmpz_cmp_ui(p0 as *mut ::core::ffi::c_void, p1) } }
+pub fn c___gmpz_set<P0, P1>(p0: *const P0, p1: *const P1) { unsafe { sys_ext3::__gmpz_set(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c___gmpz_jacobi<P0, P1>(p0: *const P0, p1: *const P1) -> ::core::ffi::c_int { unsafe { sys_ext3::__gmpz_jacobi(p0 as *mut ::core::ffi::c_void, p1 as *mut ::core::ffi::c_void) } }
+pub fn c___gmpz_init<P0>(p0: *const P0) { unsafe { sys_ext3::__gmpz_init(p0 as *mut ::core::ffi::c_void) } }
+pub fn c___gmpz_clear<P0>(p0: *const P0) { unsafe { sys_ext3::__gmpz_clear(p0 as *mut ::core::ffi::c_void) } }
 
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).

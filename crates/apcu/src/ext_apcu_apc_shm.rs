@@ -62,8 +62,8 @@ fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
     }
 }
 fn apc_shm_destroy(mut shmid: ::core::ffi::c_int) {
-    unsafe {
-    shmctl(shmid, IPC_RMID, ::core::ptr::null_mut::<shmid_ds>());
+    {
+    php_zend_helpers::c_shmctl(shmid, IPC_RMID, ::core::ptr::null_mut::<shmid_ds>());
     }
 }
 pub fn apc_shm_attach(mut size: size_t) -> *mut ::core::ffi::c_void {

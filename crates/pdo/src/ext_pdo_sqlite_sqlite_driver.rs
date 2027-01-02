@@ -1005,9 +1005,9 @@ fn pdo_sqlite_last_insert_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
-    unsafe {
-    let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
-    return zend_i64_to_str(sqlite3_last_insert_rowid((*H).db) as int64_t);
+    {
+    let mut H: *mut pdo_sqlite_db_handle = php_zend_helpers::ptr_mut_c(dbh).driver_data as *mut pdo_sqlite_db_handle;
+    return zend_i64_to_str(php_zend_helpers::c_sqlite3_last_insert_rowid(php_zend_helpers::ptr_mut_c(H).db) as int64_t);
     }
 }
 fn sqlite_handle_quoter(

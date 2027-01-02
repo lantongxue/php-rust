@@ -564,8 +564,8 @@ use php_zend_helpers::atoi;
 pub(crate) fn atof(
     mut __nptr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
-    unsafe {
-    return strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
+    {
+    return php_zend_helpers::c_strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
     }
 }
 pub const INT64_MAX: i64 = i64::MAX;

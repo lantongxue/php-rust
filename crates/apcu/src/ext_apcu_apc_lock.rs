@@ -114,14 +114,14 @@ fn apc_lock_wlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
     }
 }
 pub fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
-    unsafe {
-    pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
+    {
+    php_zend_helpers::c_pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
     }
 }
 pub fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
-    unsafe {
-    pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
+    {
+    php_zend_helpers::c_pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
     }
 }

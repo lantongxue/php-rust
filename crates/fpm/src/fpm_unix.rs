@@ -115,9 +115,9 @@ pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
 pub static fpm_pagesize: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 #[inline]
 fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
-    unsafe {
-    return strlen(name)
-        == strspn(name, b"0123456789\0" as *const u8 as *const ::core::ffi::c_char)
+    {
+    return php_zend_helpers::c_strlen(name)
+        == php_zend_helpers::c_strspn(name, b"0123456789\0" as *const u8 as *const ::core::ffi::c_char)
             as size_t;
     }
 }
