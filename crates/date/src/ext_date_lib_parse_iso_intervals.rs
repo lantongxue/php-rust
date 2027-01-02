@@ -43,7 +43,7 @@ use crate::ext_date_lib_timelib::timelib_error_container_dtor;
 use crate::ext_date_lib_timelib::timelib_rel_time_dtor;
 use crate::ext_date_lib_timelib::timelib_time_dtor;
 use php_zend_helpers::sys::{__ctype_b_loc};
-extern "C" {
+unsafe extern "C" {
 
 
 }
