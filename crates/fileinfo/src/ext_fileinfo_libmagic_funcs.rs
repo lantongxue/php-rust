@@ -1450,19 +1450,19 @@ pub extern "C" fn file_pop_buffer(
     mut ms: *mut magic_set,
     mut pb: *mut file_pushbuf_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     let mut rbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
-        _efree((*pb).buf as *mut ::core::ffi::c_void);
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ms).event_flags, EVENT_HAD_ERR) {
+        _efree(php_zend_helpers::ptr_mut_c(pb).buf as *mut ::core::ffi::c_void);
         _efree(pb as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    rbuf = (*ms).o.buf;
-    (*ms).o.buf = (*pb).buf;
-    (*ms).o.blen = (*pb).blen;
-    (*ms).offset = (*pb).offset;
+    rbuf = php_zend_helpers::ptr_mut_c(ms).o.buf;
+    php_zend_helpers::ptr_mut_c(ms).o.buf = php_zend_helpers::ptr_mut_c(pb).buf;
+    php_zend_helpers::ptr_mut_c(ms).o.blen = php_zend_helpers::ptr_mut_c(pb).blen;
+    php_zend_helpers::ptr_mut_c(ms).offset = php_zend_helpers::ptr_mut_c(pb).offset;
     _efree(pb as *mut ::core::ffi::c_void);
     return rbuf;
     }

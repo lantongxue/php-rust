@@ -930,12 +930,12 @@ pub fn cdf_unpack_dir(
 pub extern "C" fn cdf_zero_stream(
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*scn).sst_len = 0 as size_t;
-    (*scn).sst_dirlen = 0 as size_t;
-    (*scn).sst_ss = 0 as size_t;
-    _efree((*scn).sst_tab);
-    (*scn).sst_tab = NULL;
+    {
+    php_zend_helpers::ptr_mut_c(scn).sst_len = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(scn).sst_dirlen = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(scn).sst_ss = 0 as size_t;
+    _efree(php_zend_helpers::ptr_mut_c(scn).sst_tab);
+    php_zend_helpers::ptr_mut_c(scn).sst_tab = NULL;
     return -(1 as ::core::ffi::c_int);
     }
 }

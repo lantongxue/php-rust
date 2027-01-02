@@ -901,7 +901,7 @@ fn cdf_file_catalog_info(
     mut dir: *const cdf_dir_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut i: ::core::ffi::c_int = 0;
     i = cdf_read_user_stream(
         info,

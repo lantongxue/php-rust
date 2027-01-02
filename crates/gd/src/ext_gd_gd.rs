@@ -1557,28 +1557,28 @@ fn php_gd_font_object_to_zend_object(
 fn php_gd_font_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut php_gd_font_object = zend_object_alloc(
         ::core::mem::size_of::<php_gd_font_object>() as size_t,
         ce,
     ) as *mut php_gd_font_object;
     let mut zobj: *mut zend_object = php_gd_font_object_to_zend_object(obj);
-    (*obj).font = ::core::ptr::null_mut::<gdFont>();
+    php_zend_helpers::ptr_mut_c(obj).font = ::core::ptr::null_mut::<gdFont>();
     zend_object_std_init(zobj, ce);
     object_properties_init(zobj, ce);
-    (*zobj).handlers = php_gd_font_object_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(zobj).handlers = php_gd_font_object_handlers.as_ptr();
     return zobj;
     }
 }
 fn php_gd_font_object_free(mut zobj: *mut zend_object) {
-    unsafe {
+    {
     let mut obj: *mut php_gd_font_object = php_gd_font_object_from_zend_object(zobj);
-    if php_zend_type_core::ptr_is_present((*obj).font.is_null()) {
-        if !(*(*obj).font).data.is_null() {
-            _efree((*(*obj).font).data as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(obj).font.is_null()) {
+        if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(obj).font).data.is_null() {
+            _efree(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(obj).font).data as *mut ::core::ffi::c_void);
         }
-        _efree((*obj).font as *mut ::core::ffi::c_void);
-        (*obj).font = ::core::ptr::null_mut::<gdFont>();
+        _efree(php_zend_helpers::ptr_mut_c(obj).font as *mut ::core::ffi::c_void);
+        php_zend_helpers::ptr_mut_c(obj).font = ::core::ptr::null_mut::<gdFont>();
     }
     zend_object_std_dtor(zobj);
     }
@@ -20700,11 +20700,11 @@ fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
     }
 }
 fn _php_image_stream_ctxfreeandclose(mut ctx: *mut gdIOCtx) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
-        _php_stream_free((*ctx).data as *mut php_stream, PHP_STREAM_FREE_CLOSE);
-        (*ctx).data = NULL_0;
+        _php_stream_free(php_zend_helpers::ptr_mut_c(ctx).data as *mut php_stream, PHP_STREAM_FREE_CLOSE);
+        php_zend_helpers::ptr_mut_c(ctx).data = NULL_0;
     }
     _efree(ctx as *mut ::core::ffi::c_void);
     }

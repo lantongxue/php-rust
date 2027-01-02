@@ -882,16 +882,16 @@ fn ftp_object_from_zend_object(
 fn ftp_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut php_ftp_object = zend_object_alloc(
         ::core::mem::size_of::<php_ftp_object>() as size_t,
         ce,
     ) as *mut php_ftp_object;
     let mut zobj: *mut zend_object = ftp_object_to_zend_object(obj);
-    (*obj).ftp = ::core::ptr::null_mut::<ftpbuf_t>();
+    php_zend_helpers::ptr_mut_c(obj).ftp = ::core::ptr::null_mut::<ftpbuf_t>();
     zend_object_std_init(zobj, ce);
     object_properties_init(zobj, ce);
-    (*zobj).handlers = ftp_object_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(zobj).handlers = ftp_object_handlers.as_ptr();
     return zobj;
     }
 }

@@ -579,15 +579,15 @@ pub fn fpm_php_init_main() -> ::core::ffi::c_int {
 pub extern "C" fn fpm_php_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if 0 as ::core::ffi::c_int > fpm_php_apply_defines(wp)
         || 0 as ::core::ffi::c_int > fpm_php_set_allowed_clients(wp)
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::ptr_is_present((*wp).limit_extensions.is_null()) {
-        limit_extensions.set((*wp).limit_extensions);
-        (*wp).limit_extensions = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(wp).limit_extensions.is_null()) {
+        limit_extensions.set(php_zend_helpers::ptr_mut_c(wp).limit_extensions);
+        php_zend_helpers::ptr_mut_c(wp).limit_extensions = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
     php_child_init();
     return 0 as ::core::ffi::c_int;

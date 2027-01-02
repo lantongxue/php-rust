@@ -715,12 +715,12 @@ fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
     }
 }
 fn fpm_pctl_kill_idle_child(mut child: *mut fpm_child_s) {
-    unsafe {
-    if (*child).idle_kill {
-        fpm_pctl_kill((*child).pid, FPM_PCTL_KILL as ::core::ffi::c_int);
+    {
+    if php_zend_helpers::ptr_mut_c(child).idle_kill {
+        fpm_pctl_kill(php_zend_helpers::ptr_mut_c(child).pid, FPM_PCTL_KILL as ::core::ffi::c_int);
     } else {
-        (*child).idle_kill = true_0 != 0;
-        fpm_pctl_kill((*child).pid, FPM_PCTL_QUIT as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut_c(child).idle_kill = true_0 != 0;
+        fpm_pctl_kill(php_zend_helpers::ptr_mut_c(child).pid, FPM_PCTL_QUIT as ::core::ffi::c_int);
     };
     }
 }
