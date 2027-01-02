@@ -886,15 +886,15 @@ fn zend_parse_arg_number(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
+    {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
     {
-        *dest = arg;
+        php_zend_helpers::ptr_write_c(dest, arg);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
     {
-        *dest = ::core::ptr::null_mut::<zval>();
+        php_zend_helpers::ptr_write_c(dest, ::core::ptr::null_mut::<zval>());
     } else {
         return zend_parse_arg_number_slow(arg, dest, arg_num);
     }
@@ -1442,13 +1442,13 @@ pub fn zm_activate_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).timezone.is_null()) {
-        _efree((*date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).timezone.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
     }
-    (*date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*date_globals.as_ptr()).tzcache = ::core::ptr::null_mut::<HashTable>();
-    (*date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).tzcache = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     return SUCCESS;
     }
 }
@@ -1572,12 +1572,12 @@ pub fn zm_shutdown_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).last_errors.is_null()) {
-        timelib_error_container_dtor((*date_globals.as_ptr()).last_errors);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).last_errors.is_null()) {
+        timelib_error_container_dtor(php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).last_errors);
     }
-    (*date_globals.as_ptr()).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut_c(date_globals.as_ptr()).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return SUCCESS;
     }
 }
@@ -4629,10 +4629,10 @@ fn date_period_advance(
     mut it_time: *mut timelib_time,
     mut interval: *mut timelib_rel_time,
 ) {
-    unsafe {
-    (*it_time).have_relative = 1 as ::core::ffi::c_uint;
-    (*it_time).relative = *interval;
-    (*it_time).sse_uptodate = 0 as ::core::ffi::c_uint;
+    {
+    php_zend_helpers::ptr_mut_c(it_time).have_relative = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut_c(it_time).relative = php_zend_helpers::ptr_read(interval);
+    php_zend_helpers::ptr_mut_c(it_time).sse_uptodate = 0 as ::core::ffi::c_uint;
     timelib_update_ts(it_time, ::core::ptr::null_mut::<timelib_tzinfo>());
     timelib_update_from_sse(it_time);
     }
@@ -4657,21 +4657,21 @@ fn date_period_it_move_forward(mut iter: *mut zend_object_iterator) {
     }
 }
 fn date_period_it_rewind(mut iter: *mut zend_object_iterator) {
-    unsafe {
+    {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
-    (*iterator).current_index = 0 as ::core::ffi::c_int;
-    if !(*(*iterator).object).current.is_null() {
-        timelib_time_dtor((*(*iterator).object).current);
+    php_zend_helpers::ptr_mut_c(iterator).current_index = 0 as ::core::ffi::c_int;
+    if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).current.is_null() {
+        timelib_time_dtor(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).current);
     }
-    if (*(*iterator).object).start.is_null() {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).start.is_null() {
         date_throw_uninitialized_error(date_ce_period.get());
         return;
     }
-    (*(*iterator).object).current = timelib_time_clone((*(*iterator).object).start);
-    if !(*(*iterator).object).include_start_date {
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).current = timelib_time_clone(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).start);
+    if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).include_start_date {
         date_period_advance(
-            (*(*iterator).object).current,
-            (*(*iterator).object).interval,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).current,
+            php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(iterator).object).interval,
         );
     }
     date_period_it_invalidate_current(iter);

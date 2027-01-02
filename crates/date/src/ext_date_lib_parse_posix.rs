@@ -250,15 +250,15 @@ fn read_transition_spec(
     }
 }
 fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
-    unsafe {
+    {
     let mut tmp: *mut timelib_posix_trans_info =
         ::core::ptr::null_mut::<timelib_posix_trans_info>();
     tmp = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<timelib_posix_trans_info>() as size_t,
     ) as *mut timelib_posix_trans_info;
-    (*tmp).type_0 = TIMELIB_POSIX_TRANS_TYPE_JULIAN_FEB29;
-    (*tmp).hour = 2 as ::core::ffi::c_int * 3600 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(tmp).type_0 = TIMELIB_POSIX_TRANS_TYPE_JULIAN_FEB29;
+    php_zend_helpers::ptr_mut_c(tmp).hour = 2 as ::core::ffi::c_int * 3600 as ::core::ffi::c_int;
     return tmp;
     }
 }
@@ -268,18 +268,18 @@ fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
     }
 }
 pub fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ps).std.is_null()) {
-        _efree((*ps).std as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ps).std.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(ps).std as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*ps).dst.is_null()) {
-        _efree((*ps).dst as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ps).dst.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(ps).dst as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*ps).dst_begin.is_null()) {
-        timelib_posix_trans_info_dtor((*ps).dst_begin);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ps).dst_begin.is_null()) {
+        timelib_posix_trans_info_dtor(php_zend_helpers::ptr_mut_c(ps).dst_begin);
     }
-    if php_zend_type_core::ptr_is_present((*ps).dst_end.is_null()) {
-        timelib_posix_trans_info_dtor((*ps).dst_end);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(ps).dst_end.is_null()) {
+        timelib_posix_trans_info_dtor(php_zend_helpers::ptr_mut_c(ps).dst_end);
     }
     _efree(ps as *mut ::core::ffi::c_void);
     }

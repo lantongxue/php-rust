@@ -791,7 +791,7 @@ pub fn apc_sma_check_avail_contiguous(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut realsize: size_t = size
         .wrapping_add(
             (::core::mem::size_of::<block_t>() as size_t)
@@ -801,29 +801,29 @@ pub fn apc_sma_check_avail_contiguous(
         )
         .wrapping_add(ZEND_MM_ALIGNMENT)
         .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
-    let mut smaheader: *mut sma_header_t = (*sma).shmaddr as *mut sma_header_t;
-    if (*smaheader).avail < realsize {
+    let mut smaheader: *mut sma_header_t = php_zend_helpers::ptr_mut_c(sma).shmaddr as *mut sma_header_t;
+    if php_zend_helpers::ptr_mut_c(smaheader).avail < realsize {
         return false;
     }
-    if !apc_mutex_lock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock) {
+    if !apc_mutex_lock(&raw mut php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(sma).shmaddr as *mut sma_header_t)).sma_lock) {
         return false;
     }
     let mut cur: *mut block_t = (smaheader as *mut ::core::ffi::c_char)
-        .offset(
+        .wrapping_offset(
             ((::core::mem::size_of::<sma_header_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
                 .wrapping_sub(1 as usize)
                 & !(8 as ::core::ffi::c_int as usize).wrapping_sub(1 as usize)) as isize,
         ) as *mut block_t;
-    while php_zend_type_core::value_is_nonzero((*cur).fnext) {
-        cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
+    while php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(cur).fnext) {
+        cur = (smaheader as *mut ::core::ffi::c_char).wrapping_offset(php_zend_helpers::ptr_mut_c(cur).fnext as isize)
             as *mut block_t;
-        if (*cur).size >= realsize {
-            apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
+        if php_zend_helpers::ptr_mut_c(cur).size >= realsize {
+            apc_mutex_unlock(&raw mut php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(sma).shmaddr as *mut sma_header_t)).sma_lock);
             return true;
         }
     }
-    apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
+    apc_mutex_unlock(&raw mut php_zend_helpers::ptr_mut_c((php_zend_helpers::ptr_mut_c(sma).shmaddr as *mut sma_header_t)).sma_lock);
     return false;
     }
 }

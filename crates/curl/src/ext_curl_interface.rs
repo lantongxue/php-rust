@@ -2552,11 +2552,11 @@ pub fn curl_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*obj).handle as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.lval, php_zend_helpers::ptr_mut_c(obj).handle as zend_long);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_LONG as uint32_t);
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
@@ -4258,13 +4258,13 @@ fn seek_cb(
     mut offset: curl_off_t,
     mut origin: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut cb_arg: *mut mime_data_cb_arg = arg as *mut mime_data_cb_arg;
     let mut res: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent((*cb_arg).stream.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(cb_arg).stream.is_null()) {
         return CURL_SEEKFUNC_CANTSEEK;
     }
-    res = _php_stream_seek((*cb_arg).stream, offset as zend_off_t, origin);
+    res = _php_stream_seek(php_zend_helpers::ptr_mut_c(cb_arg).stream, offset as zend_off_t, origin);
     return if res == SUCCESS as ::core::ffi::c_int {
         CURL_SEEKFUNC_OK
     } else {

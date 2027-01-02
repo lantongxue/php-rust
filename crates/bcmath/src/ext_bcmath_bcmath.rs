@@ -6879,14 +6879,14 @@ fn bcmath_number_cast_object(
     mut ret: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     if type_0 == _IS_BOOL {
         let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
-        (*ret).u1.type_info = (if !bc_is_zero((*intern).num) {
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(ret).u1.type_info, (if !bc_is_zero(php_zend_helpers::ptr_mut_c(intern).num) {
             IS_TRUE
         } else {
             IS_FALSE
-        }) as uint32_t;
+        }) as uint32_t);
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, ret as *mut zval, type_0);
