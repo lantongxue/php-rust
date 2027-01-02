@@ -318,10 +318,10 @@ pub fn sapi_fcgi_getenv(
 
 /// sapi_fcgi_read_cookies (cgi_main.c:648-653).
 pub fn sapi_fcgi_read_cookies() -> *mut c_char {
-    unsafe {
+    {
     let sg = sapi_globals.as_ptr();
     let request =
-        (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
+        php_zend_helpers::ptr_mut_c(sg).server_context as *mut crate::main_fastcgi::fcgi_request;
     crate::main_fastcgi::fcgi_getenv(
         request,
         b"HTTP_COOKIE\0".as_ptr() as *const c_char,
@@ -1104,13 +1104,13 @@ pub fn sapi_cgi_activate() -> c_int {
 /// this at request end through sapi_deactivate_module, like
 /// C's php_request_shutdown.
 pub fn sapi_cgi_deactivate() -> c_int {
-    unsafe {
+    {
     let sg = sapi_globals.as_ptr();
-    if (*sg).sapi_started {
+    if php_zend_helpers::ptr_mut_c(sg).sapi_started {
         if is_fastcgi() {
             if !FCGI_PARENT.get()
                 && crate::main_fastcgi::fcgi_finish_request(
-                    (*sg).server_context
+                    php_zend_helpers::ptr_mut_c(sg).server_context
                         as *mut crate::main_fastcgi::fcgi_request,
                     0,
                 ) == 0
@@ -1118,7 +1118,7 @@ pub fn sapi_cgi_deactivate() -> c_int {
                 crate::main_main::php_handle_aborted_connection();
             }
         } else {
-            sapi_cgi_flush((*sg).server_context);
+            sapi_cgi_flush(php_zend_helpers::ptr_mut_c(sg).server_context);
         }
     }
     0

@@ -7409,7 +7409,7 @@ fn get_soap_1_1_enc_attribute(
     mut props: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
-    unsafe {
+    {
     return get_attribute_ex(props, name, SOAP_1_1_ENC_NAMESPACE.as_ptr());
     }
 }
@@ -7417,7 +7417,7 @@ fn get_soap_1_2_enc_attribute(
     mut props: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
-    unsafe {
+    {
     return get_attribute_ex(props, name, SOAP_1_2_ENC_NAMESPACE.as_ptr());
     }
 }

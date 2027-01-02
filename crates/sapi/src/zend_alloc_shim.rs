@@ -119,9 +119,9 @@ pub extern "C" fn sapi_flush() -> ::core::ffi::c_int {
 fn sapi_free_header(
     h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
 ) {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
-        crate::zend_alloc::_efree((*h).header as *mut ::core::ffi::c_void);
+    {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(h).header.is_null()) {
+        crate::zend_alloc::_efree(php_zend_helpers::ptr_mut_c(h).header as *mut ::core::ffi::c_void);
     }
     }
 }
@@ -1066,11 +1066,11 @@ pub fn sapi_cli_send_headers(
 pub fn sapi_server_flush(
     _server_context: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
-    if crate::zend_type_core::value_is_zero((*sg).headers_sent) {
+    if crate::zend_type_core::value_is_zero(php_zend_helpers::ptr_mut_c(sg).headers_sent) {
         sapi_send_headers();
-        (*sg).headers_sent = 1;
+        php_zend_helpers::ptr_mut_c(sg).headers_sent = 1;
     }
     }
 }
@@ -2179,7 +2179,7 @@ pub extern "C" fn zend_jit_debug_config(
 // zend_jit_trace.c); the degrade gate is removed.
 #[no_mangle]
 pub extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_check_support()
     }
 }
@@ -2192,7 +2192,7 @@ pub extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
 
 #[no_mangle]
 pub extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_status(
         ret as *mut crate::ext_opcache_jit_zend_jit_ir::zval,
     )
@@ -2286,7 +2286,7 @@ pub extern "C" fn zend_jit_startup(
     size: usize,
     reattached: bool,
 ) {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_startup(jit_buffer, size, reattached)
     }
 }
@@ -2296,7 +2296,7 @@ pub extern "C" fn zend_jit_op_array(
     op_array: *mut crate::ext_opcache_zend_persist::zend_op_array,
     script: *mut crate::ext_opcache_zend_persist::zend_script,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_op_array(
         op_array as *mut crate::ext_opcache_jit_zend_jit_ir::zend_op_array,
         script as *mut crate::ext_opcache_jit_zend_jit_ir::zend_script,
@@ -2308,7 +2308,7 @@ pub extern "C" fn zend_jit_op_array(
 pub extern "C" fn zend_jit_script(
     script: *mut crate::ext_opcache_zend_persist::zend_script,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_script(
         script as *mut crate::ext_opcache_jit_zend_jit_ir::zend_script,
     )

@@ -4249,7 +4249,7 @@ fn sxe_object_cast(
     mut writeobj: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     if type_0 == IS_STRING
         && zend_std_cast_object_tostring(readobj, writeobj as *mut zval, IS_STRING)
             as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int

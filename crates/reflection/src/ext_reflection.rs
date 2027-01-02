@@ -1457,17 +1457,17 @@ fn _free_function(mut fptr: *mut zend_function) {
     }
 }
 fn reflection_free_property_reference(mut reference: *mut property_reference) {
-    unsafe {
+    {
     zend_string_release_ex(
-        (*reference).unmangled_name as *mut zend_string,
+        php_zend_helpers::ptr_mut_c(reference).unmangled_name as *mut zend_string,
         false,
     );
     _efree(reference as *mut ::core::ffi::c_void);
     }
 }
 fn reflection_free_parameter_reference(mut reference: *mut parameter_reference) {
-    unsafe {
-    _free_function((*reference).fptr);
+    {
+    _free_function(php_zend_helpers::ptr_mut_c(reference).fptr);
     _efree(reference as *mut ::core::ffi::c_void);
     }
 }
@@ -4501,7 +4501,7 @@ pub fn zim_ReflectionClass___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot clone object using __clone()\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18619,7 +18619,7 @@ pub fn zim_ReflectionReference___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot directly instantiate ReflectionReference. Use ReflectionReference::fromArrayElement() instead\0"
@@ -18848,7 +18848,7 @@ pub fn zim_ReflectionAttribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot directly instantiate ReflectionAttribute\0" as *const u8
@@ -18861,7 +18861,7 @@ pub fn zim_ReflectionAttribute___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot clone object using __clone()\0" as *const u8 as *const ::core::ffi::c_char,
