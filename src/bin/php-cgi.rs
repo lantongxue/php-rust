@@ -623,7 +623,7 @@ fn run_once(
                 'C' => no_chdir = true,
                 'e' => unsafe {
                     // ZEND_COMPILE_EXTENDED_INFO (1<<0).
-                    php_c2rust::zend_compile::compiler_globals.get()
+                    (*php_c2rust::zend_compile::compiler_globals.as_ptr())
                         .compiler_options |= 1;
                 },
                 'f' => {
