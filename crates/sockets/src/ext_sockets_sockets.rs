@@ -108,12 +108,12 @@ pub type sockaddr_eon = php_zend_layout::SockaddrEon;
 pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
-extern "C" {
-    fn _php_stream_sock_open_from_socket(
+unsafe extern "C" {
+    safe fn _php_stream_sock_open_from_socket(
         socket_0: php_socket_t,
         persistent_id: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn php_set_inet6_addr(
+    safe fn php_set_inet6_addr(
         sin6: *mut sockaddr_in6,
         string: *mut zend_string,
         php_sock: *mut php_socket,
