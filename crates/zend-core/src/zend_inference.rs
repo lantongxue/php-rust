@@ -44394,7 +44394,7 @@ pub extern "C" fn zend_may_throw(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
 ) -> bool {
-    unsafe {
+    {
     return zend_may_throw_ex(
         opline,
         ssa_op,
