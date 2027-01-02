@@ -278,13 +278,13 @@ static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = ph
         },
     ]);
 pub fn php_default_post_reader() {
-    unsafe {
-    if strcmp(
-        (*sapi_globals.as_ptr()).request_info.request_method,
+    {
+    if php_zend_helpers::c_strcmp(
+        php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).request_info.request_method,
         b"POST\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0
     {
-        if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).request_info.post_entry.is_null()) {
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(sapi_globals.as_ptr()).request_info.post_entry.is_null()) {
             sapi_read_standard_form_data();
         }
     }

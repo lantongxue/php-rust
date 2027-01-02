@@ -165,10 +165,10 @@ pub fn _bc_new_num_ex(
     mut scale: size_t,
     mut persistent: bool,
 ) -> bc_num {
-    unsafe {
+    {
     let mut temp: bc_num = _bc_new_num_nonzeroed_ex_internal(length, scale, persistent);
-    memset(
-        (*temp).n_value as *mut ::core::ffi::c_void,
+    php_zend_helpers::c_memset(
+        php_zend_helpers::ptr_mut_c(temp).n_value as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         length.wrapping_add(scale),
     );

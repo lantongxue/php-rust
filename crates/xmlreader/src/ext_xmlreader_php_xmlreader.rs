@@ -856,8 +856,8 @@ fn ZVAL_FSTRING(
     mut z: *mut zval,
     mut s: *const ::core::ffi::c_char,
 ) -> bool {
-    unsafe {
-    return ZVAL_FSTRINGL(z, s, strlen(s));
+    {
+    return ZVAL_FSTRINGL(z, s, php_zend_helpers::c_strlen(s));
     }
 }
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

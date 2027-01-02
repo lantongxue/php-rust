@@ -309,14 +309,14 @@ pub fn inifile_version() -> *const ::core::ffi::c_char {
 }
 #[no_mangle]
 pub extern "C" fn inifile_key_free(mut key: *mut key_type) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*key).group.is_null()) {
-        _efree((*key).group as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(key).group.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(key).group as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present((*key).name.is_null()) {
-        _efree((*key).name as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(key).name.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(key).name as *mut ::core::ffi::c_void);
     }
-    memset(
+    php_zend_helpers::c_memset(
         key as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<key_type>() as size_t,

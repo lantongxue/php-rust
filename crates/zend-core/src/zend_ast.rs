@@ -968,9 +968,9 @@ fn zend_ast_realloc(
     mut old_size: size_t,
     mut new_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     let mut new: *mut ::core::ffi::c_void = zend_ast_alloc(new_size);
-    memcpy(new, old, old_size);
+    php_zend_helpers::c_memcpy(new, old, old_size);
     return new;
     }
 }

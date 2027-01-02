@@ -698,13 +698,13 @@ pub(crate) fn zend_call_method_with_2_params(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_call_method(
         object,
         obj_ce,
         fn_proxy,
         function_name,
-        strlen(function_name),
+        php_zend_helpers::c_strlen(function_name),
         retval,
         2 as uint32_t,
         arg1,

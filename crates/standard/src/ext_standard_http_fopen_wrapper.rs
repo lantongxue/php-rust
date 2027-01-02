@@ -790,13 +790,13 @@ fn php_stream_handle_proxy_authorization_header(
 fn php_stream_http_response_header_info_init(
     mut header_info: *mut php_stream_http_response_header_info,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         header_info as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_stream_http_response_header_info>() as size_t,
     );
-    (*header_info).follow_location = true;
+    php_zend_helpers::ptr_mut_c(header_info).follow_location = true;
     }
 }
 fn php_stream_http_response_header_trim(

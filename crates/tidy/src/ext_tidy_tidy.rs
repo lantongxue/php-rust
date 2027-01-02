@@ -2987,10 +2987,10 @@ pub fn zm_deactivate_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*tidy_globals.as_ptr()).clean_output = zend_ini_long(
+    {
+    php_zend_helpers::ptr_mut_c(tidy_globals.as_ptr()).clean_output = zend_ini_long(
         b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int,
     ) != 0;
     return SUCCESS;

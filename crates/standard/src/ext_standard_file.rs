@@ -821,13 +821,13 @@ fn file_context_dtor(mut res: *mut zend_resource) {
     }
 }
 fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         file_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_file_globals>() as size_t,
     );
-    (*file_globals_p).def_chunk_size = PHP_SOCK_CHUNK_SIZE as size_t;
+    php_zend_helpers::ptr_mut_c(file_globals_p).def_chunk_size = PHP_SOCK_CHUNK_SIZE as size_t;
     }
 }
 fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {

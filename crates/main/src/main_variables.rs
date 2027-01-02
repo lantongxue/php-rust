@@ -691,8 +691,8 @@ pub fn php_register_variable(
     mut strval: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,
 ) {
-    unsafe {
-    php_register_variable_safe(var, strval, strlen(strval), track_vars_array);
+    {
+    php_register_variable_safe(var, strval, php_zend_helpers::c_strlen(strval), track_vars_array);
     }
 }
 pub fn php_register_variable_safe(

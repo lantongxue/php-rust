@@ -778,9 +778,9 @@ pub const PDO_FIREBIRD_HANDLE_INITIALIZER: ::core::ffi::c_uint = 0
 fn php_get_isc_int64_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_INT64 {
-    unsafe {
+    {
     let mut ret: ISC_INT64 = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
         sqldata as *const ::core::ffi::c_void,
         ::core::mem::size_of::<ISC_INT64>() as size_t,
@@ -792,9 +792,9 @@ fn php_get_isc_int64_from_sqldata(
 fn php_get_isc_long_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_LONG {
-    unsafe {
+    {
     let mut ret: ISC_LONG = 0;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
         sqldata as *const ::core::ffi::c_void,
         ::core::mem::size_of::<ISC_LONG>() as size_t,
@@ -806,9 +806,9 @@ fn php_get_isc_long_from_sqldata(
 fn php_get_double_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ::core::ffi::c_double {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_double = 0.;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
         sqldata as *const ::core::ffi::c_void,
         ::core::mem::size_of::<::core::ffi::c_double>() as size_t,
@@ -820,9 +820,9 @@ fn php_get_double_from_sqldata(
 fn php_get_float_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ::core::ffi::c_float {
-    unsafe {
+    {
     let mut ret: ::core::ffi::c_float = 0.;
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
         sqldata as *const ::core::ffi::c_void,
         ::core::mem::size_of::<::core::ffi::c_float>() as size_t,
@@ -834,12 +834,12 @@ fn php_get_float_from_sqldata(
 fn php_get_isc_timestamp_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_TIMESTAMP {
-    unsafe {
+    {
     let mut ret: ISC_TIMESTAMP = ISC_TIMESTAMP {
         timestamp_date: 0,
         timestamp_time: 0,
     };
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
         sqldata as *const ::core::ffi::c_void,
         ::core::mem::size_of::<ISC_TIMESTAMP>() as size_t,
@@ -851,12 +851,12 @@ fn php_get_isc_timestamp_from_sqldata(
 fn php_get_isc_quad_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_QUAD {
-    unsafe {
+    {
     let mut ret: ISC_QUAD = GDS_QUAD_t {
         gds_quad_high: 0,
         gds_quad_low: 0,
     };
-    memcpy(
+    php_zend_helpers::c_memcpy(
         &raw mut ret as *mut ::core::ffi::c_void,
         sqldata as *const ::core::ffi::c_void,
         ::core::mem::size_of::<ISC_QUAD>() as size_t,

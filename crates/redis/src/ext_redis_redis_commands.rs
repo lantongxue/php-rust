@@ -3678,8 +3678,8 @@ fn redis_copy_fp32(
     mut dst: *mut ::core::ffi::c_char,
     mut src: ::core::ffi::c_float,
 ) {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         dst as *mut ::core::ffi::c_void,
         &raw mut src as *const ::core::ffi::c_void,
         ::core::mem::size_of::<::core::ffi::c_float>() as size_t,

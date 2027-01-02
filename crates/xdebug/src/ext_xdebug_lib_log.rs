@@ -1312,10 +1312,10 @@ fn php_ini_displayer_cb(
 fn if_overridden_xdebug_mode(
     mut name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if strcmp(b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char, name)
+    {
+    if php_zend_helpers::c_strcmp(b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char, name)
         == 0 as ::core::ffi::c_int
-        && php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.library.mode_from_environment)
+        && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.library.mode_from_environment)
     {
         return 1 as ::core::ffi::c_int;
     }

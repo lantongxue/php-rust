@@ -1988,12 +1988,12 @@ pub fn php_openssl_store_errors() {
     }
 }
 pub fn php_openssl_errors_set_mark() {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*openssl_globals.as_ptr()).errors.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(openssl_globals.as_ptr()).errors.is_null()) {
         return;
     }
-    if php_zend_type_core::ptr_is_absent((*openssl_globals.as_ptr()).errors_mark.is_null()) {
-        (*openssl_globals.as_ptr()).errors_mark = (if true {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(openssl_globals.as_ptr()).errors_mark.is_null()) {
+        php_zend_helpers::ptr_mut_c(openssl_globals.as_ptr()).errors_mark = (if true {
             __zend_calloc(
                 1 as size_t,
                 ::core::mem::size_of::<php_openssl_errors>() as size_t,
@@ -2002,9 +2002,9 @@ pub fn php_openssl_errors_set_mark() {
             _ecalloc(1 as size_t, ::core::mem::size_of::<php_openssl_errors>() as size_t)
         }) as *mut php_openssl_errors;
     }
-    memcpy(
-        (*openssl_globals.as_ptr()).errors_mark as *mut ::core::ffi::c_void,
-        (*openssl_globals.as_ptr()).errors as *const ::core::ffi::c_void,
+    php_zend_helpers::c_memcpy(
+        php_zend_helpers::ptr_mut_c(openssl_globals.as_ptr()).errors_mark as *mut ::core::ffi::c_void,
+        php_zend_helpers::ptr_mut_c(openssl_globals.as_ptr()).errors as *const ::core::ffi::c_void,
         ::core::mem::size_of::<php_openssl_errors>() as size_t,
     );
     }

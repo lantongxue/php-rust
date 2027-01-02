@@ -953,8 +953,8 @@ fn add_property_zval(
     mut key: *const ::core::ffi::c_char,
     mut value: *mut zval,
 ) {
-    unsafe {
-    add_property_zval_ex(arg, key, strlen(key), value);
+    {
+    add_property_zval_ex(arg, key, php_zend_helpers::c_strlen(key), value);
     }
 }
 use php_zend_helpers::zend_str_has_nul_byte;

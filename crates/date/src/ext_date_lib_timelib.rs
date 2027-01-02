@@ -142,9 +142,9 @@ pub extern "C" fn timelib_rel_time_dtor(mut t: *mut timelib_rel_time) {
 pub extern "C" fn timelib_rel_time_clone(
     mut rel: *mut timelib_rel_time,
 ) -> *mut timelib_rel_time {
-    unsafe {
+    {
     let mut tmp: *mut timelib_rel_time = timelib_rel_time_ctor();
-    memcpy(
+    php_zend_helpers::c_memcpy(
         tmp as *mut ::core::ffi::c_void,
         rel as *const ::core::ffi::c_void,
         ::core::mem::size_of::<timelib_rel_time>() as size_t,

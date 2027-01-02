@@ -1362,8 +1362,8 @@ pub const PHP_JSON_THROW_ON_ERROR: ::core::ffi::c_int =
 pub const PHP_JSON_PARSER_DEFAULT_DEPTH: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
 #[inline]
 fn php_json_encode_init(mut encoder: *mut php_json_encoder) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         encoder as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_json_encoder>() as size_t,

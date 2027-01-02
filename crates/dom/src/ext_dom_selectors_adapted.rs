@@ -544,8 +544,8 @@ fn lxb_selectors_cmp_html_name_lit(
     mut node: *const xmlNode,
     mut name: *const ::core::ffi::c_char,
 ) -> bool {
-    unsafe {
-    return strcmp((*node).name as *const ::core::ffi::c_char, name)
+    {
+    return php_zend_helpers::c_strcmp(php_zend_helpers::ptr_mut_c(node).name as *const ::core::ffi::c_char, name)
         == 0 as ::core::ffi::c_int;
     }
 }

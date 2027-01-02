@@ -10105,11 +10105,11 @@ pub fn zend_declare_class_constant_string(
     mut name_length: size_t,
     mut value: *const ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     if fast_registration() {
         return;
     }
-    zend_declare_class_constant_stringl(ce, name, name_length, value, strlen(value));
+    zend_declare_class_constant_stringl(ce, name, name_length, value, php_zend_helpers::c_strlen(value));
     }
 }
 pub fn zend_update_property_ex(

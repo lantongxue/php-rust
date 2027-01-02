@@ -3034,8 +3034,8 @@ fn dom_saveHTML_write_string_utf8_output(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
-    return dom_saveHTML_write_string_len_utf8_output(application_data, buf, strlen(buf));
+    {
+    return dom_saveHTML_write_string_len_utf8_output(application_data, buf, php_zend_helpers::c_strlen(buf));
     }
 }
 fn dom_saveHTML_write_string_len(
@@ -3097,8 +3097,8 @@ fn dom_saveHTML_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
-    return dom_saveHTML_write_string_len(application_data, buf, strlen(buf));
+    {
+    return dom_saveHTML_write_string_len(application_data, buf, php_zend_helpers::c_strlen(buf));
     }
 }
 fn dom_common_save(

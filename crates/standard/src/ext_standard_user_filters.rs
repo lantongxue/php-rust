@@ -550,8 +550,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
 fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
-    unsafe {
-    add_property_null_ex(arg, key, strlen(key));
+    {
+    add_property_null_ex(arg, key, php_zend_helpers::c_strlen(key));
     }
 }
 use php_zend_helpers::add_property_string;
@@ -562,8 +562,8 @@ fn add_property_zval(
     mut key: *const ::core::ffi::c_char,
     mut value: *mut zval,
 ) {
-    unsafe {
-    add_property_zval_ex(arg, key, strlen(key), value);
+    {
+    add_property_zval_ex(arg, key, php_zend_helpers::c_strlen(key), value);
     }
 }
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

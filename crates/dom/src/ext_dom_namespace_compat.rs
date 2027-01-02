@@ -759,13 +759,13 @@ fn php_dom_libxml_ns_mapper_get_ns_raw_strings(
     mut prefix: *const ::core::ffi::c_char,
     mut uri: *const ::core::ffi::c_char,
 ) -> xmlNsPtr {
-    unsafe {
+    {
     return php_dom_libxml_ns_mapper_get_ns_raw_strings_ex(
         mapper,
         prefix,
-        strlen(prefix),
+        php_zend_helpers::c_strlen(prefix),
         uri,
-        strlen(uri),
+        php_zend_helpers::c_strlen(uri),
     );
     }
 }

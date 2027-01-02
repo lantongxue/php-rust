@@ -364,15 +364,15 @@ fn free_redis_sentinel_object(mut object: *mut zend_object) {
     }
 }
 pub fn redis_sentinel_init_object_handlers() {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         redis_sentinel_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    (*redis_sentinel_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong
+    php_zend_helpers::ptr_mut_c(redis_sentinel_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    (*redis_sentinel_object_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut_c(redis_sentinel_object_handlers.as_ptr()).free_obj = Some(
         free_redis_sentinel_object,
     );
     }

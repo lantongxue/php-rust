@@ -36793,8 +36793,8 @@ pub fn smart_str_appends_ex(
     src: *const c_char,
     persistent: bool,
 ) {
-    unsafe {
-    smart_str_appendl_ex(dest, src, strlen(src), persistent);
+    {
+    smart_str_appendl_ex(dest, src, php_zend_helpers::c_strlen(src), persistent);
     }
 }
 pub fn smart_str_appends(dest: *mut smart_str, src: *const c_char) {

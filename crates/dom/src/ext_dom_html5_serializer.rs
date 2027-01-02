@@ -1328,10 +1328,10 @@ pub(crate) fn dom_local_name_compare_ex(
     mut tag_length: size_t,
     mut name_length: size_t,
 ) -> bool {
-    unsafe {
+    {
     return name_length == tag_length
-        && memcmp(
-            (*node).name as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
+        && php_zend_helpers::c_memcmp(
+            php_zend_helpers::ptr_mut_c(node).name as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
             tag as *const ::core::ffi::c_void,
             name_length.wrapping_add(1 as size_t),
         ) == 0 as ::core::ffi::c_int;

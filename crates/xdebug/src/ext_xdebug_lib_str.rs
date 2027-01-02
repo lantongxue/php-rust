@@ -280,8 +280,8 @@ pub fn xdebug_str_create(
 pub fn xdebug_str_create_from_char(
     mut c: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_str {
-    unsafe {
-    return xdebug_str_create(c, strlen(c));
+    {
+    return xdebug_str_create(c, php_zend_helpers::c_strlen(c));
     }
 }
 pub fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {

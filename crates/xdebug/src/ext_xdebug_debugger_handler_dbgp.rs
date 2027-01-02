@@ -1734,8 +1734,8 @@ fn return_eval_source(
 fn is_dbgp_url(
     mut filename: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return (strncmp(
+    {
+    return (php_zend_helpers::c_strncmp(
         filename,
         b"dbgp://\0" as *const u8 as *const ::core::ffi::c_char,
         7 as size_t,

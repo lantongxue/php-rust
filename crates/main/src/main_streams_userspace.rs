@@ -457,8 +457,8 @@ pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
 fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
-    unsafe {
-    add_property_null_ex(arg, key, strlen(key));
+    {
+    add_property_null_ex(arg, key, php_zend_helpers::c_strlen(key));
     }
 }
 #[inline(always)]
@@ -467,8 +467,8 @@ fn add_property_resource(
     mut key: *const ::core::ffi::c_char,
     mut r: *mut zend_resource,
 ) {
-    unsafe {
-    add_property_resource_ex(arg, key, strlen(key), r);
+    {
+    add_property_resource_ex(arg, key, php_zend_helpers::c_strlen(key), r);
     }
 }
 use php_zend_helpers::zend_call_known_instance_method;

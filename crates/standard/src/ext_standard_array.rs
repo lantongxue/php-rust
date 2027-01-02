@@ -1161,8 +1161,8 @@ pub static array_globals: php_zend_helpers::SyncCell<zend_array_globals> = php_z
     compare_deprecation_thrown: false,
 });
 fn php_array_init_globals(mut array_globals_0: *mut zend_array_globals) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         array_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_array_globals>() as size_t,

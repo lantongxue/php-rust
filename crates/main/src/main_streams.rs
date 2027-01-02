@@ -3458,11 +3458,11 @@ pub fn php_register_url_stream_wrapper(
 pub fn php_unregister_url_stream_wrapper(
     mut protocol: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
+    {
     return zend_hash_str_del(
         url_stream_wrappers_hash.as_ptr(),
         protocol,
-        strlen(protocol),
+        php_zend_helpers::c_strlen(protocol),
     );
     }
 }

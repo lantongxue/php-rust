@@ -372,11 +372,11 @@ pub fn php_stream_filter_register_factory(
 pub fn php_stream_filter_unregister_factory(
     mut filterpattern: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
+    {
     return zend_hash_str_del(
         stream_filters_hash.as_ptr(),
         filterpattern,
-        strlen(filterpattern),
+        php_zend_helpers::c_strlen(filterpattern),
     );
     }
 }

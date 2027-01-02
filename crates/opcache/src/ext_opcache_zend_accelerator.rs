@@ -1303,23 +1303,23 @@ static orig_include_path_on_modify: php_zend_helpers::SyncCell<php_zend_layout::
 static orig_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub const ZCG_KEY_LEN: ::core::ffi::c_int = MAXPATHLEN * 8 as ::core::ffi::c_int;
 fn bzero_aligned(mut mem: *mut ::core::ffi::c_void, mut size: size_t) {
-    unsafe {
-    memset(mem, 0 as ::core::ffi::c_int, size);
+    {
+    php_zend_helpers::c_memset(mem, 0 as ::core::ffi::c_int, size);
     }
 }
 #[inline]
 fn is_cacheable_stream_path(mut filename: *const zend_string) -> bool {
-    unsafe {
+    {
     return zend_string_starts_with_cstr(
         filename as *const zend_string,
         b"file://\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"file://\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"file://\0" as *const u8 as *const ::core::ffi::c_char),
     ) as ::core::ffi::c_int
         != 0
         || zend_string_starts_with_cstr(
             filename as *const zend_string,
             b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
-            strlen(b"phar://\0" as *const u8 as *const ::core::ffi::c_char),
+            php_zend_helpers::c_strlen(b"phar://\0" as *const u8 as *const ::core::ffi::c_char),
         ) as ::core::ffi::c_int
             != 0;
     }
@@ -5294,13 +5294,13 @@ fn zend_accel_init_shm() -> zend_result {
     }
 }
 fn accel_globals_ctor(mut accel_globals_0: *mut zend_accel_globals) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         accel_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_accel_globals>() as size_t,
     );
-    (*accel_globals_0).key =
+    php_zend_helpers::ptr_mut_c(accel_globals_0).key =
         zend_string_alloc(ZCG_KEY_LEN as size_t, true_0 != 0) as *mut zend_string;
     }
 }

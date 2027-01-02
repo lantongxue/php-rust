@@ -721,8 +721,8 @@ pub const NAME_HASH_MAX_NAME_LENGTH: ::core::ffi::c_int = 23 as ::core::ffi::c_i
 pub extern "C" fn mbfl_name2encoding(
     mut name: *const ::core::ffi::c_char,
 ) -> *const mbfl_encoding {
-    unsafe {
-    return mbfl_name2encoding_ex(name, strlen(name));
+    {
+    return mbfl_name2encoding_ex(name, php_zend_helpers::c_strlen(name));
     }
 }
 #[no_mangle]

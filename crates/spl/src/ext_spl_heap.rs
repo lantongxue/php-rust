@@ -639,15 +639,15 @@ fn spl_heap_elem_copy(
     mut to: *mut ::core::ffi::c_void,
     mut from: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    if (*heap).elem_size == ::core::mem::size_of::<spl_pqueue_elem>() as usize {
-        memcpy(
+    {
+    if php_zend_helpers::ptr_mut_c(heap).elem_size == ::core::mem::size_of::<spl_pqueue_elem>() as usize {
+        php_zend_helpers::c_memcpy(
             to,
             from,
             ::core::mem::size_of::<spl_pqueue_elem>() as size_t,
         );
     } else {
-        memcpy(to, from, ::core::mem::size_of::<zval>() as size_t);
+        php_zend_helpers::c_memcpy(to, from, ::core::mem::size_of::<zval>() as size_t);
     };
     }
 }

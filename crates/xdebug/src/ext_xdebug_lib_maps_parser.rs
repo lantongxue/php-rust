@@ -206,8 +206,8 @@ fn state_get_error_line(state: &path_maps_parser_state) -> ::core::ffi::c_int {
 fn state_get_error_message(
     mut state: *mut path_maps_parser_state,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    return strdup((*state).error_message);
+    {
+    return php_zend_helpers::c_strdup(php_zend_helpers::ptr_mut_c(state).error_message);
     }
 }
 fn state_open_file(

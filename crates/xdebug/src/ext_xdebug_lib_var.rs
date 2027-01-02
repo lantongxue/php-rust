@@ -745,15 +745,15 @@ pub fn xdebug_objdebug_pp(
 pub fn xdebug_error_type_simple(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    return strdup(crate::xdebug_core::error_type_simple(type_0).as_ptr() as *const ::core::ffi::c_char);
+    {
+    return php_zend_helpers::c_strdup(crate::xdebug_core::error_type_simple(type_0).as_ptr() as *const ::core::ffi::c_char);
     }
 }
 pub fn xdebug_error_type(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    return strdup(crate::xdebug_core::error_type(type_0).as_ptr() as *const ::core::ffi::c_char);
+    {
+    return php_zend_helpers::c_strdup(crate::xdebug_core::error_type(type_0).as_ptr() as *const ::core::ffi::c_char);
     }
 }
 pub fn xdebug_get_zval_with_opline(

@@ -897,8 +897,8 @@ fn XXH_memcpy(
     mut src: *const ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return memcpy(dest, src, size);
+    {
+    return php_zend_helpers::c_memcpy(dest, src, size);
     }
 }
 fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {

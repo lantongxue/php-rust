@@ -5854,8 +5854,8 @@ pub fn zm_info_sqlite3(mut zend_module: *mut zend_module_entry) {
     }
 }
 pub fn zm_globals_ctor_sqlite3(mut sqlite3_globals_0: *mut zend_sqlite3_globals) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         sqlite3_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_sqlite3_globals>() as size_t,

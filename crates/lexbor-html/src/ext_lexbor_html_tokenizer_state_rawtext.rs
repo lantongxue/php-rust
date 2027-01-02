@@ -399,18 +399,18 @@ pub(crate) fn lxb_html_tokenizer_temp_append(
     mut data: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    if (*tkz).pos.offset(size as isize) > (*tkz).end as *mut lxb_char_t {
+    {
+    if php_zend_helpers::ptr_mut_c(tkz).pos.wrapping_offset(size as isize) > php_zend_helpers::ptr_mut_c(tkz).end as *mut lxb_char_t {
         if lxb_html_tokenizer_temp_realloc(tkz, size) != 0 {
-            return (*tkz).status;
+            return php_zend_helpers::ptr_mut_c(tkz).status;
         }
     }
-    (*tkz).pos = (memcpy(
-        (*tkz).pos as *mut ::core::ffi::c_void,
+    php_zend_helpers::ptr_mut_c(tkz).pos = (php_zend_helpers::c_memcpy(
+        php_zend_helpers::ptr_mut_c(tkz).pos as *mut ::core::ffi::c_void,
         data as *const ::core::ffi::c_void,
         size,
     ) as *mut lxb_char_t)
-        .offset(size as isize);
+        .wrapping_offset(size as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }

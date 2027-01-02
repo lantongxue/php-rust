@@ -948,9 +948,9 @@ pub fn php_hash_copy(
     mut orig_context: *const ::core::ffi::c_void,
     mut dest_context: *mut ::core::ffi::c_void,
 ) -> zend_result {
-    unsafe {
+    {
     let mut hash_ops: *mut php_hash_ops = ops as *mut php_hash_ops;
-    memcpy(dest_context, orig_context, (*hash_ops).context_size);
+    php_zend_helpers::c_memcpy(dest_context, orig_context, php_zend_helpers::ptr_mut_c(hash_ops).context_size);
     return SUCCESS;
     }
 }

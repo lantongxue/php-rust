@@ -974,8 +974,8 @@ pub static intl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
     }
 });
 pub fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl_globals) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         intl_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_intl_globals>() as size_t,

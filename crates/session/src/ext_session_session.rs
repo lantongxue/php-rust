@@ -1672,8 +1672,8 @@ pub fn php_session_valid_key_ex(
 pub fn php_session_valid_key(
     mut key: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
-    return php_session_valid_key_len(key, strlen(key));
+    {
+    return php_session_valid_key_len(key, php_zend_helpers::c_strlen(key));
     }
 }
 fn php_session_gc(mut immediate: bool) -> zend_long {
@@ -4678,11 +4678,11 @@ fn _php_cache_limiter_private_no_expire() {
     }
 }
 fn _php_cache_limiter_private() {
-    unsafe {
+    {
     sapi_add_header_ex(
         b"Expires: Thu, 19 Nov 1981 08:52:00 GMT\0" as *const u8
             as *const ::core::ffi::c_char,
-        strlen(
+        php_zend_helpers::c_strlen(
             b"Expires: Thu, 19 Nov 1981 08:52:00 GMT\0" as *const u8
                 as *const ::core::ffi::c_char,
         ),
@@ -4693,11 +4693,11 @@ fn _php_cache_limiter_private() {
     }
 }
 fn _php_cache_limiter_nocache() {
-    unsafe {
+    {
     sapi_add_header_ex(
         b"Expires: Thu, 19 Nov 1981 08:52:00 GMT\0" as *const u8
             as *const ::core::ffi::c_char,
-        strlen(
+        php_zend_helpers::c_strlen(
             b"Expires: Thu, 19 Nov 1981 08:52:00 GMT\0" as *const u8
                 as *const ::core::ffi::c_char,
         ),
@@ -4707,7 +4707,7 @@ fn _php_cache_limiter_nocache() {
     sapi_add_header_ex(
         b"Cache-Control: no-store, no-cache, must-revalidate\0" as *const u8
             as *const ::core::ffi::c_char,
-        strlen(
+        php_zend_helpers::c_strlen(
             b"Cache-Control: no-store, no-cache, must-revalidate\0" as *const u8
                 as *const ::core::ffi::c_char,
         ),
@@ -4716,7 +4716,7 @@ fn _php_cache_limiter_nocache() {
     );
     sapi_add_header_ex(
         b"Pragma: no-cache\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"Pragma: no-cache\0" as *const u8 as *const ::core::ffi::c_char),
+        php_zend_helpers::c_strlen(b"Pragma: no-cache\0" as *const u8 as *const ::core::ffi::c_char),
         true,
         true,
     );

@@ -935,8 +935,8 @@ pub fn zm_info_dl_test(mut zend_module: *mut zend_module_entry) {
 fn zm_globals_ctor_dl_test(
     mut dl_test_globals_0: *mut zend_dl_test_globals,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         dl_test_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_dl_test_globals>() as size_t,

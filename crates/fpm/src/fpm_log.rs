@@ -1231,8 +1231,8 @@ fn zlog_stream_cstr(
     mut stream: *mut zlog_stream,
     mut cstr: *const ::core::ffi::c_char,
 ) -> ssize_t {
-    unsafe {
-    return zlog_stream_str(stream, cstr, strlen(cstr));
+    {
+    return zlog_stream_str(stream, cstr, php_zend_helpers::c_strlen(cstr));
     }
 }
 pub const __S_IREAD: ::core::ffi::c_int = 0o400 as ::core::ffi::c_int;

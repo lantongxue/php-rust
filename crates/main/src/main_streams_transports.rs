@@ -472,8 +472,8 @@ pub fn php_stream_xport_register(
 pub fn php_stream_xport_unregister(
     mut protocol: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return zend_hash_str_del(xport_hash.as_ptr(), protocol, strlen(protocol))
+    {
+    return zend_hash_str_del(xport_hash.as_ptr(), protocol, php_zend_helpers::c_strlen(protocol))
         as ::core::ffi::c_int;
     }
 }

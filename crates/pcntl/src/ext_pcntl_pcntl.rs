@@ -1031,8 +1031,8 @@ static orig_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptR
 pub fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         pcntl_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_pcntl_globals>() as size_t,

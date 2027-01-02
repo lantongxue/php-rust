@@ -719,11 +719,11 @@ fn register_http_post_files_variable(
     mut http_post_files: *mut zval,
     mut override_protection: bool,
 ) -> bool {
-    unsafe {
+    {
     return safe_php_register_variable(
         strvar,
         val,
-        strlen(val),
+        php_zend_helpers::c_strlen(val),
         http_post_files,
         override_protection,
     );

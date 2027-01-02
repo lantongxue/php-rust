@@ -232,11 +232,11 @@ pub fn xdebug_xml_add_text(
     mut xml: *mut xdebug_xml_node,
     mut text: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
+    {
     xdebug_xml_add_text_ex(
         xml,
         text,
-        strlen(text) as ::core::ffi::c_int,
+        php_zend_helpers::c_strlen(text) as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );

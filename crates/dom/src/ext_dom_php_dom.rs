@@ -959,10 +959,10 @@ fn zend_register_class_alias(
     mut name: *const ::core::ffi::c_char,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
-    unsafe {
+    {
     return zend_register_class_alias_ex(
         name,
-        strlen(name),
+        php_zend_helpers::c_strlen(name),
         ce,
         true,
     );

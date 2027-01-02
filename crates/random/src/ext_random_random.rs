@@ -960,8 +960,8 @@ pub fn php_random_status_copy(
     mut old_status: *mut ::core::ffi::c_void,
     mut new_status: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return memcpy(new_status, old_status, (*algo).state_size);
+    {
+    return php_zend_helpers::c_memcpy(new_status, old_status, php_zend_helpers::ptr_mut_c(algo).state_size);
     }
 }
 pub fn php_random_status_free(

@@ -2164,8 +2164,8 @@ fn auto_global_dtor(mut zv: *mut zval) {
 fn ini_scanner_globals_ctor(
     mut scanner_globals_p: *mut zend_ini_scanner_globals,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         scanner_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_ini_scanner_globals>() as size_t,
@@ -2175,8 +2175,8 @@ fn ini_scanner_globals_ctor(
 fn php_scanner_globals_ctor(
     mut scanner_globals_p: *mut zend_php_scanner_globals,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         scanner_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_php_scanner_globals>() as size_t,

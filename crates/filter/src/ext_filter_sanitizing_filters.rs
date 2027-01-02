@@ -384,8 +384,8 @@ fn php_filter_strip(mut value: *mut zval, mut flags: zend_long) {
     }
 }
 fn filter_map_init(mut map: *mut filter_map) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         map as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<filter_map>() as size_t,

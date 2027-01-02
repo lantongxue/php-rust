@@ -1784,9 +1784,9 @@ fn php_mb_get_encoding_or_pass(
     mut encoding_name: *const ::core::ffi::c_char,
     mut encoding_name_len: size_t,
 ) -> *const mbfl_encoding {
-    unsafe {
-    if encoding_name_len == strlen(b"pass\0" as *const u8 as *const ::core::ffi::c_char)
-        && strncmp(
+    {
+    if encoding_name_len == php_zend_helpers::c_strlen(b"pass\0" as *const u8 as *const ::core::ffi::c_char)
+        && php_zend_helpers::c_strncmp(
             encoding_name,
             b"pass\0" as *const u8 as *const ::core::ffi::c_char,
             encoding_name_len,

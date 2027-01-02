@@ -1934,14 +1934,14 @@ fn uriParseUriTailTwoA(
 use self::uriParsePathAbsEmptyA as uriParseZeroMoreSlashSegsA;
 #[inline]
 fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
-    unsafe {
-    let uriBackup: *mut UriUriA = (*state).uri;
-    memset(
+    {
+    let uriBackup: *mut UriUriA = php_zend_helpers::ptr_mut_c(state).uri;
+    php_zend_helpers::c_memset(
         state as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<UriParserStateA>() as size_t,
     );
-    (*state).uri = uriBackup;
+    php_zend_helpers::ptr_mut_c(state).uri = uriBackup;
     }
 }
 #[inline]
@@ -4032,14 +4032,14 @@ fn uriParseUriTailTwoW(
 use self::uriParsePathAbsEmptyW as uriParseZeroMoreSlashSegsW;
 #[inline]
 fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
-    unsafe {
-    let uriBackup: *mut UriUriW = (*state).uri;
-    memset(
+    {
+    let uriBackup: *mut UriUriW = php_zend_helpers::ptr_mut_c(state).uri;
+    php_zend_helpers::c_memset(
         state as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<UriParserStateW>() as size_t,
     );
-    (*state).uri = uriBackup;
+    php_zend_helpers::ptr_mut_c(state).uri = uriBackup;
     }
 }
 #[inline]

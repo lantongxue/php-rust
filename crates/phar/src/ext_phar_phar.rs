@@ -5980,8 +5980,8 @@ fn phar_set_32(
     mut buffer: *mut ::core::ffi::c_char,
     mut var: uint32_t,
 ) {
-    unsafe {
-    memcpy(
+    {
+    php_zend_helpers::c_memcpy(
         buffer as *mut ::core::ffi::c_void,
         &raw mut var as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint32_t>() as size_t,

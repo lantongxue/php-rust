@@ -985,9 +985,9 @@ pub fn mbfl_filt_conv_html_dec_copy(
     mut src: *mut mbfl_convert_filter,
     mut dest: *mut mbfl_convert_filter,
 ) {
-    unsafe {
-    *dest = *src;
-    (*dest).opaque = if false {
+    {
+    php_zend_helpers::ptr_write_c(dest, php_zend_helpers::ptr_read(src));
+    php_zend_helpers::ptr_mut_c(dest).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -1058,9 +1058,9 @@ pub fn mbfl_filt_conv_html_dec_copy(
     } else {
         _emalloc((16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as size_t)
     };
-    memcpy(
-        (*dest).opaque,
-        (*src).opaque,
+    php_zend_helpers::c_memcpy(
+        php_zend_helpers::ptr_mut_c(dest).opaque,
+        php_zend_helpers::ptr_mut_c(src).opaque,
         (html_enc_buffer_size + 1 as ::core::ffi::c_int) as size_t,
     );
     }

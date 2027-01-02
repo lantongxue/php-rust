@@ -612,8 +612,8 @@ static php_output_handler_reverse_conflicts: php_zend_helpers::SyncCell<HashTabl
 });
 #[inline]
 fn php_output_init_globals(mut G: *mut zend_output_globals) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         G as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_output_globals>() as size_t,

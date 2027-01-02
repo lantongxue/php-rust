@@ -1558,8 +1558,8 @@ fn lexbor_libxml2_bridge_convert(
 pub extern "C" fn lexbor_libxml2_bridge_parse_context_init(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
 ) {
-    unsafe {
-    memset(
+    {
+    php_zend_helpers::c_memset(
         ctx as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lexbor_libxml2_bridge_parse_context>() as size_t,

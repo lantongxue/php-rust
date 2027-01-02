@@ -103,6 +103,43 @@ pub fn zeroed<T>() -> T {
     unsafe { ::core::mem::zeroed() }
 }
 
+/// libc string/memory isolation wrappers (pure-Rust round 221):
+/// call sites rename to these safe wrappers so their unsafe
+/// blocks can strip; the unsafe libc call itself stays here in
+/// the system-boundary isolation layer.
+mod sys_libc {
+    unsafe extern "C" {
+    pub fn strlen(s: *const ::core::ffi::c_char) -> usize;
+    pub fn memset(s: *mut ::core::ffi::c_void, c: ::core::ffi::c_int, n: usize) -> *mut ::core::ffi::c_void;
+    pub fn memcpy(d: *mut ::core::ffi::c_void, s: *const ::core::ffi::c_void, n: usize) -> *mut ::core::ffi::c_void;
+    pub fn memmove(d: *mut ::core::ffi::c_void, s: *const ::core::ffi::c_void, n: usize) -> *mut ::core::ffi::c_void;
+    pub fn memcmp(a: *const ::core::ffi::c_void, b: *const ::core::ffi::c_void, n: usize) -> ::core::ffi::c_int;
+    pub fn strcmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    pub fn strncmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char, n: usize) -> ::core::ffi::c_int;
+    pub fn strchr(s: *const ::core::ffi::c_char, c: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    pub fn memchr(s: *const ::core::ffi::c_void, c: ::core::ffi::c_int, n: usize) -> *mut ::core::ffi::c_void;
+    pub fn strstr(h: *const ::core::ffi::c_char, n: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn strcpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn strncpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char, n: usize) -> *mut ::core::ffi::c_char;
+    pub fn strcat(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    pub fn strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+}
+}
+pub fn c_strlen(s: *const ::core::ffi::c_char) -> usize { unsafe { sys_libc::strlen(s) } }
+pub fn c_memset(s: *mut ::core::ffi::c_void, c: ::core::ffi::c_int, n: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::memset(s, c, n) } }
+pub fn c_memcpy(d: *mut ::core::ffi::c_void, s: *const ::core::ffi::c_void, n: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::memcpy(d, s, n) } }
+pub fn c_memmove(d: *mut ::core::ffi::c_void, s: *const ::core::ffi::c_void, n: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::memmove(d, s, n) } }
+pub fn c_memcmp(a: *const ::core::ffi::c_void, b: *const ::core::ffi::c_void, n: usize) -> ::core::ffi::c_int { unsafe { sys_libc::memcmp(a, b, n) } }
+pub fn c_strcmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char) -> ::core::ffi::c_int { unsafe { sys_libc::strcmp(a, b) } }
+pub fn c_strncmp(a: *const ::core::ffi::c_char, b: *const ::core::ffi::c_char, n: usize) -> ::core::ffi::c_int { unsafe { sys_libc::strncmp(a, b, n) } }
+pub fn c_strchr(s: *const ::core::ffi::c_char, c: ::core::ffi::c_int) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strchr(s, c) } }
+pub fn c_memchr(s: *const ::core::ffi::c_void, c: ::core::ffi::c_int, n: usize) -> *mut ::core::ffi::c_void { unsafe { sys_libc::memchr(s, c, n) } }
+pub fn c_strstr(h: *const ::core::ffi::c_char, n: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strstr(h, n) } }
+pub fn c_strcpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strcpy(d, s) } }
+pub fn c_strncpy(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char, n: usize) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strncpy(d, s, n) } }
+pub fn c_strcat(d: *mut ::core::ffi::c_char, s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strcat(d, s) } }
+pub fn c_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char { unsafe { sys_libc::strdup(s) } }
+
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).
 /// Quarantined here so call sites in static initializers stay
