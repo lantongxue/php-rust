@@ -6520,10 +6520,10 @@ fn zif_zend_test_set_local_var(
 fn zend_test_class_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut obj: *mut zend_object = zend_objects_new(class_type);
     object_properties_init(obj, class_type);
-    (*obj).handlers = zend_test_class_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(obj).handlers = zend_test_class_handlers.as_ptr();
     return obj;
     }
 }

@@ -9774,7 +9774,7 @@ pub fn zend_declare_property(
     mut property: *mut zval,
     mut access_type: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     if fast_registration() {
         return;
     }
@@ -10079,7 +10079,7 @@ pub fn zend_declare_class_constant_stringl(
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
 ) {
-    unsafe {
+    {
     if fast_registration() {
         return;
     }
@@ -10092,10 +10092,10 @@ pub fn zend_declare_class_constant_stringl(
     let mut __s: *mut zend_string = zend_string_init(
         value,
         value_length,
-        (*ce).type_0 as ::core::ffi::c_int & 1 as ::core::ffi::c_int != 0,
+        php_zend_helpers::ptr_mut_c(ce).type_0 as ::core::ffi::c_int & 1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     zend_declare_class_constant(ce, name, name_length, &raw mut constant);
     }
 }
@@ -10290,7 +10290,7 @@ pub fn zend_update_property_stringl(
     mut value: *const ::core::ffi::c_char,
     mut value_len: size_t,
 ) {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -10299,8 +10299,8 @@ pub fn zend_update_property_stringl(
     let mut __z: *mut zval = &raw mut tmp;
     let mut __s: *mut zend_string =
         zend_string_init(value, value_len, false) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     zval_set_refcount_p(&raw mut tmp, 0 as uint32_t);
     zend_update_property(scope, object, name, name_length, &raw mut tmp);
     }

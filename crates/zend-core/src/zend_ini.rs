@@ -890,7 +890,7 @@ pub fn zend_alter_ini_entry_chars(
     mut modify_type: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut ret: zend_result = SUCCESS;
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     new_value = zend_string_init(value, value_length, crate::zend_type_core::flags_are_clear(stage, ZEND_INI_STAGE_IN_REQUEST))
@@ -914,7 +914,7 @@ pub fn zend_alter_ini_entry_chars_ex(
     mut stage: ::core::ffi::c_int,
     mut force_change: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     let mut ret: zend_result = SUCCESS;
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     new_value = zend_string_init(value, value_length, crate::zend_type_core::flags_are_clear(stage, ZEND_INI_STAGE_IN_REQUEST))

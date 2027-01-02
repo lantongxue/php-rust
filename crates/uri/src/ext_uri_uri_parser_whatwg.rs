@@ -1030,16 +1030,16 @@ fn php_uri_parser_whatwg_scheme_read(
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string = zend_string_init(
-        (*lexbor_uri).scheme.name.data as *const ::core::ffi::c_char,
-        (*lexbor_uri).scheme.name.length,
+        php_zend_helpers::ptr_mut_c(lexbor_uri).scheme.name.data as *const ::core::ffi::c_char,
+        php_zend_helpers::ptr_mut_c(lexbor_uri).scheme.name.length,
         false,
     ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     return SUCCESS;
     }
 }
@@ -1423,19 +1423,19 @@ fn php_uri_parser_whatwg_query_read(
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    if php_zend_type_core::ptr_is_present((*lexbor_uri).query.data.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(lexbor_uri).query.data.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = zend_string_init(
-            (*lexbor_uri).query.data as *const ::core::ffi::c_char,
-            (*lexbor_uri).query.length,
+            php_zend_helpers::ptr_mut_c(lexbor_uri).query.data as *const ::core::ffi::c_char,
+            php_zend_helpers::ptr_mut_c(lexbor_uri).query.length,
             false,
         ) as *mut zend_string;
-        (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     } else {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, IS_NULL as uint32_t);
     }
     return SUCCESS;
     }
@@ -1470,19 +1470,19 @@ fn php_uri_parser_whatwg_fragment_read(
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
+    {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    if php_zend_type_core::ptr_is_present((*lexbor_uri).fragment.data.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(lexbor_uri).fragment.data.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = zend_string_init(
-            (*lexbor_uri).fragment.data as *const ::core::ffi::c_char,
-            (*lexbor_uri).fragment.length,
+            php_zend_helpers::ptr_mut_c(lexbor_uri).fragment.data as *const ::core::ffi::c_char,
+            php_zend_helpers::ptr_mut_c(lexbor_uri).fragment.length,
             false,
         ) as *mut zend_string;
-        (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     } else {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(retval).u1.type_info, IS_NULL as uint32_t);
     }
     return SUCCESS;
     }

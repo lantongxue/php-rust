@@ -2601,7 +2601,7 @@ pub fn fcgi_set_mgmt_var(
     mut value: *const ::core::ffi::c_char,
     mut value_len: size_t,
 ) {
-    unsafe {
+    {
     let mut zvalue: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2618,8 +2618,8 @@ pub fn fcgi_set_mgmt_var(
         value_len,
         true,
     ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     zend_hash_add(fcgi_mgmt_vars.as_ptr(), key as *mut zend_string, &raw mut zvalue);
     zend_string_release_ex(key as *mut zend_string, true);
     }

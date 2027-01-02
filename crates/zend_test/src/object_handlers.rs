@@ -2804,10 +2804,10 @@ static dimension_handlers_no_ArrayAccess_object_handlers: php_zend_helpers::Sync
 fn dimension_handlers_no_ArrayAccess_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut object: *mut zend_object = zend_objects_new(ce);
     object_properties_init(object, ce);
-    (*object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
+    php_zend_helpers::ptr_mut_c(object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
     return object;
     }
 }

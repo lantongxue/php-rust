@@ -530,14 +530,14 @@ pub fn dba_delete_flatfile(
 pub fn dba_firstkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
-    unsafe {
-    let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
-    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
-        _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
+    {
+    let mut dba: *mut flatfile = php_zend_helpers::ptr_mut_c(info).dbf as *mut flatfile;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
-    (*dba).nextkey = flatfile_firstkey(dba);
-    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
-        return zend_string_init((*dba).nextkey.dptr, (*dba).nextkey.dsize, false_0 != 0)
+    php_zend_helpers::ptr_mut_c(dba).nextkey = flatfile_firstkey(dba);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr.is_null()) {
+        return zend_string_init(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr, php_zend_helpers::ptr_mut_c(dba).nextkey.dsize, false_0 != 0)
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
@@ -547,17 +547,17 @@ pub fn dba_firstkey_flatfile(
 pub fn dba_nextkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
-    unsafe {
-    let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
-    if php_zend_type_core::ptr_is_absent((*dba).nextkey.dptr.is_null()) {
+    {
+    let mut dba: *mut flatfile = php_zend_helpers::ptr_mut_c(info).dbf as *mut flatfile;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
-        _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
-    (*dba).nextkey = flatfile_nextkey(dba);
-    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
-        return zend_string_init((*dba).nextkey.dptr, (*dba).nextkey.dsize, false_0 != 0)
+    php_zend_helpers::ptr_mut_c(dba).nextkey = flatfile_nextkey(dba);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr.is_null()) {
+        return zend_string_init(php_zend_helpers::ptr_mut_c(dba).nextkey.dptr, php_zend_helpers::ptr_mut_c(dba).nextkey.dsize, false_0 != 0)
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();

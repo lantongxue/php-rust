@@ -2576,7 +2576,7 @@ pub fn ra_index_discard(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut z_fun_discard: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2593,8 +2593,8 @@ pub fn ra_index_discard(
         7 as size_t,
         false,
     ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     _call_user_function_impl(
         z_redis,
         &raw mut z_fun_discard,
@@ -2611,7 +2611,7 @@ pub fn ra_index_unwatch(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     let mut z_fun_unwatch: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2628,8 +2628,8 @@ pub fn ra_index_unwatch(
         7 as size_t,
         false,
     ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).value.str_0, __s as *mut zend_string);
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(__z).u1.type_info, IS_STRING_EX as uint32_t);
     _call_user_function_impl(
         z_redis,
         &raw mut z_fun_unwatch,
