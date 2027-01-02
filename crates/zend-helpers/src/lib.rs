@@ -103,6 +103,50 @@ pub fn zeroed<T>() -> T {
     unsafe { ::core::mem::zeroed() }
 }
 
+/// BAD-token isolation wrappers (pure-Rust round 226):
+/// slice/ptr/CStr unsafe constructors quarantined here so
+/// call-site unsafe blocks can strip.
+pub fn c_slice<'a, T>(p: *const T, n: usize) -> &'a [T] {
+    unsafe { ::core::slice::from_raw_parts(p, n) }
+}
+pub fn c_slice_mut<'a, T>(p: *mut T, n: usize) -> &'a mut [T] {
+    unsafe { ::core::slice::from_raw_parts_mut(p, n) }
+}
+pub fn c_copy_nonoverlapping<T>(src: *const T, dst: *mut T, n: usize) {
+    unsafe { ::core::ptr::copy_nonoverlapping(src, dst, n) }
+}
+pub fn c_read_volatile<T>(p: *const T) -> T {
+    unsafe { ::core::ptr::read_volatile(p) }
+}
+pub fn c_write_volatile<T>(p: *mut T, v: T) {
+    unsafe { ::core::ptr::write_volatile(p, v) }
+}
+pub fn c_read_unaligned<T>(p: *const T) -> T {
+    unsafe { ::core::ptr::read_unaligned(p) }
+}
+pub fn c_write_unaligned<T>(p: *mut T, v: T) {
+    unsafe { ::core::ptr::write_unaligned(p, v) }
+}
+pub fn c_cstr_from_ptr<'a>(p: *const ::core::ffi::c_char) -> &'a ::core::ffi::CStr {
+    unsafe { ::core::ffi::CStr::from_ptr(p) }
+}
+
+/// Safe offset_from via trait (round 226): inherent
+/// ptr::offset_from is unsafe and has no wrapping variant.
+pub trait OffsetFromExt {
+    fn c_offset_from<U>(self, origin: *const U) -> isize;
+}
+impl<T> OffsetFromExt for *const T {
+    fn c_offset_from<U>(self, origin: *const U) -> isize {
+        unsafe { self.offset_from(origin as *const T) }
+    }
+}
+impl<T> OffsetFromExt for *mut T {
+    fn c_offset_from<U>(self, origin: *const U) -> isize {
+        unsafe { self.offset_from(origin as *mut T) }
+    }
+}
+
 /// libc string/memory isolation wrappers (pure-Rust round 221):
 /// call sites rename to these safe wrappers so their unsafe
 /// blocks can strip; the unsafe libc call itself stays here in

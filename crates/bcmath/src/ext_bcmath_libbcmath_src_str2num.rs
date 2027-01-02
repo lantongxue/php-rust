@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_bcmath_bcmath::bcmath_globals;
 use crate::ext_bcmath_libbcmath_src_convert::bc_copy_and_toggle_bcd;
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
@@ -121,7 +122,7 @@ pub fn bc_str2num(
     }
     let mut integer_ptr: *const ::core::ffi::c_char = ptr;
     ptr = bc_count_digits(ptr, end);
-    let mut digits: size_t = ptr.offset_from(integer_ptr) as ::core::ffi::c_long
+    let mut digits: size_t = ptr.c_offset_from(integer_ptr) as ::core::ffi::c_long
         as size_t;
     let mut decimal_point: *const ::core::ffi::c_char = if *ptr as ::core::ffi::c_int
         == '.' as i32
@@ -148,14 +149,14 @@ pub fn bc_str2num(
                     current_block = 8814961983132439004;
                 } else {
                     if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
-                        *full_scale = fractional_end.offset_from(fractional_ptr)
+                        *full_scale = fractional_end.c_offset_from(fractional_ptr)
                             as ::core::ffi::c_long as size_t;
                     }
                     fractional_end = bc_skip_zero_reverse(
                         fractional_end,
                         fractional_ptr,
                     );
-                    str_scale = fractional_end.offset_from(fractional_ptr)
+                    str_scale = fractional_end.c_offset_from(fractional_ptr)
                         as ::core::ffi::c_long as size_t;
                     if str_scale > scale && !auto_scale {
                         fractional_end = fractional_end
@@ -168,7 +169,7 @@ pub fn bc_str2num(
                             );
                             str_scale = str_scale
                                 .wrapping_sub(
-                                    fractional_end.offset_from(fractional_new_end)
+                                    fractional_end.c_offset_from(fractional_new_end)
                                         as ::core::ffi::c_long as size_t,
                                 );
                             fractional_end = fractional_new_end;

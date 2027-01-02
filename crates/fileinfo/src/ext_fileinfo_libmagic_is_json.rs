@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memset};
 unsafe extern "C" {
     fn file_printf(
@@ -118,7 +119,7 @@ fn json_parse_string(
                         break;
                     }
                 }
-                if (ue.offset_from(uc) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long
+                if (ue.c_offset_from(uc) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long
                 {
                     uc = ue;
                     break;

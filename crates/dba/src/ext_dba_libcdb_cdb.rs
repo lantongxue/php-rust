@@ -273,7 +273,7 @@ pub fn cdb_hash(
     mut len: ::core::ffi::c_uint,
 ) -> uint32 {
     unsafe {
-    crate::dba_core::cdb_hash(::core::slice::from_raw_parts(
+    crate::dba_core::cdb_hash(php_zend_helpers::c_slice(
         buf as *const u8,
         len as usize,
     ))

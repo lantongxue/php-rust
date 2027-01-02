@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_emalloc;
@@ -749,7 +750,7 @@ pub fn php_apc_unserializer(
             E_NOTICE,
             b"Error at offset %td of %zu bytes\0" as *const u8
                 as *const ::core::ffi::c_char,
-            tmp.offset_from(buf) as ::core::ffi::c_long,
+            tmp.c_offset_from(buf) as ::core::ffi::c_long,
             buf_len,
         );
         (*value).u1.type_info = IS_NULL as uint32_t;

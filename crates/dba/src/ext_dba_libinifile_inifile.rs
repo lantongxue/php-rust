@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
 use php_c2rust_main::main_streams::_php_stream_seek;
@@ -491,7 +492,7 @@ pub extern "C" fn inifile_key_split(
     {
         key.group = _estrndup(
             group_name.offset(1 as ::core::ffi::c_int as isize),
-            name.offset_from(group_name.offset(1 as ::core::ffi::c_int as isize))
+            name.c_offset_from(group_name.offset(1 as ::core::ffi::c_int as isize))
                 as ::core::ffi::c_long as size_t,
         );
         key.name = _estrdup(name.offset(1 as ::core::ffi::c_int as isize));

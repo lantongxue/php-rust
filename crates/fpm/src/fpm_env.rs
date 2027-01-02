@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
@@ -217,7 +218,7 @@ pub extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(last.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    fpm_env_argv_len.set(last.offset_from(first) as ::core::ffi::c_long as size_t);
+    fpm_env_argv_len.set(last.c_offset_from(first) as ::core::ffi::c_long as size_t);
     fpm_env_argv.set((*fpm_globals.as_ptr()).argv);
     if php_zend_type_core::ptr_is_present(environ.is_null()) {
         let mut new_environ: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

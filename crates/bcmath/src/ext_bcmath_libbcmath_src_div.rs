@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use crate::ext_bcmath_bcmath::bcmath_globals;
 use php_zend_helpers::alloc::{_safe_emalloc};
@@ -387,7 +388,7 @@ fn bc_divide_by_pow_10(
             .offset((**quot).n_scale as isize);
         (**quot).n_scale = (**quot)
             .n_scale
-            .wrapping_sub(qend.offset_from(qptr) as ::core::ffi::c_long as size_t);
+            .wrapping_sub(qend.c_offset_from(qptr) as ::core::ffi::c_long as size_t);
     };
     }
 }

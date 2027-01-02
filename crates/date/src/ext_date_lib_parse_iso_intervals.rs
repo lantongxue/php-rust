@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_date_lib_timelib::timelib_rel_time_ctor;
 use crate::ext_date_lib_timelib::timelib_time_ctor;
 use php_zend_core::zend_alloc::_efree;
@@ -142,7 +143,7 @@ fn add_error(mut s: *mut Scanner, mut error: *const ::core::ffi::c_char) {
         .error_messages
         .offset(((*(*s).errors).error_count - 1 as ::core::ffi::c_int) as isize))
     .position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
-        (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
+        (*s).tok.c_offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
@@ -165,13 +166,13 @@ fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
     unsafe {
     let mut tmp: *mut ::core::ffi::c_char = _ecalloc(
         1 as size_t,
-        ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long
+        ((*s).cur.c_offset_from((*s).tok) as ::core::ffi::c_long
             + 1 as ::core::ffi::c_long) as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         tmp as *mut ::core::ffi::c_void,
         (*s).tok as *const ::core::ffi::c_void,
-        (*s).cur.offset_from((*s).tok) as ::core::ffi::c_long as size_t,
+        (*s).cur.c_offset_from((*s).tok) as ::core::ffi::c_long as size_t,
     );
     return tmp;
     }
@@ -204,12 +205,12 @@ fn timelib_get_nr(
     end = *ptr;
     str = _ecalloc(
         1 as size_t,
-        (end.offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
+        (end.c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         str as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        end.offset_from(begin) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     tmp_nr = strtoll(
         str,
@@ -515,7 +516,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
         (*s).len = 0 as ::core::ffi::c_uint;
         yych = 0;
         yyaccept = 0 as ::core::ffi::c_uint;
-        if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long) < 20 as ::core::ffi::c_long {
+        if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long) < 20 as ::core::ffi::c_long {
             return EOI;
         }
         yych = *cursor;
@@ -1292,7 +1293,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                                                                             break;
                                                                         }
                                                                         cursor = cursor.offset(1);
-                                                                        if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                                                                        if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                                                                             < 3 as ::core::ffi::c_long
                                                                         {
                                                                             return EOI;
@@ -1430,7 +1431,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                                     if yych as ::core::ffi::c_int <= '9' as i32 {
                                         loop {
                                             cursor = cursor.offset(1);
-                                            if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                                            if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                                                 < 3 as ::core::ffi::c_long
                                             {
                                                 return EOI;
@@ -1506,7 +1507,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                                             if yych as ::core::ffi::c_int <= '9' as i32 {
                                                 loop {
                                                     cursor = cursor.offset(1);
-                                                    if ((*s).lim.offset_from(cursor)
+                                                    if ((*s).lim.c_offset_from(cursor)
                                                         as ::core::ffi::c_long)
                                                         < 3 as ::core::ffi::c_long
                                                     {
@@ -1574,7 +1575,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                                                     if yych as ::core::ffi::c_int <= '9' as i32 {
                                                         loop {
                                                             cursor = cursor.offset(1);
-                                                            if ((*s).lim.offset_from(cursor)
+                                                            if ((*s).lim.c_offset_from(cursor)
                                                                 as ::core::ffi::c_long)
                                                                 < 3 as ::core::ffi::c_long
                                                             {
@@ -1657,7 +1658,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                         }
                         loop {
                             cursor = cursor.offset(1);
-                            if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                            if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                                 < 2 as ::core::ffi::c_long
                             {
                                 return EOI;
@@ -1719,7 +1720,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                                         }
                                         loop {
                                             cursor = cursor.offset(1);
-                                            if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                                            if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                                                 < 2 as ::core::ffi::c_long
                                             {
                                                 return EOI;
@@ -2066,7 +2067,7 @@ pub extern "C" fn timelib_strtointerval(
             e = e.offset(-1);
         }
     }
-    if (e.offset_from(s) as ::core::ffi::c_long) < 0 as ::core::ffi::c_long {
+    if (e.c_offset_from(s) as ::core::ffi::c_long) < 0 as ::core::ffi::c_long {
         add_error(
             &raw mut in_0,
             b"Empty string\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2080,153 +2081,153 @@ pub extern "C" fn timelib_strtointerval(
     }
     e = e.offset(1);
     in_0.str_0 = (if false {
-        if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 8 as ::core::ffi::c_long
         {
             _emalloc_8()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 16 as ::core::ffi::c_long
         {
             _emalloc_16()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 24 as ::core::ffi::c_long
         {
             _emalloc_24()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 32 as ::core::ffi::c_long
         {
             _emalloc_32()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 40 as ::core::ffi::c_long
         {
             _emalloc_40()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 48 as ::core::ffi::c_long
         {
             _emalloc_48()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 56 as ::core::ffi::c_long
         {
             _emalloc_56()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 64 as ::core::ffi::c_long
         {
             _emalloc_64()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 80 as ::core::ffi::c_long
         {
             _emalloc_80()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 96 as ::core::ffi::c_long
         {
             _emalloc_96()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 112 as ::core::ffi::c_long
         {
             _emalloc_112()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 128 as ::core::ffi::c_long
         {
             _emalloc_128()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 160 as ::core::ffi::c_long
         {
             _emalloc_160()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 192 as ::core::ffi::c_long
         {
             _emalloc_192()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 224 as ::core::ffi::c_long
         {
             _emalloc_224()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 256 as ::core::ffi::c_long
         {
             _emalloc_256()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 320 as ::core::ffi::c_long
         {
             _emalloc_320()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 384 as ::core::ffi::c_long
         {
             _emalloc_384()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 448 as ::core::ffi::c_long
         {
             _emalloc_448()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 512 as ::core::ffi::c_long
         {
             _emalloc_512()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 640 as ::core::ffi::c_long
         {
             _emalloc_640()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 768 as ::core::ffi::c_long
         {
             _emalloc_768()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 896 as ::core::ffi::c_long
         {
             _emalloc_896()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 1024 as ::core::ffi::c_long
         {
             _emalloc_1024()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 1280 as ::core::ffi::c_long
         {
             _emalloc_1280()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 1536 as ::core::ffi::c_long
         {
             _emalloc_1536()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 1792 as ::core::ffi::c_long
         {
             _emalloc_1792()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 2048 as ::core::ffi::c_long
         {
             _emalloc_2048()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 2560 as ::core::ffi::c_long
         {
             _emalloc_2560()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 3072 as ::core::ffi::c_long
         {
             _emalloc_3072()
-        } else if (e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t
+        } else if (e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t
             <= ZEND_MM_MAX_LARGE_SIZE
         {
             _emalloc_large(
-                (e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t,
+                (e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t,
             )
         } else {
             _emalloc_huge(
-                (e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t,
+                (e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t,
             )
         }
     } else {
-        _emalloc((e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t)
+        _emalloc((e.c_offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long) as size_t)
     }) as *mut uchar;
     memset(
         in_0.str_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
-        (e.offset_from(s) as ::core::ffi::c_long + YYMAXFILL as ::core::ffi::c_long) as size_t,
+        (e.c_offset_from(s) as ::core::ffi::c_long + YYMAXFILL as ::core::ffi::c_long) as size_t,
     );
     memcpy(
         in_0.str_0 as *mut ::core::ffi::c_void,
         s as *const ::core::ffi::c_void,
-        e.offset_from(s) as ::core::ffi::c_long as size_t,
+        e.c_offset_from(s) as ::core::ffi::c_long as size_t,
     );
     in_0.lim = in_0
         .str_0
-        .offset(e.offset_from(s) as ::core::ffi::c_long as isize)
+        .offset(e.c_offset_from(s) as ::core::ffi::c_long as isize)
         .offset(YYMAXFILL as isize);
     in_0.cur = in_0.str_0;
     in_0.begin = timelib_time_ctor();

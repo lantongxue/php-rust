@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
@@ -4850,7 +4851,7 @@ fn zend_ffi_get_class_name(
             b":\0" as *const u8 as *const ::core::ffi::c_char,
             1 as size_t,
             buf.start,
-            buf.end.offset_from(buf.start) as ::core::ffi::c_long as size_t,
+            buf.end.c_offset_from(buf.start) as ::core::ffi::c_long as size_t,
         ) as *mut zend_string
     };
     }
@@ -5181,7 +5182,7 @@ fn zend_ffi_cdata_do_operation(
                         }
                         if zend_ffi_is_same_type(t1, t2) {
                             let mut __z_0: *mut zval = result;
-                            (*__z_0).value.lval = p1.offset_from(p2)
+                            (*__z_0).value.lval = p1.c_offset_from(p2)
                                 as ::core::ffi::c_long as zend_long
                                 / (*t1).size as zend_long;
                             (*__z_0).u1.type_info = IS_LONG as uint32_t;
@@ -10459,7 +10460,7 @@ fn zend_ffi_load(
         return ::core::ptr::null_mut::<zend_ffi>();
     }
     code_size = code_size
-        .wrapping_sub(code_pos.offset_from(code) as ::core::ffi::c_long as size_t);
+        .wrapping_sub(code_pos.c_offset_from(code) as ::core::ffi::c_long as size_t);
     if zend_ffi_parse_decl(code_pos, code_size) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -14635,7 +14636,7 @@ pub fn zim_FFI_CType_getName(
         }
         return;
     } else {
-        let mut len: size_t = buf.end.offset_from(buf.start) as ::core::ffi::c_long
+        let mut len: size_t = buf.end.c_offset_from(buf.start) as ::core::ffi::c_long
             as size_t;
         let mut res: *mut zend_string = zend_string_init(
             buf.start,
@@ -16064,7 +16065,7 @@ fn zend_ffi_preload(
                 if php_zend_type_core::ptr_is_present(s.is_null()) {
                     filename = _estrndup(
                         s,
-                        e.offset_from(s) as ::core::ffi::c_long as size_t,
+                        e.c_offset_from(s) as ::core::ffi::c_long as size_t,
                     );
                     s = ::core::ptr::null_mut::<::core::ffi::c_char>();
                     if !is_glob {
@@ -16096,7 +16097,7 @@ fn zend_ffi_preload(
         e = e.offset(1);
     }
     if php_zend_type_core::ptr_is_present(s.is_null()) {
-        filename = _estrndup(s, e.offset_from(s) as ::core::ffi::c_long as size_t);
+        filename = _estrndup(s, e.c_offset_from(s) as ::core::ffi::c_long as size_t);
         if !is_glob {
             ffi = zend_ffi_load(filename, true);
             _efree(filename as *mut ::core::ffi::c_void);

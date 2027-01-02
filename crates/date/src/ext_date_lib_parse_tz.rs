@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_date_lib_timelib::timelib_strcasecmp;
 use crate::ext_date_lib_timelib::timelib_time_ctor;
 use crate::ext_date_lib_timelib::timelib_time_offset_ctor;
@@ -2214,12 +2215,12 @@ fn read_posix_string(
     }
     (*tz).posix_string = _ecalloc(
         1 as size_t,
-        ((*tzf).offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
+        ((*tzf).c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         (*tz).posix_string as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        (*tzf).offset_from(begin) as ::core::ffi::c_long as size_t,
+        (*tzf).c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     *tzf = (*tzf).offset(1);
     }

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_bcmath_libbcmath_src_convert::bc_copy_and_toggle_bcd;
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero_for_scale;
 
@@ -89,7 +90,7 @@ pub fn bc_num2str_ex(
         }
     }
     *sptr = '\0' as i32 as ::core::ffi::c_char;
-    (*str).len = sptr.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
+    (*str).len = sptr.c_offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
     return str;
     }

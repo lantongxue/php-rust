@@ -358,7 +358,7 @@ pub fn PHP_MD4Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { php_zend_helpers::c_slice(input, input_len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -370,7 +370,7 @@ pub fn PHP_MD4Final(
     unsafe {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 16 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 pub fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
@@ -390,7 +390,7 @@ pub fn PHP_MD2Update(
         return;
     }
     // Zend supplies a live context and a disjoint readable input range.
-    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { php_zend_helpers::c_slice(input, input_len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -402,7 +402,7 @@ pub fn PHP_MD2Final(
     unsafe {
     let digest = { (&mut *context).finalize() };
     // Zend reserves 16 bytes for the digest.
-    { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
     }
 }
 fn php_md2_unserialize(

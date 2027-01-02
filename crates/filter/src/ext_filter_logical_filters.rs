@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -402,7 +403,7 @@ fn php_filter_parse_int(
     mut ret: *mut zend_long,
 ) -> bool {
     unsafe {
-    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let src = php_zend_helpers::c_slice(str as *const u8, str_len);
     match crate::validate_core::parse_int(src) {
         Some(v) => {
             *ret = v;
@@ -418,7 +419,7 @@ fn php_filter_parse_octal(
     mut ret: *mut zend_long,
 ) -> bool {
     unsafe {
-    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let src = php_zend_helpers::c_slice(str as *const u8, str_len);
     match crate::validate_core::parse_octal(src) {
         Some(v) => {
             *ret = v;
@@ -434,7 +435,7 @@ fn php_filter_parse_hex(
     mut ret: *mut zend_long,
 ) -> bool {
     unsafe {
-    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let src = php_zend_helpers::c_slice(str as *const u8, str_len);
     match crate::validate_core::parse_hex(src) {
         Some(v) => {
             *ret = v;
@@ -651,7 +652,7 @@ pub fn php_filter_boolean(
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(
+    let slice = php_zend_helpers::c_slice(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,
     );
@@ -722,9 +723,9 @@ pub fn php_filter_float(
     len = (*(*value).value.str_0).len;
     str = &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char;
     {
-        let src = ::core::slice::from_raw_parts(str as *const u8, len);
+        let src = php_zend_helpers::c_slice(str as *const u8, len);
         let trimmed = crate::validate_core::trim_float_input(src);
-        str = str.add(trimmed.as_ptr().offset_from(src.as_ptr()) as usize);
+        str = str.add(trimmed.as_ptr().c_offset_from(src.as_ptr()) as usize);
         len = trimmed.len();
     }
     if len < 1 as size_t && 1 as ::core::ffi::c_int != 0 {
@@ -934,8 +935,8 @@ pub fn php_filter_float(
     }) as *mut ::core::ffi::c_char;
     num = p;
     {
-        let src = ::core::slice::from_raw_parts(str as *const u8, len);
-        let tsd_full = ::core::slice::from_raw_parts(
+        let src = php_zend_helpers::c_slice(str as *const u8, len);
+        let tsd_full = php_zend_helpers::c_slice(
             tsd_sep as *const u8,
             if php_zend_type_core::value_is_nonzero(thousand_set) { thousand_len } else { 3 },
         );
@@ -943,7 +944,7 @@ pub fn php_filter_float(
             Some(z) => &tsd_full[..z],
             None => tsd_full,
         };
-        let out = ::core::slice::from_raw_parts_mut(num as *mut u8, len + 1);
+        let out = php_zend_helpers::c_slice_mut(num as *mut u8, len + 1);
         match crate::validate_core::scan_float(
             src,
             dec_sep as u8,
@@ -968,7 +969,7 @@ pub fn php_filter_float(
                 *p = 0 as ::core::ffi::c_char;
                 match is_numeric_string(
                     num,
-                    p.offset_from(num) as ::core::ffi::c_long as size_t,
+                    p.c_offset_from(num) as ::core::ffi::c_long as size_t,
                     &raw mut lval,
                     &raw mut dval,
                     false,
@@ -979,7 +980,7 @@ pub fn php_filter_float(
                         match current_block {
                             4147808916260999942 => {
                                 if dval == 0.
-                                    && p.offset_from(num) as ::core::ffi::c_long
+                                    && p.c_offset_from(num) as ::core::ffi::c_long
                                         > 1 as ::core::ffi::c_long
                                     && !strpbrk(
                                             num,
@@ -1029,7 +1030,7 @@ pub fn php_filter_float(
                         match current_block {
                             4147808916260999942 => {
                                 if dval == 0.
-                                    && p.offset_from(num) as ::core::ffi::c_long
+                                    && p.c_offset_from(num) as ::core::ffi::c_long
                                         > 1 as ::core::ffi::c_long
                                     && !strpbrk(
                                             num,
@@ -1218,7 +1219,7 @@ fn php_filter_validate_domain_ex(
     mut flags: zend_long,
 ) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(
+    let slice = php_zend_helpers::c_slice(
         &raw const (*domain).val as *const u8,
         (*domain).len,
     );
@@ -1262,7 +1263,7 @@ pub fn php_filter_validate_domain(
 }
 fn is_userinfo_valid(mut str: *const zend_string) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(
+    let slice = php_zend_helpers::c_slice(
         &raw const (*str).val as *const u8,
         (*str).len,
     );
@@ -1282,7 +1283,7 @@ fn php_filter_is_valid_ipv6_hostname(
     mut s: *const zend_string,
 ) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(
+    let slice = php_zend_helpers::c_slice(
         &raw const (*s).val as *const u8,
         (*s).len,
     );
@@ -1401,7 +1402,7 @@ pub fn php_filter_validate_url(
     let scheme = if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) {
         None
     } else {
-        Some(::core::slice::from_raw_parts(
+        Some(php_zend_helpers::c_slice(
             &raw const (*(*uri).scheme).val as *const u8,
             (*(*uri).scheme).len,
         ))
@@ -1553,8 +1554,8 @@ fn _php_filter_validate_ipv4(
     mut ip: *mut ::core::ffi::c_int,
 ) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(str as *const u8, str_len);
-    let out = ::core::slice::from_raw_parts_mut(ip, 4);
+    let slice = php_zend_helpers::c_slice(str as *const u8, str_len);
+    let out = php_zend_helpers::c_slice_mut(ip, 4);
     crate::validate_core::validate_ipv4(slice, out)
     }
 }
@@ -1564,7 +1565,7 @@ fn _php_filter_validate_ipv6(
     mut ip: *mut ::core::ffi::c_int,
 ) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let slice = php_zend_helpers::c_slice(str as *const u8, str_len);
     let out = if php_zend_type_core::ptr_is_absent(ip.is_null()) {
         None
     } else {
@@ -1580,7 +1581,7 @@ fn ipv4_get_status_flags(
     mut private: *mut bool,
 ) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(ip, 4);
+    let slice = php_zend_helpers::c_slice(ip, 4);
     let (g, r, p, ret) = crate::validate_core::ipv4_status_flags(slice);
     *global = g;
     *reserved = r;
@@ -1595,7 +1596,7 @@ fn ipv6_get_status_flags(
     mut private: *mut bool,
 ) -> bool {
     unsafe {
-    let slice = ::core::slice::from_raw_parts(ip, 8);
+    let slice = php_zend_helpers::c_slice(ip, 8);
     let (g, r, p, ret) = crate::validate_core::ipv6_status_flags(slice);
     *global = g;
     *reserved = r;
@@ -1860,7 +1861,7 @@ pub fn php_filter_validate_mac(
         }
         return SUCCESS;
     }
-    let input_slice = ::core::slice::from_raw_parts(input as *const u8, input_len);
+    let input_slice = php_zend_helpers::c_slice(input as *const u8, input_len);
     let exp_sep = if php_zend_type_core::value_is_nonzero(exp_separator_set) {
         Some(*exp_separator as u8)
     } else {

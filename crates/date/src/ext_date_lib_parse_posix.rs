@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrndup;
@@ -65,14 +66,14 @@ fn read_description_numeric_abbr(
     if **ptr as ::core::ffi::c_int == '>' as i32 {
         *ptr = (*ptr).offset(1);
     }
-    if ((*ptr).offset_from(begin) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
+    if ((*ptr).c_offset_from(begin) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
         < 1 as ::core::ffi::c_long
     {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return _estrndup(
         begin,
-        ((*ptr).offset_from(begin) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
+        ((*ptr).c_offset_from(begin) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
     );
     }
 }
@@ -86,12 +87,12 @@ fn read_description_abbr(
     {
         *ptr = (*ptr).offset(1);
     }
-    if ((*ptr).offset_from(begin) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
+    if ((*ptr).c_offset_from(begin) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return _estrndup(
         begin,
-        (*ptr).offset_from(begin) as ::core::ffi::c_long as size_t,
+        (*ptr).c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     }
 }

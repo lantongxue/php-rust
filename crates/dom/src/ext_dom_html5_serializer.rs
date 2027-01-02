@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xlink_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xml_magic_token;
@@ -434,7 +435,7 @@ fn dom_html5_escape_string(
                     )(
                     (*ctx).application_data,
                     last_output,
-                    content.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                    content.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                 {
                     return FAILURE;
@@ -464,7 +465,7 @@ fn dom_html5_escape_string(
                         )(
                         (*ctx).application_data,
                         last_output,
-                        content.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                        content.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
                     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                     {
                         return FAILURE;
@@ -493,7 +494,7 @@ fn dom_html5_escape_string(
                     )(
                     (*ctx).application_data,
                     last_output,
-                    content.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                    content.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                 {
                     return FAILURE;
@@ -520,7 +521,7 @@ fn dom_html5_escape_string(
                     )(
                     (*ctx).application_data,
                     last_output,
-                    content.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                    content.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                 {
                     return FAILURE;
@@ -547,7 +548,7 @@ fn dom_html5_escape_string(
                     )(
                     (*ctx).application_data,
                     last_output,
-                    content.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                    content.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                 {
                     return FAILURE;
@@ -577,7 +578,7 @@ fn dom_html5_escape_string(
         )(
         (*ctx).application_data,
         last_output,
-        content.offset_from(last_output) as ::core::ffi::c_long as size_t,
+        content.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
     );
     }
 }

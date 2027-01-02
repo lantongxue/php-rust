@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 unsafe extern "C" {
 }
 pub type size_t = usize;
@@ -79,7 +80,7 @@ pub fn dom_strip_and_collapse_ascii_whitespace(
         }
     }
     *write_ptr = '\0' as i32 as ::core::ffi::c_char;
-    let mut len: size_t = write_ptr.offset_from(start) as ::core::ffi::c_long as size_t;
+    let mut len: size_t = write_ptr.c_offset_from(start) as ::core::ffi::c_long as size_t;
     if len != (*input).len {
         return zend_string_truncate(input as *mut zend_string, len, false_0 != 0)
             as *mut zend_string

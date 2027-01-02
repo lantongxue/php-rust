@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memcpy};
 unsafe extern "C" {
     fn file_printf(
@@ -107,7 +108,7 @@ fn simh_parse(
             as *const ::core::ffi::c_void,
         4 as size_t,
     );
-    while ue.offset_from(uc) as ptrdiff_t
+    while ue.c_offset_from(uc) as ptrdiff_t
         >= ::core::mem::size_of::<uint32_t>() as ptrdiff_t
     {
         nbytes = getlen(&raw mut uc);
@@ -121,7 +122,7 @@ fn simh_parse(
             }
         } else {
             uc = uc.offset(nbytes as isize);
-            if (ue.offset_from(uc) as ptrdiff_t)
+            if (ue.c_offset_from(uc) as ptrdiff_t)
                 < ::core::mem::size_of::<uint32_t>() as ptrdiff_t
             {
                 break;
@@ -134,7 +135,7 @@ fn simh_parse(
         }
     }
     if nt.wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t)
-        == uc.offset_from(orig_uc) as ::core::ffi::c_long as size_t
+        == uc.c_offset_from(orig_uc) as ::core::ffi::c_long as size_t
     {
         return 0 as ::core::ffi::c_int;
     }

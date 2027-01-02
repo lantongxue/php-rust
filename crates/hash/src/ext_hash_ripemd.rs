@@ -263,7 +263,7 @@ pub fn PHP_RIPEMD128Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { php_zend_helpers::c_slice(input, input_len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -275,7 +275,7 @@ pub fn PHP_RIPEMD128Final(
     let mut output = [0 as ::core::ffi::c_uchar; 16];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 16 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 #[no_mangle]
@@ -346,7 +346,7 @@ pub fn PHP_RIPEMD160Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { php_zend_helpers::c_slice(input, input_len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -358,7 +358,7 @@ pub fn PHP_RIPEMD160Final(
     let mut output = [0 as ::core::ffi::c_uchar; 20];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 20 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 #[no_mangle]
@@ -429,7 +429,7 @@ pub fn PHP_RIPEMD256Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { php_zend_helpers::c_slice(input, input_len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -441,7 +441,7 @@ pub fn PHP_RIPEMD256Final(
     let mut output = [0 as ::core::ffi::c_uchar; 32];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 32 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 #[no_mangle]
@@ -512,7 +512,7 @@ pub fn PHP_RIPEMD320Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { php_zend_helpers::c_slice(input, input_len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -524,7 +524,7 @@ pub fn PHP_RIPEMD320Final(
     let mut output = [0 as ::core::ffi::c_uchar; 40];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 40 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 pub const PHP_RIPEMD128_SPEC: [::core::ffi::c_char; 9] =

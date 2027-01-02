@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_argument_stack;
 use crate::ext_dom_obj_map::php_dom_obj_map_nodeset;
 use php_dom_helpers::dom_node_class_entry;
@@ -1805,22 +1806,22 @@ pub fn zim_DOMXPath_quote(
             let single_quote_ptr: *const ::core::ffi::c_char = memchr(
                 ptr as *const ::core::ffi::c_void,
                 '\'' as i32,
-                end.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
             let double_quote_ptr: *const ::core::ffi::c_char = memchr(
                 ptr as *const ::core::ffi::c_void,
                 '"' as i32,
-                end.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
             let distance_to_single_quote: size_t = (if php_zend_type_core::ptr_is_present(single_quote_ptr.is_null()) {
-                single_quote_ptr.offset_from(ptr) as ::core::ffi::c_long
+                single_quote_ptr.c_offset_from(ptr) as ::core::ffi::c_long
             } else {
-                end.offset_from(ptr) as ::core::ffi::c_long
+                end.c_offset_from(ptr) as ::core::ffi::c_long
             }) as size_t;
             let distance_to_double_quote: size_t = (if php_zend_type_core::ptr_is_present(double_quote_ptr.is_null()) {
-                double_quote_ptr.offset_from(ptr) as ::core::ffi::c_long
+                double_quote_ptr.c_offset_from(ptr) as ::core::ffi::c_long
             } else {
-                end.offset_from(ptr) as ::core::ffi::c_long
+                end.c_offset_from(ptr) as ::core::ffi::c_long
             }) as size_t;
             let bytes_until_quote: size_t = if distance_to_single_quote
                 > distance_to_double_quote

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -362,7 +363,7 @@ pub fn file_ascmagic_with_encoding(
                         (*b).fd,
                         &raw const (*b).st,
                         utf8_buf as *const ::core::ffi::c_void,
-                        utf8_end.offset_from(utf8_buf) as ::core::ffi::c_long as size_t,
+                        utf8_end.c_offset_from(utf8_buf) as ::core::ffi::c_long as size_t,
                     );
                     rv = file_softmagic(
                         ms,
@@ -835,7 +836,7 @@ fn encode_utf8(
     i = 0 as size_t;
     while i < ulen {
         if *ubuf.offset(i as isize) <= 0x7f as file_unichar_t {
-            if (end.offset_from(buf) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
+            if (end.c_offset_from(buf) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
                 return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
             }
             let fresh0 = buf;
@@ -843,7 +844,7 @@ fn encode_utf8(
             *fresh0 = *ubuf.offset(i as isize) as ::core::ffi::c_uchar;
         } else {
             if *ubuf.offset(i as isize) <= 0x7ff as file_unichar_t {
-                if (end.offset_from(buf) as ::core::ffi::c_long)
+                if (end.c_offset_from(buf) as ::core::ffi::c_long)
                     < 2 as ::core::ffi::c_long
                 {
                     return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -854,7 +855,7 @@ fn encode_utf8(
                     .wrapping_add(0xc0 as file_unichar_t) as ::core::ffi::c_uchar;
             } else {
                 if *ubuf.offset(i as isize) <= 0xffff as file_unichar_t {
-                    if (end.offset_from(buf) as ::core::ffi::c_long)
+                    if (end.c_offset_from(buf) as ::core::ffi::c_long)
                         < 3 as ::core::ffi::c_long
                     {
                         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -865,7 +866,7 @@ fn encode_utf8(
                         .wrapping_add(0xe0 as file_unichar_t) as ::core::ffi::c_uchar;
                 } else {
                     if *ubuf.offset(i as isize) <= 0x1fffff as file_unichar_t {
-                        if (end.offset_from(buf) as ::core::ffi::c_long)
+                        if (end.c_offset_from(buf) as ::core::ffi::c_long)
                             < 4 as ::core::ffi::c_long
                         {
                             return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -877,7 +878,7 @@ fn encode_utf8(
                             as ::core::ffi::c_uchar;
                     } else {
                         if *ubuf.offset(i as isize) <= 0x3ffffff as file_unichar_t {
-                            if (end.offset_from(buf) as ::core::ffi::c_long)
+                            if (end.c_offset_from(buf) as ::core::ffi::c_long)
                                 < 5 as ::core::ffi::c_long
                             {
                                 return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -891,7 +892,7 @@ fn encode_utf8(
                         } else if *ubuf.offset(i as isize)
                             <= 0x7fffffff as file_unichar_t
                         {
-                            if (end.offset_from(buf) as ::core::ffi::c_long)
+                            if (end.c_offset_from(buf) as ::core::ffi::c_long)
                                 < 6 as ::core::ffi::c_long
                             {
                                 return ::core::ptr::null_mut::<::core::ffi::c_uchar>();

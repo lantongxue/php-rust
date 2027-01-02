@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{stdout};
 use crate::fpm::fpm_globals;
@@ -1458,7 +1459,7 @@ fn sapi_cgi_send_headers(
                     s_0 = strchr((*sapi_globals.as_ptr()).sapi_headers.http_status_line, ' ' as i32);
                     php_zend_type_core::ptr_is_present(s_0.is_null())
                 }
-                && s_0.offset_from((*sapi_globals.as_ptr()).sapi_headers.http_status_line)
+                && s_0.c_offset_from((*sapi_globals.as_ptr()).sapi_headers.http_status_line)
                     as ::core::ffi::c_long >= 5 as ::core::ffi::c_long
                 && strncasecmp(
                     (*sapi_globals.as_ptr()).sapi_headers.http_status_line,

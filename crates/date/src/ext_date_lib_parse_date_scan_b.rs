@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_date_lib_dow::timelib_daynr_from_weeknr;
 use crate::ext_date_lib_parse_date_scan_a::timelib_parse_zone;
 use crate::ext_date_lib_timelib::timelib_strcasecmp;
@@ -718,13 +719,13 @@ fn timelib_lookup_relative_text(
     end = *ptr;
     word = _ecalloc(
         1 as size_t,
-        (end.offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (end.c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         word as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        end.offset_from(begin) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     tp = &raw const timelib_reltext_lookup as *const timelib_lookup_table;
     while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
@@ -43758,7 +43759,7 @@ pub fn timelib_scan_b(
             loop {
                 cursor = cursor.offset(1);
                 let mut current_block_4412: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_4412 = 17582631073799381110;
@@ -44029,7 +44030,7 @@ pub fn timelib_scan_b(
             loop {
                 cursor = cursor.offset(1);
                 let mut current_block_17542: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_17542 = 2612111587905749125;
@@ -44168,7 +44169,7 @@ pub fn timelib_scan_b(
                 cursor = cursor.offset(1);
                 (*s).ptr = cursor;
                 let mut current_block_17505: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_17505 = 15593116619417772193;
@@ -45586,7 +45587,7 @@ pub fn timelib_scan_b(
             loop {
                 cursor = cursor.offset(1);
                 let mut current_block_16785: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_16785 = 17189477673375999160;
@@ -50561,7 +50562,7 @@ pub fn timelib_scan_b(
             loop {
                 cursor = cursor.offset(1);
                 let mut current_block_18365: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_18365 = 16966261352931336624;
@@ -53035,7 +53036,7 @@ pub fn timelib_scan_b(
                 cursor = cursor.offset(1);
                 (*s).ptr = cursor;
                 let mut current_block_20841: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_20841 = 13518664076192321825;
@@ -53105,7 +53106,7 @@ pub fn timelib_scan_b(
             loop {
                 cursor = cursor.offset(1);
                 let mut current_block_20692: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_20692 = 13147581918515949940;
@@ -55283,7 +55284,7 @@ pub fn timelib_scan_b(
             7700461945148434218 => {
                 cursor = cursor.offset(1);
                 let mut current_block_20907: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_20907 = 13190337326368248106;
@@ -55490,7 +55491,7 @@ pub fn timelib_scan_b(
             2233980658889455544 => {
                 cursor = cursor.offset(1);
                 let mut current_block_20798: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_20798 = 4557725896505642647;
@@ -56443,7 +56444,7 @@ pub fn timelib_scan_b(
             3834740180525481526 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19947: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_19947 = 440160830308349871;
@@ -56631,7 +56632,7 @@ pub fn timelib_scan_b(
             8107019537821971188 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19905: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_19905 = 9798123905464008545;
@@ -57055,7 +57056,7 @@ pub fn timelib_scan_b(
             611981790410673214 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19810: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_19810 = 6924658961607268390;
@@ -57235,7 +57236,7 @@ pub fn timelib_scan_b(
             3025078211570104519 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19407: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 2 as ::core::ffi::c_long
                 {
                     current_block_19407 = 158285345593388219;
@@ -57442,7 +57443,7 @@ pub fn timelib_scan_b(
             12653295128975667660 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19313: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_19313 = 1206989883248091536;
@@ -57840,7 +57841,7 @@ pub fn timelib_scan_b(
             1022726233010751639 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19252: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_19252 = 18143617008060987327;
@@ -58214,7 +58215,7 @@ pub fn timelib_scan_b(
             7048886218165683241 => {
                 cursor = cursor.offset(1);
                 let mut current_block_19187: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_19187 = 17423626819559246015;
@@ -58475,7 +58476,7 @@ pub fn timelib_scan_b(
             15254368631159113764 => {
                 cursor = cursor.offset(1);
                 let mut current_block_18808: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 2 as ::core::ffi::c_long
                 {
                     current_block_18808 = 13414428319933377763;
@@ -58606,7 +58607,7 @@ pub fn timelib_scan_b(
             1805656979398699190 => {
                 cursor = cursor.offset(1);
                 let mut current_block_18735: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_18735 = 12424094481695086130;
@@ -59241,7 +59242,7 @@ pub fn timelib_scan_b(
             7509951607927099261 => {
                 cursor = cursor.offset(1);
                 let mut current_block_18591: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_18591 = 2880033033527635500;
@@ -59662,7 +59663,7 @@ pub fn timelib_scan_b(
             1161920966066201963 => {
                 cursor = cursor.offset(1);
                 let mut current_block_18471: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_18471 = 9712744186049478556;
@@ -60164,7 +60165,7 @@ pub fn timelib_scan_b(
             18435044032195647298 => {
                 cursor = cursor.offset(1);
                 let mut current_block_17788: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 2 as ::core::ffi::c_long
                 {
                     current_block_17788 = 830686744047306292;
@@ -60358,7 +60359,7 @@ pub fn timelib_scan_b(
             10195158634365159107 => {
                 cursor = cursor.offset(1);
                 let mut current_block_17712: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_17712 = 16773178643835100847;
@@ -61351,7 +61352,7 @@ pub fn timelib_scan_b(
             10546713507848299990 => {
                 cursor = cursor.offset(1);
                 let mut current_block_16652: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_16652 = 9847668802405437259;
@@ -61737,7 +61738,7 @@ pub fn timelib_scan_b(
             10480418741157917997 => {
                 cursor = cursor.offset(1);
                 let mut current_block_16639: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_16639 = 1969500655926307989;
@@ -61971,7 +61972,7 @@ pub fn timelib_scan_b(
             9491914158543807037 => {
                 cursor = cursor.offset(1);
                 let mut current_block_15488: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_15488 = 3471335187020070272;
@@ -62357,7 +62358,7 @@ pub fn timelib_scan_b(
             16039931892926971731 => {
                 cursor = cursor.offset(1);
                 let mut current_block_15475: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_15475 = 11010527586017938497;
@@ -62827,7 +62828,7 @@ pub fn timelib_scan_b(
             5984783092479953798 => {
                 cursor = cursor.offset(1);
                 let mut current_block_14894: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_14894 = 17122198705628943094;
@@ -63282,7 +63283,7 @@ pub fn timelib_scan_b(
             5132287850357841955 => {
                 cursor = cursor.offset(1);
                 let mut current_block_14592: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_14592 = 13003815568999174062;
@@ -63623,7 +63624,7 @@ pub fn timelib_scan_b(
             10201358115029497408 => {
                 cursor = cursor.offset(1);
                 let mut current_block_12157: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_12157 = 10476342859313188871;
@@ -64822,7 +64823,7 @@ pub fn timelib_scan_b(
             8909209214030201980 => {
                 cursor = cursor.offset(1);
                 let mut current_block_11258: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_11258 = 13037879078456799310;
@@ -64863,7 +64864,7 @@ pub fn timelib_scan_b(
             13366906351661943177 => {
                 cursor = cursor.offset(1);
                 let mut current_block_10463: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 5 as ::core::ffi::c_long
                 {
                     current_block_10463 = 3674474031907011013;
@@ -65585,7 +65586,7 @@ pub fn timelib_scan_b(
             12194931638362298193 => {
                 cursor = cursor.offset(1);
                 let mut current_block_8771: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 9 as ::core::ffi::c_long
                 {
                     current_block_8771 = 4666601803577733237;
@@ -66009,7 +66010,7 @@ pub fn timelib_scan_b(
             1607022049188102779 => {
                 cursor = cursor.offset(1);
                 let mut current_block_6991: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_6991 = 661857371756343832;
@@ -66559,7 +66560,7 @@ pub fn timelib_scan_b(
             17614076336243350103 => {
                 cursor = cursor.offset(1);
                 let mut current_block_2887: u64;
-                if ((*s).lim.offset_from(cursor) as ::core::ffi::c_long)
+                if ((*s).lim.c_offset_from(cursor) as ::core::ffi::c_long)
                     < 12 as ::core::ffi::c_long
                 {
                     current_block_2887 = 1553466646701893543;

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use php_zend_core::zend_compile::executor_globals;
 use php_c2rust_lexbor::ext_lexbor_ns::lxb_ns_data_by_link;
@@ -1322,7 +1323,7 @@ fn dom_html_fragment_lexbor_parse(
                     status = lxb_html_document_parse_fragment_chunk(
                         document,
                         last_output,
-                        buf_ref_backup.offset_from(last_output) as ::core::ffi::c_long
+                        buf_ref_backup.c_offset_from(last_output) as ::core::ffi::c_long
                             as size_t,
                     );
                     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
@@ -1346,7 +1347,7 @@ fn dom_html_fragment_lexbor_parse(
             status = lxb_html_document_parse_fragment_chunk(
                 document,
                 last_output,
-                buf_ref.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                buf_ref.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
             );
             if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
             {

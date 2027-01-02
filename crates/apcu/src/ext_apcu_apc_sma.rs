@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -140,10 +141,10 @@ fn link_free_block_at_start(
         ) as *mut block_t;
     (*cur).fnext = (*dst).fnext;
     (*cur).fprev = (dst as *mut ::core::ffi::c_char)
-        .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     (*dst).fnext = (cur as *mut ::core::ffi::c_char)
-        .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     (*((smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
         as *mut block_t))
@@ -246,7 +247,7 @@ fn sma_allocate(
     (*cur).fprev = realsize;
     (*smaheader).avail = (*smaheader).avail.wrapping_sub((*cur).size);
     return ((cur as *mut ::core::ffi::c_char)
-        .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t)
         .wrapping_add(
             (::core::mem::size_of::<block_t>() as size_t)
@@ -418,7 +419,7 @@ pub fn apc_sma_init(
         .offset((*first).fnext as isize) as *mut block_t;
     (*empty).size = (*smaheader).avail;
     (*empty).fnext = ((empty as *mut ::core::ffi::c_char)
-        .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t)
         .wrapping_add((*empty).size);
     (*empty).fprev = ((::core::mem::size_of::<sma_header_t>() as usize)
@@ -430,7 +431,7 @@ pub fn apc_sma_init(
     (*last).size = 0 as size_t;
     (*last).fnext = 0 as size_t;
     (*last).fprev = (empty as *mut ::core::ffi::c_char)
-        .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     (*last).prev_size = (*empty).size;
     }
@@ -524,7 +525,7 @@ pub extern "C" fn apc_sma_free(
         }
     };
     offset = (p as *mut ::core::ffi::c_char)
-        .offset_from((*sma).shmaddr as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from((*sma).shmaddr as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     if p < (*sma).shmaddr as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void
         || offset >= (*sma).size
@@ -742,7 +743,7 @@ pub extern "C" fn apc_sma_info(
         }) as *mut apc_sma_link_t;
         (**link).size = (*cur).size as zend_long;
         (**link).offset = (cur as *mut ::core::ffi::c_char)
-            .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+            .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             as size_t as zend_long;
         (**link).next = ::core::ptr::null_mut::<apc_sma_link_t>();
         link = &raw mut (**link).next;
@@ -868,7 +869,7 @@ pub fn apc_sma_defrag(
     (*((smaheader as *mut ::core::ffi::c_char).offset((*first).fnext as isize)
         as *mut block_t))
         .fprev = (first as *mut ::core::ffi::c_char)
-        .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        .c_offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     while php_zend_type_core::value_is_nonzero((*cur).size) {
         if php_zend_type_core::value_is_zero((*cur).fnext) {

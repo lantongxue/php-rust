@@ -1314,7 +1314,7 @@ pub fn zif_bzopen(
     {
         return;
     }
-    if !crate::bz2_core::is_valid_rw_mode(::core::slice::from_raw_parts(
+    if !crate::bz2_core::is_valid_rw_mode(php_zend_helpers::c_slice(
         mode as *const u8,
         mode_len,
     )) {

@@ -401,7 +401,7 @@ pub fn PHP_FNV132Update(
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, inputLen)
+        php_zend_helpers::c_slice(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
     }
@@ -416,7 +416,7 @@ pub fn PHP_FNV1a32Update(
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, inputLen)
+        php_zend_helpers::c_slice(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
     }
@@ -429,7 +429,7 @@ pub fn PHP_FNV132Final(
     // Preserve the legacy callback's reversed native-byte representation.
     let mut bytes = (*context).state.to_ne_bytes();
     bytes.reverse();
-    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     }
 }
 pub fn PHP_FNV164Init(
@@ -448,7 +448,7 @@ pub fn PHP_FNV164Update(
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, inputLen)
+        php_zend_helpers::c_slice(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
     }
@@ -463,7 +463,7 @@ pub fn PHP_FNV1a64Update(
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, inputLen)
+        php_zend_helpers::c_slice(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
     }
@@ -476,7 +476,7 @@ pub fn PHP_FNV164Final(
     // Preserve the legacy callback's reversed native-byte representation.
     let mut bytes = (*context).state.to_ne_bytes();
     bytes.reverse();
-    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     }
 }
 pub const PHP_FNV1_32_INIT: uint32_t = 0x811c9dc5 as ::core::ffi::c_uint as uint32_t;

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_ffi_ffi::ffi_globals;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -1785,7 +1786,7 @@ fn get_skip_sym() -> ::core::ffi::c_int {
                                 (*ffi_globals.as_ptr()).text,
                                 cpos
                                     .offset(1 as ::core::ffi::c_int as isize)
-                                    .offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
+                                    .c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                                     as size_t,
                             ),
                         );
@@ -10063,7 +10064,7 @@ fn check_nested_declarator_start(
     if sym == YY_ID
         && !zend_ffi_is_typedef_name(
             (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-            (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
+            (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                 as size_t,
         )
     {
@@ -10104,7 +10105,7 @@ fn check_type_name_start(
     if sym == YY_ID
         && zend_ffi_is_typedef_name(
             (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-            (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
+            (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                 as size_t,
         ) as ::core::ffi::c_int != 0
     {
@@ -10640,7 +10641,7 @@ fn parse_specifier_qualifier_list(
             && (sym != YY_ID
                 || zend_ffi_is_typedef_name(
                     (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-                    (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
+                    (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                         as size_t,
                 ) as ::core::ffi::c_int != 0
                 || php_zend_type_core::flags_are_clear((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t)))
@@ -12685,7 +12686,7 @@ fn parse_ID(
         );
     }
     *name = (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char;
-    *name_len = (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
+    *name_len = (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
         as size_t;
     sym = get_sym();
     return sym;
@@ -12706,7 +12707,7 @@ fn parse_OCTNUMBER(
         val,
         8 as ::core::ffi::c_int,
         (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12727,7 +12728,7 @@ fn parse_DECNUMBER(
         val,
         10 as ::core::ffi::c_int,
         (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12749,7 +12750,7 @@ fn parse_HEXNUMBER(
         16 as ::core::ffi::c_int,
         ((*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char)
             .offset(2 as ::core::ffi::c_int as isize),
-        ((*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
+        ((*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
             - 2 as ::core::ffi::c_long) as size_t,
     );
     sym = get_sym();
@@ -12770,7 +12771,7 @@ fn parse_FLOATNUMBER(
     zend_ffi_val_float_number(
         val,
         (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12790,7 +12791,7 @@ fn parse_STRING(
     zend_ffi_val_string(
         val,
         (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12810,7 +12811,7 @@ fn parse_CHARACTER(
     zend_ffi_val_character(
         val,
         (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
-        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).pos.c_offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;

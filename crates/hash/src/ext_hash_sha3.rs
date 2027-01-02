@@ -244,7 +244,7 @@ pub fn PHP_SHA3224Final(
 ) {
     unsafe {
     let len = ((*ctx).fixed_output_length / 8) as usize;
-    (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
+    (*ctx).finalize(php_zend_helpers::c_slice_mut(digest, len));
     }
 }
 pub fn PHP_SHA3224Update(
@@ -253,7 +253,7 @@ pub fn PHP_SHA3224Update(
     mut inputLen: size_t,
 ) {
     unsafe {
-    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { php_zend_helpers::c_slice(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
     }
 }
@@ -366,7 +366,7 @@ pub fn PHP_SHA3256Final(
 ) {
     unsafe {
     let len = ((*ctx).fixed_output_length / 8) as usize;
-    (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
+    (*ctx).finalize(php_zend_helpers::c_slice_mut(digest, len));
     }
 }
 pub fn PHP_SHA3256Update(
@@ -375,7 +375,7 @@ pub fn PHP_SHA3256Update(
     mut inputLen: size_t,
 ) {
     unsafe {
-    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { php_zend_helpers::c_slice(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
     }
 }
@@ -438,7 +438,7 @@ pub fn PHP_SHA3384Final(
 ) {
     unsafe {
     let len = ((*ctx).fixed_output_length / 8) as usize;
-    (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
+    (*ctx).finalize(php_zend_helpers::c_slice_mut(digest, len));
     }
 }
 pub fn PHP_SHA3384Init(mut ctx: *mut PHP_SHA3_384_CTX, mut args: *mut HashTable) {
@@ -450,7 +450,7 @@ pub fn PHP_SHA3384Update(
     mut inputLen: size_t,
 ) {
     unsafe {
-    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { php_zend_helpers::c_slice(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
     }
 }
@@ -513,7 +513,7 @@ pub fn PHP_SHA3512Final(
 ) {
     unsafe {
     let len = ((*ctx).fixed_output_length / 8) as usize;
-    (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
+    (*ctx).finalize(php_zend_helpers::c_slice_mut(digest, len));
     }
 }
 pub fn PHP_SHA3512Update(
@@ -522,7 +522,7 @@ pub fn PHP_SHA3512Update(
     mut inputLen: size_t,
 ) {
     unsafe {
-    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { php_zend_helpers::c_slice(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
     }
 }

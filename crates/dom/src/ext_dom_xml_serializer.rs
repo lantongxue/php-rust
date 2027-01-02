@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xml_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
@@ -1244,7 +1245,7 @@ fn dom_xml_common_text_serialization(
         }
         if (xmlOutputBufferWrite(
             out,
-            content.offset_from(last_output) as ::core::ffi::c_long
+            content.c_offset_from(last_output) as ::core::ffi::c_long
                 as ::core::ffi::c_int,
             last_output,
         ) < 0 as ::core::ffi::c_int)
@@ -1336,7 +1337,7 @@ fn dom_xml_common_text_serialization(
     }
     return xmlOutputBufferWrite(
         out,
-        content.offset_from(last_output) as ::core::ffi::c_long as ::core::ffi::c_int,
+        content.c_offset_from(last_output) as ::core::ffi::c_long as ::core::ffi::c_int,
         last_output,
     );
     }

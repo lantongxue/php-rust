@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_zend_helpers::sys::{stderr};
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -2510,7 +2511,7 @@ fn set_text_binary(
                                 as ::core::ffi::c_int != 0)
                     && (p
                         .offset(len as isize)
-                        .offset_from(
+                        .c_offset_from(
                             &raw mut (*(*me.offset(i as isize)).mp).desc
                                 as *mut ::core::ffi::c_char,
                         ) as ::core::ffi::c_long == MAXstring as ::core::ffi::c_long
@@ -5243,7 +5244,7 @@ fn getstr(
         _ => {}
     }
     *p = '\0' as i32 as ::core::ffi::c_char;
-    (*m).vallen = p.offset_from(origp) as ::core::ffi::c_long as ::core::ffi::c_uchar
+    (*m).vallen = p.c_offset_from(origp) as ::core::ffi::c_long as ::core::ffi::c_uchar
         as uint8_t;
     if (*m).type_0 as ::core::ffi::c_int == FILE_PSTRING {
         let mut l: size_t = file_pstring_length_size(ms, m);
@@ -6117,7 +6118,7 @@ fn mkdbname(
             &raw mut buf,
             MAXPATHLEN as size_t,
             b"%.*s.mime%s\0" as *const u8 as *const ::core::ffi::c_char,
-            q.offset_from(fn_0) as ::core::ffi::c_long as ::core::ffi::c_int,
+            q.c_offset_from(fn_0) as ::core::ffi::c_long as ::core::ffi::c_int,
             fn_0,
             &raw const ext as *const ::core::ffi::c_char,
         );
@@ -6131,7 +6132,7 @@ fn mkdbname(
         &raw mut buf,
         MAXPATHLEN as size_t,
         b"%.*s%s\0" as *const u8 as *const ::core::ffi::c_char,
-        q.offset_from(fn_0) as ::core::ffi::c_long as ::core::ffi::c_int,
+        q.c_offset_from(fn_0) as ::core::ffi::c_long as ::core::ffi::c_int,
         fn_0,
         &raw const ext as *const ::core::ffi::c_char,
     );
@@ -6171,7 +6172,7 @@ pub fn file_varint2uintmax_t(
             c = c.offset(1);
         }
         if php_zend_type_core::ptr_is_present(l.is_null()) {
-            *l = (c.offset_from(us) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+            *l = (c.c_offset_from(us) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                 as size_t;
         }
         while c >= us {
@@ -6192,7 +6193,7 @@ pub fn file_varint2uintmax_t(
             c = c.offset(1);
         }
         if php_zend_type_core::ptr_is_present(l.is_null()) {
-            *l = (c.offset_from(us) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+            *l = (c.c_offset_from(us) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                 as size_t;
         }
     }

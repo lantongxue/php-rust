@@ -432,7 +432,7 @@ fn fpm_scoreboard_readers_decrement(
             .reader_count
             .wrapping_sub(1 as ::core::ffi::c_uint);
     }
-    ::core::ptr::write_volatile(
+    php_zend_helpers::c_write_volatile(
         &mut (*scoreboard).c2rust_unnamed.lock as *mut atomic_t,
         0 as ::core::ffi::c_ulong as atomic_t,
     );
@@ -489,13 +489,13 @@ pub extern "C" fn fpm_scoreboard_update_begin(
                     getpid(),
                 );
             }
-            ::core::ptr::write_volatile(
+            php_zend_helpers::c_write_volatile(
                 &mut (*scoreboard).c2rust_unnamed.lock as *mut atomic_t,
                 0 as ::core::ffi::c_ulong as atomic_t,
             );
             break;
         } else {
-            ::core::ptr::write_volatile(
+            php_zend_helpers::c_write_volatile(
                 &mut (*scoreboard).c2rust_unnamed.lock as *mut atomic_t,
                 0 as ::core::ffi::c_ulong as atomic_t,
             );
@@ -608,7 +608,7 @@ pub extern "C" fn fpm_scoreboard_update_commit(
     if (*scoreboard).memory_peak < memory_peak {
         (*scoreboard).memory_peak = memory_peak;
     }
-    ::core::ptr::write_volatile(
+    php_zend_helpers::c_write_volatile(
         &mut (*scoreboard).writer_active as *mut atomic_t,
         0 as ::core::ffi::c_ulong as atomic_t,
     );
@@ -706,13 +706,13 @@ pub fn fpm_scoreboard_acquire(
         fpm_spinlock(&raw mut (*s).c2rust_unnamed.lock, 1 as ::core::ffi::c_int);
         if php_zend_type_core::value_is_zero((*s).writer_active) {
             (*s).reader_count = (*s).reader_count.wrapping_add(1 as ::core::ffi::c_uint);
-            ::core::ptr::write_volatile(
+            php_zend_helpers::c_write_volatile(
                 &mut (*s).c2rust_unnamed.lock as *mut atomic_t,
                 0 as ::core::ffi::c_ulong as atomic_t,
             );
             break;
         } else {
-            ::core::ptr::write_volatile(
+            php_zend_helpers::c_write_volatile(
                 &mut (*s).c2rust_unnamed.lock as *mut atomic_t,
                 0 as ::core::ffi::c_ulong as atomic_t,
             );
@@ -852,7 +852,7 @@ pub extern "C" fn fpm_scoreboard_proc_release(
     if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
     }
-    ::core::ptr::write_volatile(
+    php_zend_helpers::c_write_volatile(
         &mut (*proc_0).c2rust_unnamed.lock as *mut atomic_t,
         0 as ::core::ffi::c_ulong as atomic_t,
     );

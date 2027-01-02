@@ -890,7 +890,7 @@ fn UpdateDefaultFilter(
 ) -> ::core::ffi::c_int {
     unsafe {
     if let Some(found_id) = crate::filter_core::filter_id_case_insensitive(
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             &raw const (*new_value).val as *const u8,
             (*new_value).len,
         ),
@@ -2905,7 +2905,7 @@ pub fn zif_filter_id(
         return;
     }
     if let Some(found_id) = crate::filter_core::filter_id(
-        ::core::slice::from_raw_parts(filter as *const u8, filter_len),
+        php_zend_helpers::c_slice(filter as *const u8, filter_len),
     ) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = found_id as zend_long;

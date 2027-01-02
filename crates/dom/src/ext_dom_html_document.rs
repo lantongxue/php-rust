@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_svg_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use php_dom_helpers::dom_modern_node_class_entry;
@@ -1676,7 +1677,7 @@ fn dom_determine_encoding(
             if php_zend_type_core::ptr_is_present(entry.is_null()) {
                 result.encoding_data = lxb_encoding_data_by_pre_name(
                     (*entry).name,
-                    (*entry).end.offset_from((*entry).name) as ::core::ffi::c_long
+                    (*entry).end.c_offset_from((*entry).name) as ::core::ffi::c_long
                         as size_t,
                 );
                 if php_zend_type_core::ptr_is_present(result.encoding_data.is_null()) {
@@ -1871,10 +1872,10 @@ fn dom_decode_encode_fast_path(
             ctx,
             document,
             parser,
-            buf_ptr.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
+            buf_ptr.c_offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
                 as size_t,
             &raw mut buf as *mut lxb_char_t,
-            buf_ref.offset_from(*buf_ref_ref) as ::core::ffi::c_long as size_t,
+            buf_ref.c_offset_from(*buf_ref_ref) as ::core::ffi::c_long as size_t,
             tokenizer_error_offset,
             tree_error_offset,
         ) {
@@ -1917,10 +1918,10 @@ fn dom_decode_encode_fast_path(
                     ctx,
                     document,
                     parser,
-                    buf_ref_backup.offset_from(last_output) as ::core::ffi::c_long
+                    buf_ref_backup.c_offset_from(last_output) as ::core::ffi::c_long
                         as size_t,
                     last_output,
-                    buf_ref.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                    buf_ref.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
                     tokenizer_error_offset,
                     tree_error_offset,
                 ) {
@@ -1959,10 +1960,10 @@ fn dom_decode_encode_fast_path(
                             ctx,
                             document,
                             parser,
-                            buf_ref.offset_from(last_output) as ::core::ffi::c_long
+                            buf_ref.c_offset_from(last_output) as ::core::ffi::c_long
                                 as size_t,
                             last_output,
-                            buf_ref.offset_from(last_output) as ::core::ffi::c_long
+                            buf_ref.c_offset_from(last_output) as ::core::ffi::c_long
                                 as size_t,
                             tokenizer_error_offset,
                             tree_error_offset,
@@ -2984,7 +2985,7 @@ fn dom_saveHTML_write_string_len_utf8_output(
                 )(
                 (*output).output_data,
                 last_output as *const ::core::ffi::c_char,
-                buf_ref_backup.offset_from(last_output) as ::core::ffi::c_long as size_t,
+                buf_ref_backup.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
             ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
             {
                 return FAILURE;
@@ -3020,7 +3021,7 @@ fn dom_saveHTML_write_string_len_utf8_output(
             )(
             (*output).output_data,
             last_output as *const ::core::ffi::c_char,
-            buf_ref.offset_from(last_output) as ::core::ffi::c_long as size_t,
+            buf_ref.c_offset_from(last_output) as ::core::ffi::c_long as size_t,
         ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {

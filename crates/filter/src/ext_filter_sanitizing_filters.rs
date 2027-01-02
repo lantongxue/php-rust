@@ -269,7 +269,7 @@ fn php_filter_encode_html(
     if (*(*value).value.str_0).len == 0 as size_t {
         return true_0 != 0;
     }
-    let src = ::core::slice::from_raw_parts(
+    let src = php_zend_helpers::c_slice(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,
     );
@@ -327,12 +327,12 @@ fn php_filter_encode_url(
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    let src = ::core::slice::from_raw_parts(
+    let src = php_zend_helpers::c_slice(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,
     );
-    let allowed = ::core::slice::from_raw_parts(chars, char_len as usize);
-    let out = ::core::slice::from_raw_parts_mut(
+    let allowed = php_zend_helpers::c_slice(chars, char_len as usize);
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*str).val as *mut u8,
         (*(*value).value.str_0).len * 3,
     );
@@ -355,14 +355,14 @@ fn php_filter_strip(mut value: *mut zval, mut flags: zend_long) {
     {
         return;
     }
-    let src = ::core::slice::from_raw_parts(
+    let src = php_zend_helpers::c_slice(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,
     );
     let mut buf: *mut zend_string =
         zend_string_alloc((*(*value).value.str_0).len, false)
             as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*buf).val as *mut u8,
         (*(*value).value.str_0).len,
     );
@@ -398,7 +398,7 @@ fn filter_map_update(
     mut allowed_list: *const ::core::ffi::c_uchar,
 ) {
     unsafe {
-    let allowed = ::core::slice::from_raw_parts(
+    let allowed = php_zend_helpers::c_slice(
         allowed_list,
         strlen(allowed_list as *const ::core::ffi::c_char),
     );
@@ -411,14 +411,14 @@ fn filter_map_update(
 }
 fn filter_map_apply(mut value: *mut zval, mut map: *const filter_map) {
     unsafe {
-    let src = ::core::slice::from_raw_parts(
+    let src = php_zend_helpers::c_slice(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,
     );
     let mut buf: *mut zend_string =
         zend_string_alloc((*(*value).value.str_0).len, false)
             as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*buf).val as *mut u8,
         (*(*value).value.str_0).len,
     );

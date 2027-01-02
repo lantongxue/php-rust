@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -1083,7 +1084,7 @@ pub extern "C" fn ftp_pwd(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char 
     if php_zend_type_core::ptr_is_absent(end.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    (*ftp).pwd = _estrndup(pwd, end.offset_from(pwd) as ::core::ffi::c_long as size_t);
+    (*ftp).pwd = _estrndup(pwd, end.c_offset_from(pwd) as ::core::ffi::c_long as size_t);
     return (*ftp).pwd;
     }
 }
@@ -1278,7 +1279,7 @@ pub extern "C" fn ftp_mkdir(
     *end = 0 as ::core::ffi::c_char;
     ret = zend_string_init(
         mkd,
-        end.offset_from(mkd) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(mkd) as ::core::ffi::c_long as size_t,
         false,
     ) as *mut zend_string;
     *end = '"' as i32 as ::core::ffi::c_char;
@@ -1468,7 +1469,7 @@ pub fn ftp_mlsd_parse_line(
     mut input: *const ::core::ffi::c_char,
 ) -> zend_result {
     unsafe {
-    let line = ::core::slice::from_raw_parts(input as *const u8, strlen(input));
+    let line = php_zend_helpers::c_slice(input as *const u8, strlen(input));
     let parsed = crate::ftp_core::parse_mlsd_line(line);
     if let Some((name_start, name_end)) = parsed.name {
         let mut zstr: zval = _zval_struct {
@@ -1821,7 +1822,7 @@ pub extern "C" fn ftp_get(
                                                 s = memchr(
                                                     ptr as *const ::core::ffi::c_void,
                                                     '\r' as i32,
-                                                    e.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                                                    e.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                                                 ) as *mut ::core::ffi::c_char;
                                                 php_zend_type_core::ptr_is_present(s.is_null())
                                             }
@@ -1829,7 +1830,7 @@ pub extern "C" fn ftp_get(
                                             _php_stream_write(
                                                 outstream,
                                                 ptr,
-                                                s.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                                                s.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                                             );
                                             if s.offset(1 as ::core::ffi::c_int as isize) < e
                                                 && *s.offset(1 as ::core::ffi::c_int as isize)
@@ -1844,7 +1845,7 @@ pub extern "C" fn ftp_get(
                                             _php_stream_write(
                                                 outstream,
                                                 ptr,
-                                                e.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                                                e.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                                             );
                                         }
                                     } else if rcvd
@@ -1909,7 +1910,7 @@ fn ftp_send_stream_to_data_socket(
             if _php_stream_get_line(
                     instream,
                     ptr,
-                    end.offset_from(ptr) as ::core::ffi::c_long as size_t,
+                    end.c_offset_from(ptr) as ::core::ffi::c_long as size_t,
                     &raw mut line_length,
                 )
                 .is_null()
@@ -1923,13 +1924,13 @@ fn ftp_send_stream_to_data_socket(
                 *ptr = '\n' as i32 as ::core::ffi::c_char;
             }
             ptr = ptr.offset(1);
-            if !((end.offset_from(ptr) as ::core::ffi::c_long)
+            if !((end.c_offset_from(ptr) as ::core::ffi::c_long)
                 < 2 as ::core::ffi::c_long)
             {
                 continue;
             }
             let mut send_size: size_t = (FTP_BUFSIZE as ::core::ffi::c_long
-                - end.offset_from(ptr) as ::core::ffi::c_long) as size_t;
+                - end.c_offset_from(ptr) as ::core::ffi::c_long) as size_t;
             if (my_send(
                 ftp,
                 (*data).fd,
@@ -1947,11 +1948,11 @@ fn ftp_send_stream_to_data_socket(
             }
         }
         (*instream).flags = (*instream).flags & !flags_mask | old_flags;
-        if (end.offset_from(ptr) as ::core::ffi::c_long)
+        if (end.c_offset_from(ptr) as ::core::ffi::c_long)
             < FTP_BUFSIZE as ::core::ffi::c_long
         {
             let mut send_size_0: size_t = (FTP_BUFSIZE as ::core::ffi::c_long
-                - end.offset_from(ptr) as ::core::ffi::c_long) as size_t;
+                - end.c_offset_from(ptr) as ::core::ffi::c_long) as size_t;
             if (my_send(
                 ftp,
                 (*data).fd,

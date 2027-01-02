@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use crate::ext_dba_dba_cdb::dba_delete_cdb;
 use crate::ext_dba_dba_cdb::dba_exists_cdb;
@@ -3380,7 +3381,7 @@ pub fn zif_dba_key_split(
         add_next_index_stringl(
             return_value,
             key.offset(1 as ::core::ffi::c_int as isize),
-            name.offset_from(key.offset(1 as ::core::ffi::c_int as isize))
+            name.c_offset_from(key.offset(1 as ::core::ffi::c_int as isize))
                 as ::core::ffi::c_long as size_t,
         );
         add_next_index_stringl(
@@ -3388,7 +3389,7 @@ pub fn zif_dba_key_split(
             name.offset(1 as ::core::ffi::c_int as isize),
             key_len
                 .wrapping_sub(
-                    (name.offset_from(key) as ::core::ffi::c_long
+                    (name.c_offset_from(key) as ::core::ffi::c_long
                         + 1 as ::core::ffi::c_long) as size_t,
                 ),
         );

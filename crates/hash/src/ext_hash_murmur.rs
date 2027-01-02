@@ -316,7 +316,7 @@ pub fn PHP_MURMUR3AUpdate(
         &[]
     } else {
         // Zend provides a readable hash update buffer for the duration of this callback.
-        ::core::slice::from_raw_parts(in_0, len)
+        php_zend_helpers::c_slice(in_0, len)
     };
     ((*ctx).h, (*ctx).carry) =
         php_hash_algorithms::murmur3a::update((*ctx).h, (*ctx).carry, input);

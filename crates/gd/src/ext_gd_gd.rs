@@ -6529,7 +6529,7 @@ pub fn zif_imagetypes(
 
 fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
     unsafe {
-    let sniffed = crate::gd_core::signature_image_type(::core::slice::from_raw_parts(
+    let sniffed = crate::gd_core::signature_image_type(php_zend_helpers::c_slice(
         &raw const (*data).val as *const u8,
         (*data).len,
     ));

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
 use php_zend_core::zend_operators::zend_tolower_map;
@@ -2171,7 +2172,7 @@ fn lxb_selectors_match_class(
             || chr as ::core::ffi::c_int == '\u{c}' as i32
             || chr as ::core::ffi::c_int == '\r' as i32
         {
-            if data.offset_from(pos) as ::core::ffi::c_long as size_t == (*src).length {
+            if data.c_offset_from(pos) as ::core::ffi::c_long as size_t == (*src).length {
                 if quirks {
                     is_it = lexbor_str_data_ncasecmp(pos, (*src).data, (*src).length);
                 } else {
@@ -2181,14 +2182,14 @@ fn lxb_selectors_match_class(
                     return true_0 != 0;
                 }
             }
-            if (end.offset_from(data) as ::core::ffi::c_long as size_t) < (*src).length {
+            if (end.c_offset_from(data) as ::core::ffi::c_long as size_t) < (*src).length {
                 return false_0 != 0;
             }
             pos = data.offset(1 as ::core::ffi::c_int as isize);
         }
         data = data.offset(1);
     }
-    if end.offset_from(pos) as ::core::ffi::c_long as size_t == (*src).length
+    if end.c_offset_from(pos) as ::core::ffi::c_long as size_t == (*src).length
         && php_zend_type_core::value_is_nonzero((*src).length)
     {
         if quirks {

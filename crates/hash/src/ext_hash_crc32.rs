@@ -207,7 +207,7 @@ pub fn PHP_CRC32Update(
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
-        { ::core::slice::from_raw_parts(input, len) }
+        { php_zend_helpers::c_slice(input, len) }
     };
     {
         (*context).state = php_hash_algorithms::crc::update(
@@ -228,7 +228,7 @@ pub fn PHP_CRC32BUpdate(
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
-        { ::core::slice::from_raw_parts(input, len) }
+        { php_zend_helpers::c_slice(input, len) }
     };
     {
         (*context).state = php_hash_algorithms::crc::update(
@@ -249,7 +249,7 @@ pub fn PHP_CRC32CUpdate(
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
-        { ::core::slice::from_raw_parts(input, len) }
+        { php_zend_helpers::c_slice(input, len) }
     };
     {
         (*context).state = php_hash_algorithms::crc::update(
@@ -270,7 +270,7 @@ pub fn PHP_CRC32LEFinal(
             (*context).state,
             php_hash_algorithms::crc::Variant::Crc32,
         );
-        ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+        php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
         (*context).state = 0;
     }
     }
@@ -285,7 +285,7 @@ pub fn PHP_CRC32BEFinal(
             (*context).state,
             php_hash_algorithms::crc::Variant::Crc32B,
         );
-        ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+        php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
         (*context).state = 0;
     }
     }

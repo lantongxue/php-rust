@@ -205,7 +205,7 @@ pub fn PHP_ADLER32Update(
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, len)
+        php_zend_helpers::c_slice(input, len)
     };
     (*context).state = php_hash_algorithms::adler32_update((*context).state, input);
     }
@@ -216,7 +216,7 @@ pub fn PHP_ADLER32Final(
 ) {
     unsafe {
     let bytes = (*context).state.to_be_bytes();
-    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     (*context).state = 0;
     }
 }

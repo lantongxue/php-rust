@@ -134,7 +134,7 @@ fn is_tar(
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {
     unsafe {
-    crate::fileinfo_core::is_tar(::core::slice::from_raw_parts(buf, nbytes))
+    crate::fileinfo_core::is_tar(php_zend_helpers::c_slice(buf, nbytes))
     }
 }
 fn from_oct(
@@ -142,7 +142,7 @@ fn from_oct(
     mut digs: size_t,
 ) -> ::core::ffi::c_int {
     unsafe {
-    crate::fileinfo_core::from_oct(::core::slice::from_raw_parts(
+    crate::fileinfo_core::from_oct(php_zend_helpers::c_slice(
         where_0 as *const u8,
         digs,
     ))

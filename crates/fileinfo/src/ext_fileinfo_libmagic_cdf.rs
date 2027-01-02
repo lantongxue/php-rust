@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -961,7 +962,7 @@ fn cdf_check_stream_offset(
     let mut ss: size_t = cdf_check_stream(&*(sst), &*(h));
     &raw mut line;
     if e >= b
-        && e.offset_from(b) as ::core::ffi::c_long as size_t
+        && e.c_offset_from(b) as ::core::ffi::c_long as size_t
             <= ss.wrapping_mul((*sst).sst_len)
     {
         return 0 as ::core::ffi::c_int;
@@ -1928,7 +1929,7 @@ fn cdf_get_property_info_pos(
             (2 as usize).wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)
                 as ::core::ffi::c_ulong,
         ) as size_t as size_t;
-    if ofs > e.offset_from(p) as ::core::ffi::c_long as size_t {
+    if ofs > e.c_offset_from(p) as ::core::ffi::c_long as size_t {
         return ::core::ptr::null::<uint8_t>();
     }
     return cdf_offset(p as *const ::core::ffi::c_void, ofs) as *const uint8_t;
@@ -1975,7 +1976,7 @@ fn cdf_copy_info(
     if php_zend_type_core::flags_any_set((*inp).pi_type, CDF_VECTOR as uint32_t) {
         return 0 as ::core::ffi::c_int;
     }
-    if ((e as *const ::core::ffi::c_char).offset_from(p as *const ::core::ffi::c_char)
+    if ((e as *const ::core::ffi::c_char).c_offset_from(p as *const ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t) < len
     {
         return 0 as ::core::ffi::c_int;
@@ -2122,7 +2123,7 @@ pub fn cdf_read_property_info(
                                     p,
                                     i << 1 as ::core::ffi::c_int,
                                 );
-                                left = e.offset_from(q) as ::core::ffi::c_long as size_t;
+                                left = e.c_offset_from(q) as ::core::ffi::c_long as size_t;
                                 if left < ::core::mem::size_of::<uint32_t>() as usize {
                                     current_block = 17048110522133565;
                                     break;
@@ -2219,7 +2220,7 @@ pub fn cdf_read_property_info(
                                                 }
                                                 _ => {
                                                     if nelements > 1 as size_t {
-                                                        let mut nelem: size_t = inp.offset_from(*info)
+                                                        let mut nelem: size_t = inp.c_offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
                                                         if php_zend_type_core::ptr_is_absent(inp.is_null()) {
@@ -2325,7 +2326,7 @@ pub fn cdf_read_property_info(
                                                 }
                                                 _ => {
                                                     if nelements > 1 as size_t {
-                                                        let mut nelem: size_t = inp.offset_from(*info)
+                                                        let mut nelem: size_t = inp.c_offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
                                                         if php_zend_type_core::ptr_is_absent(inp.is_null()) {
@@ -2431,7 +2432,7 @@ pub fn cdf_read_property_info(
                                                 }
                                                 _ => {
                                                     if nelements > 1 as size_t {
-                                                        let mut nelem: size_t = inp.offset_from(*info)
+                                                        let mut nelem: size_t = inp.c_offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
                                                         if php_zend_type_core::ptr_is_absent(inp.is_null()) {
@@ -2537,7 +2538,7 @@ pub fn cdf_read_property_info(
                                                 }
                                                 _ => {
                                                     if nelements > 1 as size_t {
-                                                        let mut nelem: size_t = inp.offset_from(*info)
+                                                        let mut nelem: size_t = inp.c_offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
                                                         if php_zend_type_core::ptr_is_absent(inp.is_null()) {
@@ -2643,7 +2644,7 @@ pub fn cdf_read_property_info(
                                                 }
                                                 _ => {
                                                     if nelements > 1 as size_t {
-                                                        let mut nelem: size_t = inp.offset_from(*info)
+                                                        let mut nelem: size_t = inp.c_offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
                                                         if php_zend_type_core::ptr_is_absent(inp.is_null()) {

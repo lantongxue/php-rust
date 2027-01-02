@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
@@ -1024,7 +1025,7 @@ pub fn fpm_sockets_init_main() -> ::core::ffi::c_int {
             }
             eq = strchr(inherited, '=' as i32);
             if php_zend_type_core::ptr_is_present(eq.is_null()) {
-                let mut sockpath_len: ::core::ffi::c_int = eq.offset_from(inherited)
+                let mut sockpath_len: ::core::ffi::c_int = eq.c_offset_from(inherited)
                     as ::core::ffi::c_long as ::core::ffi::c_int;
                 if sockpath_len > 255 as ::core::ffi::c_int {
                     sockpath_len = 255 as ::core::ffi::c_int;

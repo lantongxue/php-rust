@@ -972,7 +972,7 @@ fn php_bz2_filter_create(
         _emalloc((*data).outbuf_len)
     }) as *mut ::core::ffi::c_char;
     (*data).strm.next_out = (*data).outbuf;
-    if crate::bz2_core::filter_kind(::core::slice::from_raw_parts(
+    if crate::bz2_core::filter_kind(php_zend_helpers::c_slice(
         filtername as *const u8,
         strlen(filtername),
     )) == 0
@@ -1031,7 +1031,7 @@ fn php_bz2_filter_create(
         }
         (*data).status = PHP_BZ2_UNINITIALIZED;
         fops = &raw const php_bz2_decompress_ops as *const _;
-    } else if crate::bz2_core::filter_kind(::core::slice::from_raw_parts(
+    } else if crate::bz2_core::filter_kind(php_zend_helpers::c_slice(
         filtername as *const u8,
         strlen(filtername),
     )) == 1

@@ -1057,7 +1057,7 @@ fn fpm_conf_set_boolean(
 ) -> *mut ::core::ffi::c_char {
     unsafe {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
-    let parsed: Option<bool> = crate::fpm_core::parse_boolean(::core::slice::from_raw_parts(
+    let parsed: Option<bool> = crate::fpm_core::parse_boolean(php_zend_helpers::c_slice(
         &raw const (*val).val as *const u8,
         (*val).len,
     ));

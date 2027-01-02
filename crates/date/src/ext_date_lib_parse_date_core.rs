@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_date_lib_parse_date_scan_a::timelib_parse_zone;
 use crate::ext_date_lib_timelib::timelib_strcasecmp;
 use crate::ext_date_lib_timelib::timelib_time_ctor;
@@ -8033,7 +8034,7 @@ pub(crate) fn add_warning(
     );
     (*message).error_code = error_code;
     (*message).position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
-        (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
+        (*s).tok.c_offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
@@ -8067,7 +8068,7 @@ pub(crate) fn add_error(
     );
     (*message).error_code = error_code;
     (*message).position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
-        (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
+        (*s).tok.c_offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
@@ -8103,7 +8104,7 @@ fn add_pbf_warning(
         &raw mut (*(*s).errors).warning_count,
     );
     (*message).error_code = error_code;
-    (*message).position = cptr.offset_from(sptr) as ::core::ffi::c_long
+    (*message).position = cptr.c_offset_from(sptr) as ::core::ffi::c_long
         as ::core::ffi::c_int;
     (*message).character = *cptr;
     (*message).message = _estrdup(error);
@@ -8132,7 +8133,7 @@ fn add_pbf_error(
         &raw mut (*(*s).errors).error_count,
     );
     (*message).error_code = error_code;
-    (*message).position = cptr.offset_from(sptr) as ::core::ffi::c_long
+    (*message).position = cptr.c_offset_from(sptr) as ::core::ffi::c_long
         as ::core::ffi::c_int;
     (*message).character = *cptr;
     (*message).message = _estrdup(error);
@@ -8302,20 +8303,20 @@ pub(crate) fn timelib_get_nr_ex(
     }
     match current_block_13 {
         11650488183268122163 => {
-            *scanned_length = end.offset_from(begin) as ::core::ffi::c_long
+            *scanned_length = end.c_offset_from(begin) as ::core::ffi::c_long
                 as ::core::ffi::c_int;
         }
         _ => {}
     }
     str = _ecalloc(
         1 as size_t,
-        (end.offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (end.c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         str as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        end.offset_from(begin) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     tmp_nr = strtoll(
         str,
@@ -8538,13 +8539,13 @@ pub(crate) fn timelib_lookup_month(
     end = *ptr;
     word = _ecalloc(
         1 as size_t,
-        (end.offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (end.c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         word as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        end.offset_from(begin) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     tp = &raw const timelib_month_lookup as *const timelib_lookup_table;
     while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
@@ -8658,13 +8659,13 @@ pub(crate) fn timelib_lookup_relunit(
     end = *ptr;
     word = _ecalloc(
         1 as size_t,
-        (end.offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (end.c_offset_from(begin) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         word as *mut ::core::ffi::c_void,
         begin as *const ::core::ffi::c_void,
-        end.offset_from(begin) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     let mut current_block_7: u64;
     tp = &raw const timelib_relunit_lookup as *const timelib_relunit;
@@ -9067,7 +9068,7 @@ pub extern "C" fn timelib_strtotime(
         _ => {}
     }
     let mut current_block_24: u64;
-    if (e.offset_from(s) as ::core::ffi::c_long) < 0 as ::core::ffi::c_long {
+    if (e.c_offset_from(s) as ::core::ffi::c_long) < 0 as ::core::ffi::c_long {
         current_block_24 = 7651349459974463963;
     } else {
         current_block_24 = 12124785117276362961;
@@ -9111,159 +9112,159 @@ pub extern "C" fn timelib_strtotime(
     }
     e = e.offset(1);
     in_0.str_0 = (if false {
-        if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 8 as ::core::ffi::c_long
         {
             _emalloc_8()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 16 as ::core::ffi::c_long
         {
             _emalloc_16()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 24 as ::core::ffi::c_long
         {
             _emalloc_24()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 32 as ::core::ffi::c_long
         {
             _emalloc_32()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 40 as ::core::ffi::c_long
         {
             _emalloc_40()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 48 as ::core::ffi::c_long
         {
             _emalloc_48()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 56 as ::core::ffi::c_long
         {
             _emalloc_56()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 64 as ::core::ffi::c_long
         {
             _emalloc_64()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 80 as ::core::ffi::c_long
         {
             _emalloc_80()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 96 as ::core::ffi::c_long
         {
             _emalloc_96()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 112 as ::core::ffi::c_long
         {
             _emalloc_112()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 128 as ::core::ffi::c_long
         {
             _emalloc_128()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 160 as ::core::ffi::c_long
         {
             _emalloc_160()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 192 as ::core::ffi::c_long
         {
             _emalloc_192()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 224 as ::core::ffi::c_long
         {
             _emalloc_224()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 256 as ::core::ffi::c_long
         {
             _emalloc_256()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 320 as ::core::ffi::c_long
         {
             _emalloc_320()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 384 as ::core::ffi::c_long
         {
             _emalloc_384()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 448 as ::core::ffi::c_long
         {
             _emalloc_448()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 512 as ::core::ffi::c_long
         {
             _emalloc_512()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 640 as ::core::ffi::c_long
         {
             _emalloc_640()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 768 as ::core::ffi::c_long
         {
             _emalloc_768()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 896 as ::core::ffi::c_long
         {
             _emalloc_896()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 1024 as ::core::ffi::c_long
         {
             _emalloc_1024()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 1280 as ::core::ffi::c_long
         {
             _emalloc_1280()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 1536 as ::core::ffi::c_long
         {
             _emalloc_1536()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 1792 as ::core::ffi::c_long
         {
             _emalloc_1792()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 2048 as ::core::ffi::c_long
         {
             _emalloc_2048()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 2560 as ::core::ffi::c_long
         {
             _emalloc_2560()
-        } else if e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
+        } else if e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long
             <= 3072 as ::core::ffi::c_long
         {
             _emalloc_3072()
-        } else if (e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
+        } else if (e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
             as size_t <= ZEND_MM_MAX_LARGE_SIZE
         {
             _emalloc_large(
-                (e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
+                (e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
                     as size_t,
             )
         } else {
             _emalloc_huge(
-                (e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
+                (e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
                     as size_t,
             )
         }
     } else {
         _emalloc(
-            (e.offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
+            (e.c_offset_from(s) as ::core::ffi::c_long + 36 as ::core::ffi::c_long)
                 as size_t,
         )
     }) as *mut uchar;
     memset(
         in_0.str_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
-        (e.offset_from(s) as ::core::ffi::c_long + YYMAXFILL as ::core::ffi::c_long)
+        (e.c_offset_from(s) as ::core::ffi::c_long + YYMAXFILL as ::core::ffi::c_long)
             as size_t,
     );
     memcpy(
         in_0.str_0 as *mut ::core::ffi::c_void,
         s as *const ::core::ffi::c_void,
-        e.offset_from(s) as ::core::ffi::c_long as size_t,
+        e.c_offset_from(s) as ::core::ffi::c_long as size_t,
     );
     in_0.lim = in_0
         .str_0
-        .offset(e.offset_from(s) as ::core::ffi::c_long as isize)
+        .offset(e.c_offset_from(s) as ::core::ffi::c_long as isize)
         .offset(YYMAXFILL as isize);
     in_0.cur = in_0.str_0;
     in_0.time = timelib_time_ctor();
@@ -10428,7 +10429,7 @@ pub fn timelib_parse_from_format_with_map(
                 f_0 = timelib_get_nr(&raw mut ptr, 3 as ::core::ffi::c_int)
                     as ::core::ffi::c_double;
                 if f_0 == TIMELIB_UNSET as ::core::ffi::c_double
-                    || (ptr.offset_from(tptr_0) as ::core::ffi::c_long)
+                    || (ptr.c_offset_from(tptr_0) as ::core::ffi::c_long)
                         < 1 as ::core::ffi::c_long
                 {
                     current_block_190 = 6938158527927677584;
@@ -10441,7 +10442,7 @@ pub fn timelib_parse_from_format_with_map(
                             * pow(
                                 10 as ::core::ffi::c_int as ::core::ffi::c_double,
                                 (3 as ::core::ffi::c_long
-                                    - ptr.offset_from(tptr_0) as ::core::ffi::c_long)
+                                    - ptr.c_offset_from(tptr_0) as ::core::ffi::c_long)
                                     as ::core::ffi::c_double,
                             ) * 1000 as ::core::ffi::c_int as ::core::ffi::c_double)
                             as timelib_sll;
@@ -10492,7 +10493,7 @@ pub fn timelib_parse_from_format_with_map(
                 f = timelib_get_nr(&raw mut ptr, 6 as ::core::ffi::c_int)
                     as ::core::ffi::c_double;
                 if f == TIMELIB_UNSET as ::core::ffi::c_double
-                    || (ptr.offset_from(tptr) as ::core::ffi::c_long)
+                    || (ptr.c_offset_from(tptr) as ::core::ffi::c_long)
                         < 1 as ::core::ffi::c_long
                 {
                     current_block_190 = 1830138855519935310;
@@ -10505,7 +10506,7 @@ pub fn timelib_parse_from_format_with_map(
                             * pow(
                                 10 as ::core::ffi::c_int as ::core::ffi::c_double,
                                 (6 as ::core::ffi::c_long
-                                    - ptr.offset_from(tptr) as ::core::ffi::c_long)
+                                    - ptr.c_offset_from(tptr) as ::core::ffi::c_long)
                                     as ::core::ffi::c_double,
                             )) as timelib_sll;
                     }

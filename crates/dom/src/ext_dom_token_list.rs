@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_alloc::_emalloc;
@@ -537,7 +538,7 @@ pub fn dom_ordered_set_parser(
     while *position as ::core::ffi::c_int != '\0' as i32 {
         let mut start: *const ::core::ffi::c_char = position;
         position = position.offset(strcspn(position, *ascii_whitespace) as isize);
-        let mut length: size_t = position.offset_from(start) as ::core::ffi::c_long
+        let mut length: size_t = position.c_offset_from(start) as ::core::ffi::c_long
             as size_t;
         let mut token: *mut zend_string = zend_string_init(start, length, false_0 != 0)
             as *mut zend_string;
@@ -563,7 +564,7 @@ pub fn dom_ordered_set_all_contained(
     while *value as ::core::ffi::c_int != '\0' as i32 && php_zend_type_core::value_is_positive(still_needed) {
         let mut start: *const ::core::ffi::c_char = value;
         value = value.offset(strcspn(value, *ascii_whitespace) as isize);
-        let mut length: size_t = value.offset_from(start) as ::core::ffi::c_long
+        let mut length: size_t = value.c_offset_from(start) as ::core::ffi::c_long
             as size_t;
         if to_lowercase {
             let mut use_heap: bool = false;

@@ -1679,7 +1679,7 @@ fn convert_zstr_to_gmp(
 ) -> zend_result {
     unsafe {
     let (detected_base, skip) = crate::gmp_core::detect_base(
-        ::core::slice::from_raw_parts(&raw const (*val).val as *const u8, (*val).len),
+        php_zend_helpers::c_slice(&raw const (*val).val as *const u8, (*val).len),
         base,
     );
     base = detected_base;

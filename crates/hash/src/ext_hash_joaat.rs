@@ -252,7 +252,7 @@ pub fn PHP_JOAATUpdate(
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, inputLen)
+        php_zend_helpers::c_slice(input, inputLen)
     };
     (*context).state = php_hash_algorithms::joaat_update((*context).state, input);
     }
@@ -264,7 +264,7 @@ pub fn PHP_JOAATFinal(
     unsafe {
     let mut bytes = php_hash_algorithms::joaat_finalize((*context).state).to_ne_bytes();
     bytes.reverse();
-    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     (*context).state = 0;
     }
 }

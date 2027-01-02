@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -4455,7 +4456,7 @@ pub fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
             str = (*_p).key as *mut zend_string;
             s = s.offset(ap_php_slprintf(
                 s,
-                e.offset_from(s) as ::core::ffi::c_long as size_t,
+                e.c_offset_from(s) as ::core::ffi::c_long as size_t,
                 b"%s \0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*str).val as *mut ::core::ffi::c_char,
             ) as isize);

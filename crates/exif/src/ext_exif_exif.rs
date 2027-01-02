@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_safe_femalloc;
 use php_zend_core::zend_alloc::_safe_ferealloc;
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -5308,7 +5309,7 @@ fn php_ifd_set16u(
         value,
         php_zend_type_core::value_is_nonzero(motorola_intel),
     );
-    ::core::ptr::copy_nonoverlapping(bytes.as_ptr() as *const ::core::ffi::c_char, data, 2);
+    php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr() as *const ::core::ffi::c_char, data, 2);
     }
 }
 fn php_ifd_set32u(
@@ -5321,7 +5322,7 @@ fn php_ifd_set32u(
         value,
         php_zend_type_core::value_is_nonzero(motorola_intel),
     );
-    ::core::ptr::copy_nonoverlapping(bytes.as_ptr() as *const ::core::ffi::c_char, data, 4);
+    php_zend_helpers::c_copy_nonoverlapping(bytes.as_ptr() as *const ::core::ffi::c_char, data, 4);
     }
 }
 fn php_ifd_get_float(mut data: *mut ::core::ffi::c_char) -> ::core::ffi::c_float {
@@ -5979,7 +5980,7 @@ fn exif_iif_add_value(
                 vptr = value;
                 while idex < length {
                     if ((vptr_end as *mut ::core::ffi::c_char)
-                        .offset_from(vptr as *mut ::core::ffi::c_char)
+                        .c_offset_from(vptr as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long)
                         < crate::exif_core::tiff_bytes_per_format(format)
                             as ::core::ffi::c_long
@@ -7426,7 +7427,7 @@ fn exif_process_IFD_in_MAKERNOTE(
         );
         return false_0 != 0;
     }
-    if dir_start.offset_from(value_ptr) as ::core::ffi::c_long
+    if dir_start.c_offset_from(value_ptr) as ::core::ffi::c_long
         > (value_len
             - (2 as ::core::ffi::c_int + NumDirEntries * 12 as ::core::ffi::c_int))
             as ::core::ffi::c_long
@@ -7437,7 +7438,7 @@ fn exif_process_IFD_in_MAKERNOTE(
             E_WARNING,
             b"Illegal IFD size: 0x%04X > 0x%04X\0" as *const u8
                 as *const ::core::ffi::c_char,
-            dir_start.offset_from(value_ptr) as ::core::ffi::c_long
+            dir_start.c_offset_from(value_ptr) as ::core::ffi::c_long
                 + (2 as ::core::ffi::c_int + NumDirEntries * 12 as ::core::ffi::c_int)
                     as ::core::ffi::c_long,
             value_len,
@@ -7639,7 +7640,7 @@ fn exif_process_IFD_TAG_impl(
         }
     } else {
         value_ptr = dir_entry.offset(8 as ::core::ffi::c_int as isize);
-        offset_val = value_ptr.offset_from((*info).offset_base) as ::core::ffi::c_long
+        offset_val = value_ptr.c_offset_from((*info).offset_base) as ::core::ffi::c_long
             as size_t;
     }
     (*ImageInfo).sections_found |= FOUND_ANY_TAG;
@@ -8250,7 +8251,7 @@ fn exif_process_IFD_in_JPEG(
                 .wrapping_add(2 as size_t)
                 .wrapping_add((NumDirEntries * 12 as ::core::ffi::c_int) as size_t)
                 .wrapping_sub((*info).valid_start as size_t) as ::core::ffi::c_int,
-            (*info).valid_end.offset_from((*info).valid_start) as ::core::ffi::c_long,
+            (*info).valid_end.c_offset_from((*info).valid_start) as ::core::ffi::c_long,
         );
         return false_0 != 0;
     }
@@ -9385,7 +9386,7 @@ fn exif_isobmff_parse_meta(
             return;
         }
         p = box_offset;
-        remain = end.offset_from(p) as ::core::ffi::c_long as size_t;
+        remain = end.c_offset_from(p) as ::core::ffi::c_long as size_t;
         if box_0.type_0
             == ({ const __S: &[u8; 5] = b"iinf\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[0 as ::core::ffi::c_int as usize] as uint32_t)
                 << 24 as ::core::ffi::c_int
@@ -9532,7 +9533,7 @@ fn exif_isobmff_parse_meta(
             }
             break;
         }
-        if end.offset(-(16 as ::core::ffi::c_int as isize)).offset_from(box_offset)
+        if end.offset(-(16 as ::core::ffi::c_int as isize)).c_offset_from(box_offset)
             as ::core::ffi::c_long as uint64_t <= box_0.size
         {
             break;

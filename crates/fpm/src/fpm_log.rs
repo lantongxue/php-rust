@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
@@ -1086,7 +1087,7 @@ pub extern "C" fn fpm_log_write(
                     start = s;
                     while *s as ::core::ffi::c_int != '\0' as i32 {
                         if *s as ::core::ffi::c_int == '}' as i32 {
-                            l = s.offset_from(start) as ::core::ffi::c_long as size_t;
+                            l = s.c_offset_from(start) as ::core::ffi::c_long as size_t;
                             if l
                                 >= (::core::mem::size_of::<[::core::ffi::c_char; 129]>()
                                     as usize)

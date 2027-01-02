@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xlink_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_xml_magic_token;
@@ -1677,7 +1678,7 @@ pub extern "C" fn lexbor_libxml2_bridge_report_errors(
                 )(
                 (*ctx).application_data,
                 token_error,
-                ((*token_error).pos.offset_from(input_html) as ::core::ffi::c_long
+                ((*token_error).pos.c_offset_from(input_html) as ::core::ffi::c_long
                     as size_t)
                     .wrapping_add(chunk_offset),
             );

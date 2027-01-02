@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_helpers::sys::{stderr};
 use php_zend_core::zend_alloc::_emalloc;
@@ -1038,7 +1039,7 @@ fn varexpand(
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             break;
         }
-        l = ptr.offset_from(sptr) as ::core::ffi::c_long as size_t;
+        l = ptr.c_offset_from(sptr) as ::core::ffi::c_long as size_t;
         if l >= len {
             return -(1 as ::core::ffi::c_int);
         }
@@ -1072,10 +1073,10 @@ fn varexpand(
             120 => {
                 if (*ms).mode & 0o111 as mode_t != 0 {
                     ptr = t;
-                    l = et.offset_from(t) as ::core::ffi::c_long as size_t;
+                    l = et.c_offset_from(t) as ::core::ffi::c_long as size_t;
                 } else {
                     ptr = e;
-                    l = ee.offset_from(e) as ::core::ffi::c_long as size_t;
+                    l = ee.c_offset_from(e) as ::core::ffi::c_long as size_t;
                 }
             }
             _ => return -(1 as ::core::ffi::c_int),
@@ -1342,7 +1343,7 @@ fn mprint(
                         str,
                         (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as size_t)
                             .wrapping_sub(
-                                str.offset_from(&raw mut (*p).s as *mut ::core::ffi::c_char)
+                                str.c_offset_from(&raw mut (*p).s as *mut ::core::ffi::c_char)
                                     as ::core::ffi::c_long as size_t,
                             ),
                     ),
@@ -2447,14 +2448,14 @@ fn mcopy(
                         b = memchr(
                             c as *const ::core::ffi::c_void,
                             '\n' as i32,
-                            end.offset_from(b) as ::core::ffi::c_long as size_t,
+                            end.c_offset_from(b) as ::core::ffi::c_long as size_t,
                         ) as *const ::core::ffi::c_char;
                         php_zend_type_core::ptr_is_present(b.is_null())
                             || {
                                 b = memchr(
                                     c as *const ::core::ffi::c_void,
                                     '\r' as i32,
-                                    end.offset_from(c) as ::core::ffi::c_long as size_t,
+                                    end.c_offset_from(c) as ::core::ffi::c_long as size_t,
                                 ) as *const ::core::ffi::c_char;
                                 php_zend_type_core::ptr_is_present(b.is_null())
                             }
@@ -2482,7 +2483,7 @@ fn mcopy(
                     last = end;
                 }
                 (*ms).search.s = buf;
-                (*ms).search.s_len = last.offset_from(buf) as ::core::ffi::c_long
+                (*ms).search.s_len = last.c_offset_from(buf) as ::core::ffi::c_long
                     as size_t;
                 (*ms).search.offset = offset as size_t;
                 (*ms).search.rm_len = 0 as size_t;
@@ -4348,7 +4349,7 @@ fn magiccheck(
                 if php_zend_type_core::ptr_is_absent(found.is_null()) {
                     v = 1 as uint64_t;
                 } else {
-                    idx = found.offset_from((*ms).search.s) as ::core::ffi::c_long
+                    idx = found.c_offset_from((*ms).search.s) as ::core::ffi::c_long
                         as size_t;
                     (*ms).search.offset = (*ms).search.offset.wrapping_add(idx);
                     (*ms).search.rm_len = (*ms).search.s_len.wrapping_sub(idx);

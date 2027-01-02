@@ -218,7 +218,7 @@ pub fn PHP_GOSTUpdate(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = { ::core::slice::from_raw_parts(input, len) };
+    let bytes = { php_zend_helpers::c_slice(input, len) };
     { (&mut *context).update(bytes) };
     }
 }
@@ -230,7 +230,7 @@ pub fn PHP_GOSTFinal(
     let mut output = [0 as ::core::ffi::c_uchar; 32];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 32 output bytes.
-    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { php_zend_helpers::c_copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
     }
 }
 fn php_gost_unserialize(
