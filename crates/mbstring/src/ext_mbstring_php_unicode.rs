@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 unsafe extern "C" {
     static mbfl_encoding_8859_9: mbfl_encoding;
     static mbfl_encoding_utf8: mbfl_encoding;
@@ -397,7 +398,7 @@ fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     (*ret).h = 0 as zend_ulong;
     (*ret).len = (*buf)
         .out
-        .offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+        .c_offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
         as ::core::ffi::c_long as size_t;
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
@@ -1090,7 +1091,7 @@ pub extern "C" fn php_unicode_convert_case(
             .from_wchar
             .expect("non-null function pointer")(
             &raw mut converted_buf as *mut uint32_t,
-            p.offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long as size_t,
             &raw mut buf,
             php_zend_type_core::value_is_zero(in_len),
         );

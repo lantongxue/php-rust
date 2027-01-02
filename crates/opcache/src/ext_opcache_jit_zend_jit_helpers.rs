@@ -2912,7 +2912,7 @@ fn helpc_zend_string_alloc(len: usize) -> *mut zend_string {
 fn helpc_zend_string_init(str_: *const c_char, len: usize) -> *mut zend_string {
     unsafe {
     let ret = helpc_zend_string_alloc(len);
-    core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         str_ as *const u8,
         helpc_zstr_val_mut(&mut *(ret)) as *mut u8,
         len,
@@ -2943,7 +2943,7 @@ fn helpc_zend_string_extend(s: *mut zend_string, len: usize) -> *mut zend_string
         }
     }
     let ret = helpc_zend_string_alloc(len);
-    core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         helpc_zstr_val(&*(s)) as *const u8,
         helpc_zstr_val_mut(&mut *(ret)) as *mut u8,
         helpc_zstr_len(s) + 1,
@@ -4729,7 +4729,7 @@ pub fn zend_jit_fast_assign_concat_helper(
             help603a_gc_delref(help603a_z_ptr_p(op1));
         }
         result_str = help603a_zend_string_alloc(result_len);
-        ::core::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             help603a_z_strval_p(op1) as *const u8,
             help603a_zstr_val_mut(result_str) as *mut u8,
             op1_len,
@@ -4741,7 +4741,7 @@ pub fn zend_jit_fast_assign_concat_helper(
     // Z_STRVAL_P(op2) is read after ZVAL_NEW_STR(op1):
     // when op1 and op2 alias the same zval this reads
     // the new string, exactly as upstream.
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         help603a_z_strval_p(op2) as *const u8,
         (help603a_zstr_val_mut(result_str) as *mut u8).add(op1_len),
         op2_len,
@@ -4782,7 +4782,7 @@ pub fn zend_jit_fast_concat_helper(
 
     let result_str = help603a_zend_string_alloc(result_len);
     help603a_gc_add_flags(result_str as *mut c_void, flags);
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         help603a_z_strval_p(op1) as *const u8,
         help603a_zstr_val_mut(result_str) as *mut u8,
         op1_len,
@@ -4790,7 +4790,7 @@ pub fn zend_jit_fast_concat_helper(
 
     help603a_zval_set_ptr_type(result, result_str as *mut c_void, IS_STRING_EX);
 
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         help603a_z_strval_p(op2) as *const u8,
         (help603a_zstr_val_mut(result_str) as *mut u8).add(op1_len),
         op2_len,
@@ -4853,7 +4853,7 @@ pub fn zend_jit_fast_concat_tmp_helper(
             help603a_gc_delref(op1_str as *mut c_void);
         }
         result_str = help603a_zend_string_alloc(result_len);
-        ::core::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             help603a_zstr_val(&*(op1_str)) as *const u8,
             help603a_zstr_val_mut(result_str) as *mut u8,
             op1_len,
@@ -4863,7 +4863,7 @@ pub fn zend_jit_fast_concat_tmp_helper(
     help603a_gc_add_flags(result_str as *mut c_void, flags);
     help603a_zval_set_ptr_type(result, result_str as *mut c_void, IS_STRING_EX);
 
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         help603a_z_strval_p(op2) as *const u8,
         (help603a_zstr_val_mut(result_str) as *mut u8).add(op1_len),
         op2_len,
@@ -8739,7 +8739,7 @@ pub fn zend_jit_rope_end(
     while i <= count {
         let s = *rope.add(i as usize);
         let s_len = helpc_zstr_len(s);
-        ::core::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             helpc_zstr_val(&*(s)) as *const u8,
             target as *mut u8,
             s_len,

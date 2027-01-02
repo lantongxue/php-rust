@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_string::zend_one_char_string;
@@ -991,10 +992,10 @@ fn zend_memnrstr(
         return zend_memrchr(
             haystack as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
-            p.offset_from(haystack) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(haystack) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
     }
-    off_p = end.offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
+    off_p = end.c_offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
     off_s = if php_zend_type_core::value_is_positive(off_p) {
         off_p as size_t
     } else {
@@ -1013,7 +1014,7 @@ fn zend_memnrstr(
             p = zend_memrchr(
                 haystack as *const ::core::ffi::c_void,
                 *needle as ::core::ffi::c_int,
-                (p.offset_from(haystack) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (p.c_offset_from(haystack) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(p.is_null()) {
@@ -1374,7 +1375,7 @@ fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     (*ret).h = 0 as zend_ulong;
     (*ret).len = (*buf)
         .out
-        .offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+        .c_offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
         as ::core::ffi::c_long as size_t;
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
@@ -1406,7 +1407,7 @@ fn mb_convert_buf_free(mut buf: *mut mb_convert_buf) {
 #[inline]
 fn mb_convert_buf_len(mut buf: *mut mb_convert_buf) -> size_t {
     unsafe {
-    return (*buf).out.offset_from(
+    return (*buf).out.c_offset_from(
         &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
     ) as ::core::ffi::c_long as size_t;
     }
@@ -1807,7 +1808,7 @@ fn count_commas(
         p = memchr(
             p as *const ::core::ffi::c_void,
             ',' as i32,
-            end.offset_from(p) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(p.is_null()) {
             break;
@@ -1867,18 +1868,18 @@ fn php_mb_parse_encoding_list(
             let mut comma: *const ::core::ffi::c_char = memchr(
                 p1 as *const ::core::ffi::c_void,
                 ',' as i32,
-                endp.offset_from(p1) as ::core::ffi::c_long as size_t,
+                endp.c_offset_from(p1) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
             let mut p: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(comma.is_null()) { comma } else { endp };
             let (trim_off, trim_len) = crate::mbstring_core::trim_detect_segment(
-                ::core::slice::from_raw_parts(
+                php_zend_helpers::c_slice(
                     p1 as *const u8,
-                    p.offset_from(p1) as ::core::ffi::c_long as usize,
+                    p.c_offset_from(p1) as ::core::ffi::c_long as usize,
                 ),
             );
             p1 = p1.offset(trim_off as isize);
             let mut p1_length: size_t = trim_len;
-            if crate::mbstring_core::is_auto_name(::core::slice::from_raw_parts(
+            if crate::mbstring_core::is_auto_name(php_zend_helpers::c_slice(
                 p1 as *const u8,
                 p1_length,
             ))            {
@@ -2517,7 +2518,7 @@ fn php_mb_rfc1867_getword(
     }
     res = _estrndup(
         *line,
-        pos.offset_from(*line) as ::core::ffi::c_long as size_t,
+        pos.c_offset_from(*line) as ::core::ffi::c_long as size_t,
     );
     while *pos as ::core::ffi::c_int == stop as ::core::ffi::c_int {
         let mut len_0: size_t = php_mb_mbchar_bytes(pos, encoding as *const mbfl_encoding);
@@ -2568,7 +2569,7 @@ fn php_mb_rfc1867_getword_conf(
         return php_mb_rfc1867_substring_conf(
             encoding,
             str,
-            strend.offset_from(str) as ::core::ffi::c_long as size_t,
+            strend.c_offset_from(str) as ::core::ffi::c_long as size_t,
             0 as ::core::ffi::c_char,
         );
     };
@@ -4647,7 +4648,7 @@ pub fn zif_mb_output_handler(
             } else {
                 mimetype = _estrndup(
                     (*sapi_globals.as_ptr()).sapi_headers.mimetype,
-                    s.offset_from((*sapi_globals.as_ptr()).sapi_headers.mimetype) as ::core::ffi::c_long
+                    s.c_offset_from((*sapi_globals.as_ptr()).sapi_headers.mimetype) as ::core::ffi::c_long
                         as size_t,
                 );
             }
@@ -4954,10 +4955,10 @@ pub fn zif_mb_str_split(
             add_next_index_stringl(
                 return_value,
                 p as *const ::core::ffi::c_char,
-                (if (chunk_len as ::core::ffi::c_long) < e.offset_from(p) as ::core::ffi::c_long {
+                (if (chunk_len as ::core::ffi::c_long) < e.c_offset_from(p) as ::core::ffi::c_long {
                     chunk_len as ::core::ffi::c_long
                 } else {
-                    e.offset_from(p) as ::core::ffi::c_long
+                    e.c_offset_from(p) as ::core::ffi::c_long
                 }) as size_t,
             );
             p = p.offset(chunk_len as isize);
@@ -4994,7 +4995,7 @@ pub fn zif_mb_str_split(
             add_next_index_stringl(
                 return_value,
                 chunk as *const ::core::ffi::c_char,
-                p.offset_from(chunk) as ::core::ffi::c_long as size_t,
+                p.c_offset_from(chunk) as ::core::ffi::c_long as size_t,
             );
             if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
@@ -5167,7 +5168,7 @@ fn mb_fast_strlen_utf8(
 #[cfg(not(target_arch = "x86_64"))]
 fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> size_t {
     // The caller has already checked the UTF-8 validity flag.
-    let bytes = std::slice::from_raw_parts(p, len);
+    let bytes = php_zend_helpers::c_slice(p, len);
     bytes.iter().filter(|&&byte| byte & 0xc0 != 0x80).count()
 }
 fn mb_get_strlen(
@@ -5369,7 +5370,7 @@ fn pointer_to_offset_utf8(
     unsafe {
     return mb_fast_strlen_utf8(
         start,
-        pos.offset_from(start) as ::core::ffi::c_long as size_t,
+        pos.c_offset_from(start) as ::core::ffi::c_long as size_t,
     );
     }
 }
@@ -7453,7 +7454,7 @@ pub fn zif_mb_strcut(
         if len as size_t
             >= string
                 .len
-                .wrapping_sub(start.offset_from(string.val as *const ::core::ffi::c_uchar)
+                .wrapping_sub(start.c_offset_from(string.val as *const ::core::ffi::c_uchar)
                     as ::core::ffi::c_long as size_t)
         {
             end = string.val.offset(string.len as isize) as *const ::core::ffi::c_uchar;
@@ -7471,7 +7472,7 @@ pub fn zif_mb_strcut(
         let mut __z_6: *mut zval = return_value;
         let mut __s_2: *mut zend_string = zend_string_init_fast(
             start as *const ::core::ffi::c_char,
-            end.offset_from(start) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(start) as ::core::ffi::c_long as size_t,
         ) as *mut zend_string;
         (*__z_6).value.str_0 = __s_2 as *mut zend_string;
         (*__z_6).u1.type_info =
@@ -10823,7 +10824,7 @@ fn jp_kana_convert(
         }
         (*encoding).from_wchar.expect("non-null function pointer")(
             &raw mut converted_buf as *mut uint32_t,
-            converted.offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long
+            converted.c_offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long
                 as size_t,
             &raw mut buf,
             php_zend_type_core::value_is_zero(in_len),
@@ -11909,7 +11910,7 @@ fn html_numeric_entity_encode(
         }
         (*encoding).from_wchar.expect("non-null function pointer")(
             &raw mut converted_buf as *mut uint32_t,
-            converted.offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long
+            converted.c_offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long
                 as size_t,
             &raw mut buf,
             php_zend_type_core::value_is_zero(in_len),
@@ -12210,11 +12211,11 @@ fn html_numeric_entity_decode(
                 memcpy(
                     &raw mut converted_buf as *mut uint32_t as *mut ::core::ffi::c_void,
                     &raw mut wchar_buf as *mut uint32_t as *const ::core::ffi::c_void,
-                    (p.offset_from(&raw mut wchar_buf as *mut uint32_t) as ::core::ffi::c_long
+                    (p.c_offset_from(&raw mut wchar_buf as *mut uint32_t) as ::core::ffi::c_long
                         * 4 as ::core::ffi::c_long) as size_t,
                 );
                 converted = (&raw mut converted_buf as *mut uint32_t)
-                    .offset(p.offset_from(&raw mut wchar_buf as *mut uint32_t)
+                    .offset(p.c_offset_from(&raw mut wchar_buf as *mut uint32_t)
                         as ::core::ffi::c_long as isize);
             }
         } else {
@@ -12238,31 +12239,31 @@ fn html_numeric_entity_decode(
                     }
                     if p2 == (&raw mut wchar_buf as *mut uint32_t).offset(out_len as isize)
                         && php_zend_type_core::value_is_nonzero(in_len)
-                        && p2.offset_from(p) as ::core::ffi::c_long
+                        && p2.c_offset_from(p) as ::core::ffi::c_long
                             <= HEX_ENTITY_MAXLEN as ::core::ffi::c_long
                     {
                         memmove(
                             &raw mut wchar_buf as *mut uint32_t as *mut ::core::ffi::c_void,
                             p as *const ::core::ffi::c_void,
-                            (p2.offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
+                            (p2.c_offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
                                 as size_t,
                         );
                         wchar_buf_offset =
-                            p2.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
+                            p2.c_offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
                         break;
-                    } else if (p2.offset_from(p) as ::core::ffi::c_long)
+                    } else if (p2.c_offset_from(p) as ::core::ffi::c_long)
                         < HEX_ENTITY_MINLEN as ::core::ffi::c_long
-                        || p2.offset_from(p) as ::core::ffi::c_long
+                        || p2.c_offset_from(p) as ::core::ffi::c_long
                             > HEX_ENTITY_MAXLEN as ::core::ffi::c_long
                     {
                         memcpy(
                             converted as *mut ::core::ffi::c_void,
                             p as *const ::core::ffi::c_void,
-                            (p2.offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
+                            (p2.c_offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
                                 as size_t,
                         );
                         converted =
-                            converted.offset(p2.offset_from(p) as ::core::ffi::c_long as isize);
+                            converted.offset(p2.c_offset_from(p) as ::core::ffi::c_long as isize);
                     } else {
                         let mut value: uint32_t = 0 as uint32_t;
                         let mut p3: *mut uint32_t = p.offset(3 as ::core::ffi::c_int as isize);
@@ -12295,12 +12296,12 @@ fn html_numeric_entity_decode(
                             memcpy(
                                 converted as *mut ::core::ffi::c_void,
                                 p as *const ::core::ffi::c_void,
-                                (p2.offset_from(p) as ::core::ffi::c_long
+                                (p2.c_offset_from(p) as ::core::ffi::c_long
                                     * 4 as ::core::ffi::c_long)
                                     as size_t,
                             );
                             converted =
-                                converted.offset(p2.offset_from(p) as ::core::ffi::c_long as isize);
+                                converted.offset(p2.c_offset_from(p) as ::core::ffi::c_long as isize);
                         }
                     }
                 } else {
@@ -12311,31 +12312,31 @@ fn html_numeric_entity_decode(
                     }
                     if p2 == (&raw mut wchar_buf as *mut uint32_t).offset(out_len as isize)
                         && php_zend_type_core::value_is_nonzero(in_len)
-                        && p2.offset_from(p) as ::core::ffi::c_long
+                        && p2.c_offset_from(p) as ::core::ffi::c_long
                             <= DEC_ENTITY_MAXLEN as ::core::ffi::c_long
                     {
                         memmove(
                             &raw mut wchar_buf as *mut uint32_t as *mut ::core::ffi::c_void,
                             p as *const ::core::ffi::c_void,
-                            (p2.offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
+                            (p2.c_offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
                                 as size_t,
                         );
                         wchar_buf_offset =
-                            p2.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
+                            p2.c_offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
                         break;
-                    } else if (p2.offset_from(p) as ::core::ffi::c_long)
+                    } else if (p2.c_offset_from(p) as ::core::ffi::c_long)
                         < DEC_ENTITY_MINLEN as ::core::ffi::c_long
-                        || p2.offset_from(p) as ::core::ffi::c_long
+                        || p2.c_offset_from(p) as ::core::ffi::c_long
                             > DEC_ENTITY_MAXLEN as ::core::ffi::c_long
                     {
                         memcpy(
                             converted as *mut ::core::ffi::c_void,
                             p as *const ::core::ffi::c_void,
-                            (p2.offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
+                            (p2.c_offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long)
                                 as size_t,
                         );
                         converted =
-                            converted.offset(p2.offset_from(p) as ::core::ffi::c_long as isize);
+                            converted.offset(p2.c_offset_from(p) as ::core::ffi::c_long as isize);
                     } else {
                         let mut value_0: uint32_t = 0 as uint32_t;
                         let mut p3_0: *mut uint32_t = p.offset(2 as ::core::ffi::c_int as isize);
@@ -12348,12 +12349,12 @@ fn html_numeric_entity_decode(
                                 memcpy(
                                     converted as *mut ::core::ffi::c_void,
                                     p as *const ::core::ffi::c_void,
-                                    (p2.offset_from(p) as ::core::ffi::c_long
+                                    (p2.c_offset_from(p) as ::core::ffi::c_long
                                         * 4 as ::core::ffi::c_long)
                                         as size_t,
                                 );
                                 converted = converted
-                                    .offset(p2.offset_from(p) as ::core::ffi::c_long as isize);
+                                    .offset(p2.c_offset_from(p) as ::core::ffi::c_long as isize);
                                 current_block = 2380532537302760639;
                                 break;
                             } else {
@@ -12376,12 +12377,12 @@ fn html_numeric_entity_decode(
                                     memcpy(
                                         converted as *mut ::core::ffi::c_void,
                                         p as *const ::core::ffi::c_void,
-                                        (p2.offset_from(p) as ::core::ffi::c_long
+                                        (p2.c_offset_from(p) as ::core::ffi::c_long
                                             * 4 as ::core::ffi::c_long)
                                             as size_t,
                                     );
                                     converted = converted
-                                        .offset(p2.offset_from(p) as ::core::ffi::c_long as isize);
+                                        .offset(p2.c_offset_from(p) as ::core::ffi::c_long as isize);
                                 }
                             }
                         }
@@ -12406,9 +12407,9 @@ fn html_numeric_entity_decode(
                 memcpy(
                     converted as *mut ::core::ffi::c_void,
                     p as *const ::core::ffi::c_void,
-                    (p2.offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long) as size_t,
+                    (p2.c_offset_from(p) as ::core::ffi::c_long * 4 as ::core::ffi::c_long) as size_t,
                 );
-                converted = converted.offset(p2.offset_from(p) as ::core::ffi::c_long as isize);
+                converted = converted.offset(p2.c_offset_from(p) as ::core::ffi::c_long as isize);
                 p = p2;
             }
             if p < (&raw mut wchar_buf as *mut uint32_t).offset(out_len as isize) {
@@ -12419,7 +12420,7 @@ fn html_numeric_entity_decode(
         }
         (*encoding).from_wchar.expect("non-null function pointer")(
             &raw mut converted_buf as *mut uint32_t,
-            converted.offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long
+            converted.c_offset_from(&raw mut converted_buf as *mut uint32_t) as ::core::ffi::c_long
                 as size_t,
             &raw mut buf,
             php_zend_type_core::value_is_zero(in_len),
@@ -14069,7 +14070,7 @@ use php_zend_helpers::zend_call_stack_position;
 // zend_string owns a contiguous byte buffer of its declared length.
 fn mb_fast_check_utf8(str: *mut zend_string) -> bool {
     unsafe {
-    let bytes = std::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len);
+    let bytes = php_zend_helpers::c_slice(&raw const (*str).val as *const u8, (*str).len);
     std::str::from_utf8(bytes).is_ok()
     }
 }
@@ -15590,7 +15591,7 @@ fn transfer_encode_mime_bytes(
             outbuf,
             &raw mut out,
             &raw mut limit,
-            ((e.offset_from(p) as ::core::ffi::c_long + 2 as ::core::ffi::c_long)
+            ((e.c_offset_from(p) as ::core::ffi::c_long + 2 as ::core::ffi::c_long)
                 / 3 as ::core::ffi::c_long
                 * 4 as ::core::ffi::c_long) as size_t,
         ) as ::core::ffi::c_int
@@ -15600,7 +15601,7 @@ fn transfer_encode_mime_bytes(
         {
             return;
         }
-        while e.offset_from(p) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
+        while e.c_offset_from(p) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
             let fresh44 = p;
             p = p.offset(1);
             let mut a: ::core::ffi::c_uchar = *fresh44;
@@ -15625,7 +15626,7 @@ fn transfer_encode_mime_bytes(
             );
         }
         if p != e {
-            if php_zend_type_core::value_is_one(e.offset_from(p) as ::core::ffi::c_long) {
+            if php_zend_type_core::value_is_one(e.c_offset_from(p) as ::core::ffi::c_long) {
                 let fresh47 = p;
                 p = p.offset(1);
                 let mut bits_0: uint32_t = *fresh47 as uint32_t;
@@ -15665,7 +15666,7 @@ fn transfer_encode_mime_bytes(
             outbuf,
             &raw mut out,
             &raw mut limit,
-            (e.offset_from(p) as ::core::ffi::c_long * 3 as ::core::ffi::c_long) as size_t,
+            (e.c_offset_from(p) as ::core::ffi::c_long * 3 as ::core::ffi::c_long) as size_t,
         ) as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -15818,7 +15819,7 @@ fn mb_mime_header_encode(
                 let mut word_start: *mut uint32_t = p;
                 while p < e
                     && *p == ' ' as i32 as uint32_t
-                    && p.offset_from(word_start) as ::core::ffi::c_long <= 74 as ::core::ffi::c_long
+                    && p.c_offset_from(word_start) as ::core::ffi::c_long <= 74 as ::core::ffi::c_long
                 {
                     p = p.offset(1);
                 }
@@ -15833,7 +15834,7 @@ fn mb_mime_header_encode(
                             || w_0 == '=' as i32 as uint32_t
                             || w_0 == '_' as i32 as uint32_t
                             || w_0 == ' ' as i32 as uint32_t
-                                && p.offset_from(word_start) as ::core::ffi::c_long
+                                && p.c_offset_from(word_start) as ::core::ffi::c_long
                                     > 74 as ::core::ffi::c_long
                         {
                             current_block = 18339124501139694730;
@@ -15843,7 +15844,7 @@ fn mb_mime_header_encode(
                             if mb_convert_buf_len(&raw mut buf)
                                 .wrapping_sub(line_start)
                                 .wrapping_add(
-                                    p.offset_from(word_start) as ::core::ffi::c_long as size_t
+                                    p.c_offset_from(word_start) as ::core::ffi::c_long as size_t
                                 )
                                 .wrapping_add(indent as size_t)
                                 > 75 as size_t
@@ -15852,7 +15853,7 @@ fn mb_mime_header_encode(
                                     &raw mut buf,
                                     &raw mut buf.out,
                                     &raw mut buf.limit,
-                                    (e.offset_from(word_start) as ::core::ffi::c_long as size_t)
+                                    (e.c_offset_from(word_start) as ::core::ffi::c_long as size_t)
                                         .wrapping_add(linefeed_len)
                                         .wrapping_add(1 as size_t),
                                 ) as ::core::ffi::c_int
@@ -15873,7 +15874,7 @@ fn mb_mime_header_encode(
                                     &raw mut buf,
                                     &raw mut buf.out,
                                     &raw mut buf.limit,
-                                    (e.offset_from(word_start) as ::core::ffi::c_long
+                                    (e.c_offset_from(word_start) as ::core::ffi::c_long
                                         + 1 as ::core::ffi::c_long)
                                         as size_t,
                                 ) as ::core::ffi::c_int
@@ -15910,11 +15911,11 @@ fn mb_mime_header_encode(
                 }
                 match current_block {
                     7178192492338286402 => {
-                        if !((word_start.offset_from(&raw mut wchar_buf as *mut uint32_t)
+                        if !((word_start.c_offset_from(&raw mut wchar_buf as *mut uint32_t)
                             as ::core::ffi::c_long)
                             < MBSTRING_MIN_WCHAR_BUFSIZE as ::core::ffi::c_long)
                         {
-                            offset = e.offset_from(word_start) as ::core::ffi::c_long
+                            offset = e.c_offset_from(word_start) as ::core::ffi::c_long
                                 as ::core::ffi::c_uint;
                             if php_zend_type_core::value_is_nonzero(offset) {
                                 memmove(
@@ -15932,7 +15933,7 @@ fn mb_mime_header_encode(
                             if mb_convert_buf_len(&raw mut buf)
                                 .wrapping_sub(line_start)
                                 .wrapping_add(
-                                    p.offset_from(word_start) as ::core::ffi::c_long as size_t
+                                    p.c_offset_from(word_start) as ::core::ffi::c_long as size_t
                                 )
                                 .wrapping_add(indent as size_t)
                                 > 74 as size_t
@@ -15941,7 +15942,7 @@ fn mb_mime_header_encode(
                                     &raw mut buf,
                                     &raw mut buf.out,
                                     &raw mut buf.limit,
-                                    (e.offset_from(word_start) as ::core::ffi::c_long as size_t)
+                                    (e.c_offset_from(word_start) as ::core::ffi::c_long as size_t)
                                         .wrapping_add(linefeed_len)
                                         .wrapping_add(1 as size_t),
                                 ) as ::core::ffi::c_int
@@ -15960,7 +15961,7 @@ fn mb_mime_header_encode(
                                     &raw mut buf,
                                     &raw mut buf.out,
                                     &raw mut buf.limit,
-                                    (e.offset_from(word_start) as ::core::ffi::c_long
+                                    (e.c_offset_from(word_start) as ::core::ffi::c_long
                                         + 1 as ::core::ffi::c_long)
                                         as size_t,
                                 ) as ::core::ffi::c_int
@@ -15997,7 +15998,7 @@ fn mb_mime_header_encode(
                         &raw mut buf,
                         &raw mut buf.out,
                         &raw mut buf.limit,
-                        (e.offset_from(word_start) as ::core::ffi::c_long as size_t)
+                        (e.c_offset_from(word_start) as ::core::ffi::c_long as size_t)
                             .wrapping_add(linefeed_len)
                             .wrapping_add(1 as size_t),
                     ) as ::core::ffi::c_int
@@ -16046,7 +16047,7 @@ fn mb_mime_header_encode(
                         '?' as i32 as uint32_t,
                         MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR as ::core::ffi::c_uint,
                     );
-                    offset = e.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
+                    offset = e.c_offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint;
                     if (MBSTRING_HEADER_ENC_WCHAR_BUFSIZE as ::core::ffi::c_uint)
                         .wrapping_sub(offset)
                         < MBSTRING_MIN_WCHAR_BUFSIZE as ::core::ffi::c_uint
@@ -16119,11 +16120,11 @@ fn mb_mime_header_encode(
                                     let mut tmpstate: ::core::ffi::c_uint =
                                         tmpbuf.state as ::core::ffi::c_uint;
                                     n = (if (n as ::core::ffi::c_long)
-                                        < e.offset_from(p) as ::core::ffi::c_long
+                                        < e.c_offset_from(p) as ::core::ffi::c_long
                                     {
                                         n as ::core::ffi::c_long
                                     } else {
-                                        e.offset_from(p) as ::core::ffi::c_long
+                                        e.c_offset_from(p) as ::core::ffi::c_long
                                     })
                                         as ::core::ffi::c_uint;
                                     (*outcode).from_wchar.expect("non-null function pointer")(
@@ -16225,7 +16226,7 @@ fn mb_mime_header_encode(
                                                     ' ' as i32 as ::core::ffi::c_char,
                                                 );
                                                 line_start = mb_convert_buf_len(&raw mut buf);
-                                                offset = e.offset_from(p) as ::core::ffi::c_long
+                                                offset = e.c_offset_from(p) as ::core::ffi::c_long
                                                     as ::core::ffi::c_uint;
                                                 if !(php_zend_type_core::value_is_nonzero(in_len)
                                                     && (MBSTRING_HEADER_ENC_WCHAR_BUFSIZE
@@ -16854,7 +16855,7 @@ fn mime_header_decode_encoded_word(
     mut state: *mut ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_uchar {
     unsafe {
-    if (e.offset_from(p) as ::core::ffi::c_long) < 6 as ::core::ffi::c_long {
+    if (e.c_offset_from(p) as ::core::ffi::c_long) < 6 as ::core::ffi::c_long {
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
     p = p.offset(2 as ::core::ffi::c_int as isize);
@@ -16862,7 +16863,7 @@ fn mime_header_decode_encoded_word(
     let mut charset_end: *mut ::core::ffi::c_uchar = memchr(
         charset as *const ::core::ffi::c_void,
         '?' as i32,
-        e.offset_from(charset) as ::core::ffi::c_long as size_t,
+        e.c_offset_from(charset) as ::core::ffi::c_long as size_t,
     ) as *mut ::core::ffi::c_uchar;
     if php_zend_type_core::ptr_is_absent(charset_end.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -16879,7 +16880,7 @@ fn mime_header_decode_encoded_word(
     }
     let mut charset_name: *mut ::core::ffi::c_char = _estrndup(
         charset as *const ::core::ffi::c_char,
-        charset_end.offset_from(charset) as ::core::ffi::c_long as size_t,
+        charset_end.c_offset_from(charset) as ::core::ffi::c_long as size_t,
     );
     let mut incode: *const mbfl_encoding = mbfl_name2encoding(charset_name);
     _efree(charset_name as *mut ::core::ffi::c_void);
@@ -16900,73 +16901,73 @@ fn mime_header_decode_encoded_word(
         e = e.offset(-1);
     }
     let mut buf: *mut ::core::ffi::c_uchar = (if false {
-        if e.offset_from(p) as ::core::ffi::c_long <= 8 as ::core::ffi::c_long {
+        if e.c_offset_from(p) as ::core::ffi::c_long <= 8 as ::core::ffi::c_long {
             _emalloc_8()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 16 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 16 as ::core::ffi::c_long {
             _emalloc_16()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 24 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 24 as ::core::ffi::c_long {
             _emalloc_24()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 32 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 32 as ::core::ffi::c_long {
             _emalloc_32()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 40 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 40 as ::core::ffi::c_long {
             _emalloc_40()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 48 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 48 as ::core::ffi::c_long {
             _emalloc_48()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 56 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 56 as ::core::ffi::c_long {
             _emalloc_56()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 64 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 64 as ::core::ffi::c_long {
             _emalloc_64()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 80 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 80 as ::core::ffi::c_long {
             _emalloc_80()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 96 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 96 as ::core::ffi::c_long {
             _emalloc_96()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 112 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 112 as ::core::ffi::c_long {
             _emalloc_112()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 128 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 128 as ::core::ffi::c_long {
             _emalloc_128()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 160 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 160 as ::core::ffi::c_long {
             _emalloc_160()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 192 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 192 as ::core::ffi::c_long {
             _emalloc_192()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 224 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 224 as ::core::ffi::c_long {
             _emalloc_224()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 256 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 256 as ::core::ffi::c_long {
             _emalloc_256()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 320 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 320 as ::core::ffi::c_long {
             _emalloc_320()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 384 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 384 as ::core::ffi::c_long {
             _emalloc_384()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 448 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 448 as ::core::ffi::c_long {
             _emalloc_448()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 512 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 512 as ::core::ffi::c_long {
             _emalloc_512()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 640 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 640 as ::core::ffi::c_long {
             _emalloc_640()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 768 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 768 as ::core::ffi::c_long {
             _emalloc_768()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 896 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 896 as ::core::ffi::c_long {
             _emalloc_896()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 1024 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 1024 as ::core::ffi::c_long {
             _emalloc_1024()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 1280 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 1280 as ::core::ffi::c_long {
             _emalloc_1280()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 1536 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 1536 as ::core::ffi::c_long {
             _emalloc_1536()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 1792 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 1792 as ::core::ffi::c_long {
             _emalloc_1792()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 2048 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 2048 as ::core::ffi::c_long {
             _emalloc_2048()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 2560 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 2560 as ::core::ffi::c_long {
             _emalloc_2560()
-        } else if e.offset_from(p) as ::core::ffi::c_long <= 3072 as ::core::ffi::c_long {
+        } else if e.c_offset_from(p) as ::core::ffi::c_long <= 3072 as ::core::ffi::c_long {
             _emalloc_3072()
-        } else if e.offset_from(p) as ::core::ffi::c_long as size_t <= ZEND_MM_MAX_LARGE_SIZE {
-            _emalloc_large(e.offset_from(p) as ::core::ffi::c_long as size_t)
+        } else if e.c_offset_from(p) as ::core::ffi::c_long as size_t <= ZEND_MM_MAX_LARGE_SIZE {
+            _emalloc_large(e.c_offset_from(p) as ::core::ffi::c_long as size_t)
         } else {
-            _emalloc_huge(e.offset_from(p) as ::core::ffi::c_long as size_t)
+            _emalloc_huge(e.c_offset_from(p) as ::core::ffi::c_long as size_t)
         }
     } else {
-        _emalloc(e.offset_from(p) as ::core::ffi::c_long as size_t)
+        _emalloc(e.c_offset_from(p) as ::core::ffi::c_long as size_t)
     }) as *mut ::core::ffi::c_uchar;
     let mut bufp: *mut ::core::ffi::c_uchar = buf;
     if *encoding as ::core::ffi::c_int == 'Q' as i32
@@ -16982,7 +16983,7 @@ fn mime_header_decode_encoded_word(
                 *fresh75 = ' ' as i32 as ::core::ffi::c_uchar;
             } else {
                 if c as ::core::ffi::c_int == '=' as i32
-                    && e.offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long
+                    && e.c_offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long
                 {
                     let fresh76 = p;
                     p = p.offset(1);
@@ -17079,7 +17080,7 @@ fn mime_header_decode_encoded_word(
         _efree(buf as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
-    let mut in_len: size_t = bufp.offset_from(buf) as ::core::ffi::c_long as size_t;
+    let mut in_len: size_t = bufp.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     let mut wchar_buf: [uint32_t; 128] = [0; 128];
     bufp = buf;
     while php_zend_type_core::value_is_nonzero(in_len) {
@@ -17130,16 +17131,16 @@ fn mb_mime_header_decode(
         let mut c: ::core::ffi::c_uchar = *p;
         if c as ::core::ffi::c_int == '=' as i32
             && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '?' as i32
-            && e.offset_from(p) as ::core::ffi::c_long >= 6 as ::core::ffi::c_long
+            && e.c_offset_from(p) as ::core::ffi::c_long >= 6 as ::core::ffi::c_long
         {
             let mut incode_end: *mut ::core::ffi::c_uchar = memchr(
                 p.offset(2 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
                 '?' as i32,
-                (e.offset_from(p) as ::core::ffi::c_long - 2 as ::core::ffi::c_long) as size_t,
+                (e.c_offset_from(p) as ::core::ffi::c_long - 2 as ::core::ffi::c_long) as size_t,
             )
                 as *mut ::core::ffi::c_uchar;
             if php_zend_type_core::ptr_is_present(incode_end.is_null())
-                && e.offset_from(incode_end) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long
+                && e.c_offset_from(incode_end) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long
             {
                 let mut temp: *mut ::core::ffi::c_uchar =
                     mime_header_decode_encoded_word(p, e, outcode, &raw mut buf, &raw mut state);
@@ -17190,7 +17191,7 @@ fn mb_mime_header_decode(
                 end = end.offset(1);
             }
             let mut wchar_buf: [uint32_t; 128] = [0; 128];
-            let mut in_len: size_t = end.offset_from(p) as ::core::ffi::c_long as size_t;
+            let mut in_len: size_t = end.c_offset_from(p) as ::core::ffi::c_long as size_t;
             while php_zend_type_core::value_is_nonzero(in_len) {
                 let mut out_len: size_t = mbfl_encoding_ascii
                     .to_wchar

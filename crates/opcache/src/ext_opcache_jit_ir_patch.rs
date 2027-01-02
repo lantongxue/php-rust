@@ -10,6 +10,7 @@
 
 #![allow(non_camel_case_types, dead_code)]
 
+use php_zend_helpers::OffsetFromExt as _;
 use ::core::ffi::{c_int, c_void};
 
 use crate::ext_opcache_jit_ir::{ir_aligned_size, ir_mem_flush};
@@ -164,7 +165,7 @@ fn ir_patch_code(
                 == (from_addr as *mut u8).sub(6)
         {
             (p.add(2) as *mut i32).write_unaligned(
-                (to_addr as *mut u8).offset_from(p.add(6)) as i32,
+                (to_addr as *mut u8).c_offset_from(p.add(6)) as i32,
             );
             ret += 1;
         } else if *p == 0xe9
@@ -172,7 +173,7 @@ fn ir_patch_code(
                 == (from_addr as *mut u8).sub(5)
         {
             (p.add(1) as *mut i32).write_unaligned(
-                (to_addr as *mut u8).offset_from(p.add(5)) as i32,
+                (to_addr as *mut u8).c_offset_from(p.add(5)) as i32,
             );
             ret += 1;
         }

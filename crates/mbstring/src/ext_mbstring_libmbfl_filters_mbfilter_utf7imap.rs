@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::decl4::{mbfl_filt_conv_illegal_output};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
@@ -1249,7 +1250,7 @@ fn mb_utf7imap_to_wchar(
     let mut surrogate1: uint16_t = (*state >> 1 as ::core::ffi::c_int) as uint16_t;
     while p < e && out < limit {
         if base64 {
-            if (limit.offset_from(out) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long {
+            if (limit.c_offset_from(out) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long {
                 break;
             }
             let fresh14 = p;
@@ -1407,9 +1408,9 @@ fn mb_utf7imap_to_wchar(
     }
     *state = ((surrogate1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
         | base64 as ::core::ffi::c_int) as ::core::ffi::c_uint;
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [

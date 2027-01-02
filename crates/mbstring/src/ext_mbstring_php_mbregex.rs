@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_encoding::mbfl_name2encoding;
 use crate::ext_mbstring_mbstring::php_mb_check_encoding;
 use crate::ext_mbstring_mbstring::php_mb_mbchar_bytes;
@@ -1454,7 +1455,7 @@ fn mb_regex_groups_iter(
         add_assoc_stringl_ex(
             (*args).groups,
             name as *mut ::core::ffi::c_char,
-            name_end.offset_from(name) as ::core::ffi::c_long as size_t,
+            name_end.c_offset_from(name) as ::core::ffi::c_long as size_t,
             (*args).search_str.offset(beg as isize) as *mut ::core::ffi::c_char,
             (end - beg) as size_t,
         );
@@ -1462,7 +1463,7 @@ fn mb_regex_groups_iter(
         add_assoc_bool_ex(
             (*args).groups,
             name as *mut ::core::ffi::c_char,
-            name_end.offset_from(name) as ::core::ffi::c_long as size_t,
+            name_end.c_offset_from(name) as ::core::ffi::c_long as size_t,
             false,
         );
     }
@@ -1506,7 +1507,7 @@ fn mb_regex_substitute(
             p = p.offset(1);
             clen = php_mb_mbchar_bytes(p, enc) as ::core::ffi::c_int;
             if clen != 1 as ::core::ffi::c_int || p == eos {
-                smart_str_appendl(pbuf, sp, p.offset_from(sp) as ::core::ffi::c_long as size_t);
+                smart_str_appendl(pbuf, sp, p.c_offset_from(sp) as ::core::ffi::c_long as size_t);
             } else {
                 no = -(1 as ::core::ffi::c_int);
                 match *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
@@ -1520,7 +1521,7 @@ fn mb_regex_substitute(
                             smart_str_appendl(
                                 pbuf,
                                 sp,
-                                p.offset_from(sp) as ::core::ffi::c_long as size_t,
+                                p.c_offset_from(sp) as ::core::ffi::c_long as size_t,
                             );
                             continue;
                         } else {
@@ -1547,7 +1548,7 @@ fn mb_regex_substitute(
                             smart_str_appendl(
                                 pbuf,
                                 sp,
-                                p.offset_from(sp) as ::core::ffi::c_long as size_t,
+                                p.c_offset_from(sp) as ::core::ffi::c_long as size_t,
                             );
                             continue;
                         } else {
@@ -1597,7 +1598,7 @@ fn mb_regex_substitute(
                                     name_end = name_end.offset(1);
                                 }
                             }
-                            if (name_end.offset_from(name) as ::core::ffi::c_long)
+                            if (name_end.c_offset_from(name) as ::core::ffi::c_long)
                                 < 1 as ::core::ffi::c_long
                                 || name_end >= eos
                             {
@@ -1609,7 +1610,7 @@ fn mb_regex_substitute(
                                 smart_str_appendl(
                                     pbuf,
                                     sp,
-                                    p.offset_from(sp) as ::core::ffi::c_long as size_t,
+                                    p.c_offset_from(sp) as ::core::ffi::c_long as size_t,
                                 );
                                 continue;
                             } else {
@@ -1620,10 +1621,10 @@ fn mb_regex_substitute(
                                         smart_str_appendl(
                                             pbuf,
                                             sp,
-                                            p.offset_from(sp) as ::core::ffi::c_long as size_t,
+                                            p.c_offset_from(sp) as ::core::ffi::c_long as size_t,
                                         );
                                         continue;
-                                    } else if name_end.offset_from(name) as ::core::ffi::c_long
+                                    } else if name_end.c_offset_from(name) as ::core::ffi::c_long
                                         == 1 as ::core::ffi::c_long
                                     {
                                         no = *name.offset(0 as ::core::ffi::c_int as isize)
@@ -1655,13 +1656,13 @@ fn mb_regex_substitute(
                         smart_str_appendl(
                             pbuf,
                             sp,
-                            p.offset_from(sp) as ::core::ffi::c_long as size_t,
+                            p.c_offset_from(sp) as ::core::ffi::c_long as size_t,
                         );
                         continue;
                     }
                 }
                 if no < 0 as ::core::ffi::c_int || no >= (*regs).num_regs {
-                    smart_str_appendl(pbuf, sp, p.offset_from(sp) as ::core::ffi::c_long as size_t);
+                    smart_str_appendl(pbuf, sp, p.c_offset_from(sp) as ::core::ffi::c_long as size_t);
                 } else if *(*regs).beg.offset(no as isize) >= 0 as ::core::ffi::c_int
                     && *(*regs).beg.offset(no as isize) < *(*regs).end.offset(no as isize)
                     && *(*regs).end.offset(no as isize) as size_t <= subject_len
@@ -1677,7 +1678,7 @@ fn mb_regex_substitute(
         }
     }
     if p < eos {
-        smart_str_appendl(pbuf, p, eos.offset_from(p) as ::core::ffi::c_long as size_t);
+        smart_str_appendl(pbuf, p, eos.c_offset_from(p) as ::core::ffi::c_long as size_t);
     }
     }
 }
@@ -2041,7 +2042,7 @@ fn _php_mb_regex_ereg_replace_exec(
                     pos as *mut ::core::ffi::c_char,
                     (string.offset(*(*regs).beg.offset(0 as ::core::ffi::c_int as isize) as isize)
                         as *mut OnigUChar)
-                        .offset_from(pos) as ::core::ffi::c_long as size_t,
+                        .c_offset_from(pos) as ::core::ffi::c_long as size_t,
                 );
                 if php_zend_type_core::value_is_zero(is_callable) {
                     mb_regex_substitute(
@@ -2141,7 +2142,7 @@ fn _php_mb_regex_ereg_replace_exec(
                     zval_ptr_dtor(&raw mut subpats);
                 }
                 n = *(*regs).end.offset(0 as ::core::ffi::c_int as isize);
-                if (pos.offset_from(string as *mut OnigUChar) as ::core::ffi::c_long)
+                if (pos.c_offset_from(string as *mut OnigUChar) as ::core::ffi::c_long)
                     < n as ::core::ffi::c_long
                 {
                     pos = (string as *mut OnigUChar).offset(n as isize);
@@ -2155,12 +2156,12 @@ fn _php_mb_regex_ereg_replace_exec(
                     }
                     pos = pos.offset(1);
                 }
-            } else if php_zend_type_core::value_is_positive(string_lim.offset_from(pos) as ::core::ffi::c_long)
+            } else if php_zend_type_core::value_is_positive(string_lim.c_offset_from(pos) as ::core::ffi::c_long)
             {
                 smart_str_appendl(
                     &raw mut out_buf,
                     pos as *mut ::core::ffi::c_char,
-                    string_lim.offset_from(pos) as ::core::ffi::c_long as size_t,
+                    string_lim.c_offset_from(pos) as ::core::ffi::c_long as size_t,
                 );
             }
             onig_region_free(regs, 0 as ::core::ffi::c_int);
@@ -2284,7 +2285,7 @@ pub fn zif_mb_split(
     err = 0 as ::core::ffi::c_int;
     regs = onig_region_new();
     while php_zend_type_core::value_is_nonzero(count)
-        && (pos.offset_from(string as *mut OnigUChar) as ::core::ffi::c_long as size_t) < string_len
+        && (pos.c_offset_from(string as *mut OnigUChar) as ::core::ffi::c_long as size_t) < string_len
     {
         let mut beg: size_t = 0;
         let mut end: size_t = 0;
@@ -2302,16 +2303,16 @@ pub fn zif_mb_split(
         }
         beg = *(*regs).beg.offset(0 as ::core::ffi::c_int as isize) as size_t;
         end = *(*regs).end.offset(0 as ::core::ffi::c_int as isize) as size_t;
-        if (pos.offset_from(string as *mut OnigUChar) as ::core::ffi::c_long as size_t) < end {
+        if (pos.c_offset_from(string as *mut OnigUChar) as ::core::ffi::c_long as size_t) < end {
             if beg < string_len
                 && beg
-                    >= chunk_pos.offset_from(string as *mut OnigUChar) as ::core::ffi::c_long
+                    >= chunk_pos.c_offset_from(string as *mut OnigUChar) as ::core::ffi::c_long
                         as size_t
             {
                 add_next_index_stringl(
                     return_value,
                     chunk_pos as *mut ::core::ffi::c_char,
-                    (string.offset(beg as isize) as *mut OnigUChar).offset_from(chunk_pos)
+                    (string.offset(beg as isize) as *mut OnigUChar).c_offset_from(chunk_pos)
                         as ::core::ffi::c_long as size_t,
                 );
                 count = count.wrapping_sub(1);
@@ -2349,7 +2350,7 @@ pub fn zif_mb_split(
     }
     if string.offset(string_len as isize) as *mut OnigUChar > chunk_pos {
         let mut n: size_t = (string.offset(string_len as isize) as *mut OnigUChar)
-            .offset_from(chunk_pos) as ::core::ffi::c_long as size_t;
+            .c_offset_from(chunk_pos) as ::core::ffi::c_long as size_t;
         add_next_index_stringl(return_value, chunk_pos as *mut ::core::ffi::c_char, n);
     } else {
         add_next_index_stringl(

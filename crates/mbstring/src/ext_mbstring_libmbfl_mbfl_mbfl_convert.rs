@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_filter_output::mbfl_filter_output_null;
 unsafe extern "C" {
     static mbfl_encoding_uuencode: mbfl_encoding;
@@ -406,7 +407,7 @@ pub(crate) fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut ze
     (*ret).h = 0 as zend_ulong;
     (*ret).len = (*buf)
         .out
-        .offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+        .c_offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
         as ::core::ffi::c_long as size_t;
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
@@ -935,7 +936,7 @@ fn mb_illegal_marker(
             _ => {}
         }
     }
-    return out.offset_from(start) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(start) as ::core::ffi::c_long as size_t;
     }
 }
 pub fn mb_illegal_output(

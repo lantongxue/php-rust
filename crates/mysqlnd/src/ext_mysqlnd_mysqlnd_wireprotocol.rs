@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
@@ -1486,7 +1487,7 @@ fn php_mysqlnd_read_error_from_line(
         p = p.offset(2 as ::core::ffi::c_int as isize);
         if *p as ::core::ffi::c_int == '#' as i32 {
             p = p.offset(1);
-            if buf_len.wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t)
+            if buf_len.wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t)
                 >= MYSQLND_SQLSTATE_LENGTH as size_t
             {
                 memcpy(
@@ -1505,15 +1506,15 @@ fn php_mysqlnd_read_error_from_line(
         match current_block {
             7988891083115948010 => {}
             _ => {
-                if buf_len.wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t)
+                if buf_len.wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t)
                     > 0 as size_t
                 {
                     error_msg_len = (if (buf_len
-                        .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t)
+                        .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t)
                         as ::core::ffi::c_int)
                         < error_buf_len.wrapping_sub(1 as size_t) as ::core::ffi::c_int
                     {
-                        buf_len.wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t)
+                        buf_len.wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t)
                             as ::core::ffi::c_int
                     } else {
                         error_buf_len.wrapping_sub(1 as size_t) as ::core::ffi::c_int
@@ -1839,7 +1840,7 @@ fn php_mysqlnd_greet_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -1856,7 +1857,7 @@ fn php_mysqlnd_greet_read(
             ::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize as size_t;
         (*packet).protocol_version = *(p as *mut uint8_t);
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -1890,7 +1891,7 @@ fn php_mysqlnd_greet_read(
             if (*packet)
                 .header
                 .size
-                .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                 >= (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
                     .wrapping_sub(1 as usize)
                 && strncmp(
@@ -1911,7 +1912,7 @@ fn php_mysqlnd_greet_read(
                 (*packet)
                     .header
                     .size
-                    .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                    .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
             ) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(version_nul_byte.is_null()) {
                 php_error_docref(
@@ -1924,12 +1925,12 @@ fn php_mysqlnd_greet_read(
             } else {
                 (*packet).server_version = _estrndup(
                     p as *mut ::core::ffi::c_char,
-                    version_nul_byte.offset_from(p as *const ::core::ffi::c_char)
+                    version_nul_byte.c_offset_from(p as *const ::core::ffi::c_char)
                         as ::core::ffi::c_long as size_t,
                 );
                 p = (version_nul_byte as *mut ::core::ffi::c_uchar)
                     .offset(1 as ::core::ffi::c_int as isize);
-                if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(
+                if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(
                     (4 as ::core::ffi::c_int
                         + 8 as ::core::ffi::c_int
                         + 1 as ::core::ffi::c_int
@@ -1993,7 +1994,7 @@ fn php_mysqlnd_greet_read(
                     p = p.offset(2 as ::core::ffi::c_int as isize);
                     pad_start = p;
                     p = p.offset(13 as ::core::ffi::c_int as isize);
-                    if (p.offset_from(buf) as ::core::ffi::c_long as size_t) < (*packet).header.size
+                    if (p.c_offset_from(buf) as ::core::ffi::c_long as size_t) < (*packet).header.size
                     {
                         memcpy(
                             (*packet)
@@ -2009,7 +2010,7 @@ fn php_mysqlnd_greet_read(
                     } else {
                         (*packet).pre41 = php_zend_type_core::value_is_nonzero(TRUE);
                     }
-                    if (p.offset_from(buf) as ::core::ffi::c_long as size_t) < (*packet).header.size
+                    if (p.c_offset_from(buf) as ::core::ffi::c_long as size_t) < (*packet).header.size
                     {
                         p = p.offset(-1);
                         DBG_INF_FMT(
@@ -2034,7 +2035,7 @@ fn php_mysqlnd_greet_read(
                             *(pad_start.offset(2 as ::core::ffi::c_int as isize) as *mut uint8_t)
                                 as size_t;
                         if (*packet).authentication_plugin_data.l > SCRAMBLE_LENGTH as size_t {
-                            if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                            if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                                 .wrapping_add(
                                     (*packet)
                                         .authentication_plugin_data
@@ -2214,7 +2215,7 @@ fn php_mysqlnd_greet_read(
                         _ => {
                             if php_zend_type_core::flags_any_set((*packet).server_capabilities as ::core::ffi::c_ulong, CLIENT_PLUGIN_AUTH)
                             {
-                                if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                                if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                                     .wrapping_add(1 as size_t)
                                     > (*packet).header.size)
                                     as ::core::ffi::c_int
@@ -2232,7 +2233,7 @@ fn php_mysqlnd_greet_read(
                                     current_block = 13781308534962375329;
                                 } else {
                                     let mut remaining_size: size_t =
-                                        (*packet).header.size.wrapping_sub(p.offset_from(buf)
+                                        (*packet).header.size.wrapping_sub(p.c_offset_from(buf)
                                             as ::core::ffi::c_long
                                             as size_t);
                                     if php_zend_type_core::value_is_zero(remaining_size) {
@@ -2249,7 +2250,7 @@ fn php_mysqlnd_greet_read(
                                         let mut auth_protocol_len: size_t = 0;
                                         if php_zend_type_core::ptr_is_present(null_terminator.is_null()) {
                                             auth_protocol_len = null_terminator
-                                                .offset_from(p as *mut ::core::ffi::c_char)
+                                                .c_offset_from(p as *mut ::core::ffi::c_char)
                                                 as ::core::ffi::c_long
                                                 as size_t;
                                         } else {
@@ -2560,7 +2561,7 @@ fn php_mysqlnd_auth_write(
         if (::core::mem::size_of::<[zend_uchar; 5397]>() as usize)
             < (*packet)
                 .auth_data_len
-                .wrapping_add(p.offset_from(&raw mut buffer as *mut zend_uchar)
+                .wrapping_add(p.c_offset_from(&raw mut buffer as *mut zend_uchar)
                     as ::core::ffi::c_long as size_t)
         {
             DBG_ERR(
@@ -2606,14 +2607,14 @@ fn php_mysqlnd_auth_write(
         if php_zend_type_core::ptr_is_present((*packet).auth_plugin_name.is_null()) {
             len = if strlen((*packet).auth_plugin_name)
                 < (::core::mem::size_of::<[zend_uchar; 5397]>() as usize)
-                    .wrapping_sub(p.offset_from(&raw mut buffer as *mut zend_uchar)
+                    .wrapping_sub(p.c_offset_from(&raw mut buffer as *mut zend_uchar)
                         as ::core::ffi::c_long as usize)
                     .wrapping_sub(1 as usize)
             {
                 strlen((*packet).auth_plugin_name)
             } else {
                 (::core::mem::size_of::<[zend_uchar; 5397]>() as size_t)
-                    .wrapping_sub(p.offset_from(&raw mut buffer as *mut zend_uchar)
+                    .wrapping_sub(p.c_offset_from(&raw mut buffer as *mut zend_uchar)
                         as ::core::ffi::c_long as size_t)
                     .wrapping_sub(1 as size_t)
             };
@@ -2669,7 +2670,7 @@ fn php_mysqlnd_auth_write(
                     .wrapping_add(php_mysqlnd_net_store_length_size(
                         ca_payload_len as uint64_t,
                     ))
-                    .wrapping_add(p.offset_from(&raw mut buffer as *mut zend_uchar)
+                    .wrapping_add(p.c_offset_from(&raw mut buffer as *mut zend_uchar)
                         as ::core::ffi::c_long as size_t)
             {
                 p = php_mysqlnd_net_store_length(p, ca_payload_len as uint64_t);
@@ -2724,7 +2725,7 @@ fn php_mysqlnd_auth_write(
         let payload: MYSQLND_CSTRING = st_mysqlnd_const_string {
             s: (&raw mut buffer as *mut zend_uchar as *mut ::core::ffi::c_char)
                 .offset(MYSQLND_HEADER_SIZE as isize),
-            l: p.offset_from(
+            l: p.c_offset_from(
                 (&raw mut buffer as *mut zend_uchar).offset(MYSQLND_HEADER_SIZE as isize),
             ) as ::core::ffi::c_long as size_t,
         };
@@ -2733,7 +2734,7 @@ fn php_mysqlnd_auth_write(
             .change_user
             .expect("non-null function pointer")(conn, payload, php_zend_type_core::value_is_nonzero(silent));
         return (if ret as ::core::ffi::c_uint == PASS as ::core::ffi::c_int as ::core::ffi::c_uint {
-            p.offset_from(&raw mut buffer as *mut zend_uchar) as ::core::ffi::c_long
+            p.c_offset_from(&raw mut buffer as *mut zend_uchar) as ::core::ffi::c_long
                 - 4 as ::core::ffi::c_long
         } else {
             0 as ::core::ffi::c_long
@@ -2743,7 +2744,7 @@ fn php_mysqlnd_auth_write(
             pfc,
             vio,
             &raw mut buffer as *mut zend_uchar,
-            (p.offset_from(&raw mut buffer as *mut zend_uchar) as ::core::ffi::c_long
+            (p.c_offset_from(&raw mut buffer as *mut zend_uchar) as ::core::ffi::c_long
                 - MYSQLND_HEADER_SIZE as ::core::ffi::c_long) as size_t,
             stats,
             error_info,
@@ -2791,7 +2792,7 @@ fn php_mysqlnd_auth_response_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -2804,7 +2805,7 @@ fn php_mysqlnd_auth_response_read(
     } else {
         (*packet).response_code = *(p as *mut uint8_t);
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -2827,14 +2828,14 @@ fn php_mysqlnd_auth_response_read(
                 return PASS;
             }
             if 0xfe as ::core::ffi::c_int == (*packet).response_code as ::core::ffi::c_int {
-                if (*packet).header.size > p.offset_from(buf) as ::core::ffi::c_long as size_t {
+                if (*packet).header.size > p.c_offset_from(buf) as ::core::ffi::c_long as size_t {
                     let mut auth_protocol_nul_byte: *const ::core::ffi::c_char = memchr(
                         p as *const ::core::ffi::c_void,
                         '\0' as i32,
                         (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t),
+                            .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t),
                     )
                         as *const ::core::ffi::c_char;
                     if php_zend_type_core::ptr_is_absent(auth_protocol_nul_byte.is_null()) {
@@ -2848,7 +2849,7 @@ fn php_mysqlnd_auth_response_read(
                         current_block = 16537376382445750216;
                     } else {
                         (*packet).new_auth_protocol_len =
-                            auth_protocol_nul_byte.offset_from(p as *const ::core::ffi::c_char)
+                            auth_protocol_nul_byte.c_offset_from(p as *const ::core::ffi::c_char)
                                 as ::core::ffi::c_long as size_t;
                         (*packet).new_auth_protocol = mysqlnd_allocator
                             .m_pestrndup
@@ -2862,7 +2863,7 @@ fn php_mysqlnd_auth_response_read(
                         (*packet).new_auth_protocol_data_len = (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
+                            .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t);
                         if php_zend_type_core::value_is_nonzero((*packet).new_auth_protocol_data_len) {
                             (*packet).new_auth_protocol_data = mysqlnd_allocator
                                 .m_emalloc
@@ -2904,7 +2905,7 @@ fn php_mysqlnd_auth_response_read(
                     (*packet)
                         .header
                         .size
-                        .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                        .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
                 );
                 if !len_ll.has_value {
                     php_error_docref(
@@ -2922,7 +2923,7 @@ fn php_mysqlnd_auth_response_read(
                         (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                            .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
                     );
                     if !len_ll.has_value {
                         php_error_docref(
@@ -2935,7 +2936,7 @@ fn php_mysqlnd_auth_response_read(
                         current_block = 16537376382445750216;
                     } else {
                         (*packet).last_insert_id = len_ll.value;
-                        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                             .wrapping_add(4 as size_t)
                             > (*packet).header.size)
                         {
@@ -2965,18 +2966,18 @@ fn php_mysqlnd_auth_response_read(
                                 as uint16_t;
                             p = p.offset(2 as ::core::ffi::c_int as isize);
                             if (*packet).header.size
-                                > p.offset_from(buf) as ::core::ffi::c_long as size_t
+                                > p.c_offset_from(buf) as ::core::ffi::c_long as size_t
                                 && {
                                     net_len = php_mysqlnd_net_field_length(
                                         &raw mut p,
-                                        (*packet).header.size.wrapping_sub(p.offset_from(begin)
+                                        (*packet).header.size.wrapping_sub(p.c_offset_from(begin)
                                             as ::core::ffi::c_long
                                             as size_t),
                                     );
                                     php_zend_type_core::value_is_nonzero(net_len)
                                 }
                             {
-                                if (*packet).header.size.wrapping_sub(p.offset_from(buf)
+                                if (*packet).header.size.wrapping_sub(p.c_offset_from(buf)
                                     as ::core::ffi::c_long
                                     as size_t)
                                     < net_len as size_t
@@ -3101,7 +3102,7 @@ fn php_mysqlnd_change_auth_response_write(
         pfc,
         vio,
         buffer,
-        (p.offset_from(buffer) as ::core::ffi::c_long - MYSQLND_HEADER_SIZE as ::core::ffi::c_long)
+        (p.c_offset_from(buffer) as ::core::ffi::c_long - MYSQLND_HEADER_SIZE as ::core::ffi::c_long)
             as size_t,
         stats,
         error_info,
@@ -3157,7 +3158,7 @@ fn php_mysqlnd_ok_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -3170,7 +3171,7 @@ fn php_mysqlnd_ok_read(
     } else {
         (*packet).field_count = *(p as *mut uint8_t);
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -3201,7 +3202,7 @@ fn php_mysqlnd_ok_read(
                 (*packet)
                     .header
                     .size
-                    .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                    .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
             );
             if !len_ll.has_value {
                 php_error_docref(
@@ -3218,7 +3219,7 @@ fn php_mysqlnd_ok_read(
                     (*packet)
                         .header
                         .size
-                        .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                        .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
                 );
                 if !len_ll.has_value {
                     php_error_docref(
@@ -3230,7 +3231,7 @@ fn php_mysqlnd_ok_read(
                     );
                 } else {
                     (*packet).last_insert_id = len_ll.value;
-                    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                         .wrapping_add(4 as size_t)
                         > (*packet).header.size) as ::core::ffi::c_int
                         as ::core::ffi::c_long
@@ -3261,11 +3262,11 @@ fn php_mysqlnd_ok_read(
                             as uint16_t;
                         p = p.offset(2 as ::core::ffi::c_int as isize);
                         if (*packet).header.size
-                            > p.offset_from(buf) as ::core::ffi::c_long as size_t
+                            > p.c_offset_from(buf) as ::core::ffi::c_long as size_t
                             && {
                                 net_len = php_mysqlnd_net_field_length(
                                     &raw mut p,
-                                    (*packet).header.size.wrapping_sub(p.offset_from(begin)
+                                    (*packet).header.size.wrapping_sub(p.c_offset_from(begin)
                                         as ::core::ffi::c_long
                                         as size_t),
                                 );
@@ -3289,13 +3290,13 @@ fn php_mysqlnd_ok_read(
                             } else {
                                 (*packet).message_len = (if net_len
                                     < (buf_len as zend_ulong)
-                                        .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long
+                                        .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long
                                             as zend_ulong)
                                 {
                                     net_len
                                 } else {
                                     (buf_len as zend_ulong)
-                                        .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long
+                                        .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long
                                             as zend_ulong)
                                 })
                                     as size_t;
@@ -3385,7 +3386,7 @@ fn php_mysqlnd_eof_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -3398,7 +3399,7 @@ fn php_mysqlnd_eof_read(
     } else {
         (*packet).field_count = *(p as *mut uint8_t);
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -3421,7 +3422,7 @@ fn php_mysqlnd_eof_read(
                 return PASS;
             }
             if (*packet).header.size > 1 as size_t {
-                if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                     .wrapping_add(4 as size_t)
                     > (*packet).header.size) as ::core::ffi::c_int
                     as ::core::ffi::c_long
@@ -3634,7 +3635,7 @@ fn php_mysqlnd_rset_header_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -3646,7 +3647,7 @@ fn php_mysqlnd_rset_header_read(
         );
     } else if ERROR_MARKER == *p as ::core::ffi::c_int {
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -3673,7 +3674,7 @@ fn php_mysqlnd_rset_header_read(
             (*packet)
                 .header
                 .size
-                .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
         );
         if (field_count == -(2 as ::core::ffi::c_int) as zend_ulong) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -3715,7 +3716,7 @@ fn php_mysqlnd_rset_header_read(
                         (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                            .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
                     );
                     if !len_ll.has_value {
                         php_error_docref(
@@ -3731,7 +3732,7 @@ fn php_mysqlnd_rset_header_read(
                         len_ll =
                             php_mysqlnd_net_field_length_ll(
                                 &raw mut p,
-                                (*packet).header.size.wrapping_sub(p.offset_from(begin)
+                                (*packet).header.size.wrapping_sub(p.c_offset_from(begin)
                                     as ::core::ffi::c_long
                                     as size_t),
                             );
@@ -3746,7 +3747,7 @@ fn php_mysqlnd_rset_header_read(
                             current_block = 13061447532882769635;
                         } else {
                             (*packet).last_insert_id = len_ll.value;
-                            if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                            if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                                 .wrapping_add(4 as size_t)
                                 > (*packet).header.size)
                                 as ::core::ffi::c_int
@@ -3781,18 +3782,18 @@ fn php_mysqlnd_rset_header_read(
                                 p = p.offset(2 as ::core::ffi::c_int as isize);
                                 len = php_mysqlnd_net_field_length(
                                     &raw mut p,
-                                    (*packet).header.size.wrapping_sub(p.offset_from(begin)
+                                    (*packet).header.size.wrapping_sub(p.c_offset_from(begin)
                                         as ::core::ffi::c_long
                                         as size_t),
                                 );
                                 if php_zend_type_core::value_is_nonzero(len) && len != MYSQLND_INVALID_NET_FIELD_LENGTH {
-                                    if (*packet).header.size.wrapping_sub(p.offset_from(buf)
+                                    if (*packet).header.size.wrapping_sub(p.c_offset_from(buf)
                                         as ::core::ffi::c_long
                                         as size_t)
                                         < len as size_t
                                     {
                                         let mut local_file_name_over_read: size_t =
-                                            (p.offset_from(buf) as ::core::ffi::c_long as size_t)
+                                            (p.c_offset_from(buf) as ::core::ffi::c_long as size_t)
                                                 .wrapping_sub((*packet).header.size)
                                                 .wrapping_add(len as size_t);
                                         DBG_ERR_FMT(
@@ -3910,7 +3911,7 @@ fn php_mysqlnd_rset_field_read(
     if (*packet).skip_parsing {
         return PASS;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -3922,7 +3923,7 @@ fn php_mysqlnd_rset_field_read(
         );
     } else if ERROR_MARKER == *p as ::core::ffi::c_int {
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -3968,11 +3969,11 @@ fn php_mysqlnd_rset_field_read(
             (*packet)
                 .header
                 .size
-                .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
         );
         if (len_0
             > ((*packet).header.size as zend_ulong)
-                .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as zend_ulong))
+                .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as zend_ulong))
         {
             current_block = 3995750950851937307;
         } else {
@@ -3992,11 +3993,11 @@ fn php_mysqlnd_rset_field_read(
                 (*packet)
                     .header
                     .size
-                    .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                    .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
             );
             if (len_1
                 > ((*packet).header.size as zend_ulong)
-                    .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as zend_ulong))
+                    .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as zend_ulong))
             {
                 current_block = 3995750950851937307;
             } else {
@@ -4016,11 +4017,11 @@ fn php_mysqlnd_rset_field_read(
                     (*packet)
                         .header
                         .size
-                        .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                        .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
                 );
                 if (len_2
                     > ((*packet).header.size as zend_ulong)
-                        .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as zend_ulong))
+                        .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as zend_ulong))
                 {
                     current_block = 3995750950851937307;
                 } else {
@@ -4040,12 +4041,12 @@ fn php_mysqlnd_rset_field_read(
                         (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
+                            .wrapping_sub(p.c_offset_from(begin) as ::core::ffi::c_long as size_t),
                     );
                     if (len_3
                         > ((*packet).header.size as zend_ulong)
                             .wrapping_sub(
-                                p.offset_from(begin) as ::core::ffi::c_long as zend_ulong,
+                                p.c_offset_from(begin) as ::core::ffi::c_long as zend_ulong,
                             ))
                     {
                         current_block = 3995750950851937307;
@@ -4068,13 +4069,13 @@ fn php_mysqlnd_rset_field_read(
                                 .header
                                 .size
                                 .wrapping_sub(
-                                    p.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                    p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                                 ),
                         );
                         if (len_4
                             > ((*packet).header.size as zend_ulong)
                                 .wrapping_sub(
-                                    p.offset_from(begin) as ::core::ffi::c_long as zend_ulong,
+                                    p.c_offset_from(begin) as ::core::ffi::c_long as zend_ulong,
                                 ))
                         {
                             current_block = 3995750950851937307;
@@ -4097,13 +4098,13 @@ fn php_mysqlnd_rset_field_read(
                                     .header
                                     .size
                                     .wrapping_sub(
-                                        p.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                        p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                                     ),
                             );
                             if (len_5
                                 > ((*packet).header.size as zend_ulong)
                                     .wrapping_sub(
-                                        p.offset_from(begin) as ::core::ffi::c_long as zend_ulong,
+                                        p.c_offset_from(begin) as ::core::ffi::c_long as zend_ulong,
                                     ))
                             {
                                 current_block = 3995750950851937307;
@@ -4134,7 +4135,7 @@ fn php_mysqlnd_rset_field_read(
                                             as *const u8 as *const ::core::ffi::c_char,
                                     );
                                 }
-                                if (p.offset_from(begin) as ::core::ffi::c_long
+                                if (p.c_offset_from(begin) as ::core::ffi::c_long
                                     + 12 as ::core::ffi::c_long) as size_t
                                     > (*packet).header.size
                                 {
@@ -4201,7 +4202,7 @@ fn php_mysqlnd_rset_field_read(
                                             .header
                                             .size
                                             .wrapping_sub(
-                                                p.offset_from(begin) as ::core::ffi::c_long as size_t,
+                                                p.c_offset_from(begin) as ::core::ffi::c_long as size_t,
                                             ),
                                     );
                                     if len < MYSQLND_INVALID_NET_FIELD_LENGTH {
@@ -4554,7 +4555,7 @@ pub fn php_mysqlnd_rowp_read_binary_protocol(
         } else {
             let mut type_0: enum_mysqlnd_field_types =
                 (*fields_metadata.offset(i as isize)).type_0 as enum_mysqlnd_field_types;
-            let mut row_position: size_t = p.offset_from(rbp) as ::core::ffi::c_long as size_t;
+            let mut row_position: size_t = p.c_offset_from(rbp) as ::core::ffi::c_long as size_t;
             if rbs <= row_position {
                 j = 0 as ::core::ffi::c_uint;
                 current_field = start_field;
@@ -4688,7 +4689,7 @@ pub fn php_mysqlnd_rowp_read_binary_protocol(
                 (if zval_get_type(current_field) as ::core::ffi::c_int == 6 as ::core::ffi::c_int {
                     (*(*current_field).value.str_0).len
                 } else {
-                    p.offset_from(orig_p) as ::core::ffi::c_long as size_t
+                    p.c_offset_from(orig_p) as ::core::ffi::c_long as size_t
                 }) as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = statistic;
             let mut _s2: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED_PURE_DATA_PS;
@@ -4710,7 +4711,7 @@ pub fn php_mysqlnd_rowp_read_binary_protocol(
                 (if zval_get_type(current_field) as ::core::ffi::c_int == 6 as ::core::ffi::c_int {
                     (*(*current_field).value.str_0).len
                 } else {
-                    p.offset_from(orig_p) as ::core::ffi::c_long as size_t
+                    p.c_offset_from(orig_p) as ::core::ffi::c_long as size_t
                 }) as uint64_t;
             let mut _s1_0: enum_mysqlnd_collected_stats = statistic;
             let mut _s2_0: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED_PURE_DATA_PS;
@@ -4764,11 +4765,11 @@ pub fn php_mysqlnd_rowp_read_text_protocol(
     while current_field < end_field {
         let mut len: zend_ulong = php_mysqlnd_net_field_length(
             &raw mut p as *mut *const zend_uchar,
-            packet_end.offset_from(p) as ::core::ffi::c_long as size_t,
+            packet_end.c_offset_from(p) as ::core::ffi::c_long as size_t,
         );
         if len == MYSQLND_NULL_LENGTH {
             (*current_field).u1.type_info = IS_NULL as uint32_t;
-        } else if len > packet_end.offset_from(p) as ::core::ffi::c_long as zend_ulong {
+        } else if len > packet_end.c_offset_from(p) as ::core::ffi::c_long as zend_ulong {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5251,7 +5252,7 @@ fn php_mysqlnd_prepare_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -5265,7 +5266,7 @@ fn php_mysqlnd_prepare_read(
         data_size = (*packet).header.size as ::core::ffi::c_uint;
         (*packet).error_code = *(p as *mut uint8_t) as ::core::ffi::c_uchar;
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -5304,7 +5305,7 @@ fn php_mysqlnd_prepare_read(
                 );
                 return FAIL;
             }
-            if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(8 as size_t)
+            if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(8 as size_t)
                 > (*packet).header.size)
             {
                 php_error_docref(
@@ -5344,7 +5345,7 @@ fn php_mysqlnd_prepare_read(
                     as uint16_t as ::core::ffi::c_uint;
                 p = p.offset(2 as ::core::ffi::c_int as isize);
                 if data_size > 9 as ::core::ffi::c_uint {
-                    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                         .wrapping_add(3 as size_t)
                         > (*packet).header.size) as ::core::ffi::c_int
                         as ::core::ffi::c_long
@@ -5433,7 +5434,7 @@ fn php_mysqlnd_chg_user_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -5463,7 +5464,7 @@ fn php_mysqlnd_chg_user_read(
                 &raw mut (*packet).error_info.sqlstate as *mut ::core::ffi::c_char,
             );
         }
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -5475,7 +5476,7 @@ fn php_mysqlnd_chg_user_read(
             );
         } else {
             if (*packet).response_code == 0xfe as uint32_t
-                && (*packet).header.size > p.offset_from(buf) as ::core::ffi::c_long as size_t
+                && (*packet).header.size > p.c_offset_from(buf) as ::core::ffi::c_long as size_t
             {
                 let mut auth_protocol_nul_byte: *const ::core::ffi::c_char = memchr(
                     p as *const ::core::ffi::c_void,
@@ -5483,7 +5484,7 @@ fn php_mysqlnd_chg_user_read(
                     (*packet)
                         .header
                         .size
-                        .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t),
+                        .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t),
                 )
                     as *const ::core::ffi::c_char;
                 if php_zend_type_core::ptr_is_absent(auth_protocol_nul_byte.is_null()) {
@@ -5497,7 +5498,7 @@ fn php_mysqlnd_chg_user_read(
                     current_block = 3744559448255300212;
                 } else {
                     (*packet).new_auth_protocol_len =
-                        auth_protocol_nul_byte.offset_from(p as *const ::core::ffi::c_char)
+                        auth_protocol_nul_byte.c_offset_from(p as *const ::core::ffi::c_char)
                             as ::core::ffi::c_long as size_t;
                     (*packet).new_auth_protocol = mysqlnd_allocator
                         .m_pestrndup
@@ -5511,7 +5512,7 @@ fn php_mysqlnd_chg_user_read(
                     (*packet).new_auth_protocol_data_len = (*packet)
                         .header
                         .size
-                        .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
+                        .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t);
                     if php_zend_type_core::value_is_nonzero((*packet).new_auth_protocol_data_len) {
                         (*packet).new_auth_protocol_data = mysqlnd_allocator
                             .m_emalloc
@@ -5641,7 +5642,7 @@ fn php_mysqlnd_sha256_pk_request_response_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -5653,7 +5654,7 @@ fn php_mysqlnd_sha256_pk_request_response_read(
         );
     } else {
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -5667,7 +5668,7 @@ fn php_mysqlnd_sha256_pk_request_response_read(
             (*packet).public_key_len = (*packet)
                 .header
                 .size
-                .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
+                .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t);
             (*packet).public_key = mysqlnd_allocator
                 .m_emalloc
                 .expect("non-null function pointer")(
@@ -6013,7 +6014,7 @@ fn php_mysqlnd_cached_sha2_result_read(
     {
         return FAIL;
     }
-    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
         > (*packet).header.size)
     {
         php_error_docref(
@@ -6026,7 +6027,7 @@ fn php_mysqlnd_cached_sha2_result_read(
     } else {
         (*packet).response_code = *(p as *mut uint8_t);
         p = p.offset(1);
-        if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
+        if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
             > (*packet).header.size)
         {
             php_error_docref(
@@ -6049,14 +6050,14 @@ fn php_mysqlnd_cached_sha2_result_read(
                 return PASS;
             }
             if 0xfe as ::core::ffi::c_int == (*packet).response_code as ::core::ffi::c_int {
-                if (*packet).header.size > p.offset_from(buf) as ::core::ffi::c_long as size_t {
+                if (*packet).header.size > p.c_offset_from(buf) as ::core::ffi::c_long as size_t {
                     let mut auth_protocol_nul_byte: *const ::core::ffi::c_char = memchr(
                         p as *const ::core::ffi::c_void,
                         '\0' as i32,
                         (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t),
+                            .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t),
                     )
                         as *const ::core::ffi::c_char;
                     if php_zend_type_core::ptr_is_absent(auth_protocol_nul_byte.is_null()) {
@@ -6070,7 +6071,7 @@ fn php_mysqlnd_cached_sha2_result_read(
                         current_block = 16630589709861417599;
                     } else {
                         (*packet).new_auth_protocol_len =
-                            auth_protocol_nul_byte.offset_from(p as *const ::core::ffi::c_char)
+                            auth_protocol_nul_byte.c_offset_from(p as *const ::core::ffi::c_char)
                                 as ::core::ffi::c_long as size_t;
                         (*packet).new_auth_protocol = mysqlnd_allocator
                             .m_pestrndup
@@ -6084,7 +6085,7 @@ fn php_mysqlnd_cached_sha2_result_read(
                         (*packet).new_auth_protocol_data_len = (*packet)
                             .header
                             .size
-                            .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
+                            .wrapping_sub(p.c_offset_from(buf) as ::core::ffi::c_long as size_t);
                         if php_zend_type_core::value_is_nonzero((*packet).new_auth_protocol_data_len) {
                             (*packet).new_auth_protocol_data = mysqlnd_allocator
                                 .m_emalloc
@@ -6126,7 +6127,7 @@ fn php_mysqlnd_cached_sha2_result_read(
                         (*packet).response_code as ::core::ffi::c_int,
                     );
                 }
-                if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                     .wrapping_add(1 as size_t)
                     > (*packet).header.size) as ::core::ffi::c_int
                     as ::core::ffi::c_long
@@ -6141,7 +6142,7 @@ fn php_mysqlnd_cached_sha2_result_read(
                     );
                 } else {
                     (*packet).response_code = *(p as *mut uint8_t);
-                    if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
+                    if ((p.c_offset_from(begin) as ::core::ffi::c_long as size_t)
                         .wrapping_add(2 as size_t)
                         <= (*packet).header.size) as ::core::ffi::c_int
                         as ::core::ffi::c_long

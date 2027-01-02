@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -3199,7 +3200,7 @@ pub fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                     ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
                     b"%zu\0" as *const u8 as *const ::core::ffi::c_char,
                     ((*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
-                        .offset_from(
+                        .c_offset_from(
                             (*accel_shared_globals.as_ptr()).offset(1 as ::core::ffi::c_int as isize)
                                 as *mut ::core::ffi::c_char,
                         ) as ::core::ffi::c_long as size_t,
@@ -3214,7 +3215,7 @@ pub fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                     ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
                     b"%zu\0" as *const u8 as *const ::core::ffi::c_char,
                     ((*accel_shared_globals.get()).interned_strings.end as *mut ::core::ffi::c_char)
-                        .offset_from(
+                        .c_offset_from(
                             (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char,
                         ) as ::core::ffi::c_long as size_t,
@@ -3653,7 +3654,7 @@ pub fn zif_opcache_get_status(
         add_assoc_long(
             &raw mut interned_strings_usage,
             b"buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
-            ((*accel_shared_globals.get()).interned_strings.end as *mut ::core::ffi::c_char).offset_from(
+            ((*accel_shared_globals.get()).interned_strings.end as *mut ::core::ffi::c_char).c_offset_from(
                 (*accel_shared_globals.as_ptr()).offset(1 as ::core::ffi::c_int as isize)
                     as *mut ::core::ffi::c_char,
             ) as zend_long,
@@ -3661,7 +3662,7 @@ pub fn zif_opcache_get_status(
         add_assoc_long(
             &raw mut interned_strings_usage,
             b"used_memory\0" as *const u8 as *const ::core::ffi::c_char,
-            ((*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char).offset_from(
+            ((*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char).c_offset_from(
                 (*accel_shared_globals.as_ptr()).offset(1 as ::core::ffi::c_int as isize)
                     as *mut ::core::ffi::c_char,
             ) as zend_long,
@@ -3669,7 +3670,7 @@ pub fn zif_opcache_get_status(
         add_assoc_long(
             &raw mut interned_strings_usage,
             b"free_memory\0" as *const u8 as *const ::core::ffi::c_char,
-            ((*accel_shared_globals.get()).interned_strings.end as *mut ::core::ffi::c_char).offset_from(
+            ((*accel_shared_globals.get()).interned_strings.end as *mut ::core::ffi::c_char).c_offset_from(
                 (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char,
             ) as zend_long,
         );

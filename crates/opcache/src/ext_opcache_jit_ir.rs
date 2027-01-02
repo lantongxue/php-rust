@@ -44,6 +44,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_erealloc;
 use ::core::ffi::{c_char, c_double, c_int, c_uint, c_void};
@@ -1149,15 +1150,15 @@ pub fn ir_arena_alloc(arena_ptr: *mut *mut ir_arena, size: usize) -> *mut c_void
     unsafe {
     let arena = *arena_ptr;
     let mut ptr = ir_aligned_size((*arena).ptr as usize, 8) as *mut c_char;
-    if size as isize <= (*arena).end.offset_from(ptr) {
+    if size as isize <= (*arena).end.c_offset_from(ptr) {
         (*arena).ptr = ptr.add(size);
     } else {
         let arena_size = if size + ir_aligned_size(::core::mem::size_of::<ir_arena>(), 8)
-            > (*arena).end.offset_from(arena as *mut c_char) as usize
+            > (*arena).end.c_offset_from(arena as *mut c_char) as usize
         {
             size + ir_aligned_size(::core::mem::size_of::<ir_arena>(), 8)
         } else {
-            (*arena).end.offset_from(arena as *mut c_char) as usize
+            (*arena).end.c_offset_from(arena as *mut c_char) as usize
         };
         let new_arena = ir_mem_malloc(arena_size) as *mut ir_arena;
         if php_zend_type_core::ptr_is_absent(new_arena.is_null()) {
@@ -1852,7 +1853,7 @@ pub fn ctx_control(ctx: *const ir_ctx) -> ir_ref {
 }
 pub fn set_ctx_control(ctx: *mut ir_ctx, val: ir_ref) {
     unsafe {
-    ::core::ptr::write_unaligned(&mut (*ctx).data as *mut *mut c_void as *mut ir_ref, val);
+    php_zend_helpers::c_write_unaligned(&mut (*ctx).data as *mut *mut c_void as *mut ir_ref, val);
     }
 }
 
@@ -2498,7 +2499,7 @@ pub fn ir_use_list_remove_all(
         n -= 1;
     }
     if p != q {
-        (*use_list).count -= p.offset_from(q) as ir_ref;
+        (*use_list).count -= p.c_offset_from(q) as ir_ref;
         loop {
             *q = IR_UNUSED;
             q = q.add(1);

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -1095,7 +1096,7 @@ fn mb_htmlent_to_wchar(
             }
             if terminator < e && *terminator as ::core::ffi::c_int == ';' as i32 {
                 if *p as ::core::ffi::c_int == '#' as i32
-                    && e.offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long
+                    && e.c_offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long
                 {
                     let mut value: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
                     let mut digits: *mut ::core::ffi::c_uchar =
@@ -1190,10 +1191,10 @@ fn mb_htmlent_to_wchar(
                         if strncmp(
                             p as *mut ::core::ffi::c_char,
                             (*entity).name,
-                            terminator.offset_from(p) as ::core::ffi::c_long as size_t,
+                            terminator.c_offset_from(p) as ::core::ffi::c_long as size_t,
                         ) == 0
                             && strlen((*entity).name)
-                                == terminator.offset_from(p) as ::core::ffi::c_long as size_t
+                                == terminator.c_offset_from(p) as ::core::ffi::c_long as size_t
                         {
                             let fresh8 = out;
                             out = out.offset(1);
@@ -1229,9 +1230,9 @@ fn mb_htmlent_to_wchar(
             *fresh14 = c as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_htmlent(

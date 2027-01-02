@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::main_streams_filter::php_get_stream_filters_hash_global;
 use crate::main_streams_transports::php_stream_xport_get_hash;
 use php_zend_core::zend_alloc::_femalloc;
@@ -858,7 +859,7 @@ pub fn php_stream_escape_persistent_key(
         i = i.wrapping_add(1);
     }
     *ptr = '\0' as i32 as ::core::ffi::c_char;
-    (*escaped).len = ptr.offset_from(&raw mut (*escaped).val as *mut ::core::ffi::c_char)
+    (*escaped).len = ptr.c_offset_from(&raw mut (*escaped).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
     return escaped;
     }
@@ -2189,7 +2190,7 @@ pub extern "C" fn _php_stream_get_line(
                 ((*stream).readbuf as *mut ::core::ffi::c_char).offset((*stream).readpos as isize);
             eol = php_stream_locate_eol(stream, ::core::ptr::null_mut::<zend_string>());
             if php_zend_type_core::ptr_is_present(eol.is_null()) {
-                cpysz = (eol.offset_from(readptr) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                cpysz = (eol.c_offset_from(readptr) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t;
                 done = 1 as ::core::ffi::c_int;
             } else {
@@ -2366,7 +2367,7 @@ pub fn php_stream_get_record(
     }
     if php_zend_type_core::value_is_nonzero(has_delim as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(found_delim.is_null()) {
         tent_ret_len = found_delim
-            .offset_from((*stream).readbuf.offset((*stream).readpos as isize)
+            .c_offset_from((*stream).readbuf.offset((*stream).readpos as isize)
                 as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
     } else if !has_delim && ((*stream).writepos - (*stream).readpos) as size_t >= maxlen {

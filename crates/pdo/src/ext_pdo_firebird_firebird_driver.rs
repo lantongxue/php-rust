@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_pdo_firebird_firebird_statement::firebird_stmt_methods;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -1020,7 +1021,7 @@ fn php_firebird_preprocess(
         return 0 as ::core::ffi::c_int;
     }
     start = i;
-    l = p.offset_from(i) as ::core::ffi::c_long as ::core::ffi::c_uint;
+    l = p.c_offset_from(i) as ::core::ffi::c_long as ::core::ffi::c_uint;
     if l > 252 as ::core::ffi::c_uint {
         return 0 as ::core::ffi::c_int;
     }
@@ -1052,7 +1053,7 @@ fn php_firebird_preprocess(
         {
             return 0 as ::core::ffi::c_int;
         }
-        l = p.offset_from(i2) as ::core::ffi::c_long as ::core::ffi::c_uint;
+        l = p.c_offset_from(i2) as ::core::ffi::c_long as ::core::ffi::c_uint;
         if l > 252 as ::core::ffi::c_uint {
             return 0 as ::core::ffi::c_int;
         }
@@ -1108,9 +1109,9 @@ fn php_firebird_preprocess(
     memcpy(
         sql_out_p as *mut ::core::ffi::c_void,
         start as *const ::core::ffi::c_void,
-        p.offset_from(start) as ::core::ffi::c_long as size_t,
+        p.c_offset_from(start) as ::core::ffi::c_long as size_t,
     );
-    sql_out_p = sql_out_p.offset(p.offset_from(start) as ::core::ffi::c_long as isize);
+    sql_out_p = sql_out_p.offset(p.c_offset_from(start) as ::core::ffi::c_long as isize);
     while p < end {
         start = p;
         tok = php_firebird_get_token(&raw mut p, end);
@@ -1124,7 +1125,7 @@ fn php_firebird_preprocess(
                 {
                     p = p_peek;
                     pindex += 1;
-                    l = p.offset_from(start) as ::core::ffi::c_long
+                    l = p.c_offset_from(start) as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     if l > 253 as ::core::ffi::c_uint {
                         return 0 as ::core::ffi::c_int;
@@ -1168,16 +1169,16 @@ fn php_firebird_preprocess(
                     memcpy(
                         sql_out_p as *mut ::core::ffi::c_void,
                         start as *const ::core::ffi::c_void,
-                        p.offset_from(start) as ::core::ffi::c_long as size_t,
+                        p.c_offset_from(start) as ::core::ffi::c_long as size_t,
                     );
                     sql_out_p = sql_out_p
-                        .offset(p.offset_from(start) as ::core::ffi::c_long as isize);
+                        .offset(p.c_offset_from(start) as ::core::ffi::c_long as isize);
                 }
                 current_block_90 = 6367734732029634840;
             }
             6 => {
                 if execBlock {
-                    l = p.offset_from(start) as ::core::ffi::c_long
+                    l = p.c_offset_from(start) as ::core::ffi::c_long
                         as ::core::ffi::c_uint;
                     if l > 252 as ::core::ffi::c_uint {
                         return 0 as ::core::ffi::c_int;
@@ -1197,14 +1198,14 @@ fn php_firebird_preprocess(
                         memcpy(
                             sql_out_p as *mut ::core::ffi::c_void,
                             start as *const ::core::ffi::c_void,
-                            end.offset_from(start) as ::core::ffi::c_long as size_t,
+                            end.c_offset_from(start) as ::core::ffi::c_long as size_t,
                         );
                         sql_out_p = sql_out_p
                             .offset(
-                                end.offset_from(start) as ::core::ffi::c_long as isize,
+                                end.c_offset_from(start) as ::core::ffi::c_long as isize,
                             );
                         *sql_out_p = '\0' as i32 as ::core::ffi::c_char;
-                        *sql_out_len = sql_out_p.offset_from(sql_out)
+                        *sql_out_len = sql_out_p.c_offset_from(sql_out)
                             as ::core::ffi::c_long as size_t;
                         return 1 as ::core::ffi::c_int;
                     }
@@ -1225,16 +1226,16 @@ fn php_firebird_preprocess(
                 memcpy(
                     sql_out_p as *mut ::core::ffi::c_void,
                     start as *const ::core::ffi::c_void,
-                    p.offset_from(start) as ::core::ffi::c_long as size_t,
+                    p.c_offset_from(start) as ::core::ffi::c_long as size_t,
                 );
                 sql_out_p = sql_out_p
-                    .offset(p.offset_from(start) as ::core::ffi::c_long as isize);
+                    .offset(p.c_offset_from(start) as ::core::ffi::c_long as isize);
             }
             _ => {}
         }
     }
     *sql_out_p = '\0' as i32 as ::core::ffi::c_char;
-    *sql_out_len = sql_out_p.offset_from(sql_out) as ::core::ffi::c_long as size_t;
+    *sql_out_len = sql_out_p.c_offset_from(sql_out) as ::core::ffi::c_long as size_t;
     return 1 as ::core::ffi::c_int;
     }
 }
@@ -3226,7 +3227,7 @@ fn pdo_firebird_handle_factory(
                 0 as ::core::ffi::c_short,
                 vars[0 as ::core::ffi::c_int as usize].optval,
                 &raw mut (*H).db,
-                dpb.offset_from(&raw mut dpb_buffer as *mut ::core::ffi::c_char)
+                dpb.c_offset_from(&raw mut dpb_buffer as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as ::core::ffi::c_short,
                 &raw mut dpb_buffer as *mut ::core::ffi::c_char,
             ) != 0)

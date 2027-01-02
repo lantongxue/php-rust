@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_register_ex;
 unsafe extern "C" {
 
@@ -273,7 +274,7 @@ fn check_mb_big5(
     unsafe {
     return (if 0xa1 as ::core::ffi::c_int <= *start as zend_uchar as ::core::ffi::c_int
         && *start as zend_uchar as ::core::ffi::c_int <= 0xf9 as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && (0x40 as ::core::ffi::c_int
             <= *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             && *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -313,7 +314,7 @@ fn check_mb_cp932(
             <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
                 <= 0xfc as ::core::ffi::c_int)
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && (0x40 as ::core::ffi::c_int
             <= *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             && *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -347,7 +348,7 @@ fn check_mb_euckr(
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
     unsafe {
-    if end.offset_from(start) as ::core::ffi::c_long <= 1 as ::core::ffi::c_long {
+    if end.c_offset_from(start) as ::core::ffi::c_long <= 1 as ::core::ffi::c_long {
         return 0 as ::core::ffi::c_uint;
     }
     if (*(start as *mut zend_uchar) as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -386,7 +387,7 @@ fn check_mb_eucjpms(
         && *start.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & 0xff as ::core::ffi::c_int
             <= 0xfe as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && (*start.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & 0xff as ::core::ffi::c_int
             >= 0xa1 as ::core::ffi::c_int
@@ -399,7 +400,7 @@ fn check_mb_eucjpms(
     if *start.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         & 0xff as ::core::ffi::c_int
         == 0x8e as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && (*start.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & 0xff as ::core::ffi::c_int
             >= 0xa1 as ::core::ffi::c_int
@@ -412,7 +413,7 @@ fn check_mb_eucjpms(
     if *start.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         & 0xff as ::core::ffi::c_int
         == 0x8f as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 2 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 2 as ::core::ffi::c_long
         && (*start.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & 0xff as ::core::ffi::c_int
             >= 0xa1 as ::core::ffi::c_int
@@ -454,7 +455,7 @@ fn check_mb_gb2312(
         && *start.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint as zend_uchar
             as ::core::ffi::c_int
             <= 0xf7 as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && (0xa1 as ::core::ffi::c_int
             <= *start.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint as zend_uchar
                 as ::core::ffi::c_int
@@ -486,7 +487,7 @@ fn check_mb_gbk(
         <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
         && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             <= 0xfe as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
         && (0x40 as ::core::ffi::c_int
             <= *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             && *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -564,7 +565,7 @@ fn check_mb_ujis(
         return 2 as ::core::ffi::c_uint;
     }
     if *start as ::core::ffi::c_int & 0xff as ::core::ffi::c_int == 0x8f as ::core::ffi::c_int
-        && end.offset_from(start) as ::core::ffi::c_long > 2 as ::core::ffi::c_long
+        && end.c_offset_from(start) as ::core::ffi::c_long > 2 as ::core::ffi::c_long
         && (0xa1 as ::core::ffi::c_int
             <= *start.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 & 0xff as ::core::ffi::c_int
@@ -684,7 +685,7 @@ fn my_ismbchar_gb18030(
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
     unsafe {
-    if end.offset_from(start) as ::core::ffi::c_long <= 1 as ::core::ffi::c_long
+    if end.c_offset_from(start) as ::core::ffi::c_long <= 1 as ::core::ffi::c_long
         || !(0x81 as ::core::ffi::c_int
             <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -702,7 +703,7 @@ fn my_ismbchar_gb18030(
                 <= 0xfe as ::core::ffi::c_int
     {
         return 2 as ::core::ffi::c_uint;
-    } else if end.offset_from(start) as ::core::ffi::c_long > 3 as ::core::ffi::c_long
+    } else if end.c_offset_from(start) as ::core::ffi::c_long > 3 as ::core::ffi::c_long
         && (0x30 as ::core::ffi::c_int
             <= *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             && *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
@@ -3589,7 +3590,7 @@ pub fn mysqlnd_cset_escape_quotes(
         escapestr = escapestr.offset(1);
     }
     *newstr = '\0' as i32 as ::core::ffi::c_char;
-    return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
+    return newstr.c_offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
     }
 }
 pub fn mysqlnd_cset_escape_slashes(
@@ -3669,7 +3670,7 @@ pub fn mysqlnd_cset_escape_slashes(
         escapestr = escapestr.offset(1);
     }
     *newstr = '\0' as i32 as ::core::ffi::c_char;
-    return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
+    return newstr.c_offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
     }
 }
 

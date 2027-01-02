@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend::zend_stream_open_function;
 use php_zend_core::zend::zend_resolve_path;
 use crate::ext_opcache_shared_alloc_mmap::jit_globals;
@@ -2872,7 +2873,7 @@ pub fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_string 
                                         as usize
                                         as isize)
                                     .offset(-(1 as ::core::ffi::c_int as isize)),
-                                ((str_0 as *mut ::core::ffi::c_char).offset_from(
+                                ((str_0 as *mut ::core::ffi::c_char).c_offset_from(
                                     &raw mut (*accel_shared_globals.get()).interned_strings
                                         as *mut ::core::ffi::c_char,
                                 ) as ::core::ffi::c_long
@@ -2886,7 +2887,7 @@ pub fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_string 
                                         as isize,
                                 )
                                 .offset(-(1 as ::core::ffi::c_int as isize))
-                                .offset_from(res)
+                                .c_offset_from(res)
                                 as ::core::ffi::c_long
                                 as ::core::ffi::c_int;
                             cwd_len = (*accel_globals.as_ptr()).cwd_key_len;
@@ -2957,7 +2958,7 @@ pub fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_string 
                                         as usize
                                         as isize)
                                     .offset(-(1 as ::core::ffi::c_int as isize)),
-                                ((str_1 as *mut ::core::ffi::c_char).offset_from(
+                                ((str_1 as *mut ::core::ffi::c_char).c_offset_from(
                                     &raw mut (*accel_shared_globals.get()).interned_strings
                                         as *mut ::core::ffi::c_char,
                                 ) as ::core::ffi::c_long
@@ -2971,7 +2972,7 @@ pub fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_string 
                                         as usize
                                         as isize)
                                     .offset(-(1 as ::core::ffi::c_int as isize))
-                                    .offset_from(res_0)
+                                    .c_offset_from(res_0)
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_int;
                             include_path_len = (*accel_globals.as_ptr()).include_path_key_len;
@@ -5251,7 +5252,7 @@ fn zend_accel_init_shm() -> zend_result {
                 as *mut ::core::ffi::c_void,
             STRTAB_INVALID_POS,
             ((*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char)
-                .offset_from(
+                .c_offset_from(
                     (&raw mut (*accel_shared_globals.get()).interned_strings as *mut ::core::ffi::c_char)
                         .offset(::core::mem::size_of::<zend_string_table>() as usize as isize),
                 ) as ::core::ffi::c_long as size_t,
@@ -8948,7 +8949,7 @@ fn accel_preload(
                     .op1
                     .constant as isize,
                 ) as *mut ::core::ffi::c_char)
-                    .offset_from((*script).script.main_op_array.opcodes as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).script.main_op_array.opcodes as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as uint32_t;
                 zend_vm_set_opcode_handler((*script).script.main_op_array.opcodes as *mut zend_op);
                 (*script).script.filename = (*compiler_globals.as_ptr()).compiled_filename;
@@ -9810,7 +9811,7 @@ fn strtab_collision(mut s: *mut zend_string) -> *mut zend_string_table_pos_t {
 fn strtab_str_to_pos(mut s: *mut zend_string) -> zend_string_table_pos_t {
     unsafe {
     // STRTAB_STR_TO_POS(&ZCSG(interned_strings), s)
-    ((s as *mut ::core::ffi::c_char).offset_from(
+    ((s as *mut ::core::ffi::c_char).c_offset_from(
         &raw mut (*accel_shared_globals.get()).interned_strings as *mut ::core::ffi::c_char,
     ) as ::core::ffi::c_long
         / ZEND_STRING_TABLE_POS_ALIGNMENT as ::core::ffi::c_long)
@@ -9830,7 +9831,7 @@ fn accel_interned_strings_restore_state() {
         (*accel_shared_globals.get()).interned_strings.saved_top as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ((*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
-            .offset_from(
+            .c_offset_from(
                 (*accel_shared_globals.get()).interned_strings.saved_top
                     as *mut ::core::ffi::c_char,
             ) as size_t,
@@ -9846,7 +9847,7 @@ fn accel_interned_strings_restore_state() {
         hash_area as *mut ::core::ffi::c_void,
         STRTAB_INVALID_POS,
         ((*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char)
-            .offset_from(hash_area) as size_t,
+            .c_offset_from(hash_area) as size_t,
     );
     s = (*accel_shared_globals.get()).interned_strings.start;
     top = (*accel_shared_globals.get()).interned_strings.top;
@@ -9919,7 +9920,7 @@ pub fn accel_new_interned_string(
     }
     if !found {
         if (((*accel_shared_globals.get()).interned_strings.end as *mut ::core::ffi::c_char)
-            .offset_from(
+            .c_offset_from(
                 (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char,
             ) as size_t)
             < strtab_str_size(str)

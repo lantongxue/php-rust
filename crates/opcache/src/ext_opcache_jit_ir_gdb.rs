@@ -360,19 +360,19 @@ fn di8(p: &mut *mut u8, x: i8) {
 }
 fn du16(p: &mut *mut u8, x: u16) {
     unsafe {
-    ::core::ptr::write_unaligned(*p as *mut u16, x);
+    php_zend_helpers::c_write_unaligned(*p as *mut u16, x);
     *p = (*p).add(2);
     }
 }
 fn du32(p: &mut *mut u8, x: u32) {
     unsafe {
-    ::core::ptr::write_unaligned(*p as *mut u32, x);
+    php_zend_helpers::c_write_unaligned(*p as *mut u32, x);
     *p = (*p).add(4);
     }
 }
 fn daddr(p: &mut *mut u8, x: usize) {
     unsafe {
-    ::core::ptr::write_unaligned(*p as *mut usize, x);
+    php_zend_helpers::c_write_unaligned(*p as *mut usize, x);
     *p = (*p).add(::core::mem::size_of::<usize>());
     }
 }
@@ -430,7 +430,7 @@ fn ir_gdbjit_ehframe(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u32
     db(&mut p, DW_CFA_offset | DW_REG_RA);
     duv(ctx, &mut p, 1);
     dalignnop(&mut p, ::core::mem::size_of::<usize>());
-    ::core::ptr::write_unaligned(szp_cie, (p as usize - szp_cie as usize - 4) as u32);
+    php_zend_helpers::c_write_unaligned(szp_cie, (p as usize - szp_cie as usize - 4) as u32);
 
     /* DWARF EH FDE (Frame Description Entry). */
     // DSECT(FDE, ...)
@@ -449,7 +449,7 @@ fn ir_gdbjit_ehframe(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u32
         duv(ctx, &mut p, sp_adjustment);
     }
     dalignnop(&mut p, ::core::mem::size_of::<usize>());
-    ::core::ptr::write_unaligned(szp_fde, (p as usize - szp_fde as usize - 4) as u32);
+    php_zend_helpers::c_write_unaligned(szp_fde, (p as usize - szp_fde as usize - 4) as u32);
 
     (*ctx).p = p;
     }
@@ -471,7 +471,7 @@ fn ir_gdbjit_debuginfo(ctx: *mut ir_gdbjit_ctx) {
     daddr(&mut p, (*ctx).mcaddr); /* DW_AT_low_pc. */
     daddr(&mut p, (*ctx).mcaddr + (*ctx).szmcode as usize); /* DW_AT_high_pc. */
     du32(&mut p, 0); /* DW_AT_stmt_list. */
-    ::core::ptr::write_unaligned(szp_info, (p as usize - szp_info as usize - 4) as u32);
+    php_zend_helpers::c_write_unaligned(szp_info, (p as usize - szp_info as usize - 4) as u32);
 
     (*ctx).p = p;
     }
@@ -528,7 +528,7 @@ fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
     duv(ctx, &mut p, 0);
     duv(ctx, &mut p, 0);
     db(&mut p, 0);
-    ::core::ptr::write_unaligned(szp_header, (p as usize - szp_header as usize - 4) as u32);
+    php_zend_helpers::c_write_unaligned(szp_header, (p as usize - szp_header as usize - 4) as u32);
     // DLNE(DW_LNE_set_address, sizeof(uintptr_t))
     db(&mut p, DW_LNS_extended_op);
     duv(ctx, &mut p, 1 + ::core::mem::size_of::<usize>() as u32);
@@ -545,7 +545,7 @@ fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
     db(&mut p, DW_LNS_extended_op);
     duv(ctx, &mut p, 1);
     db(&mut p, DW_LNE_end_sequence);
-    ::core::ptr::write_unaligned(szp_line, (p as usize - szp_line as usize - 4) as u32);
+    php_zend_helpers::c_write_unaligned(szp_line, (p as usize - szp_line as usize - 4) as u32);
 
     (*ctx).p = p;
     }
@@ -568,7 +568,7 @@ fn ir_gdbjit_buildobj(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u3
     let obj = &raw mut (*ctx).obj;
 
     /* Fill in ELF header and clear structures. */
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &raw const ir_elfhdr_template,
         &raw mut (*obj).hdr,
         1,
@@ -657,7 +657,7 @@ fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
         (entry as *mut c_char).add(::core::mem::size_of::<ir_gdbjit_code_entry>());
     (*entry).symfile_size = size as u64;
 
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         object as *const u8,
         (*entry).symfile_addr as *mut u8,
         size,

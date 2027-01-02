@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
 use php_zend_helpers::decl4::{mbfl_filt_conv_illegal_output};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
@@ -245,9 +246,9 @@ pub(crate) fn mb_7bit_to_wchar(
             MBFL_BAD_INPUT
         }) as uint32_t;
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_7bit(

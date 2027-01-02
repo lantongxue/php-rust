@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
 use php_zend_helpers::decl4::{mbfl_filt_conv_illegal_output};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
@@ -1090,7 +1091,7 @@ fn mb_iso2022jp_to_wchar(
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh20;
         if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-            if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 let fresh21 = out;
                 out = out.offset(1);
                 *fresh21 = MBFL_BAD_INPUT as uint32_t;
@@ -1128,7 +1129,7 @@ fn mb_iso2022jp_to_wchar(
                                 *state = JISX_0208 as ::core::ffi::c_uint;
                             } else if c4 as ::core::ffi::c_int == 'D' as i32 {
                                 *state = JISX_0212 as ::core::ffi::c_uint;
-                            } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                            } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                                 < 3 as ::core::ffi::c_long
                             {
                                 p = p.offset(-(4 as ::core::ffi::c_int as isize));
@@ -1146,7 +1147,7 @@ fn mb_iso2022jp_to_wchar(
                                 p = p.offset(-1);
                             }
                         }
-                    } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                    } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                         < 2 as ::core::ffi::c_long
                     {
                         p = p.offset(-(3 as ::core::ffi::c_int as isize));
@@ -1172,7 +1173,7 @@ fn mb_iso2022jp_to_wchar(
                         *state = JISX_0201_LATIN as ::core::ffi::c_uint;
                     } else if c3_0 as ::core::ffi::c_int == 'I' as i32 {
                         *state = JISX_0201_KANA as ::core::ffi::c_uint;
-                    } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                    } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                         < 2 as ::core::ffi::c_long
                     {
                         p = p.offset(-(3 as ::core::ffi::c_int as isize));
@@ -1279,9 +1280,9 @@ fn mb_iso2022jp_to_wchar(
             *fresh44 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_iso2022jp(
@@ -1780,7 +1781,7 @@ fn mb_check_jis(mut in_0: *mut ::core::ffi::c_uchar, mut in_len: size_t) -> bool
             if state == JISX_0201_KANA_SO as ::core::ffi::c_uint {
                 return php_zend_type_core::value_is_nonzero(false_0);
             }
-            if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 return php_zend_type_core::value_is_nonzero(false_0);
             }
             let fresh11 = p;
@@ -1902,7 +1903,7 @@ fn mb_check_iso2022jp(
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh45;
         if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-            if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 return php_zend_type_core::value_is_nonzero(false_0);
             }
             let fresh46 = p;
@@ -2700,7 +2701,7 @@ fn mb_iso2022jp_kddi_to_wchar(
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh54;
         if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-            if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 p = e;
                 let fresh55 = out;
                 out = out.offset(1);
@@ -2867,9 +2868,9 @@ fn mb_iso2022jp_kddi_to_wchar(
             *fresh72 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_iso2022jp_kddi(
@@ -4542,7 +4543,7 @@ fn mb_iso2022jp2004_to_wchar(
         let mut c: ::core::ffi::c_uchar = *fresh95;
         if c as ::core::ffi::c_int <= 0x7f as ::core::ffi::c_int {
             if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-                if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+                if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                     let fresh96 = out;
                     out = out.offset(1);
                     *fresh96 = MBFL_BAD_INPUT as uint32_t;
@@ -4765,9 +4766,9 @@ fn mb_iso2022jp2004_to_wchar(
             *fresh115 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_iso2022jp2004(
@@ -6924,7 +6925,7 @@ fn mb_cp5022x_to_wchar(
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh120;
         if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-            if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 let fresh121 = out;
                 out = out.offset(1);
                 *fresh121 = MBFL_BAD_INPUT as uint32_t;
@@ -6962,7 +6963,7 @@ fn mb_cp5022x_to_wchar(
                                 *state = JISX_0208_0 as ::core::ffi::c_uint;
                             } else if c4 as ::core::ffi::c_int == 'D' as i32 {
                                 *state = JISX_0212_0 as ::core::ffi::c_uint;
-                            } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                            } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                                 < 3 as ::core::ffi::c_long
                             {
                                 p = p.offset(-(4 as ::core::ffi::c_int as isize));
@@ -6980,7 +6981,7 @@ fn mb_cp5022x_to_wchar(
                                 p = p.offset(-1);
                             }
                         }
-                    } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                    } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                         < 2 as ::core::ffi::c_long
                     {
                         p = p.offset(-(3 as ::core::ffi::c_int as isize));
@@ -7006,7 +7007,7 @@ fn mb_cp5022x_to_wchar(
                         *state = JISX_0201_LATIN_0 as ::core::ffi::c_uint;
                     } else if c3_0 as ::core::ffi::c_int == 'I' as i32 {
                         *state = JISX_0201_KANA_0 as ::core::ffi::c_uint;
-                    } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                    } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                         < 2 as ::core::ffi::c_long
                     {
                         p = p.offset(-(3 as ::core::ffi::c_int as isize));
@@ -7144,9 +7145,9 @@ fn mb_cp5022x_to_wchar(
             *fresh144 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
@@ -8558,7 +8559,7 @@ fn mb_iso2022jpms_to_wchar(
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh75;
         if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-            if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 let fresh76 = out;
                 out = out.offset(1);
                 *fresh76 = MBFL_BAD_INPUT as uint32_t;
@@ -8722,9 +8723,9 @@ fn mb_iso2022jpms_to_wchar(
             *fresh91 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_iso2022jpms(
@@ -9382,7 +9383,7 @@ fn mb_iso2022kr_to_wchar(
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh149;
         if c as ::core::ffi::c_int == 0x1b as ::core::ffi::c_int {
-            if (e.offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
+            if (e.c_offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
                 let fresh150 = out;
                 out = out.offset(1);
                 *fresh150 = MBFL_BAD_INPUT as uint32_t;
@@ -9489,9 +9490,9 @@ fn mb_iso2022kr_to_wchar(
             *fresh161 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 pub const EMITTED_ESC_SEQUENCE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
@@ -11055,9 +11056,9 @@ fn mb_sjis_to_wchar(
             *fresh173 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = (e.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
+    *in_len = (e.c_offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_sjis(
@@ -12498,7 +12499,7 @@ fn mb_sjismac_to_wchar(
                                 {
                                     n = 4 as ::core::ffi::c_int;
                                 }
-                                if (limit.offset_from(out) as ::core::ffi::c_long)
+                                if (limit.c_offset_from(out) as ::core::ffi::c_long)
                                     < n as ::core::ffi::c_long
                                 {
                                     p = p.offset(-(2 as ::core::ffi::c_int as isize));
@@ -12540,7 +12541,7 @@ fn mb_sjismac_to_wchar(
                                     out = out.offset(1);
                                     *fresh196 = MBFL_BAD_INPUT as uint32_t;
                                     continue 's_8;
-                                } else if (limit.offset_from(out) as ::core::ffi::c_long)
+                                } else if (limit.c_offset_from(out) as ::core::ffi::c_long)
                                     < 2 as ::core::ffi::c_long
                                 {
                                     p = p.offset(-(2 as ::core::ffi::c_int as isize));
@@ -12609,7 +12610,7 @@ fn mb_sjismac_to_wchar(
             out = out.offset(1);
             *fresh205 = 0x2122 as uint32_t;
         } else if c as ::core::ffi::c_int == 0xff as ::core::ffi::c_int {
-            if (limit.offset_from(out) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+            if (limit.c_offset_from(out) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                 p = p.offset(-1);
                 break;
             } else {
@@ -12626,9 +12627,9 @@ fn mb_sjismac_to_wchar(
             *fresh208 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn process_s_form(
@@ -14592,9 +14593,9 @@ fn mb_sjis_docomo_to_wchar(
             };
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_sjis_docomo(
@@ -15067,9 +15068,9 @@ fn mb_sjis_kddi_to_wchar(
             };
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_sjis_kddi(
@@ -15793,9 +15794,9 @@ fn mb_sjis_sb_to_wchar(
             }
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_sjis_sb(
@@ -16310,9 +16311,9 @@ fn mb_sjis2004_to_wchar(
             }
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_sjis2004(
@@ -16996,9 +16997,9 @@ fn mb_cp932_to_wchar(
             *fresh296 = w as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_cp932(
@@ -19256,7 +19257,7 @@ fn mb_eucjp_to_wchar(
                 MBFL_BAD_INPUT
             }) as uint32_t;
         } else if c as ::core::ffi::c_int == 0x8f as ::core::ffi::c_int {
-            if e.offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long {
+            if e.c_offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long {
                 let fresh309 = p;
                 p = p.offset(1);
                 let mut c2_1: ::core::ffi::c_uchar = *fresh309;
@@ -19304,9 +19305,9 @@ fn mb_eucjp_to_wchar(
             *fresh315 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_eucjp(
@@ -20026,9 +20027,9 @@ fn mb_eucjpwin_to_wchar(
             *fresh331 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_eucjpwin(
@@ -20605,9 +20606,9 @@ fn mb_cp51932_to_wchar(
             *fresh363 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_cp51932(
@@ -20976,9 +20977,9 @@ fn mb_eucjp2004_to_wchar(
             *fresh352 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_eucjp2004(
@@ -21500,9 +21501,9 @@ fn mb_euccn_to_wchar(
             *fresh371 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_euccn(
@@ -22092,9 +22093,9 @@ fn mb_euctw_to_wchar(
             *fresh384 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_euctw(
@@ -22463,9 +22464,9 @@ fn mb_euckr_to_wchar(
             *fresh393 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_euckr(
@@ -22801,9 +22802,9 @@ fn mb_uhc_to_wchar(
             MBFL_BAD_INPUT
         }) as uint32_t;
     }
-    *in_len = (e.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
+    *in_len = (e.c_offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_uhc(
@@ -25087,9 +25088,9 @@ fn mb_gb18030_to_wchar(
             }
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_gb18030(
@@ -25831,9 +25832,9 @@ fn mb_cp936_to_wchar(
             *fresh476 = 0xf8f5 as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_cp936(
@@ -26387,9 +26388,9 @@ fn mb_gb18030_2022_to_wchar(
             }
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_gb18030_2022(
@@ -26735,7 +26736,7 @@ fn step_through_gb18030_str(
         {
             p = p.offset(1);
         } else {
-            if php_zend_type_core::value_is_one(limit.offset_from(p) as ::core::ffi::c_long) {
+            if php_zend_type_core::value_is_one(limit.c_offset_from(p) as ::core::ffi::c_long) {
                 break;
             }
             let mut c2: ::core::ffi::c_uchar = *p.offset(1 as ::core::ffi::c_int as isize);
@@ -26747,7 +26748,7 @@ fn step_through_gb18030_str(
             } else {
                 2 as ::core::ffi::c_int
             }) as ::core::ffi::c_uint;
-            if (limit.offset_from(p) as ::core::ffi::c_long) < w as ::core::ffi::c_long {
+            if (limit.c_offset_from(p) as ::core::ffi::c_long) < w as ::core::ffi::c_long {
                 break;
             }
             p = p.offset(w as isize);
@@ -26766,19 +26767,19 @@ fn mb_cut_gb18030(
     let mut start: *mut ::core::ffi::c_uchar =
         step_through_gb18030_str(str, str.offset(from as isize));
     if str.offset(from as isize).offset(len as isize) > end {
-        len = (end.offset_from(str) as ::core::ffi::c_long as size_t).wrapping_sub(from);
+        len = (end.c_offset_from(str) as ::core::ffi::c_long as size_t).wrapping_sub(from);
     }
     if start.offset(len as isize) >= end {
         return zend_string_init_fast(
             start as *const ::core::ffi::c_char,
-            end.offset_from(start) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(start) as ::core::ffi::c_long as size_t,
         ) as *mut zend_string;
     } else {
         let mut _end: *mut ::core::ffi::c_uchar =
             step_through_gb18030_str(start, start.offset(len as isize));
         return zend_string_init_fast(
             start as *const ::core::ffi::c_char,
-            _end.offset_from(start) as ::core::ffi::c_long as size_t,
+            _end.c_offset_from(start) as ::core::ffi::c_long as size_t,
         ) as *mut zend_string;
     };
     }
@@ -27433,9 +27434,9 @@ fn mb_big5_to_wchar(
             MBFL_BAD_INPUT
         }) as uint32_t;
     }
-    *in_len = (e.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
+    *in_len = (e.c_offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_big5(
@@ -27689,9 +27690,9 @@ fn mb_cp950_to_wchar(
             *fresh494 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_cp950(
@@ -28494,9 +28495,9 @@ fn mb_hz_to_wchar(
             *fresh505 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_hz(

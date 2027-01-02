@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 pub type size_t = usize;
 pub type __uint32_t = u32;
 pub type __uint64_t = u64;
@@ -654,7 +655,7 @@ fn mb_base64_to_wchar(
     let mut limit: *mut uint32_t = buf.offset(bufsize as isize);
     let mut bits: ::core::ffi::c_uint = *state & 0xff as ::core::ffi::c_uint;
     let mut cache: ::core::ffi::c_uint = *state >> 8 as ::core::ffi::c_int;
-    while p < e && limit.offset_from(out) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
+    while p < e && limit.c_offset_from(out) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
         let fresh14 = p;
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh14;
@@ -713,9 +714,9 @@ fn mb_base64_to_wchar(
     } else {
         *state = cache << 8 as ::core::ffi::c_int | bits & 0xff as ::core::ffi::c_uint;
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_base64(

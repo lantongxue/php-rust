@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -925,7 +926,7 @@ pub extern "C" fn php_stream_filter_create(
                 n.wrapping_add(1 as size_t),
             );
             let mut new_period: *mut ::core::ffi::c_char =
-                wildname.offset(period.offset_from(filtername) as ::core::ffi::c_long as isize);
+                wildname.offset(period.c_offset_from(filtername) as ::core::ffi::c_long as isize);
             while php_zend_type_core::ptr_is_present(new_period.is_null()) && php_zend_type_core::ptr_is_absent(filter.is_null()) {
                 *new_period.offset(1 as ::core::ffi::c_int as isize) =
                     '*' as i32 as ::core::ffi::c_char;

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::main_streams::php_stream_wrapper_log_error;
 use php_zend_core::zend_API::add_assoc_stringl_ex;
 use php_zend_core::zend_alloc::_efree;
@@ -1217,7 +1218,7 @@ fn php_stream_url_wrap_rfc2397(
         return ::core::ptr::null_mut::<php_stream>();
     }
     if comma != path as *mut ::core::ffi::c_char {
-        mlen = comma.offset_from(path) as ::core::ffi::c_long as size_t;
+        mlen = comma.c_offset_from(path) as ::core::ffi::c_long as size_t;
         dlen = dlen.wrapping_sub(mlen);
         semi = memchr(path as *const ::core::ffi::c_void, ';' as i32, mlen)
             as *const ::core::ffi::c_char;
@@ -1252,7 +1253,7 @@ fn php_stream_url_wrap_rfc2397(
             );
             mlen = 0 as size_t;
         } else if php_zend_type_core::ptr_is_present(sep.is_null()) && sep < semi {
-            plen = semi.offset_from(path) as ::core::ffi::c_long as size_t;
+            plen = semi.c_offset_from(path) as ::core::ffi::c_long as size_t;
             add_assoc_stringl(
                 &raw mut meta,
                 b"mediatype\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1319,9 +1320,9 @@ fn php_stream_url_wrap_rfc2397(
                 );
                 break;
             } else {
-                plen = sep.offset_from(path) as ::core::ffi::c_long as size_t;
+                plen = sep.c_offset_from(path) as ::core::ffi::c_long as size_t;
                 vlen = (if php_zend_type_core::ptr_is_present(semi.is_null()) {
-                    semi.offset_from(sep) as ::core::ffi::c_long as size_t
+                    semi.c_offset_from(sep) as ::core::ffi::c_long as size_t
                 } else {
                     mlen.wrapping_sub(plen)
                 })

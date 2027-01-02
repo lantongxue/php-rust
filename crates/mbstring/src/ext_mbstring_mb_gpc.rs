@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -701,7 +702,7 @@ pub extern "C" fn _php_mb_encoding_handler_ex(
                     if php_zend_type_core::ptr_is_present(val.is_null()) {
                         *len_list.offset(n as isize) = php_url_decode(
                             var,
-                            val.offset_from(var) as ::core::ffi::c_long as size_t,
+                            val.c_offset_from(var) as ::core::ffi::c_long as size_t,
                         );
                         let ref mut fresh0 = *val_list.offset(n as isize);
                         *fresh0 = var;

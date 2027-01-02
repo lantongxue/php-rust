@@ -786,21 +786,21 @@ fn dasmb(mut cp: *mut *mut u8, x: c_int) {
 #[inline]
 fn dasmw(cp: *mut *mut u8, x: c_int) {
     unsafe {
-    ::core::ptr::write_unaligned(*cp as *mut u16, x as u16);
+    php_zend_helpers::c_write_unaligned(*cp as *mut u16, x as u16);
     *cp = (*cp).add(2);
     }
 }
 #[inline]
 fn dasmd(cp: *mut *mut u8, x: c_int) {
     unsafe {
-    ::core::ptr::write_unaligned(*cp as *mut u32, x as u32);
+    php_zend_helpers::c_write_unaligned(*cp as *mut u32, x as u32);
     *cp = (*cp).add(4);
     }
 }
 #[inline]
 fn dasmq(cp: *mut *mut u8, x: u64) {
     unsafe {
-    ::core::ptr::write_unaligned(*cp as *mut u64, x);
+    php_zend_helpers::c_write_unaligned(*cp as *mut u64, x);
     *cp = (*cp).add(8);
     }
 }

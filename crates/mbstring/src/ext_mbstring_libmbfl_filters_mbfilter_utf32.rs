@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
 use php_zend_helpers::decl4::{mbfl_filt_conv_illegal_output};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
@@ -675,9 +676,9 @@ fn mb_utf32be_to_wchar(
         *fresh16 = MBFL_BAD_INPUT as uint32_t;
         p = (*in_0).offset(*in_len as isize);
     }
-    *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
+    *in_len = (*in_len).wrapping_sub(p.c_offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_utf32be(
@@ -797,9 +798,9 @@ fn mb_utf32le_to_wchar(
         *fresh23 = MBFL_BAD_INPUT as uint32_t;
         p = (*in_0).offset(*in_len as isize);
     }
-    *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
+    *in_len = (*in_len).wrapping_sub(p.c_offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_utf32le(

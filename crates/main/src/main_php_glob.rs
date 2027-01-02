@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type __dirstream = php_zend_layout::Dirstream;
 
 unsafe extern "C" {
@@ -498,7 +499,7 @@ fn g_charclass(
     {
         return 1 as ::core::ffi::c_int;
     }
-    len = colon.offset_from(pattern) as ::core::ffi::c_long as size_t;
+    len = colon.c_offset_from(pattern) as ::core::ffi::c_long as size_t;
     cc = &raw const cclasses as *const cclass as *const cclass;
     while php_zend_type_core::ptr_is_present((*cc).name.is_null()) {
         if g_strncmp(pattern, (*cc).name, len) == 0
@@ -516,7 +517,7 @@ fn g_charclass(
     *fresh50 = M_CLASS;
     let fresh51 = bufnext;
     bufnext = bufnext.offset(1);
-    *fresh51 = cc.offset_from(
+    *fresh51 = cc.c_offset_from(
         (&raw const cclasses as *const cclass).offset(0 as ::core::ffi::c_int as isize)
             as *const cclass,
     ) as ::core::ffi::c_long as Char;
@@ -1159,7 +1160,7 @@ fn globextend(
                                     break;
                                 }
                             }
-                            len = p.offset_from(path) as ::core::ffi::c_long as size_t;
+                            len = p.c_offset_from(path) as ::core::ffi::c_long as size_t;
                             (*limitp).glim_malloc = (*limitp).glim_malloc.wrapping_add(len);
                             copy = malloc(len) as *mut ::core::ffi::c_char;
                             if php_zend_type_core::ptr_is_present(copy.is_null()) {

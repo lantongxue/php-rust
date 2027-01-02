@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_compile::zend_dirname;
 use php_zend_core::zend_alloc::zend_strndup;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
@@ -412,7 +413,7 @@ fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist) {
             (*it).next = ::core::ptr::null_mut::<zend_regexp_list>();
             (*it).re = php_pcre2_compile(
                 &raw mut regexp as *mut ::core::ffi::c_char as PCRE2_SPTR8,
-                p.offset_from(&raw mut regexp as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+                p.c_offset_from(&raw mut regexp as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t,
                 PCRE2_NO_AUTO_CAPTURE as uint32_t,
                 &raw mut errnumber,
@@ -551,7 +552,7 @@ fn zend_accel_blacklist_loadone(
         let mut path_dup: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut pbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         path_length = strlen(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_int;
-        let line = ::core::slice::from_raw_parts(
+        let line = php_zend_helpers::c_slice(
             &raw const buf as *const u8,
             path_length as usize,
         );

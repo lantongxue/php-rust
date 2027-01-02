@@ -144,6 +144,7 @@
 
 #![allow(non_camel_case_types, non_snake_case, dead_code, unused_assignments)]
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_opcache_jit_ir_dasm::dasm_put;
 use php_zend_helpers::sys::{exit};
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_snapshot_handler;
@@ -409,12 +410,12 @@ pub fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref) -> i
     unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).fused_regs.is_null()) {
         let mut key = [0u8; 10];
-        core::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             &root as *const ir_ref as *const u8,
             key.as_mut_ptr(),
             core::mem::size_of::<ir_ref>(),
         );
-        core::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             &ref_and_op as *const ir_ref as *const u8,
             key.as_mut_ptr().add(4),
             core::mem::size_of::<ir_ref>(),
@@ -769,7 +770,7 @@ pub fn ir_emit_dessa_move(
 // always-inline definition.
 pub fn ir_bitset_copy(set1: ir_bitset, set2: *const ir_bitset_base_t, len: u32) {
     unsafe {
-    core::ptr::copy_nonoverlapping(set2, set1, len as usize);
+    php_zend_helpers::c_copy_nonoverlapping(set2, set1, len as usize);
     }
 }
 pub fn ir_bitset_intersection(
@@ -1756,7 +1757,7 @@ fn ir_match_builtin_call(ctx: *mut ir_ctx, func: *const ir_insn) -> u32 {
         let name = ir_get_strl(ctx, (*func).val().name, &mut name_len);
         let name_eq = |s: &str| -> bool {
             name_len == s.len()
-                && core::slice::from_raw_parts(name as *const u8, name_len)
+                && php_zend_helpers::c_slice(name as *const u8, name_len)
                     == s.as_bytes()
         };
         let fp_func_1 = |t: u8| -> bool {
@@ -31679,7 +31680,7 @@ pub fn ir_emit_code(
         if (entry as *mut u8) > ((*(*ctx).code_buffer).end as *mut u8)
             || size
                 > ((*(*ctx).code_buffer).end as *mut u8)
-                    .offset_from(entry as *mut u8) as usize
+                    .c_offset_from(entry as *mut u8) as usize
         {
             dasm_free(&mut data.dasm_state);
             (*ctx).data = core::ptr::null_mut();
@@ -31903,7 +31904,7 @@ pub fn ir_emit_exitgroup(
     entry = ir_aligned_size(entry as usize, 16) as *mut c_void;
     if (entry as *mut u8) > ((*code_buffer).end as *mut u8)
         || size
-            > ((*code_buffer).end as *mut u8).offset_from(entry as *mut u8)
+            > ((*code_buffer).end as *mut u8).c_offset_from(entry as *mut u8)
                 as usize
     {
         dasm_free(&mut dasm_state);
@@ -31982,7 +31983,7 @@ pub fn ir_emit_thunk(
 
     if size
         > ((*code_buffer).end as *mut u8)
-            .offset_from((*code_buffer).pos as *mut u8) as usize
+            .c_offset_from((*code_buffer).pos as *mut u8) as usize
     {
         dasm_free(&mut dasm_state);
         return core::ptr::null_mut();
@@ -32012,7 +32013,7 @@ pub fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
     let code = thunk_entry as *mut u8;
 
     if core::mem::size_of::<*mut c_void>() == 8
-        && !ir_is_signed_32bit((addr as *mut u8).offset_from(code.add(5)))
+        && !ir_is_signed_32bit((addr as *mut u8).c_offset_from(code.add(5)))
     {
         debug_assert!(*code == 0xff && *code.add(1) == 0x25);
         let offset_ptr = code.add(2) as *mut i32;
@@ -32023,9 +32024,9 @@ pub fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
         // unaligned_int32_t store (IR_SET_ALIGNED(1, ...))
         *code = 0xe9;
         let addr_ptr = code.add(1) as *mut i32;
-        core::ptr::write_unaligned(
+        php_zend_helpers::c_write_unaligned(
             addr_ptr,
-            (addr as *mut u8).offset_from(code.add(5)) as i32,
+            (addr as *mut u8).c_offset_from(code.add(5)) as i32,
         );
     }
     }

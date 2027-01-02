@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_system_id::zend_system_id;
@@ -778,7 +779,7 @@ fn zend_file_cache_serialize_hash(
         if php_zend_type_core::ptr_is_present((*ht).c2rust_unnamed.arPacked.is_null()) {
             (*ht).c2rust_unnamed.arPacked =
                 ((*ht).c2rust_unnamed.arPacked as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void as *mut zval;
         }
         p = (*ht).c2rust_unnamed.arPacked as *mut zval;
@@ -798,7 +799,7 @@ fn zend_file_cache_serialize_hash(
         let mut end_0: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
         if php_zend_type_core::ptr_is_present((*ht).c2rust_unnamed.arData.is_null()) {
             (*ht).c2rust_unnamed.arData = ((*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut Bucket;
@@ -825,7 +826,7 @@ fn zend_file_cache_serialize_hash(
                         ) as *mut zend_string;
                     } else {
                         (*p_0).key = ((*p_0).key as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
@@ -870,7 +871,7 @@ fn zend_file_cache_serialize_ast(
                         *(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize);
                     *fresh10 = (*(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize)
                         as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void as *mut zend_ast;
                 }
@@ -913,7 +914,7 @@ fn zend_file_cache_serialize_ast(
                         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize);
                     *fresh12 = (*(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize)
                         as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void as *mut zend_ast;
                 }
@@ -955,7 +956,7 @@ fn zend_file_cache_serialize_zval(
                         ) as *mut zend_string;
                     } else {
                         (*zv).value.str_0 = ((*zv).value.str_0 as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
@@ -970,7 +971,7 @@ fn zend_file_cache_serialize_zval(
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 if php_zend_type_core::ptr_is_present((*zv).value.arr.is_null()) {
                     (*zv).value.arr = ((*zv).value.arr as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_array;
@@ -999,7 +1000,7 @@ fn zend_file_cache_serialize_zval(
                 let mut ast: *mut zend_ast_ref = ::core::ptr::null_mut::<zend_ast_ref>();
                 if php_zend_type_core::ptr_is_present((*zv).value.ast.is_null()) {
                     (*zv).value.ast = ((*zv).value.ast as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_ast_ref;
@@ -1022,7 +1023,7 @@ fn zend_file_cache_serialize_zval(
         IS_INDIRECT => {
             if php_zend_type_core::ptr_is_present((*zv).value.zv.is_null()) {
                 (*zv).value.zv = ((*zv).value.zv as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void as *mut zval;
             }
@@ -1042,7 +1043,7 @@ fn zend_file_cache_serialize_attribute(
     let mut i: uint32_t = 0;
     if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
     attr = (*zv).value.ptr as *mut zend_attribute;
@@ -1060,7 +1061,7 @@ fn zend_file_cache_serialize_attribute(
                 zend_file_cache_serialize_interned((*attr).name, info) as *mut zend_string;
         } else {
             (*attr).name = ((*attr).name as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_string;
         }
@@ -1075,7 +1076,7 @@ fn zend_file_cache_serialize_attribute(
                 zend_file_cache_serialize_interned((*attr).lcname, info) as *mut zend_string;
         } else {
             (*attr).lcname = ((*attr).lcname as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_string;
         }
@@ -1091,7 +1092,7 @@ fn zend_file_cache_serialize_attribute(
                     as *mut zend_string;
         } else {
             (*attr).validation_error = ((*attr).validation_error as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
@@ -1121,7 +1122,7 @@ fn zend_file_cache_serialize_attribute(
                     (*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize)).name;
                 *fresh9 = ((*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize))
                     .name as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_string;
             }
@@ -1147,7 +1148,7 @@ fn zend_file_cache_serialize_type(
         let mut list: *mut zend_type_list = (*type_0).ptr as *mut zend_type_list;
         if php_zend_type_core::ptr_is_present(list.is_null()) {
             list = (list as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_type_list;
         }
@@ -1175,7 +1176,7 @@ fn zend_file_cache_serialize_type(
                 type_name = zend_file_cache_serialize_interned(type_name, info) as *mut zend_string;
             } else {
                 type_name = (type_name as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_string;
             }
@@ -1205,33 +1206,33 @@ fn zend_file_cache_serialize_op_array(
             if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
                 (*op_array).static_variables =
                     ((*op_array).static_variables as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as *mut ::core::ffi::c_void
                         as *mut HashTable;
             }
             if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
                 (*op_array).literals = ((*op_array).literals as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void as *mut zval;
             }
             if php_zend_type_core::ptr_is_present((*op_array).opcodes.is_null()) {
                 (*op_array).opcodes = ((*op_array).opcodes as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_op;
             }
             if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
                 (*op_array).arg_info = ((*op_array).arg_info as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_arg_info;
             }
             if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
                 (*op_array).vars = ((*op_array).vars as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_string;
@@ -1248,7 +1249,7 @@ fn zend_file_cache_serialize_op_array(
                 } else {
                     (*op_array).function_name =
                         ((*op_array).function_name as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
@@ -1264,7 +1265,7 @@ fn zend_file_cache_serialize_op_array(
                             as *mut zend_string;
                 } else {
                     (*op_array).filename = ((*op_array).filename as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -1272,14 +1273,14 @@ fn zend_file_cache_serialize_op_array(
             }
             if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
                 (*op_array).live_range = ((*op_array).live_range as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_live_range;
             }
             if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
                 (*op_array).scope = ((*op_array).scope as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
@@ -1295,7 +1296,7 @@ fn zend_file_cache_serialize_op_array(
                             as *mut zend_string;
                 } else {
                     (*op_array).doc_comment = ((*op_array).doc_comment as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -1308,7 +1309,7 @@ fn zend_file_cache_serialize_op_array(
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
                     (*op_array).attributes = ((*op_array).attributes as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut HashTable;
@@ -1332,20 +1333,20 @@ fn zend_file_cache_serialize_op_array(
             if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
                 (*op_array).try_catch_array =
                     ((*op_array).try_catch_array as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as *mut ::core::ffi::c_void
                         as *mut zend_try_catch_element;
             }
             if php_zend_type_core::ptr_is_present((*op_array).prototype.is_null()) {
                 (*op_array).prototype = ((*op_array).prototype as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_function;
             }
             if php_zend_type_core::ptr_is_present((*op_array).prop_info.is_null()) {
                 (*op_array).prop_info = ((*op_array).prop_info as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *const zend_property_info;
@@ -1362,7 +1363,7 @@ fn zend_file_cache_serialize_op_array(
         if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
             (*op_array).static_variables =
                 ((*op_array).static_variables as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut HashTable;
         }
@@ -1387,7 +1388,7 @@ fn zend_file_cache_serialize_op_array(
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
         if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
             (*op_array).literals = ((*op_array).literals as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void as *mut zval;
         }
@@ -1411,7 +1412,7 @@ fn zend_file_cache_serialize_op_array(
     }
     if php_zend_type_core::ptr_is_present((*op_array).opcodes.is_null()) {
         (*op_array).opcodes = ((*op_array).opcodes as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_op;
     }
@@ -1436,7 +1437,7 @@ fn zend_file_cache_serialize_op_array(
                 let mut ht_1: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 if php_zend_type_core::ptr_is_present((*literal).value.ptr.is_null()) {
                     (*literal).value.ptr = ((*literal).value.ptr as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void;
                 }
@@ -1461,14 +1462,14 @@ fn zend_file_cache_serialize_op_array(
             (*opline).op1.constant = ((opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op1.constant as int32_t as isize)
                 as *mut zval)
-                .offset_from(literals) as ::core::ffi::c_long
+                .c_offset_from(literals) as ::core::ffi::c_long
                 as uint32_t;
         }
         if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op2.constant = ((opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.constant as int32_t as isize)
                 as *mut zval)
-                .offset_from(literals) as ::core::ffi::c_long
+                .c_offset_from(literals) as ::core::ffi::c_long
                 as uint32_t;
         }
         zend_serialize_opcode_handler(opline);
@@ -1479,7 +1480,7 @@ fn zend_file_cache_serialize_op_array(
         let mut end_1: *mut zend_arg_info = ::core::ptr::null_mut::<zend_arg_info>();
         if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
             (*op_array).arg_info = ((*op_array).arg_info as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_arg_info;
@@ -1512,7 +1513,7 @@ fn zend_file_cache_serialize_op_array(
                             as *mut zend_string;
                     } else {
                         (*p_0).name = ((*p_0).name as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
@@ -1528,7 +1529,7 @@ fn zend_file_cache_serialize_op_array(
         let mut end_2: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
         if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
             (*op_array).vars = ((*op_array).vars as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut *mut zend_string;
         }
@@ -1551,7 +1552,7 @@ fn zend_file_cache_serialize_op_array(
                         *p_1 = zend_file_cache_serialize_interned(*p_1, info) as *mut zend_string;
                     } else {
                         *p_1 = (*p_1 as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
@@ -1566,7 +1567,7 @@ fn zend_file_cache_serialize_op_array(
         if php_zend_type_core::ptr_is_present((*op_array).dynamic_func_defs.is_null()) {
             (*op_array).dynamic_func_defs =
                 ((*op_array).dynamic_func_defs as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut *mut zend_op_array;
         }
@@ -1581,7 +1582,7 @@ fn zend_file_cache_serialize_op_array(
             if !(*defs.offset(i as isize)).is_null() {
                 let ref mut fresh7 = *defs.offset(i as isize);
                 *fresh7 = (*defs.offset(i as isize) as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_op_array;
             }
@@ -1605,7 +1606,7 @@ fn zend_file_cache_serialize_op_array(
                     as *mut zend_string;
         } else {
             (*op_array).function_name = ((*op_array).function_name as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
@@ -1621,20 +1622,20 @@ fn zend_file_cache_serialize_op_array(
                 zend_file_cache_serialize_interned((*op_array).filename, info) as *mut zend_string;
         } else {
             (*op_array).filename = ((*op_array).filename as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void as *mut zend_string;
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
         (*op_array).live_range = ((*op_array).live_range as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_live_range;
     }
     if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
         (*op_array).scope = ((*op_array).scope as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_class_entry;
     }
@@ -1649,7 +1650,7 @@ fn zend_file_cache_serialize_op_array(
                     as *mut zend_string;
         } else {
             (*op_array).doc_comment = ((*op_array).doc_comment as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
@@ -1662,7 +1663,7 @@ fn zend_file_cache_serialize_op_array(
         let mut ht_2: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
             (*op_array).attributes = ((*op_array).attributes as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void as *mut HashTable;
         }
@@ -1684,19 +1685,19 @@ fn zend_file_cache_serialize_op_array(
     }
     if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
         (*op_array).try_catch_array = ((*op_array).try_catch_array as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_try_catch_element;
     }
     if php_zend_type_core::ptr_is_present((*op_array).prototype.is_null()) {
         (*op_array).prototype = ((*op_array).prototype as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*op_array).prop_info.is_null()) {
         (*op_array).prop_info = ((*op_array).prop_info as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *const zend_property_info;
     }
@@ -1712,7 +1713,7 @@ fn zend_file_cache_serialize_func(
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
     func = (*zv).value.ptr as *mut zend_function;
@@ -1735,7 +1736,7 @@ fn zend_file_cache_serialize_prop_info(
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
         if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
             (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void;
         }
         prop = (*zv).value.ptr as *mut zend_property_info;
@@ -1746,7 +1747,7 @@ fn zend_file_cache_serialize_prop_info(
         if !((*prop).ce as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char) {
             if php_zend_type_core::ptr_is_present((*prop).ce.is_null()) {
                 (*prop).ce = ((*prop).ce as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
             }
@@ -1760,7 +1761,7 @@ fn zend_file_cache_serialize_prop_info(
                         zend_file_cache_serialize_interned((*prop).name, info) as *mut zend_string;
                 } else {
                     (*prop).name = ((*prop).name as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -1780,7 +1781,7 @@ fn zend_file_cache_serialize_prop_info(
                                 as *mut zend_string;
                     } else {
                         (*prop).doc_comment = ((*prop).doc_comment as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
@@ -1794,7 +1795,7 @@ fn zend_file_cache_serialize_prop_info(
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 if php_zend_type_core::ptr_is_present((*prop).attributes.is_null()) {
                     (*prop).attributes = ((*prop).attributes as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut HashTable;
@@ -1817,7 +1818,7 @@ fn zend_file_cache_serialize_prop_info(
             }
             if php_zend_type_core::ptr_is_present((*prop).prototype.is_null()) {
                 (*prop).prototype = ((*prop).prototype as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *const zend_property_info;
@@ -1825,7 +1826,7 @@ fn zend_file_cache_serialize_prop_info(
             if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
                 if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
                     (*prop).hooks = ((*prop).hooks as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut *mut zend_function;
@@ -1842,7 +1843,7 @@ fn zend_file_cache_serialize_prop_info(
                         if !(*hooks.offset(i as isize)).is_null() {
                             let ref mut fresh24 = *hooks.offset(i as isize);
                             *fresh24 = (*hooks.offset(i as isize) as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_function;
@@ -1880,7 +1881,7 @@ fn zend_file_cache_serialize_class_constant(
         let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
         if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
             (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void;
         }
         c = (*zv).value.ptr as *mut zend_class_constant;
@@ -1891,7 +1892,7 @@ fn zend_file_cache_serialize_class_constant(
         if !((*c).ce as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char) {
             if php_zend_type_core::ptr_is_present((*c).ce.is_null()) {
                 (*c).ce = ((*c).ce as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
             }
@@ -1910,7 +1911,7 @@ fn zend_file_cache_serialize_class_constant(
                                 as *mut zend_string;
                     } else {
                         (*c).doc_comment = ((*c).doc_comment as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
@@ -1924,7 +1925,7 @@ fn zend_file_cache_serialize_class_constant(
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 if php_zend_type_core::ptr_is_present((*c).attributes.is_null()) {
                     (*c).attributes = ((*c).attributes as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut HashTable;
@@ -1960,7 +1961,7 @@ fn zend_file_cache_serialize_class(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
     ce = (*zv).value.ptr as *mut zend_class_entry;
@@ -1977,7 +1978,7 @@ fn zend_file_cache_serialize_class(
             (*ce).name = zend_file_cache_serialize_interned((*ce).name, info) as *mut zend_string;
         } else {
             (*ce).name = ((*ce).name as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_string;
         }
@@ -1996,14 +1997,14 @@ fn zend_file_cache_serialize_class(
                 } else {
                     (*ce).c2rust_unnamed.parent_name =
                         ((*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
             }
         } else if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
             (*ce).c2rust_unnamed.parent = ((*ce).c2rust_unnamed.parent as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_class_entry;
@@ -2025,7 +2026,7 @@ fn zend_file_cache_serialize_class(
         if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
             (*ce).default_properties_table =
                 ((*ce).default_properties_table as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void as *mut zval;
         }
         p = (*ce).default_properties_table as *mut zval;
@@ -2045,7 +2046,7 @@ fn zend_file_cache_serialize_class(
         if php_zend_type_core::ptr_is_present((*ce).default_static_members_table.is_null()) {
             (*ce).default_static_members_table =
                 ((*ce).default_static_members_table as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void as *mut zval;
         }
         p_0 = (*ce).default_static_members_table as *mut zval;
@@ -2080,7 +2081,7 @@ fn zend_file_cache_serialize_class(
                     as *mut zend_string;
         } else {
             (*ce).info.user.filename = ((*ce).info.user.filename as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
@@ -2096,7 +2097,7 @@ fn zend_file_cache_serialize_class(
                 zend_file_cache_serialize_interned((*ce).doc_comment, info) as *mut zend_string;
         } else {
             (*ce).doc_comment = ((*ce).doc_comment as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_string;
         }
@@ -2108,7 +2109,7 @@ fn zend_file_cache_serialize_class(
         let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         if php_zend_type_core::ptr_is_present((*ce).attributes.is_null()) {
             (*ce).attributes = ((*ce).attributes as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut HashTable;
         }
@@ -2144,7 +2145,7 @@ fn zend_file_cache_serialize_class(
             ::core::ptr::null_mut::<*mut zend_property_info>();
         if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
             (*ce).properties_info_table = ((*ce).properties_info_table as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut *mut _zend_property_info;
@@ -2159,7 +2160,7 @@ fn zend_file_cache_serialize_class(
             if !(*table.offset(i as isize)).is_null() {
                 let ref mut fresh13 = *table.offset(i as isize);
                 *fresh13 = (*table.offset(i as isize) as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_property_info;
             }
@@ -2172,7 +2173,7 @@ fn zend_file_cache_serialize_class(
         if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed_1.interface_names.is_null()) {
             (*ce).c2rust_unnamed_1.interface_names =
                 ((*ce).c2rust_unnamed_1.interface_names as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_class_name;
         }
@@ -2199,7 +2200,7 @@ fn zend_file_cache_serialize_class(
                     let ref mut fresh15 = (*interface_names.offset(i_0 as isize)).name;
                     *fresh15 =
                         ((*interface_names.offset(i_0 as isize)).name as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
@@ -2219,7 +2220,7 @@ fn zend_file_cache_serialize_class(
                     let ref mut fresh17 = (*interface_names.offset(i_0 as isize)).lc_name;
                     *fresh17 = ((*interface_names.offset(i_0 as isize)).lc_name
                         as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -2233,7 +2234,7 @@ fn zend_file_cache_serialize_class(
         let mut trait_names: *mut zend_class_name = ::core::ptr::null_mut::<zend_class_name>();
         if php_zend_type_core::ptr_is_present((*ce).trait_names.is_null()) {
             (*ce).trait_names = ((*ce).trait_names as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_class_name;
         }
@@ -2259,7 +2260,7 @@ fn zend_file_cache_serialize_class(
                     let ref mut fresh19 = (*trait_names.offset(i_1 as isize)).name;
                     *fresh19 =
                         ((*trait_names.offset(i_1 as isize)).name as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
@@ -2279,7 +2280,7 @@ fn zend_file_cache_serialize_class(
                     let ref mut fresh21 = (*trait_names.offset(i_1 as isize)).lc_name;
                     *fresh21 =
                         ((*trait_names.offset(i_1 as isize)).lc_name as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
@@ -2292,7 +2293,7 @@ fn zend_file_cache_serialize_class(
             let mut q: *mut zend_trait_alias = ::core::ptr::null_mut::<zend_trait_alias>();
             if php_zend_type_core::ptr_is_present((*ce).trait_aliases.is_null()) {
                 (*ce).trait_aliases = ((*ce).trait_aliases as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_trait_alias;
@@ -2305,7 +2306,7 @@ fn zend_file_cache_serialize_class(
             while php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                 if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     *p_1 = (*p_1 as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_trait_alias;
@@ -2333,7 +2334,7 @@ fn zend_file_cache_serialize_class(
                         } else {
                             (*q).trait_method.method_name = ((*q).trait_method.method_name
                                 as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_string;
@@ -2357,7 +2358,7 @@ fn zend_file_cache_serialize_class(
                         } else {
                             (*q).trait_method.class_name = ((*q).trait_method.class_name
                                 as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_string;
@@ -2377,7 +2378,7 @@ fn zend_file_cache_serialize_class(
                                 as *mut zend_string;
                         } else {
                             (*q).alias = ((*q).alias as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_string;
@@ -2395,7 +2396,7 @@ fn zend_file_cache_serialize_class(
             let mut j: uint32_t = 0;
             if php_zend_type_core::ptr_is_present((*ce).trait_precedences.is_null()) {
                 (*ce).trait_precedences = ((*ce).trait_precedences as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_trait_precedence;
@@ -2409,7 +2410,7 @@ fn zend_file_cache_serialize_class(
             while php_zend_type_core::ptr_is_present((*p_2).is_null()) {
                 if php_zend_type_core::ptr_is_present((*p_2).is_null()) {
                     *p_2 = (*p_2 as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_trait_precedence;
@@ -2437,7 +2438,7 @@ fn zend_file_cache_serialize_class(
                         } else {
                             (*q_0).trait_method.method_name = ((*q_0).trait_method.method_name
                                 as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_string;
@@ -2461,7 +2462,7 @@ fn zend_file_cache_serialize_class(
                         } else {
                             (*q_0).trait_method.class_name = ((*q_0).trait_method.class_name
                                 as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_string;
@@ -2501,7 +2502,7 @@ fn zend_file_cache_serialize_class(
                                 as *mut *mut zend_string)
                                 .offset(j as isize)
                                 as *mut ::core::ffi::c_char)
-                                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_long
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_string;
@@ -2515,79 +2516,79 @@ fn zend_file_cache_serialize_class(
     }
     if php_zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         (*ce).constructor = ((*ce).constructor as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).destructor.is_null()) {
         (*ce).destructor = ((*ce).destructor as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).clone.is_null()) {
         (*ce).clone = ((*ce).clone as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__get.is_null()) {
         (*ce).__get = ((*ce).__get as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__set.is_null()) {
         (*ce).__set = ((*ce).__set as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__call.is_null()) {
         (*ce).__call = ((*ce).__call as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__serialize.is_null()) {
         (*ce).__serialize = ((*ce).__serialize as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__unserialize.is_null()) {
         (*ce).__unserialize = ((*ce).__unserialize as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__isset.is_null()) {
         (*ce).__isset = ((*ce).__isset as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__unset.is_null()) {
         (*ce).__unset = ((*ce).__unset as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__tostring.is_null()) {
         (*ce).__tostring = ((*ce).__tostring as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__callstatic.is_null()) {
         (*ce).__callstatic = ((*ce).__callstatic as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
     if php_zend_type_core::ptr_is_present((*ce).__debugInfo.is_null()) {
         (*ce).__debugInfo = ((*ce).__debugInfo as *mut ::core::ffi::c_char)
-            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
@@ -2595,48 +2596,48 @@ fn zend_file_cache_serialize_class(
         if !(*(*ce).iterator_funcs_ptr).zf_new_iterator.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_new_iterator =
                 ((*(*ce).iterator_funcs_ptr).zf_new_iterator as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).iterator_funcs_ptr).zf_rewind.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_rewind =
                 ((*(*ce).iterator_funcs_ptr).zf_rewind as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).iterator_funcs_ptr).zf_valid.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_valid =
                 ((*(*ce).iterator_funcs_ptr).zf_valid as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).iterator_funcs_ptr).zf_key.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_key =
                 ((*(*ce).iterator_funcs_ptr).zf_key as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).iterator_funcs_ptr).zf_current.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_current =
                 ((*(*ce).iterator_funcs_ptr).zf_current as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).iterator_funcs_ptr).zf_next.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_next =
                 ((*(*ce).iterator_funcs_ptr).zf_next as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if php_zend_type_core::ptr_is_present((*ce).iterator_funcs_ptr.is_null()) {
             (*ce).iterator_funcs_ptr = ((*ce).iterator_funcs_ptr as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_class_iterator_funcs;
@@ -2646,34 +2647,34 @@ fn zend_file_cache_serialize_class(
         if !(*(*ce).arrayaccess_funcs_ptr).zf_offsetget.is_null() {
             (*(*ce).arrayaccess_funcs_ptr).zf_offsetget =
                 ((*(*ce).arrayaccess_funcs_ptr).zf_offsetget as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).arrayaccess_funcs_ptr).zf_offsetexists.is_null() {
             (*(*ce).arrayaccess_funcs_ptr).zf_offsetexists =
                 ((*(*ce).arrayaccess_funcs_ptr).zf_offsetexists as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).arrayaccess_funcs_ptr).zf_offsetset.is_null() {
             (*(*ce).arrayaccess_funcs_ptr).zf_offsetset =
                 ((*(*ce).arrayaccess_funcs_ptr).zf_offsetset as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if !(*(*ce).arrayaccess_funcs_ptr).zf_offsetunset.is_null() {
             (*(*ce).arrayaccess_funcs_ptr).zf_offsetunset =
                 ((*(*ce).arrayaccess_funcs_ptr).zf_offsetunset as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
         if php_zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
             (*ce).arrayaccess_funcs_ptr = ((*ce).arrayaccess_funcs_ptr as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_class_arrayaccess_funcs;
@@ -2701,7 +2702,7 @@ fn zend_file_cache_serialize_warnings(
             ::core::ptr::null_mut::<*mut zend_error_info>();
         if php_zend_type_core::ptr_is_present((*script).warnings.is_null()) {
             (*script).warnings = ((*script).warnings as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut *mut zend_error_info;
         }
@@ -2716,7 +2717,7 @@ fn zend_file_cache_serialize_warnings(
             if !(*warnings.offset(i as isize)).is_null() {
                 let ref mut fresh6 = *warnings.offset(i as isize);
                 *fresh6 = (*warnings.offset(i as isize) as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_error_info;
             }
@@ -2736,7 +2737,7 @@ fn zend_file_cache_serialize_warnings(
                             as *mut zend_string;
                 } else {
                     (*warning).filename = ((*warning).filename as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -2753,7 +2754,7 @@ fn zend_file_cache_serialize_warnings(
                             as *mut zend_string;
                 } else {
                     (*warning).message = ((*warning).message as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -2773,7 +2774,7 @@ fn zend_file_cache_serialize_early_bindings(
     if php_zend_type_core::ptr_is_present((*script).early_bindings.is_null()) {
         if php_zend_type_core::ptr_is_present((*script).early_bindings.is_null()) {
             (*script).early_bindings = ((*script).early_bindings as *mut ::core::ffi::c_char)
-                .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void
                 as *mut zend_early_binding;
@@ -2801,7 +2802,7 @@ fn zend_file_cache_serialize_early_bindings(
                     let ref mut fresh1 = (*early_bindings.offset(i as isize)).lcname;
                     *fresh1 =
                         ((*early_bindings.offset(i as isize)).lcname as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
@@ -2821,7 +2822,7 @@ fn zend_file_cache_serialize_early_bindings(
                     let ref mut fresh3 = (*early_bindings.offset(i as isize)).rtd_key;
                     *fresh3 =
                         ((*early_bindings.offset(i as isize)).rtd_key as *mut ::core::ffi::c_char)
-                            .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                            .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
@@ -2845,7 +2846,7 @@ fn zend_file_cache_serialize_early_bindings(
                     let ref mut fresh5 = (*early_bindings.offset(i as isize)).lc_parent_name;
                     *fresh5 = ((*early_bindings.offset(i as isize)).lc_parent_name
                         as *mut ::core::ffi::c_char)
-                        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
@@ -2877,7 +2878,7 @@ fn zend_file_cache_serialize(
     (*info).mem_size = (*script).size;
     (*info).str_size = 0 as size_t;
     (*info).script_offset = (script as *mut ::core::ffi::c_char)
-        .offset_from((*script).mem as *mut ::core::ffi::c_char)
+        .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
     (*info).timestamp = (*script).timestamp;
     memcpy(buf, (*script).mem, (*script).size);
@@ -2895,7 +2896,7 @@ fn zend_file_cache_serialize(
         } else {
             (*new_script).script.filename =
                 ((*new_script).script.filename as *mut ::core::ffi::c_char)
-                    .offset_from((*script).mem as *mut ::core::ffi::c_char)
+                    .c_offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_string;
         }
@@ -4138,13 +4139,13 @@ fn zend_file_cache_unserialize_op_array(
         if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op1.constant = ((*op_array).literals.offset((*opline).op1.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
             (*opline).op2.constant = ((*op_array).literals.offset((*opline).op2.constant as isize)
                 as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         if (*opline).opcode as ::core::ffi::c_int == ZEND_OP_DATA

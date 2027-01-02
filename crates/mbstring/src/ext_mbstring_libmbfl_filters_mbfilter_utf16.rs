@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_helpers::decl4::{mbfl_filt_conv_illegal_output};
@@ -1133,9 +1134,9 @@ fn mb_utf16be_to_wchar_default(
         *fresh35 = MBFL_BAD_INPUT as uint32_t;
         p = p.offset(1);
     }
-    *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
+    *in_len = (*in_len).wrapping_sub(p.c_offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_utf16be_default(
@@ -1313,9 +1314,9 @@ fn mb_utf16le_to_wchar_default(
         *fresh21 = MBFL_BAD_INPUT as uint32_t;
         p = p.offset(1);
     }
-    *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
+    *in_len = (*in_len).wrapping_sub(p.c_offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_utf16le_default(
@@ -1753,14 +1754,14 @@ fn mb_cut_utf16be(
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
     unsafe {
-    if len > end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t {
-        len = end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t;
+    if len > end.c_offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t {
+        len = end.c_offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t;
     }
     from &= !(1 as ::core::ffi::c_int) as size_t;
     len &= !(1 as ::core::ffi::c_int) as size_t;
     let mut start: *mut ::core::ffi::c_uchar = str.offset(from as isize);
     if len < 2 as size_t
-        || (end.offset_from(start) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
+        || (end.c_offset_from(start) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
         return zend_empty_string.get() as *mut zend_string;
     }
@@ -1793,7 +1794,7 @@ fn mb_cut_utf16be(
     }
     return zend_string_init_fast(
         start as *mut ::core::ffi::c_char,
-        _end.offset_from(start) as ::core::ffi::c_long as size_t,
+        _end.c_offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
     }
 }
@@ -1804,14 +1805,14 @@ fn mb_cut_utf16le(
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
     unsafe {
-    if len > end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t {
-        len = end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t;
+    if len > end.c_offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t {
+        len = end.c_offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t;
     }
     from &= !(1 as ::core::ffi::c_int) as size_t;
     len &= !(1 as ::core::ffi::c_int) as size_t;
     let mut start: *mut ::core::ffi::c_uchar = str.offset(from as isize);
     if len < 2 as size_t
-        || (end.offset_from(start) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
+        || (end.c_offset_from(start) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
         return zend_empty_string.get() as *mut zend_string;
     }
@@ -1845,7 +1846,7 @@ fn mb_cut_utf16le(
     }
     return zend_string_init_fast(
         start as *mut ::core::ffi::c_char,
-        _end.offset_from(start) as ::core::ffi::c_long as size_t,
+        _end.c_offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
     }
 }
@@ -1856,7 +1857,7 @@ fn mb_cut_utf16(
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
     unsafe {
-    if len < 2 as size_t || (end.offset_from(str) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
+    if len < 2 as size_t || (end.c_offset_from(str) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
         return zend_empty_string.get() as *mut zend_string;
     }

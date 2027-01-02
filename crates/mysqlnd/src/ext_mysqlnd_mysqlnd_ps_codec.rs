@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend::zend_strpprintf;
@@ -887,7 +888,7 @@ fn ps_fetch_is_packet_over_read_with_variable_length(
     if pack_len == 0 as ::core::ffi::c_uint {
         return false_0 != 0;
     }
-    let mut length_len: size_t = (*row).offset_from(p) as ::core::ffi::c_long as size_t;
+    let mut length_len: size_t = (*row).c_offset_from(p) as ::core::ffi::c_long as size_t;
     if length as size_t > (pack_len as size_t).wrapping_sub(length_len) {
         ps_fetch_over_read_error(row);
         return true_0 != 0;
@@ -2170,9 +2171,9 @@ fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
     unsafe {
     let overalloc: size_t = 5 as size_t;
     let mut left: size_t =
-        (*buf_len).wrapping_sub((*p).offset_from(*buf) as ::core::ffi::c_long as size_t);
+        (*buf_len).wrapping_sub((*p).c_offset_from(*buf) as ::core::ffi::c_long as size_t);
     if left < needed_bytes.wrapping_add(overalloc) {
-        let offset: size_t = (*p).offset_from(*buf) as ::core::ffi::c_long as size_t;
+        let offset: size_t = (*p).c_offset_from(*buf) as ::core::ffi::c_long as size_t;
         let mut tmp_buf: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
         *buf_len = offset.wrapping_add(needed_bytes).wrapping_add(overalloc);
         tmp_buf = mysqlnd_allocator
@@ -3349,7 +3350,7 @@ fn mysqlnd_stmt_execute_store_params(
                 .expect("non-null function pointer")((*stmt).error_info);
         };
     } else {
-        null_byte_offset = (*p).offset_from(*buf) as ::core::ffi::c_long as size_t;
+        null_byte_offset = (*p).c_offset_from(*buf) as ::core::ffi::c_long as size_t;
         memset(
             *p as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -3505,7 +3506,7 @@ pub fn mysqlnd_stmt_execute_generate_request(
         );
     }
     *free_buffer = cmd_buffer != (*stmt).execute_cmd_buffer.buffer;
-    *request_len = p.offset_from(cmd_buffer) as ::core::ffi::c_long as size_t;
+    *request_len = p.c_offset_from(cmd_buffer) as ::core::ffi::c_long as size_t;
     *request = cmd_buffer;
     DBG_INF_FMT(
         b"ret=%s\0" as *const u8 as *const ::core::ffi::c_char,

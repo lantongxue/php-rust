@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_filter_output::mbfl_filter_output_null;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_output;
 use crate::ext_mbstring_libmbfl_mbfl_mbfilter_wchar::mbfl_encoding_wchar;
@@ -193,7 +194,7 @@ pub extern "C" fn mbfl_strcut(
             if length
                 >= (*string)
                     .len
-                    .wrapping_sub(start.offset_from((*string).val) as ::core::ffi::c_long as size_t)
+                    .wrapping_sub(start.c_offset_from((*string).val) as ::core::ffi::c_long as size_t)
             {
                 end = (*string).val.offset((*string).len as isize);
             } else {
@@ -210,7 +211,7 @@ pub extern "C" fn mbfl_strcut(
         } else {
             return ::core::ptr::null_mut::<mbfl_string>();
         }
-        sz = end.offset_from(start) as ::core::ffi::c_long as size_t;
+        sz = end.c_offset_from(start) as ::core::ffi::c_long as size_t;
         w = _ecalloc(
             sz.wrapping_add(8 as size_t),
             ::core::mem::size_of::<::core::ffi::c_uchar>() as size_t,
@@ -379,8 +380,8 @@ pub extern "C" fn mbfl_strcut(
                 mbfl_convert_filter_copy(encoder, &raw mut _bk.encoder);
                 _bk.p = p_0;
                 _bk.pos = device.pos;
-                if length > q_0.offset_from(p_0) as ::core::ffi::c_long as size_t {
-                    length = q_0.offset_from(p_0) as ::core::ffi::c_long as size_t;
+                if length > q_0.c_offset_from(p_0) as ::core::ffi::c_long as size_t {
+                    length = q_0.c_offset_from(p_0) as ::core::ffi::c_long as size_t;
                 }
                 if length >= 20 as size_t {
                     r = p_0

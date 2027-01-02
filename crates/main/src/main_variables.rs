@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_helpers::OffsetFromExt as _;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -913,7 +914,7 @@ pub fn php_register_variable_ex(
         }
         p = p.offset(1);
     }
-    var_len = p.offset_from(var) as ::core::ffi::c_long as size_t;
+    var_len = p.c_offset_from(var) as ::core::ffi::c_long as size_t;
     if php_zend_type_core::value_is_zero(var_len) {
         zval_ptr_dtor_nogc(val as *mut zval);
         if use_heap {
@@ -1181,12 +1182,12 @@ fn add_post_var(
     vsep = memchr(
         start as *const ::core::ffi::c_void,
         '&' as i32,
-        (*var).end.offset_from(start) as ::core::ffi::c_long as size_t,
+        (*var).end.c_offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_absent(vsep.is_null()) {
         if !eof {
             (*var).already_scanned =
-                (*var).end.offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
+                (*var).end.c_offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
             return false_0 != 0;
         } else {
             vsep = (*var).end;
@@ -1195,16 +1196,16 @@ fn add_post_var(
     ksep = memchr(
         (*var).ptr as *const ::core::ffi::c_void,
         '=' as i32,
-        vsep.offset_from((*var).ptr) as ::core::ffi::c_long as size_t,
+        vsep.c_offset_from((*var).ptr) as ::core::ffi::c_long as size_t,
     ) as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(ksep.is_null()) {
         *ksep = '\0' as i32 as ::core::ffi::c_char;
-        klen = ksep.offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
+        klen = ksep.c_offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
         ksep = ksep.offset(1);
-        vlen = vsep.offset_from(ksep) as ::core::ffi::c_long as size_t;
+        vlen = vsep.c_offset_from(ksep) as ::core::ffi::c_long as size_t;
     } else {
         ksep = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-        klen = vsep.offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
+        klen = vsep.c_offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
         vlen = 0 as size_t;
     }
     php_url_decode((*var).ptr, klen);
@@ -1286,7 +1287,7 @@ fn add_post_vars(
     }
     if !eof && &raw mut (*(*vars).str_0.s).val as *mut ::core::ffi::c_char != (*vars).ptr {
         (*(*vars).str_0.s).len =
-            (*vars).end.offset_from((*vars).ptr) as ::core::ffi::c_long as size_t;
+            (*vars).end.c_offset_from((*vars).ptr) as ::core::ffi::c_long as size_t;
         memmove(
             &raw mut (*(*vars).str_0.s).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
             (*vars).ptr as *const ::core::ffi::c_void,
@@ -9813,7 +9814,7 @@ fn import_environment_variable(
     if php_zend_type_core::ptr_is_absent(p.is_null()) || p == env || valid_environment_name(env, p) == 0 {
         return;
     }
-    name_len = p.offset_from(env) as ::core::ffi::c_long as size_t;
+    name_len = p.c_offset_from(env) as ::core::ffi::c_long as size_t;
     p = p.offset(1);
     len = strlen(p);
     let mut __z: *mut zval = &raw mut val;
@@ -9904,7 +9905,7 @@ pub fn php_build_argv(
             let mut __s_0: *mut zend_string = zend_string_init(
                 s,
                 if php_zend_type_core::ptr_is_present(space.is_null()) {
-                    space.offset_from(s) as ::core::ffi::c_long as size_t
+                    space.c_offset_from(s) as ::core::ffi::c_long as size_t
                 } else {
                     strlen(s)
                 },

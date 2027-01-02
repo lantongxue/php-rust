@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_safe_ferealloc;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
@@ -648,7 +649,7 @@ fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
                 index as *const ::core::ffi::c_void,
                 strlen(index).wrapping_add(1 as size_t),
             );
-            s = s.offset(indexend.offset_from(index) as ::core::ffi::c_long as isize);
+            s = s.offset(indexend.c_offset_from(index) as ::core::ffi::c_long as isize);
         } else {
             s = indexend;
         }
@@ -951,7 +952,7 @@ fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
         (*self_0).bytes_in_buffer as size_t,
     ) as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
-        if php_zend_type_core::value_is_positive(ptr.offset_from(line) as ::core::ffi::c_long)
+        if php_zend_type_core::value_is_positive(ptr.c_offset_from(line) as ::core::ffi::c_long)
             && *ptr.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int == '\r' as i32
         {
             *ptr.offset(-(1 as ::core::ffi::c_int as isize)) = 0 as ::core::ffi::c_char;
@@ -960,7 +961,7 @@ fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
         }
         (*self_0).buf_begin = ptr.offset(1 as ::core::ffi::c_int as isize);
         (*self_0).bytes_in_buffer = ((*self_0).bytes_in_buffer as ::core::ffi::c_long
-            - (*self_0).buf_begin.offset_from(line) as ::core::ffi::c_long)
+            - (*self_0).buf_begin.c_offset_from(line) as ::core::ffi::c_long)
             as ::core::ffi::c_int;
     } else {
         if (*self_0).bytes_in_buffer < (*self_0).bufsize {
@@ -1199,7 +1200,7 @@ fn php_ap_getword(
     }
     res = _estrndup(
         *line,
-        pos.offset_from(*line) as ::core::ffi::c_long as size_t,
+        pos.c_offset_from(*line) as ::core::ffi::c_long as size_t,
     );
     while *pos as ::core::ffi::c_int == stop as ::core::ffi::c_int {
         pos = pos.offset(1);
@@ -1343,7 +1344,7 @@ fn php_ap_getword_conf(
         }
         return substring_conf(
             str,
-            strend.offset_from(str) as ::core::ffi::c_long as size_t,
+            strend.c_offset_from(str) as ::core::ffi::c_long as size_t,
             0 as ::core::ffi::c_char,
         );
     };
@@ -1394,7 +1395,7 @@ fn php_ap_memstr(
             break;
         }
         len = (haystacklen as ::core::ffi::c_long
-            - ptr.offset_from(haystack) as ::core::ffi::c_long) as ::core::ffi::c_int;
+            - ptr.c_offset_from(haystack) as ::core::ffi::c_long) as ::core::ffi::c_int;
         if memcmp(
             needle as *const ::core::ffi::c_void,
             ptr as *const ::core::ffi::c_void,
@@ -1431,7 +1432,7 @@ fn multipart_buffer_read(
         1 as ::core::ffi::c_int,
     ) as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(bound.is_null()) {
-        max = bound.offset_from((*self_0).buf_begin) as ::core::ffi::c_long as size_t;
+        max = bound.c_offset_from((*self_0).buf_begin) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::ptr_is_present(end.is_null())
             && !php_ap_memstr(
                 (*self_0).buf_begin,
@@ -1693,7 +1694,7 @@ pub fn rfc1867_post_handler(
         );
         if php_zend_type_core::ptr_is_present(boundary.is_null()) {
             boundary = content_type_dup
-                .offset(boundary.offset_from(content_type_lcase) as ::core::ffi::c_long as isize);
+                .offset(boundary.c_offset_from(content_type_lcase) as ::core::ffi::c_long as isize);
         }
         _efree(content_type_lcase as *mut ::core::ffi::c_void);
     }
@@ -1747,7 +1748,7 @@ pub fn rfc1867_post_handler(
     if php_zend_type_core::ptr_is_present(boundary_end.is_null()) {
         *boundary_end.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
         boundary_len =
-            boundary_end.offset_from(boundary) as ::core::ffi::c_long as ::core::ffi::c_int;
+            boundary_end.c_offset_from(boundary) as ::core::ffi::c_long as ::core::ffi::c_int;
     }
     if boundary_len as size_t
         > (FILLUNIT as size_t).wrapping_sub(strlen(

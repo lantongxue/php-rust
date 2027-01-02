@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::main_streams::php_stream_wrapper_log_error;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -2217,7 +2218,7 @@ fn php_plain_files_mkdir(
         dir_len,
     ) as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(p.is_null()) {
-        offset = (p.offset_from(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        offset = (p.c_offset_from(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             + 1 as ::core::ffi::c_long) as size_t;
     }
     if !(php_zend_type_core::ptr_is_present(p.is_null()) && php_zend_type_core::value_is_one(dir_len)) {

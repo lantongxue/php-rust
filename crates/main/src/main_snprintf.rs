@@ -2,6 +2,7 @@
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_strtod::zend_dtoa;
 use php_zend_core::zend_strtod::zend_freedtoa;
@@ -303,11 +304,11 @@ fn __cvt(
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         strlcpy(s, p, siz);
-        rve = s.offset(rve.offset_from(p) as ::core::ffi::c_long as isize);
+        rve = s.offset(rve.c_offset_from(p) as ::core::ffi::c_long as isize);
         zend_freedtoa(p);
     }
     if php_zend_type_core::value_is_nonzero(pad) {
-        siz = siz.wrapping_sub(rve.offset_from(s) as ::core::ffi::c_long as size_t);
+        siz = siz.wrapping_sub(rve.c_offset_from(s) as ::core::ffi::c_long as size_t);
         loop {
             siz = siz.wrapping_sub(1);
             if !(php_zend_type_core::value_is_nonzero(siz)) {
@@ -393,7 +394,7 @@ pub fn ap_php_conv_10(
             break;
         }
     }
-    *len = buf_end.offset_from(p) as ::core::ffi::c_long as size_t;
+    *len = buf_end.c_offset_from(p) as ::core::ffi::c_long as size_t;
     return p;
     }
 }
@@ -570,7 +571,7 @@ pub fn php_conv_fp(
             *fresh33 = '0' as i32 as ::core::ffi::c_char;
         }
     }
-    *len = s.offset_from(buf) as ::core::ffi::c_long as size_t;
+    *len = s.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     free(p_orig as *mut ::core::ffi::c_void);
     return buf;
     }
@@ -601,7 +602,7 @@ pub fn ap_php_conv_p2(
             break;
         }
     }
-    *len = buf_end.offset_from(p) as ::core::ffi::c_long as size_t;
+    *len = buf_end.c_offset_from(p) as ::core::ffi::c_long as size_t;
     return p;
     }
 }

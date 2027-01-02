@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_session::ext_session_session::ps_globals;
 use php_zend_core::zend_alloc::_efree;
@@ -1795,7 +1796,7 @@ fn msgpack_unserialize_execute(
                             }
                         }
                         670648647457360606 => {
-                            if (pe.offset_from(p) as ::core::ffi::c_long as size_t)
+                            if (pe.c_offset_from(p) as ::core::ffi::c_long as size_t)
                                 < trail as size_t
                             {
                                 current_block = 17243306301642579600;
@@ -2428,7 +2429,7 @@ fn msgpack_unserialize_execute(
     (*ctx).cs = cs;
     (*ctx).trail = trail;
     (*ctx).top = top;
-    *off = p.offset_from(data as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
+    *off = p.c_offset_from(data as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
         as size_t;
     return ret;
     }

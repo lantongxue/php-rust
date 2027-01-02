@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 pub type size_t = usize;
 pub type __uint32_t = u32;
 pub type __uint64_t = u64;
@@ -842,9 +843,9 @@ fn mb_qprint_to_wchar(
             *fresh19 = c as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn qprint_enc_nibble(mut nibble: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {

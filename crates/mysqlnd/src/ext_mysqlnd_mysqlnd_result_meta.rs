@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_count;
 use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
 use php_zend_helpers::core_api::{php_error_docref};
@@ -1062,7 +1063,7 @@ fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     *fresh7 = (*new_fields.offset(i as isize)).root.offset(
                         (*orig_fields.offset(i as isize))
                             .org_name
-                            .offset_from((*orig_fields.offset(i as isize)).root)
+                            .c_offset_from((*orig_fields.offset(i as isize)).root)
                             as ::core::ffi::c_long as isize,
                     );
                 }
@@ -1073,7 +1074,7 @@ fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     *fresh8 = (*new_fields.offset(i as isize)).root.offset(
                         (*orig_fields.offset(i as isize))
                             .table
-                            .offset_from((*orig_fields.offset(i as isize)).root)
+                            .c_offset_from((*orig_fields.offset(i as isize)).root)
                             as ::core::ffi::c_long as isize,
                     );
                 }
@@ -1084,7 +1085,7 @@ fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     *fresh9 = (*new_fields.offset(i as isize)).root.offset(
                         (*orig_fields.offset(i as isize))
                             .org_table
-                            .offset_from((*orig_fields.offset(i as isize)).root)
+                            .c_offset_from((*orig_fields.offset(i as isize)).root)
                             as ::core::ffi::c_long as isize,
                     );
                 }
@@ -1095,7 +1096,7 @@ fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     *fresh10 = (*new_fields.offset(i as isize)).root.offset(
                         (*orig_fields.offset(i as isize))
                             .db
-                            .offset_from((*orig_fields.offset(i as isize)).root)
+                            .c_offset_from((*orig_fields.offset(i as isize)).root)
                             as ::core::ffi::c_long as isize,
                     );
                 }
@@ -1106,7 +1107,7 @@ fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     *fresh11 = (*new_fields.offset(i as isize)).root.offset(
                         (*orig_fields.offset(i as isize))
                             .catalog
-                            .offset_from((*orig_fields.offset(i as isize)).root)
+                            .c_offset_from((*orig_fields.offset(i as isize)).root)
                             as ::core::ffi::c_long as isize,
                     );
                 }

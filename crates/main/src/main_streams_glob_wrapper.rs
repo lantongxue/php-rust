@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrndup;
@@ -348,10 +349,10 @@ fn php_glob_stream_path_split(
         if php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
             _efree((*pglob).path as *mut ::core::ffi::c_void);
         }
-        if path.offset_from(gpath) as ::core::ffi::c_long > 1 as ::core::ffi::c_long {
+        if path.c_offset_from(gpath) as ::core::ffi::c_long > 1 as ::core::ffi::c_long {
             path = path.offset(-1);
         }
-        (*pglob).path_len = path.offset_from(gpath) as ::core::ffi::c_long as size_t;
+        (*pglob).path_len = path.c_offset_from(gpath) as ::core::ffi::c_long as size_t;
         (*pglob).path = _estrndup(gpath, (*pglob).path_len);
     }
     }

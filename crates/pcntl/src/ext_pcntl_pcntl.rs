@@ -5343,7 +5343,7 @@ extern "C" fn pcntl_signal_handler(
         (*pcntl_globals.as_ptr()).head = psig;
     }
     (*pcntl_globals.as_ptr()).tail = psig;
-    ::core::ptr::write_volatile(
+    php_zend_helpers::c_write_volatile(
         &mut (*pcntl_globals.as_ptr()).pending_signals as *mut bool,
         true_0 != 0,
     );
@@ -5480,7 +5480,7 @@ fn pcntl_signal_dispatch() {
             );
         }
     } else {
-        ::core::ptr::write_volatile(
+        php_zend_helpers::c_write_volatile(
             &mut (*pcntl_globals.as_ptr()).pending_signals as *mut bool,
             false_0 != 0,
         );

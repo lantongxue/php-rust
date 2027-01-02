@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_object_handlers::zend_std_cast_object_tostring;
 use php_zend_core::zend_operators::zend_nan_coerced_to_type_warning;
 use php_zend_core::zend_operators::zend_object_is_true;
@@ -751,7 +752,7 @@ fn msgpack_unserialize_execute(
                             }
                         }
                         2437375716658824155 => {
-                            if (pe.offset_from(p) as ::core::ffi::c_long as size_t)
+                            if (pe.c_offset_from(p) as ::core::ffi::c_long as size_t)
                                 < trail as size_t
                             {
                                 current_block = 13755720822530626890;
@@ -1384,7 +1385,7 @@ fn msgpack_unserialize_execute(
     (*ctx).cs = cs;
     (*ctx).trail = trail;
     (*ctx).top = top;
-    *off = p.offset_from(data as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
+    *off = p.c_offset_from(data as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
         as size_t;
     return ret;
     }

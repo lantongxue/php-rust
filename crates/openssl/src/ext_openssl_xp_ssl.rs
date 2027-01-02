@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -1465,13 +1466,13 @@ fn php_openssl_matches_wildcard_name(
         || !memchr(
                 certname as *const ::core::ffi::c_void,
                 '.' as i32,
-                wildcard.offset_from(certname) as ::core::ffi::c_long as size_t,
+                wildcard.c_offset_from(certname) as ::core::ffi::c_long as size_t,
             )
             .is_null()
     {
         return false;
     }
-    prefix_len = wildcard.offset_from(certname) as ::core::ffi::c_long as size_t;
+    prefix_len = wildcard.c_offset_from(certname) as ::core::ffi::c_long as size_t;
     if php_zend_type_core::value_is_nonzero(prefix_len)
         && strncasecmp(subjectname, certname, prefix_len) != 0 as ::core::ffi::c_int
     {

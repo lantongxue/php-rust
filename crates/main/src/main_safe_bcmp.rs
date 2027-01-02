@@ -15,11 +15,11 @@ pub fn php_safe_bcmp(
 ) -> ::core::ffi::c_int {
     unsafe {
     return crate::main_core::safe_bcmp(
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             &raw const (*a).val as *const ::core::ffi::c_char as *const u8,
             (*a).len,
         ),
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             &raw const (*b).val as *const ::core::ffi::c_char as *const u8,
             (*b).len,
         ),

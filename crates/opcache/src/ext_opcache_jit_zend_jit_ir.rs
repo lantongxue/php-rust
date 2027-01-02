@@ -70,6 +70,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_execute_API::zend_execute_internal;
 use php_zend_core::zend_execute_API::zend_execute_ex;
 use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
@@ -1485,7 +1486,7 @@ pub fn zend_jit_duplicate_exit_point(
     }
 
     (*t).exit_count += 1;
-    ::core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         (*t).exit_info.add(exit_point as usize),
         (*t).exit_info.add(new_exit_point as usize),
         1,
@@ -1499,7 +1500,7 @@ pub fn zend_jit_duplicate_exit_point(
             (*t).stack_map as *mut c_void,
             (*t).stack_map_size as usize * ::core::mem::size_of::<zend_jit_trace_stack>(),
         ) as *mut zend_jit_trace_stack;
-        ::core::ptr::copy_nonoverlapping(
+        php_zend_helpers::c_copy_nonoverlapping(
             (*t)
                 .stack_map
                 .add((*(*t).exit_info.add(new_exit_point as usize)).stack_offset as usize),
@@ -5528,7 +5529,7 @@ pub fn zend_jit_case_start(
         let default_b = *(*(*jit).ssa)
             .cfg
             .map
-            .add(default_opline.offset_from((*(*jit).op_array).opcodes) as usize)
+            .add(default_opline.c_offset_from((*(*jit).op_array).opcodes) as usize)
             as c_int;
         let mut list = IR_UNUSED;
         let mut first = true;
@@ -5558,7 +5559,7 @@ pub fn zend_jit_case_start(
                 let b = *(*(*jit).ssa)
                     .cfg
                     .map
-                    .add(target.offset_from((*(*jit).op_array).opcodes) as usize)
+                    .add(target.c_offset_from((*(*jit).op_array).opcodes) as usize)
                     as c_int;
                 if b == case_b {
                     if !first {
@@ -14661,7 +14662,7 @@ pub fn zend_jit_needs_call_chain(
                 | ZEND_DO_FCALL
                 | ZEND_CALLABLE_CONVERT => {
                     end = opline;
-                    if end.offset_from((*op_array).opcodes)
+                    if end.c_offset_from((*op_array).opcodes)
                         >= ((*(*ssa).cfg.blocks.add(b as usize)).start
                             + (*(*ssa).cfg.blocks.add(b as usize)).len)
                             as isize
@@ -14686,7 +14687,7 @@ pub fn zend_jit_needs_call_chain(
 
         /* end may be null if an opcode like EXIT is part of the argument list. */
         if php_zend_type_core::ptr_is_absent(end.is_null())
-            || end.offset_from((*op_array).opcodes)
+            || end.c_offset_from((*op_array).opcodes)
                 >= ((*(*ssa).cfg.blocks.add(b as usize)).start
                     + (*(*ssa).cfg.blocks.add(b as usize)).len)
                     as isize
@@ -18092,13 +18093,13 @@ pub fn zend_jit_status(ret: *mut zval) {
             stats.as_mut_ptr(),
             c"buffer_size".as_ptr(),
             11,
-            (dasm_end.get() as *const u8).offset_from(dasm_buf.get() as *const u8) as zend_long,
+            (dasm_end.get() as *const u8).c_offset_from(dasm_buf.get() as *const u8) as zend_long,
         );
         add_assoc_long_ex(
             stats.as_mut_ptr(),
             c"buffer_free".as_ptr(),
             11,
-            (dasm_end.get() as *const u8).offset_from(*dasm_ptr.get() as *const u8) as zend_long,
+            (dasm_end.get() as *const u8).c_offset_from(*dasm_ptr.get() as *const u8) as zend_long,
         );
     } else {
         add_assoc_long_ex(stats.as_mut_ptr(), c"buffer_size".as_ptr(), 11, 0);
@@ -18297,7 +18298,7 @@ pub fn skip_valid_arguments(
                         .opline;
                 let ssa_op = if php_zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
                     (*ssa).ops.add(
-                        opline.offset_from((*op_array).opcodes) as usize,
+                        opline.c_offset_from((*op_array).opcodes) as usize,
                     )
                 } else {
                     ::core::ptr::null_mut()
@@ -31992,7 +31993,7 @@ pub fn zend_jit_switch(
             b = *(*ssa)
                 .cfg
                 .map
-                .add(target.offset_from((*op_array).opcodes) as usize)
+                .add(target.c_offset_from((*op_array).opcodes) as usize)
                 as c_int;
             let end = _ir_end(jctx(jit));
             _zend_jit_add_predecessor_ref(jit, b, (*jit).b, end);
@@ -32002,7 +32003,7 @@ pub fn zend_jit_switch(
         let ssa_op: *const zend_ssa_op = if php_zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
             (*ssa)
                 .ops
-                .add(opline.offset_from((*op_array).opcodes) as usize)
+                .add(opline.c_offset_from((*op_array).opcodes) as usize)
         } else {
             ::core::ptr::null()
         };
@@ -32030,7 +32031,7 @@ pub fn zend_jit_switch(
             *(*ssa)
                 .cfg
                 .map
-                .add(default_opline.offset_from((*op_array).opcodes) as usize)
+                .add(default_opline.c_offset_from((*op_array).opcodes) as usize)
                 as c_int
         };
         let mut b: c_int = 0; // set in the foreach loops
@@ -32257,7 +32258,7 @@ pub fn zend_jit_switch(
                                 .cfg
                                 .map
                                 .add(
-                                    target.offset_from((*op_array).opcodes)
+                                    target.c_offset_from((*op_array).opcodes)
                                         as usize,
                                 ) as c_int;
                             _zend_jit_add_predecessor_ref(jit, b, (*jit).b, ref_);
@@ -32496,7 +32497,7 @@ pub fn zend_jit_switch(
                                 .cfg
                                 .map
                                 .add(
-                                    target.offset_from((*op_array).opcodes)
+                                    target.c_offset_from((*op_array).opcodes)
                                         as usize,
                                 ) as c_int;
                             _zend_jit_add_predecessor_ref(jit, b, (*jit).b, ref_);
@@ -32756,7 +32757,7 @@ pub fn zend_jit_switch(
                                 .cfg
                                 .map
                                 .add(
-                                    target.offset_from((*op_array).opcodes)
+                                    target.c_offset_from((*op_array).opcodes)
                                         as usize,
                                 ) as c_int;
                             _zend_jit_add_predecessor_ref(jit, b, (*jit).b, ref_);
@@ -35137,10 +35138,10 @@ pub fn zend_jit_opline_supports_reg(
                     // opline > op_array->opcodes +
                     // ssa->cfg.blocks[ssa->cfg.map[
                     // opline - op_array->opcodes]].start
-                    if opline.offset_from((*op_array).opcodes)
+                    if opline.c_offset_from((*op_array).opcodes)
                         > (*(*ssa).cfg.blocks.add(
                             *(*ssa).cfg.map.add(
-                                opline.offset_from((*op_array).opcodes)
+                                opline.c_offset_from((*op_array).opcodes)
                                     as usize,
                             ) as usize,
                         ))
@@ -38420,7 +38421,7 @@ pub fn zend_jit_trace_copy_ssa_var_info(
     // memcpy(&tssa->var_info[ssa_var],
     // &ssa->var_info[src],
     // sizeof(zend_ssa_var_info))
-    core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         (*ssa).var_info.add(src as usize),
         (*tssa).var_info.add(ssa_var as usize),
         1,
@@ -38830,7 +38831,7 @@ pub fn zend_jit_trace_copy_ssa_var_range(
         // op_array->last is read by offset (the view
         // has no `last` field; OP_ARRAY_LAST_OFFSET).
         let op_idx = (*tssa_opcodes.add(def as usize))
-            .offset_from((*op_array).opcodes);
+            .c_offset_from((*op_array).opcodes);
         debug_assert!(
             op_idx
                 < *((op_array as *const u8).add(OP_ARRAY_LAST_OFFSET)
@@ -38878,7 +38879,7 @@ pub fn zend_jit_trace_copy_ssa_var_range(
                 // tssa->var_info[ssa_var].range =
                 // info->range; (whole struct, padding
                 // included)
-                ::core::ptr::copy_nonoverlapping(
+                php_zend_helpers::c_copy_nonoverlapping(
                     ssa_var_info_range(info) as *const u8,
                     ssa_var_info_range(tssa_info) as *mut u8,
                     ::core::mem::size_of::<zend_ssa_range>(),
@@ -38903,7 +38904,7 @@ pub fn zend_jit_trace_restrict_ssa_var_info(
         // ZEND_ASSERT((tssa_opcodes[def] -
         // op_array->opcodes) < op_array->last);
         let op_idx = (*tssa_opcodes.add(def as usize))
-            .offset_from((*op_array).opcodes);
+            .c_offset_from((*op_array).opcodes);
         debug_assert!(
             op_idx
                 < *((op_array as *const u8).add(OP_ARRAY_LAST_OFFSET)
@@ -38967,7 +38968,7 @@ pub fn zend_jit_trace_restrict_ssa_var_info(
                 // tssa->var_info[ssa_var].range =
                 // info->range; (whole struct, padding
                 // included)
-                ::core::ptr::copy_nonoverlapping(
+                php_zend_helpers::c_copy_nonoverlapping(
                     ssa_var_info_range(info) as *const u8,
                     ssa_var_info_range(tssa_info) as *mut u8,
                     ::core::mem::size_of::<zend_ssa_range>(),
@@ -39676,7 +39677,7 @@ fn build_tssa_copy_var_info(
     src: *const zend_ssa_var_info,
 ) {
     unsafe {
-    ::core::ptr::copy_nonoverlapping(src, dst, 1);
+    php_zend_helpers::c_copy_nonoverlapping(src, dst, 1);
     }
 }
 
@@ -41266,7 +41267,7 @@ pub fn zend_jit_trace_build_tssa(
                             // return_value_info =
                             //   ssa_var_info[ssa_ops[idx].op1_use];
                             // (whole struct, padding included)
-                            ::core::ptr::copy_nonoverlapping(
+                            php_zend_helpers::c_copy_nonoverlapping(
                                 ssa_var_info.offset(
                                     (*ssa_ops.offset(idx as isize)).op1_use
                                         as isize,
@@ -42982,7 +42983,7 @@ pub fn zend_jit_trace_use_var(
         // op_array->opcodes (pointer difference
         // truncated to uint32_t)
         let use_ = (*ssa_opcodes.add(line as usize))
-            .offset_from((*op_array).opcodes) as u32;
+            .c_offset_from((*op_array).opcodes) as u32;
 
         if (*(*ssa).ops.add(line as usize)).op1_use == var {
             if zend_ssa_is_last_use(
@@ -45270,7 +45271,7 @@ pub fn zend_jit_may_skip_comparison(
             if (*ssa_op.sub(1)).op1_def == (*ssa_op).op2_use {
                 ssa_op = ssa_op.sub(1);
                 opline =
-                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                    *ssa_opcodes.add(ssa_op.c_offset_from((*ssa).ops) as usize);
                 prev_opcode = (*opline).opcode;
                 if prev_opcode == ZEND_PRE_INC
                     || prev_opcode == ZEND_PRE_DEC
@@ -45285,7 +45286,7 @@ pub fn zend_jit_may_skip_comparison(
             } else if (*ssa_op.sub(1)).result_def == (*ssa_op).op2_use {
                 ssa_op = ssa_op.sub(1);
                 opline =
-                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                    *ssa_opcodes.add(ssa_op.c_offset_from((*ssa).ops) as usize);
                 prev_opcode = (*opline).opcode;
                 if prev_opcode == ZEND_ADD || prev_opcode == ZEND_SUB {
                     return (ssa_op1_info(op_array, ssa, opline, ssa_op)
@@ -45317,7 +45318,7 @@ pub fn zend_jit_may_skip_comparison(
             if (*ssa_op.sub(1)).op1_def == (*ssa_op).op1_use {
                 ssa_op = ssa_op.sub(1);
                 opline =
-                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                    *ssa_opcodes.add(ssa_op.c_offset_from((*ssa).ops) as usize);
                 prev_opcode = (*opline).opcode;
                 if prev_opcode == ZEND_PRE_INC
                     || prev_opcode == ZEND_PRE_DEC
@@ -45332,7 +45333,7 @@ pub fn zend_jit_may_skip_comparison(
             } else if (*ssa_op.sub(1)).result_def == (*ssa_op).op1_use {
                 ssa_op = ssa_op.sub(1);
                 opline =
-                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                    *ssa_opcodes.add(ssa_op.c_offset_from((*ssa).ops) as usize);
                 prev_opcode = (*opline).opcode;
                 if prev_opcode == ZEND_ADD || prev_opcode == ZEND_SUB {
                     return (ssa_op1_info(op_array, ssa, opline, ssa_op)
@@ -45349,7 +45350,7 @@ pub fn zend_jit_may_skip_comparison(
     } else {
         let mut prev_ssa_op: *const zend_ssa_op = ssa_op.sub(1);
         prev_opcode = (**ssa_opcodes
-            .add(prev_ssa_op.offset_from((*ssa).ops) as usize))
+            .add(prev_ssa_op.c_offset_from((*ssa).ops) as usize))
         .opcode;
 
         if (prev_opcode == ZEND_JMPZ || prev_opcode == ZEND_JMPNZ)
@@ -45359,7 +45360,7 @@ pub fn zend_jit_may_skip_comparison(
         {
             prev_ssa_op = prev_ssa_op.sub(1);
             prev_opcode = (**ssa_opcodes
-                .add(prev_ssa_op.offset_from((*ssa).ops) as usize))
+                .add(prev_ssa_op.c_offset_from((*ssa).ops) as usize))
             .opcode;
         }
 
@@ -45385,7 +45386,7 @@ pub fn zend_jit_may_skip_comparison(
                     // address as base is upstream's
                     // (see header).
                     let prev_idx =
-                        prev_ssa_op.offset_from((*ssa).ops) as usize;
+                        prev_ssa_op.c_offset_from((*ssa).ops) as usize;
                     if (opline as *const u8).add(
                         (*opline).op1.constant as i32 as isize as usize,
                     ) != (ssa_opcodes.add(prev_idx) as *const u8).add(
@@ -45404,7 +45405,7 @@ pub fn zend_jit_may_skip_comparison(
                     // ssa->ops]->op2); slot-address
                     // base as upstream (see header).
                     let prev_idx =
-                        prev_ssa_op.offset_from((*ssa).ops) as usize;
+                        prev_ssa_op.c_offset_from((*ssa).ops) as usize;
                     if (opline as *const u8).add(
                         (*opline).op2.constant as i32 as isize as usize,
                     ) != (ssa_opcodes.add(prev_idx) as *const u8).add(
@@ -49243,14 +49244,14 @@ pub fn zend_jit_trace(
                                 } else if php_zend_type_core::ptr_is_present((*op_array_ssa).ops.is_null())
                                     && php_zend_type_core::ptr_is_present((*op_array_ssa).vars.is_null())
                                     && (*(*op_array_ssa).ops.add(
-                                        opline.offset_from((*op_array).opcodes)
+                                        opline.c_offset_from((*op_array).opcodes)
                                             as usize,
                                     ))
                                     .op1_use
                                         >= 0
                                     && (*(*op_array_ssa).vars.add(
                                         (*(*op_array_ssa).ops.add(
-                                            opline.offset_from((*op_array).opcodes)
+                                            opline.c_offset_from((*op_array).opcodes)
                                                 as usize,
                                         ))
                                         .op1_use as usize,
@@ -49262,7 +49263,7 @@ pub fn zend_jit_trace(
                                         (*(*op_array_ssa).vars.add(
                                             (*(*op_array_ssa).ops.add(
                                                 opline
-                                                    .offset_from((*op_array).opcodes)
+                                                    .c_offset_from((*op_array).opcodes)
                                                     as usize,
                                             ))
                                             .op1_use as usize,
@@ -49499,14 +49500,14 @@ pub fn zend_jit_trace(
                                 } else if php_zend_type_core::ptr_is_present((*op_array_ssa).ops.is_null())
                                     && php_zend_type_core::ptr_is_present((*op_array_ssa).vars.is_null())
                                     && (*(*op_array_ssa).ops.add(
-                                        opline.offset_from((*op_array).opcodes)
+                                        opline.c_offset_from((*op_array).opcodes)
                                             as usize,
                                     ))
                                     .op1_use
                                         >= 0
                                     && (*(*op_array_ssa).vars.add(
                                         (*(*op_array_ssa).ops.add(
-                                            opline.offset_from((*op_array).opcodes)
+                                            opline.c_offset_from((*op_array).opcodes)
                                                 as usize,
                                         ))
                                         .op1_use as usize,
@@ -49518,7 +49519,7 @@ pub fn zend_jit_trace(
                                         (*(*op_array_ssa).vars.add(
                                             (*(*op_array_ssa).ops.add(
                                                 opline
-                                                    .offset_from((*op_array).opcodes)
+                                                    .c_offset_from((*op_array).opcodes)
                                                     as usize,
                                             ))
                                             .op1_use as usize,
@@ -49791,14 +49792,14 @@ pub fn zend_jit_trace(
                                 } else if php_zend_type_core::ptr_is_present((*op_array_ssa).ops.is_null())
                                     && php_zend_type_core::ptr_is_present((*op_array_ssa).vars.is_null())
                                     && (*(*op_array_ssa).ops.add(
-                                        opline.offset_from((*op_array).opcodes)
+                                        opline.c_offset_from((*op_array).opcodes)
                                             as usize,
                                     ))
                                     .op1_use
                                         >= 0
                                     && (*(*op_array_ssa).vars.add(
                                         (*(*op_array_ssa).ops.add(
-                                            opline.offset_from((*op_array).opcodes)
+                                            opline.c_offset_from((*op_array).opcodes)
                                                 as usize,
                                         ))
                                         .op1_use as usize,
@@ -49810,7 +49811,7 @@ pub fn zend_jit_trace(
                                         (*(*op_array_ssa).vars.add(
                                             (*(*op_array_ssa).ops.add(
                                                 opline
-                                                    .offset_from((*op_array).opcodes)
+                                                    .c_offset_from((*op_array).opcodes)
                                                     as usize,
                                             ))
                                             .op1_use as usize,
@@ -50648,7 +50649,7 @@ pub fn zend_jit_trace(
                 opline,
                 if php_zend_type_core::ptr_is_present((*op_array_ssa).cfg.map.is_null()) {
                     *(*op_array_ssa).cfg.map.add(
-                        opline.offset_from((*op_array).opcodes)
+                        opline.c_offset_from((*op_array).opcodes)
                             as usize,
                     )
                 } else {
@@ -52917,14 +52918,14 @@ pub fn zend_jit_trace(
                 } else if php_zend_type_core::ptr_is_present((*op_array_ssa).ops.is_null())
                     && php_zend_type_core::ptr_is_present((*op_array_ssa).vars.is_null())
                     && (*(*op_array_ssa).ops.add(
-                        opline.offset_from((*op_array).opcodes)
+                        opline.c_offset_from((*op_array).opcodes)
                             as usize,
                     ))
                     .op1_use
                         >= 0
                     && (*(*op_array_ssa).vars.add(
                         (*(*op_array_ssa).ops.add(
-                            opline.offset_from(
+                            opline.c_offset_from(
                                 (*op_array).opcodes,
                             ) as usize,
                         ))
@@ -52942,7 +52943,7 @@ pub fn zend_jit_trace(
                     on_this = (*(*op_array).opcodes.add(
                         (*(*op_array_ssa).vars.add(
                             (*(*op_array_ssa).ops.add(
-                                opline.offset_from(
+                                opline.c_offset_from(
                                     (*op_array).opcodes,
                                 ) as usize,
                             ))
@@ -53717,7 +53718,7 @@ pub fn zend_jit_trace(
                                 && (*(*op_array_ssa)
                                     .ops
                                     .add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array)
                                                 .opcodes,
                                         )
@@ -53732,7 +53733,7 @@ pub fn zend_jit_trace(
                                             .ops
                                             .add(
                                                 opline
-                                                    .offset_from(
+                                                    .c_offset_from(
                                                         (*op_array)
                                                             .opcodes,
                                                     )
@@ -53753,7 +53754,7 @@ pub fn zend_jit_trace(
                                                 (*(*op_array_ssa)
                                                     .ops
                                                     .add(
-                                                        opline.offset_from(
+                                                        opline.c_offset_from(
                                                             (*op_array)
                                                                 .opcodes,
                                                         )
@@ -53789,7 +53790,7 @@ pub fn zend_jit_trace(
                                     .cfg
                                     .map
                                     .add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array)
                                                 .opcodes,
                                         )
@@ -53862,7 +53863,7 @@ pub fn zend_jit_trace(
                                     .cfg
                                     .map
                                     .add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array)
                                                 .opcodes,
                                         )
@@ -53917,7 +53918,7 @@ pub fn zend_jit_trace(
                                     .cfg
                                     .map
                                     .add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array)
                                                 .opcodes,
                                         )
@@ -54392,7 +54393,7 @@ pub fn zend_jit_trace(
                                             .var;
                                     let mut op_num =
                                         opline
-                                            .offset_from(
+                                            .c_offset_from(
                                                 (*op_array)
                                                     .opcodes,
                                             )
@@ -54454,7 +54455,7 @@ pub fn zend_jit_trace(
                                                     trace_rec_opline(
                                                         q,
                                                     )
-                                                    .offset_from(
+                                                    .c_offset_from(
                                                         (*op_array)
                                                             .opcodes,
                                                     )
@@ -56660,7 +56661,7 @@ pub fn zend_jit_trace(
                             && zend_jit_trace_must_store_type(
                                 op_array,
                                 op_array_ssa,
-                                opline.offset_from(
+                                opline.c_offset_from(
                                     (*op_array).opcodes,
                                 ) as u32,
                                 i,
@@ -58285,7 +58286,7 @@ pub fn zend_jit_dump_trace(
                 stderr,
                 c"%04d%*c".as_ptr(),
                 // (int)(opline - op_array->opcodes)
-                opline.offset_from((*op_array).opcodes) as c_int,
+                opline.c_offset_from((*op_array).opcodes) as c_int,
                 level as c_int,
                 b' ' as c_int,
             );
@@ -58477,7 +58478,7 @@ pub fn zend_jit_dump_trace(
                 fprintf(
                     stderr,
                     c"%04d%*c;".as_ptr(),
-                    opline.offset_from((*op_array).opcodes) as c_int,
+                    opline.c_offset_from((*op_array).opcodes) as c_int,
                     level as c_int,
                     b' ' as c_int,
                 );
@@ -63023,7 +63024,7 @@ pub fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_opline: *
             // offset, non-negative here)
             (*(*ssa).cfg.blocks.add(
                 *(*ssa).cfg.map.add(
-                    rt_opline.offset_from((*op_array).opcodes)
+                    rt_opline.c_offset_from((*op_array).opcodes)
                         as usize,
                 ) as usize,
             ))
@@ -64548,7 +64549,7 @@ pub fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_opline: *
                                 // (shadow, as upstream)
                                 let ssa_op: *mut zend_ssa_op =
                                     (*ssa).ops.add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array).opcodes,
                                         ) as usize,
                                     );
@@ -64684,7 +64685,7 @@ pub fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_opline: *
                                 // (shadow, as upstream)
                                 let ssa_op: *mut zend_ssa_op =
                                     (*ssa).ops.add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array).opcodes,
                                         ) as usize,
                                     );
@@ -64841,7 +64842,7 @@ pub fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_opline: *
                                 // (shadow, as upstream)
                                 let ssa_op: *mut zend_ssa_op =
                                     (*ssa).ops.add(
-                                        opline.offset_from(
+                                        opline.c_offset_from(
                                             (*op_array).opcodes,
                                         ) as usize,
                                     );
@@ -66281,7 +66282,7 @@ pub fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_opline: *
                                     // the outer ssa_op, same value)
                                     let ssa_op_shadow =
                                         (*ssa).ops.add(
-                                            opline.offset_from(
+                                            opline.c_offset_from(
                                                 (*op_array).opcodes,
                                             ) as usize,
                                         );

@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -326,7 +327,7 @@ fn mb_uuencode_to_wchar(
     let mut limit: *mut uint32_t = buf.offset(bufsize as isize);
     let mut _state: ::core::ffi::c_uint = *state & 0xff as ::core::ffi::c_uint;
     let mut size: ::core::ffi::c_uint = *state >> 8 as ::core::ffi::c_int;
-    while p < e && limit.offset_from(out) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
+    while p < e && limit.c_offset_from(out) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
         let fresh17 = p;
         p = p.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh17;
@@ -337,7 +338,7 @@ fn mb_uuencode_to_wchar(
         match _state {
             0 => {
                 if c as ::core::ffi::c_int == 'b' as i32 {
-                    if e.offset_from(p) as ::core::ffi::c_long >= 5 as ::core::ffi::c_long
+                    if e.c_offset_from(p) as ::core::ffi::c_long >= 5 as ::core::ffi::c_long
                         && memcmp(
                             p as *const ::core::ffi::c_void,
                             (*uuenc_begin_text).offset(1 as ::core::ffi::c_int as isize)
@@ -361,7 +362,7 @@ fn mb_uuencode_to_wchar(
                 _state = uudec_state_a as ::core::ffi::c_int as ::core::ffi::c_uint;
             }
             4 => {
-                if (e.offset_from(p) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long {
+                if (e.c_offset_from(p) as ::core::ffi::c_long) < 4 as ::core::ffi::c_long {
                     p = e;
                 } else {
                     a = (c as ::core::ffi::c_int - ' ' as i32 & 0o77 as ::core::ffi::c_int)
@@ -416,9 +417,9 @@ fn mb_uuencode_to_wchar(
         }
     }
     *state = size << 8 as ::core::ffi::c_int | _state;
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn uuencode_six_bits(mut bits: ::core::ffi::c_uint) -> ::core::ffi::c_uchar {

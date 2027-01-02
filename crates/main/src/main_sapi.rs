@@ -182,7 +182,7 @@ pub extern "C" fn php_ini_builder_prepend(
     if php_zend_type_core::value_is_positive((*b).length) {
         std::ptr::copy((*b).value, (*b).value.add(length), (*b).length);
     }
-    std::ptr::copy_nonoverlapping(src, (*b).value, length);
+    php_zend_helpers::c_copy_nonoverlapping(src, (*b).value, length);
     (*b).length += length;
     }
 }
@@ -196,11 +196,11 @@ pub extern "C" fn php_ini_builder_unquoted(
 ) {
     unsafe {
     php_ini_builder_realloc(b, name_length + 1 + value_length + 1);
-    std::ptr::copy_nonoverlapping(name, (*b).value.add((*b).length), name_length);
+    php_zend_helpers::c_copy_nonoverlapping(name, (*b).value.add((*b).length), name_length);
     (*b).length += name_length;
     *(*b).value.add((*b).length) = b'=' as c_char;
     (*b).length += 1;
-    std::ptr::copy_nonoverlapping(value, (*b).value.add((*b).length), value_length);
+    php_zend_helpers::c_copy_nonoverlapping(value, (*b).value.add((*b).length), value_length);
     (*b).length += value_length;
     *(*b).value.add((*b).length) = b'\n' as c_char;
     (*b).length += 1;
@@ -216,13 +216,13 @@ pub fn php_ini_builder_quoted(
 ) {
     unsafe {
     php_ini_builder_realloc(b, name_length + 2 + value_length + 2);
-    std::ptr::copy_nonoverlapping(name, (*b).value.add((*b).length), name_length);
+    php_zend_helpers::c_copy_nonoverlapping(name, (*b).value.add((*b).length), name_length);
     (*b).length += name_length;
     *(*b).value.add((*b).length) = b'=' as c_char;
     (*b).length += 1;
     *(*b).value.add((*b).length) = b'"' as c_char;
     (*b).length += 1;
-    std::ptr::copy_nonoverlapping(value, (*b).value.add((*b).length), value_length);
+    php_zend_helpers::c_copy_nonoverlapping(value, (*b).value.add((*b).length), value_length);
     (*b).length += value_length;
     *(*b).value.add((*b).length) = b'"' as c_char;
     (*b).length += 1;
@@ -248,7 +248,7 @@ pub extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_
             );
         } else {
             php_ini_builder_realloc(b, len + 1);
-            std::ptr::copy_nonoverlapping(arg, (*b).value.add((*b).length), len);
+            php_zend_helpers::c_copy_nonoverlapping(arg, (*b).value.add((*b).length), len);
             (*b).length += len;
             *(*b).value.add((*b).length) = b'\n' as c_char;
             (*b).length += 1;

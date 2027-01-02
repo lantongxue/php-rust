@@ -1452,12 +1452,12 @@ fn mysqlnd_mysqlnd_pfc_decode_pub(
         let input = if php_zend_type_core::value_is_zero(input_len) {
             &[]
         } else {
-            ::core::slice::from_raw_parts(compressed_data, input_len)
+            php_zend_helpers::c_slice(compressed_data, input_len)
         };
         let output = if php_zend_type_core::value_is_zero(output_len) {
             &mut []
         } else {
-            ::core::slice::from_raw_parts_mut(
+            php_zend_helpers::c_slice_mut(
                 uncompressed_data.cast::<::core::mem::MaybeUninit<u8>>(),
                 output_len,
             )

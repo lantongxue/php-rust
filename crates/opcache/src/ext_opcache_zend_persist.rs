@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_alloc::_efree;
@@ -2164,13 +2165,13 @@ fn zend_persist_op_array_ex(
             (*opline).op1.constant = ((*op_array).literals.offset(
                 (((*op_array)
                     .opcodes
-                    .offset(opline.offset_from(new_opcodes) as ::core::ffi::c_long as isize)
+                    .offset(opline.c_offset_from(new_opcodes) as ::core::ffi::c_long as isize)
                     as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.constant as int32_t as isize)
                     as *mut zval)
-                    .offset_from(orig_literals) as ::core::ffi::c_long as isize,
+                    .c_offset_from(orig_literals) as ::core::ffi::c_long as isize,
             ) as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
             if (*opline).opcode as ::core::ffi::c_int == ZEND_SEND_VAL
                 || (*opline).opcode as ::core::ffi::c_int == ZEND_SEND_VAL_EX
@@ -2183,13 +2184,13 @@ fn zend_persist_op_array_ex(
             (*opline).op2.constant = ((*op_array).literals.offset(
                 (((*op_array)
                     .opcodes
-                    .offset(opline.offset_from(new_opcodes) as ::core::ffi::c_long as isize)
+                    .offset(opline.c_offset_from(new_opcodes) as ::core::ffi::c_long as isize)
                     as *mut ::core::ffi::c_char)
                     .offset((*opline).op2.constant as int32_t as isize)
                     as *mut zval)
-                    .offset_from(orig_literals) as ::core::ffi::c_long as isize,
+                    .c_offset_from(orig_literals) as ::core::ffi::c_long as isize,
             ) as *mut ::core::ffi::c_char)
-                .offset_from(opline as *mut ::core::ffi::c_char)
+                .c_offset_from(opline as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as uint32_t;
         }
         if (*opline).opcode as ::core::ffi::c_int == ZEND_OP_DATA

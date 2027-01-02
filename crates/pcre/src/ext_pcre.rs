@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_API::zend_flf_parse_arg_str_slow;
 use php_zend_core::zend_alloc::_femalloc;
 // Opaque C types (round 14): c2rust emitted these as extern
@@ -1714,7 +1715,7 @@ fn calculate_unit_length(
                 break;
             }
         }
-        unit_len = end.offset_from(start) as ::core::ffi::c_long as size_t;
+        unit_len = end.c_offset_from(start) as ::core::ffi::c_long as size_t;
     } else {
         unit_len = 1 as size_t;
     }
@@ -1883,7 +1884,7 @@ pub extern "C" fn pcre_get_compiled_regex_cache_ex(
         pcre_handle_exec_error(PCRE2_ERROR_INTERNAL);
         return ::core::ptr::null_mut::<pcre_cache_entry>();
     }
-    pattern_len = pp.offset_from(p) as ::core::ffi::c_long as size_t;
+    pattern_len = pp.c_offset_from(p) as ::core::ffi::c_long as size_t;
     pattern = _estrndup(p, pattern_len);
     pp = pp.offset(1);
     while pp < end_p as *mut ::core::ffi::c_char {
@@ -3982,7 +3983,7 @@ pub extern "C" fn php_pcre_replace_impl(
                             }
                         }
                     }
-                    if php_zend_type_core::value_is_positive(match_0.offset_from(piece) as ::core::ffi::c_long)
+                    if php_zend_type_core::value_is_positive(match_0.c_offset_from(piece) as ::core::ffi::c_long)
                     {
                         memcpy(
                             (&raw mut (*result).val as *mut ::core::ffi::c_char)
@@ -3990,9 +3991,9 @@ pub extern "C" fn php_pcre_replace_impl(
                                 as *mut ::core::ffi::c_char
                                 as *mut ::core::ffi::c_void,
                             piece as *const ::core::ffi::c_void,
-                            match_0.offset_from(piece) as ::core::ffi::c_long as size_t,
+                            match_0.c_offset_from(piece) as ::core::ffi::c_long as size_t,
                         );
-                        result_len = result_len.wrapping_add(match_0.offset_from(piece)
+                        result_len = result_len.wrapping_add(match_0.c_offset_from(piece)
                             as ::core::ffi::c_long
                             as size_t);
                     }
@@ -4060,7 +4061,7 @@ pub extern "C" fn php_pcre_replace_impl(
                         }
                         *walkbuf = '\0' as i32 as ::core::ffi::c_char;
                         result_len = result_len.wrapping_add(
-                            walkbuf.offset_from(
+                            walkbuf.c_offset_from(
                                 (&raw mut (*result).val as *mut ::core::ffi::c_char)
                                     .offset(result_len as isize),
                             ) as ::core::ffi::c_long as size_t,
@@ -4374,16 +4375,16 @@ fn php_pcre_replace_func_impl(
                             }
                         }
                     }
-                    if php_zend_type_core::value_is_positive(match_0.offset_from(piece) as ::core::ffi::c_long)
+                    if php_zend_type_core::value_is_positive(match_0.c_offset_from(piece) as ::core::ffi::c_long)
                     {
                         memcpy(
                             (&raw mut (*result).val as *mut ::core::ffi::c_char)
                                 .offset(result_len as isize)
                                 as *mut ::core::ffi::c_void,
                             piece as *const ::core::ffi::c_void,
-                            match_0.offset_from(piece) as ::core::ffi::c_long as size_t,
+                            match_0.c_offset_from(piece) as ::core::ffi::c_long as size_t,
                         );
-                        result_len = result_len.wrapping_add(match_0.offset_from(piece)
+                        result_len = result_len.wrapping_add(match_0.c_offset_from(piece)
                             as ::core::ffi::c_long
                             as size_t);
                     }
@@ -6925,7 +6926,7 @@ pub fn zif_preg_quote(
             .offset(0 as ::core::ffi::c_int as isize);
     }
     extra_len = crate::pcre_core::quote_extra_len(
-        ::core::slice::from_raw_parts(in_str as *const u8, (*str).len),
+        php_zend_helpers::c_slice(in_str as *const u8, (*str).len),
         delim_char as u8,
     );
     if php_zend_type_core::value_is_zero(extra_len) {
@@ -6948,9 +6949,9 @@ pub fn zif_preg_quote(
     ) as *mut zend_string;
     q = &raw mut (*out_str).val as *mut ::core::ffi::c_char;
     q = q.offset(crate::pcre_core::write_quoted(
-        ::core::slice::from_raw_parts(in_str as *const u8, (*str).len),
+        php_zend_helpers::c_slice(in_str as *const u8, (*str).len),
         delim_char as u8,
-        ::core::slice::from_raw_parts_mut(q as *mut u8, (*out_str).len),
+        php_zend_helpers::c_slice_mut(q as *mut u8, (*out_str).len),
     ) as isize);
     *q = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_3: *mut zval = return_value;

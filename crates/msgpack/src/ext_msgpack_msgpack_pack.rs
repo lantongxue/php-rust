@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -520,7 +521,7 @@ fn msgpack_var_add(
                 ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
             )
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(p) as ::core::ffi::c_long as uint32_t;
+            .c_offset_from(p) as ::core::ffi::c_long as uint32_t;
     } else if zval_get_type(var_noref) as ::core::ffi::c_int == IS_ARRAY {
         p = zend_print_long_to_buf(
             (&raw mut id as *mut ::core::ffi::c_char)
@@ -535,7 +536,7 @@ fn msgpack_var_add(
                 ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
             )
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(p) as ::core::ffi::c_long as uint32_t;
+            .c_offset_from(p) as ::core::ffi::c_long as uint32_t;
     } else {
         return 0 as ::core::ffi::c_int
     }

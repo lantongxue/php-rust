@@ -5116,12 +5116,12 @@ fn ir_set_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref, reg: i8)
                 as *mut crate::ext_opcache_jit_ir_strtab::ir_strtab;
         crate::ext_opcache_jit_ir_strtab::ir_strtab_init((*ctx).fused_regs, 8, 128);
     }
-    core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &root as *const ir_ref as *const u8,
         key.as_mut_ptr(),
         core::mem::size_of::<ir_ref>(),
     );
-    core::ptr::copy_nonoverlapping(
+    php_zend_helpers::c_copy_nonoverlapping(
         &ref_and_op as *const ir_ref as *const u8,
         key.as_mut_ptr().add(4),
         core::mem::size_of::<ir_ref>(),

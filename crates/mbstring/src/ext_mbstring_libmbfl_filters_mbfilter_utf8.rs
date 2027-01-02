@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_unicode2sjis_emoji_docomo;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_unicode2sjis_emoji_kddi_sjis;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_unicode2sjis_emoji_sb;
@@ -1264,7 +1265,7 @@ fn mb_utf8_to_wchar(
                 *fresh18 = MBFL_BAD_INPUT as uint32_t;
             }
         } else if c as ::core::ffi::c_int <= 0xef as ::core::ffi::c_int {
-            if e.offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long {
+            if e.c_offset_from(p) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long {
                 let fresh19 = p;
                 p = p.offset(1);
                 let mut c2_0: ::core::ffi::c_uchar = *fresh19;
@@ -1323,7 +1324,7 @@ fn mb_utf8_to_wchar(
                 }
             }
         } else if c as ::core::ffi::c_int <= 0xf4 as ::core::ffi::c_int {
-            if e.offset_from(p) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
+            if e.c_offset_from(p) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
                 let fresh25 = p;
                 p = p.offset(1);
                 let mut c2_1: ::core::ffi::c_uchar = *fresh25;
@@ -1400,9 +1401,9 @@ fn mb_utf8_to_wchar(
             *fresh33 = MBFL_BAD_INPUT as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_wchar_to_utf8(
@@ -1561,7 +1562,7 @@ fn mb_cut_utf8(
     if _end >= end {
         return zend_string_init_fast(
             start as *mut ::core::ffi::c_char,
-            end.offset_from(start) as ::core::ffi::c_long as size_t,
+            end.c_offset_from(start) as ::core::ffi::c_long as size_t,
         ) as *mut zend_string;
     }
     while _end > start
@@ -1571,7 +1572,7 @@ fn mb_cut_utf8(
     }
     return zend_string_init_fast(
         start as *mut ::core::ffi::c_char,
-        _end.offset_from(start) as ::core::ffi::c_long as size_t,
+        _end.c_offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
     }
 }
@@ -2020,7 +2021,7 @@ fn mb_mobile_utf8_to_wchar(
             } else if c as ::core::ffi::c_int >= 0xe0 as ::core::ffi::c_int
                 && c as ::core::ffi::c_int <= 0xef as ::core::ffi::c_int
             {
-                if (e.offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+                if (e.c_offset_from(p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                     let fresh41 = out;
                     out = out.offset(1);
                     *fresh41 = MBFL_BAD_INPUT as uint32_t;
@@ -2080,7 +2081,7 @@ fn mb_mobile_utf8_to_wchar(
             } else if c as ::core::ffi::c_int >= 0xf0 as ::core::ffi::c_int
                 && c as ::core::ffi::c_int <= 0xf4 as ::core::ffi::c_int
             {
-                if (e.offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
+                if (e.c_offset_from(p) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
                     let fresh46 = out;
                     out = out.offset(1);
                     *fresh46 = MBFL_BAD_INPUT as uint32_t;
@@ -2178,9 +2179,9 @@ fn mb_mobile_utf8_to_wchar(
             *fresh55 = s as uint32_t;
         }
     }
-    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_len = e.c_offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
-    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    return out.c_offset_from(buf) as ::core::ffi::c_long as size_t;
     }
 }
 fn mb_utf8_docomo_to_wchar(

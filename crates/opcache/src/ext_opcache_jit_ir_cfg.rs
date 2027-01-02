@@ -677,7 +677,7 @@ fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
         while b <= bb_count {
             if php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE) {
                 if dst_bb != bb {
-                    ::core::ptr::copy_nonoverlapping(bb, dst_bb, 1);
+                    php_zend_helpers::c_copy_nonoverlapping(bb, dst_bb, 1);
                     *(*ctx).cfg_map.offset((*dst_bb).start as isize) = n;
                     *(*ctx).cfg_map.offset((*dst_bb).end as isize) = n;
                 }
