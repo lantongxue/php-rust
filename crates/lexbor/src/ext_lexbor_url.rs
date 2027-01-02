@@ -17,58 +17,58 @@ use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_check_size;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append_one;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append_lowercase;
 use crate::ext_lexbor_encoding_decode::lxb_encoding_decode_valid_utf_8_single_reverse;
-extern "C" {
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
-    fn lxb_unicode_idna_destroy(
+unsafe extern "C" {
+    safe fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    safe fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
+    safe fn lxb_unicode_idna_destroy(
         idna: *mut lxb_unicode_idna_t,
         self_destroy: bool,
     ) -> *mut lxb_unicode_idna_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lexbor_plog_destroy(
+    safe fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    safe fn lexbor_plog_destroy(
         plog: *mut lexbor_plog_t,
         self_destroy: bool,
     ) -> *mut lexbor_plog_t;
-    fn lxb_encoding_decode_valid_utf_8_single(
+    safe fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lexbor_str_realloc(
+    safe fn lexbor_str_realloc(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         new_size: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_str_init(
+    safe fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
+    safe fn lexbor_str_destroy(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         destroy_obj: bool,
     ) -> *mut lexbor_str_t;
-    fn lexbor_str_data_ncasecmp(
+    safe fn lexbor_str_data_ncasecmp(
         first: *const lxb_char_t,
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
-    fn lexbor_str_append(
+    safe fn lexbor_str_append(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_mraw_free(
+    safe fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
+    safe fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lxb_unicode_idna_to_unicode(
+    safe fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    safe fn lxb_unicode_idna_to_unicode(
         idna: *mut lxb_unicode_idna_t,
         data: *const lxb_char_t,
         length: size_t,
@@ -76,7 +76,7 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
         flags: lxb_unicode_idna_flag_t,
     ) -> lxb_status_t;
-    fn lxb_unicode_idna_to_ascii(
+    safe fn lxb_unicode_idna_to_ascii(
         idna: *mut lxb_unicode_idna_t,
         data: *const lxb_char_t,
         length: size_t,
@@ -84,13 +84,13 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
         flags: lxb_unicode_idna_flag_t,
     ) -> lxb_status_t;
-    fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t;
-    fn lxb_encoding_encode_iso_2022_jp_eof_single(
+    safe fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t;
+    safe fn lxb_encoding_encode_iso_2022_jp_eof_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
     ) -> int8_t;
-    fn lexbor_mraw_alloc(
+    safe fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;

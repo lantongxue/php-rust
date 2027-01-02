@@ -1,16 +1,16 @@
 use crate::ext_lexbor_encoding_res::lxb_encoding_res_shs_entities;
 use php_zend_helpers::sys::{memcpy, memset};
-extern "C" {
-    fn lxb_encoding_encode_iso_2022_jp_eof(
+unsafe extern "C" {
+    safe fn lxb_encoding_encode_iso_2022_jp_eof(
         ctx: *mut lxb_encoding_encode_t,
     ) -> lxb_status_t;
-    fn lexbor_shs_entry_get_lower_static(
+    safe fn lexbor_shs_entry_get_lower_static(
         root: *const lexbor_shs_entry_t,
         key: *const lxb_char_t,
         key_len: size_t,
     ) -> *const lexbor_shs_entry_t;
     static lxb_encoding_res_map: [lxb_encoding_data_t; 43];
-    fn lxb_encoding_encode_iso_2022_jp_eof_single(
+    safe fn lxb_encoding_encode_iso_2022_jp_eof_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,

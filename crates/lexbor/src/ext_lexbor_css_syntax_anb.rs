@@ -22,7 +22,7 @@ use php_zend_helpers::sys::{memset};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_data_to_long;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
-extern "C" {
+unsafe extern "C" {
 
 
 

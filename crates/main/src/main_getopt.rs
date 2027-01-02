@@ -16,7 +16,7 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 // for the pointer-only uses in this translation).
 pub type _IO_marker = php_zend_layout::IoMarker;
 
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;

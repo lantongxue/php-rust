@@ -18,7 +18,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct _xmlTextReader {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn xmlFreeTextReader(reader: xmlTextReaderPtr);
     fn xmlTextReaderRead(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;
     fn xmlTextReaderNodeType(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;

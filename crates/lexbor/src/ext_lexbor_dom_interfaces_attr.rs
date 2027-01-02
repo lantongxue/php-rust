@@ -17,7 +17,7 @@ use php_zend_helpers::sys::{memchr, memcpy};
 use crate::ext_lexbor_ns::lxb_ns_append;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

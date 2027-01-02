@@ -120,72 +120,72 @@ use crate::ext_lexbor_css_value::lxb_css_value_integer_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_length_type_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_percentage_type_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_angle_sr;
-extern "C" {
-    fn lexbor_shs_entry_get_lower_static(
+unsafe extern "C" {
+    safe fn lexbor_shs_entry_get_lower_static(
         root: *const lexbor_shs_entry_t,
         key: *const lxb_char_t,
         key_len: size_t,
     ) -> *const lexbor_shs_entry_t;
-    fn lexbor_str_init(
+    safe fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
+    safe fn lexbor_str_destroy(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         destroy_obj: bool,
     ) -> *mut lexbor_str_t;
-    fn lexbor_str_append(
+    safe fn lexbor_str_append(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_mraw_free(
+    safe fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
+    safe fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_value_number_type_sr(
+    safe fn lxb_css_value_number_type_sr(
         num: *const lxb_css_value_number_type_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_number_percentage_sr(
+    safe fn lxb_css_value_number_percentage_sr(
         np: *const lxb_css_value_number_percentage_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_number_length_sr(
+    safe fn lxb_css_value_number_length_sr(
         nl: *const lxb_css_value_number_length_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_number_length_percentage_type_sr(
+    safe fn lxb_css_value_number_length_percentage_type_sr(
         nlp: *const lxb_css_value_number_length_percentage_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_length_percentage_type_sr(
+    safe fn lxb_css_value_length_percentage_type_sr(
         lpt: *const lxb_css_value_length_percentage_type_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_length_percentage_sr(
+    safe fn lxb_css_value_length_percentage_sr(
         lp: *const lxb_css_value_length_percentage_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_integer_type_sr(
+    safe fn lxb_css_value_integer_type_sr(
         num: *const lxb_css_value_integer_type_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
-    fn lxb_css_value_color_serialize(
+    safe fn lxb_css_value_color_serialize(
         color: *const lxb_css_value_color_t,
         cb: lexbor_serialize_cb_f,
         ctx: *mut ::core::ffi::c_void,

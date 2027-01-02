@@ -13,19 +13,19 @@ use crate::ext_lexbor_css_log::lxb_css_log_format;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_colon;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_important;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_declaration_ws_end;
-extern "C" {
-    fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
-    fn lxb_css_syntax_token(
+unsafe extern "C" {
+    safe fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
+    safe fn lxb_css_syntax_token(
         tkz: *mut lxb_css_syntax_tokenizer_t,
     ) -> *mut lxb_css_syntax_token_t;
-    fn lxb_css_syntax_stack_expand(
+    safe fn lxb_css_syntax_stack_expand(
         parser: *mut lxb_css_parser_t,
         count: size_t,
     ) -> lxb_status_t;
 
 
 
-    fn lxb_css_parser_types_push(
+    safe fn lxb_css_parser_types_push(
         parser: *mut lxb_css_parser_t,
         type_0: lxb_css_syntax_token_type_t,
     ) -> lxb_status_t;

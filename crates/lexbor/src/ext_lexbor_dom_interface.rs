@@ -7,62 +7,62 @@
     unused_mut
 )]
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-extern "C" {
-    fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
-    fn lxb_dom_text_interface_clone(
+unsafe extern "C" {
+    safe fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
+    safe fn lxb_dom_text_interface_clone(
         document: *mut lxb_dom_document_t,
         text: *const lxb_dom_text_t,
     ) -> *mut lxb_dom_text_t;
-    fn lxb_dom_processing_instruction_interface_destroy(
+    safe fn lxb_dom_processing_instruction_interface_destroy(
         processing_instruction: *mut lxb_dom_processing_instruction_t,
     ) -> *mut lxb_dom_processing_instruction_t;
-    fn lxb_dom_processing_instruction_interface_clone(
+    safe fn lxb_dom_processing_instruction_interface_clone(
         document: *mut lxb_dom_document_t,
         processing_instruction: *const lxb_dom_processing_instruction_t,
     ) -> *mut lxb_dom_processing_instruction_t;
-    fn lxb_dom_node_interface_clone(
+    safe fn lxb_dom_node_interface_clone(
         document: *mut lxb_dom_document_t,
         node: *const lxb_dom_node_t,
         is_attr: bool,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_element_interface_destroy(
+    safe fn lxb_dom_element_interface_destroy(
         element: *mut lxb_dom_element_t,
     ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_interface_create(
+    safe fn lxb_dom_element_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_document_type_interface_destroy(
+    safe fn lxb_dom_document_type_interface_destroy(
         document_type: *mut lxb_dom_document_type_t,
     ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_type_interface_clone(
+    safe fn lxb_dom_document_type_interface_clone(
         document: *mut lxb_dom_document_t,
         dtype: *const lxb_dom_document_type_t,
     ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_interface_destroy(
+    safe fn lxb_dom_document_interface_destroy(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_interface_clone(
+    safe fn lxb_dom_document_interface_clone(
         document: *mut lxb_dom_document_t,
         doc: *const lxb_dom_document_t,
     ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_fragment_interface_destroy(
+    safe fn lxb_dom_document_fragment_interface_destroy(
         document_fragment: *mut lxb_dom_document_fragment_t,
     ) -> *mut lxb_dom_document_fragment_t;
-    fn lxb_dom_comment_interface_destroy(
+    safe fn lxb_dom_comment_interface_destroy(
         comment: *mut lxb_dom_comment_t,
     ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_comment_interface_clone(
+    safe fn lxb_dom_comment_interface_clone(
         document: *mut lxb_dom_document_t,
         text: *const lxb_dom_comment_t,
     ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_cdata_section_interface_destroy(
+    safe fn lxb_dom_cdata_section_interface_destroy(
         cdata_section: *mut lxb_dom_cdata_section_t,
     ) -> *mut lxb_dom_cdata_section_t;
-    fn lexbor_mraw_free(
+    safe fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_element_interface_clone(
+    safe fn lxb_dom_element_interface_clone(
         document: *mut lxb_dom_document_t,
         element: *const lxb_dom_element_t,
     ) -> *mut lxb_dom_element_t;

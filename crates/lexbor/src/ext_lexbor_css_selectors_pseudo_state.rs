@@ -24,7 +24,7 @@ use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_complex_list;
 use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_relative_list;
 use crate::ext_lexbor_css_state::lxb_css_state_failed;
 
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -16,7 +16,7 @@ use crate::ext_lexbor_css_at_rule::lxb_css_at_rule__undef_destroy;
 use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_media_destroy;
 use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_namespace_destroy;
 use crate::ext_lexbor_css_property::lxb_css_property_destroy;
-extern "C" {
+unsafe extern "C" {
 
 
 

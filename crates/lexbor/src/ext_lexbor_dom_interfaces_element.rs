@@ -20,71 +20,71 @@ use crate::ext_lexbor_tag::lxb_tag_append;
 use crate::ext_lexbor_tag::lxb_tag_data_by_id;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
-extern "C" {
-    fn lexbor_hash_insert(
+unsafe extern "C" {
+    safe fn lexbor_hash_insert(
         hash: *mut lexbor_hash_t,
         insert: *const lexbor_hash_insert_t,
         key: *const lxb_char_t,
         length: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_tag_append_lower(
+    safe fn lxb_tag_append_lower(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_tag_data_t;
-    fn lxb_ns_prefix_append(
+    safe fn lxb_ns_prefix_append(
         hash: *mut lexbor_hash_t,
         prefix: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_ns_prefix_data_t;
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_interface_create(
+    safe fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
+    safe fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
+    safe fn lxb_dom_attr_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_data_by_local_name(
+    safe fn lxb_dom_attr_data_by_local_name(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_dom_attr_data_t;
-    fn lexbor_str_init(
+    safe fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_str_append(
+    safe fn lexbor_str_append(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_mraw_calloc(
+    safe fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_interface_copy(
+    safe fn lxb_dom_node_interface_copy(
         dst: *mut lxb_dom_node_t,
         src: *const lxb_dom_node_t,
         is_attr: bool,
     ) -> lxb_status_t;
-    fn lxb_dom_node_by_tag_name(
+    safe fn lxb_dom_node_by_tag_name(
         root: *mut lxb_dom_node_t,
         collection: *mut lxb_dom_collection_t,
         qualified_name: *const lxb_char_t,
         len: size_t,
     ) -> lxb_status_t;
-    fn lxb_dom_node_by_id(
+    safe fn lxb_dom_node_by_id(
         root: *mut lxb_dom_node_t,
         qualified_name: *const lxb_char_t,
         len: size_t,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_by_class_name(
+    safe fn lxb_dom_node_by_class_name(
         root: *mut lxb_dom_node_t,
         collection: *mut lxb_dom_collection_t,
         class_name: *const lxb_char_t,
         len: size_t,
     ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr_end(
+    safe fn lxb_dom_node_by_attr_end(
         root: *mut lxb_dom_node_t,
         collection: *mut lxb_dom_collection_t,
         qualified_name: *const lxb_char_t,
@@ -93,7 +93,7 @@ extern "C" {
         value_len: size_t,
         case_insensitive: bool,
     ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr_contain(
+    safe fn lxb_dom_node_by_attr_contain(
         root: *mut lxb_dom_node_t,
         collection: *mut lxb_dom_collection_t,
         qualified_name: *const lxb_char_t,
@@ -102,7 +102,7 @@ extern "C" {
         value_len: size_t,
         case_insensitive: bool,
     ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr_begin(
+    safe fn lxb_dom_node_by_attr_begin(
         root: *mut lxb_dom_node_t,
         collection: *mut lxb_dom_collection_t,
         qualified_name: *const lxb_char_t,
@@ -111,7 +111,7 @@ extern "C" {
         value_len: size_t,
         case_insensitive: bool,
     ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr(
+    safe fn lxb_dom_node_by_attr(
         root: *mut lxb_dom_node_t,
         collection: *mut lxb_dom_collection_t,
         qualified_name: *const lxb_char_t,

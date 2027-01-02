@@ -18,7 +18,7 @@ use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
-extern "C" {
+unsafe extern "C" {
 
 
 

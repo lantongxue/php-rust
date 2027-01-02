@@ -17,7 +17,7 @@ use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
-extern "C" {
+unsafe extern "C" {
 
 
 

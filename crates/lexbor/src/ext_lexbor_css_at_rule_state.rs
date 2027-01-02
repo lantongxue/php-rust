@@ -14,7 +14,7 @@ use crate::ext_lexbor_css_parser::lxb_css_parser_success;
 use crate::ext_lexbor_css_state::lxb_css_state_at_rule_block_begin;
 use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
 use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_token;
-extern "C" {
+unsafe extern "C" {
 
 
 

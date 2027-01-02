@@ -30,7 +30,7 @@ pub type sockaddr_eon = php_zend_layout::SockaddrEon;
 pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
-extern "C" {
+unsafe extern "C" {
     fn vfprintf(
         __s: *mut FILE,
         __format: *const ::core::ffi::c_char,
@@ -2704,7 +2704,7 @@ pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 // Round 551: weak fcgi_log alias + extern declaration for the
 // internal call sites (see fcgi_log_default above).
 mod fcgi_log_extern {
-    extern "C" {
+    unsafe extern "C" {
         pub fn fcgi_log(
             type_0: ::core::ffi::c_int,
             format: *const ::core::ffi::c_char,

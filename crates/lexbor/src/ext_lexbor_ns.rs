@@ -8,7 +8,7 @@
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_insert_lower;
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_search_lower;
-extern "C" {
+unsafe extern "C" {
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -24,7 +24,7 @@ use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value_lowercase;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_state::lxb_css_syntax_res_name_map;
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -141,7 +141,7 @@ pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
-extern "C" {
+unsafe extern "C" {
 
 
 

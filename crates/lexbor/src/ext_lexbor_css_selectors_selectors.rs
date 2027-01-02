@@ -24,7 +24,7 @@ use php_lexbor_helpers::decl::{lexbor_free, lexbor_calloc};
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
-extern "C" {
+unsafe extern "C" {
 
 
 

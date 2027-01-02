@@ -4,7 +4,7 @@ use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_single;
 use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_zend_helpers::sys::{memcpy, memmove};
-extern "C" {
+unsafe extern "C" {
 
 
 

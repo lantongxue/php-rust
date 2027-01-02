@@ -17,70 +17,70 @@ use crate::ext_lexbor_css_selectors_pseudo::lxb_css_selector_pseudo_class_by_nam
 use crate::ext_lexbor_css_selectors_pseudo::lxb_css_selector_pseudo_element_by_name;
 use crate::ext_lexbor_css_selectors_pseudo::lxb_css_selector_pseudo_function_can_empty;
 use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_string_dup;
-extern "C" {
-    fn lxb_css_syntax_token_next(
+unsafe extern "C" {
+    safe fn lxb_css_syntax_token_next(
         tkz: *mut lxb_css_syntax_tokenizer_t,
     ) -> *mut lxb_css_syntax_token_t;
-    fn lxb_css_syntax_token_error(
+    safe fn lxb_css_syntax_token_error(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         module_name: *const ::core::ffi::c_char,
     ) -> *mut lxb_css_log_message_t;
-    fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
-    fn lxb_css_syntax_token(
+    safe fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
+    safe fn lxb_css_syntax_token(
         tkz: *mut lxb_css_syntax_tokenizer_t,
     ) -> *mut lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_token(
+    safe fn lxb_css_syntax_parser_token(
         parser: *mut lxb_css_parser_t,
     ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_syntax_consume_function(
+    safe fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
+    safe fn lxb_css_syntax_consume_function(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         func: *const lxb_css_syntax_cb_function_t,
         back: lxb_css_parser_state_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_selector_pseudo_function_by_id(
+    safe fn lxb_css_selector_pseudo_function_by_id(
         id: ::core::ffi::c_uint,
         is_class: bool,
     ) -> *const lxb_css_selectors_pseudo_data_func_t;
-    fn lxb_css_selector_pseudo_element_function_by_name(
+    safe fn lxb_css_selector_pseudo_element_function_by_name(
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_css_selectors_pseudo_data_func_t;
-    fn lxb_css_selector_pseudo_element_function_by_id(
+    safe fn lxb_css_selector_pseudo_element_function_by_id(
         id: ::core::ffi::c_uint,
     ) -> *const lxb_css_selectors_pseudo_data_func_t;
-    fn lxb_css_selector_pseudo_class_function_by_name(
+    safe fn lxb_css_selector_pseudo_class_function_by_name(
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_css_selectors_pseudo_data_func_t;
-    fn lxb_css_selector_pseudo_class_function_by_id(
+    safe fn lxb_css_selector_pseudo_class_function_by_id(
         id: ::core::ffi::c_uint,
     ) -> *const lxb_css_selectors_pseudo_data_func_t;
-    fn lxb_css_selector_list_destroy_chain(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_selector_list_create(
+    safe fn lxb_css_selector_list_destroy_chain(list: *mut lxb_css_selector_list_t);
+    safe fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
+    safe fn lxb_css_selector_list_create(
         mem: *mut lxb_css_memory_t,
     ) -> *mut lxb_css_selector_list_t;
-    fn lxb_css_selector_destroy(selector: *mut lxb_css_selector_t);
-    fn lxb_css_selector_create(
+    safe fn lxb_css_selector_destroy(selector: *mut lxb_css_selector_t);
+    safe fn lxb_css_selector_create(
         list: *mut lxb_css_selector_list_t,
     ) -> *mut lxb_css_selector_t;
-    fn lxb_css_parser_unexpected_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
-    fn lxb_css_parser_unexpected(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_states_next(
+    safe fn lxb_css_parser_unexpected_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
+    safe fn lxb_css_parser_unexpected(parser: *mut lxb_css_parser_t) -> bool;
+    safe fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
+    safe fn lxb_css_parser_states_next(
         parser: *mut lxb_css_parser_t,
         next: lxb_css_parser_state_f,
         back: lxb_css_parser_state_f,
         ctx: *mut ::core::ffi::c_void,
         root: bool,
     ) -> *mut lxb_css_parser_state_t;
-    fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_fail(parser: *mut lxb_css_parser_t, status: lxb_status_t) -> bool;
-    fn lexbor_mraw_alloc(
+    safe fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
+    safe fn lxb_css_parser_fail(parser: *mut lxb_css_parser_t, status: lxb_status_t) -> bool;
+    safe fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;

@@ -21,7 +21,7 @@ use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_create;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_init;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_clean;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_destroy;
-extern "C" {
+unsafe extern "C" {
 
 
 
