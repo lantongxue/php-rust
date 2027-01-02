@@ -150,10 +150,10 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // instead of a 7th local copy; stable Rust has no VaListImpl.
 use crate::zend_API::VaListImpl;
 
-extern "C" {
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
+unsafe extern "C" {
+    safe fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
 
-    fn copy_file_range(
+    safe fn copy_file_range(
         __infd: ::core::ffi::c_int,
         __pinoff: *mut __off64_t,
         __outfd: ::core::ffi::c_int,
@@ -161,7 +161,7 @@ extern "C" {
         __length: size_t,
         __flags: ::core::ffi::c_uint,
     ) -> ssize_t;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
+    safe fn php_le_stream_context() -> ::core::ffi::c_int;
 
 
 }

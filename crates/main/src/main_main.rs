@@ -234,16 +234,16 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // no VaList::arg / VaList::as_va_list (E0599).
 use crate::zend_API::VaListImpl;
 
-extern "C" {
-    fn zend_startup(utility_functions: *mut zend_utility_functions);
-    fn zend_post_startup() -> zend_result;
-    fn zend_vspprintf(
+unsafe extern "C" {
+    safe fn zend_startup(utility_functions: *mut zend_utility_functions);
+    safe fn zend_post_startup() -> zend_result;
+    safe fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn zend_vstrpprintf(
+    safe fn zend_vstrpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
@@ -254,23 +254,23 @@ extern "C" {
         file_count: ::core::ffi::c_int,
         ...
     ) -> zend_result;
-    fn zend_execute_script(
+    safe fn zend_execute_script(
         type_0: ::core::ffi::c_int,
         retval: *mut zval,
         file_handle: *mut zend_file_handle,
     ) -> zend_result;
-    fn zend_register_functions(
+    safe fn zend_register_functions(
         scope: *mut zend_class_entry,
         functions: *const zend_function_entry,
         function_table: *mut HashTable,
         type_0: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_register_internal_module(
+    safe fn zend_register_internal_module(
         module_entry: *mut zend_module_entry,
     ) -> *mut zend_module_entry;
-    fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
+    safe fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
-    fn OnChangeBrowscap(
+    safe fn OnChangeBrowscap(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,
         mh_arg1: *mut ::core::ffi::c_void,
@@ -279,21 +279,21 @@ extern "C" {
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn php_clear_stat_cache(
+    safe fn php_clear_stat_cache(
         clear_realpath_cache: bool,
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,
     );
-    fn php_basic_early_rinit();
-    fn php_call_shutdown_functions();
-    fn php_free_shutdown_functions();
-    fn php_random_bytes_ex(
+    safe fn php_basic_early_rinit();
+    safe fn php_call_shutdown_functions();
+    safe fn php_free_shutdown_functions();
+    safe fn php_random_bytes_ex(
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
         errstr: *mut ::core::ffi::c_char,
         errstr_size: size_t,
     ) -> zend_result;
-    fn php_escape_html_entities_ex(
+    safe fn php_escape_html_entities_ex(
         old: *const ::core::ffi::c_uchar,
         oldlen: size_t,
         all: ::core::ffi::c_int,
@@ -302,13 +302,13 @@ extern "C" {
         double_encode: bool,
         quiet: bool,
     ) -> *mut zend_string;
-    fn php_format_date(
+    safe fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
         ts: time_t,
         localtime: bool,
     ) -> *mut zend_string;
-    fn php_random_bytes_insecure_for_zend(
+    safe fn php_random_bytes_insecure_for_zend(
         state: *mut zend_random_bytes_insecure_state,
         bytes: *mut ::core::ffi::c_void,
         size: size_t,

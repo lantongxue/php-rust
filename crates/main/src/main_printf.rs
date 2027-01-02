@@ -38,7 +38,7 @@ pub type size_t = usize;
 pub type zend_write_func_t =
     php_zend_layout::OptRustFn2<*const c_char, size_t, size_t>;
 
-extern "C" {
+unsafe extern "C" {
 }
 
 pub unsafe extern "C" fn php_printf(

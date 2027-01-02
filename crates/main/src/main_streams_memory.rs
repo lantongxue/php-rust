@@ -84,10 +84,10 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
 
-    fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_base64_decode_ex(_: *const ::core::ffi::c_uchar, _: size_t, _: bool)
+    safe fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
+    safe fn php_base64_decode_ex(_: *const ::core::ffi::c_uchar, _: size_t, _: bool)
         -> *mut zend_string;
 }
 pub type size_t = usize;

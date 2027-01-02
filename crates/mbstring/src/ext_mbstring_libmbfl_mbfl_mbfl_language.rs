@@ -9,7 +9,7 @@ use crate::ext_mbstring_libmbfl_nls_nls_ua::mbfl_language_ukrainian;
 use crate::ext_mbstring_libmbfl_nls_nls_zh::mbfl_language_simplified_chinese;
 use crate::ext_mbstring_libmbfl_nls_nls_zh::mbfl_language_traditional_chinese;
 use php_zend_helpers::sys::{strcasecmp};
-extern "C" {
+unsafe extern "C" {
     static mbfl_language_german: mbfl_language;
     static mbfl_language_uni: mbfl_language;
 }

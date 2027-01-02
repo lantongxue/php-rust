@@ -10,7 +10,7 @@ use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_kddi2u
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_docomo2unicode;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_sb2unicode;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
-extern "C" {
+unsafe extern "C" {
 
 
 

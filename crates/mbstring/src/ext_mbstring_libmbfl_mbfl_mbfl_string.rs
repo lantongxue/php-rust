@@ -1,5 +1,5 @@
 use php_zend_helpers::alloc::{_efree};
-extern "C" {
+unsafe extern "C" {
     static mbfl_encoding_pass: mbfl_encoding;
 }
 pub type size_t = usize;

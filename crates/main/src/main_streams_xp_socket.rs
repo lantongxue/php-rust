@@ -125,7 +125,7 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 // for the pointer-only uses in this translation).
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 
-extern "C" {
+unsafe extern "C" {
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

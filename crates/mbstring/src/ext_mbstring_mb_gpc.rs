@@ -23,7 +23,7 @@ use php_zend_helpers::core_api::{php_error_docref};
 use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
 use php_zend_helpers::sys::{strchr, strlen};
-extern "C" {
+unsafe extern "C" {
     static mbfl_encoding_pass: mbfl_encoding;
 }
 pub type size_t = usize;

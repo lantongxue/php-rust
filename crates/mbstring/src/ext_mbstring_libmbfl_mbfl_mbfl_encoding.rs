@@ -1,5 +1,5 @@
 use php_zend_helpers::sys::{strlen, strncasecmp};
-extern "C" {
+unsafe extern "C" {
     static mbfl_encoding_armscii8: mbfl_encoding;
     static mbfl_encoding_koi8u: mbfl_encoding;
     static mbfl_encoding_koi8r: mbfl_encoding;

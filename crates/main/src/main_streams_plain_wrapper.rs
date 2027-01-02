@@ -104,7 +104,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // for the pointer-only uses in this translation).
 pub type __dirstream = php_zend_layout::Dirstream;
 
-extern "C" {
+unsafe extern "C" {
 
     fn setvbuf(
         __stream: *mut FILE,
@@ -116,9 +116,9 @@ extern "C" {
     fn fsync(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fdatasync(__fildes: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn php_get_uid_by_name(name: *const ::core::ffi::c_char, uid: *mut uid_t)
+    safe fn php_get_uid_by_name(name: *const ::core::ffi::c_char, uid: *mut uid_t)
         -> ::core::ffi::c_int;
-    fn php_get_gid_by_name(name: *const ::core::ffi::c_char, gid: *mut gid_t)
+    safe fn php_get_gid_by_name(name: *const ::core::ffi::c_char, gid: *mut gid_t)
         -> ::core::ffi::c_int;
     fn utime(
         __file: *const ::core::ffi::c_char,
@@ -128,11 +128,11 @@ extern "C" {
     fn opendir(__name: *const ::core::ffi::c_char) -> *mut DIR;
     fn readdir(__dirp: *mut DIR) -> *mut dirent;
     fn rewinddir(__dirp: *mut DIR);
-    fn php_copy_file(
+    safe fn php_copy_file(
         src: *const ::core::ffi::c_char,
         dest: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn php_clear_stat_cache(
+    safe fn php_clear_stat_cache(
         clear_realpath_cache: bool,
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,

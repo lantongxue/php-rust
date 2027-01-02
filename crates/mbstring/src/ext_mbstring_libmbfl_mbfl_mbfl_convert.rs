@@ -1,5 +1,5 @@
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_filter_output::mbfl_filter_output_null;
-extern "C" {
+unsafe extern "C" {
     static mbfl_encoding_uuencode: mbfl_encoding;
     static mbfl_encoding_qprint: mbfl_encoding;
     static mbfl_encoding_base64: mbfl_encoding;

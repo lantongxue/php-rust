@@ -10,5 +10,5 @@ use php_c2rust_opcache::ext_opcache_zend_accelerator::{
     sapi_globals_struct, sapi_module_struct,
 };
 
-extern "C" {
+unsafe extern "C" {
 }

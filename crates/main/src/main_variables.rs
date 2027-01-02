@@ -15,18 +15,18 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    fn _php_stream_seek(
+unsafe extern "C" {
+    safe fn _php_stream_seek(
         stream: *mut php_stream,
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
+    safe fn _php_stream_read(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
+    safe fn _php_stream_eof(stream: *mut php_stream) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

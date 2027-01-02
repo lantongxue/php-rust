@@ -3,7 +3,7 @@
 // for the pointer-only uses in this translation).
 pub type __dirstream = php_zend_layout::Dirstream;
 
-extern "C" {
+unsafe extern "C" {
     fn reallocarray(
         __ptr: *mut ::core::ffi::c_void,
         __nmemb: size_t,

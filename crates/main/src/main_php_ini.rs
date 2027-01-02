@@ -110,7 +110,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,
@@ -118,12 +118,12 @@ extern "C" {
         __cmp: php_zend_layout::OptRustFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn alphasort(__e1: *mut *const dirent, __e2: *mut *const dirent) -> ::core::ffi::c_int;
-    fn php_load_extension(
+    safe fn php_load_extension(
         filename: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         start_now: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_load_shlib(
+    safe fn php_load_shlib(
         path: *const ::core::ffi::c_char,
         errp: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_void;

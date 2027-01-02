@@ -30,7 +30,7 @@ pub type __m128i_u = __m128i;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m256i_u = __m256i;
 
-extern "C" {
+unsafe extern "C" {
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
