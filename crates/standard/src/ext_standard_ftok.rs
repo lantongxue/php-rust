@@ -16,7 +16,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn ftok(__pathname: *const ::core::ffi::c_char, __proj_id: ::core::ffi::c_int) -> key_t;
 }
 pub type size_t = usize;

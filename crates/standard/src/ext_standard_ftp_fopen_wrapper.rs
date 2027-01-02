@@ -89,10 +89,10 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
 
-    fn php_uri_struct_free(uri: *mut php_uri);
-    fn php_uri_parse_to_struct(
+    safe fn php_uri_struct_free(uri: *mut php_uri);
+    safe fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,
         uri_str: *const ::core::ffi::c_char,
         uri_str_len: size_t,

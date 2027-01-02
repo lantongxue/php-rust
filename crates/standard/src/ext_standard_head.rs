@@ -51,7 +51,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
 }
 pub type size_t = usize;

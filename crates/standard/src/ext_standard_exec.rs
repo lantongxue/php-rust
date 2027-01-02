@@ -72,31 +72,31 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn _php_stream_get_line(
+unsafe extern "C" {
+    safe fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    safe fn _php_stream_get_line(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
         maxlen: size_t,
         returned_len: *mut size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_fopen_from_pipe(
+    safe fn _php_stream_fopen_from_pipe(
         file: *mut FILE,
         mode: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn _php_stream_copy_to_mem(
+    safe fn _php_stream_copy_to_mem(
         src: *mut php_stream,
         maxlen: size_t,
         persistent: bool,
     ) -> *mut zend_string;
-    fn _php_stream_read(
+    safe fn _php_stream_read(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
+    safe fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn nice(__inc: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn _php_stream_free(
+    safe fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;

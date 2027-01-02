@@ -55,8 +55,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
-extern "C" {
-    fn _crypt_extended_r(
+unsafe extern "C" {
+    safe fn _crypt_extended_r(
         key: *const ::core::ffi::c_uchar,
         setting: *const ::core::ffi::c_char,
         data: *mut php_crypt_extended_data,

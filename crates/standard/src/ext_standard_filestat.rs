@@ -60,13 +60,13 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 // for the pointer-only uses in this translation).
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
+unsafe extern "C" {
     fn lchown(
         __file: *const ::core::ffi::c_char,
         __owner: __uid_t,
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
+    safe fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
@@ -75,10 +75,10 @@ extern "C" {
         __file: *const ::core::ffi::c_char,
         __file_times: *const utimbuf,
     ) -> ::core::ffi::c_int;
-    fn realpath_cache_del(path: *const ::core::ffi::c_char, path_len: size_t);
-    fn realpath_cache_size() -> zend_long;
-    fn realpath_cache_max_buckets() -> zend_long;
-    fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket;
+    safe fn realpath_cache_del(path: *const ::core::ffi::c_char, path_len: size_t);
+    safe fn realpath_cache_size() -> zend_long;
+    safe fn realpath_cache_max_buckets() -> zend_long;
+    safe fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket;
     fn statvfs(__file: *const ::core::ffi::c_char, __buf: *mut statvfs) -> ::core::ffi::c_int;
     fn getgrnam(__name: *const ::core::ffi::c_char) -> *mut group;
 }
