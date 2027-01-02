@@ -5213,7 +5213,7 @@ pub fn zend_jit_set_sp_adj_vm() {
 // supports("cldemote"), CPUID.7:ECX bit 25).
 
 pub fn zend_cpu_supports_avx() -> c_int {
-    unsafe {
+    {
     zend_cpu_supports(268435456)
     }
 }
@@ -34990,8 +34990,8 @@ pub fn zend_worklist_alloca(
 // (Zend/Optimizer/zend_worklist.h:80-81):
 // free_alloca((w)->stack.buf, use_heap), heap arm.
 pub fn zend_worklist_free_alloca(worklist: *mut zend_worklist) {
-    unsafe {
-    _efree((*worklist).stack.buf as *mut c_void);
+    {
+    _efree(php_zend_helpers::ptr_mut_c(worklist).stack.buf as *mut c_void);
     }
 }
 
@@ -38740,7 +38740,7 @@ pub fn instanceof_function(
     instance_ce: *const zend_class_entry,
     ce: *const zend_class_entry,
 ) -> bool {
-    unsafe {
+    {
     instance_ce == ce || instanceof_function_slow(instance_ce, ce)
     }
 }
@@ -45671,10 +45671,10 @@ pub fn zend_jit_trace_may_throw(
     t3: u32,
     val_type: u32,
 ) -> bool {
-    unsafe {
-    match (*opline).opcode {
+    {
+    match php_zend_helpers::ptr_mut_c(opline).opcode {
         ZEND_ASSIGN_DIM_OP => {
-            if (*opline).extended_value != ZEND_CONCAT as u32
+            if php_zend_helpers::ptr_mut_c(opline).extended_value != ZEND_CONCAT as u32
                 && val_type == IS_LONG as u32
                 && t1 & (MAY_BE_ANY | MAY_BE_UNDEF | MAY_BE_REF)
                     == MAY_BE_ARRAY
@@ -70465,7 +70465,7 @@ pub extern "C" fn zend_jit_restart_preloaded_op_array(
 pub fn zend_jit_restart_preloaded_script(
     script: *mut zend_persistent_script,
 ) {
-    unsafe {
+    {
     // zend_foreach_op_array(&script->script,
     //   zend_jit_restart_preloaded_op_array, NULL);
     // script@0 (probed), so &script->script is the
