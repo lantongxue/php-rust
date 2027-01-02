@@ -646,7 +646,7 @@ fn lxb_selectors_attrib_name_cmp(
 fn lxb_selectors_is_lowercased_html_attrib_name(
     mut selector: *const lxb_css_selector_t,
 ) -> bool {
-    unsafe {
+    {
     return lxb_selectors_attrib_name_cmp(
         selector,
         b"accept\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1603,7 +1603,7 @@ fn lxb_selectors_state_found_check(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
+    {
     let mut current: *mut lxb_selectors_nested_t = ::core::ptr::null_mut::<
         lxb_selectors_nested_t,
     >();
@@ -1614,42 +1614,42 @@ fn lxb_selectors_state_found_check(
     let mut selector: *const lxb_css_selector_t = ::core::ptr::null::<
         lxb_css_selector_t,
     >();
-    current = (*selectors).current;
-    entry = (*current).entry;
-    node = (*entry).node;
-    if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
-        selector = (*entry).selector;
-        while (*selector).combinator as ::core::ffi::c_uint
+    current = php_zend_helpers::ptr_mut_c(selectors).current;
+    entry = php_zend_helpers::ptr_mut_c(current).entry;
+    node = php_zend_helpers::ptr_mut_c(entry).node;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(entry).prev.is_null()) {
+        selector = php_zend_helpers::ptr_mut_c(entry).selector;
+        while php_zend_helpers::ptr_mut_c(selector).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
-                as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*selector).prev.is_null())
+                as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(selector).prev.is_null())
         {
-            selector = (*selector).prev;
+            selector = php_zend_helpers::ptr_mut_c(selector).prev;
         }
-        if php_zend_type_core::ptr_is_absent((*selector).prev.is_null()) {
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(selector).prev.is_null()) {
             return lxb_selectors_state_found(selectors, entry);
         }
         prev = lxb_selectors_state_entry_create(selectors, selector, entry, node);
-        (*current).entry = prev;
-        (*selectors).state = Some(
+        php_zend_helpers::ptr_mut_c(current).entry = prev;
+        php_zend_helpers::ptr_mut_c(selectors).state = Some(
             lxb_selectors_state_find
                ,
         );
         return prev;
     }
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut_c(selectors).state = Some(
         lxb_selectors_state_find
            ,
     );
-    (*current).entry = (*entry).prev;
-    (*(*entry).prev).node = node;
-    return (*entry).prev;
+    php_zend_helpers::ptr_mut_c(current).entry = php_zend_helpers::ptr_mut_c(entry).prev;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(entry).prev).node = node;
+    return php_zend_helpers::ptr_mut_c(entry).prev;
     }
 }
 fn lxb_selectors_state_found_check_forward(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
+    {
     let mut current: *mut lxb_selectors_nested_t = ::core::ptr::null_mut::<
         lxb_selectors_nested_t,
     >();
@@ -1660,12 +1660,12 @@ fn lxb_selectors_state_found_check_forward(
     let mut selector: *const lxb_css_selector_t = ::core::ptr::null::<
         lxb_css_selector_t,
     >();
-    current = (*selectors).current;
-    entry = (*current).entry;
-    node = (*entry).node;
-    if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
-        selector = (*entry).selector;
-        if php_zend_type_core::ptr_is_absent((*selector).next.is_null()) {
+    current = php_zend_helpers::ptr_mut_c(selectors).current;
+    entry = php_zend_helpers::ptr_mut_c(current).entry;
+    node = php_zend_helpers::ptr_mut_c(entry).node;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(entry).next.is_null()) {
+        selector = php_zend_helpers::ptr_mut_c(entry).selector;
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(selector).next.is_null()) {
             return lxb_selectors_state_found_forward(selectors, entry);
         }
         next = lxb_selectors_state_entry_create_forward(
@@ -1674,20 +1674,20 @@ fn lxb_selectors_state_found_check_forward(
             entry,
             node,
         );
-        (*current).entry = next;
-        (*selectors).state = Some(
+        php_zend_helpers::ptr_mut_c(current).entry = next;
+        php_zend_helpers::ptr_mut_c(selectors).state = Some(
             lxb_selectors_state_find_forward
                ,
         );
         return next;
     }
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut_c(selectors).state = Some(
         lxb_selectors_state_find_forward
            ,
     );
-    (*current).entry = (*entry).next;
-    (*(*entry).next).node = node;
-    return (*entry).next;
+    php_zend_helpers::ptr_mut_c(current).entry = php_zend_helpers::ptr_mut_c(entry).next;
+    php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(entry).next).node = node;
+    return php_zend_helpers::ptr_mut_c(entry).next;
     }
 }
 fn lxb_selectors_state_found(
@@ -1863,7 +1863,7 @@ fn lxb_selectors_make_following(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
+    {
     let mut next: *mut lxb_selectors_entry_t = ::core::ptr::null_mut::<
         lxb_selectors_entry_t,
     >();
@@ -1873,19 +1873,19 @@ fn lxb_selectors_make_following(
     let mut selector: *const lxb_css_selector_t = ::core::ptr::null::<
         lxb_css_selector_t,
     >();
-    selector = (*entry).selector;
-    current = (*selectors).current;
-    if php_zend_type_core::ptr_is_present((*entry).following.is_null()) {
-        (*(*entry).following).node = (*current).root;
-        (*current).first = (*entry).following;
-        (*current).entry = (*entry).following;
-        return (*entry).following;
+    selector = php_zend_helpers::ptr_mut_c(entry).selector;
+    current = php_zend_helpers::ptr_mut_c(selectors).current;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(entry).following.is_null()) {
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(entry).following).node = php_zend_helpers::ptr_mut_c(current).root;
+        php_zend_helpers::ptr_mut_c(current).first = php_zend_helpers::ptr_mut_c(entry).following;
+        php_zend_helpers::ptr_mut_c(current).entry = php_zend_helpers::ptr_mut_c(entry).following;
+        return php_zend_helpers::ptr_mut_c(entry).following;
     }
-    next = lxb_selectors_entry_make_first(selectors, (*(*(*selector).list).next).last);
-    (*next).node = (*current).root;
-    (*entry).following = next;
-    (*current).first = next;
-    (*current).entry = next;
+    next = lxb_selectors_entry_make_first(selectors, php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(selector).list).next).last);
+    php_zend_helpers::ptr_mut_c(next).node = php_zend_helpers::ptr_mut_c(current).root;
+    php_zend_helpers::ptr_mut_c(entry).following = next;
+    php_zend_helpers::ptr_mut_c(current).first = next;
+    php_zend_helpers::ptr_mut_c(current).entry = next;
     return next;
     }
 }

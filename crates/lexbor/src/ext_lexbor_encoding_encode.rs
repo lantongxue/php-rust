@@ -2195,7 +2195,7 @@ pub fn lxb_encoding_encode_utf_8(
 fn lxb_encoding_encode_gb18030_range(
     mut cp: lxb_codepoint_t,
 ) -> uint32_t {
-    unsafe {
+    {
     let mut mid: size_t = 0;
     let mut left: size_t = 0;
     let mut right: size_t = 0;
@@ -2212,17 +2212,17 @@ fn lxb_encoding_encode_gb18030_range(
     mid = 0 as size_t;
     while left < right {
         mid = left.wrapping_add(right.wrapping_sub(left).wrapping_div(2 as size_t));
-        if (*range.offset(mid as isize)).codepoint < cp {
+        if php_zend_helpers::ptr_mut_c(range.wrapping_offset(mid as isize)).codepoint < cp {
             left = mid.wrapping_add(1 as size_t);
-            if left < right && (*range.offset(left as isize)).codepoint > cp {
+            if left < right && php_zend_helpers::ptr_mut_c(range.wrapping_offset(left as isize)).codepoint > cp {
                 break;
             }
         } else {
-            if !((*range.offset(mid as isize)).codepoint > cp) {
+            if !(php_zend_helpers::ptr_mut_c(range.wrapping_offset(mid as isize)).codepoint > cp) {
                 break;
             }
             right = mid.wrapping_sub(1 as size_t);
-            if !(php_zend_type_core::value_is_positive(right) && (*range.offset(right as isize)).codepoint <= cp)
+            if !(php_zend_type_core::value_is_positive(right) && php_zend_helpers::ptr_mut_c(range.wrapping_offset(right as isize)).codepoint <= cp)
             {
                 continue;
             }
@@ -2230,9 +2230,9 @@ fn lxb_encoding_encode_gb18030_range(
             break;
         }
     }
-    return ((*range.offset(mid as isize)).index as uint32_t)
+    return (php_zend_helpers::ptr_mut_c(range.wrapping_offset(mid as isize)).index as uint32_t)
         .wrapping_add(cp as uint32_t)
-        .wrapping_sub((*range.offset(mid as isize)).codepoint as uint32_t);
+        .wrapping_sub(php_zend_helpers::ptr_mut_c(range.wrapping_offset(mid as isize)).codepoint as uint32_t);
     }
 }
 #[no_mangle]

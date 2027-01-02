@@ -28018,7 +28018,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
 /// ir_call_used_stack (ir_emit_x86.h:27281-27339).
 pub fn ir_call_used_stack(ctx: *mut ir_ctx, insn: *mut ir_insn, cc: *const ir_call_conv_dsc, copy_stack_ptr: *mut c_int) -> i32
 {
-    unsafe {
+    {
     let mut j: i32;
     let mut n: i32;
     let mut type_: ir_type;
@@ -28027,16 +28027,16 @@ pub fn ir_call_used_stack(ctx: *mut ir_ctx, insn: *mut ir_insn, cc: *const ir_ca
     let mut used_stack: i32 = 0;
     let mut copy_stack: i32 = 0;
 
-    n = (*insn).inputs_count as i32;
+    n = php_zend_helpers::ptr_mut_c(insn).inputs_count as i32;
     for j in 3..=n {
-        let arg: *mut ir_insn = (*ctx).ir_base.offset(ir_insn_op(insn, j) as isize);
-        type_ = (*arg).type_ as ir_type;
+        let arg: *mut ir_insn = php_zend_helpers::ptr_mut_c(ctx).ir_base.wrapping_offset(ir_insn_op(insn, j) as isize);
+        type_ = php_zend_helpers::ptr_mut_c(arg).type_ as ir_type;
         if ir_is_type_int(type_ as u8) {
-            if (*arg).op == IR_ARGVAL {
-                let size: i32 = (*arg).op2;
-                let mut align: i32 = (*arg).op3;
+            if php_zend_helpers::ptr_mut_c(arg).op == IR_ARGVAL {
+                let size: i32 = php_zend_helpers::ptr_mut_c(arg).op2;
+                let mut align: i32 = php_zend_helpers::ptr_mut_c(arg).op3;
 
-                if !(*cc).pass_struct_by_val() {
+                if !php_zend_helpers::ptr_mut_c(cc).pass_struct_by_val() {
                     copy_stack += size;
                     align = core::cmp::max(core::mem::size_of::<*mut c_void>() as i32, align);
                     copy_stack = ((copy_stack + (align - 1)) & !(align - 1));
@@ -28049,31 +28049,31 @@ pub fn ir_call_used_stack(ctx: *mut ir_ctx, insn: *mut ir_insn, cc: *const ir_ca
                     continue;
                 }
             }
-            if int_param >= (*cc).int_param_regs_count as i32 {
+            if int_param >= php_zend_helpers::ptr_mut_c(cc).int_param_regs_count as i32 {
                 used_stack += core::cmp::max(core::mem::size_of::<*mut c_void>() as i32, ir_type_size[type_ as usize] as i32);
             }
             int_param += 1;
-            if (*cc).shadow_param_regs() {
+            if php_zend_helpers::ptr_mut_c(cc).shadow_param_regs() {
                 fp_param += 1;
             }
         } else {
             debug_assert!(ir_is_type_fp(type_ as u8));
-            if fp_param >= (*cc).fp_param_regs_count as i32 {
+            if fp_param >= php_zend_helpers::ptr_mut_c(cc).fp_param_regs_count as i32 {
                 used_stack += core::cmp::max(core::mem::size_of::<*mut c_void>() as i32, ir_type_size[type_ as usize] as i32);
             }
             fp_param += 1;
-            if (*cc).shadow_param_regs() {
+            if php_zend_helpers::ptr_mut_c(cc).shadow_param_regs() {
                 int_param += 1;
             }
         }
     }
 
     /* Reserved "home space" or "shadow store" for register arguments (used in Windows64 ABI) */
-    used_stack += (*cc).shadow_store_size as i32;
+    used_stack += php_zend_helpers::ptr_mut_c(cc).shadow_store_size as i32;
 
     copy_stack = ((copy_stack + 15) & !15);
     used_stack += copy_stack;
-    *copy_stack_ptr = copy_stack;
+    php_zend_helpers::ptr_write_c(copy_stack_ptr, copy_stack);
 
     return used_stack;
     }

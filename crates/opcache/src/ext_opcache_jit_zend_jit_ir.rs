@@ -8099,7 +8099,7 @@ pub fn zend_jit_math_long_double(
     res_addr: zend_jit_addr,
     res_use_info: u32,
 ) -> c_int {
-    unsafe {
+    {
     let op: u8;
     let op1: ir_ref;
     let op2: ir_ref;
@@ -8145,7 +8145,7 @@ pub fn zend_jit_math_double_long(
     res_addr: zend_jit_addr,
     res_use_info: u32,
 ) -> c_int {
-    unsafe {
+    {
     let op: u8;
     let op1: ir_ref;
     let op2: ir_ref;
@@ -8193,7 +8193,7 @@ pub fn zend_jit_math_double_double(
     res_addr: zend_jit_addr,
     res_use_info: u32,
 ) -> c_int {
-    unsafe {
+    {
     let same_ops = zend_jit_same_addr(op1_addr, op2_addr);
     let op: u8;
     let op1: ir_ref;
@@ -44895,7 +44895,7 @@ pub fn zend_jit_trace_update_condition_ranges(
     ssa: *mut zend_ssa,
     exit_if_true: bool,
 ) {
-    unsafe {
+    {
     let op1_min: zend_long;
     let op1_max: zend_long;
     let op2_min: zend_long;
@@ -44917,21 +44917,21 @@ pub fn zend_jit_trace_update_condition_ranges(
     op2_min = ssa_op2_min_range(op_array, ssa, opline, ssa_op);
     op2_max = ssa_op2_max_range(op_array, ssa, opline, ssa_op);
 
-    match (*opline).opcode {
+    match php_zend_helpers::ptr_mut_c(opline).opcode {
         ZEND_IS_EQUAL | ZEND_CASE | ZEND_IS_IDENTICAL | ZEND_CASE_STRICT
         | ZEND_IS_NOT_IDENTICAL => {
             if !exit_if_true {
                 /* op1 == op2 */
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize),
                         ::core::cmp::max(op1_min, op2_min),
                         ::core::cmp::min(op1_max, op2_max),
                     );
                 }
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize),
                         ::core::cmp::max(op2_min, op1_min),
                         ::core::cmp::min(op2_max, op1_max),
                     );
@@ -44941,16 +44941,16 @@ pub fn zend_jit_trace_update_condition_ranges(
         ZEND_IS_NOT_EQUAL => {
             if exit_if_true {
                 /* op1 == op2 */
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize),
                         ::core::cmp::max(op1_min, op2_min),
                         ::core::cmp::min(op1_max, op2_max),
                     );
                 }
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize),
                         ::core::cmp::max(op2_min, op1_min),
                         ::core::cmp::min(op2_max, op1_max),
                     );
@@ -44960,25 +44960,25 @@ pub fn zend_jit_trace_update_condition_ranges(
         ZEND_IS_SMALLER_OR_EQUAL => {
             if !exit_if_true {
                 /* op1 <= op2 */
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize),
                         op1_min,
                         ::core::cmp::min(op1_max, op2_max),
                     );
                 }
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize),
                         ::core::cmp::max(op2_min, op1_min),
                         op2_max,
                     );
                 }
             } else {
                 /* op1 > op2 */
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize),
                         if op2_min != ZEND_LONG_MAX {
                             ::core::cmp::max(op1_min, op2_min + 1)
                         } else {
@@ -44987,9 +44987,9 @@ pub fn zend_jit_trace_update_condition_ranges(
                         op1_max,
                     );
                 }
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize),
                         op2_min,
                         if op1_max != ZEND_LONG_MIN {
                             ::core::cmp::min(op2_max, op1_max - 1)
@@ -45003,9 +45003,9 @@ pub fn zend_jit_trace_update_condition_ranges(
         ZEND_IS_SMALLER => {
             if !exit_if_true {
                 /* op1 < op2 */
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize),
                         op1_min,
                         if op2_max != ZEND_LONG_MIN {
                             ::core::cmp::min(op1_max, op2_max - 1)
@@ -45014,9 +45014,9 @@ pub fn zend_jit_trace_update_condition_ranges(
                         },
                     );
                 }
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize),
                         if op1_min != ZEND_LONG_MAX {
                             ::core::cmp::max(op2_min, op1_min + 1)
                         } else {
@@ -45027,16 +45027,16 @@ pub fn zend_jit_trace_update_condition_ranges(
                 }
             } else {
                 /* op1 >= op2 */
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op1_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op1_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op1_use as usize),
                         ::core::cmp::max(op1_min, op2_min),
                         op1_max,
                     );
                 }
-                if php_zend_type_core::value_is_nonnegative((*ssa_op).op2_use) {
+                if php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut_c(ssa_op).op2_use) {
                     zend_jit_trace_set_var_range(
-                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(php_zend_helpers::ptr_mut_c(ssa_op).op2_use as usize),
                         op2_min,
                         ::core::cmp::min(op2_max, op1_max),
                     );
@@ -46692,8 +46692,8 @@ pub fn zend_may_overflow(
     op_array: *const zend_op_array,
     ssa: *mut zend_ssa,
 ) -> c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*ssa).ops.is_null()) || php_zend_type_core::ptr_is_absent((*ssa).var_info.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(ssa).ops.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(ssa).var_info.is_null()) {
         return 1;
     }
     // res range arm shared shape:
@@ -46706,20 +46706,20 @@ pub fn zend_may_overflow(
         if php_zend_type_core::value_is_negative(res) {
             return true;
         }
-        let info = php_zend_helpers::ptr_mut(ssa).var_info.wrapping_add(res as usize);
+        let info = php_zend_helpers::ptr_mut_c(ssa).var_info.wrapping_add(res as usize);
         if !ssa_var_info_has_range(info) {
             return true;
         }
         let range = ssa_var_info_range(info);
         if overflow {
-            php_zend_helpers::ptr_mut(range).overflow
+            php_zend_helpers::ptr_mut_c(range).overflow
         } else {
-            php_zend_helpers::ptr_mut(range).underflow
+            php_zend_helpers::ptr_mut_c(range).underflow
         }
                 }
-    match (*opline).opcode {
+    match php_zend_helpers::ptr_mut_c(opline).opcode {
         ZEND_PRE_INC | ZEND_POST_INC => {
-            let res = (*ssa_op).op1_def;
+            let res = php_zend_helpers::ptr_mut_c(ssa_op).op1_def;
             if res_no_range(ssa, res, true) {
                 if !ssa_op1_has_range(op_array, ssa, opline, ssa_op) {
                     return 1;
@@ -46733,7 +46733,7 @@ pub fn zend_may_overflow(
             0
         }
         ZEND_PRE_DEC | ZEND_POST_DEC => {
-            let res = (*ssa_op).op1_def;
+            let res = php_zend_helpers::ptr_mut_c(ssa_op).op1_def;
             if res_no_range(ssa, res, false) {
                 if !ssa_op1_has_range(op_array, ssa, opline, ssa_op) {
                     return 1;
@@ -46747,7 +46747,7 @@ pub fn zend_may_overflow(
             0
         }
         ZEND_ADD => {
-            let res = (*ssa_op).result_def;
+            let res = php_zend_helpers::ptr_mut_c(ssa_op).result_def;
             if res_no_range(ssa, res, false) {
                 if !ssa_op1_has_range(op_array, ssa, opline, ssa_op)
                     || !ssa_op2_has_range(
@@ -46781,7 +46781,7 @@ pub fn zend_may_overflow(
             0
         }
         ZEND_SUB => {
-            let res = (*ssa_op).result_def;
+            let res = php_zend_helpers::ptr_mut_c(ssa_op).result_def;
             if res_no_range(ssa, res, false) {
                 if !ssa_op1_has_range(op_array, ssa, opline, ssa_op)
                     || !ssa_op2_has_range(
@@ -46815,13 +46815,13 @@ pub fn zend_may_overflow(
             0
         }
         ZEND_MUL => {
-            let res = (*ssa_op).result_def;
+            let res = php_zend_helpers::ptr_mut_c(ssa_op).result_def;
             (res_no_range(ssa, res, false)
                 || res_no_range(ssa, res, true)) as c_int
         }
         ZEND_ASSIGN_OP => {
-            if (*opline).extended_value == ZEND_ADD as u32 {
-                let res = (*ssa_op).op1_def;
+            if php_zend_helpers::ptr_mut_c(opline).extended_value == ZEND_ADD as u32 {
+                let res = php_zend_helpers::ptr_mut_c(ssa_op).op1_def;
                 if res_no_range(ssa, res, false) {
                     if !ssa_op1_has_range(
                         op_array, ssa, opline, ssa_op,
@@ -46861,8 +46861,8 @@ pub fn zend_may_overflow(
                     }
                 }
                 0
-            } else if (*opline).extended_value == ZEND_SUB as u32 {
-                let res = (*ssa_op).op1_def;
+            } else if php_zend_helpers::ptr_mut_c(opline).extended_value == ZEND_SUB as u32 {
+                let res = php_zend_helpers::ptr_mut_c(ssa_op).op1_def;
                 if res_no_range(ssa, res, false) {
                     if !ssa_op1_has_range(
                         op_array, ssa, opline, ssa_op,
@@ -46902,8 +46902,8 @@ pub fn zend_may_overflow(
                     }
                 }
                 0
-            } else if (*opline).extended_value == ZEND_MUL as u32 {
-                let res = (*ssa_op).op1_def;
+            } else if php_zend_helpers::ptr_mut_c(opline).extended_value == ZEND_MUL as u32 {
+                let res = php_zend_helpers::ptr_mut_c(ssa_op).op1_def;
                 (res_no_range(ssa, res, false)
                     || res_no_range(ssa, res, true))
                     as c_int

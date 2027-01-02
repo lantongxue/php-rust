@@ -1684,77 +1684,77 @@ fn ir_fix_param_spills(ctx: *mut ir_ctx) {
 
 /// ir_fix_stack_frame (ir_emit_x86.h:30229-30288).
 pub fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
-    unsafe {
+    {
     let mut additional_size: u32 = 0;
-    (*ctx).locals_area_size = (*ctx).stack_frame_size as u32;
-    if php_zend_type_core::flags_any_set((*ctx).flags, IR_VARARG_FUNC) && php_zend_type_core::flags_any_set((*ctx).flags2, IR_HAS_VA_START) {
-        let data = (*ctx).data as *mut ir_reg_alloc_data;
-        let cc = (*data).cc;
-        if (*cc).sysv_varargs() {
-            (*ctx).flags2 |= IR_16B_FRAME_ALIGNMENT;
-            (*ctx).stack_frame_size =
-                ir_aligned_size((*ctx).stack_frame_size as usize, 16) as i32;
-            (*ctx).locals_area_size = (*ctx).stack_frame_size as u32;
-            if (*ctx).flags2 & (IR_HAS_VA_ARG_GP | IR_HAS_VA_COPY) != 0
-                && (*ctx).gp_reg_params < (*cc).int_param_regs_count as u32
+    php_zend_helpers::ptr_mut_c(ctx).locals_area_size = php_zend_helpers::ptr_mut_c(ctx).stack_frame_size as u32;
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ctx).flags, IR_VARARG_FUNC) && php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ctx).flags2, IR_HAS_VA_START) {
+        let data = php_zend_helpers::ptr_mut_c(ctx).data as *mut ir_reg_alloc_data;
+        let cc = php_zend_helpers::ptr_mut_c(data).cc;
+        if php_zend_helpers::ptr_mut_c(cc).sysv_varargs() {
+            php_zend_helpers::ptr_mut_c(ctx).flags2 |= IR_16B_FRAME_ALIGNMENT;
+            php_zend_helpers::ptr_mut_c(ctx).stack_frame_size =
+                ir_aligned_size(php_zend_helpers::ptr_mut_c(ctx).stack_frame_size as usize, 16) as i32;
+            php_zend_helpers::ptr_mut_c(ctx).locals_area_size = php_zend_helpers::ptr_mut_c(ctx).stack_frame_size as u32;
+            if php_zend_helpers::ptr_mut_c(ctx).flags2 & (IR_HAS_VA_ARG_GP | IR_HAS_VA_COPY) != 0
+                && php_zend_helpers::ptr_mut_c(ctx).gp_reg_params < php_zend_helpers::ptr_mut_c(cc).int_param_regs_count as u32
             {
                 additional_size +=
-                    (core::mem::size_of::<*mut c_void>() * (*cc).int_param_regs_count as usize)
+                    (core::mem::size_of::<*mut c_void>() * php_zend_helpers::ptr_mut_c(cc).int_param_regs_count as usize)
                         as u32;
             }
-            if (*ctx).flags2 & (IR_HAS_VA_ARG_FP | IR_HAS_VA_COPY) != 0
-                && (*ctx).fp_reg_params < (*cc).fp_param_regs_count as u32
+            if php_zend_helpers::ptr_mut_c(ctx).flags2 & (IR_HAS_VA_ARG_FP | IR_HAS_VA_COPY) != 0
+                && php_zend_helpers::ptr_mut_c(ctx).fp_reg_params < php_zend_helpers::ptr_mut_c(cc).fp_param_regs_count as u32
             {
-                additional_size += 16 * (*cc).fp_param_regs_count as u32;
+                additional_size += 16 * php_zend_helpers::ptr_mut_c(cc).fp_param_regs_count as u32;
             }
         }
     }
-    if php_zend_type_core::value_is_nonzero((*ctx).used_preserved_regs) {
-        let mut used_preserved_regs = (*ctx).used_preserved_regs as ir_regset;
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(ctx).used_preserved_regs) {
+        let mut used_preserved_regs = php_zend_helpers::ptr_mut_c(ctx).used_preserved_regs as ir_regset;
         while used_preserved_regs != IR_REGSET_EMPTY {
             let _reg = ir_regset_pop_first(&mut used_preserved_regs);
             additional_size += core::mem::size_of::<*mut c_void>() as u32;
         }
     }
-    (*ctx).stack_frame_size = ir_aligned_size(
-        (*ctx).stack_frame_size as usize,
+    php_zend_helpers::ptr_mut_c(ctx).stack_frame_size = ir_aligned_size(
+        php_zend_helpers::ptr_mut_c(ctx).stack_frame_size as usize,
         core::mem::size_of::<*mut c_void>(),
     ) as i32;
-    (*ctx).stack_frame_size += additional_size as i32;
-    (*ctx).call_stack_size = 0;
-    if php_zend_type_core::flags_any_set((*ctx).flags2, IR_16B_FRAME_ALIGNMENT) {
-        if php_zend_type_core::flags_are_clear((*ctx).flags, IR_FUNCTION) {
-            while ir_aligned_size((*ctx).stack_frame_size as usize, 16) as i32
-                != (*ctx).stack_frame_size
+    php_zend_helpers::ptr_mut_c(ctx).stack_frame_size += additional_size as i32;
+    php_zend_helpers::ptr_mut_c(ctx).call_stack_size = 0;
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ctx).flags2, IR_16B_FRAME_ALIGNMENT) {
+        if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(ctx).flags, IR_FUNCTION) {
+            while ir_aligned_size(php_zend_helpers::ptr_mut_c(ctx).stack_frame_size as usize, 16) as i32
+                != php_zend_helpers::ptr_mut_c(ctx).stack_frame_size
             {
-                (*ctx).stack_frame_size += core::mem::size_of::<*mut c_void>() as i32;
+                php_zend_helpers::ptr_mut_c(ctx).stack_frame_size += core::mem::size_of::<*mut c_void>() as i32;
             }
-        } else if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) {
+        } else if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut_c(ctx).flags, IR_USE_FRAME_POINTER) {
             while ir_aligned_size(
-                ((*ctx).stack_frame_size
+                (php_zend_helpers::ptr_mut_c(ctx).stack_frame_size
                     + (core::mem::size_of::<*mut c_void>() * 2) as i32) as usize,
                 16,
             ) as i32
-                != (*ctx).stack_frame_size
+                != php_zend_helpers::ptr_mut_c(ctx).stack_frame_size
                     + (core::mem::size_of::<*mut c_void>() * 2) as i32
             {
-                (*ctx).stack_frame_size += core::mem::size_of::<*mut c_void>() as i32;
+                php_zend_helpers::ptr_mut_c(ctx).stack_frame_size += core::mem::size_of::<*mut c_void>() as i32;
             }
         } else {
-            if php_zend_type_core::flags_are_clear((*ctx).flags, IR_NO_STACK_COMBINE) {
+            if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut_c(ctx).flags, IR_NO_STACK_COMBINE) {
                 ir_preallocate_call_stack(ctx);
             }
             while ir_aligned_size(
-                ((*ctx).stack_frame_size
-                    + (*ctx).call_stack_size
+                (php_zend_helpers::ptr_mut_c(ctx).stack_frame_size
+                    + php_zend_helpers::ptr_mut_c(ctx).call_stack_size
                     + core::mem::size_of::<*mut c_void>() as i32) as usize,
                 16,
             ) as i32
-                != (*ctx).stack_frame_size
-                    + (*ctx).call_stack_size
+                != php_zend_helpers::ptr_mut_c(ctx).stack_frame_size
+                    + php_zend_helpers::ptr_mut_c(ctx).call_stack_size
                     + core::mem::size_of::<*mut c_void>() as i32
             {
-                (*ctx).stack_frame_size += core::mem::size_of::<*mut c_void>() as i32;
+                php_zend_helpers::ptr_mut_c(ctx).stack_frame_size += core::mem::size_of::<*mut c_void>() as i32;
             }
         }
     }

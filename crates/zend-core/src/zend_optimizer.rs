@@ -2459,7 +2459,7 @@ pub fn zend_optimizer_classify_function(
     mut name: *mut zend_string,
     mut num_args: uint32_t,
 ) -> uint32_t {
-    unsafe {
+    {
     if zend_string_equals_cstr(
         name,
         b"extract\0" as *const u8 as *const ::core::ffi::c_char,

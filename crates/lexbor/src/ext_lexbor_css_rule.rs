@@ -1076,20 +1076,20 @@ pub fn lxb_css_rule_bad_style_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut status: lxb_status_t = 0;
     static lc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     static rc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    if php_zend_type_core::ptr_is_present((*bad).selectors.data.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(bad).selectors.data.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
-            )((*bad).selectors.data, (*bad).selectors.length, ctx);
+            )(php_zend_helpers::ptr_mut_c(bad).selectors.data, php_zend_helpers::ptr_mut_c(bad).selectors.length, ctx);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return status;
         }
     }
-    if php_zend_type_core::ptr_is_present((*bad).declarations.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(bad).declarations.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -1102,7 +1102,7 @@ pub fn lxb_css_rule_bad_style_serialize(
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return status;
         }
-        status = lxb_css_rule_declaration_list_serialize((*bad).declarations, cb, ctx);
+        status = lxb_css_rule_declaration_list_serialize(php_zend_helpers::ptr_mut_c(bad).declarations, cb, ctx);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return status;
         }

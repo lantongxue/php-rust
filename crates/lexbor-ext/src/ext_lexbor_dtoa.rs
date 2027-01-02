@@ -386,7 +386,7 @@ fn lexbor_grisu2(
     mut end: *mut lxb_char_t,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> size_t {
-    unsafe {
+    {
     let mut v: lexbor_diyfp_t = lexbor_diyfp_t {
         significand: 0,
         exp: 0,

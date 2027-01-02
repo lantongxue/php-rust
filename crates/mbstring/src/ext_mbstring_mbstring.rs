@@ -14015,14 +14015,14 @@ pub fn php_mb_check_encoding(
     mut length: size_t,
     mut encoding: *const mbfl_encoding,
 ) -> bool {
-    unsafe {
+    {
     let mut wchar_buf: [uint32_t; 128] = [0; 128];
     let mut in_0: *mut ::core::ffi::c_uchar = input as *mut ::core::ffi::c_uchar;
     let mut state: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if (*encoding).check.is_some() {
-        return (*encoding).check.expect("non-null function pointer")(in_0, length);
+    if php_zend_helpers::ptr_mut_c(encoding).check.is_some() {
+        return php_zend_helpers::ptr_mut_c(encoding).check.expect("non-null function pointer")(in_0, length);
     }
-    let mut out_len: size_t = (*encoding).to_wchar.expect("non-null function pointer")(
+    let mut out_len: size_t = php_zend_helpers::ptr_mut_c(encoding).to_wchar.expect("non-null function pointer")(
         &raw mut in_0,
         &raw mut length,
         &raw mut wchar_buf as *mut uint32_t,
@@ -14037,7 +14037,7 @@ pub fn php_mb_check_encoding(
         i = i.wrapping_add(1);
     }
     while php_zend_type_core::value_is_nonzero(length) {
-        out_len = (*encoding).to_wchar.expect("non-null function pointer")(
+        out_len = php_zend_helpers::ptr_mut_c(encoding).to_wchar.expect("non-null function pointer")(
             &raw mut in_0,
             &raw mut length,
             &raw mut wchar_buf as *mut uint32_t,

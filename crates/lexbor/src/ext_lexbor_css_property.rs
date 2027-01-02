@@ -7990,17 +7990,17 @@ pub fn lxb_css_property_text_transform_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ws_print: bool = false;
     let mut status: lxb_status_t = 0;
     let mut tt: *const lxb_css_property_text_transform_t = style
         as *const lxb_css_property_text_transform_t;
     ws_print = false_0 != 0;
-    if (*tt).type_case
+    if php_zend_helpers::ptr_mut_c(tt).type_case
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int as lxb_css_text_transform_type_t
     {
         status = lxb_css_value_serialize(
-            (*tt).type_case as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(tt).type_case as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -8009,7 +8009,7 @@ pub fn lxb_css_property_text_transform_serialize(
         }
         ws_print = true_0 != 0;
     }
-    if (*tt).full_width
+    if php_zend_helpers::ptr_mut_c(tt).full_width
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int as lxb_css_text_transform_type_t
     {
         if ws_print {
@@ -8022,7 +8022,7 @@ pub fn lxb_css_property_text_transform_serialize(
             }
         }
         status = lxb_css_value_serialize(
-            (*tt).full_width as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(tt).full_width as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -8031,7 +8031,7 @@ pub fn lxb_css_property_text_transform_serialize(
         }
         ws_print = true_0 != 0;
     }
-    if (*tt).full_size_kana
+    if php_zend_helpers::ptr_mut_c(tt).full_size_kana
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int as lxb_css_text_transform_type_t
     {
         if ws_print {
@@ -8044,7 +8044,7 @@ pub fn lxb_css_property_text_transform_serialize(
             }
         }
         return lxb_css_value_serialize(
-            (*tt).full_size_kana as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(tt).full_size_kana as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -8511,18 +8511,18 @@ pub fn lxb_css_property_hanging_punctuation_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut ws_print: bool = false;
     let mut status: lxb_status_t = 0;
     let mut hp: *const lxb_css_property_hanging_punctuation_t = style
         as *const lxb_css_property_hanging_punctuation_t;
     ws_print = false_0 != 0;
-    if (*hp).type_first
+    if php_zend_helpers::ptr_mut_c(hp).type_first
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_hanging_punctuation_type_t
     {
         status = lxb_css_value_serialize(
-            (*hp).type_first as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(hp).type_first as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -8531,7 +8531,7 @@ pub fn lxb_css_property_hanging_punctuation_serialize(
         }
         ws_print = true_0 != 0;
     }
-    if (*hp).force_allow
+    if php_zend_helpers::ptr_mut_c(hp).force_allow
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_hanging_punctuation_type_t
     {
@@ -8545,7 +8545,7 @@ pub fn lxb_css_property_hanging_punctuation_serialize(
             }
         }
         status = lxb_css_value_serialize(
-            (*hp).force_allow as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(hp).force_allow as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -8554,7 +8554,7 @@ pub fn lxb_css_property_hanging_punctuation_serialize(
         }
         ws_print = true_0 != 0;
     }
-    if (*hp).last
+    if php_zend_helpers::ptr_mut_c(hp).last
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_hanging_punctuation_type_t
     {
@@ -8567,7 +8567,7 @@ pub fn lxb_css_property_hanging_punctuation_serialize(
                 return status;
             }
         }
-        return lxb_css_value_serialize((*hp).last as lxb_css_value_type_t, cb, ctx);
+        return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(hp).last as lxb_css_value_type_t, cb, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -9982,18 +9982,18 @@ pub fn lxb_css_property_text_decoration_line_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut itis: bool = false;
     let mut status: lxb_status_t = 0;
     let mut tdl: *const lxb_css_property_text_decoration_line_t = style
         as *const lxb_css_property_text_decoration_line_t;
     itis = false_0 != 0;
-    if (*tdl).underline
+    if php_zend_helpers::ptr_mut_c(tdl).underline
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_text_decoration_line_type_t
     {
         status = lxb_css_value_serialize(
-            (*tdl).underline as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(tdl).underline as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -10002,7 +10002,7 @@ pub fn lxb_css_property_text_decoration_line_serialize(
         }
         itis = true_0 != 0;
     }
-    if (*tdl).overline
+    if php_zend_helpers::ptr_mut_c(tdl).overline
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_text_decoration_line_type_t
     {
@@ -10016,7 +10016,7 @@ pub fn lxb_css_property_text_decoration_line_serialize(
             }
         }
         status = lxb_css_value_serialize(
-            (*tdl).overline as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(tdl).overline as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -10025,7 +10025,7 @@ pub fn lxb_css_property_text_decoration_line_serialize(
         }
         itis = true_0 != 0;
     }
-    if (*tdl).line_through
+    if php_zend_helpers::ptr_mut_c(tdl).line_through
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_text_decoration_line_type_t
     {
@@ -10039,7 +10039,7 @@ pub fn lxb_css_property_text_decoration_line_serialize(
             }
         }
         status = lxb_css_value_serialize(
-            (*tdl).line_through as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(tdl).line_through as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -10048,7 +10048,7 @@ pub fn lxb_css_property_text_decoration_line_serialize(
         }
         itis = true_0 != 0;
     }
-    if (*tdl).blink
+    if php_zend_helpers::ptr_mut_c(tdl).blink
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
             as lxb_css_text_decoration_line_type_t
     {
@@ -10061,12 +10061,12 @@ pub fn lxb_css_property_text_decoration_line_serialize(
                 return status;
             }
         }
-        return lxb_css_value_serialize((*tdl).blink as lxb_css_value_type_t, cb, ctx);
+        return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(tdl).blink as lxb_css_value_type_t, cb, ctx);
     }
     if itis {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    return lxb_css_value_serialize((*tdl).type_0 as lxb_css_value_type_t, cb, ctx);
+    return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(tdl).type_0 as lxb_css_value_type_t, cb, ctx);
     }
 }
 pub fn lxb_css_property_text_decoration_style_create(
