@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmA;
 use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmW;
@@ -79,7 +80,7 @@ pub fn uriIsWellFormedHostIpFutureMmA(
             _ => return URI_ERROR_SYNTAX,
         }
     }
-    let inputLenChars: size_t = afterLast.offset_from(first) as ::core::ffi::c_long
+    let inputLenChars: size_t = afterLast.c_offset_from(first) as ::core::ffi::c_long
         as size_t;
     let MAX_SIZE_T: size_t = -(1 as ::core::ffi::c_int) as size_t;
     if MAX_SIZE_T.wrapping_sub(inputLenChars)
@@ -209,7 +210,7 @@ pub fn uriIsWellFormedHostIpFutureMmW(
             _ => return URI_ERROR_SYNTAX,
         }
     }
-    let inputLenChars: size_t = afterLast.offset_from(first) as ::core::ffi::c_long
+    let inputLenChars: size_t = afterLast.c_offset_from(first) as ::core::ffi::c_long
         as size_t;
     let MAX_SIZE_T: size_t = -(1 as ::core::ffi::c_int) as size_t;
     if MAX_SIZE_T.wrapping_sub(inputLenChars)

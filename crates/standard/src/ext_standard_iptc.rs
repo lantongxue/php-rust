@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_hash::zend_hash_str_update;
@@ -924,7 +925,7 @@ pub fn zif_iptcembed(
                     *poi = '\0' as i32 as ::core::ffi::c_uchar;
                     spoolbuf = zend_string_truncate(
                         spoolbuf as *mut zend_string,
-                        poi.offset_from(
+                        poi.c_offset_from(
                             &raw mut (*spoolbuf).val as *mut ::core::ffi::c_char
                                 as *mut ::core::ffi::c_uchar,
                         ) as ::core::ffi::c_long as size_t,
@@ -1034,7 +1035,7 @@ pub fn zif_iptcparse(
     }
     // Tag scan lives in the forbid image_core; this adapter builds
     // the "%d#%03d" keyed array in tag order, or false when empty.
-    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let src = php_zend_helpers::c_slice(str as *const u8, str_len);
     let tags = crate::image_core::iptc_parse(src);
     if tags.is_empty() {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;

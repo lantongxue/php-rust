@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, realloc, strlen};
@@ -158,7 +159,7 @@ pub fn xdebug_str_add_uint64(
         pos,
         ((&raw mut buffer as *mut ::core::ffi::c_char)
             .offset(20 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
-            .offset_from(pos) as ::core::ffi::c_long as ::core::ffi::c_int,
+            .c_offset_from(pos) as ::core::ffi::c_long as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     }

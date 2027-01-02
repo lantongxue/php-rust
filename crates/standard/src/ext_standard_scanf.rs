@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -270,7 +271,7 @@ fn scanf_format_slice<'a>(format: *mut ::core::ffi::c_char) -> &'a [u8] {
     if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(format as *const u8, len)
+        php_zend_helpers::c_slice(format as *const u8, len)
     }
     }
 }
@@ -301,11 +302,11 @@ fn BuildCharSet(
     } else {
         (*cset).ranges = ::core::ptr::null_mut::<Range>();
     }
-    let chars = ::core::slice::from_raw_parts_mut((*cset).chars as *mut u8, chars_cap);
+    let chars = php_zend_helpers::c_slice_mut((*cset).chars as *mut u8, chars_cap);
     // Range is repr(C) { start: c_char, end: c_char }, layout-identical
     // to (i8, i8).
     let ranges: &mut [(i8, i8)] = if php_zend_type_core::value_is_positive(ranges_cap) {
-        ::core::slice::from_raw_parts_mut((*cset).ranges as *mut (i8, i8), ranges_cap)
+        php_zend_helpers::c_slice_mut((*cset).ranges as *mut (i8, i8), ranges_cap)
     } else {
         &mut []
     };
@@ -321,12 +322,12 @@ fn CharInSet(
 ) -> ::core::ffi::c_int {
     unsafe {
     let chars: &[u8] = if php_zend_type_core::value_is_positive((*cset).nchars) {
-        ::core::slice::from_raw_parts((*cset).chars as *const u8, (*cset).nchars as usize)
+        php_zend_helpers::c_slice((*cset).chars as *const u8, (*cset).nchars as usize)
     } else {
         &[]
     };
     let ranges: &[(i8, i8)] = if php_zend_type_core::value_is_positive((*cset).nranges) {
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             (*cset).ranges as *const (i8, i8),
             (*cset).nranges as usize,
         )
@@ -612,7 +613,7 @@ pub fn php_sscanf_internal(
                                             {
                                                 zend_try_assign_typed_ref_long(
                                                     ref_0,
-                                                    string.offset_from(baseString)
+                                                    string.c_offset_from(baseString)
                                                         as ::core::ffi::c_long
                                                         as zend_long,
                                                 );
@@ -628,7 +629,7 @@ pub fn php_sscanf_internal(
                                             726525485109251713 => {
                                                 zval_ptr_safe_dtor(_zv as *mut zval);
                                                 let mut __z_0: *mut zval = _zv;
-                                                (*__z_0).value.lval = string.offset_from(baseString)
+                                                (*__z_0).value.lval = string.c_offset_from(baseString)
                                                     as ::core::ffi::c_long
                                                     as zend_long;
                                                 (*__z_0).u1.type_info = IS_LONG as uint32_t;
@@ -641,7 +642,7 @@ pub fn php_sscanf_internal(
                                         add_index_long(
                                             return_value,
                                             fresh18 as zend_ulong,
-                                            string.offset_from(baseString) as zend_long,
+                                            string.c_offset_from(baseString) as zend_long,
                                         );
                                     }
                                     current_block = 11869735117417356968;
@@ -805,7 +806,7 @@ pub fn php_sscanf_internal(
                                                     zend_try_assign_typed_ref_stringl(
                                                         ref_1,
                                                         string,
-                                                        end.offset_from(string)
+                                                        end.c_offset_from(string)
                                                             as ::core::ffi::c_long
                                                             as size_t,
                                                     );
@@ -823,7 +824,7 @@ pub fn php_sscanf_internal(
                                                     let mut __z_1: *mut zval = _zv_0;
                                                     let mut __s: *mut zend_string = zend_string_init(
                                                         string,
-                                                        end.offset_from(string)
+                                                        end.c_offset_from(string)
                                                             as ::core::ffi::c_long
                                                             as size_t,
                                                         false,
@@ -842,7 +843,7 @@ pub fn php_sscanf_internal(
                                                 return_value,
                                                 fresh20 as zend_ulong,
                                                 string,
-                                                end.offset_from(string) as ::core::ffi::c_long
+                                                end.c_offset_from(string) as ::core::ffi::c_long
                                                     as size_t,
                                             );
                                         }
@@ -913,7 +914,7 @@ pub fn php_sscanf_internal(
                                                     zend_try_assign_typed_ref_stringl(
                                                         ref_2,
                                                         string,
-                                                        end.offset_from(string)
+                                                        end.c_offset_from(string)
                                                             as ::core::ffi::c_long
                                                             as size_t,
                                                     );
@@ -932,7 +933,7 @@ pub fn php_sscanf_internal(
                                                     let mut __s_0: *mut zend_string =
                                                         zend_string_init(
                                                             string,
-                                                            end.offset_from(string)
+                                                            end.c_offset_from(string)
                                                                 as ::core::ffi::c_long
                                                                 as size_t,
                                                             false,
@@ -952,7 +953,7 @@ pub fn php_sscanf_internal(
                                                 return_value,
                                                 fresh22 as zend_ulong,
                                                 string,
-                                                end.offset_from(string) as ::core::ffi::c_long
+                                                end.c_offset_from(string) as ::core::ffi::c_long
                                                     as size_t,
                                             );
                                         }

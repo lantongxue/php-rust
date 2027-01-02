@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_compile::executor_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
@@ -895,7 +896,7 @@ fn xdebug_print_opcode_info(
     let mut function_name: [::core::ffi::c_char; 1024] = [0; 1024];
     let mut opnr: ::core::ffi::c_long = (*execute_data)
         .opline
-        .offset_from((*(*execute_data).func).op_array.opcodes) as ::core::ffi::c_long;
+        .c_offset_from((*(*execute_data).func).op_array.opcodes) as ::core::ffi::c_long;
     xdebug_build_fname_from_oparray(&raw mut func_info, op_array);
     xdebug_func_format(
         &raw mut function_name as *mut ::core::ffi::c_char,

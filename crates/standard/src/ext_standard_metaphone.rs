@@ -422,7 +422,7 @@ fn metaphone(
     let src = if php_zend_type_core::value_is_zero(word_len) {
         &[]
     } else {
-        core::slice::from_raw_parts(word, word_len)
+        php_zend_helpers::c_slice(word, word_len)
     };
 
     // The native ctype tables provide entries for all unsigned byte values.
@@ -435,7 +435,7 @@ fn metaphone(
     let mut dest = zend_string_alloc(initial + 1, false);
     let mut capacity = initial + 2;
     loop {
-        let out = core::slice::from_raw_parts_mut(
+        let out = php_zend_helpers::c_slice_mut(
             (&raw mut (*dest).val).cast::<core::mem::MaybeUninit<u8>>(),
             capacity,
         );

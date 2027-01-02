@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_hash::zend_hash_str_find;
@@ -966,8 +967,8 @@ fn with_password_bytes<R>(
 ) -> R {
     unsafe {
     {
-        let first = ::core::slice::from_raw_parts((&raw const (*first).val).cast(), (*first).len);
-        let second = ::core::slice::from_raw_parts((&raw const (*second).val).cast(), (*second).len);
+        let first = php_zend_helpers::c_slice((&raw const (*first).val).cast(), (*first).len);
+        let second = php_zend_helpers::c_slice((&raw const (*second).val).cast(), (*second).len);
         use_bytes(first, second)
     }
     }
@@ -1285,7 +1286,7 @@ pub fn php_password_algo_extract_ident(
     }
     return zend_string_init(
         ident,
-        ident_end.offset_from(ident) as ::core::ffi::c_long as size_t,
+        ident_end.c_offset_from(ident) as ::core::ffi::c_long as size_t,
         false,
     ) as *mut zend_string;
     }

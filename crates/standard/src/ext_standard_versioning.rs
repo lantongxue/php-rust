@@ -274,8 +274,8 @@ pub fn php_canonicalize_version(
     unsafe {
     let len = strlen(version);
     let buf = _safe_emalloc(len, 2 as size_t, 1 as size_t) as *mut ::core::ffi::c_char;
-    let input = ::core::slice::from_raw_parts(version as *const u8, len);
-    let out = ::core::slice::from_raw_parts_mut(buf as *mut u8, len * 2 + 1);
+    let input = php_zend_helpers::c_slice(version as *const u8, len);
+    let out = php_zend_helpers::c_slice_mut(buf as *mut u8, len * 2 + 1);
     let table = *__ctype_b_loc();
     let is_digit = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISdigit as ::core::ffi::c_int != 0;
     let is_alnum = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISalnum as ::core::ffi::c_int != 0;
@@ -289,8 +289,8 @@ pub fn php_version_compare(
     orig_ver2: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     unsafe {
-    let ver1 = ::core::slice::from_raw_parts(orig_ver1 as *const u8, strlen(orig_ver1));
-    let ver2 = ::core::slice::from_raw_parts(orig_ver2 as *const u8, strlen(orig_ver2));
+    let ver1 = php_zend_helpers::c_slice(orig_ver1 as *const u8, strlen(orig_ver1));
+    let ver2 = php_zend_helpers::c_slice(orig_ver2 as *const u8, strlen(orig_ver2));
     let table = *__ctype_b_loc();
     let is_digit = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISdigit as ::core::ffi::c_int != 0;
     let is_alnum = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISalnum as ::core::ffi::c_int != 0;

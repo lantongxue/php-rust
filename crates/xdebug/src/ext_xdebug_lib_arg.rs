@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::decl2::{xdebug_str_new};
 use crate::ext_xdebug_lib_str::xdebug_str_add;
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, realloc, strlen};
@@ -100,17 +101,17 @@ pub fn xdebug_explode(
                 .args
                 .offset(((*args).c - 1 as ::core::ffi::c_int) as isize);
             *fresh1 = malloc(
-                (p2.offset_from(p1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (p2.c_offset_from(p1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *mut ::core::ffi::c_char;
             memcpy(
                 *(*args).args.offset(((*args).c - 1 as ::core::ffi::c_int) as isize)
                     as *mut ::core::ffi::c_void,
                 p1 as *const ::core::ffi::c_void,
-                p2.offset_from(p1) as ::core::ffi::c_long as size_t,
+                p2.c_offset_from(p1) as ::core::ffi::c_long as size_t,
             );
             *(*(*args).args.offset(((*args).c - 1 as ::core::ffi::c_int) as isize))
-                .offset(p2.offset_from(p1) as ::core::ffi::c_long as isize) = '\0' as i32
+                .offset(p2.c_offset_from(p1) as ::core::ffi::c_long as isize) = '\0' as i32
                 as ::core::ffi::c_char;
             p1 = p2.offset(strlen(delim) as isize);
             p2 = xdebug_memnstr(p1, delim, strlen(delim) as ::core::ffi::c_int, endp);
@@ -135,17 +136,17 @@ pub fn xdebug_explode(
                 .args
                 .offset(((*args).c - 1 as ::core::ffi::c_int) as isize);
             *fresh2 = malloc(
-                (endp.offset_from(p1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (endp.c_offset_from(p1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *mut ::core::ffi::c_char;
             memcpy(
                 *(*args).args.offset(((*args).c - 1 as ::core::ffi::c_int) as isize)
                     as *mut ::core::ffi::c_void,
                 p1 as *const ::core::ffi::c_void,
-                endp.offset_from(p1) as ::core::ffi::c_long as size_t,
+                endp.c_offset_from(p1) as ::core::ffi::c_long as size_t,
             );
             *(*(*args).args.offset(((*args).c - 1 as ::core::ffi::c_int) as isize))
-                .offset(endp.offset_from(p1) as ::core::ffi::c_long as isize) = '\0'
+                .offset(endp.c_offset_from(p1) as ::core::ffi::c_long as isize) = '\0'
                 as i32 as ::core::ffi::c_char;
         }
     };

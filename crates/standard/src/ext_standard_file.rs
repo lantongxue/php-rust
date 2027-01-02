@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_stat_path;
 use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
 use php_c2rust_main::main_streams_plain_wrapper::_php_stream_fopen_from_pipe;
@@ -2582,7 +2583,7 @@ pub fn zif_file(
                         windows_eol += 1;
                     }
                     if php_zend_type_core::value_is_nonzero(skip_blank_lines as ::core::ffi::c_int)
-                        && p.offset_from(s) as ::core::ffi::c_long
+                        && p.c_offset_from(s) as ::core::ffi::c_long
                             - windows_eol as ::core::ffi::c_long
                             == 0
                     {
@@ -2595,7 +2596,7 @@ pub fn zif_file(
                             return_value,
                             fresh8 as zend_ulong,
                             s,
-                            (p.offset_from(s) as ::core::ffi::c_long
+                            (p.c_offset_from(s) as ::core::ffi::c_long
                                 - windows_eol as ::core::ffi::c_long)
                                 as size_t,
                         );
@@ -2605,7 +2606,7 @@ pub fn zif_file(
                     p = memchr(
                         p as *const ::core::ffi::c_void,
                         eol_marker as ::core::ffi::c_int,
-                        e.offset_from(p) as ::core::ffi::c_long as size_t,
+                        e.c_offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
                     if php_zend_type_core::ptr_is_absent(p.is_null()) {
                         break;
@@ -2643,13 +2644,13 @@ pub fn zif_file(
                         return_value,
                         fresh7 as zend_ulong,
                         s,
-                        p.offset_from(s) as ::core::ffi::c_long as size_t,
+                        p.c_offset_from(s) as ::core::ffi::c_long as size_t,
                     );
                     s = p;
                     p = memchr(
                         p as *const ::core::ffi::c_void,
                         eol_marker as ::core::ffi::c_int,
-                        e.offset_from(p) as ::core::ffi::c_long as size_t,
+                        e.c_offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
                     if php_zend_type_core::ptr_is_present(p.is_null()) {
                         current_block = 850175865728824115;
@@ -3277,7 +3278,7 @@ pub fn zif_popen(
         memmove(
             z as *mut ::core::ffi::c_void,
             z.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-            mode_len.wrapping_sub(z.offset_from(posix_mode) as ::core::ffi::c_long as size_t),
+            mode_len.wrapping_sub(z.c_offset_from(posix_mode) as ::core::ffi::c_long as size_t),
         );
         mode_len = mode_len.wrapping_sub(1);
     }
@@ -7860,7 +7861,7 @@ pub extern "C" fn php_fgetcsv(
     bptr = buf;
     limit = php_fgetcsv_lookup_trailing_spaces(buf, buf_len) as *mut ::core::ffi::c_char;
     line_end = limit;
-    line_end_len = buf_len.wrapping_sub(limit.offset_from(buf) as ::core::ffi::c_long as size_t);
+    line_end_len = buf_len.wrapping_sub(limit.c_offset_from(buf) as ::core::ffi::c_long as size_t);
     temp_len = buf_len;
     temp = (if false {
         if temp_len
@@ -8092,7 +8093,7 @@ pub extern "C" fn php_fgetcsv(
             } else {
                 mblen(
                     bptr,
-                    limit.offset_from(bptr) as ::core::ffi::c_long as size_t,
+                    limit.c_offset_from(bptr) as ::core::ffi::c_long as size_t,
                 )
             }
         } else {
@@ -8135,7 +8136,7 @@ pub extern "C" fn php_fgetcsv(
                                         tptr = zend_mempcpy(
                                             tptr as *mut ::core::ffi::c_void,
                                             hunk_begin as *const ::core::ffi::c_void,
-                                            (bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                            (bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                                 - 1 as ::core::ffi::c_long)
                                                 as size_t,
                                         )
@@ -8147,7 +8148,7 @@ pub extern "C" fn php_fgetcsv(
                                         tptr = zend_mempcpy(
                                             tptr as *mut ::core::ffi::c_void,
                                             hunk_begin as *const ::core::ffi::c_void,
-                                            bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                            bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                                 as size_t,
                                         )
                                             as *mut ::core::ffi::c_char;
@@ -8159,7 +8160,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             as size_t,
                                     )
                                         as *mut ::core::ffi::c_char;
@@ -8202,7 +8203,7 @@ pub extern "C" fn php_fgetcsv(
                                             _erealloc(temp as *mut ::core::ffi::c_void, temp_len)
                                                 as *mut ::core::ffi::c_char;
                                         tptr = new_temp
-                                            .offset(tptr.offset_from(temp) as ::core::ffi::c_long
+                                            .offset(tptr.c_offset_from(temp) as ::core::ffi::c_long
                                                 as size_t
                                                 as isize);
                                         temp = new_temp;
@@ -8214,7 +8215,7 @@ pub extern "C" fn php_fgetcsv(
                                         limit = php_fgetcsv_lookup_trailing_spaces(buf, buf_len)
                                             as *mut ::core::ffi::c_char;
                                         line_end = limit;
-                                        line_end_len = buf_len.wrapping_sub(limit.offset_from(buf)
+                                        line_end_len = buf_len.wrapping_sub(limit.c_offset_from(buf)
                                             as ::core::ffi::c_long
                                             as size_t);
                                         state = 0 as ::core::ffi::c_int;
@@ -8229,7 +8230,7 @@ pub extern "C" fn php_fgetcsv(
                                         tptr = zend_mempcpy(
                                             tptr as *mut ::core::ffi::c_void,
                                             hunk_begin as *const ::core::ffi::c_void,
-                                            (bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                            (bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                                 - 1 as ::core::ffi::c_long)
                                                 as size_t,
                                         )
@@ -8241,7 +8242,7 @@ pub extern "C" fn php_fgetcsv(
                                         tptr = zend_mempcpy(
                                             tptr as *mut ::core::ffi::c_void,
                                             hunk_begin as *const ::core::ffi::c_void,
-                                            bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                            bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                                 as size_t,
                                         )
                                             as *mut ::core::ffi::c_char;
@@ -8253,7 +8254,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             as size_t,
                                     )
                                         as *mut ::core::ffi::c_char;
@@ -8296,7 +8297,7 @@ pub extern "C" fn php_fgetcsv(
                                             _erealloc(temp as *mut ::core::ffi::c_void, temp_len)
                                                 as *mut ::core::ffi::c_char;
                                         tptr = new_temp
-                                            .offset(tptr.offset_from(temp) as ::core::ffi::c_long
+                                            .offset(tptr.c_offset_from(temp) as ::core::ffi::c_long
                                                 as size_t
                                                 as isize);
                                         temp = new_temp;
@@ -8308,7 +8309,7 @@ pub extern "C" fn php_fgetcsv(
                                         limit = php_fgetcsv_lookup_trailing_spaces(buf, buf_len)
                                             as *mut ::core::ffi::c_char;
                                         line_end = limit;
-                                        line_end_len = buf_len.wrapping_sub(limit.offset_from(buf)
+                                        line_end_len = buf_len.wrapping_sub(limit.c_offset_from(buf)
                                             as ::core::ffi::c_long
                                             as size_t);
                                         state = 0 as ::core::ffi::c_int;
@@ -8323,7 +8324,7 @@ pub extern "C" fn php_fgetcsv(
                                         tptr = zend_mempcpy(
                                             tptr as *mut ::core::ffi::c_void,
                                             hunk_begin as *const ::core::ffi::c_void,
-                                            (bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                            (bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                                 - 1 as ::core::ffi::c_long)
                                                 as size_t,
                                         )
@@ -8335,7 +8336,7 @@ pub extern "C" fn php_fgetcsv(
                                         tptr = zend_mempcpy(
                                             tptr as *mut ::core::ffi::c_void,
                                             hunk_begin as *const ::core::ffi::c_void,
-                                            bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                            bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                                 as size_t,
                                         )
                                             as *mut ::core::ffi::c_char;
@@ -8347,7 +8348,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             as size_t,
                                     )
                                         as *mut ::core::ffi::c_char;
@@ -8390,7 +8391,7 @@ pub extern "C" fn php_fgetcsv(
                                             _erealloc(temp as *mut ::core::ffi::c_void, temp_len)
                                                 as *mut ::core::ffi::c_char;
                                         tptr = new_temp
-                                            .offset(tptr.offset_from(temp) as ::core::ffi::c_long
+                                            .offset(tptr.c_offset_from(temp) as ::core::ffi::c_long
                                                 as size_t
                                                 as isize);
                                         temp = new_temp;
@@ -8402,7 +8403,7 @@ pub extern "C" fn php_fgetcsv(
                                         limit = php_fgetcsv_lookup_trailing_spaces(buf, buf_len)
                                             as *mut ::core::ffi::c_char;
                                         line_end = limit;
-                                        line_end_len = buf_len.wrapping_sub(limit.offset_from(buf)
+                                        line_end_len = buf_len.wrapping_sub(limit.c_offset_from(buf)
                                             as ::core::ffi::c_long
                                             as size_t);
                                         state = 0 as ::core::ffi::c_int;
@@ -8431,7 +8432,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        (bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        (bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             - 1 as ::core::ffi::c_long)
                                             as size_t,
                                     )
@@ -8444,7 +8445,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             as size_t,
                                     )
                                         as *mut ::core::ffi::c_char;
@@ -8469,7 +8470,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        (bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        (bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             - 1 as ::core::ffi::c_long)
                                             as size_t,
                                     )
@@ -8480,7 +8481,7 @@ pub extern "C" fn php_fgetcsv(
                                     tptr = zend_mempcpy(
                                         tptr as *mut ::core::ffi::c_void,
                                         hunk_begin as *const ::core::ffi::c_void,
-                                        bptr.offset_from(hunk_begin) as ::core::ffi::c_long
+                                        bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long
                                             as size_t,
                                     )
                                         as *mut ::core::ffi::c_char;
@@ -8508,7 +8509,7 @@ pub extern "C" fn php_fgetcsv(
                         } else {
                             mblen(
                                 bptr,
-                                limit.offset_from(bptr) as ::core::ffi::c_long as size_t,
+                                limit.c_offset_from(bptr) as ::core::ffi::c_long as size_t,
                             )
                         }
                     } else {
@@ -8551,7 +8552,7 @@ pub extern "C" fn php_fgetcsv(
                         } else {
                             mblen(
                                 bptr,
-                                limit.offset_from(bptr) as ::core::ffi::c_long as size_t,
+                                limit.c_offset_from(bptr) as ::core::ffi::c_long as size_t,
                             )
                         }
                     } else {
@@ -8561,7 +8562,7 @@ pub extern "C" fn php_fgetcsv(
                 tptr = zend_mempcpy(
                     tptr as *mut ::core::ffi::c_void,
                     hunk_begin as *const ::core::ffi::c_void,
-                    bptr.offset_from(hunk_begin) as ::core::ffi::c_long as size_t,
+                    bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long as size_t,
                 ) as *mut ::core::ffi::c_char;
                 bptr = bptr.offset(inc_len as isize);
                 comp_end = tptr;
@@ -8603,7 +8604,7 @@ pub extern "C" fn php_fgetcsv(
                         } else {
                             mblen(
                                 bptr,
-                                limit.offset_from(bptr) as ::core::ffi::c_long as size_t,
+                                limit.c_offset_from(bptr) as ::core::ffi::c_long as size_t,
                             )
                         }
                     } else {
@@ -8613,11 +8614,11 @@ pub extern "C" fn php_fgetcsv(
                 tptr = zend_mempcpy(
                     tptr as *mut ::core::ffi::c_void,
                     hunk_begin as *const ::core::ffi::c_void,
-                    bptr.offset_from(hunk_begin) as ::core::ffi::c_long as size_t,
+                    bptr.c_offset_from(hunk_begin) as ::core::ffi::c_long as size_t,
                 ) as *mut ::core::ffi::c_char;
                 comp_end = php_fgetcsv_lookup_trailing_spaces(
                     temp,
-                    tptr.offset_from(temp) as ::core::ffi::c_long as size_t,
+                    tptr.c_offset_from(temp) as ::core::ffi::c_long as size_t,
                 ) as *mut ::core::ffi::c_char;
                 if *bptr as ::core::ffi::c_int == delimiter as ::core::ffi::c_int {
                     bptr = bptr.offset(1);
@@ -8632,7 +8633,7 @@ pub extern "C" fn php_fgetcsv(
             let mut __z: *mut zval = &raw mut z_tmp;
             let mut __s: *mut zend_string = zend_string_init(
                 temp,
-                comp_end.offset_from(temp) as ::core::ffi::c_long as size_t,
+                comp_end.c_offset_from(temp) as ::core::ffi::c_long as size_t,
                 false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;

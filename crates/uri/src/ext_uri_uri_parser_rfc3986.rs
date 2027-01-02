@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_uriparser::ext_uri_uriparser_uri_copy::uriCopyUriMmA;
 use php_c2rust_uriparser::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmA;
 use php_c2rust_uriparser::ext_uri_uriparser_uri_normalize::uriNormalizeSyntaxExMmA;
@@ -569,7 +570,7 @@ fn handle_pending_oom() -> bool {
 #[inline]
 fn get_text_range_length(mut range: *const UriTextRangeA) -> size_t {
     unsafe {
-    return (*range).afterLast.offset_from((*range).first) as ::core::ffi::c_long as size_t;
+    return (*range).afterLast.c_offset_from((*range).first) as ::core::ffi::c_long as size_t;
     }
 }
 #[inline]
@@ -822,13 +823,13 @@ fn php_uri_parser_rfc3986_username_read(
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         } else if php_zend_type_core::ptr_is_present(c.is_null())
-            && c.offset_from((*uriparser_uri).userInfo.first) as ::core::ffi::c_long
+            && c.c_offset_from((*uriparser_uri).userInfo.first) as ::core::ffi::c_long
                 > 0 as ::core::ffi::c_long
         {
             let mut __z_0: *mut zval = retval;
             let mut __s_0: *mut zend_string = zend_string_init(
                 (*uriparser_uri).userInfo.first,
-                c.offset_from((*uriparser_uri).userInfo.first) as ::core::ffi::c_long as size_t,
+                c.c_offset_from((*uriparser_uri).userInfo.first) as ::core::ffi::c_long as size_t,
                 false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
@@ -863,14 +864,14 @@ fn php_uri_parser_rfc3986_password_read(
             get_text_range_length(&raw const (*uriparser_uri).userInfo),
         ) as *const ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_present(c.is_null())
-            && (*uriparser_uri).userInfo.afterLast.offset_from(c) as ::core::ffi::c_long
+            && (*uriparser_uri).userInfo.afterLast.c_offset_from(c) as ::core::ffi::c_long
                 - 1 as ::core::ffi::c_long
                 > 0 as ::core::ffi::c_long
         {
             let mut __z: *mut zval = retval;
             let mut __s: *mut zend_string = zend_string_init(
                 c.offset(1 as ::core::ffi::c_int as isize),
-                ((*uriparser_uri).userInfo.afterLast.offset_from(c) as ::core::ffi::c_long
+                ((*uriparser_uri).userInfo.afterLast.c_offset_from(c) as ::core::ffi::c_long
                     - 1 as ::core::ffi::c_long) as size_t,
                 false,
             ) as *mut zend_string;
@@ -1009,7 +1010,7 @@ fn port_str_to_zend_long_checked(
     let text: &[u8] = if len == 0 {
         &[]
     } else {
-        ::core::slice::from_raw_parts(str as *const u8, len)
+        php_zend_helpers::c_slice(str as *const u8, len)
     };
     return crate::uri_core::port_str_to_long_checked(text);
     }
@@ -1665,7 +1666,7 @@ fn php_uri_parser_rfc3986_to_string(
                             if php_zend_type_core::ptr_is_present(pos.is_null()) {
                                 uri_string = zend_string_truncate(
                                     uri_string as *mut zend_string,
-                                    pos.offset_from(
+                                    pos.c_offset_from(
                                         &raw mut (*uri_string).val as *mut ::core::ffi::c_char,
                                     ) as ::core::ffi::c_long
                                         as size_t,

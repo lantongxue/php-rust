@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{stderr};
 use php_zend_core::sapi_globals::sapi_globals;
@@ -2593,11 +2594,11 @@ pub fn xdebug_strip_php_stack_trace(
         }
     }
     tmp_buf = calloc(
-        (p.offset_from(buffer) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+        (p.c_offset_from(buffer) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
             as size_t,
         1 as size_t,
     ) as *mut ::core::ffi::c_char;
-    strncpy(tmp_buf, buffer, p.offset_from(buffer) as ::core::ffi::c_long as size_t);
+    strncpy(tmp_buf, buffer, p.c_offset_from(buffer) as ::core::ffi::c_long as size_t);
     return tmp_buf;
     }
 }

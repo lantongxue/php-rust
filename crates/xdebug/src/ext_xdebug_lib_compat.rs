@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_compile::zend_get_compiled_variable_name;
 use php_zend_core::zend_alloc::_estrndup;
@@ -735,7 +736,7 @@ pub fn xdebug_base64_encode(
         ::core::ffi::c_uchar,
     >();
     end = xdebug_base64_encode_impl(data, data_len, retval);
-    *new_len = end.offset_from(retval) as ::core::ffi::c_long as size_t;
+    *new_len = end.c_offset_from(retval) as ::core::ffi::c_long as size_t;
     return retval;
     }
 }
@@ -795,7 +796,7 @@ pub fn xdebug_addslashes(
             return zend_string_copy(str as *mut zend_string) as *mut zend_string;
         }
         _ => {
-            offset = source.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
+            offset = source.c_offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t;
             new_str = zend_string_safe_alloc(
                 2 as size_t,
@@ -849,20 +850,20 @@ pub fn xdebug_addslashes(
                 .len
                 .wrapping_sub(
                     target
-                        .offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
+                        .c_offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as size_t,
                 ) > 16 as size_t
             {
                 new_str = zend_string_truncate(
                     new_str as *mut zend_string,
                     target
-                        .offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
+                        .c_offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as size_t,
                     false,
                 ) as *mut zend_string;
             } else {
                 (*new_str).len = target
-                    .offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
+                    .c_offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as size_t;
             }
             return new_str;

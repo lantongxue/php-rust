@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::sapi_module;
 use crate::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_operators::zend_tolower_map;
@@ -1125,10 +1126,10 @@ fn zend_memnrstr(
         return zend_memrchr(
             haystack as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
-            p.offset_from(haystack) as ::core::ffi::c_long as size_t,
+            p.c_offset_from(haystack) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
     }
-    off_p = end.offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
+    off_p = end.c_offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
     off_s = if php_zend_type_core::value_is_positive(off_p) {
         off_p as size_t
     } else {
@@ -1147,7 +1148,7 @@ fn zend_memnrstr(
             p = zend_memrchr(
                 haystack as *const ::core::ffi::c_void,
                 *needle as ::core::ffi::c_int,
-                (p.offset_from(haystack) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+                (p.c_offset_from(haystack) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(p.is_null()) {
@@ -1225,7 +1226,7 @@ fn zend_memnistr(
     if (php_zend_type_core::value_is_zero(needle_len)) {
         return haystack;
     }
-    if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
+    if (needle_len > end.c_offset_from(haystack) as ::core::ffi::c_long as size_t)
     {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -1236,14 +1237,14 @@ fn zend_memnistr(
     let mut p_lower: *const ::core::ffi::c_char = memchr(
         haystack as *const ::core::ffi::c_void,
         first_lower as ::core::ffi::c_int,
-        end.offset_from(haystack) as ::core::ffi::c_long as size_t,
+        end.c_offset_from(haystack) as ::core::ffi::c_long as size_t,
     ) as *const ::core::ffi::c_char;
     let mut p_upper: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
         let mut upper_search_length: size_t = (if php_zend_type_core::value_is_one(needle_len) && php_zend_type_core::ptr_is_present(p_lower.is_null()) {
-            p_lower.offset_from(haystack) as ::core::ffi::c_long
+            p_lower.c_offset_from(haystack) as ::core::ffi::c_long
         } else {
-            end.offset_from(haystack) as ::core::ffi::c_long
+            end.c_offset_from(haystack) as ::core::ffi::c_long
         }) as size_t;
         p_upper = memchr(
             haystack as *const ::core::ffi::c_void,
@@ -1281,14 +1282,14 @@ fn zend_memnistr(
             p_lower = memchr(
                 p_lower.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
                 first_lower as ::core::ffi::c_int,
-                end.offset_from(p_lower) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p_lower) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
         }
         if p_upper == p {
             p_upper = memchr(
                 p_upper.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
                 first_upper as ::core::ffi::c_int,
-                end.offset_from(p_upper) as ::core::ffi::c_long as size_t,
+                end.c_offset_from(p_upper) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
         }
         p = if php_zend_type_core::ptr_is_absent(p_upper.is_null()) || php_zend_type_core::ptr_is_present(p_lower.is_null()) && p_lower < p_upper {
@@ -1312,8 +1313,8 @@ fn php_bin2hex(
         0 as size_t,
         false,
     ) as *mut zend_string;
-    let input = ::core::slice::from_raw_parts(old, oldlen);
-    let out = ::core::slice::from_raw_parts_mut(
+    let input = php_zend_helpers::c_slice(old, oldlen);
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*result).val as *mut ::core::ffi::c_char as *mut u8,
         oldlen.wrapping_mul(2),
     );
@@ -1330,8 +1331,8 @@ fn php_hex2bin(
     unsafe {
     let target_length: size_t = oldlen >> 1 as ::core::ffi::c_int;
     let str = zend_string_alloc(target_length, false) as *mut zend_string;
-    let input = ::core::slice::from_raw_parts(old, oldlen);
-    let out = ::core::slice::from_raw_parts_mut(
+    let input = php_zend_helpers::c_slice(old, oldlen);
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
         target_length,
     );
@@ -1999,7 +2000,7 @@ fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> zend_resu
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(input, len)
+        php_zend_helpers::c_slice(input, len)
     };
     let ok = crate::string_codec_core::fill_char_mask(input, mask, |warning| {
         let message = match warning {
@@ -2024,7 +2025,7 @@ fn php_trim_int(
 ) -> *mut zend_string {
     unsafe {
     // SAFETY: Zend keeps the input string alive while trimming it.
-    let bytes = ::core::slice::from_raw_parts(
+    let bytes = php_zend_helpers::c_slice(
         (&raw const (*str).val).cast::<u8>(),
         (*str).len,
     );
@@ -2565,7 +2566,7 @@ pub fn zif_wordwrap(
     }
     let input_ptr = (&raw const (*text).val).cast::<u8>();
     let input_len = (*text).len;
-    let separator = ::core::slice::from_raw_parts(breakchar.cast::<u8>(), breakchar_len);
+    let separator = php_zend_helpers::c_slice(breakchar.cast::<u8>(), breakchar_len);
     let width = linelength.max(0) as usize;
     let fallible = php_zend_type_core::value_is_nonzero(true_0);
     let mut newtext;
@@ -2574,13 +2575,13 @@ pub fn zif_wordwrap(
         if php_zend_type_core::ptr_is_absent(newtext.is_null()) {
             return;
         }
-        let output = ::core::slice::from_raw_parts_mut(
+        let output = php_zend_helpers::c_slice_mut(
             (&raw mut (*newtext).val).cast::<u8>(), input_len,
         );
         crate::wordwrap_core::replace_spaces(output, width, separator[0]);
     } else {
         use crate::wordwrap_core::{append, Scanner};
-        let input = ::core::slice::from_raw_parts(input_ptr, input_len);
+        let input = php_zend_helpers::c_slice(input_ptr, input_len);
         let mut remaining_breaks;
         if php_zend_type_core::value_is_positive(width) {
             remaining_breaks = input_len / width + 1;
@@ -2608,7 +2609,7 @@ pub fn zif_wordwrap(
                 remaining_breaks = left / width + 1;
             }
             if let Some(chunk) = scan.next_chunk(input, separator.len(), prefix, width, docut) {
-                let output = ::core::slice::from_raw_parts_mut(
+                let output = php_zend_helpers::c_slice_mut(
                     (&raw mut (*newtext).val).cast::<::core::mem::MaybeUninit<u8>>(),
                     (*newtext).len + 1,
                 );
@@ -2621,7 +2622,7 @@ pub fn zif_wordwrap(
                 remaining_breaks -= 1;
             }
         }
-        let output = ::core::slice::from_raw_parts_mut(
+        let output = php_zend_helpers::c_slice_mut(
             (&raw mut (*newtext).val).cast::<::core::mem::MaybeUninit<u8>>(),
             (*newtext).len + 1,
         );
@@ -2652,11 +2653,11 @@ pub fn php_explode(
     unsafe {
     // Pure-Rust line: splitting logic lives in string_codec_core;
     // this adapter only materialises zend_strings into the array.
-    let delim_bytes = ::core::slice::from_raw_parts(
+    let delim_bytes = php_zend_helpers::c_slice(
         &raw const (*delim).val as *const u8,
         (*delim).len,
     );
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw const (*str).val as *const u8,
         (*str).len,
     );
@@ -2711,11 +2712,11 @@ pub fn php_explode_negative_limit(
 ) {
     unsafe {
     // Pure-Rust line: splitting logic lives in string_codec_core.
-    let delim_bytes = ::core::slice::from_raw_parts(
+    let delim_bytes = php_zend_helpers::c_slice(
         &raw const (*delim).val as *const u8,
         (*delim).len,
     );
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw const (*str).val as *const u8,
         (*str).len,
     );
@@ -3639,8 +3640,8 @@ pub fn zif_strtok(
     }
     // Pure-Rust line: token scanning lives in string_codec_core;
     // the adapter owns the strtok_string/strtok_last state.
-    let remaining = ::core::slice::from_raw_parts(p as *const u8, pe.offset_from(p) as size_t);
-    let tok_bytes = ::core::slice::from_raw_parts(
+    let remaining = php_zend_helpers::c_slice(p as *const u8, pe.c_offset_from(p) as size_t);
+    let tok_bytes = php_zend_helpers::c_slice(
         &raw const (*tok).val as *const u8,
         (*tok).len,
     );
@@ -3886,13 +3887,13 @@ pub fn zif_str_increment(
         );
         return;
     }
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
     );
     let mut incremented: *mut zend_string =
         zend_string_alloc((*str).len + 1, false) as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*incremented).val as *mut ::core::ffi::c_char as *mut u8,
         (*str).len + 1,
     );
@@ -3993,13 +3994,13 @@ pub fn zif_str_decrement(
         );
         return;
     }
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
     );
     let mut decremented: *mut zend_string =
         zend_string_alloc((*str).len, false) as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*decremented).val as *mut ::core::ffi::c_char as *mut u8,
         (*str).len,
     );
@@ -4038,12 +4039,12 @@ pub fn php_basename(
     let path: &[u8] = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(s as *const u8, len)
+        php_zend_helpers::c_slice(s as *const u8, len)
     };
     let suffix_slice: Option<&[u8]> = if php_zend_type_core::ptr_is_absent(suffix.is_null()) {
         None
     } else {
-        Some(::core::slice::from_raw_parts(suffix as *const u8, suffix_len))
+        Some(php_zend_helpers::c_slice(suffix as *const u8, suffix_len))
     };
     let mut mb = |rest: &[u8]| mblen(rest.as_ptr() as *const ::core::ffi::c_char, rest.len());
     let mut mb_reset = || {
@@ -4216,12 +4217,12 @@ fn _zend_dirname(
     let input: &[u8] = if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+        php_zend_helpers::c_slice(&raw const (*str).val as *const u8, (*str).len)
     };
     let out: &mut [u8] = if php_zend_type_core::value_is_zero((*str).len) {
         &mut []
     } else {
-        ::core::slice::from_raw_parts_mut(&raw mut (*ret).val as *mut u8, (*str).len)
+        php_zend_helpers::c_slice_mut(&raw mut (*ret).val as *mut u8, (*str).len)
     };
     let new_len = crate::string_codec_core::dirname_levels(
         input,
@@ -4606,7 +4607,7 @@ pub fn zif_pathinfo(
         let base_slice: &[u8] = if php_zend_type_core::value_is_zero((*ret).len) {
             &[]
         } else {
-            ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
+            php_zend_helpers::c_slice(&raw const (*ret).val as *const u8, (*ret).len)
         };
         if let Some(ext_start) =
             crate::string_codec_core::pathinfo_extension_start(base_slice)
@@ -4634,7 +4635,7 @@ pub fn zif_pathinfo(
         let base_slice: &[u8] = if php_zend_type_core::value_is_zero((*ret).len) {
             &[]
         } else {
-            ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
+            php_zend_helpers::c_slice(&raw const (*ret).val as *const u8, (*ret).len)
         };
         idx_0 = crate::string_codec_core::pathinfo_filename_len(base_slice)
             as ptrdiff_t;
@@ -4715,13 +4716,13 @@ fn php_strspn_strcspn_common(
     // SAFETY: each nonempty range is part of one initialized byte buffer.
     // Equal endpoints can describe an empty range without valid storage.
     {
-        let haystack_len = haystack_end.offset_from(haystack) as usize;
-        let haystack = ::core::slice::from_raw_parts(haystack.cast::<u8>(), haystack_len);
+        let haystack_len = haystack_end.c_offset_from(haystack) as usize;
+        let haystack = php_zend_helpers::c_slice(haystack.cast::<u8>(), haystack_len);
         let mask = if characters == characters_end {
             &[]
         } else {
-            let len = characters_end.offset_from(characters) as usize;
-            ::core::slice::from_raw_parts(characters.cast::<u8>(), len)
+            let len = characters_end.c_offset_from(characters) as usize;
+            php_zend_helpers::c_slice(characters.cast::<u8>(), len)
         };
         byte_span_core::prefix_len(haystack, mask, must_match)
     }
@@ -4906,7 +4907,7 @@ pub fn zif_stristr(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    found_offset = found.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+    found_offset = found.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
     if part {
         let mut __z_2: *mut zval = return_value;
@@ -4949,7 +4950,7 @@ fn _zend_strstr(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    found_offset = found.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+    found_offset = found.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as zend_long;
     if part {
         let mut __z: *mut zval = return_value;
@@ -5880,7 +5881,7 @@ fn _zend_strpos(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = found.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+    (*__z).value.lval = found.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
@@ -6386,7 +6387,7 @@ pub fn zif_stripos(
         return;
     }
     let mut __z_2: *mut zval = return_value;
-    (*__z_2).value.lval = found.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+    (*__z_2).value.lval = found.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
     }
@@ -6576,7 +6577,7 @@ pub fn zif_strrpos(
         return;
     }
     let mut __z_2: *mut zval = return_value;
-    (*__z_2).value.lval = found.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+    (*__z_2).value.lval = found.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
     }
@@ -6762,7 +6763,7 @@ pub fn zif_strripos(
                 == lowered as ::core::ffi::c_int
             {
                 let mut __z_2: *mut zval = return_value;
-                (*__z_2).value.lval = e.offset_from(p) as zend_long
+                (*__z_2).value.lval = e.c_offset_from(p) as zend_long
                     + (if php_zend_type_core::value_is_positive(offset) {
                         offset
                     } else {
@@ -6827,7 +6828,7 @@ pub fn zif_strripos(
     if php_zend_type_core::ptr_is_present(found.is_null()) {
         let mut __z_3: *mut zval = return_value;
         (*__z_3).value.lval = found
-            .offset_from(&raw mut (*haystack_dup).val as *mut ::core::ffi::c_char)
+            .c_offset_from(&raw mut (*haystack_dup).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         zend_string_release_ex(needle_dup as *mut zend_string, false);
@@ -6996,7 +6997,7 @@ pub fn zif_strrchr(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    found_offset = found.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+    found_offset = found.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as zend_long;
     if part {
         let mut __z_2: *mut zval = return_value;
@@ -7032,9 +7033,9 @@ fn write_chunk_split(
     // SAFETY: the inputs are initialized Zend string bytes (or the static
     // default delimiter). The successful allocator returned a fresh, disjoint
     // string with len bytes plus a terminator; its payload is not initialized.
-    let source = ::core::slice::from_raw_parts(source.cast::<u8>(), source_len);
-    let separator = ::core::slice::from_raw_parts(separator.cast::<u8>(), separator_len);
-    let output = ::core::slice::from_raw_parts_mut(
+    let source = php_zend_helpers::c_slice(source.cast::<u8>(), source_len);
+    let separator = php_zend_helpers::c_slice(separator.cast::<u8>(), separator_len);
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
         (*result).len + 1,
     );
@@ -7863,11 +7864,11 @@ pub fn zif_substr_replace(
             false,
         ) as *mut zend_string;
         crate::string_codec_core::write_substr_replace(
-            ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len),
-            ::core::slice::from_raw_parts(&raw const (*repl_str).val as *const u8, (*repl_str).len),
+            php_zend_helpers::c_slice(&raw const (*str).val as *const u8, (*str).len),
+            php_zend_helpers::c_slice(&raw const (*repl_str).val as *const u8, (*repl_str).len),
             f as size_t,
             l as size_t,
-            ::core::slice::from_raw_parts_mut(&raw mut (*result).val as *mut u8, (*result).len),
+            php_zend_helpers::c_slice_mut(&raw mut (*result).val as *mut u8, (*result).len),
         );
         *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*result).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
@@ -8050,11 +8051,11 @@ pub fn zif_substr_replace(
                             false,
                         ) as *mut zend_string;
                         crate::string_codec_core::write_substr_replace(
-                            ::core::slice::from_raw_parts(&raw const (*orig_str).val as *const u8, (*orig_str).len),
-                            ::core::slice::from_raw_parts(&raw const (*repl_str_0).val as *const u8, (*repl_str_0).len),
+                            php_zend_helpers::c_slice(&raw const (*orig_str).val as *const u8, (*orig_str).len),
+                            php_zend_helpers::c_slice(&raw const (*repl_str_0).val as *const u8, (*repl_str_0).len),
                             f as size_t,
                             l as size_t,
-                            ::core::slice::from_raw_parts_mut(&raw mut (*result).val as *mut u8, (*result).len),
+                            php_zend_helpers::c_slice_mut(&raw mut (*result).val as *mut u8, (*result).len),
                         );
                         zend_tmp_string_release(tmp_repl_str_0);
                     } else {
@@ -8065,14 +8066,14 @@ pub fn zif_substr_replace(
                             false,
                         ) as *mut zend_string;
                         crate::string_codec_core::write_substr_replace(
-                            ::core::slice::from_raw_parts(
+                            php_zend_helpers::c_slice(
                                 &raw const (*orig_str).val as *const u8,
                                 (*orig_str).len,
                             ),
                             &[],
                             f as size_t,
                             l as size_t,
-                            ::core::slice::from_raw_parts_mut(
+                            php_zend_helpers::c_slice_mut(
                                 &raw mut (*result).val as *mut u8,
                                 (*result).len,
                             ),
@@ -8087,11 +8088,11 @@ pub fn zif_substr_replace(
                         false,
                     ) as *mut zend_string;
                     crate::string_codec_core::write_substr_replace(
-                        ::core::slice::from_raw_parts(&raw const (*orig_str).val as *const u8, (*orig_str).len),
-                        ::core::slice::from_raw_parts(&raw const (*repl_str).val as *const u8, (*repl_str).len),
+                        php_zend_helpers::c_slice(&raw const (*orig_str).val as *const u8, (*orig_str).len),
+                        php_zend_helpers::c_slice(&raw const (*repl_str).val as *const u8, (*repl_str).len),
                         f as size_t,
                         l as size_t,
-                        ::core::slice::from_raw_parts_mut(&raw mut (*result).val as *mut u8, (*result).len),
+                        php_zend_helpers::c_slice_mut(&raw mut (*result).val as *mut u8, (*result).len),
                     );
                 }
                 *(&raw mut (*result).val as *mut ::core::ffi::c_char)
@@ -8206,11 +8207,11 @@ pub fn zif_quotemeta(
     // Pure-Rust line: quotemeta loop lives in string_codec_core.
     q = (&raw mut (*str).val as *mut ::core::ffi::c_char).offset(
         crate::string_codec_core::write_quotemeta(
-            ::core::slice::from_raw_parts(
+            php_zend_helpers::c_slice(
                 &raw mut (*old).val as *const ::core::ffi::c_char as *const u8,
                 (*old).len,
             ),
-            ::core::slice::from_raw_parts_mut(
+            php_zend_helpers::c_slice_mut(
                 &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
                 (*old).len * 2,
             ),
@@ -8220,7 +8221,7 @@ pub fn zif_quotemeta(
     let mut __z_1: *mut zval = return_value;
     let mut __s_0: *mut zend_string = zend_string_truncate(
         str as *mut zend_string,
-        q.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+        q.c_offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             as size_t,
         false,
     ) as *mut zend_string;
@@ -8730,7 +8731,7 @@ pub fn zif_ucwords(
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     // Pure-Rust line: ucwords loop lives in string_codec_core.
     crate::string_codec_core::ucwords_in_place(
-        ::core::slice::from_raw_parts_mut(
+        php_zend_helpers::c_slice_mut(
             &raw mut (*(*return_value).value.str_0).val as *mut ::core::ffi::c_char as *mut u8,
             (*(*return_value).value.str_0).len,
         ),
@@ -8749,8 +8750,8 @@ fn php_byte_translation(
     // SAFETY: callers supply two readable mappings of the same nonzero length.
     {
         byte_map_core::Translation::new(
-            ::core::slice::from_raw_parts(from.cast::<u8>(), len),
-            ::core::slice::from_raw_parts(to.cast::<u8>(), len),
+            php_zend_helpers::c_slice(from.cast::<u8>(), len),
+            php_zend_helpers::c_slice(to.cast::<u8>(), len),
         )
     }
     }
@@ -8771,7 +8772,7 @@ pub fn php_strtr(
     // Snapshot the mapping first: a caller may use bytes from the same buffer.
     let mapping = { php_byte_translation(str_from, str_to, trlen) };
     // SAFETY: the caller provides writable, initialized string bytes.
-    mapping.translate_in_place({ ::core::slice::from_raw_parts_mut(str.cast::<u8>(), len) });
+    mapping.translate_in_place({ php_zend_helpers::c_slice_mut(str.cast::<u8>(), len) });
     str
     }
 }
@@ -8790,7 +8791,7 @@ fn php_strtr_ex(
     }
     let mapping = { php_byte_translation(str_from, str_to, trlen) };
     let input = {
-        ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len)
+        php_zend_helpers::c_slice((&raw const (*str).val).cast::<u8>(), len)
     };
     let Some(first) = mapping.first_replacement(input) else {
         return { zend_string_copy(str) };
@@ -8800,7 +8801,7 @@ fn php_strtr_ex(
     // Treat it as MaybeUninit until the complete output has been written.
     let result = { zend_string_alloc(len, false) };
     let output = {
-        ::core::slice::from_raw_parts_mut(
+        php_zend_helpers::c_slice_mut(
             (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
             len + 1,
         )
@@ -9040,7 +9041,7 @@ fn php_strtr_array_ex(
     // Pure-Rust line: longest-match scan in string_codec_core;
     // value conversion and smart_str appends stay here, in
     // match order.
-    let input_bytes = ::core::slice::from_raw_parts(str as *const u8, slen);
+    let input_bytes = php_zend_helpers::c_slice(str as *const u8, slen);
     loop {
         if (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -9223,7 +9224,7 @@ fn php_char_to_str_ex(
             p = memchr(
                 p as *const ::core::ffi::c_void,
                 from as ::core::ffi::c_int,
-                e.offset_from(p) as ::core::ffi::c_long as size_t,
+                e.c_offset_from(p) as ::core::ffi::c_long as size_t,
             ) as *mut ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(p.is_null()) {
                 break;
@@ -9231,7 +9232,7 @@ fn php_char_to_str_ex(
             target = zend_mempcpy(
                 target as *mut ::core::ffi::c_void,
                 s as *const ::core::ffi::c_void,
-                p.offset_from(s) as ::core::ffi::c_long as size_t,
+                p.c_offset_from(s) as ::core::ffi::c_long as size_t,
             ) as *mut ::core::ffi::c_char;
             target = zend_mempcpy(
                 target as *mut ::core::ffi::c_void,
@@ -9249,7 +9250,7 @@ fn php_char_to_str_ex(
             target = zend_mempcpy(
                 target as *mut ::core::ffi::c_void,
                 s as *const ::core::ffi::c_void,
-                e.offset_from(s) as ::core::ffi::c_long as size_t,
+                e.c_offset_from(s) as ::core::ffi::c_long as size_t,
             ) as *mut ::core::ffi::c_char;
         }
     } else {
@@ -9309,7 +9310,7 @@ fn php_str_to_str_ex(
                 }
                 memcpy(
                     (&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(
-                        r.offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
+                        r.c_offset_from(&raw mut (*haystack).val as *mut ::core::ffi::c_char)
                             as ::core::ffi::c_long as isize,
                     ) as *mut ::core::ffi::c_void,
                     str as *const ::core::ffi::c_void,
@@ -9367,7 +9368,7 @@ fn php_str_to_str_ex(
                     e = zend_mempcpy(
                         e as *mut ::core::ffi::c_void,
                         p as *const ::core::ffi::c_void,
-                        r.offset_from(p) as ::core::ffi::c_long as size_t,
+                        r.c_offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
                     e = zend_mempcpy(
                         e as *mut ::core::ffi::c_void,
@@ -9381,7 +9382,7 @@ fn php_str_to_str_ex(
                     e = zend_mempcpy(
                         e as *mut ::core::ffi::c_void,
                         p as *const ::core::ffi::c_void,
-                        end.offset_from(p) as ::core::ffi::c_long as size_t,
+                        end.c_offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
                 }
                 *e = '\0' as i32 as ::core::ffi::c_char;
@@ -9440,7 +9441,7 @@ fn php_str_to_str_i_ex(
                 }
                 memcpy(
                     (&raw mut (*new_str).val as *mut ::core::ffi::c_char)
-                        .offset(r.offset_from(lc_haystack) as ::core::ffi::c_long as isize)
+                        .offset(r.c_offset_from(lc_haystack) as ::core::ffi::c_long as isize)
                         as *mut ::core::ffi::c_void,
                     str as *const ::core::ffi::c_void,
                     str_len,
@@ -9509,9 +9510,9 @@ fn php_str_to_str_i_ex(
                     e = zend_mempcpy(
                         e as *mut ::core::ffi::c_void,
                         (&raw mut (*haystack).val as *mut ::core::ffi::c_char)
-                            .offset(p.offset_from(lc_haystack) as ::core::ffi::c_long as isize)
+                            .offset(p.c_offset_from(lc_haystack) as ::core::ffi::c_long as isize)
                             as *const ::core::ffi::c_void,
-                        r.offset_from(p) as ::core::ffi::c_long as size_t,
+                        r.c_offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
                     e = zend_mempcpy(
                         e as *mut ::core::ffi::c_void,
@@ -9525,9 +9526,9 @@ fn php_str_to_str_i_ex(
                     e = zend_mempcpy(
                         e as *mut ::core::ffi::c_void,
                         (&raw mut (*haystack).val as *mut ::core::ffi::c_char)
-                            .offset(p.offset_from(lc_haystack) as ::core::ffi::c_long as isize)
+                            .offset(p.c_offset_from(lc_haystack) as ::core::ffi::c_long as isize)
                             as *const ::core::ffi::c_void,
-                        end.offset_from(p) as ::core::ffi::c_long as size_t,
+                        end.c_offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
                 }
                 *e = '\0' as i32 as ::core::ffi::c_char;
@@ -9568,9 +9569,9 @@ pub fn php_str_to_str(
     // string_codec_core; this adapter owns allocation sizing
     // (including the safe_alloc overflow check) as the C
     // original does.
-    let haystack_bytes = ::core::slice::from_raw_parts(haystack as *const u8, length);
-    let needle_bytes = ::core::slice::from_raw_parts(needle as *const u8, needle_len);
-    let repl_bytes = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let haystack_bytes = php_zend_helpers::c_slice(haystack as *const u8, length);
+    let needle_bytes = php_zend_helpers::c_slice(needle as *const u8, needle_len);
+    let repl_bytes = php_zend_helpers::c_slice(str as *const u8, str_len);
     if needle_len >= length {
         if needle_len > length || haystack_bytes != needle_bytes {
             return zend_string_init(haystack, length, false)
@@ -9582,7 +9583,7 @@ pub fn php_str_to_str(
         let new_str = zend_string_init(haystack, length, false)
             as *mut zend_string;
         let buf =
-            ::core::slice::from_raw_parts_mut(&raw mut (*new_str).val as *mut u8, length);
+            php_zend_helpers::c_slice_mut(&raw mut (*new_str).val as *mut u8, length);
         crate::string_codec_core::replace_in_place_same_len(buf, needle_bytes, repl_bytes);
         return new_str;
     }
@@ -9602,7 +9603,7 @@ pub fn php_str_to_str(
             false,
         ) as *mut zend_string;
     }
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*new_str).val as *mut u8,
         (*new_str).len,
     );
@@ -10331,8 +10332,8 @@ pub fn zif_strrev(
     let n = zend_string_alloc(len, false);
     // SAFETY: Zend's parsed input is live and initialized. The allocator
     // returned a disjoint string with len uninitialized bytes and a NUL slot.
-    let source = ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len);
-    let output = ::core::slice::from_raw_parts_mut(
+    let source = php_zend_helpers::c_slice((&raw const (*str).val).cast::<u8>(), len);
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*n).val).cast::<::core::mem::MaybeUninit<u8>>(),
         len + 1,
     );
@@ -10510,8 +10511,8 @@ pub fn zif_similar_text(
     // Z_PARAM_STR supplies live Zend strings; their byte lengths exclude
     // only the terminator. Limit the borrows to this call before ref writes.
     sim = {
-        let left = ::core::slice::from_raw_parts((&raw const (*t1).val).cast::<u8>(), (*t1).len);
-        let right = ::core::slice::from_raw_parts((&raw const (*t2).val).cast::<u8>(), (*t2).len);
+        let left = php_zend_helpers::c_slice((&raw const (*t1).val).cast::<u8>(), (*t1).len);
+        let right = php_zend_helpers::c_slice((&raw const (*t2).val).cast::<u8>(), (*t2).len);
         crate::similar_text_core::score(left, right)
     };
     if compute_percentage {
@@ -10920,7 +10921,7 @@ pub fn php_stripcslashes(str: *mut zend_string) {
     unsafe {
     let len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
-    let bytes = ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), len + 1);
+    let bytes = php_zend_helpers::c_slice_mut((&raw mut (*str).val).cast::<u8>(), len + 1);
     let decoded_len = crate::string_codec_core::strip_c_slashes_in_place(&mut bytes[..len]);
     if php_zend_type_core::value_is_nonzero(decoded_len) {
         bytes[decoded_len] = 0;
@@ -10946,10 +10947,10 @@ pub fn php_addcslashes_str(
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(str.cast::<u8>(), len)
+        php_zend_helpers::c_slice(str.cast::<u8>(), len)
     };
     let capacity = (*new_str).len;
-    let output = ::core::slice::from_raw_parts_mut(
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*new_str).val).cast::<::core::mem::MaybeUninit<u8>>(),
         capacity + 1,
     );
@@ -11027,7 +11028,7 @@ fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return zend_empty_string.get() as *mut zend_string;
     }
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw const (*str).val as *const u8,
         (*str).len,
     );
@@ -11042,7 +11043,7 @@ fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
         false,
     ) as *mut zend_string;
     let capacity = (*new_str).len;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*new_str).val as *mut u8,
         capacity + 1,
     );
@@ -11065,7 +11066,7 @@ pub fn php_stripslashes(str: *mut zend_string) {
     let original_len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
     let bytes =
-        ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), original_len + 1);
+        php_zend_helpers::c_slice_mut((&raw mut (*str).val).cast::<u8>(), original_len + 1);
     let written = crate::string_codec_core::stripslashes_bytes::in_place(&mut bytes[..original_len]);
     if written != original_len {
         bytes[written] = 0;
@@ -12059,11 +12060,11 @@ pub fn zif_hebrev(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    let input = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let input = php_zend_helpers::c_slice(str as *const u8, str_len);
     heb_str = _emalloc(str_len) as *mut ::core::ffi::c_char;
-    let heb = ::core::slice::from_raw_parts_mut(heb_str as *mut u8, str_len);
+    let heb = php_zend_helpers::c_slice_mut(heb_str as *mut u8, str_len);
     broken_str = zend_string_alloc(str_len, false) as *mut zend_string;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*broken_str).val as *mut ::core::ffi::c_char as *mut u8,
         str_len,
     );
@@ -12183,7 +12184,7 @@ pub fn zif_nl2br(
         }
         return;
     }
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
     );
@@ -12216,7 +12217,7 @@ pub fn zif_nl2br(
         return;
     }
     target = &raw mut (*result).val as *mut ::core::ffi::c_char;
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         target as *mut u8,
         (*str).len + repl_cnt * repl_len,
     );
@@ -12987,14 +12988,14 @@ pub fn php_strip_tags_ex(
     let buf = if php_zend_type_core::value_is_zero(len) {
         &mut []
     } else {
-        ::core::slice::from_raw_parts_mut(rbuf as *mut u8, len)
+        php_zend_helpers::c_slice_mut(rbuf as *mut u8, len)
     };
     let allow_slice = if php_zend_type_core::ptr_is_absent(allow.is_null()) {
         None
     } else if php_zend_type_core::value_is_zero(allow_len) {
         Some(&[][..])
     } else {
-        Some(::core::slice::from_raw_parts(allow as *const u8, allow_len))
+        Some(php_zend_helpers::c_slice(allow as *const u8, allow_len))
     };
     crate::string_codec_core::strip_tags(buf, allow_slice, allow_tag_spaces)
     }
@@ -13354,11 +13355,11 @@ pub fn zif_str_repeat(
 
     // SAFETY: Zend retains the parsed input. The allocation is disjoint and
     // contains the checked result length plus space for the terminator.
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         (&raw const (*input_str).val).cast::<u8>(),
         (*input_str).len,
     );
-    let output = ::core::slice::from_raw_parts_mut(
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
         (*result).len + 1,
     );
@@ -13480,7 +13481,7 @@ pub fn zif_count_chars(
         return;
     }
     // SAFETY: Zend retains the parsed string and provides its byte length.
-    let bytes = ::core::slice::from_raw_parts(
+    let bytes = php_zend_helpers::c_slice(
         (&raw const (*input).val).cast::<u8>(),
         (*input).len,
     );
@@ -14059,8 +14060,8 @@ pub fn zif_substr_count(
     }
     // Pure-Rust line: counting loop lives in string_codec_core.
     count = crate::string_codec_core::substr_count(
-        ::core::slice::from_raw_parts(p as *const u8, length as size_t),
-        ::core::slice::from_raw_parts(needle as *const u8, needle_len),
+        php_zend_helpers::c_slice(p as *const u8, length as size_t),
+        php_zend_helpers::c_slice(needle as *const u8, needle_len),
     ) as zend_long;
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = count;
@@ -14295,9 +14296,9 @@ pub fn zif_str_pad(
     let left = crate::string_codec_core::pad_left_count(pad_type_val, num_pad_chars).unwrap_or(0);
     // SAFETY: Zend keeps the parsed input and padding bytes alive. The new
     // string is disjoint and has len uninitialized bytes plus a terminator.
-    let input = ::core::slice::from_raw_parts((&raw const (*input).val).cast::<u8>(), (*input).len);
-    let pattern = ::core::slice::from_raw_parts(pad_str.cast::<u8>(), pad_str_len);
-    let output = ::core::slice::from_raw_parts_mut(
+    let input = php_zend_helpers::c_slice((&raw const (*input).val).cast::<u8>(), (*input).len);
+    let pattern = php_zend_helpers::c_slice(pad_str.cast::<u8>(), pad_str_len);
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
         (*result).len + 1,
     );
@@ -14463,11 +14464,11 @@ fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
         return zend_empty_string.get() as *mut zend_string;
     }
     let ret = zend_string_alloc((*str).len, false) as *mut zend_string;
-    let input = ::core::slice::from_raw_parts(
+    let input = php_zend_helpers::c_slice(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
     );
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut u8,
         (*str).len,
     );
@@ -14853,7 +14854,7 @@ pub fn zif_str_word_count(
         php_charmask(char_list.cast(), char_list_len, &mut mask);
     }
     // SAFETY: Zend owns the parsed string for the duration of this call.
-    let bytes = ::core::slice::from_raw_parts(
+    let bytes = php_zend_helpers::c_slice(
         (&raw const (*str).val).cast::<u8>(),
         (*str).len,
     );
@@ -15030,7 +15031,7 @@ pub fn zif_str_split(
     // SAFETY: the parsed Zend string lives throughout the call; appending to
     // the output array copies each chunk into a separate Zend string.
     // Pure-Rust line: chunk ranges live in string_codec_core.
-    let source = ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len);
+    let source = php_zend_helpers::c_slice((&raw const (*str).val).cast::<u8>(), len);
     for (start, end) in crate::string_codec_core::str_split_ranges(len, width) {
         // Keep the delayed-OOM check at the same point as the PHP
         // loop: before each full chunk, not before the tail.
@@ -15446,8 +15447,8 @@ pub fn zif_substr_compare(
             0
         } else {
             crate::string_codec_core::substr_compare_ascii_case_insensitive(
-                ::core::slice::from_raw_parts(lhs, remaining),
-                ::core::slice::from_raw_parts(rhs, (*s2).len),
+                php_zend_helpers::c_slice(lhs, remaining),
+                php_zend_helpers::c_slice(rhs, (*s2).len),
                 limit,
             )
         }
@@ -15457,8 +15458,8 @@ pub fn zif_substr_compare(
             0
         } else {
             crate::string_codec_core::binary_strncmp_limit(
-                ::core::slice::from_raw_parts(lhs, remaining),
-                ::core::slice::from_raw_parts(rhs, (*s2).len),
+                php_zend_helpers::c_slice(lhs, remaining),
+                php_zend_helpers::c_slice(rhs, (*s2).len),
                 limit,
             )
         }
@@ -15474,8 +15475,8 @@ fn php_utf8_encode(
     unsafe {
     let str = zend_string_safe_alloc(len, 2 as size_t, 0 as size_t, false)
         as *mut zend_string;
-    let input = ::core::slice::from_raw_parts(s as *const u8, len);
-    let out = ::core::slice::from_raw_parts_mut(
+    let input = php_zend_helpers::c_slice(s as *const u8, len);
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
         len.wrapping_mul(2),
     );
@@ -15495,8 +15496,8 @@ fn php_utf8_decode(
 ) -> *mut zend_string {
     unsafe {
     let mut str = zend_string_alloc(len, false) as *mut zend_string;
-    let input = ::core::slice::from_raw_parts(s as *const u8, len);
-    let out = ::core::slice::from_raw_parts_mut(
+    let input = php_zend_helpers::c_slice(s as *const u8, len);
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
         len,
     );

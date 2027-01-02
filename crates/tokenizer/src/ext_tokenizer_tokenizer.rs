@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -1586,7 +1587,7 @@ fn add_token(
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
         let mut __z_3: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
-        (*__z_3).value.lval = text.offset_from(language_scanner_globals.yy_start)
+        (*__z_3).value.lval = text.c_offset_from(language_scanner_globals.yy_start)
             as ::core::ffi::c_long as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         if ((*token_class).default_properties_count > 4 as ::core::ffi::c_int)
@@ -1861,7 +1862,7 @@ fn tokenize(
                         language_scanner_globals.yy_cursor,
                         language_scanner_globals
                             .yy_limit
-                            .offset_from(language_scanner_globals.yy_cursor)
+                            .c_offset_from(language_scanner_globals.yy_cursor)
                             as ::core::ffi::c_long as size_t,
                         token_line
                             + (*compiler_globals.as_ptr()).increment_lineno as ::core::ffi::c_int,
@@ -2007,7 +2008,7 @@ fn on_event(
                     language_scanner_globals.yy_cursor,
                     language_scanner_globals
                         .yy_limit
-                        .offset_from(language_scanner_globals.yy_cursor)
+                        .c_offset_from(language_scanner_globals.yy_cursor)
                         as ::core::ffi::c_long as size_t,
                     (*compiler_globals.as_ptr()).zend_lineno
                         + (*compiler_globals.as_ptr()).increment_lineno as ::core::ffi::c_int,

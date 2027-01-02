@@ -455,7 +455,7 @@ pub fn php_static_module_name(
     filename: *const ::core::ffi::c_char,
 ) -> Option<::std::ffi::CString> {
     unsafe {
-    let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
+    let raw = php_zend_helpers::c_cstr_from_ptr(filename).to_bytes();
     let base = match raw.iter().rposition(|b| *b == b'/') {
         Some(i) => &raw[i + 1..],
         None => raw,
@@ -511,7 +511,7 @@ pub fn register_zend_test_provider(f: fn() -> *mut zend_module_entry) {
 }
 pub fn php_dl_provider_name(filename: *const ::core::ffi::c_char) -> Option<&'static [u8]> {
     unsafe {
-        let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
+        let raw = php_zend_helpers::c_cstr_from_ptr(filename).to_bytes();
         let base = match raw.iter().rposition(|b| *b == b'/') {
             Some(i) => &raw[i + 1..],
             None => raw,
@@ -534,7 +534,7 @@ pub fn php_dl_provider_name(filename: *const ::core::ffi::c_char) -> Option<&'st
 }
 pub fn php_dl_is_dl_test(filename: *const ::core::ffi::c_char) -> bool {
     unsafe {
-        let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
+        let raw = php_zend_helpers::c_cstr_from_ptr(filename).to_bytes();
         let base = match raw.iter().rposition(|b| *b == b'/') {
             Some(i) => &raw[i + 1..],
             None => raw,

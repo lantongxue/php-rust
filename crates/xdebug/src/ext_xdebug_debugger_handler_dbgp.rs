@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -9646,7 +9647,7 @@ fn xdebug_fd_read_line_delim(
         delim as ::core::ffi::c_int,
         (*context).buffer_size as size_t,
     ) as *mut ::core::ffi::c_char;
-    size = ptr.offset_from((*context).buffer) as ::core::ffi::c_long
+    size = ptr.c_offset_from((*context).buffer) as ::core::ffi::c_long
         as ::core::ffi::c_int;
     tmp = malloc((size + 1 as ::core::ffi::c_int) as size_t) as *mut ::core::ffi::c_char;
     *tmp.offset(size as isize) = '\0' as i32 as ::core::ffi::c_char;

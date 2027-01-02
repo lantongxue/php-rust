@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use crate::ext_standard_basic_functions::basic_globals;
@@ -591,7 +592,7 @@ fn php_ini_on_update_tags(
                 }) as ::core::ffi::c_char;
                 q = q.offset(1);
             }
-            keylen = q.offset_from(key) as ::core::ffi::c_long as size_t;
+            keylen = q.c_offset_from(key) as ::core::ffi::c_long as size_t;
             str = zend_string_init(key, keylen, true) as *mut zend_string;
             zend_hash_add_mem(
                 (*ctx).tags,
@@ -723,7 +724,7 @@ fn php_ini_on_update_hosts(
             }) as ::core::ffi::c_char;
             q = q.offset(1);
         }
-        keylen = q.offset_from(key) as ::core::ffi::c_long as size_t;
+        keylen = q.c_offset_from(key) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::value_is_positive(keylen) {
             tmp_key = zend_string_init(key, keylen, php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
             zend_hash_add_empty_element(hosts, tmp_key as *mut zend_string);
@@ -1072,7 +1073,7 @@ fn passthru(
     smart_str_appendl(
         &raw mut (*ctx).result,
         start,
-        xp.offset_from(start) as ::core::ffi::c_long as size_t,
+        xp.c_offset_from(start) as ::core::ffi::c_long as size_t,
     );
     }
 }
@@ -1110,7 +1111,7 @@ fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
         );
         if php_zend_type_core::ptr_is_present(colon.is_null()) {
             (*host_tmp).len = colon
-                .offset_from(&raw mut (*host_tmp).val as *mut ::core::ffi::c_char)
+                .c_offset_from(&raw mut (*host_tmp).val as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t;
             *(&raw mut (*host_tmp).val as *mut ::core::ffi::c_char)
                 .offset((*host_tmp).len as isize) = '\0' as i32 as ::core::ffi::c_char;
@@ -1233,7 +1234,7 @@ fn handle_tag(
     smart_str_appendl(
         &raw mut (*ctx).tag,
         start,
-        xp.offset_from(start) as ::core::ffi::c_long as size_t,
+        xp.c_offset_from(start) as ::core::ffi::c_long as size_t,
     );
     i = 0 as ::core::ffi::c_uint;
     while (i as size_t) < (*(*ctx).tag.s).len {
@@ -1310,7 +1311,7 @@ fn handle_arg(
     smart_str_appendl(
         &raw mut (*ctx).arg,
         start,
-        xp.offset_from(start) as ::core::ffi::c_long as size_t,
+        xp.c_offset_from(start) as ::core::ffi::c_long as size_t,
     );
     if (*ctx).tag_type == TAG_FORM as ::core::ffi::c_int
         && strncasecmp(
@@ -1337,7 +1338,7 @@ fn handle_val(
     smart_str_setl(
         &raw mut (*ctx).val,
         start.offset(quotes as ::core::ffi::c_int as isize),
-        (xp.offset_from(start) as ::core::ffi::c_long
+        (xp.c_offset_from(start) as ::core::ffi::c_long
             - (quotes as ::core::ffi::c_int * 2 as ::core::ffi::c_int) as ::core::ffi::c_long)
             as size_t,
     );
@@ -1347,7 +1348,7 @@ fn handle_val(
         smart_str_setl(
             &raw mut (*ctx).attr_val,
             start.offset(quotes as ::core::ffi::c_int as isize),
-            (xp.offset_from(start) as ::core::ffi::c_long
+            (xp.c_offset_from(start) as ::core::ffi::c_long
                 - (quotes as ::core::ffi::c_int * 2 as ::core::ffi::c_int) as ::core::ffi::c_long)
                 as size_t,
         );
@@ -1663,7 +1664,7 @@ fn xx_mainloop(
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                 ];
-                if (end.offset_from(xp) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+                if (end.c_offset_from(xp) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                     break;
                 }
                 yych_3 = *xp as ::core::ffi::c_uchar;
@@ -2294,7 +2295,7 @@ fn xx_mainloop(
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                 ];
-                if (end.offset_from(xp) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+                if (end.c_offset_from(xp) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                     break;
                 }
                 yych_1 = *xp as ::core::ffi::c_uchar;
@@ -3240,7 +3241,7 @@ fn xx_mainloop(
                     224 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     224 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                 ];
-                if (end.offset_from(xp) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+                if (end.c_offset_from(xp) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
                     break;
                 }
                 yych_4 = *xp as ::core::ffi::c_uchar;
@@ -3377,7 +3378,7 @@ fn xx_mainloop(
     if end < start {
         rest = 0 as size_t;
     } else {
-        rest = end.offset_from(start) as ::core::ffi::c_long as size_t;
+        rest = end.c_offset_from(start) as ::core::ffi::c_long as size_t;
     }
     if php_zend_type_core::value_is_nonzero(rest) {
         memmove(
@@ -3873,12 +3874,12 @@ fn php_url_scanner_reset_var_impl(
                 end = end.offset(1);
             }
         }
-        if (*(*url_state).url_app.s).len == end.offset_from(start) as ::core::ffi::c_long as size_t
+        if (*(*url_state).url_app.s).len == end.c_offset_from(start) as ::core::ffi::c_long as size_t
         {
             php_url_scanner_reset_vars_impl(is_session);
         } else {
             if !sep_removed
-                && start.offset_from(
+                && start.c_offset_from(
                     &raw mut (*(*core_globals.as_ptr()).arg_separator.output).val as *mut ::core::ffi::c_char,
                 ) as ::core::ffi::c_long as size_t
                     >= separator_len
@@ -3895,14 +3896,14 @@ fn php_url_scanner_reset_var_impl(
                 start as *mut ::core::ffi::c_void,
                 end as *const ::core::ffi::c_void,
                 (*(*url_state).url_app.s).len.wrapping_sub(
-                    end.offset_from(
+                    end.c_offset_from(
                         &raw mut (*(*url_state).url_app.s).val as *mut ::core::ffi::c_char,
                     ) as ::core::ffi::c_long as size_t,
                 ),
             );
             (*(*url_state).url_app.s).len = (*(*url_state).url_app.s)
                 .len
-                .wrapping_sub(end.offset_from(start) as ::core::ffi::c_long as size_t);
+                .wrapping_sub(end.c_offset_from(start) as ::core::ffi::c_long as size_t);
             *(&raw mut (*(*url_state).url_app.s).val as *mut ::core::ffi::c_char)
                 .offset((*(*url_state).url_app.s).len as isize) =
                 '\0' as i32 as ::core::ffi::c_char;
@@ -3931,7 +3932,7 @@ fn php_url_scanner_reset_var_impl(
                 memmove(
                     start as *mut ::core::ffi::c_void,
                     end as *const ::core::ffi::c_void,
-                    (*(*url_state).form_app.s).len.wrapping_sub(end.offset_from(
+                    (*(*url_state).form_app.s).len.wrapping_sub(end.c_offset_from(
                         &raw mut (*(*url_state).form_app.s).val as *mut ::core::ffi::c_char,
                     )
                         as ::core::ffi::c_long
@@ -3939,7 +3940,7 @@ fn php_url_scanner_reset_var_impl(
                 );
                 (*(*url_state).form_app.s).len = (*(*url_state).form_app.s)
                     .len
-                    .wrapping_sub(end.offset_from(start) as ::core::ffi::c_long as size_t);
+                    .wrapping_sub(end.c_offset_from(start) as ::core::ffi::c_long as size_t);
                 *(&raw mut (*(*url_state).form_app.s).val as *mut ::core::ffi::c_char)
                     .offset((*(*url_state).form_app.s).len as isize) =
                     '\0' as i32 as ::core::ffi::c_char;

@@ -1,4 +1,5 @@
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_seek;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
@@ -957,7 +958,7 @@ fn php_conv_base64_encode_flush(
                 line_ccnt = (*inst).line_len;
             }
             if ocnt < 4 as size_t {
-                ::core::ptr::write_volatile(&mut err as *mut php_conv_err_t, PHP_CONV_ERR_TOO_BIG);
+                php_zend_helpers::c_write_volatile(&mut err as *mut php_conv_err_t, PHP_CONV_ERR_TOO_BIG);
             } else {
                 let fresh14 = pd;
                 pd = pd.offset(1);
@@ -995,7 +996,7 @@ fn php_conv_base64_encode_flush(
                 line_ccnt = (*inst).line_len;
             }
             if ocnt < 4 as size_t {
-                ::core::ptr::write_volatile(&mut err as *mut php_conv_err_t, PHP_CONV_ERR_TOO_BIG);
+                php_zend_helpers::c_write_volatile(&mut err as *mut php_conv_err_t, PHP_CONV_ERR_TOO_BIG);
             } else {
                 let fresh18 = pd;
                 pd = pd.offset(1);
@@ -1027,7 +1028,7 @@ fn php_conv_base64_encode_flush(
             }
         }
         _ => {
-            ::core::ptr::write_volatile(&mut err as *mut php_conv_err_t, PHP_CONV_ERR_UNKNOWN);
+            php_zend_helpers::c_write_volatile(&mut err as *mut php_conv_err_t, PHP_CONV_ERR_UNKNOWN);
         }
     }
     *out_pp = pd as *mut ::core::ffi::c_char;
@@ -1075,7 +1076,7 @@ fn php_conv_base64_encode_convert(
                     line_ccnt = (*inst).line_len;
                 }
                 if ocnt < 4 as size_t {
-                    ::core::ptr::write_volatile(
+                    php_zend_helpers::c_write_volatile(
                         &mut err as *mut php_conv_err_t,
                         PHP_CONV_ERR_TOO_BIG,
                     );
@@ -1136,7 +1137,7 @@ fn php_conv_base64_encode_convert(
                     line_ccnt = (*inst).line_len;
                 }
                 if ocnt < 4 as size_t {
-                    ::core::ptr::write_volatile(
+                    php_zend_helpers::c_write_volatile(
                         &mut err as *mut php_conv_err_t,
                         PHP_CONV_ERR_TOO_BIG,
                     );
@@ -1196,7 +1197,7 @@ fn php_conv_base64_encode_convert(
                 if icnt >= 3 as size_t {
                     if line_ccnt < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
                         if ocnt < (*inst).lbchars_len {
-                            ::core::ptr::write_volatile(
+                            php_zend_helpers::c_write_volatile(
                                 &mut err as *mut php_conv_err_t,
                                 PHP_CONV_ERR_TOO_BIG,
                             );
@@ -1213,7 +1214,7 @@ fn php_conv_base64_encode_convert(
                         }
                     }
                     if ocnt < 4 as size_t {
-                        ::core::ptr::write_volatile(
+                        php_zend_helpers::c_write_volatile(
                             &mut err as *mut php_conv_err_t,
                             PHP_CONV_ERR_TOO_BIG,
                         );
@@ -1703,12 +1704,12 @@ fn php_conv_qprint_encode_convert(
     let input = if *in_left_p == 0 {
         &[]
     } else {
-        core::slice::from_raw_parts((*in_pp).cast::<u8>(), *in_left_p)
+        php_zend_helpers::c_slice((*in_pp).cast::<u8>(), *in_left_p)
     };
     let output = if *out_left_p == 0 {
         &mut []
     } else {
-        core::slice::from_raw_parts_mut(
+        php_zend_helpers::c_slice_mut(
             (*out_pp).cast::<core::mem::MaybeUninit<u8>>(),
             *out_left_p,
         )
@@ -1716,7 +1717,7 @@ fn php_conv_qprint_encode_convert(
     let separator = if php_zend_type_core::ptr_is_absent(inst.lbchars.is_null()) {
         None
     } else {
-        Some(core::slice::from_raw_parts(
+        Some(php_zend_helpers::c_slice(
             inst.lbchars.cast::<u8>(),
             inst.lbchars_len,
         ))
@@ -1815,12 +1816,12 @@ fn php_conv_qprint_decode_convert(
     let input = if *in_left_p == 0 {
         &[]
     } else {
-        core::slice::from_raw_parts((*in_pp).cast::<u8>(), *in_left_p)
+        php_zend_helpers::c_slice((*in_pp).cast::<u8>(), *in_left_p)
     };
     let output = if *out_left_p == 0 {
         &mut []
     } else {
-        core::slice::from_raw_parts_mut(
+        php_zend_helpers::c_slice_mut(
             (*out_pp).cast::<core::mem::MaybeUninit<u8>>(),
             *out_left_p,
         )
@@ -1828,7 +1829,7 @@ fn php_conv_qprint_decode_convert(
     let separator = if php_zend_type_core::ptr_is_absent(inst.lbchars.is_null()) {
         None
     } else {
-        Some(core::slice::from_raw_parts(
+        Some(php_zend_helpers::c_slice(
             inst.lbchars.cast::<u8>(),
             inst.lbchars_len,
         ))
@@ -3018,7 +3019,7 @@ fn strfilter_convert_append_bucket(
                             _erealloc(out_buf as *mut ::core::ffi::c_void, new_out_buf_size)
                         }) as *mut ::core::ffi::c_char;
                         pd = new_out_buf
-                            .offset(pd.offset_from(out_buf) as ::core::ffi::c_long as isize);
+                            .offset(pd.c_offset_from(out_buf) as ::core::ffi::c_long as isize);
                         ocnt = ocnt.wrapping_add(new_out_buf_size.wrapping_sub(out_buf_size));
                         out_buf = new_out_buf;
                         out_buf_size = new_out_buf_size;
@@ -3237,7 +3238,7 @@ fn strfilter_convert_append_bucket(
                                 })
                                     as *mut ::core::ffi::c_char;
                                 pd =
-                                    new_out_buf_0.offset(pd.offset_from(out_buf)
+                                    new_out_buf_0.offset(pd.c_offset_from(out_buf)
                                         as ::core::ffi::c_long
                                         as isize);
                                 ocnt = ocnt
@@ -3660,7 +3661,7 @@ fn php_dechunk(
     let slice = if php_zend_type_core::value_is_zero(len) {
         &mut []
     } else {
-        ::core::slice::from_raw_parts_mut(buf as *mut u8, len)
+        php_zend_helpers::c_slice_mut(buf as *mut u8, len)
     };
     let mut state = (*data).state as u32;
     let mut chunk_size = (*data).chunk_size;

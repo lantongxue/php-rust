@@ -25,8 +25,8 @@ pub fn strnatcmp_ex(
         // SAFETY: the caller supplies byte ranges of these nonzero lengths.
         let (a, b) = {
             (
-                core::slice::from_raw_parts(a.cast::<u8>(), a_len),
-                core::slice::from_raw_parts(b.cast::<u8>(), b_len),
+                php_zend_helpers::c_slice(a.cast::<u8>(), a_len),
+                php_zend_helpers::c_slice(b.cast::<u8>(), b_len),
             )
         };
         natural_compare_core::compare(

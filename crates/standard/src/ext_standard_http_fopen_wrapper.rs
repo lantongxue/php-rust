@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::php_stream_wrapper_log_error;
 use php_c2rust_main::main_streams_filter::php_stream_filter_create;
 use crate::ext_standard_basic_functions::basic_globals;
@@ -544,7 +545,7 @@ pub(crate) fn smart_str_append_unsigned_ex(
         (&raw mut buf as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
             .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
+            .c_offset_from(result) as ::core::ffi::c_long as size_t,
         persistent,
     );
     }
@@ -638,11 +639,11 @@ fn strip_header(
                 }
                 let mut tail_len: size_t = strlen(lc_next).wrapping_add(1 as size_t);
                 let mut line: *mut ::core::ffi::c_char = header_bag
-                    .offset(lc_line.offset_from(lc_header_bag) as ::core::ffi::c_long as isize);
+                    .offset(lc_line.c_offset_from(lc_header_bag) as ::core::ffi::c_long as isize);
                 memmove(
                     line as *mut ::core::ffi::c_void,
                     header_bag
-                        .offset(lc_next.offset_from(lc_header_bag) as ::core::ffi::c_long as isize)
+                        .offset(lc_next.c_offset_from(lc_header_bag) as ::core::ffi::c_long as isize)
                         as *const ::core::ffi::c_void,
                     tail_len,
                 );
@@ -741,7 +742,7 @@ fn php_stream_handle_proxy_authorization_header(
         }
         if *p as ::core::ffi::c_int == ':' as i32 {
             p = p.offset(1);
-            if p.offset_from(s) as ::core::ffi::c_long as usize
+            if p.c_offset_from(s) as ::core::ffi::c_long as usize
                 == (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
                     .wrapping_sub(1 as usize)
                 && zend_binary_strcasecmp(
@@ -759,7 +760,7 @@ fn php_stream_handle_proxy_authorization_header(
                 {
                     p = p.offset(1);
                 }
-                smart_str_appendl(header, s, p.offset_from(s) as ::core::ffi::c_long as size_t);
+                smart_str_appendl(header, s, p.c_offset_from(s) as ::core::ffi::c_long as size_t);
                 smart_str_appendl(
                     header,
                     b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -829,7 +830,7 @@ fn php_stream_http_response_header_trim(
     http_header_line_end = http_header_line_end.offset(1);
     *http_header_line_end = '\0' as i32 as ::core::ffi::c_char;
     *http_header_line_length =
-        http_header_line_end.offset_from(http_header_line) as ::core::ffi::c_long as size_t;
+        http_header_line_end.c_offset_from(http_header_line) as ::core::ffi::c_long as size_t;
     return space_trim;
     }
 }
@@ -1964,14 +1965,14 @@ fn php_stream_url_wrap_http_ex(
                                 s_0 = s_0.offset(-1);
                             }
                             *user_headers
-                                .offset(s_0.offset_from(t) as ::core::ffi::c_long as isize) =
+                                .offset(s_0.c_offset_from(t) as ::core::ffi::c_long as isize) =
                                 0 as ::core::ffi::c_char;
                         }
                     } else {
                         memmove(
-                            user_headers.offset(s_0.offset_from(t) as ::core::ffi::c_long as isize)
+                            user_headers.offset(s_0.c_offset_from(t) as ::core::ffi::c_long as isize)
                                 as *mut ::core::ffi::c_void,
-                            user_headers.offset(p.offset_from(t) as ::core::ffi::c_long as isize)
+                            user_headers.offset(p.c_offset_from(t) as ::core::ffi::c_long as isize)
                                 as *const ::core::ffi::c_void,
                             strlen(p).wrapping_add(1 as size_t),
                         );
@@ -2629,7 +2630,7 @@ fn php_stream_url_wrap_http_ex(
                                                     0 as size_t,
                                                     b"%.*s/%s\0" as *const u8
                                                         as *const ::core::ffi::c_char,
-                                                    (s_1.offset_from(dir) as ::core::ffi::c_long
+                                                    (s_1.c_offset_from(dir) as ::core::ffi::c_long
                                                         + 1 as ::core::ffi::c_long)
                                                         as ::core::ffi::c_int,
                                                     dir,

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_common::uriHasHostW;
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use php_zend_helpers::sys::{memcpy};
@@ -98,7 +99,7 @@ fn uriToStringEngineA(
         let charsToWrite: size_t = (*uri)
             .scheme
             .afterLast
-            .offset_from((*uri).scheme.first) as ::core::ffi::c_long as size_t;
+            .c_offset_from((*uri).scheme.first) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -196,7 +197,7 @@ fn uriToStringEngineA(
             let charsToWrite_0: size_t = (*uri)
                 .userInfo
                 .afterLast
-                .offset_from((*uri).userInfo.first) as ::core::ffi::c_long as size_t;
+                .c_offset_from((*uri).userInfo.first) as ::core::ffi::c_long as size_t;
             if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_0 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -495,7 +496,7 @@ fn uriToStringEngineA(
                 .hostData
                 .ipFuture
                 .afterLast
-                .offset_from((*uri).hostData.ipFuture.first) as ::core::ffi::c_long
+                .c_offset_from((*uri).hostData.ipFuture.first) as ::core::ffi::c_long
                 as size_t;
             if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
@@ -590,7 +591,7 @@ fn uriToStringEngineA(
             let charsToWrite_3: size_t = (*uri)
                 .hostText
                 .afterLast
-                .offset_from((*uri).hostText.first) as ::core::ffi::c_long as size_t;
+                .c_offset_from((*uri).hostText.first) as ::core::ffi::c_long as size_t;
             if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_3 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -637,7 +638,7 @@ fn uriToStringEngineA(
             let charsToWrite_4: size_t = (*uri)
                 .portText
                 .afterLast
-                .offset_from((*uri).portText.first) as ::core::ffi::c_long as size_t;
+                .c_offset_from((*uri).portText.first) as ::core::ffi::c_long as size_t;
             if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
@@ -736,7 +737,7 @@ fn uriToStringEngineA(
             let charsToWrite_5: size_t = (*walker)
                 .text
                 .afterLast
-                .offset_from((*walker).text.first) as ::core::ffi::c_long as size_t;
+                .c_offset_from((*walker).text.first) as ::core::ffi::c_long as size_t;
             if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_5 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -844,7 +845,7 @@ fn uriToStringEngineA(
         let charsToWrite_6: size_t = (*uri)
             .query
             .afterLast
-            .offset_from((*uri).query.first) as ::core::ffi::c_long as size_t;
+            .c_offset_from((*uri).query.first) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite_6 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -916,7 +917,7 @@ fn uriToStringEngineA(
         let charsToWrite_7: size_t = (*uri)
             .fragment
             .afterLast
-            .offset_from((*uri).fragment.first) as ::core::ffi::c_long as size_t;
+            .c_offset_from((*uri).fragment.first) as ::core::ffi::c_long as size_t;
         if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite_7 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;

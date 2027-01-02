@@ -508,7 +508,7 @@ fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
     if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+        php_zend_helpers::c_slice(&raw const (*str).val as *const u8, (*str).len)
     }
     }
 }
@@ -1593,7 +1593,7 @@ fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
     unsafe {
     let len = strlen(message as *const ::core::ffi::c_char);
     if php_zend_type_core::value_is_positive(len) {
-        let bytes = ::core::slice::from_raw_parts_mut(message as *mut u8, len);
+        let bytes = php_zend_helpers::c_slice_mut(message as *mut u8, len);
         crate::mail_core::crlf_to_spaces(bytes);
     }
     }
@@ -1638,7 +1638,7 @@ fn php_mail_detect_multiple_crlf(
     let bytes: &[u8] = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(hdr as *const u8, len)
+        php_zend_helpers::c_slice(hdr as *const u8, len)
     };
     crate::mail_core::detect_multiple_crlf(bytes) as ::core::ffi::c_int
     }

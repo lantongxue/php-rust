@@ -497,7 +497,7 @@ pub fn zif_uniqid(
     let prefix_slice = if php_zend_type_core::value_is_zero(prefix_len) {
         &[][..]
     } else {
-        ::core::slice::from_raw_parts(prefix.cast::<u8>(), prefix_len)
+        php_zend_helpers::c_slice(prefix.cast::<u8>(), prefix_len)
     };
     let formatted = crate::uniqid_core::format_uniqid(prefix_slice, sec, usec, seed);
     uniqid = zend_string_init(

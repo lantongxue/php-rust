@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
 use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
@@ -81,7 +82,7 @@ pub fn uriSetHostAutoMmA(
     if *first.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '[' as i32
     {
-        if (afterLast.offset_from(first) as ::core::ffi::c_long)
+        if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
             < 2 as ::core::ffi::c_long
             || *afterLast.offset(-(1 as ::core::ffi::c_int) as isize)
                 as ::core::ffi::c_int != ']' as i32

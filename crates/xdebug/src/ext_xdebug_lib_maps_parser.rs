@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_xdebug_lib_hash::xdebug_hash_apply_with_argument;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
@@ -456,7 +457,7 @@ fn extract_line_range(
             free(message_2 as *mut ::core::ffi::c_void);
             return false_0 != 0;
         }
-        *element_length = colon.offset_from(element) as ::core::ffi::c_long
+        *element_length = colon.c_offset_from(element) as ::core::ffi::c_long
             as ::core::ffi::c_int;
         *begin = lineno;
         *end = lineno;
@@ -523,7 +524,7 @@ fn extract_line_range(
         free(message_6 as *mut ::core::ffi::c_void);
         return false_0 != 0;
     }
-    *element_length = colon.offset_from(element) as ::core::ffi::c_long
+    *element_length = colon.c_offset_from(element) as ::core::ffi::c_long
         as ::core::ffi::c_int;
     *begin = begin_lineno;
     *end = end_lineno;
@@ -542,7 +543,7 @@ fn prepare_remote_element(
     let mut remote_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut remote_part: *mut ::core::ffi::c_char = xdebug_strndup(
         buffer,
-        equals.offset_from(buffer) as ::core::ffi::c_long as ::core::ffi::c_int,
+        equals.c_offset_from(buffer) as ::core::ffi::c_long as ::core::ffi::c_int,
     );
     let mut trimmed: *mut ::core::ffi::c_char = xdebug_trim(remote_part);
     let mut trimmed_length: ::core::ffi::c_int = strlen(trimmed) as ::core::ffi::c_int;

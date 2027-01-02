@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_common::uriEnsureThatPathIsNotMistakenForHostA;
 use crate::ext_uri_uriparser_uri_common::uriEnsureThatPathIsNotMistakenForHostW;
 use crate::ext_uri_uriparser_uri_common::uriFixPathNoSchemeA;
@@ -88,7 +89,7 @@ pub fn uriIsWellFormedPathA(
     while first < afterLast {
         match *first.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
             37 => {
-                if (afterLast.offset_from(first) as ::core::ffi::c_long)
+                if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                     < 3 as ::core::ffi::c_long
                 {
                     return URI_FALSE;
@@ -163,7 +164,7 @@ fn uriInternalSetPathA(
     } else if first == afterLast {
         return URI_SUCCESS
     }
-    let inputLenChars: size_t = afterLast.offset_from(first) as ::core::ffi::c_long
+    let inputLenChars: size_t = afterLast.c_offset_from(first) as ::core::ffi::c_long
         as size_t;
     let MAX_SIZE_T: size_t = -(1 as ::core::ffi::c_int) as size_t;
     if MAX_SIZE_T.wrapping_sub(inputLenChars)

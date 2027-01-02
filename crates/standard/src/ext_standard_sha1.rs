@@ -682,7 +682,7 @@ pub fn PHP_SHA1Update(
     if php_zend_type_core::value_is_nonzero(len) {
         // The C caller promises that the initialized context and the input
         // buffer are valid, non-overlapping ranges for the call.
-        { (*context).update(::core::slice::from_raw_parts(input, len)) }
+        { (*context).update(php_zend_helpers::c_slice(input, len)) }
     }
     }
 }

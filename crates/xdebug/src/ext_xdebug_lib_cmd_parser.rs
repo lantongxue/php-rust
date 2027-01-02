@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_xdebug_lib_str::xdebug_str_create;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{calloc, free, malloc, memcpy, memset, strchr, strdup, strlen};
@@ -65,13 +66,13 @@ pub fn xdebug_cmd_parse(
     } else {
         *cmd = calloc(
             1 as size_t,
-            (ptr.offset_from(line) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
+            (ptr.c_offset_from(line) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                 as size_t,
         ) as *mut ::core::ffi::c_char;
         memcpy(
             *cmd as *mut ::core::ffi::c_void,
             line as *const ::core::ffi::c_void,
-            ptr.offset_from(line) as ::core::ffi::c_long as size_t,
+            ptr.c_offset_from(line) as ::core::ffi::c_long as size_t,
         );
         state = STATE_NORMAL;
         loop {
@@ -129,7 +130,7 @@ pub fn xdebug_cmd_parse(
                         }
                         (*args).value[opt_index as usize] = xdebug_str_create(
                             value_begin,
-                            ptr.offset_from(value_begin) as ::core::ffi::c_long as size_t,
+                            ptr.c_offset_from(value_begin) as ::core::ffi::c_long as size_t,
                         );
                         state = STATE_NORMAL;
                     }
@@ -151,7 +152,7 @@ pub fn xdebug_cmd_parse(
                                 break;
                             }
                             let mut len: ::core::ffi::c_int = ptr
-                                .offset_from(value_begin) as ::core::ffi::c_long
+                                .c_offset_from(value_begin) as ::core::ffi::c_long
                                 as ::core::ffi::c_int;
                             (*args).value[opt_index_0 as usize] = xdebug_str_create(
                                 value_begin,

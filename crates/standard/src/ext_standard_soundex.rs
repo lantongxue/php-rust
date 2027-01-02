@@ -334,7 +334,7 @@ pub fn zif_soundex(
     let input = if php_zend_type_core::value_is_zero(str_len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(str.cast::<u8>(), str_len)
+        php_zend_helpers::c_slice(str.cast::<u8>(), str_len)
     };
     // PHP uses the active LC_CTYPE locale, not ASCII-only uppercasing.
     let key = soundex_core::encode(input.iter().map(|&byte| toupper(i32::from(byte))));

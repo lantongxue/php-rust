@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_array_destroy;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -1194,7 +1195,7 @@ pub fn zif_dns_check_record(
         return;
     }
     if php_zend_type_core::ptr_is_present(rectype.is_null()) {
-        match crate::dns_core::dns_record_type(::core::slice::from_raw_parts(
+        match crate::dns_core::dns_record_type(php_zend_helpers::c_slice(
             &raw mut (*rectype).val as *const u8,
             (*rectype).len,
         )) {
@@ -2794,7 +2795,7 @@ fn php_parserr(
                                     tp as *mut ::core::ffi::c_char,
                                     (::core::mem::size_of::<[::core::ffi::c_char; 1024]>()
                                         as size_t)
-                                        .wrapping_sub(tp.offset_from(
+                                        .wrapping_sub(tp.c_offset_from(
                                             &raw mut name as *mut ::core::ffi::c_char
                                                 as *mut uint8_t,
                                         )
@@ -2877,7 +2878,7 @@ fn php_parserr(
                                     tp as *mut ::core::ffi::c_char,
                                     (::core::mem::size_of::<[::core::ffi::c_char; 1024]>()
                                         as size_t)
-                                        .wrapping_sub(tp.offset_from(
+                                        .wrapping_sub(tp.c_offset_from(
                                             &raw mut name as *mut ::core::ffi::c_char
                                                 as *mut uint8_t,
                                         )
@@ -2934,7 +2935,7 @@ fn php_parserr(
                                     tp as *mut ::core::ffi::c_char,
                                     (::core::mem::size_of::<[::core::ffi::c_char; 1024]>()
                                         as size_t)
-                                        .wrapping_sub(tp.offset_from(
+                                        .wrapping_sub(tp.c_offset_from(
                                             &raw mut name as *mut ::core::ffi::c_char
                                                 as *mut uint8_t,
                                         )

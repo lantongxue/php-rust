@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_standard_basic_functions::basic_globals;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -3336,11 +3337,11 @@ fn php_var_serialize_intern(
                 );
                 // pure-Rust line: double framing in forbid var_core.
                 crate::var_core::serialize_double_frame(
-                    ::core::slice::from_raw_parts_mut(
+                    php_zend_helpers::c_slice_mut(
                         res as *mut u8,
                         (2 as size_t).wrapping_add(len).wrapping_add(1 as size_t),
                     ),
-                    ::core::slice::from_raw_parts(
+                    php_zend_helpers::c_slice(
                         &raw mut tmp_str as *const u8,
                         len,
                     ),
@@ -3569,7 +3570,7 @@ fn php_var_serialize_intern(
                             .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize
                                 as isize)
                             .offset(-(1 as ::core::ffi::c_int as isize))
-                            .offset_from(s1)
+                            .c_offset_from(s1)
                             as ::core::ffi::c_long
                             as size_t;
                         let mut s2: *mut ::core::ffi::c_char = zend_print_long_to_buf(
@@ -3585,7 +3586,7 @@ fn php_var_serialize_intern(
                             .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize
                                 as isize)
                             .offset(-(1 as ::core::ffi::c_int as isize))
-                            .offset_from(s2)
+                            .c_offset_from(s2)
                             as ::core::ffi::c_long
                             as size_t;
                         let mut res_0: *mut ::core::ffi::c_char = smart_str_extend(
@@ -4319,7 +4320,7 @@ pub fn php_unserialize_with_options(
                         E_WARNING,
                         b"Error at offset %ld of %zd bytes\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long
+                        (p as *mut ::core::ffi::c_char).c_offset_from(buf) as ::core::ffi::c_long
                             as zend_long,
                         buf_len,
                     );
@@ -4338,7 +4339,7 @@ pub fn php_unserialize_with_options(
                             E_WARNING,
                             b"Extra data starting at offset %ld of %zd bytes\0" as *const u8
                                 as *const ::core::ffi::c_char,
-                            (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long
+                            (p as *mut ::core::ffi::c_char).c_offset_from(buf) as ::core::ffi::c_long
                                 as zend_long,
                             buf_len,
                         );

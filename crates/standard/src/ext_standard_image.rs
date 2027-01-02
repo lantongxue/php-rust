@@ -927,7 +927,7 @@ fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
             as *mut php_gfxinfo;
         // b is the 65-byte uncompress buffer; RECT decode in image_core.
-        let info = crate::image_core::swf_dim(::core::slice::from_raw_parts(b, 65));
+        let info = crate::image_core::swf_dim(php_zend_helpers::c_slice(b, 65));
         (*result).width = info.width;
         (*result).height = info.height;
     } else {

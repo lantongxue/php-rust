@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -635,7 +636,7 @@ pub fn php_url_free(mut theurl: *mut php_url) {
 }
 fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
     unsafe {
-    let buf = ::core::slice::from_raw_parts_mut(str as *mut u8, len);
+    let buf = php_zend_helpers::c_slice_mut(str as *mut u8, len);
     crate::url_core::replace_controlchars(buf, |c| {
         *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _IScntrl as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
@@ -662,7 +663,7 @@ pub fn php_url_parse_ex2(
     // running php_replace_controlchars on it exactly as C does.
     // Locale ctype predicates are handed in so non-C-locale
     // behaviour is unchanged.
-    let src = ::core::slice::from_raw_parts(str as *const u8, length);
+    let src = php_zend_helpers::c_slice(str as *const u8, length);
     let (parts, hp) = crate::url_core::parse_url(
         src,
         |c| {
@@ -1114,8 +1115,8 @@ fn php_url_encode_impl(
     mut raw: bool,
 ) -> size_t {
     unsafe {
-    let src = ::core::slice::from_raw_parts(s as *const u8, len);
-    let out = ::core::slice::from_raw_parts_mut(to, len.saturating_mul(3));
+    let src = php_zend_helpers::c_slice(s as *const u8, len);
+    let out = php_zend_helpers::c_slice_mut(to, len.saturating_mul(3));
     crate::url_core::url_encode(src, raw, out) as size_t
     }
 }
@@ -1303,9 +1304,9 @@ pub fn php_url_decode_ex(
 ) -> size_t {
     unsafe {
     if dest as *const ::core::ffi::c_char != src {
-        ::core::ptr::copy_nonoverlapping(src, dest, src_len);
+        php_zend_helpers::c_copy_nonoverlapping(src, dest, src_len);
     }
-    let buf = ::core::slice::from_raw_parts_mut(dest as *mut u8, src_len);
+    let buf = php_zend_helpers::c_slice_mut(dest as *mut u8, src_len);
     crate::url_core::url_decode_in_place(buf, true, |c| {
         *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
@@ -1499,9 +1500,9 @@ pub fn php_raw_url_decode_ex(
 ) -> size_t {
     unsafe {
     if dest as *const ::core::ffi::c_char != src {
-        ::core::ptr::copy_nonoverlapping(src, dest, src_len);
+        php_zend_helpers::c_copy_nonoverlapping(src, dest, src_len);
     }
-    let buf = ::core::slice::from_raw_parts_mut(dest as *mut u8, src_len);
+    let buf = php_zend_helpers::c_slice_mut(dest as *mut u8, src_len);
     crate::url_core::url_decode_in_place(buf, false, |c| {
         *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
@@ -1755,7 +1756,7 @@ pub fn zif_get_headers(
                         prev_val = zend_hash_str_find(
                             (*return_value).value.arr,
                             &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
-                            p.offset_from(
+                            p.c_offset_from(
                                 &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
                             ) as ::core::ffi::c_long as size_t,
                         ) as *mut zval;
@@ -1763,11 +1764,11 @@ pub fn zif_get_headers(
                             add_assoc_stringl_ex(
                                 return_value,
                                 &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
-                                p.offset_from(
+                                p.c_offset_from(
                                     &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
                                 ) as ::core::ffi::c_long as size_t,
                                 s,
-                                (*(*hdr).value.str_0).len.wrapping_sub(s.offset_from(
+                                (*(*hdr).value.str_0).len.wrapping_sub(s.c_offset_from(
                                     &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
                                 )
                                     as ::core::ffi::c_long
@@ -1778,7 +1779,7 @@ pub fn zif_get_headers(
                             add_next_index_stringl(
                                 prev_val,
                                 s,
-                                (*(*hdr).value.str_0).len.wrapping_sub(s.offset_from(
+                                (*(*hdr).value.str_0).len.wrapping_sub(s.c_offset_from(
                                     &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
                                 )
                                     as ::core::ffi::c_long

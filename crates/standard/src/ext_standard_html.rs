@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_API::add_assoc_stringl_ex;
@@ -1121,7 +1122,7 @@ fn unimap_bsearch(
     }
     code_key = code_key_a as ::core::ffi::c_ushort;
     while l <= h {
-        m = l.offset((h.offset_from(l) as ::core::ffi::c_long / 2 as ::core::ffi::c_long) as isize);
+        m = l.offset((h.c_offset_from(l) as ::core::ffi::c_long / 2 as ::core::ffi::c_long) as isize);
         if (code_key as ::core::ffi::c_int) < (*m).un_code_point as ::core::ffi::c_int {
             h = m.offset(-(1 as ::core::ffi::c_int as isize));
         } else if code_key as ::core::ffi::c_int > (*m).un_code_point as ::core::ffi::c_int {
@@ -1431,7 +1432,7 @@ fn process_named_entity_html(
     if **buf as ::core::ffi::c_int != ';' as i32 {
         return FAILURE;
     }
-    *length = (*buf).offset_from(*start) as ::core::ffi::c_long as size_t;
+    *length = (*buf).c_offset_from(*start) as ::core::ffi::c_long as size_t;
     if *length == 0 as size_t {
         return FAILURE;
     }
@@ -1513,11 +1514,11 @@ fn traverse_for_entities(
         let mut ampersand_ptr: *const ::core::ffi::c_char = memchr(
             current_ptr as *const ::core::ffi::c_void,
             '&' as i32,
-            input_end.offset_from(current_ptr) as ::core::ffi::c_long as size_t,
+            input_end.c_offset_from(current_ptr) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(ampersand_ptr.is_null()) {
             let tail_len: size_t =
-                input_end.offset_from(current_ptr) as ::core::ffi::c_long as size_t;
+                input_end.c_offset_from(current_ptr) as ::core::ffi::c_long as size_t;
             if php_zend_type_core::value_is_positive(tail_len) {
                 memcpy(
                     output_ptr as *mut ::core::ffi::c_void,
@@ -1529,7 +1530,7 @@ fn traverse_for_entities(
             break;
         } else {
             let chunk_len: size_t =
-                ampersand_ptr.offset_from(current_ptr) as ::core::ffi::c_long as size_t;
+                ampersand_ptr.c_offset_from(current_ptr) as ::core::ffi::c_long as size_t;
             if php_zend_type_core::value_is_positive(chunk_len) {
                 memcpy(
                     output_ptr as *mut ::core::ffi::c_void,
@@ -1539,11 +1540,11 @@ fn traverse_for_entities(
                 output_ptr = output_ptr.offset(chunk_len as isize);
             }
             current_ptr = ampersand_ptr;
-            if (input_end.offset_from(current_ptr) as ::core::ffi::c_long)
+            if (input_end.c_offset_from(current_ptr) as ::core::ffi::c_long)
                 < 4 as ::core::ffi::c_long
             {
                 let remaining: size_t =
-                    input_end.offset_from(current_ptr) as ::core::ffi::c_long as size_t;
+                    input_end.c_offset_from(current_ptr) as ::core::ffi::c_long as size_t;
                 memcpy(
                     output_ptr as *mut ::core::ffi::c_void,
                     current_ptr as *const ::core::ffi::c_void,
@@ -1589,11 +1590,11 @@ fn traverse_for_entities(
                     let max_search_len: size_t = (if ((31 as ::core::ffi::c_int
                         + 1 as ::core::ffi::c_int)
                         as ::core::ffi::c_long)
-                        < input_end.offset_from(name_start) as ::core::ffi::c_long
+                        < input_end.c_offset_from(name_start) as ::core::ffi::c_long
                     {
                         (31 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as ::core::ffi::c_long
                     } else {
-                        input_end.offset_from(name_start) as ::core::ffi::c_long
+                        input_end.c_offset_from(name_start) as ::core::ffi::c_long
                     }) as size_t;
                     let mut semi_colon_ptr: *const ::core::ffi::c_char = memchr(
                         name_start as *const ::core::ffi::c_void,
@@ -1605,7 +1606,7 @@ fn traverse_for_entities(
                         current_block = 1611173002168429821;
                     } else {
                         let name_len: size_t =
-                            semi_colon_ptr.offset_from(name_start) as ::core::ffi::c_long as size_t;
+                            semi_colon_ptr.c_offset_from(name_start) as ::core::ffi::c_long as size_t;
                         if php_zend_type_core::value_is_zero(name_len) {
                             current_block = 1611173002168429821;
                         } else {
@@ -1704,7 +1705,7 @@ fn traverse_for_entities(
                             }
                         }
                         if php_zend_type_core::ptr_is_present(entity_end_ptr.is_null()) {
-                            let len: size_t = entity_end_ptr.offset_from(current_ptr)
+                            let len: size_t = entity_end_ptr.c_offset_from(current_ptr)
                                 as ::core::ffi::c_long
                                 as size_t;
                             memcpy(
@@ -1727,7 +1728,7 @@ fn traverse_for_entities(
         }
     }
     *output_ptr = '\0' as i32 as ::core::ffi::c_char;
-    (*output).len = output_ptr.offset_from(&raw mut (*output).val as *mut ::core::ffi::c_char)
+    (*output).len = output_ptr.c_offset_from(&raw mut (*output).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
     }
 }
@@ -2179,7 +2180,7 @@ pub extern "C" fn php_escape_html_entities_ex(
                             match current_block {
                                 14336930612204553499 => {}
                                 _ => {
-                                    ent_len = pos.offset_from(old.offset(cursor as isize)
+                                    ent_len = pos.c_offset_from(old.offset(cursor as isize)
                                         as *const ::core::ffi::c_uchar
                                         as *mut ::core::ffi::c_char)
                                         as ::core::ffi::c_long

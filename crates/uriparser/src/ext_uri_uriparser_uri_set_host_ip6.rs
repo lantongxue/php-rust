@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmA;
 use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmW;
@@ -82,7 +83,7 @@ pub fn uriParseIpSixAddressMmA(
         }
     }
     let mut candidate: [::core::ffi::c_char; 44] = { const __S: &[u8; 44] = b"//[\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 44]; let mut __i = 0usize; while __i < 44 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    let inputLenChars: size_t = afterLast.offset_from(first) as ::core::ffi::c_long
+    let inputLenChars: size_t = afterLast.c_offset_from(first) as ::core::ffi::c_long
         as size_t;
     if inputLenChars > URI_MAX_IP6_LEN as size_t {
         return URI_ERROR_SYNTAX;
@@ -212,7 +213,7 @@ pub fn uriParseIpSixAddressMmW(
     >(
         *b"/\0\0\0/\0\0\0[\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",
     );
-    let inputLenChars: size_t = afterLast.offset_from(first) as ::core::ffi::c_long
+    let inputLenChars: size_t = afterLast.c_offset_from(first) as ::core::ffi::c_long
         as size_t;
     if inputLenChars > URI_MAX_IP6_LEN_0 as size_t {
         return URI_ERROR_SYNTAX;

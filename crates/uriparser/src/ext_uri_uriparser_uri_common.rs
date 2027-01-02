@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::sys::{memcpy, memset, strncmp};
 unsafe extern "C" {
     fn wcsncmp(
@@ -108,9 +109,9 @@ pub fn uriRangeEqualsA(
     if php_zend_type_core::ptr_is_absent((*a).first.is_null()) || php_zend_type_core::ptr_is_absent((*b).first.is_null()) {
         return (*a).first == (*b).first;
     }
-    let lenA: size_t = (*a).afterLast.offset_from((*a).first) as ::core::ffi::c_long
+    let lenA: size_t = (*a).afterLast.c_offset_from((*a).first) as ::core::ffi::c_long
         as size_t;
-    let lenB: size_t = (*b).afterLast.offset_from((*b).first) as ::core::ffi::c_long
+    let lenB: size_t = (*b).afterLast.c_offset_from((*b).first) as ::core::ffi::c_long
         as size_t;
     if lenA != lenB {
         return false_0 != 0;
@@ -124,7 +125,7 @@ pub fn uriCopyRangeA(
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
     unsafe {
-    let lenInChars: size_t = (*sourceRange).afterLast.offset_from((*sourceRange).first)
+    let lenInChars: size_t = (*sourceRange).afterLast.c_offset_from((*sourceRange).first)
         as ::core::ffi::c_long as size_t;
     if lenInChars
         > (SIZE_MAX as usize)
@@ -185,7 +186,7 @@ pub fn uriRemoveDotSegmentsExA(
     (*walker).reserved = NULL;
     loop {
         let mut removeSegment: UriBool = URI_FALSE;
-        let len: size_t = (*walker).text.afterLast.offset_from((*walker).text.first)
+        let len: size_t = (*walker).text.afterLast.c_offset_from((*walker).text.first)
             as ::core::ffi::c_long as size_t;
         match len {
             1 => {
@@ -308,7 +309,7 @@ pub fn uriRemoveDotSegmentsExA(
                         if php_zend_type_core::ptr_is_absent(prev_0.is_null()) {
                             removeSegment = URI_FALSE as UriBool;
                         } else if php_zend_type_core::ptr_is_present(prev_0.is_null())
-                            && (*prev_0).text.afterLast.offset_from((*prev_0).text.first)
+                            && (*prev_0).text.afterLast.c_offset_from((*prev_0).text.first)
                                 as ::core::ffi::c_long == 2 as ::core::ffi::c_long
                             && *(*prev_0)
                                 .text
@@ -914,9 +915,9 @@ pub fn uriRangeEqualsW(
     if php_zend_type_core::ptr_is_absent((*a).first.is_null()) || php_zend_type_core::ptr_is_absent((*b).first.is_null()) {
         return (*a).first == (*b).first;
     }
-    let lenA: size_t = (*a).afterLast.offset_from((*a).first) as ::core::ffi::c_long
+    let lenA: size_t = (*a).afterLast.c_offset_from((*a).first) as ::core::ffi::c_long
         as size_t;
-    let lenB: size_t = (*b).afterLast.offset_from((*b).first) as ::core::ffi::c_long
+    let lenB: size_t = (*b).afterLast.c_offset_from((*b).first) as ::core::ffi::c_long
         as size_t;
     if lenA != lenB {
         return false_0 != 0;
@@ -930,7 +931,7 @@ pub fn uriCopyRangeW(
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
     unsafe {
-    let lenInChars: size_t = (*sourceRange).afterLast.offset_from((*sourceRange).first)
+    let lenInChars: size_t = (*sourceRange).afterLast.c_offset_from((*sourceRange).first)
         as ::core::ffi::c_long as size_t;
     if lenInChars
         > (SIZE_MAX as usize).wrapping_div(::core::mem::size_of::<wchar_t>() as usize)
@@ -990,7 +991,7 @@ pub fn uriRemoveDotSegmentsExW(
     (*walker).reserved = NULL_0;
     loop {
         let mut removeSegment: UriBool = URI_FALSE;
-        let len: size_t = (*walker).text.afterLast.offset_from((*walker).text.first)
+        let len: size_t = (*walker).text.afterLast.c_offset_from((*walker).text.first)
             as ::core::ffi::c_long as size_t;
         match len {
             1 => {
@@ -1111,7 +1112,7 @@ pub fn uriRemoveDotSegmentsExW(
                         if php_zend_type_core::ptr_is_absent(prev_0.is_null()) {
                             removeSegment = URI_FALSE as UriBool;
                         } else if php_zend_type_core::ptr_is_present(prev_0.is_null())
-                            && (*prev_0).text.afterLast.offset_from((*prev_0).text.first)
+                            && (*prev_0).text.afterLast.c_offset_from((*prev_0).text.first)
                                 as ::core::ffi::c_long == 2 as ::core::ffi::c_long
                             && *(*prev_0)
                                 .text

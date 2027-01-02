@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::_php_stream_write;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
@@ -844,7 +845,7 @@ fn php_sprintf_append2n(
 ) {
     unsafe {
     let mut numbuf: [u8; 500] = [0; 500];
-    let table = ::core::slice::from_raw_parts(chartable as *const u8, 1usize << n);
+    let table = php_zend_helpers::c_slice(chartable as *const u8, 1usize << n);
     let i = crate::sprintf_core::format_2n(number, n as u32, table, &mut numbuf);
     php_sprintf_appendstring(
         buffer,
@@ -872,7 +873,7 @@ fn php_sprintf_getnumber(
         strtoll(*buffer, &raw mut endptr, 10 as ::core::ffi::c_int) as zend_long;
     let mut i: size_t = 0;
     if php_zend_type_core::ptr_is_present(endptr.is_null()) {
-        i = endptr.offset_from(*buffer) as ::core::ffi::c_long as size_t;
+        i = endptr.c_offset_from(*buffer) as ::core::ffi::c_long as size_t;
         *len = (*len).wrapping_sub(i);
         *buffer = endptr;
     }
@@ -964,10 +965,10 @@ fn php_formatted_print(
                     &raw mut result,
                     &raw mut outpos,
                     format,
-                    temppos.offset_from(format) as ::core::ffi::c_long as size_t,
+                    temppos.c_offset_from(format) as ::core::ffi::c_long as size_t,
                 );
                 format_len = format_len
-                    .wrapping_sub(temppos.offset_from(format) as ::core::ffi::c_long as size_t);
+                    .wrapping_sub(temppos.c_offset_from(format) as ::core::ffi::c_long as size_t);
                 format = temppos;
             }
             format = format.offset(1);

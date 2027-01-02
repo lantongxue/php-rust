@@ -1746,7 +1746,7 @@ pub fn zif_intval(
     let bytes: &[u8] = if php_zend_type_core::value_is_zero(str.len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(&raw const str.val as *const u8, str.len)
+        php_zend_helpers::c_slice(&raw const str.val as *const u8, str.len)
     };
     let table = *__ctype_b_loc();
     let value = crate::math_core::intval_str_base(bytes, base, |c| {

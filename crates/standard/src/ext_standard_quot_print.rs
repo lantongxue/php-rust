@@ -294,14 +294,14 @@ pub fn php_quot_print_decode(
     let src = if php_zend_type_core::value_is_zero(length) {
         &[]
     } else {
-        core::slice::from_raw_parts(input, length)
+        php_zend_helpers::c_slice(input, length)
     };
 
     // Decoding cannot expand the input. The Zend caller retains ownership of
     // the returned string, and a rejected word is signalled by a null pointer.
     let ret = zend_string_safe_alloc(1, length, 0, false);
     let output = (&raw mut (*ret).val).cast::<core::mem::MaybeUninit<u8>>();
-    let dst = core::slice::from_raw_parts_mut(output, length + 1);
+    let dst = php_zend_helpers::c_slice_mut(output, length + 1);
     match php_quoted_printable::decode_strict(src, dst, php_zend_type_core::value_is_nonzero(replace_us_by_ws)) {
         Some(written) => {
             (*ret).len = written;
@@ -331,9 +331,9 @@ pub fn php_quot_print_encode(
     let src = if php_zend_type_core::value_is_zero(length) {
         &[]
     } else {
-        core::slice::from_raw_parts(input, length)
+        php_zend_helpers::c_slice(input, length)
     };
-    let dst = core::slice::from_raw_parts_mut(output, 3 * units + 1);
+    let dst = php_zend_helpers::c_slice_mut(output, 3 * units + 1);
     let written = encode(src, dst);
     zend_string_truncate(ret, written, false)
     }
@@ -410,10 +410,10 @@ pub fn zif_quoted_printable_decode(
         return;
     }
     let length = (*arg1).len;
-    let src = core::slice::from_raw_parts((&raw const (*arg1).val).cast::<u8>(), length);
+    let src = php_zend_helpers::c_slice((&raw const (*arg1).val).cast::<u8>(), length);
     let str_out = zend_string_alloc(length, false);
     // Zend provides initialized input and a fresh result allocation including a NUL.
-    let dst = core::slice::from_raw_parts_mut(
+    let dst = php_zend_helpers::c_slice_mut(
         (&raw mut (*str_out).val).cast::<core::mem::MaybeUninit<u8>>(),
         length + 1,
     );

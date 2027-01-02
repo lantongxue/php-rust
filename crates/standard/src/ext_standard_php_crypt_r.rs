@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update};
 use crate::ext_standard_crypt_freesec::_crypt_extended_init;
 use php_zend_helpers::sys::{explicit_bzero, strcat, strlcpy};
@@ -277,7 +278,7 @@ pub fn php_md5_crypt_r(
     {
         ep = ep.offset(1);
     }
-    sl = ep.offset_from(sp) as ::core::ffi::c_long as ::core::ffi::c_uint;
+    sl = ep.c_offset_from(sp) as ::core::ffi::c_long as ::core::ffi::c_uint;
     PHP_MD5InitArgs(&raw mut ctx, ::core::ptr::null_mut::<HashTable>());
     PHP_MD5Update(
         &raw mut ctx,

@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_helpers::decl2::{xdebug_hash_extended_find, xdebug_str_add_fmt, xdebug_str_new, xdebug_strndup};
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
@@ -156,12 +157,12 @@ pub fn remote_to_local(
         }
         directory = xdebug_strndup(
             remote_path,
-            (end_slash.offset_from(remote_path) as ::core::ffi::c_long
+            (end_slash.c_offset_from(remote_path) as ::core::ffi::c_long
                 + 1 as ::core::ffi::c_long) as ::core::ffi::c_int,
         );
         end_slash = strrchr(directory, DEFAULT_SLASH);
         loop {
-            let mut n: size_t = (end_slash.offset_from(directory) as ::core::ffi::c_long
+            let mut n: size_t = (end_slash.c_offset_from(directory) as ::core::ffi::c_long
                 + 1 as ::core::ffi::c_long) as size_t;
             if xdebug_hash_extended_find(
                 map,
@@ -343,12 +344,12 @@ pub fn local_to_remote(
         }
         directory = xdebug_strndup(
             local_path,
-            (end_slash.offset_from(local_path) as ::core::ffi::c_long
+            (end_slash.c_offset_from(local_path) as ::core::ffi::c_long
                 + 1 as ::core::ffi::c_long) as ::core::ffi::c_int,
         );
         end_slash = strrchr(directory, DEFAULT_SLASH);
         loop {
-            let mut n: size_t = (end_slash.offset_from(directory) as ::core::ffi::c_long
+            let mut n: size_t = (end_slash.c_offset_from(directory) as ::core::ffi::c_long
                 + 1 as ::core::ffi::c_long) as size_t;
             if xdebug_hash_extended_find(
                 map,

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -3029,7 +3030,7 @@ pub fn _php_math_basetozval(
     unsafe {
     // SAFETY: str is a live zend_string; the space predicate
     // reads the same locale ctype table as the C original.
-    let bytes = ::core::slice::from_raw_parts(
+    let bytes = php_zend_helpers::c_slice(
         (&raw const (*str).val).cast::<u8>(),
         (*str).len,
     );
@@ -3081,7 +3082,7 @@ fn _php_math_longtobase_pwr2(
     let len = crate::math_core::long_to_base_pwr2_len(value, base_log2 as usize);
     let ret = zend_string_alloc(len, false) as *mut zend_string;
     // SAFETY: ret has len+1 bytes; kernel writes len digits.
-    let out = ::core::slice::from_raw_parts_mut((&raw mut (*ret).val).cast::<u8>(), len + 1);
+    let out = php_zend_helpers::c_slice_mut((&raw mut (*ret).val).cast::<u8>(), len + 1);
     crate::math_core::write_long_to_base_pwr2(value, base_log2 as u32, &mut out[..len]);
     out[len] = 0;
     ret
@@ -3815,7 +3816,7 @@ pub fn _php_math_number_format_ex(
         dp = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if php_zend_type_core::ptr_is_present(dp.is_null()) {
-        integral = dp.offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char)
+        integral = dp.c_offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
     } else {
         integral = (*tmpbuf).len;
@@ -3847,17 +3848,17 @@ pub fn _php_math_number_format_ex(
     // SAFETY: tmpbuf/res are live zend_strings; res has reslen+1
     // bytes; dec_point/thousand_sep are valid for their lengths
     // when non-null (adapter sizing above mirrors the C original).
-    let tmp = ::core::slice::from_raw_parts(
+    let tmp = php_zend_helpers::c_slice(
         (&raw const (*tmpbuf).val).cast::<u8>(),
         (*tmpbuf).len,
     );
     let (integral_digits, fraction_digits): (&[u8], &[u8]) = if php_zend_type_core::ptr_is_absent(dp.is_null()) {
         (tmp, &[])
     } else {
-        let at = dp.offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char) as usize;
+        let at = dp.c_offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char) as usize;
         (&tmp[..at], &tmp[at + 1..])
     };
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         (&raw mut (*res).val).cast::<u8>(),
         reslen + 1,
     );
@@ -3866,9 +3867,9 @@ pub fn _php_math_number_format_ex(
         fraction_digits,
         dec as usize,
         (php_zend_type_core::ptr_is_present(dec_point.is_null()))
-            .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
+            .then(|| php_zend_helpers::c_slice(dec_point.cast::<u8>(), dec_point_len)),
         (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
-            .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
+            .then(|| php_zend_helpers::c_slice(thousand_sep.cast::<u8>(), thousand_sep_len)),
         php_zend_type_core::value_is_nonzero(is_negative),
         out,
     );
@@ -3976,11 +3977,11 @@ pub fn _php_math_number_format_long(
     // SAFETY: tmpbuf/res are live zend_strings; res has reslen+1
     // bytes; dec_point/thousand_sep are valid for their lengths
     // when non-null (adapter sizing above mirrors the C original).
-    let digits = ::core::slice::from_raw_parts(
+    let digits = php_zend_helpers::c_slice(
         (&raw const (*tmpbuf).val).cast::<u8>(),
         (*tmpbuf).len,
     );
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         (&raw mut (*res).val).cast::<u8>(),
         reslen + 1,
     );
@@ -3989,9 +3990,9 @@ pub fn _php_math_number_format_long(
         &[],
         if php_zend_type_core::value_is_positive(dec) { dec as usize } else { 0 },
         (php_zend_type_core::ptr_is_present(dec_point.is_null()))
-            .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
+            .then(|| php_zend_helpers::c_slice(dec_point.cast::<u8>(), dec_point_len)),
         (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
-            .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
+            .then(|| php_zend_helpers::c_slice(thousand_sep.cast::<u8>(), thousand_sep_len)),
         php_zend_type_core::value_is_nonzero(is_negative),
         out,
     );

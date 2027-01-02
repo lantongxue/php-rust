@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentA;
 use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentW;
 use crate::ext_uri_uriparser_uri_common::uriFreeUriPathA;
@@ -259,7 +260,7 @@ fn uriParseIpFutureA(
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if (afterLast.offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if (afterLast.c_offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -609,7 +610,7 @@ fn uriParseIPv6address2A(
                             uriStopSyntaxA(state, first, memory);
                             return ::core::ptr::null::<::core::ffi::c_char>();
                         }
-                        if (afterLast.offset_from(first) as ::core::ffi::c_long)
+                        if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long
                         {
                             uriStopSyntaxA(state, afterLast, memory);
@@ -635,7 +636,7 @@ fn uriParseIPv6address2A(
                                 (16 as ::core::ffi::c_int - resetOffset) as size_t,
                             );
                             setZipper = 1 as ::core::ffi::c_int;
-                            if (afterLast.offset_from(first) as ::core::ffi::c_long)
+                            if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                                 < 2 as ::core::ffi::c_long
                             {
                                 uriStopSyntaxA(state, afterLast, memory);
@@ -1476,14 +1477,14 @@ fn uriParsePctEncodedA(
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if (afterLast.offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if (afterLast.c_offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     match *first.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101 | 102
         | 65 | 66 | 67 | 68 | 69 | 70 => {
-            if (afterLast.offset_from(first) as ::core::ffi::c_long)
+            if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                 < 3 as ::core::ffi::c_long
             {
                 uriStopSyntaxA(state, afterLast, memory);
@@ -2390,7 +2391,7 @@ fn uriParseIpFutureW(
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
     }
-    if (afterLast.offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if (afterLast.c_offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
     }
@@ -2738,7 +2739,7 @@ fn uriParseIPv6address2W(
                             uriStopSyntaxW(state, first, memory);
                             return ::core::ptr::null::<wchar_t>();
                         }
-                        if (afterLast.offset_from(first) as ::core::ffi::c_long)
+                        if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long
                         {
                             uriStopSyntaxW(state, afterLast, memory);
@@ -2763,7 +2764,7 @@ fn uriParseIPv6address2W(
                                 (16 as ::core::ffi::c_int - resetOffset) as size_t,
                             );
                             setZipper = 1 as ::core::ffi::c_int;
-                            if (afterLast.offset_from(first) as ::core::ffi::c_long)
+                            if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                                 < 2 as ::core::ffi::c_long
                             {
                                 uriStopSyntaxW(state, afterLast, memory);
@@ -3584,14 +3585,14 @@ fn uriParsePctEncodedW(
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
     }
-    if (afterLast.offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if (afterLast.c_offset_from(first) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
     }
     match *first.offset(1 as ::core::ffi::c_int as isize) {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101 | 102
         | 65 | 66 | 67 | 68 | 69 | 70 => {
-            if (afterLast.offset_from(first) as ::core::ffi::c_long)
+            if (afterLast.c_offset_from(first) as ::core::ffi::c_long)
                 < 3 as ::core::ffi::c_long
             {
                 uriStopSyntaxW(state, afterLast, memory);

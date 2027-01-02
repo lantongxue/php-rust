@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
@@ -703,7 +704,7 @@ fn xdebug_lib_set_mode_from_setting(
         errors
             += (xdebug_lib_set_mode_item(
                 mode_ptr,
-                comma.offset_from(mode_ptr) as ::core::ffi::c_long as ::core::ffi::c_int,
+                comma.c_offset_from(mode_ptr) as ::core::ffi::c_long as ::core::ffi::c_int,
             ) == 0) as ::core::ffi::c_int;
         mode_ptr = comma.offset(1 as ::core::ffi::c_int as isize);
         while *mode_ptr as ::core::ffi::c_int == ' ' as i32 {

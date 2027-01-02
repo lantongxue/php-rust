@@ -719,7 +719,7 @@ pub fn PHP_MD5Update(
     unsafe {
     if php_zend_type_core::value_is_nonzero(size) {
         // The input and initialized context must be disjoint valid ranges.
-        { (*ctx).update(::core::slice::from_raw_parts(data.cast::<u8>(), size)) }
+        { (*ctx).update(php_zend_helpers::c_slice(data.cast::<u8>(), size)) }
     }
     }
 }

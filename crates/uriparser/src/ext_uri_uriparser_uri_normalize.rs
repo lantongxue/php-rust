@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_uri_uriparser_uri_common::uriCopyRangeA;
 use crate::ext_uri_uriparser_uri_common::uriCopyRangeW;
 use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentA;
@@ -327,7 +328,7 @@ fn uriLowercaseMallocA(
     {
         return URI_FALSE;
     }
-    let lenInChars: size_t = (*afterLast).offset_from(*first) as ::core::ffi::c_long
+    let lenInChars: size_t = (*afterLast).c_offset_from(*first) as ::core::ffi::c_long
         as size_t;
     if php_zend_type_core::value_is_zero(lenInChars) {
         return URI_TRUE;
@@ -374,7 +375,7 @@ fn uriFixPercentEncodingEngineA(
 ) {
     unsafe {
     let mut write: *mut ::core::ffi::c_char = outFirst as *mut ::core::ffi::c_char;
-    let lenInChars: size_t = inAfterLast.offset_from(inFirst) as ::core::ffi::c_long
+    let lenInChars: size_t = inAfterLast.c_offset_from(inFirst) as ::core::ffi::c_long
         as size_t;
     let mut i: size_t = 0 as size_t;
     while i.wrapping_add(2 as size_t) < lenInChars {
@@ -447,7 +448,7 @@ fn uriFixPercentEncodingMallocA(
     {
         return URI_FALSE;
     }
-    let lenInChars: size_t = (*afterLast).offset_from(*first) as ::core::ffi::c_long
+    let lenInChars: size_t = (*afterLast).c_offset_from(*first) as ::core::ffi::c_long
         as size_t;
     if php_zend_type_core::value_is_zero(lenInChars) {
         return URI_TRUE;
@@ -676,7 +677,7 @@ fn uriDropLeadingZerosInplaceA(
     }
     let remainderFirst: *const ::core::ffi::c_char = uriPastLeadingZerosA(first, *afterLast) as *const ::core::ffi::c_char;
     if remainderFirst > first as *const ::core::ffi::c_char {
-        let remainderLen: size_t = (*afterLast).offset_from(remainderFirst)
+        let remainderLen: size_t = (*afterLast).c_offset_from(remainderFirst)
             as ::core::ffi::c_long as size_t;
         memmove(
             first as *mut ::core::ffi::c_void,
@@ -826,7 +827,7 @@ fn uriNormalizeSyntaxEngineA(
             let portLen: size_t = (*uri)
                 .portText
                 .afterLast
-                .offset_from((*uri).portText.first) as ::core::ffi::c_long as size_t;
+                .c_offset_from((*uri).portText.first) as ::core::ffi::c_long as size_t;
             if portLen > 1 as size_t
                 && *(*uri).portText.first.offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int == '0' as i32
@@ -888,11 +889,11 @@ fn uriNormalizeSyntaxEngineA(
             let first: *const ::core::ffi::c_char = (*walker).text.first;
             let afterLast: *const ::core::ffi::c_char = (*walker).text.afterLast;
             if php_zend_type_core::ptr_is_present(first.is_null()) && php_zend_type_core::ptr_is_present(afterLast.is_null()) && afterLast > first
-                && (afterLast.offset_from(first) as ::core::ffi::c_long
+                && (afterLast.c_offset_from(first) as ::core::ffi::c_long
                     == 1 as ::core::ffi::c_long
                     && *first.offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int == '.' as i32
-                    || afterLast.offset_from(first) as ::core::ffi::c_long
+                    || afterLast.c_offset_from(first) as ::core::ffi::c_long
                         == 2 as ::core::ffi::c_long
                         && *first.offset(0 as ::core::ffi::c_int as isize)
                             as ::core::ffi::c_int == '.' as i32

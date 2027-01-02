@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
@@ -1091,7 +1092,7 @@ fn user_filter_factory_create(
                 len.wrapping_add(1 as size_t),
             );
             let mut new_period: *mut ::core::ffi::c_char =
-                wildcard.offset(period.offset_from(filtername) as ::core::ffi::c_long as isize);
+                wildcard.offset(period.c_offset_from(filtername) as ::core::ffi::c_long as isize);
             while php_zend_type_core::ptr_is_present(new_period.is_null()) {
                 *new_period.offset(1 as ::core::ffi::c_int as isize) =
                     '*' as i32 as ::core::ffi::c_char;

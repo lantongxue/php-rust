@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use php_c2rust_main::main_streams::php_stream_wrapper_log_error;
 use crate::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
@@ -1044,13 +1045,13 @@ fn php_fopen_do_pasv(
             i += 1;
         }
         *tpath.offset(-(1 as ::core::ffi::c_int) as isize) = '\0' as i32 as ::core::ffi::c_char;
-        if tpath.offset_from(hoststart) as ::core::ffi::c_long as size_t > ip_size {
+        if tpath.c_offset_from(hoststart) as ::core::ffi::c_long as size_t > ip_size {
             return 0 as ::core::ffi::c_ushort;
         }
         memcpy(
             ip as *mut ::core::ffi::c_void,
             hoststart as *const ::core::ffi::c_void,
-            tpath.offset_from(hoststart) as ::core::ffi::c_long as size_t,
+            tpath.c_offset_from(hoststart) as ::core::ffi::c_long as size_t,
         );
         hoststart = ip;
         portno = (strtoul(tpath, &raw mut ttpath, 10 as ::core::ffi::c_int) as ::core::ffi::c_ushort

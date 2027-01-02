@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_standard_basic_functions::basic_globals;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -1606,10 +1607,10 @@ fn parse_iv2(
     if php_zend_type_core::ptr_is_present(q.is_null()) {
         *q = p;
     }
-    if (p.offset_from(start) as ::core::ffi::c_long
+    if (p.c_offset_from(start) as ::core::ffi::c_long
         > (20 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as ::core::ffi::c_long)
         || SIZEOF_ZEND_LONG == 4 as ::core::ffi::c_int
-            && (p.offset_from(start) as ::core::ffi::c_long
+            && (p.c_offset_from(start) as ::core::ffi::c_long
                 == (20 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as ::core::ffi::c_long)
             && (*start as ::core::ffi::c_int > '2' as i32) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2305,7 +2306,7 @@ fn object_custom(
     unsafe {
     let mut datalen: zend_long = 0;
     datalen = parse_iv2((*p).offset(2 as ::core::ffi::c_int as isize), p);
-    if (max.offset_from(*p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
+    if (max.c_offset_from(*p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
         return 0 as ::core::ffi::c_int;
     }
     if *(*p).offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != ':' as i32 {
@@ -2316,13 +2317,13 @@ fn object_custom(
         return 0 as ::core::ffi::c_int;
     }
     *p = (*p).offset(2 as ::core::ffi::c_int as isize);
-    if php_zend_type_core::value_is_negative(datalen) || max.offset_from(*p) as zend_long <= datalen {
+    if php_zend_type_core::value_is_negative(datalen) || max.c_offset_from(*p) as zend_long <= datalen {
         zend_error(
             E_WARNING,
             b"Insufficient data for unserializing - %ld required, %ld present\0" as *const u8
                 as *const ::core::ffi::c_char,
             datalen,
-            max.offset_from(*p) as ::core::ffi::c_long as zend_long,
+            max.c_offset_from(*p) as ::core::ffi::c_long as zend_long,
         );
         return 0 as ::core::ffi::c_int;
     }
@@ -2840,7 +2841,7 @@ fn php_var_unserialize_internal(
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    (limit.offset_from(cursor) as ::core::ffi::c_long) < 7 as ::core::ffi::c_long;
+    (limit.c_offset_from(cursor) as ::core::ffi::c_long) < 7 as ::core::ffi::c_long;
     yych = *cursor;
     match yych as ::core::ffi::c_int {
         67 | 79 => {
@@ -2857,7 +2858,7 @@ fn php_var_unserialize_internal(
                 {
                     loop {
                         cursor = cursor.offset(1);
-                        (limit.offset_from(cursor) as ::core::ffi::c_long)
+                        (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long;
                         yych = *cursor;
                         if !(yybm[(0 as ::core::ffi::c_int + yych as ::core::ffi::c_int) as usize]
@@ -2909,7 +2910,7 @@ fn php_var_unserialize_internal(
                                 custom_object = true;
                             }
                             len = parse_uiv(start.offset(2 as ::core::ffi::c_int as isize));
-                            maxlen = max.offset_from(cursor) as ::core::ffi::c_long as size_t;
+                            maxlen = max.c_offset_from(cursor) as ::core::ffi::c_long as size_t;
                             if maxlen < len || php_zend_type_core::value_is_zero(len) {
                                 *p = start.offset(2 as ::core::ffi::c_int as isize);
                                 return 0 as ::core::ffi::c_int;
@@ -3293,7 +3294,7 @@ fn php_var_unserialize_internal(
                             }
                             elements = parse_iv2((*p).offset(2 as ::core::ffi::c_int as isize), p);
                             if php_zend_type_core::value_is_negative(elements)
-                                || elements > max.offset_from(cursor) as zend_long / 2 as zend_long
+                                || elements > max.c_offset_from(cursor) as zend_long / 2 as zend_long
                             {
                                 zend_string_release_ex(
                                     class_name as *mut zend_string,
@@ -3396,7 +3397,7 @@ fn php_var_unserialize_internal(
                 } else if yych as ::core::ffi::c_int <= '9' as i32 {
                     loop {
                         cursor = cursor.offset(1);
-                        (limit.offset_from(cursor) as ::core::ffi::c_long)
+                        (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long;
                         yych = *cursor;
                         if yych as ::core::ffi::c_int <= '/' as i32 {
@@ -3427,7 +3428,7 @@ fn php_var_unserialize_internal(
                                 let mut len_0: size_t =
                                     parse_uiv(start.offset(2 as ::core::ffi::c_int as isize));
                                 let mut maxlen_0: size_t =
-                                    max.offset_from(cursor) as ::core::ffi::c_long as size_t;
+                                    max.c_offset_from(cursor) as ::core::ffi::c_long as size_t;
                                 if maxlen_0 < len_0 || php_zend_type_core::value_is_zero(len_0) {
                                     *p = start.offset(2 as ::core::ffi::c_int as isize);
                                     return 0 as ::core::ffi::c_int;
@@ -3461,7 +3462,7 @@ fn php_var_unserialize_internal(
                                     return 0 as ::core::ffi::c_int;
                                 }
                                 let mut colon_pos: size_t =
-                                    colon_ptr.offset_from(str_0) as ::core::ffi::c_long as size_t;
+                                    colon_ptr.c_offset_from(str_0) as ::core::ffi::c_long as size_t;
                                 let mut enum_name: *mut zend_string = zend_string_init(
                                     str_0,
                                     colon_pos,
@@ -3905,7 +3906,7 @@ fn php_var_unserialize_internal(
                 } else if yych as ::core::ffi::c_int <= '9' as i32 {
                     loop {
                         cursor = cursor.offset(1);
-                        (limit.offset_from(cursor) as ::core::ffi::c_long)
+                        (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long;
                         yych = *cursor;
                         if yych as ::core::ffi::c_int <= '/' as i32 {
@@ -3935,7 +3936,7 @@ fn php_var_unserialize_internal(
                                 let mut str_1: *mut zend_string =
                                     ::core::ptr::null_mut::<zend_string>();
                                 len_1 = parse_uiv(start.offset(2 as ::core::ffi::c_int as isize));
-                                maxlen_1 = max.offset_from(cursor) as ::core::ffi::c_long as size_t;
+                                maxlen_1 = max.c_offset_from(cursor) as ::core::ffi::c_long as size_t;
                                 if maxlen_1 < len_1 {
                                     *p = start.offset(2 as ::core::ffi::c_int as isize);
                                     return 0 as ::core::ffi::c_int;
@@ -4000,7 +4001,7 @@ fn php_var_unserialize_internal(
                 } else if yych as ::core::ffi::c_int <= '9' as i32 {
                     loop {
                         cursor = cursor.offset(1);
-                        (limit.offset_from(cursor) as ::core::ffi::c_long)
+                        (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long;
                         yych = *cursor;
                         if yych as ::core::ffi::c_int <= '/' as i32 {
@@ -4034,7 +4035,7 @@ fn php_var_unserialize_internal(
                                 if php_zend_type_core::value_is_negative(elements_0)
                                     || elements_0 >= HT_MAX_SIZE as zend_long
                                     || elements_0
-                                        > max.offset_from(cursor) as zend_long / 2 as zend_long
+                                        > max.c_offset_from(cursor) as zend_long / 2 as zend_long
                                 {
                                     return 0 as ::core::ffi::c_int;
                                 }
@@ -4224,7 +4225,7 @@ fn php_var_unserialize_internal(
                             8706079159663551043 => {
                                 loop {
                                     cursor = cursor.offset(1);
-                                    (limit.offset_from(cursor) as ::core::ffi::c_long)
+                                    (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                                         < 3 as ::core::ffi::c_long;
                                     yych = *cursor;
                                     if yych as ::core::ffi::c_int <= ':' as i32 {
@@ -4286,7 +4287,7 @@ fn php_var_unserialize_internal(
                                     95405843502555923 => {
                                         loop {
                                             cursor = cursor.offset(1);
-                                            (limit.offset_from(cursor) as ::core::ffi::c_long)
+                                            (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                                                 < 3 as ::core::ffi::c_long;
                                             yych = *cursor;
                                             if yych as ::core::ffi::c_int <= ';' as i32 {
@@ -4667,7 +4668,7 @@ fn php_var_unserialize_internal(
                 } else if yych as ::core::ffi::c_int <= '9' as i32 {
                     loop {
                         cursor = cursor.offset(1);
-                        (limit.offset_from(cursor) as ::core::ffi::c_long)
+                        (limit.c_offset_from(cursor) as ::core::ffi::c_long)
                             < 2 as ::core::ffi::c_long;
                         yych = *cursor;
                         if yych as ::core::ffi::c_int <= '/' as i32 {
@@ -4697,7 +4698,7 @@ fn php_var_unserialize_internal(
                                 let mut str_2: *mut ::core::ffi::c_char =
                                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                                 len_2 = parse_uiv(start.offset(2 as ::core::ffi::c_int as isize));
-                                maxlen_2 = max.offset_from(cursor) as ::core::ffi::c_long as size_t;
+                                maxlen_2 = max.c_offset_from(cursor) as ::core::ffi::c_long as size_t;
                                 if maxlen_2 < len_2 {
                                     *p = start.offset(2 as ::core::ffi::c_int as isize);
                                     return 0 as ::core::ffi::c_int;

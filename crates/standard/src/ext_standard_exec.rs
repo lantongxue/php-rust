@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -832,11 +833,11 @@ pub fn php_exec(
                 {
                     if buflen
                         < bufl
-                            .wrapping_add(b.offset_from(buf) as ::core::ffi::c_long as size_t)
+                            .wrapping_add(b.c_offset_from(buf) as ::core::ffi::c_long as size_t)
                             .wrapping_add(EXEC_INPUT_BUF as size_t)
                     {
                         bufl =
-                            bufl.wrapping_add(b.offset_from(buf) as ::core::ffi::c_long as size_t);
+                            bufl.wrapping_add(b.c_offset_from(buf) as ::core::ffi::c_long as size_t);
                         buflen = bufl.wrapping_add(EXEC_INPUT_BUF as size_t);
                         buf = _erealloc(buf as *mut ::core::ffi::c_void, buflen)
                             as *mut ::core::ffi::c_char;
@@ -848,13 +849,13 @@ pub fn php_exec(
                          * truncated to one EXEC_INPUT_BUF chunk (R214:
                          * exec_last_line_after_long_line, 4095 not 8190). */
                         bufl =
-                            bufl.wrapping_add(b.offset_from(buf) as ::core::ffi::c_long as size_t);
+                            bufl.wrapping_add(b.c_offset_from(buf) as ::core::ffi::c_long as size_t);
                         b = buf.offset(bufl as isize);
                     }
                 } else {
                     if b != buf {
                         bufl =
-                            bufl.wrapping_add(b.offset_from(buf) as ::core::ffi::c_long as size_t);
+                            bufl.wrapping_add(b.c_offset_from(buf) as ::core::ffi::c_long as size_t);
                     }
                     bufl = handle_line(type_0, array, buf, bufl);
                     b = buf;
@@ -1118,7 +1119,7 @@ fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
     if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
-        ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+        php_zend_helpers::c_slice(&raw const (*str).val as *const u8, (*str).len)
     }
     }
 }
@@ -1145,7 +1146,7 @@ pub fn php_escape_shell_cmd(
         zend_string_safe_alloc(2 as size_t, l, 0 as size_t, false)
             as *mut zend_string;
     let input = exec_string_slice(unescaped_cmd);
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*cmd).val as *mut u8,
         2 * l + 1,
     );
@@ -1196,7 +1197,7 @@ pub fn php_escape_shell_arg(
         zend_string_safe_alloc(4 as size_t, l, 2 as size_t, false)
             as *mut zend_string;
     let input = exec_string_slice(unescaped_arg);
-    let out = ::core::slice::from_raw_parts_mut(
+    let out = php_zend_helpers::c_slice_mut(
         &raw mut (*cmd).val as *mut u8,
         4 * l + 3,
     );

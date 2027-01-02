@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::OffsetFromExt as _;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -469,7 +470,7 @@ fn php_pack_copy_float(
     mut f: ::core::ffi::c_float,
 ) {
     unsafe {
-    let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 4);
+    let out = php_zend_helpers::c_slice_mut(dst as *mut u8, 4);
     crate::pack_core::copy_float(php_zend_type_core::value_is_nonzero(is_little_endian), out, f);
     }
 }
@@ -479,7 +480,7 @@ fn php_pack_copy_double(
     mut d: ::core::ffi::c_double,
 ) {
     unsafe {
-    let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 8);
+    let out = php_zend_helpers::c_slice_mut(dst as *mut u8, 8);
     crate::pack_core::copy_double(php_zend_type_core::value_is_nonzero(is_little_endian), out, d);
     }
 }
@@ -488,7 +489,7 @@ fn php_pack_parse_float(
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_float {
     unsafe {
-    let inp = ::core::slice::from_raw_parts(src as *const u8, 4);
+    let inp = php_zend_helpers::c_slice(src as *const u8, 4);
     crate::pack_core::parse_float(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
     }
 }
@@ -497,7 +498,7 @@ fn php_pack_parse_double(
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_double {
     unsafe {
-    let inp = ::core::slice::from_raw_parts(src as *const u8, 8);
+    let inp = php_zend_helpers::c_slice(src as *const u8, 8);
     crate::pack_core::parse_double(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
     }
 }
@@ -2484,7 +2485,7 @@ pub fn zif_unpack(
                     formatlen -= 1;
                     format = format.offset(1);
                 }
-                namelen = format.offset_from(name) as ::core::ffi::c_long
+                namelen = format.c_offset_from(name) as ::core::ffi::c_long
                     as ::core::ffi::c_int;
                 let mut current_block_161: u64;
                 if namelen > 200 as ::core::ffi::c_int {
@@ -2772,7 +2773,7 @@ pub fn zif_unpack(
                                                         as isize,
                                                 )
                                                 .offset(-(1 as ::core::ffi::c_int as isize))
-                                                .offset_from(res) as ::core::ffi::c_long as size_t;
+                                                .c_offset_from(res) as ::core::ffi::c_long as size_t;
                                             real_name = zend_string_concat2(
                                                 name,
                                                 namelen as size_t,

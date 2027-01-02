@@ -187,7 +187,7 @@ fn reference_levdist(
     use levenshtein_core::{distance, Costs};
 
     let bytes = |string: *const zend_string| {
-        ::core::slice::from_raw_parts(
+        php_zend_helpers::c_slice(
             ::core::ptr::addr_of!((*string).val).cast::<u8>(),
             (*string).len,
         )
@@ -218,8 +218,8 @@ fn reference_levdist(
         left,
         right,
         costs,
-        ::core::slice::from_raw_parts_mut(first, columns),
-        ::core::slice::from_raw_parts_mut(second, columns),
+        php_zend_helpers::c_slice_mut(first, columns),
+        php_zend_helpers::c_slice_mut(second, columns),
     );
     _efree(first.cast());
     _efree(second.cast());

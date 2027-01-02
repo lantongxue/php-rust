@@ -283,9 +283,9 @@ pub fn php_uuencode(
     let input = if php_zend_type_core::value_is_zero(src_len) {
         &[]
     } else {
-        core::slice::from_raw_parts(src.cast::<u8>(), src_len)
+        php_zend_helpers::c_slice(src.cast::<u8>(), src_len)
     };
-    let output = core::slice::from_raw_parts_mut(
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*dest).val).cast::<core::mem::MaybeUninit<u8>>(),
         3 * units + 46,
     );
@@ -305,9 +305,9 @@ pub fn php_uudecode(
     // ceil(3 * src_len / 4), expressed without multiplying the length.
     let capacity = src_len - src_len / 4;
     let dest = zend_string_alloc(capacity, false);
-    let input = core::slice::from_raw_parts(src.cast::<u8>(), src_len);
+    let input = php_zend_helpers::c_slice(src.cast::<u8>(), src_len);
     // Zend owns this separate output allocation, including room for its NUL.
-    let output = core::slice::from_raw_parts_mut(
+    let output = php_zend_helpers::c_slice_mut(
         (&raw mut (*dest).val).cast::<core::mem::MaybeUninit<u8>>(),
         capacity + 1,
     );

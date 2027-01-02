@@ -1,3 +1,4 @@
+use php_zend_helpers::OffsetFromExt as _;
 use crate::ext_xdebug_lib_hash::xdebug_hash_add_or_update;
 use crate::ext_xdebug_lib_hash::xdebug_hash_extended_find;
 use crate::ext_xdebug_lib_lib::xdebug_get_stack_frame;
@@ -784,7 +785,7 @@ pub fn xdebug_do_eval(
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        ::core::ptr::write_volatile(
+        php_zend_helpers::c_write_volatile(
             &mut res as *mut ::core::ffi::c_int,
             (zend_eval_string(
                 eval_string,
@@ -796,7 +797,7 @@ pub fn xdebug_do_eval(
         );
     } else {
         (*executor_globals.as_ptr()).bailout = __orig_bailout;
-        ::core::ptr::write_volatile(
+        php_zend_helpers::c_write_volatile(
             &mut res as *mut ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
@@ -833,7 +834,7 @@ pub fn xdebug_do_eval(
         if res == 0 {
             zend_clear_exception();
         }
-        ::core::ptr::write_volatile(
+        php_zend_helpers::c_write_volatile(
             &mut res as *mut ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
@@ -1146,7 +1147,7 @@ pub fn xdebug_debugger_statement_call(
             >= 2 as uint32_t
         && (*(*executor_globals.as_ptr()).current_execute_data)
             .opline
-            .offset_from(
+            .c_offset_from(
                 (*(*(*executor_globals.as_ptr()).current_execute_data).func).op_array.opcodes,
             ) as ::core::ffi::c_long
             == (*(*(*executor_globals.as_ptr()).current_execute_data).func)

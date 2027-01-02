@@ -986,7 +986,7 @@ fn php_head_parse_cookie_options_array(
                 );
                 return FAILURE;
             }
-            match crate::head_core::cookie_option_kind(::core::slice::from_raw_parts(
+            match crate::head_core::cookie_option_kind(php_zend_helpers::c_slice(
                 &raw mut (*key).val as *const u8,
                 (*key).len,
             )) {
