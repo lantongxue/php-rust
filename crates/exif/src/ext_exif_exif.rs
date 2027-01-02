@@ -7087,9 +7087,9 @@ fn exif_process_undefined(
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(byte_count) {
-        *result = _estrndup(value, byte_count);
+        php_zend_helpers::ptr_write_c(result, _estrndup(value, byte_count));
         return byte_count.wrapping_add(1 as size_t) as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
@@ -11824,7 +11824,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 5]>
         },
     ]);
 fn register_exif_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_long_constant(
         b"EXIF_USE_MBSTRING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)

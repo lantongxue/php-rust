@@ -7984,7 +7984,7 @@ pub fn php_dom_create_implementation(
     mut retval: *mut zval,
     mut modern: bool,
 ) {
-    unsafe {
+    {
     object_init_ex(retval, dom_get_domimplementation_ce(modern));
     }
 }

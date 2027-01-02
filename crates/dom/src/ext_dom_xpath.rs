@@ -1001,8 +1001,8 @@ pub fn dom_xpath_register_node_ns_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*php_xpath_obj_from_dom_obj(obj)).register_node_ns = zend_is_true(newval);
+    {
+    php_zend_helpers::ptr_mut_c(php_xpath_obj_from_dom_obj(obj)).register_node_ns = zend_is_true(newval);
     return SUCCESS;
     }
 }

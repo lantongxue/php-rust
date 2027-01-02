@@ -224,7 +224,7 @@ pub fn zim_EventUtil___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"An object of this type cannot be created with the new operator\0" as *const u8
