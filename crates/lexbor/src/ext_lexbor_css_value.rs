@@ -5784,12 +5784,12 @@ pub fn lxb_css_value_percentage_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut length: size_t = 0;
     let mut buf: [lxb_char_t; 128] = [0; 128];
     let mut status: lxb_status_t = 0;
     length = lexbor_conv_float_to_data(
-        (*percent).num,
+        php_zend_helpers::ptr_mut_c(percent).num,
         &raw mut buf as *mut lxb_char_t,
         ::core::mem::size_of::<[lxb_char_t; 128]>() as size_t,
     );
@@ -5850,12 +5850,12 @@ pub fn lxb_css_value_number_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut length: size_t = 0;
     let mut buf: [lxb_char_t; 128] = [0; 128];
     let mut status: lxb_status_t = 0;
     length = lexbor_conv_float_to_data(
-        (*number).num,
+        php_zend_helpers::ptr_mut_c(number).num,
         &raw mut buf as *mut lxb_char_t,
         ::core::mem::size_of::<[lxb_char_t; 128]>() as size_t,
     );
@@ -5874,12 +5874,12 @@ pub fn lxb_css_value_integer_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut length: size_t = 0;
     let mut buf: [lxb_char_t; 128] = [0; 128];
     let mut status: lxb_status_t = 0;
     length = lexbor_conv_long_to_data(
-        (*integer).num,
+        php_zend_helpers::ptr_mut_c(integer).num,
         &raw mut buf as *mut lxb_char_t,
         ::core::mem::size_of::<[lxb_char_t; 128]>() as size_t,
     );
@@ -6011,13 +6011,13 @@ pub fn lxb_css_value_angle_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut length: size_t = 0;
     let mut buf: [lxb_char_t; 128] = [0; 128];
     let mut status: lxb_status_t = 0;
     let mut data: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     length = lexbor_conv_float_to_data(
-        (*angle).num,
+        php_zend_helpers::ptr_mut_c(angle).num,
         &raw mut buf as *mut lxb_char_t,
         ::core::mem::size_of::<[lxb_char_t; 128]>() as size_t,
     );
@@ -6028,8 +6028,8 @@ pub fn lxb_css_value_angle_sr(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    data = lxb_css_unit_by_id((*angle).unit as lxb_css_type_t);
-    return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
+    data = lxb_css_unit_by_id(php_zend_helpers::ptr_mut_c(angle).unit as lxb_css_type_t);
+    return cb.expect("non-null function pointer")(php_zend_helpers::ptr_mut_c(data).name, php_zend_helpers::ptr_mut_c(data).length, ctx);
     }
 }
 pub fn lxb_css_value_hue_sr(

@@ -3626,7 +3626,7 @@ fn php_dom_node_list_equality_check_ordered_xmlNode(
     mut list2: *const xmlNode,
     mut spec_compliant: bool,
 ) -> bool {
-    unsafe {
+    {
     let mut count: size_t = php_dom_node_count_list_size_xmlNode(list1);
     if count != php_dom_node_count_list_size_xmlNode(list2) {
         return false_0 != 0;
@@ -3636,8 +3636,8 @@ fn php_dom_node_list_equality_check_ordered_xmlNode(
         if !php_dom_node_is_equal_node(list1, list2, spec_compliant) {
             return false_0 != 0;
         }
-        list1 = (*list1).next;
-        list2 = (*list2).next;
+        list1 = php_zend_helpers::ptr_mut_c(list1).next;
+        list2 = php_zend_helpers::ptr_mut_c(list2).next;
         i = i.wrapping_add(1);
     }
     return true_0 != 0;

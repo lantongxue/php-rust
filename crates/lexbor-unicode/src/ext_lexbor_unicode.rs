@@ -1265,7 +1265,7 @@ pub fn lxb_unicode_composition_cp(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
 ) -> *const lxb_unicode_composition_cp_t {
-    unsafe {
+    {
     let mut norm: *const lxb_unicode_normalization_entry_t = ::core::ptr::null::<
         lxb_unicode_normalization_entry_t,
     >();
@@ -1278,18 +1278,18 @@ pub fn lxb_unicode_composition_cp(
     norm = lxb_unicode_normalization_entry(lxb_unicode_entry(first));
     comp = (&raw const lxb_unicode_composition_entries
         as *const lxb_unicode_composition_entry_t)
-        .offset((*norm).composition as isize) as *const lxb_unicode_composition_entry_t;
-    if second >= (*comp).cp
-        && second < (*comp).cp.wrapping_add((*comp).length as lxb_codepoint_t)
+        .wrapping_offset(php_zend_helpers::ptr_mut_c(norm).composition as isize) as *const lxb_unicode_composition_entry_t;
+    if second >= php_zend_helpers::ptr_mut_c(comp).cp
+        && second < php_zend_helpers::ptr_mut_c(comp).cp.wrapping_add(php_zend_helpers::ptr_mut_c(comp).length as lxb_codepoint_t)
     {
         cps = (&raw const lxb_unicode_composition_cps
             as *const lxb_unicode_composition_cp_t)
-            .offset(
-                ((*comp).index as lxb_codepoint_t)
+            .wrapping_offset(
+                (php_zend_helpers::ptr_mut_c(comp).index as lxb_codepoint_t)
                     .wrapping_add(second)
-                    .wrapping_sub((*comp).cp) as isize,
+                    .wrapping_sub(php_zend_helpers::ptr_mut_c(comp).cp) as isize,
             ) as *const lxb_unicode_composition_cp_t;
-        return if php_zend_type_core::value_is_nonzero((*cps).cp) {
+        return if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut_c(cps).cp) {
             cps
         } else {
             ::core::ptr::null::<lxb_unicode_composition_cp_t>()

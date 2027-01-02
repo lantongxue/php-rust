@@ -665,10 +665,10 @@ fn scan_ahead_for_cased_letter(
     mut state: ::core::ffi::c_uint,
     mut encoding: *const mbfl_encoding,
 ) -> bool {
-    unsafe {
+    {
     let mut wchar_buf: [uint32_t; 64] = [0; 64];
     while php_zend_type_core::value_is_nonzero(in_len) {
-        let mut out_len: size_t = (*encoding).to_wchar.expect("non-null function pointer")(
+        let mut out_len: size_t = php_zend_helpers::ptr_mut_c(encoding).to_wchar.expect("non-null function pointer")(
             &raw mut in_0,
             &raw mut in_len,
             &raw mut wchar_buf as *mut uint32_t,

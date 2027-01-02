@@ -9102,15 +9102,15 @@ pub fn lxb_css_property_flex_flow_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut status: lxb_status_t = 0;
     let mut ff: *const lxb_css_property_flex_flow_t = style
         as *const lxb_css_property_flex_flow_t;
-    if (*ff).type_direction
+    if php_zend_helpers::ptr_mut_c(ff).type_direction
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int as lxb_css_flex_direction_type_t
     {
         status = lxb_css_value_serialize(
-            (*ff).type_direction as lxb_css_value_type_t,
+            php_zend_helpers::ptr_mut_c(ff).type_direction as lxb_css_value_type_t,
             cb,
             ctx,
         );
@@ -9118,10 +9118,10 @@ pub fn lxb_css_property_flex_flow_serialize(
             return status;
         }
     }
-    if (*ff).wrap
+    if php_zend_helpers::ptr_mut_c(ff).wrap
         != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int as lxb_css_flex_wrap_type_t
     {
-        if (*ff).type_direction
+        if php_zend_helpers::ptr_mut_c(ff).type_direction
             != LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int
                 as lxb_css_flex_direction_type_t
         {
@@ -9133,7 +9133,7 @@ pub fn lxb_css_property_flex_flow_serialize(
                 return status;
             }
         }
-        return lxb_css_value_serialize((*ff).wrap as lxb_css_value_type_t, cb, ctx);
+        return lxb_css_value_serialize(php_zend_helpers::ptr_mut_c(ff).wrap as lxb_css_value_type_t, cb, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }

@@ -528,9 +528,9 @@ pub fn xdebug_develop_post_deactivate() {
 fn xdebug_silence_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-    let mut cur_opcode: *const zend_op = (*execute_data).opline;
+    {
+    let mut op_array: *mut zend_op_array = &raw mut php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(execute_data).func).op_array;
+    let mut cur_opcode: *const zend_op = php_zend_helpers::ptr_mut_c(execute_data).opline;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -540,17 +540,17 @@ fn xdebug_silence_handler(
     {
         xdebug_coverage_record_if_active(execute_data, op_array);
     }
-    if (*xdebug_globals.as_ptr()).settings.develop.do_scream {
-        (*execute_data).opline = (*execute_data).opline.offset(1);
-        if (*cur_opcode).opcode as ::core::ffi::c_int == ZEND_BEGIN_SILENCE {
-            (*xdebug_globals.as_ptr()).globals.develop.in_at = true;
+    if php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).settings.develop.do_scream {
+        php_zend_helpers::ptr_mut_c(execute_data).opline = php_zend_helpers::ptr_mut_c(execute_data).opline.wrapping_offset(1);
+        if php_zend_helpers::ptr_mut_c(cur_opcode).opcode as ::core::ffi::c_int == ZEND_BEGIN_SILENCE {
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.develop.in_at = true;
         } else {
-            (*xdebug_globals.as_ptr()).globals.develop.in_at = false;
+            php_zend_helpers::ptr_mut_c(xdebug_globals.as_ptr()).globals.develop.in_at = false;
         }
         return ZEND_USER_OPCODE_CONTINUE;
     }
     return xdebug_call_original_opcode_handler_if_set(
-        (*cur_opcode).opcode as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut_c(cur_opcode).opcode as ::core::ffi::c_int,
         execute_data,
     );
     }
