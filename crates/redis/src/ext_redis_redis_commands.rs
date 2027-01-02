@@ -3367,7 +3367,7 @@ pub fn redis_scan_cmd_append(
     mut pat_len: size_t,
     mut count: zend_long,
 ) {
-    unsafe {
+    {
     redis_cmd_cat_u64(cmd, cursor);
     if php_zend_type_core::value_is_nonzero(count) {
         redis_cmd_cat_str(
@@ -10245,7 +10245,7 @@ fn redis_cmd_cat_set_type(
     mut cmd: *mut RedisCmd,
     mut type_0: redisSetType,
 ) {
-    unsafe {
+    {
     if type_0 as ::core::ffi::c_uint
         == REDIS_SET_NX as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -23709,7 +23709,7 @@ fn redis_cmd_cat_himport_op(
     mut cmd: *mut RedisCmd,
     mut hop: himportOp,
 ) {
-    unsafe {
+    {
     match hop as ::core::ffi::c_uint {
         0 => {
             redis_cmd_cat_str(
@@ -27071,7 +27071,7 @@ fn redis_cmd_cat_delex_mode(
     mut cmd: *mut RedisCmd,
     mut mode: xdelExMode,
 ) {
-    unsafe {
+    {
     if mode as ::core::ffi::c_uint
         == REDIS_XDELEX_KEEPREF as ::core::ffi::c_int as ::core::ffi::c_uint
     {

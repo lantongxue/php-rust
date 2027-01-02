@@ -745,16 +745,16 @@ fn redis_pool_add(
     mut redis_sock: *mut RedisSock,
     mut weight: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     let mut rpm: *mut redis_pool_member = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<redis_pool_member>() as size_t,
     ) as *mut redis_pool_member;
-    (*rpm).redis_sock = redis_sock;
-    (*rpm).weight = weight;
-    (*rpm).next = (*pool).head as *mut redis_pool_member_;
-    (*pool).head = rpm;
-    (*pool).totalWeight += weight;
+    php_zend_helpers::ptr_mut_c(rpm).redis_sock = redis_sock;
+    php_zend_helpers::ptr_mut_c(rpm).weight = weight;
+    php_zend_helpers::ptr_mut_c(rpm).next = php_zend_helpers::ptr_mut_c(pool).head as *mut redis_pool_member_;
+    php_zend_helpers::ptr_mut_c(pool).head = rpm;
+    php_zend_helpers::ptr_mut_c(pool).totalWeight += weight;
     }
 }
 pub fn redis_pool_free(mut pool: *mut redis_pool) {
