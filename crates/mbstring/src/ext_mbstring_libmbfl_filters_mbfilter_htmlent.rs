@@ -631,9 +631,9 @@ pub fn mbfl_filt_conv_html_enc_flush(
 pub const html_enc_buffer_size: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 static html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
-    unsafe {
-    (*filter).status = 0 as ::core::ffi::c_int;
-    (*filter).opaque = if false {
+    {
+    php_zend_helpers::ptr_mut_c(filter).status = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut_c(filter).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -707,12 +707,12 @@ pub fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
     }
 }
 pub fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
-    unsafe {
-    (*filter).status = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_present((*filter).opaque.is_null()) {
-        _efree((*filter).opaque);
+    {
+    php_zend_helpers::ptr_mut_c(filter).status = 0 as ::core::ffi::c_int;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(filter).opaque.is_null()) {
+        _efree(php_zend_helpers::ptr_mut_c(filter).opaque);
     }
-    (*filter).opaque = NULL;
+    php_zend_helpers::ptr_mut_c(filter).opaque = NULL;
     }
 }
 pub fn mbfl_filt_conv_html_dec(

@@ -258,7 +258,7 @@ pub fn lxb_encoding_encode_default(
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_encoding_encode_utf_8(ctx, cps, end);
     }
 }
@@ -3138,7 +3138,7 @@ pub fn lxb_encoding_encode_default_single(
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
+    {
     return lxb_encoding_encode_utf_8_single(ctx, data, end, cp);
     }
 }

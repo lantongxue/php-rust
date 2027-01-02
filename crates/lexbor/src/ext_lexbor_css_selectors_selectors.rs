@@ -283,7 +283,7 @@ static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_s
 
 
 pub fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_selectors_t>() as size_t,

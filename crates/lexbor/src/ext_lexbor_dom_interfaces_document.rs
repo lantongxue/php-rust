@@ -377,8 +377,8 @@ fn lxb_dom_document_create_struct(
     mut document: *mut lxb_dom_document_t,
     mut struct_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return lexbor_mraw_calloc((*document).mraw, struct_size);
+    {
+    return lexbor_mraw_calloc(php_zend_helpers::ptr_mut_c(document).mraw, struct_size);
     }
 }
 #[inline]
@@ -386,8 +386,8 @@ fn lxb_dom_document_destroy_struct(
     mut document: *mut lxb_dom_document_t,
     mut structure: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return lexbor_mraw_free((*document).mraw, structure);
+    {
+    return lexbor_mraw_free(php_zend_helpers::ptr_mut_c(document).mraw, structure);
     }
 }
 use php_lexbor_helpers::lxb_dom_document_create_text;
@@ -458,7 +458,7 @@ pub extern "C" fn lxb_dom_document_interface_clone(
 pub extern "C" fn lxb_dom_document_interface_destroy(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
-    unsafe {
+    {
     lxb_dom_node_interface_destroy(document as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_dom_document_t>();
     }

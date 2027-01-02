@@ -1336,7 +1336,7 @@ pub fn _php_stream_free_enclosed(
     mut stream_enclosed: *mut php_stream,
     mut close_options: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return _php_stream_free(stream_enclosed, close_options | 32 as ::core::ffi::c_int);
     }
 }
@@ -3392,7 +3392,7 @@ pub fn php_init_stream_wrappers(
     }
 }
 pub fn php_shutdown_stream_wrappers(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_hash_destroy(url_stream_wrappers_hash.as_ptr());
     zend_hash_destroy(php_get_stream_filters_hash_global());
     zend_hash_destroy(php_stream_xport_get_hash());
@@ -4223,7 +4223,7 @@ pub fn php_stream_context_alloc() -> *mut php_stream_context {
     }
 }
 pub fn php_stream_notification_alloc() -> *mut php_stream_notifier {
-    unsafe {
+    {
     return _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_stream_notifier>() as size_t,

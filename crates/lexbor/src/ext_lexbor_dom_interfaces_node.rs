@@ -829,7 +829,7 @@ pub extern "C" fn lxb_dom_node_interface_copy(
 pub extern "C" fn lxb_dom_node_destroy(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
+    {
     lxb_dom_node_remove(node);
     return lxb_dom_document_destroy_interface(node as *mut ::core::ffi::c_void)
         as *mut lxb_dom_node_t;
@@ -869,8 +869,8 @@ pub extern "C" fn lxb_dom_node_clone(
     mut node: *mut lxb_dom_node_t,
     mut deep: bool,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lxb_dom_document_import_node((*node).owner_document, node, deep);
+    {
+    return lxb_dom_document_import_node(php_zend_helpers::ptr_mut_c(node).owner_document, node, deep);
     }
 }
 

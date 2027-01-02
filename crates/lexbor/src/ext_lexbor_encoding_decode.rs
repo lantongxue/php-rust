@@ -132,7 +132,7 @@ pub fn lxb_encoding_decode_default(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_encoding_decode_utf_8(ctx, data, end);
     }
 }
@@ -992,7 +992,7 @@ pub fn lxb_encoding_decode_gbk(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
+    {
     return lxb_encoding_decode_gb18030(ctx, data, end);
     }
 }
@@ -4661,7 +4661,7 @@ pub fn lxb_encoding_decode_default_single(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
-    unsafe {
+    {
     return lxb_encoding_decode_utf_8_single(ctx, data, end);
     }
 }
@@ -4975,7 +4975,7 @@ pub fn lxb_encoding_decode_gbk_single(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
-    unsafe {
+    {
     return lxb_encoding_decode_gb18030_single(ctx, data, end);
     }
 }

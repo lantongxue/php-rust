@@ -1311,9 +1311,9 @@ fn lxb_css_selector_destroy_id(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
-        lexbor_mraw_free((*mem).mraw, (*selector).name.data as *mut ::core::ffi::c_void);
+    {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(selector).name.data.is_null()) {
+        lexbor_mraw_free(php_zend_helpers::ptr_mut_c(mem).mraw, php_zend_helpers::ptr_mut_c(selector).name.data as *mut ::core::ffi::c_void);
     }
     }
 }

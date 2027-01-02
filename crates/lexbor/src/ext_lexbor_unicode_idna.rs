@@ -215,7 +215,7 @@ fn lxb_unicode_flush_count_set(uc: &mut lxb_unicode_normalizer_t, mut count: siz
 }
 #[no_mangle]
 pub extern "C" fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t {
-    unsafe {
+    {
     return lexbor_malloc(::core::mem::size_of::<lxb_unicode_idna_t>() as size_t)
         as *mut lxb_unicode_idna_t;
     }

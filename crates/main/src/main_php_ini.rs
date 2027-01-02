@@ -1783,7 +1783,7 @@ pub fn php_ini_activate_per_host_config(
     }
 }
 pub fn cfg_get_entry_ex(mut name: *mut zend_string) -> *mut zval {
-    unsafe {
+    {
     return zend_hash_find(configuration_hash.as_ptr(), name as *mut zend_string) as *mut zval;
     }
 }
@@ -1791,7 +1791,7 @@ pub fn cfg_get_entry(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) -> *mut zval {
-    unsafe {
+    {
     return zend_hash_str_find(configuration_hash.as_ptr(), name, name_length) as *mut zval;
     }
 }

@@ -1668,7 +1668,7 @@ pub extern "C" fn expand_filepath(
     mut filepath: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
+    {
     return expand_filepath_ex(
         filepath,
         real_path,

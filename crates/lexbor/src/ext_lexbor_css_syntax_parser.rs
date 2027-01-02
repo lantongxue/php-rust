@@ -356,9 +356,9 @@ pub fn lxb_css_syntax_parser_token_wo_ws(
 pub extern "C" fn lxb_css_syntax_parser_consume(
     mut parser: *mut lxb_css_parser_t,
 ) {
-    unsafe {
-    if !(*(*parser).rules).skip_consume {
-        lxb_css_syntax_token_consume((*parser).tkz);
+    {
+    if !php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(parser).rules).skip_consume {
+        lxb_css_syntax_token_consume(php_zend_helpers::ptr_mut_c(parser).tkz);
     }
     }
 }

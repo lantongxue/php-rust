@@ -1119,7 +1119,7 @@ pub extern "C" fn _php_stream_temp_create(
     mut mode: ::core::ffi::c_int,
     mut max_memory_usage: size_t,
 ) -> *mut php_stream {
-    unsafe {
+    {
     return _php_stream_temp_create_ex(
         mode,
         max_memory_usage,

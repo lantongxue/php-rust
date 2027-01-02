@@ -28,7 +28,7 @@ use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 
 fn efree(ptr: *mut c_void) {
-    unsafe {
+    {
     _efree(ptr);
     }
 }

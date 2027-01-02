@@ -891,8 +891,8 @@ pub fn lxb_css_state_success(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
-    match (*token).type_0 as ::core::ffi::c_uint {
+    {
+    match php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_uint {
         10 => {
             lxb_css_syntax_parser_consume(parser);
             return true_0 != 0;
@@ -909,13 +909,13 @@ pub fn lxb_css_state_failed(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
-    if (*token).type_0 as ::core::ffi::c_uint
+    {
+    if php_zend_helpers::ptr_mut_c(token).type_0 as ::core::ffi::c_uint
         == LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return lxb_css_parser_success(parser);
     }
-    lxb_css_syntax_token_consume((*parser).tkz);
+    lxb_css_syntax_token_consume(php_zend_helpers::ptr_mut_c(parser).tkz);
     return true_0 != 0;
     }
 }
@@ -924,7 +924,7 @@ pub fn lxb_css_state_stop(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_stop(parser);
     }
 }
@@ -933,7 +933,7 @@ pub fn lxb_css_state_blank(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
+    {
     return lxb_css_parser_success(parser);
     }
 }

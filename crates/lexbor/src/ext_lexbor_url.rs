@@ -455,7 +455,7 @@ use php_lexbor_helpers::lexbor_str_size;
 
 #[inline]
 fn lexbor_plog_create() -> *mut lexbor_plog_t {
-    unsafe {
+    {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)
         as *mut lexbor_plog_t;
     }
@@ -1890,13 +1890,13 @@ pub extern "C" fn lxb_url_parser_init(
 }
 #[no_mangle]
 pub extern "C" fn lxb_url_parser_clean(mut parser: *mut lxb_url_parser_t) {
-    unsafe {
-    (*parser).url = ::core::ptr::null_mut::<lxb_url_t>();
-    if php_zend_type_core::ptr_is_present((*parser).log.is_null()) {
-        lexbor_plog_clean((*parser).log);
+    {
+    php_zend_helpers::ptr_mut_c(parser).url = ::core::ptr::null_mut::<lxb_url_t>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(parser).log.is_null()) {
+        lexbor_plog_clean(php_zend_helpers::ptr_mut_c(parser).log);
     }
-    if php_zend_type_core::ptr_is_present((*parser).buffer.is_null()) {
-        (*parser).buffer = lexbor_free((*parser).buffer as *mut ::core::ffi::c_void)
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut_c(parser).buffer.is_null()) {
+        php_zend_helpers::ptr_mut_c(parser).buffer = lexbor_free(php_zend_helpers::ptr_mut_c(parser).buffer as *mut ::core::ffi::c_void)
             as *mut lxb_char_t;
     }
     }

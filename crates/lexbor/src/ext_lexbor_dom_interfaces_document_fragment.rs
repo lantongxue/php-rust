@@ -110,7 +110,7 @@ pub extern "C" fn lxb_dom_document_fragment_interface_create(
 pub extern "C" fn lxb_dom_document_fragment_interface_destroy(
     mut document_fragment: *mut lxb_dom_document_fragment_t,
 ) -> *mut lxb_dom_document_fragment_t {
-    unsafe {
+    {
     lxb_dom_node_interface_destroy(document_fragment as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_dom_document_fragment_t>();
     }

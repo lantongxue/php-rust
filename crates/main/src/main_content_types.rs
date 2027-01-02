@@ -310,7 +310,7 @@ pub fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
     }
 }
 pub fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
-    unsafe {
+    {
     sapi_register_post_entries(&raw const php_post_entries.0 as *const sapi_post_entry);
     return SUCCESS as ::core::ffi::c_int;
     }

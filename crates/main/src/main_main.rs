@@ -4818,7 +4818,7 @@ pub fn php_fopen_wrapper_for_zend(
     );
     }
 fn php_zend_stream_closer(mut handle: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     _php_stream_free(handle as *mut php_stream, PHP_STREAM_FREE_CLOSE);
     }
 }
@@ -4869,7 +4869,7 @@ fn php_zend_stream_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
 // fallback (which fails for fopencookie streams: fstat on a
 // fileno of -1 makes zend_stream_fixup fail silently).
 pub extern "C" fn php_stream_open_for_zend(mut handle: *mut zend_file_handle) -> zend_result {
-    unsafe {
+    {
     return php_stream_open_for_zend_ex(handle, USE_PATH | REPORT_ERRORS | STREAM_OPEN_FOR_INCLUDE);
     }
 }
@@ -5070,7 +5070,7 @@ pub fn php_on_timeout(mut seconds: ::core::ffi::c_int) {
     }
 #[no_mangle]
 pub extern "C" fn php_child_init() {
-    unsafe {
+    {
     refresh_memory_manager();
     php_clear_stat_cache(
         true_0 != 0,
@@ -6138,10 +6138,10 @@ pub extern "C" fn php_execute_simple_script(
     }
 }
 pub fn php_handle_aborted_connection() {
-    unsafe {
-    (*core_globals.as_ptr()).connection_status = PHP_CONNECTION_ABORTED as ::core::ffi::c_short;
+    {
+    php_zend_helpers::ptr_mut_c(core_globals.as_ptr()).connection_status = PHP_CONNECTION_ABORTED as ::core::ffi::c_short;
     php_output_set_status(PHP_OUTPUT_DISABLED);
-    if !(*core_globals.as_ptr()).ignore_user_abort {
+    if !php_zend_helpers::ptr_mut_c(core_globals.as_ptr()).ignore_user_abort {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/main/main.c\0" as *const u8
                 as *const ::core::ffi::c_char,

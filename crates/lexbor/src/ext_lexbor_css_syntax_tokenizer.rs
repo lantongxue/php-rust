@@ -1208,7 +1208,7 @@ static lxb_css_syntax_state_res_map: php_zend_helpers::SyncStatic<[lxb_css_synta
 });
 static lxb_css_syntax_tokenizer_important: [lxb_char_t; 10] = { const __S: &[u8; 10] = b"important\0"; let mut __a = [0 as lxb_char_t; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
 pub fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {
-    unsafe {
+    {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_syntax_tokenizer_t>() as size_t,

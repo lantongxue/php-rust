@@ -143,8 +143,8 @@ fn lxb_encoding_encode_init(
 fn lxb_encoding_encode_finish(
     mut encode: *mut lxb_encoding_encode_t,
 ) -> lxb_status_t {
-    unsafe {
-    if (*(*encode).encoding_data).encoding as ::core::ffi::c_uint
+    {
+    if php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(encode).encoding_data).encoding as ::core::ffi::c_uint
         == LXB_ENCODING_ISO_2022_JP as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return lxb_encoding_encode_iso_2022_jp_eof(encode);
