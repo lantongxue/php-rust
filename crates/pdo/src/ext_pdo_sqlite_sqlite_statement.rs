@@ -1,6 +1,6 @@
 use crate::ext_pdo_pdo_stmt::php_pdo_stmt_set_column_count;
 use crate::ext_pdo_sqlite_sqlite_driver::_pdo_sqlite_error;
-extern "C" {
+unsafe extern "C" {
 
 
 }

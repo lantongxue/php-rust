@@ -172,20 +172,20 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
-extern "C" {
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_serialize(
+unsafe extern "C" {
+    safe fn php_var_serialize_init() -> php_serialize_data_t;
+    safe fn php_var_serialize_destroy(d: php_serialize_data_t);
+    safe fn php_var_serialize(
         buf: *mut smart_str,
         struc: *mut zval,
         data: *mut php_serialize_data_t,
     );
-    fn php_stream_filter_create(
+    safe fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_stat_path(
+    safe fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
@@ -8140,8 +8140,8 @@ pub fn zm_startup_phar(
     // interceptors as the originals (infinite recursion in
     // file_get_contents etc). Only the phar:// wrapper needs
     // per-request registration (wrappers hash is rebuilt).
-    extern "C" {
-        fn php_c2rust_fast_registration() -> bool;
+    unsafe extern "C" {
+        safe fn php_c2rust_fast_registration() -> bool;
     }
     if php_c2rust_fast_registration() {
         return php_register_url_stream_wrapper(

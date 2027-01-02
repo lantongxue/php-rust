@@ -146,14 +146,14 @@ pub type pg_conn = php_zend_layout::PgConn;
 pub struct pg_cancel {
     _private: [u8; 0],
 }
-extern "C" {
-    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
-    fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
-    fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn php_pcre_create_match_data(
+unsafe extern "C" {
+    safe fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
+    safe fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
+    safe fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
+    safe fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    safe fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    safe fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    safe fn php_pcre_create_match_data(
         _: uint32_t,
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;

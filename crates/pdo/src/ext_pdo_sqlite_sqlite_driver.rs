@@ -63,7 +63,7 @@ use php_zend_helpers::sys::{sqlite3_libversion, strncpy};
 use php_zend_helpers::sys::{free, strcmp, strlen, strncasecmp};
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
-extern "C" {
+unsafe extern "C" {
 
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_exec(
