@@ -1617,7 +1617,7 @@ fn cluster_enqueue_response(
     mut cb: cluster_cb,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
+    {
     let mut item: *mut clusterFoldItem = ::core::ptr::null_mut::<clusterFoldItem>();
     item = (if false {
         if ::core::mem::size_of::<clusterFoldItem>() as usize <= 8 as usize {
@@ -1690,17 +1690,17 @@ fn cluster_enqueue_response(
     } else {
         _emalloc(::core::mem::size_of::<clusterFoldItem>() as size_t)
     }) as *mut clusterFoldItem;
-    (*item).callback = cb;
-    (*item).slot = slot as ::core::ffi::c_ushort;
-    (*item).ctx = ctx;
-    (*item).next = ::core::ptr::null_mut::<clusterFoldItem>();
-    (*item).flags = (*(*c).flags).flags;
-    if php_zend_type_core::ptr_is_absent((*c).multi_head.is_null()) {
-        (*c).multi_head = item;
-        (*c).multi_curr = item;
+    php_zend_helpers::ptr_mut_c(item).callback = cb;
+    php_zend_helpers::ptr_mut_c(item).slot = slot as ::core::ffi::c_ushort;
+    php_zend_helpers::ptr_mut_c(item).ctx = ctx;
+    php_zend_helpers::ptr_mut_c(item).next = ::core::ptr::null_mut::<clusterFoldItem>();
+    php_zend_helpers::ptr_mut_c(item).flags = php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(c).flags).flags;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(c).multi_head.is_null()) {
+        php_zend_helpers::ptr_mut_c(c).multi_head = item;
+        php_zend_helpers::ptr_mut_c(c).multi_curr = item;
     } else {
-        (*(*c).multi_curr).next = item as *mut clusterFoldItem;
-        (*c).multi_curr = item;
+        php_zend_helpers::ptr_mut_c(php_zend_helpers::ptr_mut_c(c).multi_curr).next = item as *mut clusterFoldItem;
+        php_zend_helpers::ptr_mut_c(c).multi_curr = item;
     };
     }
 }

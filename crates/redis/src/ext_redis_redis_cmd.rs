@@ -632,12 +632,12 @@ fn print_u32_to_buf(
     }
 }
 fn redis_cmd_alloc(mut redis_sock: *mut RedisSock) -> *mut RedisCmd {
-    unsafe {
+    {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     cmd = _ecalloc(1 as size_t, ::core::mem::size_of::<RedisCmd>() as size_t)
         as *mut RedisCmd;
-    (*cmd).redis_sock = redis_sock;
-    (*cmd).slot = -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
+    php_zend_helpers::ptr_mut_c(cmd).redis_sock = redis_sock;
+    php_zend_helpers::ptr_mut_c(cmd).slot = -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
     return cmd;
     }
 }
@@ -864,7 +864,7 @@ pub fn redis_cmd_cat_key_zval(
     mut cmd: *mut RedisCmd,
     mut zv: *mut zval,
 ) -> zend_bool {
-    unsafe {
+    {
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: ::core::ffi::c_int = 0;
