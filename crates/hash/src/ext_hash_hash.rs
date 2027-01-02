@@ -130,7 +130,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
+unsafe extern "C" {
     static php_hash_xxh64_ops: php_hash_ops;
     static php_hash_xxh3_64_ops: php_hash_ops;
     static php_hash_xxh3_128_ops: php_hash_ops;

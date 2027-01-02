@@ -3,7 +3,7 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn dcgettext(
         __domainname: *const ::core::ffi::c_char,
         __msgid: *const ::core::ffi::c_char,

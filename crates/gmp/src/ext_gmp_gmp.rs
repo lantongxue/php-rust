@@ -5,18 +5,18 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
-extern "C" {
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_serialize(
+unsafe extern "C" {
+    safe fn php_var_serialize_init() -> php_serialize_data_t;
+    safe fn php_var_serialize_destroy(d: php_serialize_data_t);
+    safe fn php_var_serialize(
         buf: *mut smart_str,
         struc: *mut zval,
         data: *mut php_serialize_data_t,
     );
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn php_var_unserialize(
+    safe fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    safe fn php_var_unserialize_init() -> php_unserialize_data_t;
+    safe fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    safe fn php_var_unserialize(
         rval: *mut zval,
         p: *mut *const ::core::ffi::c_uchar,
         max: *const ::core::ffi::c_uchar,
@@ -116,7 +116,7 @@ extern "C" {
     fn __gmpz_xor(_: mpz_ptr, _: mpz_srcptr, _: mpz_srcptr);
     fn __gmpn_perfect_square_p(_: mp_srcptr, _: mp_size_t) -> ::core::ffi::c_int;
     fn __gmpn_popcount(_: mp_srcptr, _: mp_size_t) -> mp_bitcnt_t;
-    fn php_random_generate_fallback_seed() -> uint64_t;
+    safe fn php_random_generate_fallback_seed() -> uint64_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
