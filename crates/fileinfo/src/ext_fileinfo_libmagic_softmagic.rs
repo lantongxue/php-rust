@@ -120,7 +120,7 @@ unsafe extern "C" {
     );
     safe fn der_offs(_: *mut magic_set, _: *mut magic, _: size_t) -> ::core::ffi::c_int;
     safe fn der_cmp(_: *mut magic_set, _: *mut magic) -> ::core::ffi::c_int;
-    fn strtoull(
+    safe fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,

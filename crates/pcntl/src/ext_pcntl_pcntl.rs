@@ -125,7 +125,7 @@ unsafe extern "C" {
     ) -> ::core::ffi::c_int;
     fn __libc_current_sigrtmin() -> ::core::ffi::c_int;
     fn __libc_current_sigrtmax() -> ::core::ffi::c_int;
-    fn wait(__stat_loc: *mut ::core::ffi::c_int) -> __pid_t;
+    safe fn wait(__stat_loc: *mut ::core::ffi::c_int) -> __pid_t;
     fn waitid(
         __idtype: idtype_t,
         __id: __id_t,

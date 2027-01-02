@@ -59,7 +59,7 @@ unsafe extern "C" {
     pub safe fn intl_error_reset(err: *mut intl_error);
     pub safe fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
     // ext_intl_intl_convert.rs
-    pub fn intl_convert_utf8_to_utf16(
+    pub safe fn intl_convert_utf8_to_utf16(
         target: *mut *mut u16,
         target_len: *mut i32,
         src: *const ::core::ffi::c_char,
@@ -96,7 +96,7 @@ unsafe extern "C" {
     pub safe fn _ecalloc(nmemb: usize, size: usize) -> *mut ::core::ffi::c_void;
     pub safe fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     pub safe fn _estrndup(s: *const ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
-    pub fn zend_string_init(
+    pub safe fn zend_string_init(
         s: *const ::core::ffi::c_char,
         len: usize,
         persistent: bool,

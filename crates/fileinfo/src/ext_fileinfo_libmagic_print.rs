@@ -17,7 +17,7 @@ pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 unsafe extern "C" {
-    fn strtoull(
+    safe fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,

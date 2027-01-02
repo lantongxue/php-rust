@@ -54,7 +54,7 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
 use crate::ext_mysqlnd_mysqlnd_ps_codec::ps_fetch_from_1_to_8_bytes;
 unsafe extern "C" {
-    fn strtoull(
+    safe fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,

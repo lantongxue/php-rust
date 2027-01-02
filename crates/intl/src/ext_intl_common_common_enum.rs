@@ -50,7 +50,7 @@ unsafe extern "C" {
         offset: u32,
         lineno: u32,
     ) -> *mut zend_attribute;
-    fn zend_string_init(
+    safe fn zend_string_init(
         str_0: *const ::core::ffi::c_char,
         len: usize,
         persistent: bool,

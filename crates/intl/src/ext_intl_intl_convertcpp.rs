@@ -47,7 +47,7 @@ unsafe extern "C" {
         p_num_substitutions: *mut i32,
         p_error_code: *mut UErrorCode,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_string_init(
+    safe fn zend_string_init(
         str_0: *const ::core::ffi::c_char,
         len: usize,
         persistent: bool,

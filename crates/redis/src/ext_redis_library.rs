@@ -159,7 +159,7 @@ unsafe extern "C" {
         kwlen: size_t,
     ) -> *mut RedisCmd;
     safe fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
-    fn strtoull(
+    safe fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,

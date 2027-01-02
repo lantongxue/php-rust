@@ -146,7 +146,7 @@ unsafe extern "C" {
     ) -> size_t;
     safe fn hash_si_ptr_find(h: *const hash_si_ptr, key: uintptr_t) -> size_t;
     safe fn hash_si_ptr_deinit(h: *mut hash_si_ptr);
-    fn hash_si_init(h: *mut hash_si, size: uint32_t) -> ::core::ffi::c_int;
+    safe fn hash_si_init(h: *mut hash_si, size: uint32_t) -> ::core::ffi::c_int;
     safe fn hash_si_find_or_insert(
         h: *mut hash_si,
         key: *mut zend_string,

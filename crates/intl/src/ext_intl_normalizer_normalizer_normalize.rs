@@ -44,7 +44,7 @@ unsafe extern "C" {
     // ext_intl_intl_error.rs (c2rust of intl_error.c)
     safe fn intl_error_reset(err: *mut intl_error);
     // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
-    fn intl_convert_utf8_to_utf16(
+    safe fn intl_convert_utf8_to_utf16(
         target: *mut *mut u16,
         target_len: *mut i32,
         src: *const ::core::ffi::c_char,

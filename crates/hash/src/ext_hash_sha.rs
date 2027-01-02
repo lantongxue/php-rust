@@ -21,7 +21,7 @@ unsafe extern "C" {
 
 
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);
+    safe fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     safe fn zend_cpu_supports(feature: zend_cpu_feature) -> ::core::ffi::c_int;
 }

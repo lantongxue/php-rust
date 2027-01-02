@@ -23,7 +23,7 @@ unsafe extern "C" {
     ) -> ::core::ffi::c_int;
     safe fn phpdbg_param_debug(param: *const phpdbg_param_t, msg: *const ::core::ffi::c_char);
     safe fn phpdbg_lex(yylval: *mut phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_init_lexer(stack: *mut phpdbg_param_t, input: *mut ::core::ffi::c_char);
+    safe fn phpdbg_init_lexer(stack: *mut phpdbg_param_t, input: *mut ::core::ffi::c_char);
     static mut phpdbg_globals: zend_phpdbg_globals;
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,

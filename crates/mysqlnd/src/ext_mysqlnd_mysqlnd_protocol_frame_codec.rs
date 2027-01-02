@@ -8,7 +8,7 @@ use php_zend_helpers::sys::{memcpy};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 use crate::ext_mysqlnd_mysqlnd_read_buffer::mysqlnd_create_read_buffer;
 unsafe extern "C" {
-    fn compress(
+    safe fn compress(
         dest: *mut Bytef,
         destLen: *mut uLongf,
         source: *const Bytef,
