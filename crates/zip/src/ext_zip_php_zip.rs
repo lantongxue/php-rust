@@ -130,24 +130,24 @@ pub struct zip {
 pub struct zip_source {
     _private: [u8; 0],
 }
-extern "C" {
-    fn pcre_get_compiled_regex(
+unsafe extern "C" {
+    safe fn pcre_get_compiled_regex(
         regex: *mut zend_string,
         capture_count: *mut uint32_t,
     ) -> *mut pcre2_code_8;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn php_pcre_create_match_data(
+    safe fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    safe fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    safe fn php_pcre_create_match_data(
         _: uint32_t,
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
-    fn php_stream_zip_open(
+    safe fn php_stream_zip_open(
         obj: *mut ze_zip_object,
         sb: *mut zip_stat,
         mode: *const ::core::ffi::c_char,
         flags: zip_flags_t,
     ) -> *mut php_stream;
-    fn _php_stream_stat_path(
+    safe fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
@@ -359,7 +359,7 @@ extern "C" {
         method: zip_uint16_t,
         encode: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_glob(
+    safe fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,

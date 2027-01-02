@@ -249,7 +249,7 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
-extern "C" {
+unsafe extern "C" {
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

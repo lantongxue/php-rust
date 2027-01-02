@@ -54,9 +54,9 @@ pub struct zip {
 pub struct zip_file {
     _private: [u8; 0],
 }
-extern "C" {
-    fn php_zip_archive_release(archive: *mut php_zip_archive);
-    fn php_zip_archive_addref(archive: *mut php_zip_archive);
+unsafe extern "C" {
+    safe fn php_zip_archive_release(archive: *mut php_zip_archive);
+    safe fn php_zip_archive_addref(archive: *mut php_zip_archive);
     fn zip_close(_: *mut zip_t) -> ::core::ffi::c_int;
     fn zip_error_fini(_: *mut zip_error_t);
     fn zip_error_strerror(_: *mut zip_error_t) -> *const ::core::ffi::c_char;

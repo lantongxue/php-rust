@@ -58,7 +58,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub struct internal_state {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
     fn deflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn deflateEnd(strm: z_streamp) -> ::core::ffi::c_int;
     fn deflateInit2_(
