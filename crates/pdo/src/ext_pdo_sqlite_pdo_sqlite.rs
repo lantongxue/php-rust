@@ -63,18 +63,18 @@ use php_zend_helpers::sys::{sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memset, strlen};
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_aggregate_internal;
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_collation_internal;
-extern "C" {
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
+unsafe extern "C" {
+    safe fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    safe fn php_pdo_register_driver_specific_ce(
         driver: *const pdo_driver_t,
         ce: *mut zend_class_entry,
     ) -> zend_result;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    safe fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    safe fn php_pdo_get_exception() -> *mut zend_class_entry;
+    safe fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_sqlite_driver: pdo_driver_t;
 
-    fn zend_declare_class_constant_ex(
+    safe fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,

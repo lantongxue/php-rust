@@ -94,14 +94,14 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pg_conn = php_zend_layout::PgConn;
 pub type pg_result = php_zend_layout::PgResult;
-extern "C" {
-    fn pdo_parse_params(
+unsafe extern "C" {
+    safe fn pdo_parse_params(
         stmt: *mut pdo_stmt_t,
         inquery: *mut zend_string,
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    safe fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+    safe fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;
     fn PQfinish(conn: *mut PGconn);
     fn PQreset(conn: *mut PGconn);

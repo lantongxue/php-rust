@@ -1,7 +1,7 @@
 use crate::ext_pdo_mysql_mysql_driver::_pdo_mysql_error;
 use crate::ext_pdo_pdo_dbh::php_pdo_stmt_valid_db_obj_handle;
 use crate::ext_pdo_pdo_stmt::php_pdo_stmt_set_column_count;
-extern "C" {
+unsafe extern "C" {
 
 
 

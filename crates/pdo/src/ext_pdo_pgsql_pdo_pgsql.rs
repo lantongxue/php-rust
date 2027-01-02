@@ -68,19 +68,19 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pg_conn = php_zend_layout::PgConn;
 pub type pg_result = php_zend_layout::PgResult;
-extern "C" {
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
+unsafe extern "C" {
+    safe fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    safe fn php_pdo_register_driver_specific_ce(
         driver: *const pdo_driver_t,
         ce: *mut zend_class_entry,
     ) -> zend_result;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    safe fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    safe fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_pgsql_driver: pdo_driver_t;
-    fn pdo_pgsql_cleanup_notice_callback(H: *mut pdo_pgsql_db_handle);
-    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
+    safe fn pdo_pgsql_cleanup_notice_callback(H: *mut pdo_pgsql_db_handle);
+    safe fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
 
-    fn _pdo_pgsql_error(
+    safe fn _pdo_pgsql_error(
         dbh: *mut pdo_dbh_t,
         stmt: *mut pdo_stmt_t,
         errcode: ::core::ffi::c_int,
@@ -89,7 +89,7 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_declare_class_constant_ex(
+    safe fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
         value: *mut zval,

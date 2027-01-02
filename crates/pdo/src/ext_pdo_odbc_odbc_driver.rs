@@ -59,13 +59,13 @@ use php_c2rust_odbc::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length
 use php_c2rust_odbc::main_php_odbc_utils::php_odbc_connstr_quote;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn pdo_parse_params(
+unsafe extern "C" {
+    safe fn pdo_parse_params(
         stmt: *mut pdo_stmt_t,
         inquery: *mut zend_string,
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    safe fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn SQLAllocHandle(
         HandleType: SQLSMALLINT,
         InputHandle: SQLHANDLE,

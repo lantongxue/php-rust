@@ -149,14 +149,14 @@ use php_zend_helpers::sys::{memcpy, memmove, memset, strcmp, strlen, strncmp};
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use crate::ext_pdo_pdo::pdo_dbstmt_ce;
 use crate::ext_pdo_pdo::pdo_row_ce;
-extern "C" {
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_parse_params(
+unsafe extern "C" {
+    safe fn php_pdo_get_exception() -> *mut zend_class_entry;
+    safe fn pdo_parse_params(
         stmt: *mut pdo_stmt_t,
         inquery: *mut zend_string,
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
-    fn pdo_hash_methods(dbh: *mut pdo_dbh_object_t, kind: ::core::ffi::c_int) -> bool;
+    safe fn pdo_hash_methods(dbh: *mut pdo_dbh_object_t, kind: ::core::ffi::c_int) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

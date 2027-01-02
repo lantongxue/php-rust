@@ -113,21 +113,21 @@ use crate::ext_pdo_pdo::pdo_driver_hash;
 use crate::ext_pdo_pdo::pdo_driver_specific_ce_hash;
 use crate::ext_pdo_pdo::php_pdo_list_entry;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_state_to_description;
-extern "C" {
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_stmt_setup_fetch_mode(
+unsafe extern "C" {
+    safe fn php_pdo_get_exception() -> *mut zend_class_entry;
+    safe fn pdo_stmt_setup_fetch_mode(
         stmt: *mut pdo_stmt_t,
         mode: zend_long,
         mode_arg_num: uint32_t,
         args: *mut zval,
         variadic_num_args: uint32_t,
     ) -> bool;
-    fn pdo_stmt_describe_columns(stmt: *mut pdo_stmt_t) -> bool;
-    fn pdo_find_driver(
+    safe fn pdo_stmt_describe_columns(stmt: *mut pdo_stmt_t) -> bool;
+    safe fn pdo_find_driver(
         name: *const ::core::ffi::c_char,
         namelen: ::core::ffi::c_int,
     ) -> *mut pdo_driver_t;
-    fn zend_add_attribute(
+    safe fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
         argc: uint32_t,

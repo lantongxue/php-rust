@@ -5,14 +5,14 @@ use crate::ext_pdo_pdo_dbh::pdo_dbh_new;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
-extern "C" {
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
+unsafe extern "C" {
+    safe fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    safe fn php_pdo_register_driver_specific_ce(
         driver: *const pdo_driver_t,
         ce: *mut zend_class_entry,
     ) -> zend_result;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    safe fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    safe fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_dblib_driver: pdo_driver_t;
     fn dberrhandle(handler: EHANDLEFUNC) -> EHANDLEFUNC;
     fn dbexit();

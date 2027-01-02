@@ -62,7 +62,7 @@ use crate::ext_pdo_pdo_dbh::php_pdo_pdbh_dtor;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_fini_error_table;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_init_error_table;
 use crate::ext_pdo_pdo_stmt::pdo_stmt_init;
-extern "C" {
+unsafe extern "C" {
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

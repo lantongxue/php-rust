@@ -18,13 +18,13 @@ use crate::ext_pdo_mysql_mysql_sql_parser::pdo_mysql_scanner;
 use crate::ext_pdo_mysql_pdo_mysql::pdo_mysql_globals;
 use crate::ext_pdo_pdo::php_pdo_parse_data_source;
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
-extern "C" {
-    fn mysqlnd_connection_init(
+unsafe extern "C" {
+    safe fn mysqlnd_connection_init(
         client_flags: size_t,
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
     ) -> *mut MYSQLND;
-    fn mysqlnd_connection_connect(
+    safe fn mysqlnd_connection_connect(
         conn: *mut MYSQLND,
         host: *const ::core::ffi::c_char,
         user: *const ::core::ffi::c_char,
@@ -37,13 +37,13 @@ extern "C" {
         mysql_flags: ::core::ffi::c_uint,
         client_api_flags: ::core::ffi::c_uint,
     ) -> *mut MYSQLND;
-    fn pdo_parse_params(
+    safe fn pdo_parse_params(
         stmt: *mut pdo_stmt_t,
         inquery: *mut zend_string,
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    safe fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+    safe fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

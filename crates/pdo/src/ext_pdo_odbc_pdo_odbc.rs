@@ -18,14 +18,14 @@ use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memset, strcasecmp, strcmp, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
+unsafe extern "C" {
+    safe fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    safe fn php_pdo_register_driver_specific_ce(
         driver: *const pdo_driver_t,
         ce: *mut zend_class_entry,
     ) -> zend_result;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    safe fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    safe fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_odbc_driver: pdo_driver_t;
     fn SQLSetEnvAttr(
         EnvironmentHandle: SQLHENV,

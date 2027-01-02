@@ -38,7 +38,7 @@ pub type pg_result = php_zend_layout::PgResult;
 pub struct pg_cancel {
     _private: [u8; 0],
 }
-extern "C" {
+unsafe extern "C" {
 
 
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;

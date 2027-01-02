@@ -1,5 +1,5 @@
-extern "C" {
-    fn pdo_raise_impl_error(
+unsafe extern "C" {
+    safe fn pdo_raise_impl_error(
         dbh: *mut pdo_dbh_t,
         stmt: *mut pdo_stmt_t,
         sqlstate: *mut ::core::ffi::c_char,
