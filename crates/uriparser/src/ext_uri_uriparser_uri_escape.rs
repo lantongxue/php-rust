@@ -2,7 +2,7 @@ use crate::ext_uri_uriparser_uri_common::uriHexdigToIntA;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
 use crate::ext_uri_uriparser_uri_common::uriHexdigToIntW;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
-extern "C" {
+unsafe extern "C" {
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type wchar_t = i32;

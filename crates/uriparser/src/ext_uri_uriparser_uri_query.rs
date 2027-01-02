@@ -5,7 +5,7 @@ use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExA;
 use crate::ext_uri_uriparser_uri_escape::uriEscapeExW;
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExW;
-extern "C" {
+unsafe extern "C" {
 
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }

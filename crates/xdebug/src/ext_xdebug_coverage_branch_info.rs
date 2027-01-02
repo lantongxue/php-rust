@@ -17,23 +17,23 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
-    fn xdebug_hash_extended_find(
+unsafe extern "C" {
+    safe fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
+    safe fn xdebug_hash_extended_find(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_add_or_update(
+    safe fn xdebug_hash_add_or_update(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_coverage_function_ctor(
+    safe fn xdebug_coverage_function_ctor(
         function_name: *mut ::core::ffi::c_char,
     ) -> *mut xdebug_coverage_function;
 }

@@ -3,7 +3,7 @@ use crate::ext_uri_uriparser_uri_common::uriRangeEqualsA;
 use crate::ext_uri_uriparser_uri_common::uriRangeEqualsW;
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use php_zend_helpers::sys::{memcmp};
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -7,7 +7,7 @@ use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
 use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use php_zend_helpers::sys::{memcpy};
-extern "C" {
+unsafe extern "C" {
 
 
 

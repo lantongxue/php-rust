@@ -6,7 +6,7 @@ use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use crate::ext_uri_uriparser_uri_normalize::uriPreventLeakageA;
 use crate::ext_uri_uriparser_uri_normalize::uriPreventLeakageW;
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -146,22 +146,22 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // for the pointer-only uses in this translation).
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
-extern "C" {
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn php_var_unserialize(
+unsafe extern "C" {
+    safe fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    safe fn php_var_unserialize_init() -> php_unserialize_data_t;
+    safe fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    safe fn php_var_unserialize(
         rval: *mut zval,
         p: *mut *const ::core::ffi::c_uchar,
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    fn php_var_unserialize_set_max_depth(d: php_unserialize_data_t, max_depth: zend_long);
-    fn php_var_unserialize_set_cur_depth(d: php_unserialize_data_t, cur_depth: zend_long);
-    fn php_var_unserialize_set_allowed_classes(d: php_unserialize_data_t, classes: *mut HashTable);
-    fn php_var_unserialize_get_max_depth(d: php_unserialize_data_t) -> zend_long;
-    fn php_var_unserialize_get_cur_depth(d: php_unserialize_data_t) -> zend_long;
-    fn php_var_unserialize_get_allowed_classes(d: php_unserialize_data_t) -> *mut HashTable;
+    safe fn php_var_unserialize_set_max_depth(d: php_unserialize_data_t, max_depth: zend_long);
+    safe fn php_var_unserialize_set_cur_depth(d: php_unserialize_data_t, cur_depth: zend_long);
+    safe fn php_var_unserialize_set_allowed_classes(d: php_unserialize_data_t, classes: *mut HashTable);
+    safe fn php_var_unserialize_get_max_depth(d: php_unserialize_data_t) -> zend_long;
+    safe fn php_var_unserialize_get_cur_depth(d: php_unserialize_data_t) -> zend_long;
+    safe fn php_var_unserialize_get_allowed_classes(d: php_unserialize_data_t) -> *mut HashTable;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

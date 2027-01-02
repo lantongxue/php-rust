@@ -3,7 +3,7 @@ use php_zend_helpers::sys::{memcpy, strlen, strncmp};
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExA;
 use crate::ext_uri_uriparser_uri_escape::uriEscapeExW;
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExW;
-extern "C" {
+unsafe extern "C" {
     fn wcsncmp(
         __s1: *const wchar_t,
         __s2: *const wchar_t,

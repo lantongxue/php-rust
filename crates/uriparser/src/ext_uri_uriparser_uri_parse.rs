@@ -12,7 +12,7 @@ use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 use crate::ext_uri_uriparser_uri_parse_base::uriWriteQuadToDoubleByte;
 use crate::ext_uri_uriparser_uri_parse_base::uriGetOctetValue;
-extern "C" {
+unsafe extern "C" {
     static uriSafeToPointToW: *const wchar_t;
 
 

@@ -1,5 +1,5 @@
 use php_zend_helpers::sys::{memcpy, memset, strncmp};
-extern "C" {
+unsafe extern "C" {
     fn wcsncmp(
         __s1: *const wchar_t,
         __s2: *const wchar_t,

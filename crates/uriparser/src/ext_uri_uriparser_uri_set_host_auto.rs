@@ -6,7 +6,7 @@ use crate::ext_uri_uriparser_uri_set_host_ip4::uriIsWellFormedHostIp4W;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriSetHostRegNameMmA;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriSetHostRegNameMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
-extern "C" {
+unsafe extern "C" {
 
 
 

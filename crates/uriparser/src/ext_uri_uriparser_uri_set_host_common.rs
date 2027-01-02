@@ -20,7 +20,7 @@ use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriIsWellFormedHostRegNameA;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriIsWellFormedHostRegNameW;
-extern "C" {
+unsafe extern "C" {
 
 
 

@@ -6,7 +6,7 @@ use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmA;
 use crate::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
-extern "C" {
+unsafe extern "C" {
 
 
 

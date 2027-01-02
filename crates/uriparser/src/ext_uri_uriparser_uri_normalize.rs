@@ -12,7 +12,7 @@ use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
 use crate::ext_uri_uriparser_uri_common::uriHexdigToIntW;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
 use crate::ext_uri_uriparser_uri_normalize_base::uriIsUnreserved;
-extern "C" {
+unsafe extern "C" {
 
 
 

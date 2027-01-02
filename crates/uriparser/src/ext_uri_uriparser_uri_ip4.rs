@@ -1,6 +1,6 @@
-extern "C" {
-    fn uriStackToOctet(parser: *mut UriIp4Parser, octet: *mut ::core::ffi::c_uchar);
-    fn uriPushToStack(parser: *mut UriIp4Parser, digit: ::core::ffi::c_uchar);
+unsafe extern "C" {
+    safe fn uriStackToOctet(parser: *mut UriIp4Parser, octet: *mut ::core::ffi::c_uchar);
+    safe fn uriPushToStack(parser: *mut UriIp4Parser, digit: ::core::ffi::c_uchar);
 }
 pub type wchar_t = i32;
 pub type UriIp4Parser = UriIp4ParserStruct;

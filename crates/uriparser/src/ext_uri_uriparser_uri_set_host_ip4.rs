@@ -2,7 +2,7 @@ use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
 use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
-extern "C" {
+unsafe extern "C" {
 
 
 }

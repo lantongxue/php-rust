@@ -53,7 +53,7 @@ pub type sockaddr_eon = php_zend_layout::SockaddrEon;
 pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
-extern "C" {
+unsafe extern "C" {
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,

@@ -68,67 +68,67 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
-extern "C" {
-    fn xdebug_tracing_execute_internal_end(
+unsafe extern "C" {
+    safe fn xdebug_tracing_execute_internal_end(
         fse: *mut function_stack_entry,
         return_value: *mut zval,
     );
-    fn xdebug_tracing_execute_internal(
+    safe fn xdebug_tracing_execute_internal(
         fse: *mut function_stack_entry,
     ) -> ::core::ffi::c_int;
-    fn xdebug_tracing_execute_ex_end(
+    safe fn xdebug_tracing_execute_ex_end(
         fse: *mut function_stack_entry,
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
     );
-    fn xdebug_tracing_execute_ex(fse: *mut function_stack_entry);
-    fn xdebug_profiler_execute_internal_end(fse: *mut function_stack_entry);
-    fn xdebug_profiler_execute_internal(fse: *mut function_stack_entry);
-    fn xdebug_profiler_execute_ex_end(fse: *mut function_stack_entry);
-    fn xdebug_profiler_execute_ex(
+    safe fn xdebug_tracing_execute_ex(fse: *mut function_stack_entry);
+    safe fn xdebug_profiler_execute_internal_end(fse: *mut function_stack_entry);
+    safe fn xdebug_profiler_execute_internal(fse: *mut function_stack_entry);
+    safe fn xdebug_profiler_execute_ex_end(fse: *mut function_stack_entry);
+    safe fn xdebug_profiler_execute_ex(
         fse: *mut function_stack_entry,
         op_array: *mut zend_op_array,
     );
-    fn xdebug_monitor_handler(fse: *mut function_stack_entry);
-    fn xdebug_hash_extended_find(
+    safe fn xdebug_monitor_handler(fse: *mut function_stack_entry);
+    safe fn xdebug_hash_extended_find(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_add_or_update(
+    safe fn xdebug_hash_add_or_update(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_filter_run(fse: *mut function_stack_entry);
-    fn xdebug_debugger_register_eval(fse: *mut function_stack_entry);
-    fn xdebug_debugger_handle_breakpoints(
+    safe fn xdebug_filter_run(fse: *mut function_stack_entry);
+    safe fn xdebug_debugger_register_eval(fse: *mut function_stack_entry);
+    safe fn xdebug_debugger_handle_breakpoints(
         fse: *mut function_stack_entry,
         breakpoint_type: ::core::ffi::c_int,
         return_value: *mut zval,
     );
-    fn xdebug_coverage_execute_ex_end(
+    safe fn xdebug_coverage_execute_ex_end(
         fse: *mut function_stack_entry,
         op_array: *mut zend_op_array,
         tmp_filename: *mut zend_string,
         tmp_function_name: *mut ::core::ffi::c_char,
     );
-    fn xdebug_coverage_execute_ex(
+    safe fn xdebug_coverage_execute_ex(
         fse: *mut function_stack_entry,
         op_array: *mut zend_op_array,
         tmp_filename: *mut *mut zend_string,
         tmp_function_name: *mut *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn xdebug_coverage_count_line_if_branch_check_active(
+    safe fn xdebug_coverage_count_line_if_branch_check_active(
         op_array: *mut zend_op_array,
         file: *mut zend_string,
         lineno: ::core::ffi::c_int,
     );
-    fn xdebug_control_socket_dispatch();
+    safe fn xdebug_control_socket_dispatch();
     static zend_pass_function: zend_internal_function;
 }
 pub type size_t = usize;
@@ -2404,7 +2404,7 @@ pub fn xdebug_base_post_startup() {
     }
 }
 
-extern "C" {
+unsafe extern "C" {
 }
 // Hand-restored: c2rust dropped this function with
 // "name not declared: 'zend_ce_closure'" (base.c:1326); faithful

@@ -3,7 +3,7 @@ use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
-extern "C" {
+unsafe extern "C" {
 
 }
 pub type UriBool = ::core::ffi::c_int;

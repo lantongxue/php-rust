@@ -19,7 +19,7 @@ use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
-extern "C" {
+unsafe extern "C" {
 
     static uriSafeToPointToW: *const wchar_t;
 

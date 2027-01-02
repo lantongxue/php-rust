@@ -4,7 +4,7 @@ use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
+unsafe extern "C" {
     fn semctl(
         __semid: ::core::ffi::c_int,
         __semnum: ::core::ffi::c_int,

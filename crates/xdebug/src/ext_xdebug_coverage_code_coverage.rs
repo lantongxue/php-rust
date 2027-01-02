@@ -52,53 +52,53 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
-extern "C" {
-    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
-    fn xdebug_hash_extended_find(
+unsafe extern "C" {
+    safe fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
+    safe fn xdebug_hash_extended_find(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply(
+    safe fn xdebug_hash_apply(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
         cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
-    fn xdebug_hash_add_or_update(
+    safe fn xdebug_hash_add_or_update(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,
         str_key_len: ::core::ffi::c_uint,
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_filter_run_internal(
+    safe fn xdebug_filter_run_internal(
         fse: *mut function_stack_entry,
         group: ::core::ffi::c_int,
         filtered_flag: *mut ::core::ffi::c_uchar,
         type_0: ::core::ffi::c_int,
         filters: *mut xdebug_llist,
     );
-    fn xdebug_branch_post_process(
+    safe fn xdebug_branch_post_process(
         opa: *mut zend_op_array,
         branch_info: *mut xdebug_branch_info,
     );
-    fn xdebug_branch_info_update(
+    safe fn xdebug_branch_info_update(
         branch_info: *mut xdebug_branch_info,
         pos: ::core::ffi::c_uint,
         lineno: ::core::ffi::c_uint,
         outidx: ::core::ffi::c_uint,
         jump_pos: ::core::ffi::c_uint,
     );
-    fn xdebug_branch_info_free(branch_info: *mut xdebug_branch_info);
-    fn xdebug_branch_info_create(size: ::core::ffi::c_uint) -> *mut xdebug_branch_info;
-    fn xdebug_branch_info_add_branches_and_paths(
+    safe fn xdebug_branch_info_free(branch_info: *mut xdebug_branch_info);
+    safe fn xdebug_branch_info_create(size: ::core::ffi::c_uint) -> *mut xdebug_branch_info;
+    safe fn xdebug_branch_info_add_branches_and_paths(
         filename: *mut zend_string,
         function_name: *mut ::core::ffi::c_char,
         branch_info: *mut xdebug_branch_info,
     );
-    fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
+    safe fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

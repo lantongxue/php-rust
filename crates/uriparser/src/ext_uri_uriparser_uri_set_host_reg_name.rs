@@ -1,6 +1,6 @@
 use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
 use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
-extern "C" {
+unsafe extern "C" {
 
 
 }
