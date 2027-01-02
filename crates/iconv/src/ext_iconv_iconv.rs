@@ -7323,7 +7323,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 11]
         },
     ]);
 fn register_iconv_symbols(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_register_string_constant(
         b"ICONV_IMPL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)

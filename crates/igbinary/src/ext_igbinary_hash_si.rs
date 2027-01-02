@@ -53,14 +53,14 @@ pub fn hash_si_init(
     mut h: *mut hash_si,
     mut size: uint32_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*h).mask = size.wrapping_sub(1 as uint32_t) as size_t;
-    (*h).used = 0 as size_t;
-    (*h).data = _ecalloc(
+    {
+    php_zend_helpers::ptr_mut_c(h).mask = size.wrapping_sub(1 as uint32_t) as size_t;
+    php_zend_helpers::ptr_mut_c(h).used = 0 as size_t;
+    php_zend_helpers::ptr_mut_c(h).data = _ecalloc(
         size as size_t,
         ::core::mem::size_of::<hash_si_pair>() as size_t,
     ) as *mut hash_si_pair;
-    if (*h).data.is_null() {
+    if php_zend_helpers::ptr_mut_c(h).data.is_null() {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;

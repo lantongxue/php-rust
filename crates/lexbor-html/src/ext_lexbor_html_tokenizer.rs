@@ -1031,10 +1031,10 @@ fn lxb_html_tokenizer_validate_codepoint(
     mut cp: uint32_t,
     mut pos: *const lxb_char_t,
 ) {
-    unsafe {
+    {
     if cp >= 0x80 as uint32_t && cp <= 0x9f as uint32_t {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
             pos,
             LXB_HTML_TOKENIZER_ERROR_COCHININST,
         );
@@ -1042,7 +1042,7 @@ fn lxb_html_tokenizer_validate_codepoint(
     }
     if cp >= 0xd800 as uint32_t && cp <= 0xdfff as uint32_t {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
             pos,
             LXB_HTML_TOKENIZER_ERROR_SUININST,
         );
@@ -1050,7 +1050,7 @@ fn lxb_html_tokenizer_validate_codepoint(
     }
     if cp >= 0xfdd0 as uint32_t && cp <= 0xfdef as uint32_t {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
             pos,
             LXB_HTML_TOKENIZER_ERROR_NOININST,
         );
@@ -1058,7 +1058,7 @@ fn lxb_html_tokenizer_validate_codepoint(
     }
     if cp & 0xfffe as uint32_t == 0xfffe as uint32_t && cp <= 0x10ffff as uint32_t {
         lxb_html_tokenizer_error_add(
-            (*tkz).parse_errors,
+            php_zend_helpers::ptr_mut_c(tkz).parse_errors,
             pos,
             LXB_HTML_TOKENIZER_ERROR_NOININST,
         );
@@ -1439,7 +1439,7 @@ pub extern "C" fn lxb_html_tokenizer_set_state_by_tag(
 pub extern "C" fn lxb_html_tokenizer_attr_last_duplicate(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
-    unsafe {
+    {
     let mut token: *mut lxb_html_token_t = ::core::ptr::null_mut::<lxb_html_token_t>();
     let mut attr: *mut lxb_html_token_attr_t = ::core::ptr::null_mut::<
         lxb_html_token_attr_t,
@@ -1447,21 +1447,21 @@ pub extern "C" fn lxb_html_tokenizer_attr_last_duplicate(
     let mut last: *mut lxb_html_token_attr_t = ::core::ptr::null_mut::<
         lxb_html_token_attr_t,
     >();
-    token = (*tkz).token;
-    attr = (*token).attr_first;
-    last = (*token).attr_last;
+    token = php_zend_helpers::ptr_mut_c(tkz).token;
+    attr = php_zend_helpers::ptr_mut_c(token).attr_first;
+    last = php_zend_helpers::ptr_mut_c(token).attr_last;
     while attr != last {
-        if (*attr).name == (*last).name {
+        if php_zend_helpers::ptr_mut_c(attr).name == php_zend_helpers::ptr_mut_c(last).name {
             lxb_html_tokenizer_error_add(
-                (*tkz).parse_errors,
-                (*last).name_begin,
+                php_zend_helpers::ptr_mut_c(tkz).parse_errors,
+                php_zend_helpers::ptr_mut_c(last).name_begin,
                 LXB_HTML_TOKENIZER_ERROR_DUAT,
             );
             lxb_html_token_attr_remove(token, last);
-            lxb_html_token_attr_destroy(last, (*tkz).dobj_token_attr);
+            lxb_html_token_attr_destroy(last, php_zend_helpers::ptr_mut_c(tkz).dobj_token_attr);
             return;
         }
-        attr = (*attr).next;
+        attr = php_zend_helpers::ptr_mut_c(attr).next;
     }
     }
 }

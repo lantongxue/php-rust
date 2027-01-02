@@ -2784,17 +2784,17 @@ pub fn lexbor_str_copy(
     mut target: *const lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> *mut lxb_char_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*target).data.is_null()) {
+    {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(target).data.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
-    if php_zend_type_core::ptr_is_absent((*dest).data.is_null()) {
-        lexbor_str_init(dest, mraw, (*target).length);
-        if php_zend_type_core::ptr_is_absent((*dest).data.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(dest).data.is_null()) {
+        lexbor_str_init(dest, mraw, php_zend_helpers::ptr_mut_c(target).length);
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(dest).data.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
     }
-    return lexbor_str_append(dest, mraw, (*target).data, (*target).length);
+    return lexbor_str_append(dest, mraw, php_zend_helpers::ptr_mut_c(target).data, php_zend_helpers::ptr_mut_c(target).length);
     }
 }
 pub fn lexbor_str_stay_only_whitespace(mut target: *mut lexbor_str_t) {

@@ -613,13 +613,13 @@ pub extern "C" fn lxb_html_parser_init(
 }
 #[no_mangle]
 pub extern "C" fn lxb_html_parser_clean(mut parser: *mut lxb_html_parser_t) {
-    unsafe {
-    (*parser).original_tree = ::core::ptr::null_mut::<lxb_html_tree_t>();
-    (*parser).form = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    (*parser).root = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    (*parser).state = LXB_HTML_PARSER_STATE_BEGIN;
-    lxb_html_tokenizer_clean((*parser).tkz);
-    lxb_html_tree_clean((*parser).tree);
+    {
+    php_zend_helpers::ptr_mut_c(parser).original_tree = ::core::ptr::null_mut::<lxb_html_tree_t>();
+    php_zend_helpers::ptr_mut_c(parser).form = ::core::ptr::null_mut::<lxb_dom_node_t>();
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(parser).root, ::core::ptr::null_mut::<lxb_dom_node_t>());
+    php_zend_helpers::ptr_mut_c(parser).state = LXB_HTML_PARSER_STATE_BEGIN;
+    lxb_html_tokenizer_clean(php_zend_helpers::ptr_mut_c(parser).tkz);
+    lxb_html_tree_clean(php_zend_helpers::ptr_mut_c(parser).tree);
     }
 }
 #[no_mangle]

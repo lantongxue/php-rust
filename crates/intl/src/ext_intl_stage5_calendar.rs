@@ -88,7 +88,7 @@ pub fn cal_type(cal: *mut UCalendar) -> String {
 /// calendar_object_create: GregorianCalendar subclass when the
 /// calendar type is gregorian (upstream classId check).
 pub fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
-    unsafe {
+    {
     let ce = if cal_type(cal) == "gregorian" {
         GregorianCalendar_ce_ptr.get()
     } else {
@@ -96,7 +96,7 @@ pub fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
     };
     object_init_ex(object, ce);
     let co = cal_fetch_no_reset(object);
-    (*co).handle = cal as *mut ::core::ffi::c_void;
+    php_zend_helpers::ptr_mut_c(co).handle = cal as *mut ::core::ffi::c_void;
     }
 }
 

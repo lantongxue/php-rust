@@ -718,7 +718,7 @@ pub const ZEND_ACC_HAS_AST_CONSTANTS: ::core::ffi::c_int = (1 as ::core::ffi::c_
 fn zend_get_unmangled_property_name(
     mut mangled_prop: *const zend_string,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
+    {
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -2767,12 +2767,12 @@ fn igbinary_apc_unserializer(
     mut buf_len: size_t,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if igbinary_unserialize(buf, buf_len, value) == 0 as ::core::ffi::c_int {
         return 1 as ::core::ffi::c_int;
     }
     zval_ptr_dtor(value as *mut zval);
-    (*value).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_write_c(&raw mut php_zend_helpers::ptr_mut_c(value).u1.type_info, IS_NULL as uint32_t);
     return 0 as ::core::ffi::c_int;
     }
 }

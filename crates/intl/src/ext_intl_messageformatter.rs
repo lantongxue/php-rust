@@ -294,10 +294,10 @@ fn messageformatter_object_free(object: *mut ::core::ffi::c_void) {
     }
 }
 fn msg_alloc_object(ce: *mut zend_class_entry) -> *mut msg_object_layout {
-    unsafe {
+    {
     let intern = zend_object_alloc(MSG_OBJECT_SIZE, ce) as *mut msg_object_layout;
     msgformat_data_init(intern);
-    let zo = (intern as *mut u8).add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void;
+    let zo = (intern as *mut u8).wrapping_add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void;
     zend_object_std_init(zo, ce);
     object_properties_init(zo, ce);
     intern

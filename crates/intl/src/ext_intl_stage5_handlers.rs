@@ -1580,7 +1580,7 @@ fn intliterator_get_iterator(
     object: *mut zval,
     by_ref: i32,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
@@ -1590,7 +1590,7 @@ fn intliterator_get_iterator(
         return ::core::ptr::null_mut();
     }
     let ii = iterator_fetch_no_check(object);
-    if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut_c(ii).handle.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
             b"The IntlIterator is not properly constructed\0".as_ptr()
@@ -1599,9 +1599,9 @@ fn intliterator_get_iterator(
         );
         return ::core::ptr::null_mut();
     }
-    let iter = (*ii).handle as *mut u8;
+    let iter = php_zend_helpers::ptr_mut_c(ii).handle as *mut u8;
     let rc = iter as *mut u32;
-    *rc += 1; // GC_ADDREF
+    *php_zend_helpers::ptr_mut_c(rc) += 1; // GC_ADDREF
     iter as *mut ::core::ffi::c_void
     }
 }
